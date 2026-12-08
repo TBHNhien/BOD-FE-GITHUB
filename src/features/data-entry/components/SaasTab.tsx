@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
   CheckCircle2,
@@ -18,7 +18,9 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { crmQueries } from "@/features/crm";
+import { CustomerFormDrawer } from "@/features/crm";
+import { partnerKeys, partnerQueries } from "@/features/partners";
+import { productQueries } from "@/features/products";
 import { saasCategoryQueries, type SaasCategoryRecord } from "@/features/saas-categories";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -102,6 +104,7 @@ interface SaasTabProps {
 }
 
 const SAAS_COST_KEYS = ["infrastructure", "support", "rnd", "other"] as const;
+const CREATE_CUSTOMER_VALUE = "__create_customer__";
 
 const SUB_STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
   ACTIVE: "success",
@@ -148,8 +151,15 @@ interface SubscriptionRowEditorProps {
   products: readonly ProductOption[];
   categories: readonly SaasCategoryRecord[];
   partners: readonly PartnerOption[];
+  partnersHasMore?: boolean;
+  partnersLoadingMore?: boolean;
+  onLoadMorePartners?: () => void;
+  productsHasMore?: boolean;
+  productsLoadingMore?: boolean;
+  onLoadMoreProducts?: () => void;
   canPickCategory: boolean;
   canPickPartner: boolean;
+  canCreateCustomer: boolean;
   onClose: () => void;
   onSavedCreateNext?: () => void;
 }
@@ -171,8 +181,15 @@ const SubscriptionRowEditor = ({
   products,
   categories,
   partners,
+  partnersHasMore = false,
+  partnersLoadingMore = false,
+  onLoadMorePartners,
+  productsHasMore = false,
+  productsLoadingMore = false,
+  onLoadMoreProducts,
   canPickCategory,
   canPickPartner,
+  canCreateCustomer,
   onClose,
   onSavedCreateNext,
 }: SubscriptionRowEditorProps) => {
@@ -180,11 +197,22 @@ const SubscriptionRowEditor = ({
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
+  const [customerDrawerOpen, setCustomerDrawerOpen] = useState(false);
+  const lastPartnerIdRef = useRef(
+    record?.partnerId != null ? String(record.partnerId) : SAAS_PARTNER_NONE,
+  );
 
   const form = useForm<SaasSubscriptionFormValues>({
     resolver: zodResolver(saasSubscriptionRowSchema),
     defaultValues: toSaasSubscriptionFormValues(record, defaultStartDate),
   });
+
+  const selectedPartnerId = useWatch({ control: form.control, name: "partnerId" });
+  useEffect(() => {
+    if (selectedPartnerId && selectedPartnerId !== CREATE_CUSTOMER_VALUE) {
+      lastPartnerIdRef.current = selectedPartnerId;
+    }
+  }, [selectedPartnerId]);
 
   const selectedCategoryId = useWatch({ control: form.control, name: "saasCategoryId" });
   const selectedCategory = useMemo(
@@ -307,156 +335,194 @@ const SubscriptionRowEditor = ({
   );
 
   return (
-    <FormProvider {...form}>
-      <form
-        ref={formRef}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
+    <>
+      <FormProvider {...form}>
+        <form
+          ref={formRef}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              event.stopPropagation();
+              onClose();
+              return;
+            }
+            handleKeyDown(event);
+          }}
+          onSubmit={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            onClose();
-            return;
-          }
-          handleKeyDown(event);
-        }}
-        onSubmit={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          submitForm();
-        }}
-        className="bg-brand-soft/40 space-y-3 px-4 py-3.5"
-      >
-        <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {canPickPartner ? (
-            <SelectField<SaasSubscriptionFormValues>
-              name="partnerId"
-              label={t("saas.fields.customerName")}
-              required
-              options={partnerOptions}
-            />
-          ) : (
-            <p className="text-muted-foreground text-xs sm:col-span-2">
-              {t("saas.hints.partnerNoAccess")}
-            </p>
-          )}
-          {canPickCategory && (
-            <SelectField<SaasSubscriptionFormValues>
-              name="saasCategoryId"
-              label={t("saas.fields.category")}
-              options={categoryOptions}
-            />
-          )}
-          {categoryMode === "combo" ? (
-            <div className="space-y-1.5 sm:col-span-2">
-              <p className="text-foreground text-sm font-medium">{t("saas.fields.product")}</p>
-              <div className="flex flex-wrap gap-1.5">
-                <StatusBadge tone="info">{t("saas.comboBadge")}</StatusBadge>
-                {comboProducts.map((product) => (
-                  <StatusBadge key={product.productId} tone="neutral">
-                    {product.productName}
-                    {product.revenueSharePercent != null
-                      ? ` · ${product.revenueSharePercent}%`
-                      : ""}
-                  </StatusBadge>
-                ))}
+            submitForm();
+          }}
+          className="bg-brand-soft/40 space-y-3 px-4 py-3.5"
+        >
+          <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {canPickPartner ? (
+              <SelectField<SaasSubscriptionFormValues>
+                name="partnerId"
+                label={t("saas.fields.customerName")}
+                required
+                options={partnerOptions}
+                pinnedOption={
+                  canCreateCustomer
+                    ? { value: CREATE_CUSTOMER_VALUE, label: `+ ${t("saas.createCustomer")}` }
+                    : undefined
+                }
+                hasMore={partnersHasMore}
+                isLoadingMore={partnersLoadingMore}
+                loadingMoreLabel={tCommon("loading")}
+                onLoadMore={onLoadMorePartners}
+                onValueChange={(value) => {
+                  if (value !== CREATE_CUSTOMER_VALUE) return;
+                  form.setValue("partnerId", lastPartnerIdRef.current || SAAS_PARTNER_NONE, {
+                    shouldValidate: true,
+                  });
+                  setCustomerDrawerOpen(true);
+                }}
+              />
+            ) : (
+              <p className="text-muted-foreground text-xs sm:col-span-2">
+                {t("saas.hints.partnerNoAccess")}
+              </p>
+            )}
+            {canPickCategory && (
+              <SelectField<SaasSubscriptionFormValues>
+                name="saasCategoryId"
+                label={t("saas.fields.category")}
+                options={categoryOptions}
+              />
+            )}
+            {categoryMode === "combo" ? (
+              <div className="space-y-1.5 sm:col-span-2">
+                <p className="text-foreground text-sm font-medium">{t("saas.fields.product")}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <StatusBadge tone="info">{t("saas.comboBadge")}</StatusBadge>
+                  {comboProducts.map((product) => (
+                    <StatusBadge key={product.productId} tone="neutral">
+                      {product.productName}
+                      {product.revenueSharePercent != null
+                        ? ` · ${product.revenueSharePercent}%`
+                        : ""}
+                    </StatusBadge>
+                  ))}
+                </div>
               </div>
-            </div>
-          ) : (
+            ) : (
+              <SelectField<SaasSubscriptionFormValues>
+                name="productId"
+                label={t("saas.fields.product")}
+                required={productRequired}
+                disabled={productLocked && categoryMode === "single"}
+                options={productOptions}
+                hasMore={productsHasMore}
+                isLoadingMore={productsLoadingMore}
+                loadingMoreLabel={tCommon("loading")}
+                onLoadMore={onLoadMoreProducts}
+              />
+            )}
+            <MoneyField<SaasSubscriptionFormValues>
+              name="mrr"
+              label={t("saas.fields.mrr")}
+              placeholder={t("notEnteredPlaceholder")}
+              helperText={
+                selectedCategory?.monthlyEquivalentPrice != null
+                  ? t("saas.hints.mrrSuggested", {
+                      value: formatVndCurrency(selectedCategory.monthlyEquivalentPrice),
+                    })
+                  : undefined
+              }
+            />
+            <DatePickerField<SaasSubscriptionFormValues>
+              name="startDate"
+              label={t("saas.fields.startDate")}
+              required
+            />
+            <DatePickerField<SaasSubscriptionFormValues>
+              name="endDate"
+              label={t("saas.fields.endDate")}
+            />
             <SelectField<SaasSubscriptionFormValues>
-              name="productId"
-              label={t("saas.fields.product")}
-              required={productRequired}
-              disabled={productLocked && categoryMode === "single"}
-              options={productOptions}
+              name="status"
+              label={t("saas.fields.status")}
+              required
+              options={SAAS_SUBSCRIPTION_STATUSES.map((s) => ({
+                value: s,
+                label: t(`saas.status.${s}`),
+              }))}
             />
-          )}
-          <MoneyField<SaasSubscriptionFormValues>
-            name="mrr"
-            label={t("saas.fields.mrr")}
-            placeholder={t("notEnteredPlaceholder")}
-            helperText={
-              selectedCategory?.monthlyEquivalentPrice != null
-                ? t("saas.hints.mrrSuggested", {
-                    value: formatVndCurrency(selectedCategory.monthlyEquivalentPrice),
-                  })
-                : undefined
-            }
-          />
-          <DatePickerField<SaasSubscriptionFormValues>
-            name="startDate"
-            label={t("saas.fields.startDate")}
-            required
-          />
-          <DatePickerField<SaasSubscriptionFormValues>
-            name="endDate"
-            label={t("saas.fields.endDate")}
-          />
-          <SelectField<SaasSubscriptionFormValues>
-            name="status"
-            label={t("saas.fields.status")}
-            required
-            options={SAAS_SUBSCRIPTION_STATUSES.map((s) => ({
-              value: s,
-              label: t(`saas.status.${s}`),
-            }))}
-          />
-          <DatePickerField<SaasSubscriptionFormValues>
-            name="renewedAt"
-            label={t("saas.fields.renewedAt")}
-          />
-          <div className="sm:col-span-2 xl:col-span-4">
-            <InputField<SaasSubscriptionFormValues>
-              name="notes"
-              label={t("saas.fields.notes")}
-              placeholder={t("saas.placeholders.notes")}
+            <DatePickerField<SaasSubscriptionFormValues>
+              name="renewedAt"
+              label={t("saas.fields.renewedAt")}
             />
+            <div className="sm:col-span-2 xl:col-span-4">
+              <InputField<SaasSubscriptionFormValues>
+                name="notes"
+                label={t("saas.fields.notes")}
+                placeholder={t("saas.placeholders.notes")}
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          {!isEdit && (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {!isEdit && (
+              <AppButton
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mr-auto"
+                disabled={isPending}
+                leftIcon={<Zap className="text-warning size-3.5" />}
+                onClick={() =>
+                  form.reset(
+                    buildSaasSubscriptionAutofill(defaultStartDate, {
+                      partner: partners[0],
+                      product: products[0],
+                      category: categories[0],
+                    }),
+                    { keepDefaultValues: false },
+                  )
+                }
+              >
+                {tCommon("autofill")}
+              </AppButton>
+            )}
             <AppButton
               type="button"
               variant="outline"
               size="sm"
-              className="mr-auto"
               disabled={isPending}
-              leftIcon={<Zap className="text-warning size-3.5" />}
-              onClick={() =>
-                form.reset(
-                  buildSaasSubscriptionAutofill(defaultStartDate, {
-                    partner: partners[0],
-                    product: products[0],
-                    category: categories[0],
-                  }),
-                  { keepDefaultValues: false },
-                )
-              }
+              leftIcon={<X className="size-3.5" />}
+              onClick={onClose}
             >
-              {tCommon("autofill")}
+              {tCommon("cancel")}
             </AppButton>
-          )}
-          <AppButton
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={isPending}
-            leftIcon={<X className="size-3.5" />}
-            onClick={onClose}
-          >
-            {tCommon("cancel")}
-          </AppButton>
-          <AppButton
-            type="submit"
-            size="sm"
-            loading={isPending}
-            leftIcon={<Check className="size-3.5" />}
-          >
-            {isEdit ? tCommon("save") : t("plannedExpenses.actions.saveRow")}
-          </AppButton>
-        </div>
-      </form>
-    </FormProvider>
+            <AppButton
+              type="submit"
+              size="sm"
+              loading={isPending}
+              leftIcon={<Check className="size-3.5" />}
+            >
+              {isEdit ? tCommon("save") : t("plannedExpenses.actions.saveRow")}
+            </AppButton>
+          </div>
+        </form>
+      </FormProvider>
+      {canCreateCustomer && (
+        <CustomerFormDrawer
+          open={customerDrawerOpen}
+          onOpenChange={setCustomerDrawerOpen}
+          redirectOnCreate={false}
+          onSaved={(data) => {
+            void queryClient.invalidateQueries({ queryKey: partnerKeys.all });
+            if (data?.id) {
+              form.setValue("partnerId", String(data.id), {
+                shouldValidate: true,
+                shouldDirty: true,
+              });
+            }
+          }}
+        />
+      )}
+    </>
   );
 };
 
@@ -481,41 +547,47 @@ export const SaasTab = ({
 
   const canReadProducts = can("Product.ReadAll");
   const canReadCategories = can("SaasCategory.ReadAll");
-  const canReadCustomers = can("CrmCustomer.ReadAll");
-  const productsQuery = useQuery({
-    ...dataEntryQueries.productOptions(),
+  const canReadPartners = can("Partner.ReadAll");
+  const canCreateCustomer = can("CrmCustomer.Create");
+  const productsQuery = useInfiniteQuery({
+    ...productQueries.options(),
     enabled: canReadProducts,
   });
   const categoryQuery = useQuery({
     ...saasCategoryQueries.list({ isActive: true }),
     enabled: canReadCategories,
   });
-  const customersQuery = useQuery({
-    ...crmQueries.customerPortfolio({
-      isCustomer: true,
-      page: 1,
-      pageSize: 200,
-      status: "ACTIVE",
-    }),
-    enabled: canReadCustomers,
+  const partnersQuery = useInfiniteQuery({
+    ...partnerQueries.activeOptions(),
+    enabled: canReadPartners,
   });
-  const productOptions = useMemo<ProductOption[]>(
-    () => (productsQuery.data?.items ?? []).map((p) => ({ id: p.id, name: p.name })),
-    [productsQuery.data],
-  );
+  const productOptions = useMemo<ProductOption[]>(() => {
+    const items = (productsQuery.data?.pages ?? []).flatMap((page) => page.items);
+    return [...new Map(items.map((product) => [product.id, product])).values()].map((product) => ({
+      id: product.id,
+      name: product.name,
+    }));
+  }, [productsQuery.data]);
+  const loadMoreProducts = useCallback(() => {
+    if (!productsQuery.hasNextPage || productsQuery.isFetchingNextPage) return;
+    void productsQuery.fetchNextPage();
+  }, [productsQuery]);
   const categoryOptions = useMemo<SaasCategoryRecord[]>(
     () => categoryQuery.data ?? [],
     [categoryQuery.data],
   );
-  const partnerOptions = useMemo<PartnerOption[]>(
-    () =>
-      (customersQuery.data?.customers.items ?? []).map((customer) => ({
-        id: customer.id,
-        name: customer.name,
-        code: customer.code,
-      })),
-    [customersQuery.data],
-  );
+  const partnerOptions = useMemo<PartnerOption[]>(() => {
+    const items = (partnersQuery.data?.pages ?? []).flatMap((page) => page.items);
+    return [...new Map(items.map((partner) => [partner.id, partner])).values()].map((partner) => ({
+      id: partner.id,
+      name: partner.name,
+      code: partner.code,
+    }));
+  }, [partnersQuery.data]);
+  const loadMorePartners = useCallback(() => {
+    if (!partnersQuery.hasNextPage || partnersQuery.isFetchingNextPage) return;
+    void partnersQuery.fetchNextPage();
+  }, [partnersQuery]);
 
   const subsQuery = useQuery(dataEntryQueries.subscriptions({ status: statusFilter || undefined }));
   const costsQuery = useQuery(dataEntryQueries.saasCosts(month));
@@ -741,8 +813,15 @@ export const SaasTab = ({
                   products={productOptions}
                   categories={categoryOptions}
                   partners={partnerOptions}
+                  partnersHasMore={partnersQuery.hasNextPage}
+                  partnersLoadingMore={partnersQuery.isFetchingNextPage}
+                  onLoadMorePartners={loadMorePartners}
+                  productsHasMore={productsQuery.hasNextPage}
+                  productsLoadingMore={productsQuery.isFetchingNextPage}
+                  onLoadMoreProducts={loadMoreProducts}
                   canPickCategory={canReadCategories}
-                  canPickPartner={canReadCustomers}
+                  canPickPartner={canReadPartners}
+                  canCreateCustomer={canCreateCustomer}
                   onClose={() => setDraftKey(null)}
                   onSavedCreateNext={openNewDraft}
                 />
@@ -759,8 +838,15 @@ export const SaasTab = ({
                     products={productOptions}
                     categories={categoryOptions}
                     partners={partnerOptions}
+                    partnersHasMore={partnersQuery.hasNextPage}
+                    partnersLoadingMore={partnersQuery.isFetchingNextPage}
+                    onLoadMorePartners={loadMorePartners}
+                    productsHasMore={productsQuery.hasNextPage}
+                    productsLoadingMore={productsQuery.isFetchingNextPage}
+                    onLoadMoreProducts={loadMoreProducts}
                     canPickCategory={canReadCategories}
-                    canPickPartner={canReadCustomers}
+                    canPickPartner={canReadPartners}
+                    canCreateCustomer={canCreateCustomer}
                     onClose={() => setEditingId(null)}
                   />
                 </li>

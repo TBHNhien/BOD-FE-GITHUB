@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Sparkles, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   FormDrawer,
@@ -23,29 +24,39 @@ import {
   CRM_LEAD_SOURCES,
 } from "../constants/crm.constants";
 import { buildRandomLeadForm } from "../crm.autofill";
-import { crmKeys, useCrmLookups } from "../queries/crm.queries";
+import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmLeadDetail, CrmLeadListItem } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
 
-const leadFormSchema = z.object({
-  companyName: z.string().trim().min(1, "Vui lòng nhập tên công ty."),
-  contactName: z.string().trim().optional(),
-  email: z
-    .string()
-    .trim()
-    .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Email không hợp lệ."),
-  phone: z.string().trim().optional(),
-  source: z.enum(["WEBSITE", "MANUAL", "IMPORT", "OCR", "REFERRAL", "EVENT", "OTHER"]),
-  priority: z.enum(["HIGH", "MEDIUM", "LOW"]),
-  status: z.enum(["NEW", "CONTACTED", "QUALIFIED", "DISQUALIFIED"]),
-  industryId: z.string(),
-  ownerUserId: z.string(),
-  partnerId: z.string(),
-  needDescription: z.string().trim().optional(),
-  notes: z.string().trim().optional(),
-});
+const leadFormSchema = z
+  .object({
+    partnerId: z.string(),
+    companyName: z.string().trim().optional(),
+    contactName: z.string().trim().optional(),
+    email: z
+      .string()
+      .trim()
+      .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Email không hợp lệ."),
+    phone: z.string().trim().optional(),
+    source: z.enum(["WEBSITE", "MANUAL", "IMPORT", "OCR", "REFERRAL", "EVENT", "OTHER"]),
+    priority: z.enum(["HIGH", "MEDIUM", "LOW"]),
+    status: z.enum(["NEW", "CONTACTED", "QUALIFIED", "DISQUALIFIED"]),
+    industryId: z.string(),
+    ownerUserId: z.string(),
+    needDescription: z.string().trim().optional(),
+    notes: z.string().trim().optional(),
+  })
+  .superRefine((values, ctx) => {
+    if (!values.partnerId || values.partnerId === NONE_VALUE) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["partnerId"],
+        message: "Vui lòng chọn khách hàng CRM.",
+      });
+    }
+  });
 
 type LeadFormValues = z.infer<typeof leadFormSchema>;
 
@@ -67,38 +78,53 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
+  const { can } = usePermissions();
   const isEdit = Boolean(lead);
+  const canReadCustomers = can("CrmCustomer.ReadAll");
 
-  const { industries, owners, partners } = useCrmLookups({
+  const { industries, owners } = useCrmLookups({
     industries: open,
     owners: open,
-    partners: open,
+  });
+  const customersQuery = useQuery({
+    ...crmQueries.customerPortfolio({
+      isCustomer: true,
+      page: 1,
+      pageSize: 200,
+      status: "ACTIVE",
+    }),
+    enabled: open && canReadCustomers,
   });
 
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(leadFormSchema),
     defaultValues: {
+      partnerId: NONE_VALUE,
       companyName: "",
       contactName: "",
       email: "",
       phone: "",
-      source: "WEBSITE",
+      source: "MANUAL",
       priority: "MEDIUM",
       status: "NEW",
       industryId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
-      partnerId: NONE_VALUE,
       needDescription: "",
       notes: "",
     },
   });
+
+  const selectedPartnerId = useWatch({ control: form.control, name: "partnerId" });
+  const customers = customersQuery.data?.customers.items ?? [];
+  const selectedCustomer = customers.find((item) => String(item.id) === selectedPartnerId);
 
   useEffect(() => {
     if (!open) return;
     if (lead) {
       const editableStatus = lead.status === "CONVERTED" ? "QUALIFIED" : lead.status;
       form.reset({
-        companyName: lead.companyName,
+        partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
+        companyName: lead.companyName ?? "",
         contactName: lead.contactName ?? "",
         email: lead.email ?? "",
         phone: lead.phone ?? "",
@@ -107,42 +133,47 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         status: editableStatus,
         industryId: lead.industryId ? String(lead.industryId) : NONE_VALUE,
         ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
-        partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
         needDescription: lead.needDescription ?? "",
         notes: lead.notes ?? "",
       });
-    } else {
-      form.reset({
-        companyName: "",
-        contactName: "",
-        email: "",
-        phone: "",
-        source: "WEBSITE",
-        priority: "MEDIUM",
-        status: "NEW",
-        industryId: NONE_VALUE,
-        ownerUserId: NONE_VALUE,
-        partnerId: NONE_VALUE,
-        needDescription: "",
-        notes: "",
-      });
+      return;
     }
+    form.reset({
+      partnerId: NONE_VALUE,
+      companyName: "",
+      contactName: "",
+      email: "",
+      phone: "",
+      source: "MANUAL",
+      priority: "MEDIUM",
+      status: "NEW",
+      industryId: NONE_VALUE,
+      ownerUserId: NONE_VALUE,
+      needDescription: "",
+      notes: "",
+    });
   }, [form, lead, open]);
 
-  const buildPayload = (values: LeadFormValues, allowDuplicate = false) => ({
-    companyName: values.companyName.trim(),
-    contactName: values.contactName?.trim() || null,
-    email: values.email.trim() || null,
-    phone: values.phone?.trim() || null,
-    source: values.source,
-    priority: values.priority,
-    industryId: toOptionalNumber(values.industryId),
-    ownerUserId: toOptionalNumber(values.ownerUserId),
-    partnerId: toOptionalNumber(values.partnerId),
-    needDescription: values.needDescription?.trim() || null,
-    notes: values.notes?.trim() || null,
-    allowDuplicate,
-  });
+  const buildPayload = (values: LeadFormValues, allowDuplicate = false) => {
+    const partnerId = toOptionalNumber(values.partnerId);
+    if (partnerId == null) {
+      throw new Error("partnerId required");
+    }
+    return {
+      partnerId,
+      companyName: values.companyName?.trim() || null,
+      contactName: values.contactName?.trim() || null,
+      email: values.email.trim() || null,
+      phone: values.phone?.trim() || null,
+      source: values.source,
+      priority: values.priority,
+      industryId: toOptionalNumber(values.industryId),
+      ownerUserId: toOptionalNumber(values.ownerUserId),
+      needDescription: values.needDescription?.trim() || null,
+      notes: values.notes?.trim() || null,
+      allowDuplicate,
+    };
+  };
 
   const invalidateAfterSave = () => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
@@ -152,6 +183,11 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
   const { submitForm, isPending } = useFormAction<LeadFormValues, CrmLeadDetail | null>({
     form,
+    fieldMapping: {
+      PartnerId: "partnerId",
+      partnerId: "partnerId",
+      CompanyName: "companyName",
+    },
     action: async (values) => {
       if (isEdit && lead) {
         return crmService.updateLead(lead.id, {
@@ -191,7 +227,11 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
   const handleAutofill = () => {
     const sample = buildRandomLeadForm();
-    form.setValue("companyName", sample.companyName, { shouldValidate: true });
+    const firstCustomer = customers[0];
+    form.setValue("partnerId", firstCustomer ? String(firstCustomer.id) : NONE_VALUE, {
+      shouldValidate: true,
+    });
+    form.setValue("companyName", "");
     form.setValue("contactName", sample.contactName);
     form.setValue("email", sample.email);
     form.setValue("phone", sample.phone);
@@ -200,6 +240,24 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     form.setValue("needDescription", sample.needDescription);
     form.setValue("notes", sample.notes);
   };
+
+  const partnerOptions = (() => {
+    const options = [
+      { value: NONE_VALUE, label: t("leads.placeholders.partner") },
+      ...customers.map((item) => ({
+        value: String(item.id),
+        label: `${item.name} (${item.code})`,
+      })),
+    ];
+    if (lead?.partnerId != null && !customers.some((item) => item.id === lead.partnerId)) {
+      const name = lead.partnerName ?? lead.companyName ?? String(lead.partnerId);
+      options.splice(1, 0, {
+        value: String(lead.partnerId),
+        label: t("leads.partnerRetired", { name }),
+      });
+    }
+    return options;
+  })();
 
   const formId = isEdit ? "crm-lead-edit-form" : "crm-lead-create-form";
 
@@ -236,9 +294,42 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           }}
           className="space-y-4"
         >
-          <InputField name="companyName" label={t("leads.fields.companyName")} required />
+          {canReadCustomers ? (
+            <div className="space-y-1.5">
+              <SelectField
+                name="partnerId"
+                label={t("leads.fields.partner")}
+                required
+                options={partnerOptions}
+              />
+              <p className="text-muted-foreground text-xs">
+                {selectedCustomer
+                  ? t("leads.hints.partnerSelected", { name: selectedCustomer.name })
+                  : t("leads.hints.partnerRequired")}
+              </p>
+            </div>
+          ) : (
+            <p className="text-muted-foreground text-xs">{t("leads.hints.partnerNoAccess")}</p>
+          )}
+          <div className="space-y-1.5">
+            <TextareaField
+              name="needDescription"
+              label={t("leads.fields.needDescription")}
+              rows={3}
+            />
+            <p className="text-muted-foreground text-xs">{t("leads.hints.needDescription")}</p>
+          </div>
+          <InputField
+            name="companyName"
+            label={t("leads.fields.companyName")}
+            helperText={t("leads.hints.inheritFromCustomer")}
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField name="contactName" label={t("leads.fields.contactName")} />
+            <InputField
+              name="contactName"
+              label={t("leads.fields.contactName")}
+              helperText={t("leads.hints.inheritFromCustomer")}
+            />
             <InputField name="phone" label={t("leads.fields.phone")} />
           </div>
           <InputField name="email" label={t("leads.fields.email")} type="email" />
@@ -293,24 +384,6 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               ]}
             />
           )}
-          {partners.length > 0 && (
-            <SelectField
-              name="partnerId"
-              label={t("leads.fields.partner")}
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...partners.map((item) => ({
-                  value: String(item.id),
-                  label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
-                })),
-              ]}
-            />
-          )}
-          <TextareaField
-            name="needDescription"
-            label={t("leads.fields.needDescription")}
-            rows={3}
-          />
           <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
         </form>
       </FormProvider>

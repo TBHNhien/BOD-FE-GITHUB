@@ -4,8 +4,15 @@ import { readJson } from "@/app/api/_bff/read-json";
 import type { PartnerDetail } from "@/features/partners";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-type BackendPartnerDetail = Omit<PartnerDetail, "products" | "projects"> &
-  Partial<Pick<PartnerDetail, "products" | "projects">>;
+type DetailOptionalKeys =
+  | "products"
+  | "projects"
+  | "isDigitalTransformation"
+  | "provinceId"
+  | "provinceCode"
+  | "provinceName";
+type BackendPartnerDetail = Omit<PartnerDetail, DetailOptionalKeys> &
+  Partial<Pick<PartnerDetail, DetailOptionalKeys>>;
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -19,6 +26,10 @@ export async function GET(request: NextRequest, context: RouteContext) {
     method: "GET",
     transformData: (raw) => ({
       ...raw,
+      isDigitalTransformation: Boolean(raw.isDigitalTransformation),
+      provinceId: raw.provinceId ?? null,
+      provinceCode: raw.provinceCode ?? null,
+      provinceName: raw.provinceName ?? null,
       products: raw.products ?? [],
       projects: raw.projects ?? [],
     }),

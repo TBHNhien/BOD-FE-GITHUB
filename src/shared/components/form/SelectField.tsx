@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef } from "react";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { Label } from "@/shared/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
@@ -16,7 +17,43 @@ export interface SelectFieldProps<TValues extends FieldValues> {
   placeholder?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Gọi sau khi đổi giá trị — dùng để bắt option hành động (VD: Thêm khách hàng). */
+  onValueChange?: (value: string) => void;
+  /** Mục ghim dưới đáy dropdown, không cuộn theo danh sách. */
+  pinnedOption?: SelectOption;
+  /** Còn trang sau. Kéo gần cuối danh sách thì gọi `onLoadMore`. */
+  hasMore?: boolean;
+  isLoadingMore?: boolean;
+  loadingMoreLabel?: string;
+  onLoadMore?: () => void;
 }
+
+/** Mốc cuối danh sách: lọt vào khung cuộn của dropdown thì tải trang kế. */
+const SelectLoadMore = ({ enabled, onLoadMore }: { enabled: boolean; onLoadMore: () => void }) => {
+  const onLoadMoreRef = useRef(onLoadMore);
+
+  useEffect(() => {
+    onLoadMoreRef.current = onLoadMore;
+  });
+
+  const setNode = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (!node || !enabled) return undefined;
+      const root = node.parentElement;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) onLoadMoreRef.current();
+        },
+        { root, rootMargin: "48px" },
+      );
+      observer.observe(node);
+      return () => observer.disconnect();
+    },
+    [enabled],
+  );
+
+  return <div ref={setNode} className="h-px" aria-hidden />;
+};
 
 export const SelectField = <TValues extends FieldValues>({
   name,
@@ -25,6 +62,12 @@ export const SelectField = <TValues extends FieldValues>({
   placeholder = "Chọn giá trị",
   required = false,
   disabled,
+  onValueChange,
+  pinnedOption,
+  hasMore = false,
+  isLoadingMore = false,
+  loadingMoreLabel,
+  onLoadMore,
 }: SelectFieldProps<TValues>) => {
   const { control } = useFormContext<TValues>();
 
@@ -45,7 +88,10 @@ export const SelectField = <TValues extends FieldValues>({
             <Select
               disabled={isDisabled}
               value={field.value ? String(field.value) : undefined}
-              onValueChange={field.onChange}
+              onValueChange={(value) => {
+                field.onChange(value);
+                onValueChange?.(value);
+              }}
             >
               <SelectTrigger
                 id={name}
@@ -57,12 +103,32 @@ export const SelectField = <TValues extends FieldValues>({
               <SelectContent
                 position="popper"
                 className="max-h-72 w-(--radix-select-trigger-width)"
+                scrollable={Boolean(onLoadMore)}
+                footer={
+                  pinnedOption ? (
+                    <div className="border-border bg-popover border-t p-1">
+                      <SelectItem value={pinnedOption.value} className="text-primary font-medium">
+                        {pinnedOption.label}
+                      </SelectItem>
+                    </div>
+                  ) : undefined
+                }
               >
                 {options.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
                     {opt.label}
                   </SelectItem>
                 ))}
+                {onLoadMore && (
+                  <SelectLoadMore
+                    key={options.length}
+                    enabled={hasMore && !isLoadingMore}
+                    onLoadMore={onLoadMore}
+                  />
+                )}
+                {isLoadingMore && loadingMoreLabel && (
+                  <p className="text-muted-foreground px-2.5 py-1.5 text-xs">{loadingMoreLabel}</p>
+                )}
               </SelectContent>
             </Select>
             {Boolean(errorMessage) && (

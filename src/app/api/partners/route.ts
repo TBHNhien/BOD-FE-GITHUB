@@ -4,7 +4,15 @@ import { readJson } from "@/app/api/_bff/read-json";
 import type { PartnerListItem, PartnerListResult } from "@/features/partners";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-type UsageKeys = "products" | "projects" | "productCount" | "projectCount";
+type UsageKeys =
+  | "products"
+  | "projects"
+  | "productCount"
+  | "projectCount"
+  | "isDigitalTransformation"
+  | "provinceId"
+  | "provinceCode"
+  | "provinceName";
 type BackendPartnerItem = Omit<PartnerListItem, UsageKeys> &
   Partial<Pick<PartnerListItem, UsageKeys>>;
 
@@ -28,8 +36,11 @@ const FORWARDED_PARAMS = [
 
 const buildQueryString = (sp: URLSearchParams): string => {
   const forwarded = new URLSearchParams();
+  const pageSize = sp.get("pageSize") || sp.get("size") || "10";
   forwarded.set("page", sp.get("page") || "1");
-  forwarded.set("pageSize", sp.get("pageSize") || "10");
+  // BE bind `PageRequest` qua `pageSize` hoặc `size` — gửi cả hai để không kẹt mặc định 10.
+  forwarded.set("pageSize", pageSize);
+  forwarded.set("size", pageSize);
 
   for (const key of FORWARDED_PARAMS) {
     const value = sp.get(key)?.trim();
@@ -45,9 +56,13 @@ export async function GET(request: NextRequest) {
     backendPath: `${BackendApiPaths.PARTNERS.ROOT}${buildQueryString(request.nextUrl.searchParams)}`,
     method: "GET",
     transformData: (raw) => ({
-      // BE cũ chưa trả collections → chuẩn hoá về [] / 0 để UI không phải kiểm tra undefined.
+      // BE envelope dùng `size`; FE chuẩn hoá `pageSize`. Collections có thể thiếu trên bản ghi mới.
       items: (Array.isArray(raw.items) ? raw.items : []).map((item) => ({
         ...item,
+        isDigitalTransformation: Boolean(item.isDigitalTransformation),
+        provinceId: item.provinceId ?? null,
+        provinceCode: item.provinceCode ?? null,
+        provinceName: item.provinceName ?? null,
         products: item.products ?? [],
         projects: item.projects ?? [],
         productCount: item.productCount ?? item.products?.length ?? 0,

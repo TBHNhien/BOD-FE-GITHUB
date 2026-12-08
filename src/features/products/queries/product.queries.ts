@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getIndustryOptions,
@@ -8,7 +8,7 @@ import {
   getProductOwnerOptions,
   getProducts,
 } from "../services/product.service";
-import type { ProductFilterParams } from "../types/product.type";
+import type { ProductFilterParams, ProductListResult } from "../types/product.type";
 import type { ProductAnalyticsFilterParams } from "../types/product-analytics.type";
 
 export const productKeys = {
@@ -22,14 +22,33 @@ export const productKeys = {
   details: () => [...productKeys.all, "detail"] as const,
   detail: (id: string) => [...productKeys.details(), id] as const,
   owners: () => [...productKeys.all, "owners"] as const,
+  options: () => [...productKeys.all, "options"] as const,
   industries: () => ["industries"] as const,
 };
+
+const OPTION_PAGE_SIZE = 10;
+
+const nextPageOf = (last: ProductListResult): number | undefined =>
+  last.page < last.totalPages ? last.page + 1 : undefined;
 
 export const productQueries = {
   list: (params: ProductFilterParams) =>
     queryOptions({
       queryKey: productKeys.list(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getProducts(params, { signal })),
+    }),
+
+  /** Mỗi trang 10 dòng. Dropdown cuộn để lấy trang sau. */
+  options: () =>
+    infiniteQueryOptions({
+      queryKey: productKeys.options(),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getProducts({ page: pageParam, pageSize: OPTION_PAGE_SIZE }, { signal }),
+        ),
+      getNextPageParam: nextPageOf,
+      staleTime: 5 * 60 * 1000,
     }),
 
   analytics: (params: ProductAnalyticsFilterParams) =>

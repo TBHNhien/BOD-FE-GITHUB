@@ -95,7 +95,9 @@ interface CustomerFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   customer?: CrmCustomer360Data | null;
-  onSaved?: () => void;
+  onSaved?: (data?: CrmCustomerCreatedResult | null) => void;
+  /** Mặc định `true` — tạo mới xong điều hướng sang hồ sơ 360. Tắt khi nhúng trong form khác (VD thuê bao SaaS). */
+  redirectOnCreate?: boolean;
 }
 
 export const CustomerFormDrawer = ({
@@ -103,6 +105,7 @@ export const CustomerFormDrawer = ({
   onOpenChange,
   customer,
   onSaved,
+  redirectOnCreate = true,
 }: CustomerFormDrawerProps) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
@@ -248,8 +251,8 @@ export const CustomerFormDrawer = ({
         void queryClient.invalidateQueries({ queryKey: crmKeys.customer360(customer.id) });
       }
       onOpenChange(false);
-      onSaved?.();
-      if (!isEdit && data?.id) {
+      onSaved?.(data);
+      if (!isEdit && data?.id && redirectOnCreate) {
         router.push(PATHS.CRM.CUSTOMER_DETAIL(data.id));
       }
     },

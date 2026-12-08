@@ -102,7 +102,10 @@ export interface CrmLeadListParams {
 }
 
 export interface CrmLeadCreatePayload {
-  companyName: string;
+  /** Bắt buộc — Customer CRM (`isCustomer = true`). */
+  partnerId: number;
+  /** Tuỳ chọn — để trống thì BE kế thừa từ Customer. */
+  companyName?: string | null;
   contactName?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -111,7 +114,6 @@ export interface CrmLeadCreatePayload {
   industryId?: number | null;
   priority: CrmLeadPriority;
   ownerUserId?: number | null;
-  partnerId?: number | null;
   notes?: string | null;
   allowDuplicate?: boolean;
 }
@@ -312,19 +314,30 @@ export interface CrmOpportunityStagePayload {
 }
 
 export interface CrmCloseWonPayload {
-  finalValue: number;
-  closedAt: string;
+  finalValue?: number | null;
+  closedAt?: string | null;
+  /** Có sẵn → gắn project đó (`projectCreated: false`); null/omit → BE tạo Project `PLANNED`. */
   projectId?: number | null;
-  customerName?: string | null;
-  taxCode?: string | null;
+  projectName?: string | null;
+  projectDescription?: string | null;
+  projectStartDate?: string | null;
+  managerUserId?: number | null;
   notes?: string | null;
 }
 
 export interface CrmCloseWonResult {
+  opportunityId?: number;
+  opportunityCode?: string;
   partnerId: number;
   partnerCode: string;
   partnerName: string;
   partnerCreated: boolean;
+  projectId: number | null;
+  projectCode: string | null;
+  projectName: string | null;
+  projectCreated: boolean;
+  finalValue?: number;
+  closedAt?: string;
 }
 
 export interface CrmCloseLostPayload {
