@@ -86,7 +86,7 @@
     }
   },
   "structure": {
-    "title": "Department Structure",
+    "title": "Departments",
     "subtitle": "By department",
     "center": "People",
     "aria": "Donut chart of headcount by department"
@@ -130,20 +130,20 @@
     "ops": "Operations & Support"
   },
   "levels": {
-    "title": "Level Structure",
+    "title": "Levels",
     "subtitle": "Company-wide seniority level distribution",
     "executive": "Executive board",
     "manager": "Managers",
     "staff": "Staff"
   },
   "tenures": {
-    "title": "Tenure Structure",
+    "title": "Tenure",
     "subtitle": "By length of service",
     "aria": "Donut chart of headcount by tenure",
     "under3m": "< 3 months",
     "from3to6m": "3 – < 6 months",
-    "from6to12m": "6 – < 12 months",
-    "over1y": "≥ 1 year"
+    "from6to12m": "> 6 months",
+    "over1y": "> 1 year"
   },
   "openings": {
     "title": "Open Positions (Top 5)",
@@ -222,7 +222,7 @@
     "bod": "Executive board"
   },
   "headcountFlow": {
-    "title": "Headcount Overview",
+    "title": "Workforce",
     "aria": "Donut of headcount, new hires and leavers",
     "existing": "Existing",
     "hires": "New hires",

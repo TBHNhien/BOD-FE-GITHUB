@@ -68,6 +68,8 @@ export interface HrPersonnelCostBreakdownItem {
 export interface HrPersonnelCostSummary {
   dataStatus: BlockDataStatus;
   totalVnd: number | null;
+  /** Ô "Lương trung bình" (`baseSalary`) theo kỳ lọc: theo tháng = đúng số tháng đó, theo năm = tổng các tháng / 12. */
+  averageSalaryVnd?: number | null;
   /** Số tháng trong kỳ đã nhập ít nhất một khoản. */
   enteredMonths: number;
   headcount: number | null;

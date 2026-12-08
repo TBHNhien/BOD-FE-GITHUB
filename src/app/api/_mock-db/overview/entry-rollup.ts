@@ -827,6 +827,7 @@ export const rollupHr = (
     personnelCost = {
       dataStatus: "none",
       totalVnd: null,
+      averageSalaryVnd: null,
       enteredMonths: 0,
       headcount: headcountCur.record?.metrics.headcount ?? null,
       breakdown: null,
@@ -851,10 +852,14 @@ export const rollupHr = (
       percent: totalVnd > 0 ? round1((item.amountVnd / totalVnd) * 100) : 0,
     }));
 
+    const averageSalaryVnd =
+      salaryFlow.total !== null ? Math.round(salaryFlow.total / curMonths.length) : null;
+
     const costStatus: BlockDataStatus = completeMonths === curMonths.length ? "actual" : "partial";
     personnelCost = {
       dataStatus: costStatus,
       totalVnd,
+      averageSalaryVnd,
       enteredMonths,
       headcount: headcountCur.record?.metrics.headcount ?? null,
       breakdown,

@@ -3442,7 +3442,7 @@
         "levelExecutive": "Executive board",
         "levelManager": "Managers",
         "levelStaff": "Staff",
-        "baseSalary": "Base salary",
+        "baseSalary": "Average salary",
         "bonusAllowance": "Bonus & allowance",
         "insuranceWelfare": "Insurance & welfare",
         "trainingRecruiting": "Training & recruiting"
@@ -3633,29 +3633,29 @@
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
-              "HR Overview (Existing / Hires / Leavers)",
+              "Workforce (Existing / Hires / Leavers)",
               "System Settings → Data entry → HR → Reference headcount, Hires, Leavers",
               "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0"
             ],
             [
-              "Average personnel cost (HR Overview footer)",
+              "Average personnel cost (Workforce footer)",
               "System Settings → Data entry → HR → Monthly personnel cost (4 fields)",
               "= sum ÷ headcount. Falls back to the Personnel group of Company expenses"
             ],
             [
-              "Department Structure",
+              "Departments",
               "System Settings → Organization & Org Chart → Org chart → Quick edit headcount",
               "Falls back to HRM departments"
             ],
             [
-              "Level Structure",
+              "Levels",
               "System Settings → Data entry → HR → Executive board, Manager, Staff",
               "Latest month with data in the period"
             ],
             [
-              "Tenure Structure",
+              "Tenure",
               "System Settings → Data entry → HR → 4 tenure fields",
-              "Empty if headcount is entered but tenure is not"
+              "The chart shows only 2 buckets: > 6 months (6 – < 12 months) and > 1 year; buckets under 6 months are not drawn. If headcount is entered but tenure is not, the card is empty"
             ],
             [
               "Org Chart",
@@ -3870,14 +3870,11 @@
               "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
               "Not shown on any BOD screen yet"
             ],
-            ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → HR Overview"],
-            [
-              "Data entry → HR → 4 tenure fields / 3 level fields",
-              "1 → HR → Tenure Structure / Level Structure"
-            ],
+            ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → Workforce"],
+            ["Data entry → HR → 4 tenure fields / 3 level fields", "1 → HR → Tenure / Levels"],
             [
               "Data entry → HR → Monthly personnel cost",
-              "1 → HR → HR Overview (Average personnel cost)"
+              "1 → HR → Workforce (Average personnel cost)"
             ],
             [
               "Data entry → SaaS → SaaS subscriptions",
@@ -3904,7 +3901,7 @@
               "Company expenses (category grid)",
               "1 → Executive → Cost Structure; it is the Cost in P&L Overview and the Revenue And Cost chart"
             ],
-            ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"],
+            ["Organization & Org Chart → Headcount", "1 → HR → Departments, Org Chart"],
             ["Lead → Status", "6 → Overview → Lead Structure"],
             ["Customer → Status (Active / Inactive)", "6 → Overview → Customer Structure"]
           ]
@@ -3970,14 +3967,14 @@
             ["Hires / Leavers in the month", "3 / 1"],
             ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
             ["Executive board · Manager · Staff", "3 · 7 · 36"],
-            ["Base salary", "667,000,000"],
+            ["Average salary", "667,000,000"],
             ["Bonus & allowances", "110,400,000"],
             ["Social insurance & welfare", "143,405,000"],
             ["Training & recruiting", "18,500,000"]
           ]
         },
         "notes": [
-          "Shown in Module 1 → HR (month 11/2026): HR Overview (Existing 43, Hires 3, Leavers 1), Tenure Structure, Level Structure.",
+          "Shown in Module 1 → HR (month 11/2026): Workforce (Existing 43, Hires 3, Leavers 1), Tenure, Levels.",
           "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
           "Average personnel cost = 939,305,000 ÷ 46 ≈ 20.4 million per person per month."
         ]
