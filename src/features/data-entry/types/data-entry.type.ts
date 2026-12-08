@@ -251,18 +251,37 @@ export interface HrMonthUpsertPayload extends HrMonthData {
 
 export type SaasPlanTier = "STARTER" | "PRO" | "ENTERPRISE";
 export type SaasSubscriptionStatus = "ACTIVE" | "CANCELED";
+export type SaasBillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
 export type ProductCostType = "INFRASTRUCTURE" | "SUPPORT" | "RND" | "OTHER";
+
+export interface SaasSubscriptionProductShare {
+  productId: number;
+  productCode: string;
+  productName: string;
+  revenueSharePercent: number | null;
+}
 
 export interface SaasSubscriptionRecord extends DataEntryAuditMeta {
   id: number;
+  partnerId: number | null;
+  partnerCode: string | null;
+  partnerName: string | null;
   productId: number | null;
+  productCode: string | null;
   productName: string;
   customerName: string;
   saasCategoryId: number | null;
   saasCategoryCode: string | null;
   saasCategoryName: string | null;
+  saasCategoryPrice: number | null;
+  saasCategoryBillingCycle: SaasBillingCycle | null;
+  isCombo: boolean;
+  products: SaasSubscriptionProductShare[];
+  /** Legacy — chỉ đọc; write dùng saasCategoryId. */
   planTier: SaasPlanTier | null;
+  listPrice: number | null;
   mrr: number | null;
+  currency: string;
   startDate: string;
   endDate: string | null;
   status: SaasSubscriptionStatus;
@@ -271,10 +290,9 @@ export interface SaasSubscriptionRecord extends DataEntryAuditMeta {
 }
 
 export interface SaasSubscriptionUpsertPayload {
-  productId: number | null;
-  productName: string;
-  customerName: string;
+  partnerId: number;
   saasCategoryId: number | null;
+  productId: number | null;
   mrr: number | null;
   startDate: string;
   endDate: string | null;

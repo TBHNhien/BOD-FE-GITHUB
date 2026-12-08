@@ -372,13 +372,14 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
 /* ── 6. SaaS — Thuê bao & Chi phí sản phẩm ── */
 
 export const SAAS_CATEGORY_NONE = "__none__";
+export const SAAS_PRODUCT_NONE = "__none__";
+export const SAAS_PARTNER_NONE = "__none__";
 
 export const saasSubscriptionRowSchema = z
   .object({
-    productId: z.string(),
-    productName: z.string().trim().min(1, "Vui lòng chọn hoặc nhập sản phẩm."),
-    customerName: z.string().trim().min(1, "Vui lòng nhập tên khách hàng."),
+    partnerId: z.string(),
     saasCategoryId: z.string(),
+    productId: z.string(),
     mrr: optionalMoneyString,
     startDate: z
       .string()
@@ -396,6 +397,29 @@ export const saasSubscriptionRowSchema = z
     notes: optionalNotesString,
   })
   .superRefine((v, ctx) => {
+    if (!v.partnerId || v.partnerId === SAAS_PARTNER_NONE) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["partnerId"],
+        message: "Vui lòng chọn khách hàng.",
+      });
+    }
+
+    const hasCategory = Boolean(v.saasCategoryId && v.saasCategoryId !== SAAS_CATEGORY_NONE);
+    const hasProduct = Boolean(v.productId && v.productId !== SAAS_PRODUCT_NONE);
+    if (!hasCategory && !hasProduct) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["saasCategoryId"],
+        message: "Chọn gói SaaS hoặc sản phẩm (thuê bao custom).",
+      });
+      ctx.addIssue({
+        code: "custom",
+        path: ["productId"],
+        message: "Chọn gói SaaS hoặc sản phẩm (thuê bao custom).",
+      });
+    }
+
     if (v.endDate && v.startDate && v.endDate < v.startDate) {
       ctx.addIssue({
         code: "custom",
@@ -413,10 +437,9 @@ export const toSaasSubscriptionFormValues = (
 ): SaasSubscriptionFormValues =>
   record
     ? {
-        productId: record.productId ? String(record.productId) : "",
-        productName: record.productName,
-        customerName: record.customerName,
+        partnerId: record.partnerId ? String(record.partnerId) : SAAS_PARTNER_NONE,
         saasCategoryId: record.saasCategoryId ? String(record.saasCategoryId) : SAAS_CATEGORY_NONE,
+        productId: record.productId ? String(record.productId) : SAAS_PRODUCT_NONE,
         mrr: nullableNumberToCanonical(record.mrr),
         startDate: record.startDate,
         endDate: record.endDate ?? "",
@@ -425,10 +448,9 @@ export const toSaasSubscriptionFormValues = (
         notes: record.notes ?? "",
       }
     : {
-        productId: "",
-        productName: "",
-        customerName: "",
+        partnerId: SAAS_PARTNER_NONE,
         saasCategoryId: SAAS_CATEGORY_NONE,
+        productId: SAAS_PRODUCT_NONE,
         mrr: "",
         startDate: defaultStartDate,
         endDate: "",
@@ -440,13 +462,13 @@ export const toSaasSubscriptionFormValues = (
 export const toSaasSubscriptionPayload = (
   values: SaasSubscriptionFormValues,
 ): SaasSubscriptionUpsertPayload => ({
-  productId: values.productId ? Number(values.productId) : null,
-  productName: values.productName.trim(),
-  customerName: values.customerName.trim(),
+  partnerId: Number(values.partnerId),
   saasCategoryId:
     values.saasCategoryId && values.saasCategoryId !== SAAS_CATEGORY_NONE
       ? Number(values.saasCategoryId)
       : null,
+  productId:
+    values.productId && values.productId !== SAAS_PRODUCT_NONE ? Number(values.productId) : null,
   mrr: canonicalToNullableNumber(values.mrr),
   startDate: values.startDate,
   endDate: values.endDate.trim() || null,

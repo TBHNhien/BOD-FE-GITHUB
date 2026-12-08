@@ -1805,34 +1805,52 @@
     }
   },
   "saasCategories": {
-    "subtitle": "Phân loại thẻ cho thuê bao SaaS. Mã do hệ thống tạo và không đổi.",
-    "createButton": "Thêm danh mục",
-    "createTitle": "Thêm Danh Mục Thẻ",
-    "createDescription": "Danh mục đang bật sẽ xuất hiện khi nhập thuê bao.",
-    "editTitle": "Chỉnh Sửa Danh Mục Thẻ",
-    "searchPlaceholder": "Tìm theo mã hoặc tên danh mục...",
-    "createdSuccess": "Đã thêm danh mục thẻ SaaS.",
-    "updatedSuccess": "Đã cập nhật danh mục thẻ SaaS.",
-    "deletedSuccess": "Đã xoá danh mục thẻ SaaS.",
-    "activatedSuccess": "Đã kích hoạt lại danh mục.",
-    "deactivatedSuccess": "Đã ngừng sử dụng danh mục.",
-    "deleteTitle": "Xoá danh mục “{name}”?",
-    "deleteDescription": "Danh mục biến khỏi danh sách chọn mới. Thuê bao đã gắn vẫn giữ tên danh mục này.",
+    "subtitle": "Gói sản phẩm SaaS (giá, chu kỳ, sản phẩm). Mã do hệ thống tạo và không đổi.",
+    "createButton": "Thêm gói",
+    "createTitle": "Thêm Gói SaaS",
+    "createDescription": "Gói đang bật sẽ xuất hiện khi nhập thuê bao.",
+    "editTitle": "Chỉnh Sửa Gói SaaS",
+    "searchPlaceholder": "Tìm theo mã hoặc tên gói...",
+    "createdSuccess": "Đã thêm gói SaaS.",
+    "updatedSuccess": "Đã cập nhật gói SaaS.",
+    "deletedSuccess": "Đã xoá gói SaaS.",
+    "activatedSuccess": "Đã kích hoạt lại gói.",
+    "deactivatedSuccess": "Đã ngừng sử dụng gói.",
+    "deleteTitle": "Xoá gói “{name}”?",
+    "deleteDescription": "Gói biến khỏi danh sách chọn mới. Thuê bao đã gắn vẫn giữ tên gói này.",
     "sortLabel": "Thứ tự {order}",
+    "comboBadge": "Combo",
+    "productsCount": "{count} sản phẩm",
     "fields": {
-      "code": "Mã danh mục",
-      "name": "Tên danh mục",
+      "code": "Mã gói",
+      "name": "Tên gói",
       "description": "Mô tả",
+      "price": "Giá niêm yết",
+      "billingCycle": "Chu kỳ thanh toán",
+      "products": "Sản phẩm trong gói",
+      "revenueShare": "Phân bổ doanh thu (%)",
       "sortOrder": "Thứ tự",
       "isActive": "Đang sử dụng"
     },
     "placeholders": {
-      "name": "VD: Gói Doanh nghiệp",
-      "description": "Nhóm khách hàng hoặc cách dùng thẻ này.",
+      "name": "VD: Combo SME (HRM + CRM)",
+      "description": "Mô tả gói lẻ / combo / gói chung.",
+      "products": "Chọn 0, 1 hoặc nhiều sản phẩm...",
+      "revenueShare": "VD: 60",
       "sortOrder": "0"
     },
+    "billingCycle": {
+      "MONTHLY": "Tháng",
+      "QUARTERLY": "Quý",
+      "YEARLY": "Năm"
+    },
     "hints": {
-      "isActive": "Tắt để ngừng chọn cho thuê bao mới. Thuê bao cũ vẫn giữ danh mục này."
+      "isActive": "Tắt để ngừng chọn cho thuê bao mới. Thuê bao cũ vẫn giữ gói này.",
+      "products": "0 SP = gói chung · 1 SP = gói lẻ · ≥ 2 SP = gói combo.",
+      "productsNoAccess": "Không có quyền đọc danh mục sản phẩm — không gắn được SP vào gói.",
+      "combo": "Gói Combo — có thể nhập % phân bổ doanh thu (tổng 100%) hoặc để trống để chia đều.",
+      "revenueShare": "Để trống tất cả = chia đều. Nếu nhập một ô thì phải nhập đủ và tổng = 100.",
+      "monthlyEquivalent": "Tương đương ≈ {value}/tháng"
     },
     "status": {
       "active": "Đang sử dụng",
@@ -3413,7 +3431,8 @@
         "product": "Sản phẩm",
         "customerName": "Khách hàng",
         "planTier": "Gói dịch vụ",
-        "category": "Danh mục thẻ",
+        "category": "Gói SaaS",
+        "listPrice": "Giá niêm yết lúc ký",
         "mrr": "MRR / tháng",
         "startDate": "Ngày bắt đầu",
         "endDate": "Ngày kết thúc",
@@ -3426,9 +3445,17 @@
         "other": "Chi phí khác"
       },
       "placeholders": {
-        "product": "Chọn hoặc nhập tên sản phẩm...",
-        "customerName": "VD: Công ty CP Minh Phát",
+        "product": "Chọn sản phẩm...",
+        "customerName": "Chọn khách hàng CRM...",
         "notes": "Ghi chú hợp đồng thuê bao..."
+      },
+      "comboBadge": "Combo",
+      "partnerRetired": "{name} (Ngưng sử dụng)",
+      "productRetired": "{name} (Ngưng sử dụng)",
+      "hints": {
+        "partnerNoAccess": "Không có quyền đọc danh mục khách hàng CRM — không tạo được thuê bao.",
+        "mrrSuggested": "Gợi ý từ gói: {value}/tháng (có thể sửa nếu chiết khấu).",
+        "productRequired": "Vui lòng chọn sản phẩm (gói chung hoặc thuê bao custom)."
       },
       "kpi": {
         "activeMrr": "Tổng MRR hoạt động",

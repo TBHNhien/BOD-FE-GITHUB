@@ -1,6 +1,8 @@
 import { getRandomItem, randomInt } from "@/shared/utils/autofill.utils";
 import {
   SAAS_CATEGORY_NONE,
+  SAAS_PARTNER_NONE,
+  SAAS_PRODUCT_NONE,
   type AccountingFormValues,
   type FinanceFormValues,
   type HrFormValues,
@@ -24,15 +26,6 @@ const MILESTONE_TITLES = [
   "Đợt 3 — Go-live bàn giao",
   "Đợt 4 — Thanh toán bảo hành",
 ] as const;
-
-const SAMPLE_CUSTOMERS = [
-  "Công ty CP Nông sản Phương Nam",
-  "Tập đoàn Thực phẩm Ánh Dương",
-  "Công ty TNHH Chăn nuôi Bình Minh",
-  "HTX Nông nghiệp Công nghệ cao Đà Lạt",
-] as const;
-
-const SAMPLE_PRODUCTS = ["MebiFarm ERP", "MebiVet Cloud", "MebiTrace QR", "MebiPOS"] as const;
 
 /** 12 tháng tổng doanh thu mẫu (đồng): 3–8 tỷ. */
 export const buildRevenueTotalsAutofill = (): number[] =>
@@ -121,12 +114,15 @@ export const buildPaymentMilestoneAutofill = (
 
 export const buildSaasSubscriptionAutofill = (
   startDate: string,
-  firstProduct?: { id: number; name: string },
+  options?: {
+    partner?: { id: number };
+    product?: { id: number };
+    category?: { id: number };
+  },
 ): SaasSubscriptionFormValues => ({
-  productId: firstProduct ? String(firstProduct.id) : "",
-  productName: firstProduct ? firstProduct.name : getRandomItem(SAMPLE_PRODUCTS),
-  customerName: getRandomItem(SAMPLE_CUSTOMERS),
-  saasCategoryId: SAAS_CATEGORY_NONE,
+  partnerId: options?.partner ? String(options.partner.id) : SAAS_PARTNER_NONE,
+  saasCategoryId: options?.category ? String(options.category.id) : SAAS_CATEGORY_NONE,
+  productId: options?.product ? String(options.product.id) : SAAS_PRODUCT_NONE,
   mrr: String(randomInt(15, 85) * 1_000_000),
   startDate,
   endDate: "",
