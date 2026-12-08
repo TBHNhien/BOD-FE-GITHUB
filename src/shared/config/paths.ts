@@ -13,6 +13,12 @@ export const PATHS = {
     CREATE: "/projects/create",
     DETAIL: (id: string | number) => `/projects/${id}`,
   },
+  /** Quản lý dự án Chuyển Đổi Số Nhà Nước: cùng bản ghi Project, khách hàng chính là khách hàng CĐS. */
+  DX_PROJECTS: {
+    ROOT: "/digital-transformation-projects",
+    CREATE: "/digital-transformation-projects/create",
+    DETAIL: (id: string | number) => `/digital-transformation-projects/${id}`,
+  },
   PROJECT_BASE: {
     ROOT: "/project-base",
     PORTFOLIO: "/project-base/portfolio",
@@ -31,7 +37,9 @@ export const PATHS = {
   },
   GOV_DX: {
     ROOT: "/gov-dx",
-    DEFAULT_DETAIL: "/gov-dx/1",
+    PORTFOLIO: "/gov-dx",
+    // Không phải id số: trang chi tiết mở dự án đầu tiên của nhóm Chuyển đổi số (như `/project-base/pb-2026-014`).
+    DEFAULT_DETAIL: "/gov-dx/first",
     DETAIL: (id: string | number) => `/gov-dx/${id}`,
   },
   DOCUMENTS: {

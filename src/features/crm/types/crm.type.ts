@@ -426,6 +426,7 @@ export interface CrmCustomerPortfolioParams {
   year?: number;
   industryId?: number;
   ownerUserId?: number;
+  provinceId?: number;
   status?: string;
   /** `true` = chỉ khách hàng CRM (bắt buộc cho màn danh mục KH). */
   isCustomer?: boolean;

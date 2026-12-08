@@ -47,7 +47,7 @@ export const DxProvinceProjectsDrawer = ({
             >
               <div className="min-w-0 space-y-0.5">
                 <Link
-                  href={PATHS.PROJECTS.DETAIL(project.id)}
+                  href={PATHS.DX_PROJECTS.DETAIL(project.id)}
                   className="text-foreground text-sm font-semibold"
                 >
                   {project.name}

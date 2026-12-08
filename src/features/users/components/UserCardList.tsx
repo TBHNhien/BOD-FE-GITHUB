@@ -40,7 +40,6 @@ export const UserCardList = ({
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-primary font-mono text-xs font-semibold">{user.username}</div>
               <h3 className="text-foreground text-base leading-snug font-bold">{user.fullName}</h3>
               <p className="text-muted-foreground mt-0.5 text-xs">{user.email}</p>
               {Boolean(user.roleName) && (

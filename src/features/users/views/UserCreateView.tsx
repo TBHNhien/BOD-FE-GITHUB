@@ -61,10 +61,10 @@ export const UserCreateView = () => {
       const values = form.getValues();
       await queryClient.invalidateQueries({ queryKey: userKeys.all });
 
-      const listRes = await getUserList({ q: values.username, page: 1, pageSize: 10 });
+      const listRes = await getUserList({ q: values.email, page: 1, pageSize: 10 });
       const created = listRes.result
         ? listRes.data?.items.find(
-            (item) => item.username.toLowerCase() === values.username.trim().toLowerCase(),
+            (item) => item.email.toLowerCase() === values.email.trim().toLowerCase(),
           )
         : undefined;
 

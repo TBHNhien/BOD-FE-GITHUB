@@ -17,11 +17,11 @@ import {
   ViewModeToggle,
   type ListViewMode,
 } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { ProjectCardList } from "../components/ProjectCardList";
 import { ProjectFilterFields } from "../components/ProjectFilterFields";
 import { ProjectKanbanBoard } from "../components/ProjectKanbanBoard";
 import { ProjectStatusReasonDrawer } from "../components/ProjectStatusReasonDrawer";
+import { useProjectScope } from "../context/project-scope";
 import { useProjectListController } from "../hooks/useProjectListController";
 import type { ProjectListItem } from "../types/project.type";
 
@@ -29,6 +29,7 @@ export const ProjectListView = () => {
   const router = useRouter();
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
+  const { isDx, paths } = useProjectScope();
 
   const {
     params,
@@ -60,11 +61,11 @@ export const ProjectListView = () => {
     cancelPendingStatusChange,
   } = useProjectListController();
 
-  const openDetail = (project: ProjectListItem) => router.push(PATHS.PROJECTS.DETAIL(project.id));
+  const openDetail = (project: ProjectListItem) => router.push(paths.DETAIL(project.id));
 
   return (
     <SettingsSectionPage
-      subtitle={tProjects("subtitle")}
+      subtitle={isDx ? tProjects("dx.subtitle") : tProjects("subtitle")}
       actions={
         <>
           <Can policy="Project.Export">
@@ -79,7 +80,7 @@ export const ProjectListView = () => {
           <Can policy="Project.Create">
             <AppButton
               leftIcon={<Plus className="size-4" />}
-              onClick={() => router.push(PATHS.PROJECTS.CREATE)}
+              onClick={() => router.push(paths.CREATE)}
             >
               {tProjects("createButton")}
             </AppButton>
@@ -100,7 +101,7 @@ export const ProjectListView = () => {
             <Can policy="Project.Create">
               <AppButton
                 leftIcon={<Plus className="size-4" />}
-                onClick={() => router.push(PATHS.PROJECTS.CREATE)}
+                onClick={() => router.push(paths.CREATE)}
               >
                 {tProjects("createButton")}
               </AppButton>

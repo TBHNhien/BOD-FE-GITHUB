@@ -1,6 +1,7 @@
 export { ProjectListView } from "./views/ProjectListView";
 export { ProjectCreateView } from "./views/ProjectCreateView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
+export { ProjectScopeProvider, useProjectScope, type ProjectScope } from "./context/project-scope";
 export { projectQueries, projectKeys } from "./queries/project.queries";
 export { downloadDocumentFile } from "./services/project-dossier.service";
 export type {
@@ -21,6 +22,8 @@ export type {
   ProjectListItem,
   ProjectListQuery,
   ProjectLookups,
+  ProjectLookupsQuery,
+  ProjectScopeQuery,
   ProjectPartnerLink,
   PhaseContractValueCheck,
   ProjectPhase,

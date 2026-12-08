@@ -12,7 +12,6 @@ import {
 
 interface UserFormFieldsProps {
   mode: "create" | "edit";
-  username?: string;
   email?: string;
   roleOptions: SelectOption[];
   canPickRole: boolean;
@@ -22,7 +21,6 @@ interface UserFormFieldsProps {
 
 export const UserFormFields = ({
   mode,
-  username,
   email,
   roleOptions,
   canPickRole,
@@ -40,35 +38,19 @@ export const UserFormFields = ({
       >
         <div className="grid gap-4 md:grid-cols-2">
           {mode === "create" ? (
-            <>
-              <InputField
-                name="username"
-                label={t("fields.username")}
-                placeholder={t("placeholders.username")}
-                helperText={t("hints.username")}
-                autoComplete="off"
-              />
-              <InputField
-                name="email"
-                label={t("fields.email")}
-                placeholder={t("placeholders.email")}
-                type="email"
-                autoComplete="off"
-              />
-            </>
+            <InputField
+              name="email"
+              label={t("fields.email")}
+              placeholder={t("placeholders.email")}
+              type="email"
+              autoComplete="off"
+            />
           ) : (
-            <>
-              <div className="space-y-1.5">
-                <p className="text-foreground text-sm font-medium">{t("fields.username")}</p>
-                <p className="text-primary font-mono text-sm font-semibold">{username}</p>
-                <p className="text-muted-foreground text-xs">{t("hints.usernameReadOnly")}</p>
-              </div>
-              <div className="space-y-1.5">
-                <p className="text-foreground text-sm font-medium">{t("fields.email")}</p>
-                <p className="text-foreground text-sm">{email}</p>
-                <p className="text-muted-foreground text-xs">{t("hints.emailReadOnly")}</p>
-              </div>
-            </>
+            <div className="space-y-1.5">
+              <p className="text-foreground text-sm font-medium">{t("fields.email")}</p>
+              <p className="text-foreground text-sm">{email}</p>
+              <p className="text-muted-foreground text-xs">{t("hints.emailReadOnly")}</p>
+            </div>
           )}
 
           <InputField

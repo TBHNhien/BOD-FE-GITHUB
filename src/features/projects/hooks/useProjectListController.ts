@@ -15,6 +15,7 @@ import {
   PROJECT_LIFECYCLE_LIST,
   type ProjectLifecycleStatus,
 } from "../constants/project.constants";
+import { useProjectScope } from "../context/project-scope";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { deleteProject, updateProjectStatus } from "../services/project.service";
 import { useProjectUiStore } from "../stores/useProjectUiStore";
@@ -36,6 +37,7 @@ const EMPTY_DRAFT: ProjectFilterDraft = {
   status: "",
   scheduleStatus: "",
   industryId: "",
+  provinceId: "",
   managerUserId: "",
   from: "",
   to: "",
@@ -63,6 +65,7 @@ export const useProjectListController = () => {
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
+  const { isDigitalTransformation } = useProjectScope();
   const { params, setParams, activeFilterCount } = useProjectSearchParams();
   const isFilterDrawerOpen = useProjectUiStore((s) => s.isFilterDrawerOpen);
   const setFilterDrawerOpen = useProjectUiStore((s) => s.setFilterDrawerOpen);
@@ -74,10 +77,13 @@ export const useProjectListController = () => {
       scheduleStatus: isScheduleStatus(params.schedule) ? params.schedule : undefined,
       managerUserId: positiveId(params.manager),
       industryId: positiveId(params.industry),
+      // Mỗi mục chỉ đọc nhóm của mình; tỉnh chỉ có ở mục Chuyển đổi số.
+      isDigitalTransformation,
+      provinceId: isDigitalTransformation ? positiveId(params.province) : undefined,
       fromDate: params.from,
       toDate: params.to,
     }),
-    [params],
+    [isDigitalTransformation, params],
   );
 
   const sharedFilters = useMemo(
@@ -116,6 +122,7 @@ export const useProjectListController = () => {
       status: params.status,
       scheduleStatus: params.schedule,
       industryId: params.industry,
+      provinceId: params.province,
       managerUserId: params.manager,
       from: params.from ?? "",
       to: params.to ?? "",
@@ -130,6 +137,7 @@ export const useProjectListController = () => {
       status: draft.status,
       schedule: draft.scheduleStatus,
       industry: draft.industryId,
+      province: draft.provinceId,
       manager: draft.managerUserId,
       from: draft.from || null,
       to: draft.to || null,
@@ -145,6 +153,7 @@ export const useProjectListController = () => {
       status: "",
       schedule: "",
       industry: "",
+      province: "",
       manager: "",
       from: null,
       to: null,
@@ -158,6 +167,7 @@ export const useProjectListController = () => {
     draft.status ||
     draft.scheduleStatus ||
     draft.industryId ||
+    draft.provinceId ||
     draft.managerUserId ||
     draft.from ||
     draft.to ||

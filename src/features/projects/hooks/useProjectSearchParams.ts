@@ -15,6 +15,7 @@ export const projectSearchParsers = {
   status: parseAsString.withDefault(""),
   schedule: parseAsString.withDefault(""),
   industry: parseAsString.withDefault(""),
+  province: parseAsString.withDefault(""),
   manager: parseAsString.withDefault(""),
   from: parseAsUrlDate,
   to: parseAsUrlDate,
@@ -45,6 +46,7 @@ export const useProjectSearchParams = () => {
     if (rawParams.status) count += 1;
     if (rawParams.schedule) count += 1;
     if (rawParams.industry) count += 1;
+    if (rawParams.province) count += 1;
     if (rawParams.manager) count += 1;
     if (rawParams.from || rawParams.to) count += 1;
     if (hasRevenue(rawParams.minRevenue)) count += 1;

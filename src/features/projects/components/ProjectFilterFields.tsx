@@ -2,8 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { FilterInput, FilterSelect } from "@/shared/components";
 import { PROJECT_LIFECYCLE_LIST, PROJECT_SCHEDULE_LIST } from "../constants/project.constants";
+import { useProjectScope } from "../context/project-scope";
 import { projectQueries } from "../queries/project.queries";
 import type { ProjectFilterDraft } from "../types/project.type";
 
@@ -17,7 +19,10 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
   const tStatus = useTranslations("projects.status");
   const tSchedule = useTranslations("projects.schedule");
   const tCommon = useTranslations("common");
-  const lookups = useQuery(projectQueries.lookups());
+  const { isDx, isDigitalTransformation } = useProjectScope();
+  const lookups = useQuery(projectQueries.lookups({ isDigitalTransformation }));
+  // Tỉnh chỉ để lọc ở mục Chuyển đổi số (khách hàng CĐS có tỉnh).
+  const provinces = useQuery({ ...dxRevenueQueries.provinces(), enabled: isDx });
 
   const statusOptions = PROJECT_LIFECYCLE_LIST.map((status) => ({
     value: status,
@@ -30,6 +35,10 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
   const industryOptions = (lookups.data?.industries ?? []).map((industry) => ({
     value: String(industry.id),
     label: industry.name,
+  }));
+  const provinceOptions = (provinces.data ?? []).map((province) => ({
+    value: String(province.id),
+    label: province.name,
   }));
   const managerOptions = (lookups.data?.managers ?? []).map((manager) => ({
     value: String(manager.id),
@@ -54,14 +63,25 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
         placeholder={tFilters("schedule")}
         allLabel={tCommon("all")}
       />
-      <FilterSelect
-        label={tFilters("industry")}
-        value={values.industryId}
-        onChange={(industryId) => onChange({ ...values, industryId })}
-        options={industryOptions}
-        placeholder={tFilters("industry")}
-        allLabel={tCommon("all")}
-      />
+      {isDx ? (
+        <FilterSelect
+          label={tFilters("province")}
+          value={values.provinceId}
+          onChange={(provinceId) => onChange({ ...values, provinceId })}
+          options={provinceOptions}
+          placeholder={tFilters("province")}
+          allLabel={tCommon("all")}
+        />
+      ) : (
+        <FilterSelect
+          label={tFilters("industry")}
+          value={values.industryId}
+          onChange={(industryId) => onChange({ ...values, industryId })}
+          options={industryOptions}
+          placeholder={tFilters("industry")}
+          allLabel={tCommon("all")}
+        />
+      )}
       <FilterSelect
         label={tFilters("manager")}
         value={values.managerUserId}

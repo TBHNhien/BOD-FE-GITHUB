@@ -20,7 +20,7 @@ import {
 import { useTranslations } from "next-intl";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 import { ProgressBar, StatusBadge, TruncatedText, type StatusTone } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
+import { useProjectScope } from "@/features/projects";
 import { cn } from "@/shared/utils/cn";
 import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
 import { formatProjectMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
@@ -70,6 +70,7 @@ const formatDateRange = (
 export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFeaturedProject }) => {
   const tProjects = useTranslations("projects");
   const t = useTranslations("projectBase");
+  const { isDx, basePaths } = useProjectScope();
   const StatusIcon = LIFECYCLE_ICON[project.status];
   const ScheduleIcon = SCHEDULE_ICON[project.scheduleStatus];
   const delayed = project.scheduleStatus === "DELAYED";
@@ -95,7 +96,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
 
   return (
     <Link
-      href={PATHS.PROJECT_BASE.DETAIL(String(project.id))}
+      href={basePaths.DETAIL(project.id)}
       className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container block rounded-2xl border p-5 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
@@ -124,10 +125,13 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
               <CalendarDays aria-hidden className="size-3.5" />
               {formatDateRange(project.startDate, project.plannedEndDate, project.actualEndDate)}
             </span>
-            <span className="inline-flex min-w-0 items-center gap-1">
-              <Layers aria-hidden className="size-3.5 shrink-0" />
-              <TruncatedText text={industryLabel} lines={1} />
-            </span>
+            {/* Chuyển đổi số không có lĩnh vực. */}
+            {!isDx && (
+              <span className="inline-flex min-w-0 items-center gap-1">
+                <Layers aria-hidden className="size-3.5 shrink-0" />
+                <TruncatedText text={industryLabel} lines={1} />
+              </span>
+            )}
           </div>
         </div>
       </div>

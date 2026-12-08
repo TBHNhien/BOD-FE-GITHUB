@@ -238,6 +238,10 @@ export interface ProjectOverview {
     phone: string | null;
     address: string | null;
     industryId: number | null;
+    /** Khách hàng chuyển đổi số có tỉnh; Dự án thường có thể có hoặc không. */
+    isDigitalTransformation?: boolean;
+    provinceId?: number | null;
+    provinceName?: string | null;
   } | null;
   customerPortfolio: {
     projectCount: number;

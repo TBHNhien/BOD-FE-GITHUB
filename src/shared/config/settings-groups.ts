@@ -12,7 +12,7 @@ export type SettingsTabLabelKey =
   | "products"
   | "companyExpenses"
   | "dataEntry"
-  | "digitalTransformRevenue"
+  | "digitalTransformProjects"
   | "accountingDocuments"
   | "audits"
   | "userGuide";
@@ -60,6 +60,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "SaasCategory.ReadAll",
       },
       { href: PATHS.PROJECTS.ROOT, labelKey: "projects", policy: "Project.ReadAll" },
+      {
+        href: PATHS.DX_PROJECTS.ROOT,
+        labelKey: "digitalTransformProjects",
+        policy: "Project.ReadAll",
+      },
       { href: PATHS.PRODUCTS.ROOT, labelKey: "products", policy: "Product.ReadAll" },
       {
         href: PATHS.COMPANY_EXPENSES.ROOT,
@@ -80,12 +85,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "AccountingDocument.ReadAll",
       },
     ],
-  },
-  {
-    key: "workflow",
-    labelKey: "settingsWorkflow",
-    // shortcut: BE chưa có policy Workflow — tạm gate theo Role.ReadAll.
-    tabs: [{ href: PATHS.APPROVAL_WORKFLOWS.ROOT, labelKey: "workflows", policy: "Role.ReadAll" }],
   },
   {
     key: "audit",

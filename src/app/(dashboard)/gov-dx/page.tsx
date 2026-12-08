@@ -1,19 +1,20 @@
-import { Suspense } from "react";
-import { GovDxOverviewView } from "@/features/gov-dx";
+﻿import { Suspense } from "react";
+import { ProjectPortfolioView } from "@/features/project-base";
+import { ProjectScopeProvider } from "@/features/projects";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
+/** Tổng quan Chuyển Đổi Số Nhà Nước: cùng màn Tổng quan Dự án, đọc nhóm `isDigitalTransformation=true`. */
 export default function GovDxOverviewPage() {
-  const fallback = <PageLoading variant="cards" withHeader />;
+  const fallback = <PageLoading variant="dashboard" withHeader />;
 
   return (
-    <PolicyGuard
-      policies={[buildPolicy("DigitalTransformationRevenue", "Read")]}
-      loadingFallback={fallback}
-    >
+    <PolicyGuard policies={[buildPolicy("Project", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <GovDxOverviewView />
+        <ProjectScopeProvider scope="digitalTransformation">
+          <ProjectPortfolioView />
+        </ProjectScopeProvider>
       </Suspense>
     </PolicyGuard>
   );

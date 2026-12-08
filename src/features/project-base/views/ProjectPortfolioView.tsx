@@ -10,6 +10,7 @@ import {
   Coins,
   FolderKanban,
   Layers,
+  MapPin,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
@@ -20,7 +21,8 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { projectQueries } from "@/features/projects";
+import { dxRevenueQueries, fromOverviewPeriod } from "@/features/digital-transform-revenue";
+import { projectQueries, useProjectScope } from "@/features/projects";
 import {
   ComboChart,
   DashboardSkeleton,
@@ -33,7 +35,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
-import { formatDecimal } from "@/shared/utils/format.utils";
+import { usePermissions } from "@/shared/auth/use-permissions";
+import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioFinanceGroup } from "../components/PortfolioFinanceGroup";
@@ -49,10 +52,13 @@ import { toBillionOrNull } from "../utils/project-dashboard.utils";
 const filterParsers = {
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
   salesUserId: parseAsString.withDefault(""),
+  province: parseAsString.withDefault(""),
 };
 
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
+  const { isDx, isDigitalTransformation } = useProjectScope();
+  const { can } = usePermissions();
 
   const {
     params: periodParams,
@@ -80,13 +86,38 @@ export const ProjectPortfolioView = () => {
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
       featuredTab: params.featuredTab,
       featuredLimit: 12,
-      isDigitalTransformation: false,
+      isDigitalTransformation,
+      ...(isDx && params.province ? { provinceId: Number(params.province) } : {}),
       ...(params.salesUserId ? { salesUserId: Number(params.salesUserId) } : {}),
     }),
-    [periodParams.period, periodParams.year, activeMonth, params.featuredTab, params.salesUserId],
+    [
+      periodParams.period,
+      periodParams.year,
+      activeMonth,
+      params.featuredTab,
+      params.salesUserId,
+      params.province,
+      isDigitalTransformation,
+      isDx,
+    ],
   );
 
-  const lookups = useQuery(projectQueries.lookups());
+  // Cơ cấu doanh thu theo tỉnh: API Project chưa có số này nên vẫn đọc `/digital-transformation/summary`
+  // (cần `DigitalTransformationRevenue.Read`; thiếu quyền thì ẩn thẻ).
+  const provinceRevenue = useQuery({
+    ...dxRevenueQueries.summary(
+      fromOverviewPeriod({
+        period: periodParams.period,
+        year: periodParams.year,
+        month: periodParams.month,
+        quarter: periodParams.quarter,
+      }),
+    ),
+    enabled: isDx && can("DigitalTransformationRevenue.Read"),
+  });
+  const lookups = useQuery(projectQueries.lookups({ isDigitalTransformation }));
+  // Tỉnh/Thành chỉ có ở nhóm Chuyển đổi số (tỉnh của khách hàng chính).
+  const provinces = useQuery({ ...dxRevenueQueries.provinces(), enabled: isDx });
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
   const data = query.data;
@@ -205,6 +236,56 @@ export const ProjectPortfolioView = () => {
       : []),
   ];
 
+  // Chuyển đổi số: gộp dự án theo Tỉnh/Thành của khách hàng chính (BE không trả tỉnh ở từng dự án nổi bật
+  // nên tra qua lookups khách hàng theo `customerPartnerId`). Dự án chưa có tỉnh xếp cuối.
+  const provinceByCustomer = new Map(
+    (lookups.data?.customers ?? []).map((customer) => [customer.id, customer.provinceName ?? null]),
+  );
+  const featuredItems = data?.featuredProjects.items ?? [];
+  const featuredGroups = (() => {
+    if (!isDx) return [{ key: "all", province: null, items: featuredItems }];
+    const groups = new Map<string, typeof featuredItems>();
+    for (const project of featuredItems) {
+      const province =
+        (project.customerPartnerId !== null
+          ? provinceByCustomer.get(project.customerPartnerId)
+          : null) ?? "";
+      groups.set(province, [...(groups.get(province) ?? []), project]);
+    }
+    return [...groups.entries()]
+      .sort(([a], [b]) => (a === "" ? 1 : b === "" ? -1 : a.localeCompare(b, "vi")))
+      .map(([province, items]) => ({ key: province || "none", province, items }));
+  })();
+
+  const PROVINCE_TOP = 5;
+  const provinceList = provinceRevenue.data?.provinces ?? [];
+  const provinceRevenueRows = [
+    ...provinceList.slice(0, PROVINCE_TOP).map((province) => ({
+      label: province.provinceName,
+      value: province.revenue,
+      text: `${formatVndCurrency(province.revenue)} (${formatDecimal(province.percentage)}%)`,
+    })),
+    ...(provinceList.length > PROVINCE_TOP
+      ? [
+          {
+            label: t("portfolio.provinceRevenueCard.other"),
+            value: provinceList
+              .slice(PROVINCE_TOP)
+              .reduce((sum, province) => sum + province.revenue, 0),
+            color: "var(--muted-foreground)",
+            text: `${formatVndCurrency(
+              provinceList.slice(PROVINCE_TOP).reduce((sum, province) => sum + province.revenue, 0),
+            )} (${formatDecimal(
+              provinceList
+                .slice(PROVINCE_TOP)
+                .reduce((sum, province) => sum + province.percentage, 0),
+            )}%)`,
+          },
+        ]
+      : []),
+  ];
+  const showProvinceRevenue = isDx && provinceRevenueRows.some((row) => row.value > 0);
+
   const totalCenter = (
     <>
       <span className="text-foreground text-lg font-extrabold tabular-nums">
@@ -217,9 +298,22 @@ export const ProjectPortfolioView = () => {
   return (
     <Page
       titleIcon={FolderKanban}
-      title={t("portfolio.title")}
+      title={isDx ? t("portfolio.dxTitle") : t("portfolio.title")}
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
+          {isDx && (
+            <FilterSelect
+              value={params.province}
+              onChange={(province) => void setParams({ province })}
+              allLabel={t("allValue")}
+              placeholder={t("provinceFilter")}
+              options={(provinces.data ?? []).map((province) => ({
+                value: String(province.id),
+                label: province.name,
+              }))}
+              className="w-full sm:w-52"
+            />
+          )}
           <FilterSelect
             value={params.salesUserId}
             onChange={(salesUserId) => void setParams({ salesUserId })}
@@ -259,7 +353,7 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
-            {/* Đúng 3 biểu đồ tròn theo CEO 05/12: Tình Trạng · Lĩnh Vực · Khách Hàng (cùng tâm "Tổng dự án"). */}
+            {/* Đúng 3 biểu đồ tròn theo CEO 05/12: Tình Trạng · Lĩnh Vực · Khách Hàng (cùng tâm "Tổng dự án"). Chuyển đổi số bỏ Lĩnh Vực. */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <LegendDonutCard
                 title={t("portfolio.statusCard.title")}
@@ -269,48 +363,71 @@ export const ProjectPortfolioView = () => {
                 center={totalCenter}
               />
 
-              <SectionCard
-                className="h-full"
-                title={t("portfolio.sectorCard.title")}
-                titleIcon={ChartPie}
-              >
-                {data!.industryBreakdown.length === 0 ? (
-                  <p className="text-muted-foreground text-xs">{t("portfolio.sectorCard.empty")}</p>
-                ) : (
-                  <ul className="space-y-3" aria-label={t("portfolio.sectorCard.aria")}>
-                    {data!.industryBreakdown.map((item) => {
-                      const maxCount = Math.max(
-                        1,
-                        ...data!.industryBreakdown.map((row) => row.projectCount),
-                      );
-                      return (
-                        <li
-                          key={`${item.industryId ?? "none"}-${item.code}`}
-                          className="space-y-1.5"
-                        >
-                          <div className="flex items-baseline justify-between gap-3">
-                            <span className="text-foreground min-w-0 text-sm leading-snug font-semibold wrap-break-word">
-                              {item.name}
-                            </span>
-                            <span className="text-foreground shrink-0 text-sm font-bold tabular-nums">
-                              {item.projectCount} ({formatDecimal(item.percentage)}%)
-                            </span>
-                          </div>
-                          <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
-                            <div
-                              className="bg-chart-1 h-full rounded-full"
-                              style={{ width: `${(item.projectCount / maxCount) * 100}%` }}
-                            />
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </SectionCard>
+              {showProvinceRevenue && (
+                <LegendDonutCard
+                  title={t("portfolio.provinceRevenueCard.title")}
+                  titleIcon={MapPin}
+                  ariaLabel={t("portfolio.provinceRevenueCard.aria")}
+                  rows={provinceRevenueRows}
+                  center={
+                    <>
+                      <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
+                        {formatVndCurrency(provinceRevenue.data?.totalRevenue ?? 0)}
+                      </span>
+                      <span className="text-muted-foreground text-xs">
+                        {t("portfolio.provinceRevenueCard.center")}
+                      </span>
+                    </>
+                  }
+                />
+              )}
+
+              {!isDx && (
+                <SectionCard
+                  className="h-full"
+                  title={t("portfolio.sectorCard.title")}
+                  titleIcon={ChartPie}
+                >
+                  {data!.industryBreakdown.length === 0 ? (
+                    <p className="text-muted-foreground text-xs">
+                      {t("portfolio.sectorCard.empty")}
+                    </p>
+                  ) : (
+                    <ul className="space-y-3" aria-label={t("portfolio.sectorCard.aria")}>
+                      {data!.industryBreakdown.map((item) => {
+                        const maxCount = Math.max(
+                          1,
+                          ...data!.industryBreakdown.map((row) => row.projectCount),
+                        );
+                        return (
+                          <li
+                            key={`${item.industryId ?? "none"}-${item.code}`}
+                            className="space-y-1.5"
+                          >
+                            <div className="flex items-baseline justify-between gap-3">
+                              <span className="text-foreground min-w-0 text-sm leading-snug font-semibold wrap-break-word">
+                                {item.name}
+                              </span>
+                              <span className="text-foreground shrink-0 text-sm font-bold tabular-nums">
+                                {item.projectCount} ({formatDecimal(item.percentage)}%)
+                              </span>
+                            </div>
+                            <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
+                              <div
+                                className="bg-chart-1 h-full rounded-full"
+                                style={{ width: `${(item.projectCount / maxCount) * 100}%` }}
+                              />
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </SectionCard>
+              )}
 
               <LegendDonutCard
-                className="md:col-span-2 xl:col-span-1"
+                className={isDx && showProvinceRevenue ? undefined : "md:col-span-2 xl:col-span-1"}
                 title={t("portfolio.customerCard.title")}
                 titleIcon={Building2}
                 ariaLabel={t("portfolio.customerCard.title")}
@@ -433,9 +550,28 @@ export const ProjectPortfolioView = () => {
                   {t("portfolio.list.empty")}
                 </p>
               ) : (
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                  {data!.featuredProjects.items.map((project) => (
-                    <PortfolioProjectCard key={project.id} project={project} />
+                <div
+                  className={
+                    isDx ? "grid grid-cols-1 items-start gap-5 lg:grid-cols-2" : "space-y-5"
+                  }
+                >
+                  {featuredGroups.map((group) => (
+                    <section key={group.key} className="space-y-3">
+                      {isDx && (
+                        <h4 className="text-foreground flex items-center gap-1.5 text-sm font-bold">
+                          <MapPin aria-hidden className="text-primary size-4" />
+                          {t("portfolio.list.provinceGroup", {
+                            province: group.province || t("portfolio.list.noProvince"),
+                            count: group.items.length,
+                          })}
+                        </h4>
+                      )}
+                      <div className={isDx ? "space-y-4" : "grid grid-cols-1 gap-4 lg:grid-cols-2"}>
+                        {group.items.map((project) => (
+                          <PortfolioProjectCard key={project.id} project={project} />
+                        ))}
+                      </div>
+                    </section>
                   ))}
                 </div>
               )}

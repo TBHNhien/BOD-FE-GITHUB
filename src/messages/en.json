@@ -141,7 +141,8 @@
     "opportunities": "Opty",
     "workflows": "Request workflows",
     "userGuide": "User guide",
-    "accountingDocuments": "Accounting documents"
+    "accountingDocuments": "Accounting documents",
+    "digitalTransformProjects": "Digital transformation"
   },
   "settings": {
     "title": "System Settings",
@@ -541,7 +542,8 @@
       "actualEndDate": "Actual end date",
       "lifecycleStatus": "Project status",
       "statusChangeReason": "Status change reason",
-      "customer": "Primary customer"
+      "customer": "Primary customer",
+      "dxCustomer": "Digital transformation customer"
     },
     "status": {
       "on_track": "On track",
@@ -571,7 +573,8 @@
       "minRevenue": "Revenue from",
       "maxRevenue": "Revenue to",
       "startFrom": "Start from",
-      "startTo": "Start to"
+      "startTo": "Start to",
+      "province": "Province"
     },
     "architecture": {
       "modular_monolith": "Modular Monolith",
@@ -1047,6 +1050,11 @@
         "basisAddendumIdsEmpty": "No signed addendum yet.",
         "basisAddendumIdsHint": "Select the signed addenda this acceptance record is based on."
       }
+    },
+    "dx": {
+      "title": "Digital transformation",
+      "subtitle": "State digital transformation projects: the same form, contract, phases and finance as Project management. The primary customer must be a digital transformation customer.",
+      "customerRequired": "Choose a digital transformation customer for the project."
     }
   },
   "products": {
@@ -2393,12 +2401,21 @@
         "cost": "Cost",
         "profit": "Profit",
         "noCustomer": "No customer linked",
-        "noIndustry": "Unassigned"
+        "noIndustry": "Unassigned",
+        "provinceGroup": "{province} ({count, plural, one {# project} other {# projects}})",
+        "noProvince": "No province"
       },
       "customerCard": {
         "title": "Customers",
         "others": "Other customers ({count})",
         "none": "No customer yet"
+      },
+      "dxTitle": "State Digital Transformation",
+      "provinceRevenueCard": {
+        "title": "Revenue Structure By Province",
+        "aria": "Revenue structure by province",
+        "center": "Total revenue",
+        "other": "Other provinces"
       }
     },
     "detail": {
@@ -2426,7 +2443,8 @@
         "segment": "Sector",
         "address": "Headquarters",
         "representative": "Representative",
-        "none": "This project has no customer yet. Link one in Project management → General info."
+        "none": "This project has no customer yet. Link one in Project management → General info.",
+        "province": "Province"
       },
       "relation": {
         "title": "Partnership With Mebisoft",
@@ -2557,8 +2575,10 @@
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Phase allocations do not add up to the contract value yet.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase.",
         "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Phases tab to review them and enter the net-of-VAT received amount."
-      }
-    }
+      },
+      "dxTitle": "Digital Transformation Detail"
+    },
+    "provinceFilter": "Province"
   },
   "companyExpenses": {
     "subtitle": "Enter company expenses by category and period — the source of “Cost structure” on the executive overview.",
@@ -3544,142 +3564,6 @@
     "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon."
   },
-  "govDx": {
-    "overviewTitle": "Government Digital Transformation",
-    "detailTitle": "Government Digital Transformation",
-    "backToOverview": "Overview",
-    "pickProvince": "Province",
-    "prev": "Previous province",
-    "next": "Next province",
-    "notFoundTitle": "Province not found",
-    "notFoundDescription": "This province has no figures in the selected period. Go back to the overview to pick another.",
-    "emptyProjectsTitle": "No projects yet",
-    "emptyProjectsDescription": "Projects appear after a digital-transformation customer is linked to a project.",
-    "projectMeta": "Progress {count}%",
-    "emptyTitle": "No revenue in this period",
-    "emptyDescription": "Change the month, quarter or year filter to see another period.",
-    "monthLabel": "Month {month}/{year}",
-    "sections": {
-      "overview": "Overview",
-      "structure": "Breakdown by province",
-      "pnl": "Financial performance",
-      "list": "Provinces",
-      "province": "Province revenue",
-      "province360": "Province",
-      "partner360": "Customer",
-      "projects": "Province projects"
-    },
-    "detail": {
-      "p360": {
-        "cardTitle": "Province profile",
-        "code": "Province code",
-        "name": "Province name",
-        "partner": "Customer",
-        "partnerCode": "Customer code",
-        "projectCount": "Projects",
-        "period": "Reporting period",
-        "cutoff": "Cutoff date",
-        "share": "Revenue share"
-      },
-      "partner": {
-        "title": "Customer · {name}",
-        "code": "Code",
-        "province": "Province",
-        "id": "System id"
-      },
-      "relation": {
-        "title": "Partnership",
-        "projects": "Projects",
-        "contract": "Contract value",
-        "revenue": "Recognized revenue",
-        "collected": "Collected"
-      },
-      "portfolio": {
-        "title": "Revenue by project",
-        "aria": "Revenue mix of province projects",
-        "center": "Revenue",
-        "empty": "No project revenue in this period."
-      },
-      "pnl": {
-        "title": "Province P&L"
-      },
-      "cash": {
-        "title": "Collections & cost",
-        "collected": "Collected",
-        "receivable": "Receivable",
-        "cost": "Actual cost",
-        "share": "Share"
-      }
-    },
-    "projectCard": {
-      "contract": "Contract",
-      "revenue": "Revenue",
-      "cost": "Cost",
-      "profit": "Gross profit",
-      "collected": "Collected {amount}",
-      "noPartner": "No customer"
-    },
-    "kpi": {
-      "totalRevenue": "Total revenue",
-      "provinceCount": "Provinces with revenue",
-      "leader": "Leading province",
-      "periodRevenue": "Revenue in period",
-      "share": "Share",
-      "contractValue": "Contract value",
-      "collected": "Collected",
-      "monthCount": "Months with data"
-    },
-    "financeCard": {
-      "title": "Financial overview",
-      "contract": "Contract value",
-      "revenue": "Recognized revenue",
-      "cost": "Total cost",
-      "grossProfit": "Gross profit"
-    },
-    "pnlCard": {
-      "title": "Revenue – Cost – Profit",
-      "aria": "Column chart of revenue, cost and profit by month",
-      "revenue": "Revenue",
-      "cost": "Cost",
-      "profit": "Profit",
-      "noData": "No monthly figures for the selected period."
-    },
-    "statusCard": {
-      "title": "Status",
-      "aria": "Project mix by status",
-      "center": "Total projects",
-      "completed": "Completed",
-      "inProgress": "In progress",
-      "delayed": "Delayed",
-      "other": "Other"
-    },
-    "customerCard": {
-      "title": "Customers",
-      "aria": "Project mix by customer",
-      "others": "Other ({count})",
-      "none": "No customer"
-    },
-    "charts": {
-      "donutTitle": "Revenue mix",
-      "donutCenter": "Revenue",
-      "other": "Other",
-      "rankTitle": "Revenue by province",
-      "rankSeries": "Revenue",
-      "monthlyTitle": "Revenue by month",
-      "monthlySeries": "Revenue"
-    },
-    "list": {
-      "coverage": "{count}/{expected} months",
-      "partial": "Missing months"
-    },
-    "aria": {
-      "donut": "Revenue mix by province",
-      "rank": "Province revenue ranking",
-      "list": "Province list",
-      "projects": "Province projects",
-      "months": "Entered months"
-    }
-  },
   "userGuide": {
     "sections": [
       {
@@ -3799,7 +3683,7 @@
             ],
             [
               "Digital Transformation By Province",
-              "Partners & Customers → turn on Digital transformation and pick a province, then Project management → create a project for that customer → Contract and Phases",
+              "Partners & Customers → turn on Digital transformation and pick a province, then System Settings → Catalogs → Digital transformation → create a project for that customer → Contract and Phases",
               "Open a slice to see that province's projects. The 12-month grid is gone."
             ],
             [
@@ -3813,7 +3697,7 @@
       {
         "key": "m2Projects",
         "title": "Module 2 · Projects",
-        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Catalogs → Project management.",
+        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Catalogs → Project management (regular customers) or Digital transformation (digital transformation customers). The primary customer decides the group.",
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
@@ -3905,9 +3789,9 @@
         "key": "m4GovDx",
         "title": "Module 4 · Government Digital Transformation",
         "items": [
-          "Total revenue, province count, leading province, mix and province list come from projects of digital-transformation customers.",
-          "Enter them in Partners & Customers: turn on Digital transformation and pick a province. Then create a project for that customer and enter the contract and phases.",
-          "Open a province to see its projects. Open a project to see the project record."
+          "Same layout as Module 2 · Projects, but only projects whose primary customer is a digital transformation customer; it differs from Projects only by having no Industry (replaced by Province).",
+          "Enter data in System Settings → Catalogs → Digital transformation: create projects, contracts, phases and finance as in Project management. Digital transformation customers (with a province) are created in Partners & Customers → Customer; a province can have many customers.",
+          "The overview filters by Province and Sales. Click a project to open the 360° Detail."
         ]
       },
       {

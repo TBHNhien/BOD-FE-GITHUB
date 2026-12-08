@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { deletePartner, partnerKeys } from "@/features/partners";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { Can } from "@/shared/auth/Can";
@@ -51,6 +52,7 @@ const PORTFOLIO_PARSERS = {
   year: parseAsInteger.withDefault(CURRENT_YEAR),
   industryId: parseAsInteger,
   ownerUserId: parseAsInteger,
+  provinceId: parseAsInteger,
   status: parseAsString.withDefault(""),
   page: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(10),
@@ -75,6 +77,7 @@ export const CrmCustomerListView = () => {
   const [draft, setDraft] = useState({
     industryId: params.industryId ? String(params.industryId) : "",
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
+    provinceId: params.provinceId ? String(params.provinceId) : "",
     status: params.status,
   });
 
@@ -82,6 +85,11 @@ export const CrmCustomerListView = () => {
     industries: filterOpen || Boolean(params.industryId),
     owners: filterOpen || Boolean(params.ownerUserId),
   });
+  const provincesQuery = useQuery({
+    ...dxRevenueQueries.provinces(),
+    enabled: filterOpen || Boolean(params.provinceId),
+  });
+  const provinces = provincesQuery.data ?? [];
 
   const portfolioQuery = useQuery(
     crmQueries.customerPortfolio({
@@ -89,6 +97,7 @@ export const CrmCustomerListView = () => {
       year: params.year,
       industryId: params.industryId ?? undefined,
       ownerUserId: params.ownerUserId ?? undefined,
+      provinceId: params.provinceId ?? undefined,
       status: params.status || undefined,
       isCustomer: true,
       page: params.page,
@@ -101,12 +110,16 @@ export const CrmCustomerListView = () => {
   const total = data?.customers.total ?? 0;
 
   const activeFilterCount =
-    (params.industryId ? 1 : 0) + (params.ownerUserId ? 1 : 0) + (params.status ? 1 : 0);
+    (params.industryId ? 1 : 0) +
+    (params.ownerUserId ? 1 : 0) +
+    (params.provinceId ? 1 : 0) +
+    (params.status ? 1 : 0);
 
   const openFilterDrawer = () => {
     setDraft({
       industryId: params.industryId ? String(params.industryId) : "",
       ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
+      provinceId: params.provinceId ? String(params.provinceId) : "",
       status: params.status,
     });
     setFilterOpen(true);
@@ -116,6 +129,7 @@ export const CrmCustomerListView = () => {
     void setParams({
       industryId: draft.industryId ? Number(draft.industryId) : null,
       ownerUserId: draft.ownerUserId ? Number(draft.ownerUserId) : null,
+      provinceId: draft.provinceId ? Number(draft.provinceId) : null,
       status: draft.status || null,
       page: 1,
     });
@@ -123,8 +137,14 @@ export const CrmCustomerListView = () => {
   };
 
   const resetFilter = () => {
-    setDraft({ industryId: "", ownerUserId: "", status: "" });
-    void setParams({ industryId: null, ownerUserId: null, status: null, page: 1 });
+    setDraft({ industryId: "", ownerUserId: "", provinceId: "", status: "" });
+    void setParams({
+      industryId: null,
+      ownerUserId: null,
+      provinceId: null,
+      status: null,
+      page: 1,
+    });
     setFilterOpen(false);
   };
 
@@ -370,7 +390,9 @@ export const CrmCustomerListView = () => {
         open={filterOpen}
         onOpenChange={setFilterOpen}
         title={t("customers.filterTitle")}
-        hasActiveDraft={Boolean(draft.status || draft.industryId || draft.ownerUserId)}
+        hasActiveDraft={Boolean(
+          draft.status || draft.industryId || draft.ownerUserId || draft.provinceId,
+        )}
         onApply={applyFilter}
         onClear={resetFilter}
       >
@@ -385,6 +407,15 @@ export const CrmCustomerListView = () => {
               { value: "INACTIVE", label: t("customers.statusOptions.INACTIVE") },
             ]}
           />
+          {provinces.length > 0 && (
+            <FilterSelect
+              label={t("customers.fields.province")}
+              value={draft.provinceId}
+              onChange={(val) => setDraft((prev) => ({ ...prev, provinceId: val }))}
+              allLabel={t("common.all")}
+              options={provinces.map((item) => ({ value: String(item.id), label: item.name }))}
+            />
+          )}
           {industries.length > 0 && (
             <FilterSelect
               label={t("leads.fields.industry")}

@@ -141,7 +141,8 @@
     "opportunities": "Opty",
     "workflows": "Quy trình xử lý hồ sơ",
     "userGuide": "Hướng dẫn sử dụng",
-    "accountingDocuments": "Hồ sơ kế toán"
+    "accountingDocuments": "Hồ sơ kế toán",
+    "digitalTransformProjects": "Chuyển đổi số"
   },
   "settings": {
     "title": "Cấu Hình Hệ Thống",
@@ -541,7 +542,8 @@
       "actualEndDate": "Ngày kết thúc thực tế",
       "lifecycleStatus": "Trạng thái dự án",
       "statusChangeReason": "Lý do điều chỉnh trạng thái",
-      "customer": "Khách hàng chính"
+      "customer": "Khách hàng chính",
+      "dxCustomer": "Khách hàng chuyển đổi số"
     },
     "status": {
       "on_track": "Đúng tiến độ",
@@ -571,7 +573,8 @@
       "minRevenue": "Doanh thu từ",
       "maxRevenue": "Doanh thu đến",
       "startFrom": "Từ ngày",
-      "startTo": "Đến ngày"
+      "startTo": "Đến ngày",
+      "province": "Tỉnh/Thành"
     },
     "architecture": {
       "modular_monolith": "Modular Monolith",
@@ -1047,6 +1050,11 @@
         "basisAddendumIdsEmpty": "Chưa có phụ lục nào đã ký.",
         "basisAddendumIdsHint": "Chọn các phụ lục đã ký làm căn cứ cho biên bản nghiệm thu."
       }
+    },
+    "dx": {
+      "title": "Chuyển đổi số",
+      "subtitle": "Dự án Chuyển Đổi Số Nhà Nước: cùng form, hợp đồng, giai đoạn và tài chính như Quản lý dự án. Khách hàng chính phải là khách hàng chuyển đổi số.",
+      "customerRequired": "Chọn khách hàng chuyển đổi số cho dự án."
     }
   },
   "products": {
@@ -2393,12 +2401,21 @@
         "cost": "Chi phí",
         "profit": "Lợi nhuận",
         "noCustomer": "Chưa gắn khách hàng",
-        "noIndustry": "Chưa phân loại"
+        "noIndustry": "Chưa phân loại",
+        "provinceGroup": "{province} ({count} dự án)",
+        "noProvince": "Chưa có tỉnh/thành"
       },
       "customerCard": {
         "title": "Khách Hàng",
         "others": "Khách hàng khác ({count})",
         "none": "Chưa có khách hàng"
+      },
+      "dxTitle": "Chuyển Đổi Số Nhà Nước",
+      "provinceRevenueCard": {
+        "title": "Cơ Cấu Doanh Thu Theo Tỉnh",
+        "aria": "Cơ cấu doanh thu theo tỉnh/thành",
+        "center": "Tổng doanh thu",
+        "other": "Tỉnh khác"
       }
     },
     "detail": {
@@ -2426,7 +2443,8 @@
         "segment": "Lĩnh vực",
         "address": "Trụ sở",
         "representative": "Đại diện",
-        "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung."
+        "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung.",
+        "province": "Tỉnh/Thành"
       },
       "relation": {
         "title": "Quan Hệ Hợp Tác Với Mebisoft",
@@ -2557,8 +2575,10 @@
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Tổng giá trị phân bổ các giai đoạn chưa khớp hoặc chưa đủ so với giá trị hợp đồng.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn.",
         "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Giai đoạn để rà soát và nhập Thực thu chưa VAT."
-      }
-    }
+      },
+      "dxTitle": "Chi Tiết Chuyển Đổi Số"
+    },
+    "provinceFilter": "Tỉnh/Thành"
   },
   "companyExpenses": {
     "subtitle": "Nhập chi phí doanh nghiệp theo nhóm và kỳ — nguồn của “Cơ cấu chi phí” ở Tổng quan điều hành.",
@@ -3544,142 +3564,6 @@
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
   },
-  "govDx": {
-    "overviewTitle": "Chuyển Đổi Số Nhà Nước",
-    "detailTitle": "Chuyển Đổi Số Nhà Nước",
-    "backToOverview": "Tổng Quan",
-    "pickProvince": "Tỉnh",
-    "prev": "Tỉnh trước",
-    "next": "Tỉnh sau",
-    "notFoundTitle": "Không thấy tỉnh này",
-    "notFoundDescription": "Tỉnh không có số trong kỳ này. Quay lại tổng quan để chọn tỉnh khác.",
-    "emptyTitle": "Chưa có doanh thu trong kỳ",
-    "emptyDescription": "Đổi tháng, quý hoặc năm trên bộ lọc để xem kỳ khác.",
-    "emptyProjectsTitle": "Chưa có dự án",
-    "emptyProjectsDescription": "Dự án của tỉnh này xuất hiện khi khách hàng chuyển đổi số đã được gắn vào một dự án.",
-    "projectMeta": "Tiến độ {count}%",
-    "monthLabel": "Tháng {month}/{year}",
-    "sections": {
-      "overview": "Tổng quan",
-      "structure": "Cơ cấu theo tỉnh",
-      "pnl": "Hiệu quả tài chính",
-      "list": "Danh sách tỉnh",
-      "province": "Doanh thu tỉnh",
-      "province360": "Tỉnh",
-      "partner360": "Khách hàng",
-      "projects": "Dự án của tỉnh"
-    },
-    "detail": {
-      "p360": {
-        "cardTitle": "Hồ sơ tỉnh",
-        "code": "Mã tỉnh",
-        "name": "Tên tỉnh",
-        "partner": "Khách hàng",
-        "partnerCode": "Mã khách hàng",
-        "projectCount": "Số dự án",
-        "period": "Kỳ báo cáo",
-        "cutoff": "Ngày chốt số",
-        "share": "Tỷ trọng doanh thu"
-      },
-      "partner": {
-        "title": "Khách hàng · {name}",
-        "code": "Mã",
-        "province": "Tỉnh",
-        "id": "Mã hệ thống"
-      },
-      "relation": {
-        "title": "Quan hệ hợp tác",
-        "projects": "Số dự án",
-        "contract": "Giá trị hợp đồng",
-        "revenue": "Doanh thu ghi nhận",
-        "collected": "Đã thu"
-      },
-      "portfolio": {
-        "title": "Doanh thu theo dự án",
-        "aria": "Cơ cấu doanh thu các dự án của tỉnh",
-        "center": "Doanh thu",
-        "empty": "Chưa có doanh thu dự án trong kỳ."
-      },
-      "pnl": {
-        "title": "Hiệu quả tài chính tỉnh"
-      },
-      "cash": {
-        "title": "Thu tiền & chi phí",
-        "collected": "Đã thu",
-        "receivable": "Còn phải thu",
-        "cost": "Chi phí thực tế",
-        "share": "Tỷ trọng"
-      }
-    },
-    "projectCard": {
-      "contract": "Hợp đồng",
-      "revenue": "Doanh thu",
-      "cost": "Chi phí",
-      "profit": "Lãi gộp",
-      "collected": "Đã thu {amount}",
-      "noPartner": "Chưa gắn khách"
-    },
-    "kpi": {
-      "totalRevenue": "Tổng doanh thu",
-      "provinceCount": "Số tỉnh có doanh thu",
-      "leader": "Tỉnh dẫn đầu",
-      "periodRevenue": "Doanh thu trong kỳ",
-      "share": "Tỷ trọng",
-      "contractValue": "Giá trị hợp đồng",
-      "collected": "Đã thu",
-      "monthCount": "Số tháng có số"
-    },
-    "financeCard": {
-      "title": "Tổng quan tài chính",
-      "contract": "Giá trị hợp đồng",
-      "revenue": "Doanh thu ghi nhận",
-      "cost": "Tổng chi phí",
-      "grossProfit": "Lãi gộp"
-    },
-    "pnlCard": {
-      "title": "Doanh thu – Chi phí – Lợi nhuận",
-      "aria": "Biểu đồ cột doanh thu, chi phí và lợi nhuận theo tháng",
-      "revenue": "Doanh thu",
-      "cost": "Chi phí",
-      "profit": "Lợi nhuận",
-      "noData": "Chưa có số liệu theo tháng trong kỳ đang chọn."
-    },
-    "statusCard": {
-      "title": "Tình trạng",
-      "aria": "Cơ cấu dự án theo tình trạng",
-      "center": "Tổng dự án",
-      "completed": "Hoàn thành",
-      "inProgress": "Đang triển khai",
-      "delayed": "Chậm tiến độ",
-      "other": "Khác"
-    },
-    "customerCard": {
-      "title": "Khách hàng",
-      "aria": "Cơ cấu dự án theo khách hàng",
-      "others": "Khác ({count})",
-      "none": "Chưa gắn khách"
-    },
-    "charts": {
-      "donutTitle": "Cơ cấu doanh thu",
-      "donutCenter": "Doanh thu",
-      "other": "Khác",
-      "rankTitle": "Doanh thu theo tỉnh",
-      "rankSeries": "Doanh thu",
-      "monthlyTitle": "Doanh thu theo tháng",
-      "monthlySeries": "Doanh thu"
-    },
-    "list": {
-      "coverage": "{count}/{expected} tháng",
-      "partial": "Thiếu tháng"
-    },
-    "aria": {
-      "donut": "Cơ cấu doanh thu theo tỉnh",
-      "rank": "Xếp hạng doanh thu theo tỉnh",
-      "list": "Danh sách tỉnh",
-      "projects": "Dự án của tỉnh",
-      "months": "Các tháng đã nhập"
-    }
-  },
   "userGuide": {
     "sections": [
       {
@@ -3799,7 +3683,7 @@
             ],
             [
               "Chuyển Đổi Số Theo Tỉnh/Thành",
-              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Quản lý dự án → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
+              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Cấu Hình Hệ Thống → Danh mục & từ điển → Chuyển đổi số → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
               "Bấm một lát để xem dự án của tỉnh. Không còn nhập 12 tháng."
             ],
             [
@@ -3813,7 +3697,7 @@
       {
         "key": "m2Projects",
         "title": "Phân Hệ 2 · Dự Án",
-        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
+        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án (khách hàng thường) hoặc Chuyển đổi số (khách hàng chuyển đổi số). Nhóm do khách hàng chính của dự án quyết định.",
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
@@ -3905,9 +3789,9 @@
         "key": "m4GovDx",
         "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước",
         "items": [
-          "Tổng doanh thu, số tỉnh, tỉnh dẫn đầu, cơ cấu và danh sách tỉnh lấy từ dự án của khách hàng chuyển đổi số.",
-          "Nhập ở Đối Tác & Khách Hàng: bật Chuyển đổi số, chọn tỉnh. Rồi tạo dự án cho khách đó và nhập hợp đồng, giai đoạn.",
-          "Bấm một tỉnh để xem dự án. Bấm một dự án để mở hồ sơ dự án."
+          "Cùng bố cục Phân hệ 2 · Dự Án, chỉ lấy các dự án có khách hàng chính là khách hàng chuyển đổi số; khác Dự Án ở chỗ không có Lĩnh vực (thay bằng Tỉnh/Thành).",
+          "Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chuyển đổi số: tạo dự án, hợp đồng, giai đoạn, tài chính như Quản lý dự án. Khách hàng chuyển đổi số (có tỉnh) tạo ở Đối Tác & Khách Hàng → Customer; một tỉnh có nhiều khách hàng.",
+          "Tổng quan lọc được theo Tỉnh/Thành và Sales. Bấm một dự án để mở Chi Tiết 360°."
         ]
       },
       {
