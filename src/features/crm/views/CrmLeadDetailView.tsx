@@ -220,11 +220,7 @@ export const CrmLeadDetailView = ({
                     lead.partnerId && lead.partnerName ? (
                       can("Partner.Read") ? (
                         <Link
-                          href={
-                            canManage
-                              ? PATHS.PARTNERS.DETAIL(lead.partnerId)
-                              : PATHS.CRM.PARTNER_DETAIL(lead.partnerId)
-                          }
+                          href={PATHS.CRM.PARTNER_DETAIL(lead.partnerId)}
                           className="text-primary hover:underline"
                         >
                           {lead.partnerName}

@@ -2,7 +2,7 @@
 
 import { Mail, Phone, User } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { RowActionsMenu, StatusBadge, TruncatedText } from "@/shared/components";
+import { StatusBadge, TruncatedText } from "@/shared/components";
 import {
   resolvePartnerStatusLabel,
   resolvePartnerStatusTone,
@@ -13,19 +13,10 @@ import { PartnerUsageSummary } from "./PartnerUsageSummary";
 
 interface PartnerCardListProps {
   items: PartnerListItem[];
-  canUpdate: boolean;
-  canDelete: boolean;
   onOpenDetail: (partner: PartnerListItem) => void;
-  onDelete: (partner: PartnerListItem) => void;
 }
 
-export const PartnerCardList = ({
-  items,
-  canUpdate,
-  canDelete,
-  onOpenDetail,
-  onDelete,
-}: PartnerCardListProps) => {
+export const PartnerCardList = ({ items, onOpenDetail }: PartnerCardListProps) => {
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");
   const tHints = useTranslations("partners.hints");
@@ -53,19 +44,12 @@ export const PartnerCardList = ({
                 {resolvePartnerTypeLabel(partner.partnerType, tTypes)}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
-              <StatusBadge
-                tone={resolvePartnerStatusTone(partner.status)}
-                className="whitespace-nowrap"
-              >
-                {resolvePartnerStatusLabel(partner.status, tStatus)}
-              </StatusBadge>
-              <RowActionsMenu
-                onEdit={() => onOpenDetail(partner)}
-                readOnly={!canUpdate}
-                onDelete={canDelete ? () => onDelete(partner) : undefined}
-              />
-            </div>
+            <StatusBadge
+              tone={resolvePartnerStatusTone(partner.status)}
+              className="shrink-0 whitespace-nowrap"
+            >
+              {resolvePartnerStatusLabel(partner.status, tStatus)}
+            </StatusBadge>
           </div>
 
           <PartnerUsageSummary partner={partner} className="mt-3 max-w-none" />

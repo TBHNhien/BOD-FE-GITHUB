@@ -13,7 +13,6 @@ import {
   MoneyField,
   SelectField,
   StatusBadge,
-  TextareaField,
 } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
@@ -269,27 +268,23 @@ export const ProjectPhaseInlineCard = ({
           </div>
 
           {/* 1. Cơ bản */}
-          <section className="space-y-3">
-            <h4 className="text-foreground text-xs font-semibold">{t("groups.basic")}</h4>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <div className="md:col-span-8">
-                <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
-              </div>
-              <div className="md:col-span-4">
-                <SelectField<PhaseFormValues>
-                  name="status"
-                  label={t("fields.status")}
-                  options={statusOptions}
-                  disabled={!canUpdate}
-                  required
-                />
-              </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            <div className="md:col-span-8">
+              <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
             </div>
-          </section>
+            <div className="md:col-span-4">
+              <SelectField<PhaseFormValues>
+                name="status"
+                label={t("fields.status")}
+                options={statusOptions}
+                disabled={!canUpdate}
+                required
+              />
+            </div>
+          </div>
 
           {/* 2. Giá trị */}
-          <section className="space-y-3">
-            <h4 className="text-foreground text-xs font-semibold">{t("groups.value")}</h4>
+          <div className="space-y-3">
             {canFinanceUpdate ? (
               <>
                 {legacy && (
@@ -355,11 +350,10 @@ export const ProjectPhaseInlineCard = ({
                 </div>
               </dl>
             )}
-          </section>
+          </div>
 
-          {/* 3. Ngày thực tế */}
-          <section className="space-y-3">
-            <h4 className="text-foreground text-xs font-semibold">{t("groups.dates")}</h4>
+          {/* 3. Ngày thực tế & Ghi chú */}
+          <div className="space-y-3">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <DatePickerField<PhaseFormValues>
                 name="actualStartDate"
@@ -375,8 +369,7 @@ export const ProjectPhaseInlineCard = ({
               />
             </div>
             <p className="text-muted-foreground text-xs">{t("datesHint")}</p>
-            <TextareaField<PhaseFormValues> name="notes" label={t("fields.notes")} rows={2} />
-          </section>
+          </div>
 
           {canUpdate && (
             <div className="border-border flex flex-wrap items-center justify-end gap-2 border-t pt-4">

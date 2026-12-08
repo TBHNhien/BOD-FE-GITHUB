@@ -15,7 +15,7 @@ export default async function CrmPartnerDetailPage({
   return (
     <PolicyGuard policies={[buildPolicy("Partner", "Read")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <PartnerDetailView id={id} mode="view" />
+        <PartnerDetailView id={id} />
       </Suspense>
     </PolicyGuard>
   );
