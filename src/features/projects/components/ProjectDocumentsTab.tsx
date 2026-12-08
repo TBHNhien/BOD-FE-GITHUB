@@ -18,7 +18,6 @@ import {
   InputField,
   SelectField,
   StatusBadge,
-  TextareaField,
   toast,
   useConfirm,
 } from "@/shared/components";
@@ -361,7 +360,6 @@ export const ProjectDocumentsTab = ({
                 ]}
               />
             )}
-            <TextareaField<DocumentFormValues> name="notes" label={t("fields.notes")} rows={3} />
           </form>
         </FormProvider>
       </FormDrawer>
