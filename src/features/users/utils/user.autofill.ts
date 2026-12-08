@@ -11,7 +11,6 @@ export const buildUserAutofillValues = (options: { roleId?: string }): UserCreat
   const suffix = uniqueSuffix().toLowerCase();
   const password = `BodTest@${suffix.slice(0, 4)}1`;
   return {
-    username: `bod_${suffix}`.slice(0, 64),
     email: randomEmail(),
     firstName: person.firstName,
     lastName: person.lastName,

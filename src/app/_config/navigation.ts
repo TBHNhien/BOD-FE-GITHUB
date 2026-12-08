@@ -160,18 +160,21 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.GOV_DX.ROOT,
     labelKey: "govDigitalTransform",
     iconName: "building",
-    policies: ["DigitalTransformationRevenue.Read"],
+    // Cùng quyền với phân hệ Dự án (FE_STATE_DIGITAL_TRANSFORMATION_API_CONTRACT): không còn policy riêng.
+    policies: ["Project.ReadAll", "Project.Read"],
     matchPrefixes: [PATHS.GOV_DX.ROOT],
     children: [
       {
         key: "govDxOverview",
         href: PATHS.GOV_DX.ROOT,
         labelKey: "subOverview",
+        policy: "Project.ReadAll",
       },
       {
         key: "govDxDetail",
         href: PATHS.GOV_DX.DEFAULT_DETAIL,
         labelKey: "subDetail",
+        policy: "Project.Read",
         matchPrefixes: [PATHS.GOV_DX.ROOT],
         excludeExact: [PATHS.GOV_DX.ROOT],
       },

@@ -214,11 +214,16 @@ const resourcesOf = (values: ProjectFormValues): ProjectResources => {
   return resources;
 };
 
-const profileFieldsOf = (values: ProjectFormValues) => ({
+/** `includeIndustries = false` (mục Chuyển đổi số ẩn ô lĩnh vực): bỏ field để BE giữ nguyên, không gửi `[]` làm xoá. */
+export interface ProjectWriteOptions {
+  includeIndustries?: boolean;
+}
+
+const profileFieldsOf = (values: ProjectFormValues, options: ProjectWriteOptions = {}) => ({
   name: values.name,
   description: emptyToNull(values.description),
   managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
-  industryIds: values.industryIds,
+  ...(options.includeIndustries === false ? {} : { industryIds: values.industryIds }),
   architectureType: values.architectureType.trim(),
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
@@ -257,9 +262,12 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   resources: toProjectResourcesForm(record.resources),
 });
 
-export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
+export const toProjectCreate = (
+  values: ProjectFormValues,
+  options?: ProjectWriteOptions,
+): ProjectCreatePayload => ({
   code: values.code.trim(),
-  ...profileFieldsOf(values),
+  ...profileFieldsOf(values, options),
   customerPartnerId:
     values.customerPartnerId === "none" || !values.customerPartnerId.trim()
       ? null
@@ -278,8 +286,9 @@ export const toProjectUpdate = (
   values: ProjectFormValues,
   _current: ProjectDetail,
   expectedProjectRevision: number,
+  options?: ProjectWriteOptions,
 ): ProjectUpdatePayload => ({
-  ...profileFieldsOf(values),
+  ...profileFieldsOf(values, options),
   code: values.code.trim(),
   expectedProjectRevision,
   customerPartnerId:

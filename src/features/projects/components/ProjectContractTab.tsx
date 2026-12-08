@@ -60,7 +60,7 @@ export const ProjectContractTab = ({
 
   const contractQuery = useQuery(projectQueries.contract(projectId));
   const lookupsQuery = useQuery({
-    ...projectQueries.lookups(),
+    ...projectQueries.lookups({}),
     enabled: can("Project.ReadAll") || canUpdate,
   });
   const canEdit = canUpdate;

@@ -9,9 +9,9 @@ import { FormProvider, useForm } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectFormFields } from "../components/ProjectFormFields";
+import { useProjectScope } from "../context/project-scope";
 import { projectKeys } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { createProject } from "../services/project.service";
@@ -30,6 +30,7 @@ export const ProjectCreateView = () => {
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
+  const { isDx, paths } = useProjectScope();
 
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectSchema),
@@ -38,17 +39,25 @@ export const ProjectCreateView = () => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => createProject(toProjectCreate(values)),
+    action: async (values) => {
+      // Mục Chuyển đổi số: Project phải gắn khách hàng CĐS ngay khi tạo (`customerPartnerId` là ID Partner).
+      if (isDx && values.customerPartnerId === "none") {
+        const message = tProjects("dx.customerRequired");
+        form.setError("customerPartnerId", { type: "manual", message });
+        return { result: false, statusCode: 400, message, data: null };
+      }
+      return createProject(toProjectCreate(values, { includeIndustries: !isDx }));
+    },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("createdSuccess"),
     onSuccess: async (created) => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
       if (created && can("Project.Read")) {
-        router.push(PATHS.PROJECTS.DETAIL(created.id));
+        router.push(paths.DETAIL(created.id));
         return;
       }
       if (canList) {
-        router.push(PATHS.PROJECTS.ROOT);
+        router.push(paths.ROOT);
         return;
       }
       form.reset(PROJECT_FORM_DEFAULTS);
@@ -59,7 +68,10 @@ export const ProjectCreateView = () => {
     <Page
       title={tProjects("createTitle")}
       breadcrumb={[
-        { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
+        {
+          label: isDx ? tProjects("dx.title") : tProjects("title"),
+          href: canList ? paths.ROOT : undefined,
+        },
         { label: tProjects("createTitle") },
       ]}
       actions={
@@ -77,7 +89,7 @@ export const ProjectCreateView = () => {
               type="button"
               variant="outline"
               leftIcon={<ArrowLeft className="size-4" />}
-              onClick={() => router.push(PATHS.PROJECTS.ROOT)}
+              onClick={() => router.push(paths.ROOT)}
             >
               {tCommon("back")}
             </AppButton>

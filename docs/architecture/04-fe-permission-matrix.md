@@ -32,7 +32,9 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 | Đổi tab nổi bật                      | `GET /api/projects/dashboard?featuredTab=…` | `Project.ReadAll` | —                                    |
 | Bấm thẻ → chi tiết CRUD              | `GET /api/projects/{id}`                    | `Project.Read`    | trang chi tiết báo thiếu quyền       |
 
-## Dự án — `/projects`
+## Dự án — `/projects` và Chuyển đổi số — `/digital-transformation-projects`
+
+Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy riêng cho Chuyển đổi số). Mục Dự án gửi `isDigitalTransformation=false`, mục Chuyển đổi số gửi `true` cho danh sách, đếm trạng thái, dashboard và lookups khách hàng; nhóm do cờ của khách hàng chính quyết định. Tab "Chuyển đổi số" trong Cấu Hình Hệ Thống gate theo `Project.ReadAll`.
 
 | Thao tác trên giao diện                           | API                                                                                                                        | Policy                                      | Khi thiếu quyền                                                                                                    |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -228,12 +230,13 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 ## Chuyển đổi số — đọc từ dự án, nhập qua khách hàng
 
-| Thao tác trên giao diện                                                | API (BFF → BE)                                                        | Policy                                      | Khi thiếu quyền  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------- | ---------------- |
-| Donut tỉnh trên `/overview/general`, `/gov-dx`, `/gov-dx/{provinceId}` | `GET /api/v1/digital-transformation/summary`                          | `DigitalTransformationRevenue.Read`         | ẩn menu và donut |
-| Danh sách dự án của tỉnh                                               | `projects[]` trong summary, hoặc `GET /api/v1/digital-transformation` | `DigitalTransformationRevenue.Read`         | —                |
-| Bật cờ chuyển đổi số + chọn tỉnh khi tạo/sửa khách                     | `POST` / `PUT /api/crm/customers`, `GET /provinces`                   | `CrmCustomer.Create` / `CrmCustomer.Update` | ẩn form          |
-| Danh mục dự án doanh nghiệp                                            | `GET /api/projects/dashboard?isDigitalTransformation=false`           | `Project.ReadAll`                           | ẩn menu          |
+| Thao tác trên giao diện                            | API (BFF → BE)                                                                      | Policy                                      | Khi thiếu quyền |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------- | --------------- |
+| Donut tỉnh trên `/overview/general`                | `GET /api/v1/digital-transformation/summary`                                        | `DigitalTransformationRevenue.Read`         | ẩn donut        |
+| Tổng quan `/gov-dx` (lọc tỉnh, Sales)              | `GET /api/projects/dashboard?isDigitalTransformation=true[&provinceId]`             | `Project.ReadAll`                           | ẩn menu         |
+| Chi tiết 360° `/gov-dx/{projectId}`                | `GET /api/projects/{id}/overview`, `GET /api/projects?isDigitalTransformation=true` | `Project.Read` / `Project.ReadAll`          | báo thiếu quyền |
+| Bật cờ chuyển đổi số + chọn tỉnh khi tạo/sửa khách | `POST` / `PUT /api/crm/customers`, `GET /provinces`                                 | `CrmCustomer.Create` / `CrmCustomer.Update` | ẩn form         |
+| Danh mục dự án doanh nghiệp                        | `GET /api/projects/dashboard?isDigitalTransformation=false`                         | `Project.ReadAll`                           | ẩn menu         |
 
 Số chuyển đổi số không còn nhập theo tháng. Tạo khách hàng gắn tỉnh, rồi tạo dự án và ghi hợp đồng / giai đoạn như dự án thường.
 

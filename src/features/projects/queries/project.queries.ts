@@ -40,6 +40,7 @@ import type {
   ProjectCountQuery,
   ProjectKanbanFilters,
   ProjectListQuery,
+  ProjectLookupsQuery,
 } from "../types/project.type";
 
 export const HISTORY_PAGE_SIZE = 10;
@@ -53,7 +54,7 @@ export const projectKeys = {
   kanbanColumns: () => [...projectKeys.all, "kanban"] as const,
   kanbanColumn: (status: ProjectLifecycleStatus, filters: ProjectKanbanFilters) =>
     [...projectKeys.kanbanColumns(), status, filters] as const,
-  lookups: () => [...projectKeys.all, "lookups"] as const,
+  lookups: (params: ProjectLookupsQuery = {}) => [...projectKeys.all, "lookups", params] as const,
   details: () => [...projectKeys.all, "detail"] as const,
   detail: (id: string) => [...projectKeys.details(), id] as const,
   contract: (id: string) => [...projectKeys.detail(id), "contract"] as const,
@@ -149,10 +150,10 @@ export const projectQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getProjectStatusCounts(params, { signal })),
     }),
-  lookups: () =>
+  lookups: (params: ProjectLookupsQuery = {}) =>
     queryOptions({
-      queryKey: projectKeys.lookups(),
-      queryFn: async ({ signal }) => unwrapApiResult(await getProjectLookups({ signal })),
+      queryKey: projectKeys.lookups(params),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProjectLookups(params, { signal })),
       staleTime: 60_000,
       // Form tạo/sửa cần danh mục khách mới nhất sau khi tạo CRM customer.
       refetchOnMount: "always",

@@ -134,7 +134,8 @@ export interface ProjectProfileWriteFields {
   name: string;
   description: string | null;
   managerUserId: number | null;
-  industryIds: number[];
+  /** Bỏ field = giữ nguyên lĩnh vực; `[]` là xoá. Mục Chuyển đổi số không hiện ô này nên không gửi. */
+  industryIds?: number[];
   architectureType: string;
   technologyStack: string;
   objective: string;
@@ -458,7 +459,14 @@ export type ProjectPhaseCreatePayload = ProjectPhaseWritePayload;
 
 export type ProjectPhaseUpdatePayload = ProjectPhaseWritePayload;
 
-export interface ProjectListQuery {
+/** Phạm vi nhóm Project: `false` = mục Dự án, `true` = Chuyển Đổi Số; bỏ field = cả hai nhóm. */
+export interface ProjectScopeQuery {
+  isDigitalTransformation?: boolean;
+  provinceId?: number;
+  customerPartnerId?: number;
+}
+
+export interface ProjectListQuery extends ProjectScopeQuery {
   q?: string;
   status?: ProjectLifecycleStatus;
   scheduleStatus?: ProjectScheduleStatus;
@@ -481,7 +489,7 @@ export interface MovingProject {
   to: ProjectLifecycleStatus;
 }
 
-export interface ProjectCountQuery {
+export interface ProjectCountQuery extends ProjectScopeQuery {
   q?: string;
   scheduleStatus?: ProjectScheduleStatus;
   managerUserId?: number;
@@ -507,6 +515,15 @@ export interface ProjectCustomerOption {
   id: number;
   code: string;
   name: string;
+  isDigitalTransformation?: boolean;
+  provinceId?: number | null;
+  provinceName?: string | null;
+}
+
+/** Query của `GET /api/projects/lookups`: chỉ lọc `customers`, các danh mục khác giữ nguyên. */
+export interface ProjectLookupsQuery {
+  isDigitalTransformation?: boolean;
+  provinceId?: number;
 }
 
 export interface ProjectLookups {
@@ -524,6 +541,7 @@ export interface ProjectFilterDraft {
   status: string;
   scheduleStatus: string;
   industryId: string;
+  provinceId: string;
   managerUserId: string;
   from: string;
   to: string;

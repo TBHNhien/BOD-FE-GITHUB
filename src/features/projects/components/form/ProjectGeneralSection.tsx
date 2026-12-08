@@ -17,6 +17,7 @@ import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { isClosedLifecycleStatus, PROJECT_LIFECYCLE_LIST } from "../../constants/project.constants";
+import { useProjectScope } from "../../context/project-scope";
 import { projectQueries } from "../../queries/project.queries";
 import type { ProjectFormValues } from "../../schemas/project.schema";
 import type { ProjectDetail } from "../../types/project.type";
@@ -29,7 +30,12 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
   const tHints = useTranslations("projects.hints");
   const { can } = usePermissions();
   // `/api/projects/lookups` cần Project.ReadAll; thiếu quyền thì dùng dữ liệu đã có trong chi tiết dự án.
-  const lookups = useQuery({ ...projectQueries.lookups(), enabled: can("Project.ReadAll") });
+  const { isDx, isDigitalTransformation } = useProjectScope();
+  // Mỗi mục chỉ đưa khách hàng của nhóm mình vào dropdown (bỏ cờ nhóm = cả hai nhóm).
+  const lookups = useQuery({
+    ...projectQueries.lookups({ isDigitalTransformation }),
+    enabled: can("Project.ReadAll"),
+  });
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
   const { formState, watch } = useFormContext<ProjectFormValues>();
   const isReadOnly = Boolean(formState.disabled);
@@ -59,9 +65,13 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       : []),
   ];
 
+  // Mỗi khách hàng CĐS là một option theo `id` (nhiều khách hàng có thể cùng tên, cùng tỉnh): hiện "Tên — Tỉnh/Thành".
   const catalogCustomers = (lookups.data?.customers ?? []).map((customer) => ({
     value: String(customer.id),
-    label: `${customer.code} — ${customer.name}`,
+    label:
+      isDx && customer.provinceName
+        ? `${customer.name} — ${customer.provinceName}`
+        : `${customer.code} — ${customer.name}`,
   }));
   const hasLinkedCustomer =
     project?.customerPartnerId != null &&
@@ -130,9 +140,10 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <SelectField<ProjectFormValues>
           name="customerPartnerId"
-          label={tFields("customer")}
+          label={isDx ? tFields("dxCustomer") : tFields("customer")}
           options={customerOptions}
           disabled={isReadOnly}
+          required={isDx}
         />
         <SelectField<ProjectFormValues>
           name="managerUserId"
@@ -154,43 +165,46 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
         emptyText={tHints("noSales")}
       />
 
-      <div className="space-y-2">
-        <MultiSelectField<ProjectFormValues>
-          name="industryIds"
-          label={tFields("industries")}
-          options={industryOptions}
-          loading={lookups.isLoading}
-          placeholder={tHints("industryPlaceholder")}
-          searchPlaceholder={tHints("industrySearch")}
-          helperText={industryHelper}
-          emptyText={industryHelper ?? tHints("noIndustries")}
-        />
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Can policy="Industry.Create" when={!isReadOnly}>
+      {/* Mục Chuyển đổi số không có ô lĩnh vực: BE xếp vào nhóm Chưa phân loại. */}
+      {!isDx && (
+        <div className="space-y-2">
+          <MultiSelectField<ProjectFormValues>
+            name="industryIds"
+            label={tFields("industries")}
+            options={industryOptions}
+            loading={lookups.isLoading}
+            placeholder={tHints("industryPlaceholder")}
+            searchPlaceholder={tHints("industrySearch")}
+            helperText={industryHelper}
+            emptyText={industryHelper ?? tHints("noIndustries")}
+          />
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Can policy="Industry.Create" when={!isReadOnly}>
+              <AppButton
+                type="button"
+                size="sm"
+                variant="outline"
+                leftIcon={<Plus className="size-3.5" />}
+                onClick={() => setIndustryDrawerOpen(true)}
+              >
+                {tHints("addIndustry")}
+              </AppButton>
+            </Can>
+          </div>
+          {lookups.isError && (
             <AppButton
               type="button"
               size="sm"
               variant="outline"
-              leftIcon={<Plus className="size-3.5" />}
-              onClick={() => setIndustryDrawerOpen(true)}
+              loading={lookups.isFetching}
+              leftIcon={<RotateCcw className="size-3.5" />}
+              onClick={() => void lookups.refetch()}
             >
-              {tHints("addIndustry")}
+              {tCommon("retry")}
             </AppButton>
-          </Can>
+          )}
         </div>
-        {lookups.isError && (
-          <AppButton
-            type="button"
-            size="sm"
-            variant="outline"
-            loading={lookups.isFetching}
-            leftIcon={<RotateCcw className="size-3.5" />}
-            onClick={() => void lookups.refetch()}
-          >
-            {tCommon("retry")}
-          </AppButton>
-        )}
-      </div>
+      )}
 
       <IndustryFormDrawer
         open={isIndustryDrawerOpen}

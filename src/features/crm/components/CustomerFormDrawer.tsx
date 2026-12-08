@@ -55,8 +55,8 @@ const customerFormSchema = z
           message: "Vui lòng chọn tỉnh/thành phố.",
         });
       }
-      return;
     }
+    // Tên do người dùng nhập (kể cả khách hàng CĐS): nhiều khách hàng CĐS có thể cùng một tỉnh.
     if (values.name.trim().length === 0) {
       ctx.addIssue({
         code: "custom",
@@ -127,7 +127,6 @@ export const CustomerFormDrawer = ({
     control: form.control,
     name: "isDigitalTransformation",
   });
-  const selectedProvinceId = useWatch({ control: form.control, name: "provinceId" });
 
   useEffect(() => {
     if (!open) return;
@@ -153,15 +152,6 @@ export const CustomerFormDrawer = ({
     form.reset(emptyValues());
   }, [customer, form, open]);
 
-  useEffect(() => {
-    if (!isDigitalTransformation) return;
-    const province = (provincesQuery.data ?? []).find(
-      (item) => String(item.id) === selectedProvinceId,
-    );
-    if (!province || form.getValues("name") === province.name) return;
-    form.setValue("name", province.name);
-  }, [form, isDigitalTransformation, provincesQuery.data, selectedProvinceId]);
-
   const invalidateCustomerCaches = () => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
@@ -183,9 +173,6 @@ export const CustomerFormDrawer = ({
       code: "code",
     },
     action: async (values) => {
-      const selectedProvince = (provincesQuery.data ?? []).find(
-        (province) => String(province.id) === values.provinceId,
-      );
       const code = values.code.trim();
       if (code.length === 0 || values.code.includes("\0")) {
         return {
@@ -207,9 +194,7 @@ export const CustomerFormDrawer = ({
       }
 
       const base = {
-        name: values.isDigitalTransformation
-          ? (selectedProvince?.name ?? values.name.trim())
-          : values.name.trim(),
+        name: values.name.trim(),
         code,
         isDigitalTransformation: values.isDigitalTransformation,
         provinceId: toOptionalNumber(values.provinceId),
@@ -328,12 +313,7 @@ export const CustomerFormDrawer = ({
               ]}
             />
           )}
-          <InputField
-            name="name"
-            label={t("customers.fields.name")}
-            required={!isDigitalTransformation}
-            disabled={isDigitalTransformation}
-          />
+          <InputField name="name" label={t("customers.fields.name")} required />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField name="taxCode" label={t("customers.fields.taxCode")} />
             <SelectField

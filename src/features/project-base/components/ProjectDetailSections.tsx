@@ -32,6 +32,7 @@ import {
   type ProjectCostCategory,
   type ProjectOverview,
   type ProjectResourceRole,
+  useProjectScope,
 } from "@/features/projects";
 import {
   AppButton,
@@ -319,6 +320,7 @@ export const CustomerSection = ({
   industryName: string | null;
 }) => {
   const t = useTranslations("projectBase.detail");
+  const { isDx } = useProjectScope();
   const c = overview.customer;
   const noData = t("noData");
 
@@ -341,7 +343,10 @@ export const CustomerSection = ({
   );
 
   const rows: { icon: LucideIcon; label: string; value: string }[] = [
-    { icon: Layers, label: t("customer.segment"), value: industryName ?? "—" },
+    // Chuyển đổi số không có lĩnh vực: thay bằng Tỉnh/Thành của khách hàng.
+    isDx
+      ? { icon: MapPin, label: t("customer.province"), value: c.provinceName ?? "—" }
+      : { icon: Layers, label: t("customer.segment"), value: industryName ?? "—" },
     { icon: MapPin, label: t("customer.address"), value: c.address ?? "—" },
     { icon: UserRound, label: t("customer.representative"), value: c.contactName ?? "—" },
     { icon: Phone, label: "", value: c.phone ?? "—" },

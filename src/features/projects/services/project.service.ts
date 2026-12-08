@@ -18,6 +18,7 @@ import type {
   ProjectListItem,
   ProjectListQuery,
   ProjectLookups,
+  ProjectLookupsQuery,
   ProjectPartnerLink,
   ProjectPartnerLinkWriteItem,
   PhaseContractValueCheck,
@@ -52,8 +53,8 @@ export const getProjects = (params: ProjectListQuery, options?: RequestOptions) 
 export const getProjectStatusCounts = (params: ProjectCountQuery, options?: RequestOptions) =>
   callApi<ProjectStatusCounts>(ApiRouters.PROJECTS.STATUS_COUNTS, params, "get", options);
 
-export const getProjectLookups = (options?: RequestOptions) =>
-  callApi<ProjectLookups>(ApiRouters.PROJECTS.LOOKUPS, undefined, "get", options);
+export const getProjectLookups = (params?: ProjectLookupsQuery, options?: RequestOptions) =>
+  callApi<ProjectLookups>(ApiRouters.PROJECTS.LOOKUPS, params, "get", options);
 
 export const getProjectById = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectDetail>(ApiRouters.PROJECTS.DETAIL(id), undefined, "get", options);

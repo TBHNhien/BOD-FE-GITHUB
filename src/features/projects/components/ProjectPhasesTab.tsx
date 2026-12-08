@@ -73,7 +73,7 @@ export const ProjectPhasesTab = ({
           <Layers className="text-primary size-5" />
           <h3 className="text-foreground text-base font-bold">{t("listTitle")}</h3>
         </div>
-        {canUpdate && !projectAccepted && !addingNew && (
+        {canUpdate && !addingNew && (
           <AppButton
             type="button"
             leftIcon={<Plus className="size-4" />}

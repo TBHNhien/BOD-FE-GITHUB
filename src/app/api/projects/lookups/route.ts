@@ -6,7 +6,7 @@ import { BackendApiPaths } from "@/shared/api/api-routes";
 export async function GET(request: NextRequest) {
   return forwardBackendJson<ProjectLookups>({
     request,
-    backendPath: BackendApiPaths.PROJECTS.LOOKUPS,
+    backendPath: `${BackendApiPaths.PROJECTS.LOOKUPS}${request.nextUrl.search}`,
     method: "GET",
   });
 }

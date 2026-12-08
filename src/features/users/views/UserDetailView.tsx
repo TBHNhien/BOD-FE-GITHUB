@@ -174,7 +174,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       title={user.fullName}
-      subtitle={t("detailSubtitle", { username: user.username })}
+      subtitle={user.email}
       breadcrumb={[
         { label: t("title"), href: canList ? PATHS.USERS.ROOT : undefined },
         { label: user.fullName },
@@ -243,7 +243,6 @@ export const UserDetailView = ({ id }: { id: string }) => {
         >
           <UserFormFields
             mode="edit"
-            username={user.username}
             email={user.email}
             roleOptions={roleOptions}
             canPickRole={canReadRoles && !rolesQuery.isError}

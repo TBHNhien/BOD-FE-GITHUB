@@ -3,7 +3,6 @@ import { z } from "zod";
 import type { UserCreatePayload, UserDetail, UserUpdatePayload } from "../types/user.type";
 
 const NULL_CHAR = /\0/;
-const USERNAME_PATTERN = /^[A-Za-z0-9_]+$/;
 const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,32}$/;
 const VN_MOBILE_PATTERN = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 
@@ -35,13 +34,6 @@ const baseFields = {
 
 export const userCreateSchema = z
   .object({
-    username: z
-      .string()
-      .trim()
-      .min(1, "Vui lòng nhập tên đăng nhập.")
-      .max(64, "Tên đăng nhập tối đa 64 ký tự.")
-      .regex(USERNAME_PATTERN, "Chỉ gồm chữ ASCII, số hoặc dấu gạch dưới.")
-      .refine((value) => !NULL_CHAR.test(value), "Tên đăng nhập chứa ký tự không hợp lệ."),
     email: z
       .string()
       .trim()
@@ -70,7 +62,6 @@ export type UserCreateFormValues = z.infer<typeof userCreateSchema>;
 export type UserUpdateFormValues = z.infer<typeof userUpdateSchema>;
 
 export const USER_CREATE_DEFAULTS: UserCreateFormValues = {
-  username: "",
   email: "",
   firstName: "",
   lastName: "",
@@ -90,7 +81,6 @@ export const USER_UPDATE_DEFAULTS: UserUpdateFormValues = {
 };
 
 export const USER_CREATE_FIELD_MAP: Record<string, Path<UserCreateFormValues>> = {
-  Username: "username",
   Email: "email",
   FirstName: "firstName",
   LastName: "lastName",
@@ -121,7 +111,6 @@ export const toUserUpdateFormValues = (
 });
 
 export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePayload => ({
-  username: values.username.trim(),
   email: values.email.trim(),
   firstName: values.firstName.trim(),
   lastName: values.lastName.trim(),

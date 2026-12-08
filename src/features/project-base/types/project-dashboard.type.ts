@@ -17,13 +17,15 @@ export interface ProjectDashboardFilter {
   toDate?: string;
   industryId?: number;
   customerPartnerId?: number;
+  /** Lọc theo tỉnh của khách hàng chính (chỉ có ý nghĩa với nhóm Chuyển đổi số). */
+  provinceId?: number;
   managerUserId?: number;
   salesUserId?: number;
   /** Lọc một loại tiền; bỏ trống thì BE trả `MULTI` + `byCurrency` nếu có nhiều loại. */
   currency?: string;
   featuredTab?: ProjectDashboardFeaturedTab;
   featuredLimit?: number;
-  /** `false` tách dự án chuyển đổi số khỏi danh mục dự án doanh nghiệp. */
+  /** `false` = mục Dự án, `true` = Chuyển đổi số Nhà nước (nhóm do cờ của khách hàng chính quyết định). */
   isDigitalTransformation?: boolean;
 }
 

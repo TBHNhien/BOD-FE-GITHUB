@@ -22,6 +22,7 @@ import {
   projectQueries,
   type ProjectListItem,
   type ProjectOverviewQuery,
+  useProjectScope,
 } from "@/features/projects";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -33,7 +34,6 @@ import {
   OverviewGroup,
   Page,
 } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import {
   CustomerSection,
   Project360Section,
@@ -57,6 +57,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
   const t = useTranslations("projectBase.detail");
   const { can } = usePermissions();
+  const { isDx, isDigitalTransformation, basePaths } = useProjectScope();
 
   const {
     params: periodParams,
@@ -74,7 +75,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canReadOne = can("Project.Read");
 
   const listQuery = useQuery({
-    ...projectQueries.list({ page: 1, pageSize: 50 }),
+    ...projectQueries.list({ page: 1, pageSize: 50, isDigitalTransformation }),
     enabled: canReadAll,
   });
   const projects = listQuery.data?.items ?? EMPTY_PROJECTS;
@@ -96,8 +97,9 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   // Tên lĩnh vực của khách hàng: BE chỉ trả industryId → tra danh mục lookups (cần Project.ReadAll).
   const industryId = overview?.customer?.industryId ?? null;
   const lookupsQuery = useQuery({
-    ...projectQueries.lookups(),
-    enabled: canReadAll && industryId !== null,
+    ...projectQueries.lookups({ isDigitalTransformation }),
+    // Chuyển đổi số không có lĩnh vực nên không cần tra danh mục.
+    enabled: canReadAll && !isDx && industryId !== null,
   });
   const industryName =
     lookupsQuery.data?.industries.find((ind) => ind.id === industryId)?.name ?? null;
@@ -109,7 +111,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const activeIndex = switcherOptions.findIndex((opt) => opt.value === projectId);
   const goSibling = (offset: number) => {
     const target = switcherOptions[activeIndex + offset];
-    if (target) router.push(PATHS.PROJECT_BASE.DETAIL(target.value));
+    if (target) router.push(basePaths.DETAIL(target.value));
   };
 
   const waitingForList = !isNumericId && canReadAll && listQuery.isLoading;
@@ -119,9 +121,9 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       titleIcon={FolderKanban}
-      title={t("title")}
+      title={isDx ? t("dxTitle") : t("title")}
       breadcrumb={[
-        { label: t("backToPortfolio"), href: PATHS.PROJECT_BASE.PORTFOLIO },
+        { label: t("backToPortfolio"), href: basePaths.PORTFOLIO },
         { label: overview?.project.code ?? id },
       ]}
       actions={
@@ -133,7 +135,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 label={t("pick")}
                 value={projectId ?? ""}
                 options={switcherOptions}
-                onChange={(next) => router.push(PATHS.PROJECT_BASE.DETAIL(next))}
+                onChange={(next) => router.push(basePaths.DETAIL(next))}
               />
               <div className="inline-flex items-center gap-1.5">
                 <AppButton

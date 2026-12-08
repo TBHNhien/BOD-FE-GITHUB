@@ -20,12 +20,12 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
 import { ProjectFinancialDetailsSection } from "../components/ProjectFinancialDetailsSection";
 import { ProjectFormFields } from "../components/ProjectFormFields";
+import { useProjectScope } from "../context/project-scope";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
@@ -52,6 +52,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const tTabs = useTranslations("projects.tabs");
   const tCommon = useTranslations("common");
   const { can } = usePermissions();
+  const { isDx, paths } = useProjectScope();
 
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
@@ -106,7 +107,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         snapshot = fresh.data;
         revision = fresh.data.projectRevision ?? revision;
       }
-      return updateProject(id, toProjectUpdate(values, snapshot, revision));
+      return updateProject(
+        id,
+        toProjectUpdate(values, snapshot, revision, { includeIndustries: !isDx }),
+      );
     },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
@@ -145,7 +149,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     <Page
       title={query.data?.name ?? tProjects("title")}
       breadcrumb={[
-        { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
+        {
+          label: isDx ? tProjects("dx.title") : tProjects("title"),
+          href: canList ? paths.ROOT : undefined,
+        },
         { label: query.data?.code ?? id },
       ]}
       actions={
@@ -155,7 +162,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               type="button"
               variant="outline"
               leftIcon={<ArrowLeft className="size-4" />}
-              onClick={() => router.push(PATHS.PROJECTS.ROOT)}
+              onClick={() => router.push(paths.ROOT)}
             >
               {tCommon("back")}
             </AppButton>

@@ -15,6 +15,7 @@ const FILTER_KEYS = [
   "toDate",
   "industryId",
   "customerPartnerId",
+  "provinceId",
   "managerUserId",
   "salesUserId",
   "currency",

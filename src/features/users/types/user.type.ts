@@ -46,7 +46,7 @@ export interface UserDetail {
 }
 
 export interface UserCreatePayload {
-  username: string;
+  username?: string;
   email: string;
   firstName: string;
   lastName: string;
