@@ -2118,6 +2118,9 @@
     "statusLabel": "Status:",
     "groupFilter": "Product group",
     "allGroups": "All groups",
+    "ungrouped": "Ungrouped",
+    "other": "Other",
+    "noData": "No data yet",
     "tierFilter": "Customers",
     "tier": {
       "all": "All",

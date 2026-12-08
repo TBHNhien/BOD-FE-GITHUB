@@ -12,7 +12,6 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { productQueries, type ProductAnalyticsItem, type ProductRecord } from "@/features/products";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -31,32 +30,10 @@ import {
   SaasProduct360Section,
 } from "../components/SaasDetailSections";
 import { saasQueries } from "../queries/saas.queries";
-import type { SaasProductItem, SaasProductStatus } from "../saas.mock";
-
-const BILLION = 1_000_000_000;
-const DEFAULT_MOCK_ID = "crm-callcenter";
-const EMPTY_REAL_ITEMS: readonly ProductAnalyticsItem[] = [];
-const EMPTY_MOCK_PRODUCTS: readonly SaasProductItem[] = [];
-
-const mapBeProductStatus = (raw: string): SaasProductStatus => {
-  const upper = raw.toUpperCase();
-  if (upper.includes("DEV") || upper.includes("DRAFT") || upper.includes("PLAN")) {
-    return "developing";
-  }
-  if (upper.includes("DEPLOY") || upper.includes("BETA") || upper.includes("PILOT")) {
-    return "deploying";
-  }
-  return "active";
-};
 
 /**
- * 3.2 SaaS Detail – Chi tiết sản phẩm SaaS:
- * - Bỏ giao diện 8 tab ẩn cũ, hiển thị trực tiếp 4 Section chuẩn BOD:
- *   1. Product 360°
- *   2. Customer 360° (Group KH → Hồ sơ Customer 360°)
- *   3. P&L
- *   4. Dòng tiền (Thực thu / Thực chi + Hồ sơ chứng từ PDF)
- * - Bộ lọc Tháng – Năm thống nhất (không có so sánh năm).
+ * 3.2 SaaS Detail – Chi tiết sản phẩm SaaS (`GET /api/v1/saas/products/{productId}/overview`):
+ * 4 Section chuẩn BOD: Product 360° · Customer 360° · P&L · Dòng tiền.
  */
 export const SaasDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -79,101 +56,46 @@ export const SaasDetailView = ({ id }: { id: string }) => {
   });
 
   const activeMonth = clampMonth(periodParams.month ?? getBusinessTodayParts().month);
-
-  const analyticsQuery = useQuery({
-    ...productQueries.analytics({
-      periodType: periodParams.period === "month" ? "Month" : "Year",
+  const queryPeriod = useMemo(
+    () => ({
+      periodType: (periodParams.period === "month" ? "Month" : "Year") as "Month" | "Year",
       year: periodParams.year,
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
     }),
+    [activeMonth, periodParams.period, periodParams.year],
+  );
+
+  const portfolioQuery = useQuery({
+    ...saasQueries.portfolio(queryPeriod),
     enabled: canReadAll,
   });
 
-  const realItems = analyticsQuery.data?.products ?? EMPTY_REAL_ITEMS;
+  const portfolioProducts = useMemo(
+    () => portfolioQuery.data?.products ?? [],
+    [portfolioQuery.data?.products],
+  );
   const isNumericId = /^\d+$/.test(id);
+  const resolvedProductId = isNumericId
+    ? id
+    : portfolioProducts.length > 0
+      ? String(portfolioProducts[0].id)
+      : null;
 
-  let resolvedRealId: string | null = null;
-  if (isNumericId) {
-    resolvedRealId = id;
-  } else if (id === DEFAULT_MOCK_ID && realItems.length > 0) {
-    resolvedRealId = String(realItems[0].id);
-  }
-
-  const realDetailQuery = useQuery({
-    ...productQueries.detail(resolvedRealId ?? ""),
-    enabled: Boolean(resolvedRealId) && canReadOne,
+  const overviewQuery = useQuery({
+    ...saasQueries.productOverview(resolvedProductId ?? "", queryPeriod),
+    enabled: Boolean(resolvedProductId) && canReadOne,
   });
 
-  const mockQuery = useQuery(saasQueries.mock());
-  const mockProducts = mockQuery.data?.products ?? EMPTY_MOCK_PRODUCTS;
-
-  const product: SaasProductItem | undefined = useMemo(() => {
-    if (mockProducts.length === 0) return undefined;
-
-    if (!resolvedRealId) {
-      return mockProducts.find((item) => item.id === id);
-    }
-
-    const realRecord: ProductRecord | undefined = realDetailQuery.data;
-    const analyticsItem: ProductAnalyticsItem | undefined = realItems.find(
-      (x) => String(x.id) === resolvedRealId,
-    );
-
-    const templateIndex = realItems.findIndex((x) => String(x.id) === resolvedRealId);
-    const template = mockProducts[(templateIndex >= 0 ? templateIndex : 0) % mockProducts.length];
-
-    if (!realRecord && !analyticsItem) return template;
-
-    // Trường BE có → đúng số BE (trống/0 giữ nguyên); `template` chỉ lấp chỉ số BE chưa có (khách hàng, MRR, roadmap…).
-    const code = realRecord?.code ?? analyticsItem?.code ?? "—";
-    const name = realRecord?.name ?? analyticsItem?.name ?? "—";
-    const description = realRecord?.description ?? analyticsItem?.description ?? "";
-    const rawStatus = realRecord?.status ?? analyticsItem?.status ?? "ACTIVE";
-    const pricingModel = realRecord?.pricingModel ?? analyticsItem?.pricingModel ?? "—";
-    const industries = realRecord?.industries ?? analyticsItem?.industries ?? [];
-    const group = industries[0]?.name ?? "—";
-
-    const realRevBillion = analyticsItem
-      ? Math.round((analyticsItem.contractRevenue / BILLION) * 100) / 100
-      : 0;
-
-    const industryMix = industries.map((ind, idx, arr) => ({
-      label: ind.name,
-      value:
-        idx === arr.length - 1
-          ? 100 - Math.floor(100 / arr.length) * (arr.length - 1)
-          : Math.floor(100 / arr.length),
-    }));
-
-    return {
-      ...template,
-      id: resolvedRealId,
-      code,
-      name,
-      description,
-      group,
-      status: mapBeProductStatus(rawStatus),
-      pricingModel,
-      revenueBillion: realRevBillion,
-      industryMix,
-      isRealProduct: true,
-    };
-  }, [mockProducts, resolvedRealId, id, realDetailQuery.data, realItems]);
-
-  const switcherOptions = useMemo(() => {
-    if (canReadAll && analyticsQuery.isSuccess) {
-      return realItems.map((item) => ({
+  const switcherOptions = useMemo(
+    () =>
+      portfolioProducts.map((item) => ({
         value: String(item.id),
         label: `${item.code} – ${item.name}`,
-      }));
-    }
-    return mockProducts.map((item) => ({
-      value: item.id,
-      label: item.name,
-    }));
-  }, [canReadAll, analyticsQuery.isSuccess, realItems, mockProducts]);
+      })),
+    [portfolioProducts],
+  );
 
-  const currentSelectValue = resolvedRealId ?? id;
+  const currentSelectValue = resolvedProductId ?? id;
   const activeIndex = switcherOptions.findIndex((opt) => opt.value === currentSelectValue);
 
   const goSibling = (offset: number) => {
@@ -181,15 +103,12 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     if (target) router.push(PATHS.SAAS.DETAIL(target.value));
   };
 
+  const overview = overviewQuery.data;
   const isLoading =
-    mockQuery.isLoading ||
-    (Boolean(resolvedRealId) && canReadOne && realDetailQuery.isLoading) ||
-    (!isNumericId && id === DEFAULT_MOCK_ID && canReadAll && analyticsQuery.isLoading);
-
+    (Boolean(resolvedProductId) && canReadOne && overviewQuery.isLoading) ||
+    (!isNumericId && canReadAll && portfolioQuery.isLoading);
   const activeError =
-    Boolean(resolvedRealId) && canReadOne ? realDetailQuery.error : mockQuery.error;
-
-  const periodScale = periodParams.period === "month" ? 1 / 12 : 1;
+    Boolean(resolvedProductId) && canReadOne ? overviewQuery.error : portfolioQuery.error;
 
   return (
     <Page
@@ -197,7 +116,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
       titleIcon={Layers}
       breadcrumb={[
         { label: t("detail.backToPortfolio"), href: PATHS.SAAS.ROOT },
-        { label: product?.name ?? id },
+        { label: overview?.product.name ?? id },
       ]}
       actions={
         <div className="flex flex-wrap items-center gap-2">
@@ -259,43 +178,35 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         <ErrorState
           error={activeError}
           onRetry={() => {
-            void mockQuery.refetch();
-            if (resolvedRealId && canReadOne) void realDetailQuery.refetch();
+            if (resolvedProductId && canReadOne) void overviewQuery.refetch();
+            if (canReadAll) void portfolioQuery.refetch();
           }}
         />
       )}
 
-      {!isLoading && !activeError && !product && (
+      {!isLoading && !activeError && !overview && (
         <EmptyState
           title={t("detail.notFoundTitle")}
           description={t("detail.notFoundDescription")}
         />
       )}
 
-      {!isLoading && !activeError && Boolean(product) && (
+      {!isLoading && !activeError && Boolean(overview) && (
         <div className="space-y-7">
-          {/* Section 1: Product 360° */}
           <OverviewGroup title={t("detail.sections.product360")} icon={Layers} tier="primary">
-            <SaasProduct360Section product={product!} periodScale={periodScale} />
+            <SaasProduct360Section overview={overview!} />
           </OverviewGroup>
 
-          {/* Section 2: Customer 360° */}
           <OverviewGroup title={t("detail.sections.customer360")} icon={Users} tier="primary">
-            <SaasCustomer360Section product={product!} />
+            <SaasCustomer360Section overview={overview!} />
           </OverviewGroup>
 
-          {/* Section 3: P&L */}
           <OverviewGroup title={t("detail.sections.pnl")} icon={Coins} tier="primary">
-            <SaasPnlSection product={product!} periodScale={periodScale} />
+            <SaasPnlSection overview={overview!} />
           </OverviewGroup>
 
-          {/* Section 4: Dòng tiền */}
           <OverviewGroup title={t("detail.sections.cashflow")} icon={Wallet} tier="primary">
-            <SaasCashflowSection
-              product={product!}
-              periodScale={periodScale}
-              year={periodParams.year}
-            />
+            <SaasCashflowSection overview={overview!} />
           </OverviewGroup>
         </div>
       )}
