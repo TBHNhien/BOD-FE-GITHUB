@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -55,7 +55,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
-  const contractSubmitRef = useRef<(() => void) | null>(null);
+  const contractSubmitRef = useRef<(() => Promise<boolean>) | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const productLinksSubmitRef = useRef<(() => void) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
@@ -81,7 +82,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     }
   }, [form, query.data]);
 
-  const { submitForm, isPending } = useFormAction({
+  const { submitForm, submitFormAsync } = useFormAction({
     form,
     action: async (values) => {
       const current = query.data!;
@@ -115,9 +116,24 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  const bindContractSubmit = useCallback((submit: (() => void) | null) => {
+  const bindContractSubmit = useCallback((submit: (() => Promise<boolean>) | null) => {
     contractSubmitRef.current = submit;
   }, []);
+
+  /** Một nút Lưu cho cả trang: hồ sơ dự án trước, rồi hợp đồng (nối tiếp vì cùng một revision dự án). */
+  const handleSave = async () => {
+    if (productLinksSubmitRef.current) {
+      productLinksSubmitRef.current();
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const projectSaved = await submitFormAsync();
+      if (projectSaved) await contractSubmitRef.current?.();
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const bindProductLinksSubmit = useCallback((submit: (() => void) | null) => {
     productLinksSubmitRef.current = submit;
@@ -147,16 +163,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           {showHeaderSave && (
             <AppButton
               type="button"
-              loading={isPending}
+              loading={isSaving}
               disabled={!query.data}
               leftIcon={<Save className="size-4" />}
-              onClick={() => {
-                if (productLinksSubmitRef.current) {
-                  productLinksSubmitRef.current();
-                  return;
-                }
-                submitForm();
-              }}
+              onClick={() => void handleSave()}
             >
               {tCommon("save")}
             </AppButton>
