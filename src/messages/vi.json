@@ -3652,8 +3652,8 @@
             ],
             [
               "Tổng Quan P&L – Chi phí, Lợi nhuận trước thuế",
-              "Không nhập tổng: Giá vốn ở Nhập số liệu → Tài chính + lưới Chi phí năm ở Chi phí doanh nghiệp (BE tự cộng)",
-              "Chi phí = Giá vốn + Chi phí doanh nghiệp (BE tự cộng từng tháng); Lợi nhuận trước thuế = Tổng doanh thu − Chi phí"
+              "Không nhập tổng: lấy từ lưới Chi phí năm ở Chi phí doanh nghiệp (BE tự tổng từng tháng, không cộng Giá vốn)",
+              "Chi phí = Chi phí doanh nghiệp (BE tự tổng từng tháng); Lợi nhuận trước thuế = Tổng doanh thu − Chi phí"
             ],
             [
               "Tổng Quan P&L – Lợi nhuận gộp",
@@ -3677,7 +3677,7 @@
             ],
             [
               "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
-              "Doanh thu: thẻ Tổng Doanh Thu. Chi phí: Giá vốn (Nhập số liệu → Tài chính) + Chi phí doanh nghiệp của tháng",
+              "Doanh thu: thẻ Tổng Doanh Thu. Chi phí: Chi phí doanh nghiệp của tháng (lưới Chi phí năm)",
               "Số phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó. Chi phí do BE tự cộng từng tháng"
             ],
             [
@@ -3964,7 +3964,7 @@
             ],
             [
               "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
-              "1 → Điều Hành → Cơ Cấu Chi Phí; cộng với Giá vốn thành Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
+              "1 → Điều Hành → Cơ Cấu Chi Phí; là Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
             ],
             ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
             ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
@@ -3992,13 +3992,13 @@
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Chi phí = Giá vốn + Chi phí doanh nghiệp."
+          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Chi phí = Chi phí doanh nghiệp (không cộng Giá vốn)."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
         "title": "Ví Dụ: Tổng Doanh Thu và Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
-        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí không nhập tổng: BE tự cộng Giá vốn (Nhập số liệu → Tài chính) với Chi phí doanh nghiệp của tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
+        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí không nhập tổng: BE lấy Chi phí doanh nghiệp của tháng (không cộng Giá vốn). Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
         "steps": [
           "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu và lưới chi phí).",
           "Gõ số TỔNG doanh thu toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu, không cộng dồn, rồi bấm “Lưu tổng” ngay trong thẻ.",
@@ -4091,11 +4091,11 @@
             ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
             [
               "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
-              "Doanh thu: vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu rồi bấm “Lưu tổng”. Chi phí: nhập Giá vốn ở Nhập số liệu → Tài chính và lưới Chi phí năm."
+              "Doanh thu: vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu rồi bấm “Lưu tổng”. Chi phí: nhập ở lưới Chi phí năm."
             ],
             [
               "Doanh thu ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
-              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Chi phí = Giá vốn + Chi phí doanh nghiệp; Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
+              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Chi phí = Chi phí doanh nghiệp (không cộng Giá vốn); Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
             ],
             [
               "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",

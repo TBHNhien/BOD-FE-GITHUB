@@ -135,7 +135,7 @@ interface EnteredFinanceFigures {
   taxAmountVnd: number | null;
   /** Tổng doanh thu toàn công ty nhập tay (thẻ Tổng Doanh Thu ở tab Chi phí doanh nghiệp) — nguồn doanh thu của P&L. */
   revenueTotalVnd: number | null;
-  /** Chi phí tổng do BE tự tính = giá vốn + Chi phí doanh nghiệp từng tháng — nguồn chi phí của P&L. */
+  /** Chi phí tổng do BE tự tính = Chi phí doanh nghiệp (không cộng giá vốn) từng tháng — nguồn chi phí của P&L. */
   costTotalVnd: number | null;
 }
 
