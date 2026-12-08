@@ -307,6 +307,7 @@ export const GeneralView = () => {
             {segmentsQuery.isSuccess && (
               <BusinessCustomerBarCard
                 items={customerPillars}
+                monthlyTrend={segmentsQuery.data.monthlyTrend ?? []}
                 total={segmentsQuery.data.totalCount}
               />
             )}

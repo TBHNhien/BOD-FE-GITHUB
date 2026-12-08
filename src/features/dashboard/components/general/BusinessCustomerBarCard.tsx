@@ -1,13 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { niceAxisMax } from "@/shared/utils/chart-axis.utils";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import type { CustomerSegmentCode, CustomerSegmentMonthlyPoint } from "../../types/dashboard.type";
 
 export interface CustomerPillarItem {
-  key: string;
+  key: CustomerSegmentCode;
   label: string;
   count: number;
   /** % do BE tính trên tổng. */
@@ -17,37 +19,62 @@ export interface CustomerPillarItem {
   color: string;
 }
 
-const W = 640;
-const H = 260;
-const PAD = { left: 52, right: 20, top: 44, bottom: 40 } as const;
+const W = 680;
+const H = 270;
+const PAD = { left: 46, right: 20, top: 34, bottom: 38 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
 
+const SERIES_ACCESSOR: Record<CustomerSegmentCode, (p: CustomerSegmentMonthlyPoint) => number> = {
+  PROJECT: (p) => p.projectCount,
+  SAAS: (p) => p.saasCount,
+  DIGITAL_TRANSFORMATION: (p) => p.digitalTransformationCount,
+};
+
 /**
- * Biểu đồ đường phân bổ Khách hàng (Customer) giữa 3 mảng chính (1.3 Kinh doanh):
- * Dự án · SaaS · Chuyển đổi số — mỗi mảng là một điểm (màu theo mảng), nối bằng một đường.
+ * Biểu đồ 3 đường phân bổ Khách hàng theo 3 mảng chính (Dự án · SaaS · Chuyển đổi số)
+ * biến động theo 12 tháng (T1–T12) trên màn 1.3 Kinh doanh.
  */
 export const BusinessCustomerBarCard = ({
   items,
+  monthlyTrend = [],
   total,
   mock = false,
 }: {
   items: readonly CustomerPillarItem[];
+  monthlyTrend?: readonly CustomerSegmentMonthlyPoint[];
   total: number;
   mock?: boolean;
 }) => {
   const t = useTranslations("overview.general.customerDistribution");
   const tAxis = useTranslations("common.chartAxis");
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const ceiling = niceAxisMax(Math.max(0, ...items.map((item) => item.count)), { integer: true });
-  const n = Math.max(1, items.length);
-  const band = PLOT_W / n;
-  const cx = (i: number) => PAD.left + band * i + band / 2;
+  const months: CustomerSegmentMonthlyPoint[] =
+    monthlyTrend.length > 0
+      ? [...monthlyTrend]
+      : Array.from({ length: 12 }, (_, i) => ({
+          month: i + 1,
+          label: `T${i + 1}`,
+          projectCount: 0,
+          saasCount: 0,
+          digitalTransformationCount: 0,
+        }));
+
+  const maxVal = Math.max(
+    0,
+    ...months.flatMap((m) => [m.projectCount, m.saasCount, m.digitalTransformationCount]),
+  );
+  const ceiling = niceAxisMax(maxVal, { integer: true });
+  const n = Math.max(1, months.length);
+  const xAt = (i: number) => (n === 1 ? PAD.left + PLOT_W / 2 : PAD.left + (PLOT_W * i) / (n - 1));
   const yAt = (ratio: number) => PAD.top + (1 - ratio) * PLOT_H;
   const baseY = yAt(0);
-  const points = items.map((item, i) => ({ x: cx(i), y: yAt(item.count / ceiling) }));
-  const linePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
+  const stepW = n > 1 ? PLOT_W / (n - 1) : PLOT_W;
+
+  const activePoint = hoveredIdx !== null ? months[hoveredIdx] : null;
+  const activeX = hoveredIdx !== null ? xAt(hoveredIdx) : 0;
 
   return (
     <SectionCard
@@ -61,101 +88,163 @@ export const BusinessCustomerBarCard = ({
         </span>
       }
     >
-      <div className="grid grid-cols-1 items-center gap-6 pt-1.5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label={t("title")}
-          className="mx-auto h-auto w-full max-w-2xl"
-        >
-          <text x={0} y={16} className="fill-foreground text-sm font-semibold">
-            {tAxis("count")}
-          </text>
+      <div className="grid grid-cols-1 items-center gap-6 pt-1.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="relative">
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            role="img"
+            aria-label={t("title")}
+            className="mx-auto h-auto w-full"
+            onMouseLeave={() => setHoveredIdx(null)}
+          >
+            <text x={0} y={16} className="fill-foreground text-xs font-semibold">
+              {tAxis("count")}
+            </text>
 
-          {TICKS.map((i) => {
-            const ratio = i / (TICKS.length - 1);
-            return (
-              <g key={i}>
-                <line
-                  x1={PAD.left}
-                  x2={W - PAD.right}
-                  y1={yAt(ratio)}
-                  y2={yAt(ratio)}
-                  stroke="var(--border)"
-                  strokeDasharray="3 4"
-                />
-                <text
-                  x={PAD.left - 8}
-                  y={yAt(ratio) + 5}
-                  textAnchor="end"
-                  className="fill-muted-foreground text-base tabular-nums"
-                >
-                  {Math.round(ceiling * ratio)}
-                </text>
-              </g>
-            );
-          })}
+            {TICKS.map((i) => {
+              const ratio = i / (TICKS.length - 1);
+              return (
+                <g key={i}>
+                  <line
+                    x1={PAD.left}
+                    x2={W - PAD.right}
+                    y1={yAt(ratio)}
+                    y2={yAt(ratio)}
+                    stroke="var(--border)"
+                    strokeDasharray="3 4"
+                  />
+                  <text
+                    x={PAD.left - 8}
+                    y={yAt(ratio) + 4}
+                    textAnchor="end"
+                    className="fill-muted-foreground text-xs tabular-nums"
+                  >
+                    {Math.round(ceiling * ratio)}
+                  </text>
+                </g>
+              );
+            })}
 
-          {/* Vùng tô nhạt dưới đường + đường nối các mảng. */}
-          {points.length > 1 && (
-            <>
-              <polygon
-                points={`${points[0].x},${baseY} ${linePoints} ${points[points.length - 1].x},${baseY}`}
-                fill="var(--chart-1)"
-                opacity={0.08}
+            {/* Đường gióng dọc khi hover vào 1 tháng. */}
+            {hoveredIdx !== null && (
+              <line
+                x1={activeX}
+                x2={activeX}
+                y1={PAD.top}
+                y2={baseY}
+                stroke="var(--muted-foreground)"
+                strokeOpacity={0.35}
+                strokeDasharray="3 3"
               />
-              <polyline
-                points={linePoints}
-                fill="none"
-                stroke="var(--chart-1)"
-                strokeWidth={2.5}
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            </>
+            )}
+
+            {/* 3 đường cho 3 mảng: Dự án · SaaS · Chuyển đổi số. */}
+            {items.map((series) => {
+              const getValue = SERIES_ACCESSOR[series.key];
+              const coords = months.map((m, i) => ({
+                x: xAt(i),
+                y: yAt(getValue(m) / ceiling),
+                val: getValue(m),
+              }));
+              const polyline = coords.map((p) => `${p.x},${p.y}`).join(" ");
+
+              return (
+                <g key={series.key}>
+                  <polyline
+                    points={polyline}
+                    fill="none"
+                    stroke={series.color}
+                    strokeWidth={2.5}
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                  />
+                  {coords.map((p, i) => {
+                    const isHovered = hoveredIdx === i;
+                    return (
+                      <circle
+                        key={`${series.key}-${months[i].month}`}
+                        cx={p.x}
+                        cy={p.y}
+                        r={isHovered ? 5.5 : 3.75}
+                        fill="var(--card)"
+                        stroke={series.color}
+                        strokeWidth={isHovered ? 2.75 : 2.25}
+                      />
+                    );
+                  })}
+                </g>
+              );
+            })}
+
+            {/* Nhãn trục X (T1–T12) + vùng bắt hover cho từng tháng. */}
+            {months.map((m, i) => {
+              const x = xAt(i);
+              const isHovered = hoveredIdx === i;
+              return (
+                <g key={m.month}>
+                  <text
+                    x={x}
+                    y={H - 12}
+                    textAnchor="middle"
+                    className={
+                      isHovered
+                        ? "fill-foreground text-xs font-semibold tabular-nums"
+                        : "fill-muted-foreground text-xs tabular-nums"
+                    }
+                  >
+                    {m.label}
+                  </text>
+                  <rect
+                    x={x - stepW / 2}
+                    y={PAD.top - 8}
+                    width={stepW}
+                    height={PLOT_H + 34}
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHoveredIdx(i)}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+
+          {/* Tooltip hiển thị chi tiết 3 mảng của tháng đang hover. */}
+          {activePoint && hoveredIdx !== null && (
+            <div
+              className="border-border bg-popover text-popover-foreground pointer-events-none absolute top-2 z-10 min-w-44 rounded-xl border px-3 py-2 text-xs shadow-md"
+              style={{
+                left: hoveredIdx >= months.length / 2 ? "1rem" : undefined,
+                right: hoveredIdx < months.length / 2 ? "1rem" : undefined,
+              }}
+            >
+              <p className="text-foreground mb-1.5 font-semibold">{activePoint.label}</p>
+              <ul className="space-y-1">
+                {items.map((series) => {
+                  const val = SERIES_ACCESSOR[series.key](activePoint);
+                  return (
+                    <li
+                      key={series.key}
+                      className="flex items-center justify-between gap-3 tabular-nums"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          className="size-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: series.color }}
+                        />
+                        <span className="text-muted-foreground">{series.label}</span>
+                      </span>
+                      <strong className="text-foreground font-semibold">
+                        {t(series.unit === "PROVINCE" ? "provinceUnit" : "customerUnit", {
+                          count: formatNumber(val),
+                        })}
+                      </strong>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
-
-          {items.map((item, i) => {
-            const { x, y } = points[i];
-            return (
-              <g key={item.key}>
-                <line
-                  x1={x}
-                  x2={x}
-                  y1={y}
-                  y2={baseY}
-                  stroke={item.color}
-                  strokeOpacity={0.35}
-                  strokeDasharray="2 4"
-                />
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={7}
-                  fill="var(--card)"
-                  stroke={item.color}
-                  strokeWidth={3}
-                />
-                <text
-                  x={x}
-                  y={y - 14}
-                  textAnchor="middle"
-                  className="fill-foreground text-sm font-bold tabular-nums"
-                >
-                  {formatNumber(item.count)}
-                </text>
-                <text
-                  x={cx(i)}
-                  y={H - 10}
-                  textAnchor="middle"
-                  className="fill-muted-foreground text-base"
-                >
-                  {item.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+        </div>
 
         <ul className="divide-border divide-y text-xs">
           {items.map((item) => (

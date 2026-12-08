@@ -51,12 +51,22 @@ export interface ExecutiveCustomerSegmentItem {
   unit: CustomerSegmentUnit;
 }
 
+export interface CustomerSegmentMonthlyPoint {
+  month: number;
+  label: string;
+  projectCount: number;
+  saasCount: number;
+  digitalTransformationCount: number;
+}
+
 export interface ExecutiveCustomerSegmentsData {
   /** `null` khi không truyền kỳ lọc (toàn thời gian). */
   periodInfo: DashboardPeriodInfo | null;
   totalCount: number;
   /** Luôn đủ 3 phần tử theo thứ tự Dự án → SaaS → Chuyển đổi số. */
   segments: ExecutiveCustomerSegmentItem[];
+  /** Chuỗi 12 tháng (T1–T12) của năm đang chọn cho biểu đồ 3 đường theo mảng. */
+  monthlyTrend?: CustomerSegmentMonthlyPoint[];
 }
 
 /**
