@@ -3652,8 +3652,8 @@
             ],
             [
               "P&L Overview – Cost, Profit before tax",
-              "No total to type: COGS in Data entry → Finance + the Company expenses year grid (the backend adds them)",
-              "Cost = COGS + Company expenses (added up per month by the backend); Profit before tax = Total revenue − Cost"
+              "No total to type: taken from the Company expenses year grid (the backend totals it per month, COGS is not added)",
+              "Cost = Company expenses (totalled per month by the backend); Profit before tax = Total revenue − Cost"
             ],
             [
               "P&L Overview – Gross profit",
@@ -3677,7 +3677,7 @@
             ],
             [
               "Revenue And Cost (Accounting group)",
-              "Revenue: Total Revenue card. Cost: COGS (Data entry → Finance) + Company expenses of the month",
+              "Revenue: Total Revenue card. Cost: Company expenses of the month (year grid)",
               "Monthly figures, not cumulative. Year filter shows 12 months, Month filter shows that month. Cost is added up per month by the backend"
             ],
             [
@@ -3964,7 +3964,7 @@
             ],
             [
               "Company expenses (category grid)",
-              "1 → Executive → Cost Structure; added to COGS to make Cost in P&L Overview and the Revenue And Cost chart"
+              "1 → Executive → Cost Structure; it is the Cost in P&L Overview and the Revenue And Cost chart"
             ],
             ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"],
             ["Lead → Status", "6 → Overview → Lead Structure"],
@@ -3989,17 +3989,17 @@
           ]
         },
         "notes": [
-          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue uses Total revenue in the Total Revenue card; Cost = COGS + Company expenses."
+          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue uses Total revenue in the Total Revenue card; Cost = Company expenses (COGS is not added)."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
         "title": "Example: Total Revenue and Cost (Revenue And Cost Chart, P&L Overview)",
-        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost has no total to type: the backend adds COGS (Data entry → Finance) and the month's Company expenses. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
+        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost has no total to type: the backend takes the month's Company expenses (COGS is not added). Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
         "steps": [
           "Pick the year in the page Year box (shared by the Total Revenue card and the expense grid).",
           "Type the company-wide TOTAL revenue (all lines of business) for each month in the Total revenue row, not cumulative, then click “Save totals” inside the card.",
-          "Enter category costs in the Company expenses year grid below (page Save button) and COGS in Data entry → Finance."
+          "Enter category costs in the Company expenses year grid below (page Save button)."
         ],
         "table": {
           "columns": [
@@ -4088,11 +4088,11 @@
             ["Report date cannot be in the future", "Pick today or a past date."],
             [
               "Revenue And Cost chart is empty or missing months",
-              "Revenue: go to Catalogs → Company expenses, pick the year, fill the Total Revenue card and click “Save totals”. Cost: enter COGS in Data entry → Finance and the Company expenses year grid."
+              "Revenue: go to Catalogs → Company expenses, pick the year, fill the Total Revenue card and click “Save totals”. Cost: enter it in the Company expenses year grid."
             ],
             [
               "P&L Overview revenue differs from the Finance tab or Project management",
-              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; Cost = COGS + Company expenses; Gross profit uses Finance tab COGS."
+              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; Cost = Company expenses (COGS not added); Gross profit uses Finance tab COGS."
             ],
             [
               "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",

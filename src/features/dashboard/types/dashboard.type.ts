@@ -61,7 +61,7 @@ export interface ExecutiveCustomerSegmentsData {
 
 /**
  * 12 tháng (đồng, số phát sinh): Tổng doanh thu nhập tay (tab Chi phí doanh nghiệp) + chi phí do BE tự tính
- * (giá vốn + Chi phí doanh nghiệp) → 1.1 Doanh Thu Và Chi Phí; số dự án (Nhập số liệu → Tài chính)
+ * (Chi phí doanh nghiệp (không cộng giá vốn)) → 1.1 Doanh Thu Và Chi Phí; số dự án (Nhập số liệu → Tài chính)
  * → Phân hệ 2 Doanh Thu – Chi Phí – Lợi Nhuận.
  */
 export interface RevenueCostMonthsData {

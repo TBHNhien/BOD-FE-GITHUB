@@ -21,7 +21,7 @@ import type {
 export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta {
   periodStart: string;
   totals: FinanceTotals;
-  /** Chi phí tổng của tháng do BE tự tính (giá vốn + Chi phí doanh nghiệp), chỉ có ở feed Điều Hành; không bao giờ ghi lên BE. */
+  /** Chi phí tổng của tháng do BE tự tính (Chi phí doanh nghiệp (không cộng giá vốn)), chỉ có ở feed Điều Hành; không bao giờ ghi lên BE. */
   costTotal: number | null;
 }
 

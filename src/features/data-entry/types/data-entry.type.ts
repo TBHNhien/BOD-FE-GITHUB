@@ -66,7 +66,7 @@ export interface FinanceTotals {
 
 /**
  * Một tháng (đồng, số phát sinh): tổng doanh thu nhập tay + số dự án + tổng các khoản doanh thu thành phần để so lệch.
- * `costTotal` KHÔNG nhập tay (07/12/2026): BE tự tính = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng, FE chỉ đọc.
+ * `costTotal` KHÔNG nhập tay (07/12/2026): BE tự tính = Chi phí doanh nghiệp (không cộng giá vốn) của tháng, FE chỉ đọc.
  */
 export interface RevenueCostMonth {
   /** 1–12 */

@@ -20,7 +20,7 @@ const sumKnown = (values: (number | null)[]): number | null =>
 
 /**
  * 12 tháng từ section FINANCE: tổng doanh thu nhập tay (revenueTotal), chi phí tổng do BE tự tính
- * (costTotal = giá vốn + Chi phí doanh nghiệp, chỉ có khi đọc qua feed Điều Hành), số dự án (tab Tài chính),
+ * (costTotal = Chi phí doanh nghiệp (không cộng giá vốn), chỉ có khi đọc qua feed Điều Hành), số dự án (tab Tài chính),
  * và tổng các khoản doanh thu thành phần để FE so lệch.
  */
 export const toRevenueCostYear = (state: DataEntryState, year: number): RevenueCostYear => ({
