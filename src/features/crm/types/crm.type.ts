@@ -359,6 +359,8 @@ export interface CrmCustomerListItem {
 
 export interface CrmCreateCustomerPayload {
   name: string;
+  /** Mã khách hàng — BE nhận khi tạo mới; trống thì BE có thể tự sinh. */
+  code?: string | null;
   isDigitalTransformation?: boolean;
   provinceId?: number | null;
   partnerType?: string | null;
@@ -376,6 +378,7 @@ export interface CrmCreateCustomerPayload {
 
 export interface CrmUpdateCustomerPayload {
   name: string;
+  code?: string | null;
   isDigitalTransformation?: boolean;
   provinceId?: number | null;
   partnerType?: string | null;

@@ -43,6 +43,7 @@ export const buildRandomLeadForm = (): {
 };
 
 export const buildRandomCustomerForm = (): {
+  code: string;
   name: string;
   taxCode: string;
   contactName: string;
@@ -57,6 +58,7 @@ export const buildRandomCustomerForm = (): {
   const person = randomPersonName();
   const company = `${getRandomItem(COMPANY_PREFIXES)} ${getRandomItem(COMPANY_NAMES)} ${suffix}`;
   return {
+    code: `KH-${suffix}`,
     name: company,
     taxCode: `0${randomDigits(9)}`,
     contactName: person.fullName,

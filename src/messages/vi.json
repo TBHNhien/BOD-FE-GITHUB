@@ -2986,6 +2986,8 @@
       "crossSellTitle": "Tạo Cơ Hội Bán Chéo / Nâng Cấp",
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
       "fields": {
+        "code": "Mã khách hàng",
+        "codeHint": "Tối đa 100 ký tự, phân biệt hoa/thường. Không trùng mã khách/đối tác khác (kể cả bản ghi đã xoá mềm).",
         "name": "Tên khách hàng",
         "digitalTransformation": "Chuyển đổi số",
         "province": "Tỉnh/Thành phố",
@@ -2998,7 +3000,9 @@
         "projects": "Dự án",
         "saas": "SaaS",
         "openOpportunities": "Cơ hội mở"
-      }
+      },
+      "codeRequired": "Vui lòng nhập mã khách hàng.",
+      "codeMax": "Mã tối đa 100 ký tự."
     }
   },
   "orgChart": {
