@@ -120,7 +120,8 @@ export interface ProjectDetail extends ProjectListItem {
   products?: ProjectProductLink[];
   partners?: ProjectPartnerLink[];
   salesUserIds?: number[];
-  resources?: ProjectResources | null;
+  /** BE trả breakdown `items[]`; form map sang `ProjectResources` phẳng khi sửa. */
+  resources?: ProjectResources | ProjectResourceBreakdown | null;
 }
 
 export interface ProjectCreatedResult {
@@ -161,6 +162,20 @@ export const EMPTY_PROJECT_RESOURCES: ProjectResources = {
   supportOps: 0,
   pmo: 0,
 };
+
+/** Shape BE `GET /projects/{id}` — `resources.items[].role` viết HOA (DEV, BA…). */
+export interface ProjectResourceBreakdownItem {
+  role: string;
+  count: number | null;
+  percentage?: number | null;
+}
+
+export interface ProjectResourceBreakdown {
+  total: number | null;
+  knownTotal?: number | null;
+  isComplete?: boolean;
+  items: readonly ProjectResourceBreakdownItem[];
+}
 
 export interface ProjectCostLine {
   category: string;

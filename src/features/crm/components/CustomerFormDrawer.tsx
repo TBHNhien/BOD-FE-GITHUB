@@ -27,9 +27,11 @@ import { crmService } from "../services/crm.service";
 import type { CrmCustomer360Data, CrmCustomerCreatedResult } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
+const CODE_MAX_LENGTH = 100;
 
 const customerFormSchema = z
   .object({
+    code: z.string().max(CODE_MAX_LENGTH),
     name: z.string().trim(),
     isDigitalTransformation: z.boolean(),
     provinceId: z.string(),
@@ -73,6 +75,7 @@ const toOptionalNumber = (value: string): number | null => {
 };
 
 const emptyValues = (): CustomerFormValues => ({
+  code: "",
   name: "",
   isDigitalTransformation: false,
   provinceId: NONE_VALUE,
@@ -127,6 +130,7 @@ export const CustomerFormDrawer = ({
     if (!open) return;
     if (customer) {
       form.reset({
+        code: customer.code,
         name: customer.name,
         isDigitalTransformation: Boolean(customer.isDigitalTransformation),
         provinceId: customer.provinceId ? String(customer.provinceId) : NONE_VALUE,
@@ -172,15 +176,38 @@ export const CustomerFormDrawer = ({
       ProvinceId: "provinceId",
       provinceId: "provinceId",
       Name: "name",
+      Code: "code",
+      code: "code",
     },
     action: async (values) => {
       const selectedProvince = (provincesQuery.data ?? []).find(
         (province) => String(province.id) === values.provinceId,
       );
+      const code = values.code.trim();
+      if (code.length === 0 || values.code.includes("\0")) {
+        return {
+          result: false,
+          data: null,
+          message: t("customers.codeRequired"),
+          statusCode: 400,
+          errors: [{ field: "code", message: t("customers.codeRequired") }],
+        };
+      }
+      if (code.length > CODE_MAX_LENGTH) {
+        return {
+          result: false,
+          data: null,
+          message: t("customers.codeMax"),
+          statusCode: 400,
+          errors: [{ field: "code", message: t("customers.codeMax") }],
+        };
+      }
+
       const base = {
         name: values.isDigitalTransformation
           ? (selectedProvince?.name ?? values.name.trim())
           : values.name.trim(),
+        code,
         isDigitalTransformation: values.isDigitalTransformation,
         provinceId: toOptionalNumber(values.provinceId),
         taxCode: values.taxCode?.trim() || null,
@@ -204,7 +231,7 @@ export const CustomerFormDrawer = ({
         });
         return {
           ...res,
-          data: res.result ? { id: customer.id, code: customer.code } : null,
+          data: res.result ? { id: customer.id, code } : null,
         };
       }
 
@@ -235,7 +262,6 @@ export const CustomerFormDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("customers.editTitle") : t("customers.createTitle")}
-      description={isEdit ? customer?.code : undefined}
       icon={<Building2 className="size-4" aria-hidden />}
       footer={
         <>
@@ -275,6 +301,12 @@ export const CustomerFormDrawer = ({
           }}
           className="space-y-4"
         >
+          <InputField
+            name="code"
+            label={t("customers.fields.code")}
+            required
+            helperText={t("customers.fields.codeHint")}
+          />
           <SwitchField
             name="isDigitalTransformation"
             label={t("customers.fields.digitalTransformation")}

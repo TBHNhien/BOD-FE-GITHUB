@@ -25,11 +25,51 @@ import {
   type ProjectPhase,
   type ProjectPhaseCreatePayload,
   type ProjectProgressWritePayload,
+  type ProjectResourceBreakdown,
   type ProjectResources,
   type ProjectUpdatePayload,
 } from "../types/project.type";
 
 const optionalDate = z.string();
+
+/** BE `resources.items[].role` (HOA) → key form camelCase. */
+const BE_RESOURCE_ROLE_TO_FORM: Record<string, (typeof PROJECT_RESOURCE_ROLES)[number]> = {
+  DEV: "dev",
+  BA: "ba",
+  QA: "qa",
+  IMPLEMENTATION: "implementation",
+  SUPPORT_OPS: "supportOps",
+  PMO: "pmo",
+};
+
+const isResourceBreakdown = (value: unknown): value is ProjectResourceBreakdown =>
+  typeof value === "object" &&
+  value !== null &&
+  "items" in value &&
+  Array.isArray((value as ProjectResourceBreakdown).items);
+
+/** Map `resources` từ GET detail (breakdown hoặc flat legacy) → object form. */
+export const toProjectResourcesForm = (resources: ProjectDetail["resources"]): ProjectResources => {
+  if (!resources) return { ...EMPTY_PROJECT_RESOURCES };
+
+  if (isResourceBreakdown(resources)) {
+    const next = { ...EMPTY_PROJECT_RESOURCES };
+    for (const item of resources.items) {
+      const key = BE_RESOURCE_ROLE_TO_FORM[item.role];
+      if (!key) continue;
+      const count = item.count;
+      next[key] = typeof count === "number" && Number.isFinite(count) ? Math.max(0, count) : 0;
+    }
+    return next;
+  }
+
+  const next = { ...EMPTY_PROJECT_RESOURCES };
+  for (const role of PROJECT_RESOURCE_ROLES) {
+    const raw = (resources as ProjectResources)[role];
+    next[role] = typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, raw) : 0;
+  }
+  return next;
+};
 
 export const projectSchema = z
   .object({
@@ -214,7 +254,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   status: record.status,
   statusChangeReason: "",
   salesUserIds: record.salesUserIds ?? [],
-  resources: { ...EMPTY_PROJECT_RESOURCES, ...record.resources },
+  resources: toProjectResourcesForm(record.resources),
 });
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
@@ -414,7 +454,7 @@ export const toContractWrite = (
   contractValue: toApiNumber(values.contractValue),
   taxAmount: toOptionalApiNumber(values.taxAmount),
   currency: values.currency,
-  status: "DRAFT",
+  status: values.status,
   signedDate: emptyToNull(values.signedDate),
   effectiveDate: emptyToNull(values.effectiveDate),
   expiryDate: emptyToNull(values.expiryDate),

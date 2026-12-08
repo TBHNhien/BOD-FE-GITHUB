@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { FileText, Plus, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   DatePickerField,
@@ -19,7 +20,11 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { PROJECT_CONTRACT_STATUS_LIST } from "../constants/project.constants";
+import {
+  isContractStatus,
+  PROJECT_CONTRACT_STATUS_LIST,
+  type ProjectContractStatus,
+} from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import {
   CONTRACT_FORM_DEFAULTS,
@@ -34,6 +39,7 @@ import type { ProjectDetail } from "../types/project.type";
 import { buildContractAutofillValues } from "../utils/project-dossier.autofill";
 import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
+
 export const ProjectContractTab = ({
   project,
   canUpdate,
@@ -47,11 +53,16 @@ export const ProjectContractTab = ({
   const tStatus = useTranslations("projects.contractStatus");
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
+  const { can } = usePermissions();
   const queryClient = useQueryClient();
   const projectId = String(project.id);
   const [isComposing, setIsComposing] = useState(false);
 
   const contractQuery = useQuery(projectQueries.contract(projectId));
+  const lookupsQuery = useQuery({
+    ...projectQueries.lookups(),
+    enabled: can("Project.ReadAll") || canUpdate,
+  });
   const canEdit = canUpdate;
 
   const form = useForm<ContractFormValues>({
@@ -73,8 +84,10 @@ export const ProjectContractTab = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) =>
-      upsertProjectContract(projectId, toContractWrite(values, project.projectRevision ?? 0)),
+    action: (values) => {
+      const revision = contractQuery.data?.projectRevision ?? project.projectRevision ?? 0;
+      return upsertProjectContract(projectId, toContractWrite(values, revision));
+    },
     fieldMapping: CONTRACT_FORM_FIELD_MAP,
     successMessage: tProjects("contractSaved"),
     onSuccess: async (saved) => {
@@ -96,9 +109,18 @@ export const ProjectContractTab = ({
     return () => onBindSubmit(null);
   }, [canEdit, onBindSubmit, submitForm]);
 
-  const statusOptions = PROJECT_CONTRACT_STATUS_LIST.map((code) => ({
+  const lookupStatuses = (lookupsQuery.data?.projectContractStatuses ?? []).filter(
+    isContractStatus,
+  );
+  const statusCodes: ProjectContractStatus[] = [
+    ...(lookupStatuses.length > 0 ? lookupStatuses : PROJECT_CONTRACT_STATUS_LIST),
+  ];
+  if (status && isContractStatus(status) && !statusCodes.includes(status)) {
+    statusCodes.push(status);
+  }
+  const statusOptions = statusCodes.map((code) => ({
     value: code,
-    label: tStatus(code),
+    label: tStatus.has(code) ? tStatus(code) : code,
   }));
 
   const currencyLocked = Boolean(project.latestFinance);
@@ -206,7 +228,7 @@ export const ProjectContractTab = ({
                 name="status"
                 label={t("fields.status")}
                 options={statusOptions}
-                disabled
+                disabled={!canEdit}
                 required
               />
             </div>

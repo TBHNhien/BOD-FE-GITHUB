@@ -2986,6 +2986,8 @@
       "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
       "fields": {
+        "code": "Customer code",
+        "codeHint": "Max 100 characters, case-sensitive. Must be unique across partners/customers (including soft-deleted).",
         "name": "Customer name",
         "digitalTransformation": "Digital transformation",
         "province": "Province",
@@ -2998,7 +3000,9 @@
         "projects": "Projects",
         "saas": "SaaS",
         "openOpportunities": "Open deals"
-      }
+      },
+      "codeRequired": "Please enter a customer code.",
+      "codeMax": "Code must be at most 100 characters."
     }
   },
   "orgChart": {
