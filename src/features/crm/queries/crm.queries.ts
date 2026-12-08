@@ -117,6 +117,8 @@ export const useCrmLookups = (opts?: {
   owners?: boolean;
   partners?: boolean;
   projects?: boolean;
+  /** Chỉ tải dự án chưa gắn Opportunity (`hasOpportunity=false`), dùng cho modal Chốt Thắng. */
+  unlinkedProjects?: boolean;
 }) => {
   const { can } = usePermissions();
 
@@ -142,10 +144,16 @@ export const useCrmLookups = (opts?: {
   });
 
   const projectsQuery = useQuery({
-    queryKey: crmKeys.lookups("projects"),
-    queryFn: ({ signal }) => crmService.getProjectOptions({ signal }),
-    enabled: Boolean(opts?.projects) && can("Project.ReadAll"),
-    staleTime: 5 * 60_000,
+    queryKey: opts?.unlinkedProjects
+      ? [...crmKeys.lookups("projects"), "unlinked"]
+      : crmKeys.lookups("projects"),
+    queryFn: ({ signal }) =>
+      crmService.getProjectOptions({
+        signal,
+        hasOpportunity: opts?.unlinkedProjects ? false : undefined,
+      }),
+    enabled: Boolean(opts?.projects || opts?.unlinkedProjects) && can("Project.ReadAll"),
+    staleTime: opts?.unlinkedProjects ? 30_000 : 5 * 60_000,
   });
 
   return {

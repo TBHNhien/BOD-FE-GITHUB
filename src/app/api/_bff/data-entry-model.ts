@@ -125,6 +125,7 @@ export const buildEmptyHr = (month: string): StoredHrMonth => ({
     bonusAllowance: null,
     insuranceWelfare: null,
     trainingRecruiting: null,
+    personnelCostTotal: null,
   },
   createdAt: null,
   updatedAt: null,
