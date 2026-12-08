@@ -44,12 +44,7 @@ interface HrTabProps {
 }
 
 const FLOW_KEYS = ["headcount", "hires", "leavers"] as const;
-const TENURE_KEYS = [
-  "tenureUnder3Months",
-  "tenure3To6Months",
-  "tenure6To12Months",
-  "tenureOver1Year",
-] as const;
+const TENURE_KEYS = ["tenure6To12Months", "tenureOver1Year"] as const;
 const LEVEL_KEYS = ["levelExecutive", "levelManager", "levelStaff"] as const;
 const COST_KEYS = [
   "baseSalary",

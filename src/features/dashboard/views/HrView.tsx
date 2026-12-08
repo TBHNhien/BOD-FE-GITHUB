@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Award, CalendarDays, ChartPie, Network, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
 import { orgChartQueries, resolveOrgNodeLabel, type OrgChartNode } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
@@ -16,12 +15,8 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "../hooks/useDashboardSearchParams";
-import { executiveExtraQuery } from "../queries/executive.queries";
 import { hrQueries } from "../queries/hr.queries";
 import type { HrDepartment, HrKpi } from "../types/hr.type";
-import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.utils";
-import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
-import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
 const TENURE_COLORS = [
   "var(--chart-2)",
@@ -118,59 +113,17 @@ export const HrView = () => {
   const query = useQuery(hrQueries.detail(filterParams));
   const data = query.data;
 
-  const canReadExpense = can("CompanyExpense.ReadAll");
-  const activeMonth = clampMonth(params.month ?? getBusinessTodayParts().month);
-  const expenseFilter =
-    params.period === "month"
-      ? { year: params.year, month: activeMonth }
-      : params.period === "quarter"
-        ? { year: params.year, quarter: params.quarter }
-        : { year: params.year };
-
-  const expenseSummary = useQuery({
-    ...companyExpenseQueries.summary(expenseFilter),
-    enabled: canReadExpense,
-  });
   const canReadOrg = can("OrgUnit.Read");
   const orgTreeQuery = useQuery({
     ...orgChartQueries.tree({ includeInactive: false }),
     enabled: canReadOrg,
   });
-  const extraQuery = useQuery(executiveExtraQuery(filterParams));
 
-  const realCost = expenseSummary.data;
-  const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
-  const realTotalExpenseVnd = hasRealCost ? toAmountNumber(realCost!.totals.totalAmount) : null;
-  const realPersonnel = hasRealCost
-    ? realCost!.byCategory.find((c) => c.categoryCode === "PERSONNEL")
-    : undefined;
-  const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
-  const bePersonnelVnd = hasRealPersonnel
-    ? toAmountNumber(realPersonnel!.totals.totalAmount)
-    : null;
-  const bePersonnelSharePercent = hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : null;
-
-  const effectiveRevenueVnd = extraQuery.data
-    ? deriveExecutiveFinance(extraQuery.data, realTotalExpenseVnd).revenueVnd
-    : 0;
-
-  const hrCostResolved = resolveHrPersonnelCost({
-    entered: data?.personnelCost,
-    bePersonnelVnd,
-    bePersonnelSharePercent,
-    beTotalCompanyExpenseVnd: realTotalExpenseVnd,
-    effectiveRevenueVnd,
-  });
-
-  const periodMonths = params.period === "month" ? 1 : params.period === "quarter" ? 3 : 12;
   const rawHeadcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
 
-  // Chi phí nhân sự bình quân / người / tháng; thiếu mẫu số → "—", không bù số mẫu.
-  const costVnd = hrCostResolved.amountVnd;
-  const avgCostVnd =
-    costVnd !== null && costVnd > 0 && rawHeadcount > 0
-      ? Math.round(costVnd / rawHeadcount / periodMonths)
-      : null;
+  // Lấy trực tiếp field "Lương trung bình" (baseSalary) nhập ở Nhập số liệu → Nhân sự:
+  // theo tháng = đúng số tháng đó, theo năm = cộng tất cả các tháng đã nhập trong năm.
+  const avgCostVnd = data?.personnelCost?.averageSalaryVnd ?? null;
   const kpiOf = (key: HrKpi["key"]) => data?.kpis.find((k) => k.key === key);
 
   // Chart 1 (thay dải thẻ KPI): Tổng = Hiện hữu + Tuyển mới (xanh); Nghỉ việc (đỏ); chân thẻ là chi phí bình quân.
@@ -201,6 +154,7 @@ export const HrView = () => {
   }));
 
   // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
+  // Chỉ có 2 mốc "> 6 tháng" (6 – < 12 tháng) và "> 1 năm".
   const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
     ...row,
     label: tTenure(row.code),

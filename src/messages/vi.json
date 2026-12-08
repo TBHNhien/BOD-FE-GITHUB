@@ -2844,7 +2844,7 @@
       "detailTitle": "Chi Tiết Khách Hàng Tiềm Năng",
       "searchPlaceholder": "Tìm theo tên công ty, mã, email, số điện thoại...",
       "createButton": "Tạo Lead",
-      "createTitle": "Tạo Khách Hàng Tiềm Năng Mới",
+      "createTitle": "Tạo Tiềm Năng Mới",
       "createDescription": "Chọn khách hàng CRM trước, rồi mô tả nhu cầu dự án tiềm năng.",
       "editTitle": "Cập Nhật Khách Hàng Tiềm Năng",
       "filterTitle": "Lọc Khách Hàng Tiềm Năng",
@@ -3426,8 +3426,8 @@
     },
     "hr": {
       "flowCard": "Quân Số & Biến Động Trong Tháng",
-      "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
-      "levelCard": "Cơ Cấu Cấp Bậc (Cuối Tháng)",
+      "tenureCard": "Thâm Niên (Cuối Tháng)",
+      "levelCard": "Cấp Bậc (Cuối Tháng)",
       "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
@@ -3435,14 +3435,12 @@
         "headcount": "Quân số tham chiếu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
-        "tenureUnder3Months": "Thâm niên dưới 3 tháng",
-        "tenure3To6Months": "Thâm niên 3 – dưới 6 tháng",
-        "tenure6To12Months": "Thâm niên 6 – dưới 12 tháng",
-        "tenureOver1Year": "Thâm niên từ 1 năm",
+        "tenure6To12Months": "Thâm niên > 6 tháng (6 – dưới 12 tháng)",
+        "tenureOver1Year": "Thâm niên > 1 năm",
         "levelExecutive": "Ban điều hành (BĐH)",
         "levelManager": "Quản lý",
         "levelStaff": "Nhân viên",
-        "baseSalary": "Lương cơ bản",
+        "baseSalary": "Lương trung bình",
         "bonusAllowance": "Thưởng & phụ cấp",
         "insuranceWelfare": "BHXH & phúc lợi",
         "trainingRecruiting": "Đào tạo & tuyển dụng"
@@ -3633,29 +3631,29 @@
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Tổng Quan Nhân Sự (Hiện hữu / Tuyển mới / Nghỉ việc)",
+              "Nhân Sự (Hiện hữu / Tuyển mới / Nghỉ việc)",
               "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
               "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0"
             ],
             [
-              "Chi phí nhân sự bình quân (chân thẻ Tổng Quan Nhân Sự)",
+              "Chi phí nhân sự bình quân (chân thẻ Nhân Sự)",
               "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng (4 ô)",
               "= tổng 4 ô ÷ quân số. Không nhập thì lấy nhóm Nhân sự ở Chi phí doanh nghiệp"
             ],
             [
-              "Cơ Cấu Phòng Ban",
+              "Phòng Ban",
               "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Sơ đồ tổ chức → Sửa nhanh nhân sự (Số nhân sự)",
               "Org chưa có số thì lấy phòng ban từ HRM"
             ],
             [
-              "Cơ Cấu Cấp Độ",
+              "Cấp Độ",
               "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Ban điều hành (BĐH), Quản lý, Nhân viên",
               "Lấy tháng mới nhất có nhập trong kỳ"
             ],
             [
-              "Cơ Cấu Thâm Niên",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 4 ô thâm niên",
-              "Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
+              "Thâm Niên",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
+              "Biểu đồ chỉ hiện 2 mốc: > 6 tháng (6 – < 12 tháng) và > 1 năm; mốc dưới 6 tháng không vẽ. Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
             ],
             [
               "Sơ Đồ Tổ Chức",
@@ -3867,17 +3865,14 @@
               "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
               "Chưa hiện ở màn BOD nào"
             ],
+            ["Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc", "1 → Nhân Sự → Nhân Sự"],
             [
-              "Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc",
-              "1 → Nhân Sự → Tổng Quan Nhân Sự"
-            ],
-            [
-              "Nhập số liệu → Nhân sự → 4 ô thâm niên / 3 ô cấp độ",
-              "1 → Nhân Sự → Cơ Cấu Thâm Niên / Cơ Cấu Cấp Độ"
+              "Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm) / 3 ô cấp độ",
+              "1 → Nhân Sự → Thâm Niên / Cấp Độ"
             ],
             [
               "Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng",
-              "1 → Nhân Sự → Tổng Quan Nhân Sự (Chi phí nhân sự bình quân)"
+              "1 → Nhân Sự → Nhân Sự (Chi phí nhân sự bình quân)"
             ],
             [
               "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
@@ -3904,7 +3899,7 @@
               "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
               "1 → Điều Hành → Cơ Cấu Chi Phí; là Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
             ],
-            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
+            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Phòng Ban, Sơ Đồ Tổ Chức"],
             ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
             [
               "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",
@@ -3973,14 +3968,14 @@
             ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
             ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
             ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
-            ["Lương cơ bản", "667.000.000"],
+            ["Lương trung bình", "667.000.000"],
             ["Thưởng & phụ cấp", "110.400.000"],
             ["BHXH & phúc lợi", "143.405.000"],
             ["Đào tạo & tuyển dụng", "18.500.000"]
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Tổng Quan Nhân Sự (Hiện hữu 43, Tuyển mới 3, Nghỉ việc 1), Cơ Cấu Thâm Niên, Cơ Cấu Cấp Độ.",
+          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (Hiện hữu 43, Tuyển mới 3, Nghỉ việc 1), Thâm Niên, Cấp Độ.",
           "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
           "Chi phí nhân sự bình quân = 939.305.000 ÷ 46 ≈ 20,4 triệu/người/tháng."
         ]

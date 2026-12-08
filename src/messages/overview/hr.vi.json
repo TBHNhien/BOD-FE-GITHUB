@@ -86,7 +86,7 @@
     }
   },
   "structure": {
-    "title": "Cơ Cấu Phòng Ban",
+    "title": "Phòng Ban",
     "subtitle": "Theo phòng ban",
     "center": "Nhân sự",
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
@@ -130,20 +130,18 @@
     "ops": "Vận hành & Hỗ trợ"
   },
   "levels": {
-    "title": "Cơ Cấu Cấp Độ",
+    "title": "Cấp Độ",
     "subtitle": "Cơ cấu cấp bậc nhân sự toàn công ty",
     "executive": "Ban điều hành",
     "manager": "Quản lý",
     "staff": "Nhân viên"
   },
   "tenures": {
-    "title": "Cơ Cấu Thâm Niên",
+    "title": "Thâm Niên",
     "subtitle": "Theo thời gian gắn bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
-    "under3m": "< 3 tháng",
-    "from3to6m": "3 – < 6 tháng",
-    "from6to12m": "6 – < 12 tháng",
-    "over1y": "≥ 1 năm"
+    "from6to12m": "> 6 tháng",
+    "over1y": "> 1 năm"
   },
   "openings": {
     "title": "Vị Trí Đang Tuyển (Top 5)",
@@ -222,7 +220,7 @@
     "bod": "Ban điều hành"
   },
   "headcountFlow": {
-    "title": "Tổng Quan Nhân Sự",
+    "title": "Nhân Sự",
     "aria": "Biểu đồ vòng tổng nhân sự, tuyển mới và nghỉ việc",
     "existing": "Hiện hữu",
     "hires": "Tuyển mới",
