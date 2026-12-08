@@ -228,6 +228,8 @@ export interface PersonnelCostData {
   bonusAllowance: number | null;
   insuranceWelfare: number | null;
   trainingRecruiting: number | null;
+  /** Tổng chi phí nhân sự của tháng do BE gom từ `company_expenses` nhóm `PERSONNEL`; chỉ đọc, không gửi lên khi PUT. */
+  personnelCostTotal?: number | null;
 }
 
 export interface HrMonthData {

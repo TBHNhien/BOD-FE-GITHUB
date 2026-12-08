@@ -6,15 +6,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Award, Banknote, TriangleAlert, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import {
-  DetailFormSkeleton,
-  ErrorState,
-  KpiTile,
-  SectionCard,
-  useConfirm,
-} from "@/shared/components";
+import { DetailFormSkeleton, ErrorState, SectionCard, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshHrMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_HR_FORM,
@@ -97,15 +91,11 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     const num = (v: string | undefined) => canonicalToNullableNumber(v ?? "");
     const headcount = num(watched.headcount);
     const levelTotal = sumNullable(LEVEL_KEYS.map((key) => num(watched[key])));
-    const totalCost = sumNullable(COST_KEYS.map((key) => num(watched[key])));
     return {
       headcount,
       levelTotal,
       // Chỉ nhắc khi đã nhập cả hai phía; không chặn lưu (BE cho phép lệch).
       levelMismatch: levelTotal !== null && headcount !== null && levelTotal !== headcount,
-      totalCost,
-      costPerHead:
-        totalCost !== null && headcount !== null && headcount > 0 ? totalCost / headcount : null,
     };
   }, [watched]);
 
@@ -191,21 +181,6 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         }}
         className="space-y-5"
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <KpiTile
-            label={t("hr.kpi.totalCost")}
-            value={live.totalCost === null ? "—" : formatVndCurrency(live.totalCost)}
-            icon={<Banknote />}
-            iconTone="primary"
-          />
-          <KpiTile
-            label={t("hr.kpi.costPerHead")}
-            value={live.costPerHead === null ? "—" : formatVndCurrency(live.costPerHead)}
-            icon={<Users />}
-            iconTone="info"
-          />
-        </div>
-
         {/* Nguồn của màn Nhân sự 1.2: quân số, tuyển/nghỉ, thâm niên, cấp bậc */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
           <SectionCard

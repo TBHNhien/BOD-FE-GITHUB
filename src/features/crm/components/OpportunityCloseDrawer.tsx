@@ -73,7 +73,7 @@ export const OpportunityCloseDrawer = ({
   const queryClient = useQueryClient();
 
   const { projects, owners } = useCrmLookups({
-    projects: mode === "won",
+    unlinkedProjects: mode === "won",
     owners: mode === "won",
   });
 
@@ -124,6 +124,7 @@ export const OpportunityCloseDrawer = ({
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.lookups("projects") });
     void queryClient.invalidateQueries({ queryKey: projectKeys.all });
     void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
     void queryClient.invalidateQueries({ queryKey: ["partners"] });

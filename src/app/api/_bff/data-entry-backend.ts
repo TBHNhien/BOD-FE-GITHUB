@@ -194,6 +194,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           bonusAllowance: pick(cost, "bonusAllowance"),
           insuranceWelfare: pick(cost, "insuranceWelfare"),
           trainingRecruiting: pick(cost, "trainingRecruiting"),
+          personnelCostTotal: pick(cost, "personnelCostTotal"),
         },
         ...auditOf([metrics, cost]),
       };

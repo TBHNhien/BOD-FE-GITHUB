@@ -245,12 +245,22 @@ export const crmService = {
     return res.data.items.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
   },
 
-  getProjectOptions: async (options?: { signal?: AbortSignal }): Promise<CrmLookupOption[]> => {
+  getProjectOptions: async (options?: {
+    signal?: AbortSignal;
+    hasOpportunity?: boolean;
+    customerPartnerId?: number | null;
+  }): Promise<CrmLookupOption[]> => {
+    const qs = toQueryString({
+      page: 1,
+      pageSize: 100,
+      hasOpportunity: options?.hasOpportunity,
+      customerPartnerId: options?.customerPartnerId ?? undefined,
+    });
     const res = await callApi<PaginatedData<{ id: number; code: string; name: string }>>(
-      `${ApiRouters.PROJECTS.ROOT}?page=1&pageSize=100`,
+      `${ApiRouters.PROJECTS.ROOT}${qs}`,
       undefined,
       "get",
-      options,
+      { signal: options?.signal },
     );
     if (!res.result || !Array.isArray(res.data?.items)) return [];
     return res.data.items.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
