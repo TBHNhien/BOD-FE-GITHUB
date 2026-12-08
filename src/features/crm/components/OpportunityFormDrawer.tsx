@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BriefcaseBusiness, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   DatePickerField,
@@ -19,30 +20,40 @@ import {
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { CRM_OPEN_STAGES, CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
 import { buildRandomOpportunityForm } from "../crm.autofill";
-import { crmKeys, useCrmLookups } from "../queries/crm.queries";
+import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpportunityDetail } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
 
-const opportunitySchema = z.object({
-  name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội."),
-  opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
-  stage: z.enum(["DISCOVERY", "EVALUATION", "PROPOSAL", "NEGOTIATION"]),
-  expectedValue: z
-    .string()
-    .trim()
-    .refine((v) => v !== "" && Number(v) >= 0, "Giá trị dự kiến không hợp lệ."),
-  probability: z
-    .number("Xác suất phải từ 0 đến 100%.")
-    .int("Xác suất phải là số nguyên.")
-    .min(0, "Xác suất phải từ 0 đến 100%.")
-    .max(100, "Xác suất phải từ 0 đến 100%."),
-  expectedCloseDate: z.string().optional(),
-  partnerId: z.string(),
-  ownerUserId: z.string(),
-  notes: z.string().trim().optional(),
-});
+const opportunitySchema = z
+  .object({
+    name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội."),
+    opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
+    stage: z.enum(["DISCOVERY", "EVALUATION", "PROPOSAL", "NEGOTIATION"]),
+    expectedValue: z
+      .string()
+      .trim()
+      .refine((v) => v !== "" && Number(v) >= 0, "Giá trị dự kiến không hợp lệ."),
+    probability: z
+      .number("Xác suất phải từ 0 đến 100%.")
+      .int("Xác suất phải là số nguyên.")
+      .min(0, "Xác suất phải từ 0 đến 100%.")
+      .max(100, "Xác suất phải từ 0 đến 100%."),
+    expectedCloseDate: z.string().optional(),
+    partnerId: z.string(),
+    ownerUserId: z.string(),
+    notes: z.string().trim().optional(),
+  })
+  .superRefine((values, ctx) => {
+    if (!values.partnerId || values.partnerId === NONE_VALUE) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["partnerId"],
+        message: "Vui lòng chọn khách hàng CRM.",
+      });
+    }
+  });
 
 type OpportunityFormValues = z.infer<typeof opportunitySchema>;
 
@@ -66,9 +77,21 @@ export const OpportunityFormDrawer = ({
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
+  const { can } = usePermissions();
   const isEdit = Boolean(opportunity);
+  const canReadCustomers = can("CrmCustomer.ReadAll");
 
-  const { owners, partners } = useCrmLookups({ owners: open, partners: open });
+  const { owners } = useCrmLookups({ owners: open });
+  const customersQuery = useQuery({
+    ...crmQueries.customerPortfolio({
+      isCustomer: true,
+      page: 1,
+      pageSize: 200,
+      status: "ACTIVE",
+    }),
+    enabled: open && canReadCustomers,
+  });
+  const customers = customersQuery.data?.customers.items ?? [];
 
   const form = useForm<OpportunityFormValues>({
     resolver: zodResolver(opportunitySchema),
@@ -231,18 +254,35 @@ export const OpportunityFormDrawer = ({
               label={t("opportunities.fields.expectedCloseDate")}
             />
           </div>
-          {partners.length > 0 && (
+          {canReadCustomers ? (
             <SelectField
               name="partnerId"
               label={t("leads.fields.partner")}
+              required
               options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...partners.map((item) => ({
+                { value: NONE_VALUE, label: t("leads.placeholders.partner") },
+                ...(opportunity?.partnerId &&
+                !customers.some((item) => item.id === opportunity.partnerId)
+                  ? [
+                      {
+                        value: String(opportunity.partnerId),
+                        label: t("leads.partnerRetired", {
+                          name:
+                            opportunity.partnerName ??
+                            opportunity.leadCompanyName ??
+                            String(opportunity.partnerId),
+                        }),
+                      },
+                    ]
+                  : []),
+                ...customers.map((item) => ({
                   value: String(item.id),
-                  label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                  label: `${item.name} (${item.code})`,
                 })),
               ]}
             />
+          ) : (
+            <p className="text-muted-foreground text-xs">{t("leads.hints.partnerNoAccess")}</p>
           )}
           {owners.length > 0 && (
             <SelectField

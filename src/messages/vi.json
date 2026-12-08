@@ -2825,7 +2825,7 @@
       "searchPlaceholder": "Tìm theo tên công ty, mã, email, số điện thoại...",
       "createButton": "Tạo Lead",
       "createTitle": "Tạo Khách Hàng Tiềm Năng Mới",
-      "createDescription": "Nhập thông tin doanh nghiệp và nhu cầu ban đầu.",
+      "createDescription": "Chọn khách hàng CRM trước, rồi mô tả nhu cầu dự án tiềm năng.",
       "editTitle": "Cập Nhật Khách Hàng Tiềm Năng",
       "filterTitle": "Lọc Khách Hàng Tiềm Năng",
       "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
@@ -2863,14 +2863,25 @@
         "status": "Trạng thái",
         "industry": "Lĩnh vực",
         "owner": "Người phụ trách",
-        "partner": "Đối tác liên kết",
+        "partner": "Khách hàng CRM",
         "project": "Dự án liên kết",
-        "needDescription": "Nhu cầu triển khai",
+        "needDescription": "Nhu cầu / tên dự án tiềm năng",
         "notes": "Ghi chú",
         "finalValue": "Giá trị chốt hợp đồng",
         "closedAt": "Ngày chốt",
         "createdAt": "Ngày tạo",
         "updatedAt": "Cập nhật gần nhất"
+      },
+      "placeholders": {
+        "partner": "Chọn khách hàng CRM..."
+      },
+      "partnerRetired": "{name} (Ngưng sử dụng)",
+      "hints": {
+        "partnerRequired": "Bắt buộc chọn khách hàng đã tạo trước (isCustomer).",
+        "partnerSelected": "Đã chọn: {name}. Để trống tên/liên hệ → BE kế thừa từ khách hàng.",
+        "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
+        "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
+        "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn."
       },
       "kpiAria": "Chỉ số tổng quan Lead",
       "kpi": {
@@ -2915,6 +2926,14 @@
       "closeWonSubmit": "Xác nhận chốt thắng",
       "closeWonSuccess": "Đã chốt thắng cơ hội thành công.",
       "closeWonCreated": "Đã chốt thắng và tự động khởi tạo khách hàng \"{name}\".",
+      "closeWonProjectCreated": "Đã chốt thắng và tạo dự án \"{name}\" (Chưa triển khai).",
+      "closeWonProjectLinked": "Đã chốt thắng và gắn vào dự án có sẵn.",
+      "projectCreateNew": "Tạo dự án mới (PLANNED)",
+      "hints": {
+        "closeWonCustomer": "Khách hàng: {name} — đã gắn sẵn trên cơ hội.",
+        "projectMode": "Mặc định tạo dự án mới. Chỉ chọn dự án có sẵn khi muốn gắn lại.",
+        "projectNameDefault": "Để trống thì BE lấy tên cơ hội."
+      },
       "closeLostButton": "Đóng thất bại",
       "closeLostTitle": "Đóng Cơ Hội Thất Bại (Close Lost)",
       "closeLostSubmit": "Xác nhận đóng thất bại",
@@ -2931,7 +2950,11 @@
         "closedAt": "Ngày chốt",
         "customerName": "Tên khách hàng",
         "taxCode": "Mã số thuế",
-        "project": "Dự án liên kết",
+        "project": "Dự án",
+        "projectName": "Tên dự án mới",
+        "projectDescription": "Mô tả dự án",
+        "projectStartDate": "Ngày bắt đầu dự án",
+        "managerUserId": "Quản lý dự án (PM)",
         "lostReason": "Lý do thất bại",
         "customerOrLead": "Khách hàng / Doanh nghiệp"
       },
@@ -3449,10 +3472,11 @@
         "notes": "Ghi chú hợp đồng thuê bao..."
       },
       "comboBadge": "Combo",
+      "createCustomer": "Thêm khách hàng",
       "partnerRetired": "{name} (Ngưng sử dụng)",
       "productRetired": "{name} (Ngưng sử dụng)",
       "hints": {
-        "partnerNoAccess": "Không có quyền đọc danh mục khách hàng CRM — không tạo được thuê bao.",
+        "partnerNoAccess": "Không có quyền đọc danh mục đối tác (/api/partners) — không tạo được thuê bao.",
         "mrrSuggested": "Gợi ý từ gói: {value}/tháng (có thể sửa nếu chiết khấu).",
         "productRequired": "Vui lòng chọn sản phẩm (gói chung hoặc thuê bao custom)."
       },

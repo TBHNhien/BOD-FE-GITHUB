@@ -6,8 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { projectKeys } from "@/features/projects";
 import {
   AppButton,
   DatePickerField,
@@ -18,7 +19,6 @@ import {
   TextareaField,
   toast,
 } from "@/shared/components";
-import { projectKeys } from "@/features/projects";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
@@ -34,9 +34,11 @@ const closeWonSchema = z.object({
     .trim()
     .refine((v) => v !== "" && Number(v) >= 0, "Vui lòng nhập giá trị chốt hợp lệ."),
   closedAt: z.string().trim().min(1, "Vui lòng chọn ngày chốt."),
-  customerName: z.string().trim().optional(),
-  taxCode: z.string().trim().optional(),
   projectId: z.string(),
+  projectName: z.string().trim().optional(),
+  projectDescription: z.string().trim().optional(),
+  projectStartDate: z.string().trim().optional(),
+  managerUserId: z.string(),
   notes: z.string().trim().optional(),
 });
 
@@ -70,16 +72,21 @@ export const OpportunityCloseDrawer = ({
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { projects } = useCrmLookups({ projects: mode === "won" });
+  const { projects, owners } = useCrmLookups({
+    projects: mode === "won",
+    owners: mode === "won",
+  });
 
   const wonForm = useForm<CloseWonValues>({
     resolver: zodResolver(closeWonSchema),
     defaultValues: {
       finalValue: String(opportunity.expectedValue ?? 0),
       closedAt: todayIso(),
-      customerName: opportunity.partnerName ?? opportunity.leadCompanyName ?? "",
-      taxCode: "",
       projectId: opportunity.projectId ? String(opportunity.projectId) : NONE_VALUE,
+      projectName: opportunity.name,
+      projectDescription: opportunity.notes ?? "",
+      projectStartDate: todayIso(),
+      managerUserId: NONE_VALUE,
       notes: "",
     },
   });
@@ -92,14 +99,19 @@ export const OpportunityCloseDrawer = ({
     },
   });
 
+  const selectedProjectId = useWatch({ control: wonForm.control, name: "projectId" });
+  const isLinkExisting = Boolean(selectedProjectId && selectedProjectId !== NONE_VALUE);
+
   useEffect(() => {
     if (mode === "won") {
       wonForm.reset({
         finalValue: String(opportunity.expectedValue ?? 0),
         closedAt: todayIso(),
-        customerName: opportunity.partnerName ?? opportunity.leadCompanyName ?? "",
-        taxCode: "",
         projectId: opportunity.projectId ? String(opportunity.projectId) : NONE_VALUE,
+        projectName: opportunity.name,
+        projectDescription: opportunity.notes ?? "",
+        projectStartDate: todayIso(),
+        managerUserId: opportunity.ownerUserId ? String(opportunity.ownerUserId) : NONE_VALUE,
         notes: "",
       });
     } else if (mode === "lost") {
@@ -112,24 +124,43 @@ export const OpportunityCloseDrawer = ({
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
+    void queryClient.invalidateQueries({ queryKey: projectKeys.all });
     void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
     void queryClient.invalidateQueries({ queryKey: ["partners"] });
   };
 
   const wonAction = useFormAction<CloseWonValues, CrmCloseWonResult>({
     form: wonForm,
-    action: (values) =>
-      crmService.closeWonOpportunity(opportunity.id, {
+    action: (values) => {
+      const projectId = toOptionalNumber(values.projectId);
+      return crmService.closeWonOpportunity(opportunity.id, {
         finalValue: Number(values.finalValue) || 0,
         closedAt: values.closedAt,
-        projectId: toOptionalNumber(values.projectId),
-        customerName: values.customerName?.trim() || null,
-        taxCode: values.taxCode?.trim() || null,
+        projectId,
+        projectName: projectId ? null : values.projectName?.trim() || null,
+        projectDescription: projectId ? null : values.projectDescription?.trim() || null,
+        projectStartDate: projectId ? null : values.projectStartDate?.trim() || null,
+        managerUserId: projectId ? null : toOptionalNumber(values.managerUserId),
         notes: values.notes?.trim() || null,
-      }),
+      });
+    },
     onSuccess: (data) => {
       invalidateAll();
       onClose();
+      if (data?.projectCreated && data.projectId) {
+        toast.success(
+          t("opportunities.closeWonProjectCreated", {
+            name: data.projectName ?? data.projectCode ?? String(data.projectId),
+          }),
+        );
+        router.push(PATHS.PROJECTS.DETAIL(data.projectId));
+        return;
+      }
+      if (data?.projectId) {
+        toast.success(t("opportunities.closeWonProjectLinked"));
+        router.push(PATHS.PROJECTS.DETAIL(data.projectId));
+        return;
+      }
       toast.success(
         data?.partnerCreated
           ? t("opportunities.closeWonCreated", { name: data.partnerName })
@@ -188,20 +219,57 @@ export const OpportunityCloseDrawer = ({
           >
             <MoneyField name="finalValue" label={t("opportunities.fields.finalValue")} required />
             <DatePickerField name="closedAt" label={t("opportunities.fields.closedAt")} required />
-            <InputField name="customerName" label={t("opportunities.fields.customerName")} />
-            <InputField name="taxCode" label={t("opportunities.fields.taxCode")} />
-            {projects.length > 0 && (
+            <p className="text-muted-foreground text-xs">
+              {t("opportunities.hints.closeWonCustomer", {
+                name: opportunity.partnerName ?? opportunity.leadCompanyName ?? "—",
+              })}
+            </p>
+            <div className="space-y-1.5">
               <SelectField
                 name="projectId"
                 label={t("opportunities.fields.project")}
                 options={[
-                  { value: NONE_VALUE, label: t("common.noneOption") },
+                  { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
                   ...projects.map((item) => ({
                     value: String(item.id),
                     label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
                   })),
                 ]}
               />
+              <p className="text-muted-foreground text-xs">
+                {t("opportunities.hints.projectMode")}
+              </p>
+            </div>
+            {!isLinkExisting && (
+              <>
+                <InputField
+                  name="projectName"
+                  label={t("opportunities.fields.projectName")}
+                  helperText={t("opportunities.hints.projectNameDefault")}
+                />
+                <TextareaField
+                  name="projectDescription"
+                  label={t("opportunities.fields.projectDescription")}
+                  rows={3}
+                />
+                <DatePickerField
+                  name="projectStartDate"
+                  label={t("opportunities.fields.projectStartDate")}
+                />
+                {owners.length > 0 && (
+                  <SelectField
+                    name="managerUserId"
+                    label={t("opportunities.fields.managerUserId")}
+                    options={[
+                      { value: NONE_VALUE, label: t("common.noneOption") },
+                      ...owners.map((item) => ({
+                        value: String(item.id),
+                        label: item.label,
+                      })),
+                    ]}
+                  />
+                )}
+              </>
             )}
             <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
           </form>

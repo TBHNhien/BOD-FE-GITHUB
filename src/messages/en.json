@@ -2825,7 +2825,7 @@
       "searchPlaceholder": "Search by company, code, email, phone...",
       "createButton": "Create Lead",
       "createTitle": "Create New Lead",
-      "createDescription": "Enter company details and initial requirement.",
+      "createDescription": "Pick a CRM customer first, then describe the prospective project need.",
       "editTitle": "Edit Lead",
       "filterTitle": "Filter Leads",
       "emptyTitle": "No Leads Found",
@@ -2863,14 +2863,25 @@
         "status": "Status",
         "industry": "Industry",
         "owner": "Owner",
-        "partner": "Linked partner",
+        "partner": "CRM customer",
         "project": "Linked project",
-        "needDescription": "Requirement",
+        "needDescription": "Need / prospective project name",
         "notes": "Notes",
         "finalValue": "Closed contract value",
         "closedAt": "Closed date",
         "createdAt": "Created at",
         "updatedAt": "Last updated"
+      },
+      "placeholders": {
+        "partner": "Select a CRM customer..."
+      },
+      "partnerRetired": "{name} (Retired)",
+      "hints": {
+        "partnerRequired": "A CRM customer (isCustomer) must be selected first.",
+        "partnerSelected": "Selected: {name}. Leave company/contact blank to inherit from the customer.",
+        "partnerNoAccess": "No CRM customer access — cannot create leads.",
+        "needDescription": "Describe the need clearly when one customer has multiple leads.",
+        "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer."
       },
       "kpiAria": "Lead overview metrics",
       "kpi": {
@@ -2915,6 +2926,14 @@
       "closeWonSubmit": "Confirm Close Won",
       "closeWonSuccess": "Opportunity closed as won.",
       "closeWonCreated": "Opportunity closed won and customer \"{name}\" was created automatically.",
+      "closeWonProjectCreated": "Closed won and created project \"{name}\" (Planned).",
+      "closeWonProjectLinked": "Closed won and linked to an existing project.",
+      "projectCreateNew": "Create new project (PLANNED)",
+      "hints": {
+        "closeWonCustomer": "Customer: {name} — already linked on the opportunity.",
+        "projectMode": "Creates a new project by default. Pick an existing one only to relink.",
+        "projectNameDefault": "Leave blank to use the opportunity name."
+      },
       "closeLostButton": "Close Lost",
       "closeLostTitle": "Close Opportunity As Lost",
       "closeLostSubmit": "Confirm Close Lost",
@@ -2931,7 +2950,11 @@
         "closedAt": "Closed date",
         "customerName": "Customer name",
         "taxCode": "Tax code",
-        "project": "Linked project",
+        "project": "Project",
+        "projectName": "New project name",
+        "projectDescription": "Project description",
+        "projectStartDate": "Project start date",
+        "managerUserId": "Project manager",
         "lostReason": "Lost reason",
         "customerOrLead": "Customer / Company"
       },
@@ -3445,14 +3468,15 @@
       },
       "placeholders": {
         "product": "Select a product...",
-        "customerName": "Select a CRM customer...",
+        "customerName": "Select a partner / customer...",
         "notes": "Subscription notes..."
       },
       "comboBadge": "Combo",
+      "createCustomer": "Add customer",
       "partnerRetired": "{name} (Retired)",
       "productRetired": "{name} (Retired)",
       "hints": {
-        "partnerNoAccess": "No CRM customer access — cannot create subscriptions.",
+        "partnerNoAccess": "No partner catalog access (/api/partners) — cannot create subscriptions.",
         "mrrSuggested": "Suggested from plan: {value}/month (editable for discounts).",
         "productRequired": "Select a product (generic plan or custom subscription)."
       },
