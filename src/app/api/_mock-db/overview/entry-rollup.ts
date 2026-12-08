@@ -1249,18 +1249,11 @@ const overlayHrWorkforce = (
     pickStock(months, state.hrByMonth, (rec) => keys.some((k) => rec.metrics.workforce[k] !== null))
       .record?.metrics.workforce ?? null;
 
-  const tenureKeys = [
-    "tenureUnder3Months",
-    "tenure3To6Months",
-    "tenure6To12Months",
-    "tenureOver1Year",
-  ] as const;
+  const tenureKeys = ["tenure6To12Months", "tenureOver1Year"] as const;
   const tenureCodes: Record<
     (typeof tenureKeys)[number],
     HrDashboardData["tenures"][number]["code"]
   > = {
-    tenureUnder3Months: "under3m",
-    tenure3To6Months: "from3to6m",
     tenure6To12Months: "from6to12m",
     tenureOver1Year: "over1y",
   };

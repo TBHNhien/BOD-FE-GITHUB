@@ -140,8 +140,6 @@
     "title": "Tenure",
     "subtitle": "By length of service",
     "aria": "Donut chart of headcount by tenure",
-    "under3m": "< 3 months",
-    "from3to6m": "3 – < 6 months",
     "from6to12m": "> 6 months",
     "over1y": "> 1 year"
   },

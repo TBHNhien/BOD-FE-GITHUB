@@ -154,13 +154,11 @@ export const HrView = () => {
   }));
 
   // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
-  // Chỉ hiện 2 mốc "> 6 tháng" (6 – < 12 tháng) và "> 1 năm"; các mốc dưới 6 tháng không vẽ.
-  const tenureRows: HrDonutRow[] = (data?.tenures ?? [])
-    .filter((row) => row.code === "from6to12m" || row.code === "over1y")
-    .map((row) => ({
-      ...row,
-      label: tTenure(row.code),
-    }));
+  // Chỉ có 2 mốc "> 6 tháng" (6 – < 12 tháng) và "> 1 năm".
+  const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
+    ...row,
+    label: tTenure(row.code),
+  }));
 
   // Section 3: Org Chart thật; chưa có đơn vị nào thì thẻ hiện "chưa có dữ liệu".
   const orgRoots = orgTreeQuery.data ?? [];

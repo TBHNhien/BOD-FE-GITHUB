@@ -3426,8 +3426,8 @@
     },
     "hr": {
       "flowCard": "Headcount & Movement This Month",
-      "tenureCard": "Tenure Structure (Month End)",
-      "levelCard": "Level Structure (Month End)",
+      "tenureCard": "Tenure (Month End)",
+      "levelCard": "Levels (Month End)",
       "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
@@ -3435,10 +3435,8 @@
         "headcount": "Reference headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
-        "tenureUnder3Months": "Tenure under 3 months",
-        "tenure3To6Months": "Tenure 3 – under 6 months",
-        "tenure6To12Months": "Tenure 6 – under 12 months",
-        "tenureOver1Year": "Tenure 1+ year",
+        "tenure6To12Months": "Tenure > 6 months (6 – under 12 months)",
+        "tenureOver1Year": "Tenure > 1 year",
         "levelExecutive": "Executive board",
         "levelManager": "Managers",
         "levelStaff": "Staff",
@@ -3654,7 +3652,7 @@
             ],
             [
               "Tenure",
-              "System Settings → Data entry → HR → 4 tenure fields",
+              "System Settings → Data entry → HR → 2 tenure fields (> 6 months, > 1 year)",
               "The chart shows only 2 buckets: > 6 months (6 – < 12 months) and > 1 year; buckets under 6 months are not drawn. If headcount is entered but tenure is not, the card is empty"
             ],
             [
@@ -3871,7 +3869,10 @@
               "Not shown on any BOD screen yet"
             ],
             ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → Workforce"],
-            ["Data entry → HR → 4 tenure fields / 3 level fields", "1 → HR → Tenure / Levels"],
+            [
+              "Data entry → HR → 2 tenure fields (> 6 months, > 1 year) / 3 level fields",
+              "1 → HR → Tenure / Levels"
+            ],
             [
               "Data entry → HR → Monthly personnel cost",
               "1 → HR → Workforce (Average personnel cost)"

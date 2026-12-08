@@ -3426,8 +3426,8 @@
     },
     "hr": {
       "flowCard": "Quân Số & Biến Động Trong Tháng",
-      "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
-      "levelCard": "Cơ Cấu Cấp Bậc (Cuối Tháng)",
+      "tenureCard": "Thâm Niên (Cuối Tháng)",
+      "levelCard": "Cấp Bậc (Cuối Tháng)",
       "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
@@ -3435,10 +3435,8 @@
         "headcount": "Quân số tham chiếu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
-        "tenureUnder3Months": "Thâm niên dưới 3 tháng",
-        "tenure3To6Months": "Thâm niên 3 – dưới 6 tháng",
-        "tenure6To12Months": "Thâm niên 6 – dưới 12 tháng",
-        "tenureOver1Year": "Thâm niên từ 1 năm",
+        "tenure6To12Months": "Thâm niên > 6 tháng (6 – dưới 12 tháng)",
+        "tenureOver1Year": "Thâm niên > 1 năm",
         "levelExecutive": "Ban điều hành (BĐH)",
         "levelManager": "Quản lý",
         "levelStaff": "Nhân viên",
@@ -3654,7 +3652,7 @@
             ],
             [
               "Thâm Niên",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 4 ô thâm niên",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
               "Biểu đồ chỉ hiện 2 mốc: > 6 tháng (6 – < 12 tháng) và > 1 năm; mốc dưới 6 tháng không vẽ. Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
             ],
             [
@@ -3869,7 +3867,7 @@
             ],
             ["Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc", "1 → Nhân Sự → Nhân Sự"],
             [
-              "Nhập số liệu → Nhân sự → 4 ô thâm niên / 3 ô cấp độ",
+              "Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm) / 3 ô cấp độ",
               "1 → Nhân Sự → Thâm Niên / Cấp Độ"
             ],
             [

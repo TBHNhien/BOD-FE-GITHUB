@@ -2,8 +2,8 @@ import type { BlockDataStatus } from "./dashboard.type";
 
 /** Màn 1.2 — quân số, tuyển/nghỉ, phòng ban, thâm niên lấy từ BE (`hr-overview`); điểm nhấn và chi phí lấy từ Nhập số liệu. */
 
-/** 4 mốc thâm niên liên tục (họp BOD 04/12/2026). */
-export type HrTenureCode = "under3m" | "from3to6m" | "from6to12m" | "over1y";
+/** 2 mốc thâm niên: > 6 tháng (6 – < 12 tháng) và > 1 năm (BOD 08/12/2026). */
+export type HrTenureCode = "from6to12m" | "over1y";
 /** Cấp bậc nhập tay (HR_METRICS `levelExecutive/levelManager/levelStaff`). */
 export type HrLevelCode = "executive" | "manager" | "staff";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
