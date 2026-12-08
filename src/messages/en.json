@@ -1805,34 +1805,52 @@
     }
   },
   "saasCategories": {
-    "subtitle": "Categories for SaaS subscriptions. The code is generated and never changes.",
-    "createButton": "Add category",
-    "createTitle": "Add Plan Category",
-    "createDescription": "Active categories appear when entering a subscription.",
-    "editTitle": "Edit Plan Category",
-    "searchPlaceholder": "Search by category code or name...",
-    "createdSuccess": "SaaS plan category added.",
-    "updatedSuccess": "SaaS plan category updated.",
-    "deletedSuccess": "SaaS plan category deleted.",
-    "activatedSuccess": "Category reactivated.",
-    "deactivatedSuccess": "Category deactivated.",
-    "deleteTitle": "Delete category “{name}”?",
-    "deleteDescription": "The category leaves the picker for new subscriptions. Existing subscriptions keep this label.",
+    "subtitle": "SaaS product plans (price, billing cycle, products). The code is generated and never changes.",
+    "createButton": "Add plan",
+    "createTitle": "Add SaaS Plan",
+    "createDescription": "Active plans appear when entering a subscription.",
+    "editTitle": "Edit SaaS Plan",
+    "searchPlaceholder": "Search by plan code or name...",
+    "createdSuccess": "SaaS plan added.",
+    "updatedSuccess": "SaaS plan updated.",
+    "deletedSuccess": "SaaS plan deleted.",
+    "activatedSuccess": "Plan reactivated.",
+    "deactivatedSuccess": "Plan deactivated.",
+    "deleteTitle": "Delete plan “{name}”?",
+    "deleteDescription": "The plan leaves the picker for new subscriptions. Existing subscriptions keep this label.",
     "sortLabel": "Order {order}",
+    "comboBadge": "Combo",
+    "productsCount": "{count} products",
     "fields": {
-      "code": "Category code",
-      "name": "Category name",
+      "code": "Plan code",
+      "name": "Plan name",
       "description": "Description",
+      "price": "List price",
+      "billingCycle": "Billing cycle",
+      "products": "Products in plan",
+      "revenueShare": "Revenue share (%)",
       "sortOrder": "Sort order",
       "isActive": "Active"
     },
     "placeholders": {
-      "name": "e.g. Enterprise plan",
-      "description": "Who this category is for.",
+      "name": "e.g. SME Combo (HRM + CRM)",
+      "description": "Single, combo, or generic plan notes.",
+      "products": "Pick 0, 1, or many products...",
+      "revenueShare": "e.g. 60",
       "sortOrder": "0"
     },
+    "billingCycle": {
+      "MONTHLY": "Monthly",
+      "QUARTERLY": "Quarterly",
+      "YEARLY": "Yearly"
+    },
     "hints": {
-      "isActive": "Turn off to hide it from new subscriptions. Existing subscriptions keep this category."
+      "isActive": "Turn off to hide it from new subscriptions. Existing subscriptions keep this plan.",
+      "products": "0 products = generic · 1 = single · ≥ 2 = combo.",
+      "productsNoAccess": "No product catalog access — cannot link products to this plan.",
+      "combo": "Combo plan — optionally enter revenue share % (must total 100) or leave blank to split evenly.",
+      "revenueShare": "Leave all blank to split evenly. If one is filled, all must be filled and total 100.",
+      "monthlyEquivalent": "Equivalent ≈ {value}/month"
     },
     "status": {
       "active": "Active",
@@ -3413,7 +3431,8 @@
         "product": "Product",
         "customerName": "Customer",
         "planTier": "Plan tier",
-        "category": "Plan category",
+        "category": "SaaS plan",
+        "listPrice": "List price at signing",
         "mrr": "Monthly MRR",
         "startDate": "Start date",
         "endDate": "End date",
@@ -3426,9 +3445,17 @@
         "other": "Other costs"
       },
       "placeholders": {
-        "product": "Select or type product name...",
-        "customerName": "e.g. Minh Phat JSC",
+        "product": "Select a product...",
+        "customerName": "Select a CRM customer...",
         "notes": "Subscription notes..."
+      },
+      "comboBadge": "Combo",
+      "partnerRetired": "{name} (Retired)",
+      "productRetired": "{name} (Retired)",
+      "hints": {
+        "partnerNoAccess": "No CRM customer access — cannot create subscriptions.",
+        "mrrSuggested": "Suggested from plan: {value}/month (editable for discounts).",
+        "productRequired": "Select a product (generic plan or custom subscription)."
       },
       "kpi": {
         "activeMrr": "Active MRR",

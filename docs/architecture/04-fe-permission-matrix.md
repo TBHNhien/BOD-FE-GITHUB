@@ -144,7 +144,7 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | **Xoá mềm**                   | `DELETE /api/saas-categories/{id}`       | `SaasCategory.Delete`  | ẩn mục Xoá                                       |
 | Dropdown trên form thuê bao   | `GET /api/saas-categories?isActive=true` | `SaasCategory.ReadAll` | ẩn ô chọn; giữ `saasCategoryId` đang gắn khi lưu |
 
-Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `saasCategoryId` hoặc `null`, không gửi `planTier`.
+Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `partnerId` (bắt buộc), `saasCategoryId` hoặc `null`, `productId` theo loại gói (combo → `null`), không gửi `planTier` / `customerName` / `productName` (BE snapshot). Form gói (`SaasCategory`) gửi `price`, `billingCycle`, `productIds` hoặc `products[]` (combo %); không gửi `code`.
 
 ## Chi phí doanh nghiệp — `/company-expenses`
 

@@ -6,12 +6,16 @@ import {
   TruncatedText,
   type RowActionItem,
 } from "@/shared/components";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
 import type { SaasCategoryRecord } from "../types/saas-category.type";
 
 interface SaasCategoryCardListProps {
   items: readonly SaasCategoryRecord[];
   statusLabel: (isActive: boolean) => string;
   sortLabel: (order: number) => string;
+  billingCycleLabel: (cycle: SaasCategoryRecord["billingCycle"]) => string;
+  comboLabel: string;
+  productsLabel: (count: number) => string;
   rowActions: (record: SaasCategoryRecord) => {
     onEdit: () => void;
     readOnly?: boolean;
@@ -25,12 +29,16 @@ export const SaasCategoryCardList = ({
   items,
   statusLabel,
   sortLabel,
+  billingCycleLabel,
+  comboLabel,
+  productsLabel,
   rowActions,
   onOpenDetail,
 }: SaasCategoryCardListProps) => (
   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((category) => {
       const actions = rowActions(category);
+      const productCount = category.products?.length ?? 0;
       return (
         <div
           key={category.id}
@@ -54,6 +62,11 @@ export const SaasCategoryCardList = ({
               className="flex shrink-0 items-center gap-1"
               onClick={(event) => event.stopPropagation()}
             >
+              {category.isCombo && (
+                <StatusBadge tone="info" className="whitespace-nowrap">
+                  {comboLabel}
+                </StatusBadge>
+              )}
               <StatusBadge
                 tone={category.isActive ? "success" : "neutral"}
                 className="whitespace-nowrap"
@@ -63,9 +76,22 @@ export const SaasCategoryCardList = ({
               <RowActionsMenu {...actions} />
             </div>
           </div>
-          <p className="text-muted-foreground text-xs tabular-nums">
-            {sortLabel(category.sortOrder)}
-          </p>
+          <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
+            <span className="text-foreground font-semibold">
+              {category.price == null ? "—" : formatVndCurrency(category.price)}
+            </span>
+            <span>{billingCycleLabel(category.billingCycle)}</span>
+            {category.monthlyEquivalentPrice != null && (
+              <span>≈ {formatVndCurrency(category.monthlyEquivalentPrice)}/tháng</span>
+            )}
+            <span>{sortLabel(category.sortOrder)}</span>
+            <span>{productsLabel(productCount)}</span>
+          </div>
+          {productCount > 0 && (
+            <p className="text-muted-foreground text-xs">
+              {category.products.map((product) => product.productName).join(" · ")}
+            </p>
+          )}
           {Boolean(category.description) && (
             <TruncatedText
               text={category.description!}
