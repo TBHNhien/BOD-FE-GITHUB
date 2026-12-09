@@ -31,7 +31,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     description: "Bản ghi mẫu để kiểm tra biểu mẫu trên máy local.",
     customerPartnerId: "none",
     managerUserId: "none",
-    industryIds: [],
+    industryId: "none",
     salesUserIds: [],
     resources: PROJECT_RESOURCE_ROLES.reduce(
       (resources, role) => ({ ...resources, [role]: randomInt(0, 4) }),

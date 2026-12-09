@@ -683,6 +683,8 @@
       "noCustomer": "No customer selected",
       "customerLocked": "Customer cannot change after a contract or finance snapshot exists.",
       "noIndustries": "No industry catalog yet.",
+      "noIndustry": "No industry selected",
+      "multiIndustryWarning": "This project currently has multiple industries ({names}). Please select a single industry before saving.",
       "industriesLoadError": "Could not load the industry catalog.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
       "statusChangeReasonPlaceholder": "e.g. Reopen to add a phase and backfill finance snapshots.",
@@ -690,7 +692,7 @@
       "statusChangeReasonNeedCorrect": "Your account needs Project.DocumentCorrect to reopen a closed project.",
       "statusChangeReasonRequired": "Please enter a reason for the status change.",
       "addIndustry": "Add industry",
-      "industryPlaceholder": "Select industries",
+      "industryPlaceholder": "Select an industry",
       "industrySearch": "Search industries..."
     },
     "listMeta": {

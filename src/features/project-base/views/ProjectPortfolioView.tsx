@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +21,7 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { dxRevenueQueries, fromOverviewPeriod } from "@/features/digital-transform-revenue";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { projectQueries, useProjectScope } from "@/features/projects";
 import {
   ComboChart,
@@ -35,7 +35,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
-import { usePermissions } from "@/shared/auth/use-permissions";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
@@ -58,7 +57,6 @@ const filterParsers = {
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
-  const { can } = usePermissions();
 
   const {
     params: periodParams,
@@ -102,19 +100,6 @@ export const ProjectPortfolioView = () => {
     ],
   );
 
-  // Cơ cấu doanh thu theo tỉnh: API Project chưa có số này nên vẫn đọc `/digital-transformation/summary`
-  // (cần `DigitalTransformationRevenue.Read`; thiếu quyền thì ẩn thẻ).
-  const provinceRevenue = useQuery({
-    ...dxRevenueQueries.summary(
-      fromOverviewPeriod({
-        period: periodParams.period,
-        year: periodParams.year,
-        month: periodParams.month,
-        quarter: periodParams.quarter,
-      }),
-    ),
-    enabled: isDx && can("DigitalTransformationRevenue.Read"),
-  });
   const lookups = useQuery(projectQueries.lookups({ isDigitalTransformation }));
   // Tỉnh/Thành chỉ có ở nhóm Chuyển đổi số (tỉnh của khách hàng chính).
   const provinces = useQuery({ ...dxRevenueQueries.provinces(), enabled: isDx });
@@ -257,34 +242,56 @@ export const ProjectPortfolioView = () => {
       .map(([province, items]) => ({ key: province || "none", province, items }));
   })();
 
+  // Cơ cấu doanh thu theo tỉnh (Chuyển đổi số): lấy thẳng từ `projects/dashboard` (`provinceRevenueBreakdown`).
+  // Nếu có nhiều loại tiền (`currency = "MULTI"`), ưu tiên lọc theo VND (hoặc đồng tiền đầu tiên) trước khi vẽ.
   const PROVINCE_TOP = 5;
-  const provinceList = provinceRevenue.data?.provinces ?? [];
+  const provinceCurrencyGroup = isMultiCurrency
+    ? (financial?.byCurrency.find((group) => group.currency === "VND") ??
+      financial?.byCurrency[0] ??
+      null)
+    : (financial ?? null);
+  const provinceTotalRevenue = provinceCurrencyGroup?.totalRecognizedRevenue ?? null;
+  const rawProvinceList = (data?.provinceRevenueBreakdown ?? [])
+    .map((item) => {
+      const scoped = isMultiCurrency
+        ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
+        : item;
+      return {
+        provinceId: item.provinceId,
+        provinceName: item.provinceName,
+        revenue: scoped?.revenue ?? null,
+        percentage: scoped?.percentage ?? null,
+      };
+    })
+    .filter((item) => item.revenue !== null && item.revenue > 0);
+
+  const restProvinces = rawProvinceList.slice(PROVINCE_TOP);
+  const restProvinceRevenue = restProvinces.reduce((sum, p) => sum + (p.revenue ?? 0), 0);
+  const restProvincePercent = restProvinces.reduce((sum, p) => sum + (p.percentage ?? 0), 0);
+
   const provinceRevenueRows = [
-    ...provinceList.slice(0, PROVINCE_TOP).map((province) => ({
+    ...rawProvinceList.slice(0, PROVINCE_TOP).map((province) => ({
+      key: String(province.provinceId),
       label: province.provinceName,
-      value: province.revenue,
-      text: `${formatVndCurrency(province.revenue)} (${formatDecimal(province.percentage)}%)`,
+      value: province.revenue ?? 0,
+      text:
+        province.percentage !== null
+          ? `${formatVndCurrency(province.revenue)} (${formatDecimal(province.percentage)}%)`
+          : formatVndCurrency(province.revenue),
     })),
-    ...(provinceList.length > PROVINCE_TOP
+    ...(restProvinces.length > 0
       ? [
           {
+            key: "other-provinces",
             label: t("portfolio.provinceRevenueCard.other"),
-            value: provinceList
-              .slice(PROVINCE_TOP)
-              .reduce((sum, province) => sum + province.revenue, 0),
+            value: restProvinceRevenue,
             color: "var(--muted-foreground)",
-            text: `${formatVndCurrency(
-              provinceList.slice(PROVINCE_TOP).reduce((sum, province) => sum + province.revenue, 0),
-            )} (${formatDecimal(
-              provinceList
-                .slice(PROVINCE_TOP)
-                .reduce((sum, province) => sum + province.percentage, 0),
-            )}%)`,
+            text: `${formatVndCurrency(restProvinceRevenue)} (${formatDecimal(restProvincePercent)}%)`,
           },
         ]
       : []),
   ];
-  const showProvinceRevenue = isDx && provinceRevenueRows.some((row) => row.value > 0);
+  const showProvinceRevenue = isDx;
 
   const totalCenter = (
     <>
@@ -372,7 +379,9 @@ export const ProjectPortfolioView = () => {
                   center={
                     <>
                       <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
-                        {formatVndCurrency(provinceRevenue.data?.totalRevenue ?? 0)}
+                        {provinceTotalRevenue !== null
+                          ? formatVndCurrency(provinceTotalRevenue)
+                          : t("portfolio.financeCard.noData")}
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {t("portfolio.provinceRevenueCard.center")}
@@ -383,47 +392,18 @@ export const ProjectPortfolioView = () => {
               )}
 
               {!isDx && (
-                <SectionCard
-                  className="h-full"
+                <LegendDonutCard
                   title={t("portfolio.sectorCard.title")}
                   titleIcon={ChartPie}
-                >
-                  {data!.industryBreakdown.length === 0 ? (
-                    <p className="text-muted-foreground text-xs">
-                      {t("portfolio.sectorCard.empty")}
-                    </p>
-                  ) : (
-                    <ul className="space-y-3" aria-label={t("portfolio.sectorCard.aria")}>
-                      {data!.industryBreakdown.map((item) => {
-                        const maxCount = Math.max(
-                          1,
-                          ...data!.industryBreakdown.map((row) => row.projectCount),
-                        );
-                        return (
-                          <li
-                            key={`${item.industryId ?? "none"}-${item.code}`}
-                            className="space-y-1.5"
-                          >
-                            <div className="flex items-baseline justify-between gap-3">
-                              <span className="text-foreground min-w-0 text-sm leading-snug font-semibold wrap-break-word">
-                                {item.name}
-                              </span>
-                              <span className="text-foreground shrink-0 text-sm font-bold tabular-nums">
-                                {item.projectCount} ({formatDecimal(item.percentage)}%)
-                              </span>
-                            </div>
-                            <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
-                              <div
-                                className="bg-chart-1 h-full rounded-full"
-                                style={{ width: `${(item.projectCount / maxCount) * 100}%` }}
-                              />
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </SectionCard>
+                  ariaLabel={t("portfolio.sectorCard.aria")}
+                  rows={data!.industryBreakdown.map((item) => ({
+                    label: item.name,
+                    value: item.projectCount,
+                    ...(item.industryId === null ? { color: "var(--muted-foreground)" } : {}),
+                    text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
+                  }))}
+                  center={totalCenter}
+                />
               )}
 
               <LegendDonutCard

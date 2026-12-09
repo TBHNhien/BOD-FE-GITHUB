@@ -19,7 +19,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import { isClosedLifecycleStatus, PROJECT_LIFECYCLE_LIST } from "../../constants/project.constants";
 import { useProjectScope } from "../../context/project-scope";
 import { projectQueries } from "../../queries/project.queries";
-import type { ProjectFormValues } from "../../schemas/project.schema";
+import { LEGACY_MULTI_INDUSTRY, type ProjectFormValues } from "../../schemas/project.schema";
 import type { ProjectDetail } from "../../types/project.type";
 
 export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) => {
@@ -37,9 +37,11 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
     enabled: can("Project.ReadAll"),
   });
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
-  const { formState, watch } = useFormContext<ProjectFormValues>();
+  const { formState, setValue, watch } = useFormContext<ProjectFormValues>();
   const isReadOnly = Boolean(formState.disabled);
   const selectedStatus = watch("status");
+  const selectedIndustryId = watch("industryId");
+  const hasLegacyMultiIndustry = selectedIndustryId === LEGACY_MULTI_INDUSTRY;
   const needsStatusReason =
     Boolean(project) &&
     isClosedLifecycleStatus(project!.status) &&
@@ -168,16 +170,51 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       {/* Mục Chuyển đổi số không có ô lĩnh vực: BE xếp vào nhóm Chưa phân loại. */}
       {!isDx && (
         <div className="space-y-2">
-          <MultiSelectField<ProjectFormValues>
-            name="industryIds"
+          <SelectField<ProjectFormValues>
+            name="industryId"
             label={tFields("industries")}
-            options={industryOptions}
-            loading={lookups.isLoading}
             placeholder={tHints("industryPlaceholder")}
-            searchPlaceholder={tHints("industrySearch")}
-            helperText={industryHelper}
-            emptyText={industryHelper ?? tHints("noIndustries")}
+            disabled={isReadOnly || lookups.isLoading}
+            options={[
+              { value: "none", label: tHints("noIndustry") },
+              ...industryOptions.map((opt) => ({
+                value: String(opt.value),
+                label: opt.label,
+              })),
+            ]}
           />
+          {hasLegacyMultiIndustry && (project?.industries.length ?? 0) > 1 && (
+            <div className="border-warning/60 bg-warning-soft/35 text-foreground space-y-2 rounded-xl border px-3 py-2.5 text-xs">
+              <p className="leading-relaxed font-medium">
+                {tHints("multiIndustryWarning", {
+                  names: project!.industries.map((ind) => ind.name).join(", "),
+                })}
+              </p>
+              {!isReadOnly && (
+                <div className="flex flex-wrap gap-1.5">
+                  {project!.industries.map((ind) => (
+                    <AppButton
+                      key={ind.id}
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        setValue("industryId", String(ind.id), {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                    >
+                      {ind.name}
+                    </AppButton>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {Boolean(industryHelper) && (
+            <p className="text-muted-foreground text-xs">{industryHelper}</p>
+          )}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Can policy="Industry.Create" when={!isReadOnly}>
               <AppButton
