@@ -26,6 +26,7 @@ import {
   ComboChart,
   DetailSheet,
   DonutChart,
+  InfoFieldList,
   SectionCard,
   StatusBadge,
   TruncatedText,
@@ -505,49 +506,53 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
               )}
             </div>
 
-            <dl className="divide-border border-border divide-y border-y text-sm">
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{t("detail.customerCard.contact")}</dt>
-                <dd className="text-foreground font-semibold">
-                  {selectedCustomer!.contactName || "—"}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">MRR</dt>
-                <dd className="text-foreground font-bold tabular-nums">
-                  {formatVndCurrency(selectedCustomer!.mrr ?? 0)}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{t("detail.customer360Fields.revenue")}</dt>
-                <dd className="text-foreground font-bold tabular-nums">
-                  {formatVndCurrency(selectedCustomer!.revenue ?? 0)}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{t("detail.customer360Fields.products")}</dt>
-                <dd className="text-foreground font-semibold">
-                  {selectedCustomer!.products || "—"}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{t("detail.customer360Fields.projects")}</dt>
-                <dd className="text-foreground font-bold tabular-nums">
-                  {selectedCustomer!.projects !== null
-                    ? formatNumber(selectedCustomer!.projects)
-                    : "—"}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{t("detail.customer360Fields.since")}</dt>
-                <dd className="text-foreground font-semibold tabular-nums">
-                  {selectedCustomer!.since ? formatDisplayDate(selectedCustomer!.since) : "—"} –{" "}
-                  {selectedCustomer!.expiryDate
-                    ? formatDisplayDate(selectedCustomer!.expiryDate)
-                    : "—"}
-                </dd>
-              </div>
-            </dl>
+            <InfoFieldList
+              rows={[
+                {
+                  id: "contact",
+                  icon: Users,
+                  label: t("detail.customerCard.contact"),
+                  value: selectedCustomer!.contactName || "—",
+                },
+                {
+                  id: "mrr",
+                  icon: Wallet,
+                  label: "MRR",
+                  value: formatVndCurrency(selectedCustomer!.mrr ?? 0),
+                },
+                {
+                  id: "revenue",
+                  icon: Coins,
+                  label: t("detail.customer360Fields.revenue"),
+                  value: formatVndCurrency(selectedCustomer!.revenue ?? 0),
+                },
+                {
+                  id: "products",
+                  icon: Layers,
+                  label: t("detail.customer360Fields.products"),
+                  value: selectedCustomer!.products || "—",
+                },
+                {
+                  id: "projects",
+                  icon: FileSpreadsheet,
+                  label: t("detail.customer360Fields.projects"),
+                  value:
+                    selectedCustomer!.projects !== null
+                      ? formatNumber(selectedCustomer!.projects)
+                      : "—",
+                },
+                {
+                  id: "since",
+                  icon: CalendarClock,
+                  label: t("detail.customer360Fields.since"),
+                  value: `${selectedCustomer!.since ? formatDisplayDate(selectedCustomer!.since) : "—"} – ${
+                    selectedCustomer!.expiryDate
+                      ? formatDisplayDate(selectedCustomer!.expiryDate)
+                      : "—"
+                  }`,
+                },
+              ]}
+            />
           </div>
         )}
       </DetailSheet>
