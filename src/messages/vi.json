@@ -2123,7 +2123,7 @@
     "ungrouped": "Chưa phân nhóm",
     "other": "Khác",
     "noData": "Chưa có dữ liệu",
-    "tierFilter": "Khách hàng",
+    "tierFilter": "Phân khúc",
     "tier": {
       "all": "Tất cả",
       "key": "Trọng điểm (≥20 KH)",
@@ -2131,7 +2131,7 @@
     },
     "sections": {
       "overview": "Tổng Quan Danh Mục SaaS",
-      "growthAndCustomers": "Tăng Trưởng Doanh Thu & Phân Nhóm Khách Hàng",
+      "growthAndCustomers": "Cơ Cấu & Tăng Trưởng SaaS",
       "productList": "Danh Sách Sản Phẩm SaaS"
     },
     "searchPlaceholder": "Tìm sản phẩm...",
@@ -2143,11 +2143,11 @@
     },
     "kpi": {
       "label": "Chỉ số SaaS Portfolio",
-      "products": "Tổng sản phẩm SaaS",
-      "customers": "Tổng khách hàng sử dụng",
+      "products": "Tổng số sản phẩm SaaS",
+      "customers": "Tổng khách hàng đang sử dụng",
       "revenue": "Doanh thu SaaS (lũy kế)",
-      "mrr": "MRR (Trung bình/tháng)",
-      "arr": "ARR (Tổng năm)",
+      "mrr": "MRR (Hàng tháng)",
+      "arr": "ARR (Hàng năm)",
       "growth": "Tăng trưởng Doanh thu SaaS (so với cùng kỳ)",
       "millionValue": "{value} triệu",
       "billionValue": "{value} tỷ"
@@ -2164,17 +2164,26 @@
     },
     "customerStatus": {
       "title": "Tình Trạng Khách Hàng SaaS",
-      "active": "KH hiện có",
-      "new": "KH mới",
+      "chartCaption": "Số lượng khách hàng theo trạng thái",
+      "totalUsing": "Tổng khách hàng đang sử dụng: {count}",
+      "active": "Khách hàng hiện có",
+      "new": "Khách hàng mới",
+      "returning": "Khách hàng cũ",
       "renewal": "Cần gia hạn",
-      "churned": "KH ngưng sử dụng"
+      "churned": "Khách hàng ngừng sử dụng",
+      "short": {
+        "active": "Hiện có",
+        "new": "Khách mới",
+        "renewal": "Cần gia hạn",
+        "churned": "Ngưng sử dụng"
+      }
     },
     "card": {
-      "customers": "KH sử dụng",
+      "customers": "Khách hàng sử dụng",
       "revenue": "Doanh thu lũy kế",
-      "mrr": "MRR (TB/tháng)",
-      "arr": "ARR (Tổng năm)",
-      "vsLastMonth": "so với tháng trước",
+      "mrr": "MRR (Tháng)",
+      "arr": "ARR (Năm)",
+      "vsLastMonth": "So với tháng trước",
       "shareAria": "Tỷ trọng doanh thu của {name}",
       "billion": "{value} tỷ",
       "million": "{value} triệu"
@@ -3876,9 +3885,9 @@
               "Là giá trị hợp đồng của dự án gắn sản phẩm, không lấy từ thuê bao ở tab SaaS"
             ],
             [
-              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng, Tăng Trưởng Doanh Thu Theo Tháng",
-              "Số mẫu – chưa có nơi nhập",
-              ""
+              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng (Mới / Cũ / Cần gia hạn / Ngừng dùng), Tăng Trưởng Doanh Thu Theo Tháng",
+              "Số liệu portfolio từ API SaaS; ô “Khách hàng cũ” và % phụ trên tình trạng KH có thể là số mẫu khi BE chưa trả đủ field",
+              "Viền đứt màu hổ phách chỉ hiện ở môi trường local"
             ],
             [
               "Trang Chi Tiết sản phẩm",
