@@ -3,12 +3,16 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
+import { productQueries } from "@/features/products";
 import { projectKeys } from "@/features/projects";
+import { saasCategoryQueries } from "@/features/saas-categories";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   DatePickerField,
@@ -21,9 +25,29 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { crmKeys, useCrmLookups } from "../queries/crm.queries";
+import type { ApiResponse } from "@/shared/types/api.type";
+import {
+  CRM_CLOSE_WON_BILLING_CYCLES,
+  CRM_CLOSE_WON_SAAS_STATUSES,
+  normalizeLeadNeedType,
+} from "../constants/crm.constants";
+import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
-import type { CrmCloseWonResult, CrmOpportunityDetail } from "../types/crm.type";
+import type {
+  CrmCloseWonBillingCycle,
+  CrmCloseWonPayload,
+  CrmCloseWonResult,
+  CrmCloseWonSaasStatus,
+  CrmLeadNeedType,
+  CrmOpportunityDetail,
+} from "../types/crm.type";
+
+const validationFail = (message: string): ApiResponse<CrmCloseWonResult> => ({
+  result: false,
+  data: null as unknown as CrmCloseWonResult,
+  message,
+  statusCode: 400,
+});
 
 const NONE_VALUE = "__none__";
 const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -39,6 +63,14 @@ const closeWonSchema = z.object({
   projectDescription: z.string().trim().optional(),
   projectStartDate: z.string().trim().optional(),
   managerUserId: z.string(),
+  provinceId: z.string(),
+  productId: z.string(),
+  saasCategoryId: z.string(),
+  billingCycle: z.string(),
+  mrr: z.string().optional(),
+  saasStartDate: z.string().trim().optional(),
+  saasEndDate: z.string().trim().optional(),
+  saasStatus: z.string(),
   notes: z.string().trim().optional(),
 });
 
@@ -56,6 +88,15 @@ const toOptionalNumber = (value: string): number | null => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 
+const toOptionalMoney = (value: string | undefined): number | null => {
+  if (!value?.trim()) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+const resolveNeedBranch = (opportunity: CrmOpportunityDetail): CrmLeadNeedType | null =>
+  normalizeLeadNeedType(opportunity.needDescription);
+
 interface OpportunityCloseDrawerProps {
   mode: "won" | "lost" | null;
   onClose: () => void;
@@ -69,12 +110,39 @@ export const OpportunityCloseDrawer = ({
 }: OpportunityCloseDrawerProps) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const tBilling = useTranslations("saasCategories.billingCycle");
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { can } = usePermissions();
+
+  const needBranch = resolveNeedBranch(opportunity);
+  const isProjectBranch = needBranch === "PROJECT" || needBranch === "DIGITAL_TRANSFORMATION";
+  const isSaasBranch = needBranch === "SAAS";
+  const isDxBranch = needBranch === "DIGITAL_TRANSFORMATION";
 
   const { projects, owners } = useCrmLookups({
-    unlinkedProjects: mode === "won",
-    owners: mode === "won",
+    unlinkedProjects: mode === "won" && isProjectBranch,
+    owners: mode === "won" && isProjectBranch,
+  });
+
+  const partnerQuery = useQuery({
+    ...crmQueries.customer360(opportunity.partnerId ?? 0),
+    enabled:
+      mode === "won" && isDxBranch && Boolean(opportunity.partnerId) && can("CrmCustomer.Read"),
+  });
+  const partnerNeedsProvince =
+    isDxBranch &&
+    Boolean(opportunity.partnerId) &&
+    partnerQuery.data?.isDigitalTransformation !== true;
+
+  const provincesQuery = useQuery({
+    ...dxRevenueQueries.provinces(),
+    enabled: mode === "won" && partnerNeedsProvince,
+  });
+
+  const productsQuery = useQuery({
+    ...productQueries.list({ page: 1, pageSize: 100, status: "Active" }),
+    enabled: mode === "won" && isSaasBranch && can("Product.ReadAll"),
   });
 
   const wonForm = useForm<CloseWonValues>({
@@ -87,6 +155,14 @@ export const OpportunityCloseDrawer = ({
       projectDescription: opportunity.notes ?? "",
       projectStartDate: todayIso(),
       managerUserId: NONE_VALUE,
+      provinceId: NONE_VALUE,
+      productId: opportunity.saasProductId ? String(opportunity.saasProductId) : NONE_VALUE,
+      saasCategoryId: opportunity.saasCategoryId ? String(opportunity.saasCategoryId) : NONE_VALUE,
+      billingCycle: NONE_VALUE,
+      mrr: "",
+      saasStartDate: todayIso(),
+      saasEndDate: "",
+      saasStatus: "NEW",
       notes: "",
     },
   });
@@ -100,7 +176,18 @@ export const OpportunityCloseDrawer = ({
   });
 
   const selectedProjectId = useWatch({ control: wonForm.control, name: "projectId" });
+  const selectedProductId = useWatch({ control: wonForm.control, name: "productId" });
+  const selectedCategoryId = useWatch({ control: wonForm.control, name: "saasCategoryId" });
   const isLinkExisting = Boolean(selectedProjectId && selectedProjectId !== NONE_VALUE);
+  const productIdNum = toOptionalNumber(selectedProductId ?? NONE_VALUE);
+
+  const categoriesQuery = useQuery({
+    ...saasCategoryQueries.list({
+      productId: productIdNum ?? undefined,
+      isActive: true,
+    }),
+    enabled: mode === "won" && isSaasBranch && productIdNum != null,
+  });
 
   useEffect(() => {
     if (mode === "won") {
@@ -112,6 +199,16 @@ export const OpportunityCloseDrawer = ({
         projectDescription: opportunity.notes ?? "",
         projectStartDate: todayIso(),
         managerUserId: opportunity.ownerUserId ? String(opportunity.ownerUserId) : NONE_VALUE,
+        provinceId: NONE_VALUE,
+        productId: opportunity.saasProductId ? String(opportunity.saasProductId) : NONE_VALUE,
+        saasCategoryId: opportunity.saasCategoryId
+          ? String(opportunity.saasCategoryId)
+          : NONE_VALUE,
+        billingCycle: NONE_VALUE,
+        mrr: "",
+        saasStartDate: todayIso(),
+        saasEndDate: "",
+        saasStatus: "NEW",
         notes: "",
       });
     } else if (mode === "lost") {
@@ -119,7 +216,33 @@ export const OpportunityCloseDrawer = ({
     }
   }, [lostForm, mode, opportunity, wonForm]);
 
-  const invalidateAll = () => {
+  useEffect(() => {
+    if (!isSaasBranch) return;
+    if (!selectedProductId || selectedProductId === NONE_VALUE) {
+      wonForm.setValue("saasCategoryId", NONE_VALUE);
+      return;
+    }
+    const categories = categoriesQuery.data ?? [];
+    const current = selectedCategoryId;
+    if (
+      current &&
+      current !== NONE_VALUE &&
+      categories.some((item) => String(item.id) === current)
+    ) {
+      return;
+    }
+    wonForm.setValue("saasCategoryId", NONE_VALUE);
+  }, [categoriesQuery.data, isSaasBranch, selectedCategoryId, selectedProductId, wonForm]);
+
+  useEffect(() => {
+    if (!isSaasBranch) return;
+    const categories = categoriesQuery.data ?? [];
+    const category = categories.find((item) => String(item.id) === selectedCategoryId);
+    if (!category) return;
+    wonForm.setValue("billingCycle", category.billingCycle);
+  }, [categoriesQuery.data, isSaasBranch, selectedCategoryId, wonForm]);
+
+  const invalidateAll = (result?: CrmCloseWonResult | null) => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
@@ -128,26 +251,92 @@ export const OpportunityCloseDrawer = ({
     void queryClient.invalidateQueries({ queryKey: projectKeys.all });
     void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
     void queryClient.invalidateQueries({ queryKey: ["partners"] });
+    if (result?.saasSubscriptionCreated || result?.saasSubscriptionId) {
+      void queryClient.invalidateQueries({ queryKey: ["data-entry"] });
+      void queryClient.invalidateQueries({ queryKey: ["saas"] });
+    }
+    if (needBranch === "DIGITAL_TRANSFORMATION" && result?.projectCreated) {
+      void queryClient.invalidateQueries({ queryKey: ["gov-dx"] });
+    }
   };
 
   const wonAction = useFormAction<CloseWonValues, CrmCloseWonResult>({
     form: wonForm,
     action: (values) => {
-      const projectId = toOptionalNumber(values.projectId);
-      return crmService.closeWonOpportunity(opportunity.id, {
+      const base: CrmCloseWonPayload = {
         finalValue: Number(values.finalValue) || 0,
         closedAt: values.closedAt,
-        projectId,
-        projectName: projectId ? null : values.projectName?.trim() || null,
-        projectDescription: projectId ? null : values.projectDescription?.trim() || null,
-        projectStartDate: projectId ? null : values.projectStartDate?.trim() || null,
-        managerUserId: projectId ? null : toOptionalNumber(values.managerUserId),
         notes: values.notes?.trim() || null,
-      });
+      };
+
+      if (isProjectBranch) {
+        const projectId = toOptionalNumber(values.projectId);
+        const provinceId = partnerNeedsProvince ? toOptionalNumber(values.provinceId) : null;
+        if (partnerNeedsProvince && !provinceId) {
+          const message = t("opportunities.validation.provinceRequired");
+          wonForm.setError("provinceId", { type: "manual", message });
+          return Promise.resolve(validationFail(message));
+        }
+        return crmService.closeWonOpportunity(opportunity.id, {
+          ...base,
+          projectId,
+          projectName: projectId ? null : values.projectName?.trim() || null,
+          projectDescription: projectId ? null : values.projectDescription?.trim() || null,
+          projectStartDate: projectId ? null : values.projectStartDate?.trim() || null,
+          managerUserId: projectId ? null : toOptionalNumber(values.managerUserId),
+          provinceId,
+        });
+      }
+
+      if (isSaasBranch) {
+        const productId = toOptionalNumber(values.productId);
+        if (!productId) {
+          const message = t("opportunities.validation.saasProductRequired");
+          wonForm.setError("productId", { type: "manual", message });
+          return Promise.resolve(validationFail(message));
+        }
+        const billingCycle =
+          values.billingCycle && values.billingCycle !== NONE_VALUE
+            ? (values.billingCycle as CrmCloseWonBillingCycle)
+            : null;
+        const saasStatus =
+          values.saasStatus && values.saasStatus !== NONE_VALUE
+            ? (values.saasStatus as CrmCloseWonSaasStatus)
+            : "NEW";
+        return crmService.closeWonOpportunity(opportunity.id, {
+          ...base,
+          productId,
+          saasCategoryId: toOptionalNumber(values.saasCategoryId),
+          billingCycle,
+          mrr: toOptionalMoney(values.mrr),
+          saasStartDate: values.saasStartDate?.trim() || values.closedAt,
+          saasEndDate: values.saasEndDate?.trim() || null,
+          saasStatus,
+        });
+      }
+
+      return crmService.closeWonOpportunity(opportunity.id, base);
     },
     onSuccess: (data) => {
-      invalidateAll();
+      invalidateAll(data);
       onClose();
+
+      if (data?.partnerActivated) {
+        toast.success(t("opportunities.closeWonPartnerActivated", { name: data.partnerName }));
+      }
+
+      if (data?.saasSubscriptionCreated && data.saasSubscriptionId) {
+        toast.success(
+          t("opportunities.closeWonSaasCreated", {
+            name: data.saasProductName ?? data.saasCategoryName ?? String(data.saasSubscriptionId),
+          }),
+        );
+        if (data.partnerId) {
+          router.push(PATHS.CRM.CUSTOMER_DETAIL(data.partnerId));
+        }
+        return;
+      }
+
       if (data?.projectCreated && data.projectId) {
         toast.success(
           t("opportunities.closeWonProjectCreated", {
@@ -157,16 +346,21 @@ export const OpportunityCloseDrawer = ({
         router.push(PATHS.PROJECTS.DETAIL(data.projectId));
         return;
       }
+
       if (data?.projectId) {
         toast.success(t("opportunities.closeWonProjectLinked"));
         router.push(PATHS.PROJECTS.DETAIL(data.projectId));
         return;
       }
-      toast.success(
-        data?.partnerCreated
-          ? t("opportunities.closeWonCreated", { name: data.partnerName })
-          : t("opportunities.closeWonSuccess"),
-      );
+
+      if (!data?.partnerActivated) {
+        toast.success(
+          data?.partnerCreated
+            ? t("opportunities.closeWonCreated", { name: data.partnerName })
+            : t("opportunities.closeWonSuccess"),
+        );
+      }
+
       if (data?.partnerId) {
         router.push(PATHS.CRM.CUSTOMER_DETAIL(data.partnerId));
       }
@@ -189,6 +383,10 @@ export const OpportunityCloseDrawer = ({
 
   if (mode === "won") {
     const formId = "crm-close-won-form";
+    const products = productsQuery.data?.items ?? [];
+    const categories = categoriesQuery.data ?? [];
+    const provinces = provincesQuery.data ?? [];
+
     return (
       <FormDrawer
         open
@@ -225,53 +423,141 @@ export const OpportunityCloseDrawer = ({
                 name: opportunity.partnerName ?? opportunity.leadCompanyName ?? "—",
               })}
             </p>
-            <div className="space-y-1.5">
-              <SelectField
-                name="projectId"
-                label={t("opportunities.fields.project")}
-                options={[
-                  { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
-                  ...projects.map((item) => ({
-                    value: String(item.id),
-                    label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
-                  })),
-                ]}
-              />
+            {needBranch ? (
               <p className="text-muted-foreground text-xs">
-                {t("opportunities.hints.projectMode")}
+                {t("opportunities.hints.closeWonNeed", {
+                  need: opportunity.needDescriptionLabel || t(`enums.leadNeed.${needBranch}`),
+                })}
               </p>
-            </div>
-            {!isLinkExisting && (
+            ) : null}
+
+            {isProjectBranch ? (
               <>
-                <InputField
-                  name="projectName"
-                  label={t("opportunities.fields.projectName")}
-                  helperText={t("opportunities.hints.projectNameDefault")}
-                />
-                <TextareaField
-                  name="projectDescription"
-                  label={t("opportunities.fields.projectDescription")}
-                  rows={3}
-                />
-                <DatePickerField
-                  name="projectStartDate"
-                  label={t("opportunities.fields.projectStartDate")}
-                />
-                {owners.length > 0 && (
+                <div className="space-y-1.5">
                   <SelectField
-                    name="managerUserId"
-                    label={t("opportunities.fields.managerUserId")}
+                    name="projectId"
+                    label={t("opportunities.fields.project")}
                     options={[
-                      { value: NONE_VALUE, label: t("common.noneOption") },
-                      ...owners.map((item) => ({
+                      { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
+                      ...projects.map((item) => ({
                         value: String(item.id),
-                        label: item.label,
+                        label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
                       })),
                     ]}
                   />
-                )}
+                  <p className="text-muted-foreground text-xs">
+                    {t("opportunities.hints.projectMode")}
+                  </p>
+                </div>
+                {!isLinkExisting ? (
+                  <>
+                    <InputField
+                      name="projectName"
+                      label={t("opportunities.fields.projectName")}
+                      helperText={t("opportunities.hints.projectNameDefault")}
+                    />
+                    <TextareaField
+                      name="projectDescription"
+                      label={t("opportunities.fields.projectDescription")}
+                      rows={3}
+                    />
+                    <DatePickerField
+                      name="projectStartDate"
+                      label={t("opportunities.fields.projectStartDate")}
+                    />
+                    {owners.length > 0 ? (
+                      <SelectField
+                        name="managerUserId"
+                        label={t("opportunities.fields.managerUserId")}
+                        options={[
+                          { value: NONE_VALUE, label: t("common.noneOption") },
+                          ...owners.map((item) => ({
+                            value: String(item.id),
+                            label: item.label,
+                          })),
+                        ]}
+                      />
+                    ) : null}
+                  </>
+                ) : null}
+                {partnerNeedsProvince ? (
+                  <SelectField
+                    name="provinceId"
+                    label={t("opportunities.fields.provinceId")}
+                    required
+                    options={[
+                      { value: NONE_VALUE, label: t("opportunities.placeholders.province") },
+                      ...provinces.map((province) => ({
+                        value: String(province.id),
+                        label: province.name,
+                      })),
+                    ]}
+                  />
+                ) : null}
               </>
-            )}
+            ) : null}
+
+            {isSaasBranch ? (
+              <>
+                <SelectField
+                  name="productId"
+                  label={t("opportunities.fields.saasProduct")}
+                  required
+                  options={[
+                    { value: NONE_VALUE, label: t("opportunities.placeholders.saasProduct") },
+                    ...products.map((item) => ({
+                      value: String(item.id),
+                      label: `${item.name} (${item.code})`,
+                    })),
+                  ]}
+                />
+                <SelectField
+                  name="saasCategoryId"
+                  label={t("opportunities.fields.saasCategory")}
+                  options={[
+                    { value: NONE_VALUE, label: t("opportunities.placeholders.saasCategory") },
+                    ...categories.map((item) => ({
+                      value: String(item.id),
+                      label: item.name,
+                    })),
+                  ]}
+                />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <SelectField
+                    name="billingCycle"
+                    label={t("opportunities.fields.billingCycle")}
+                    options={[
+                      { value: NONE_VALUE, label: t("opportunities.placeholders.billingCycle") },
+                      ...CRM_CLOSE_WON_BILLING_CYCLES.map((cycle) => ({
+                        value: cycle,
+                        label: tBilling(cycle),
+                      })),
+                    ]}
+                  />
+                  <MoneyField name="mrr" label={t("opportunities.fields.mrr")} />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <DatePickerField
+                    name="saasStartDate"
+                    label={t("opportunities.fields.saasStartDate")}
+                  />
+                  <DatePickerField
+                    name="saasEndDate"
+                    label={t("opportunities.fields.saasEndDate")}
+                  />
+                </div>
+                <SelectField
+                  name="saasStatus"
+                  label={t("opportunities.fields.saasStatus")}
+                  options={CRM_CLOSE_WON_SAAS_STATUSES.map((status) => ({
+                    value: status,
+                    label: t(`opportunities.saasStatus.${status}`),
+                  }))}
+                />
+                <p className="text-muted-foreground text-xs">{t("opportunities.hints.saasMode")}</p>
+              </>
+            ) : null}
+
             <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
           </form>
         </FormProvider>

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
   FileText,
+  Layers,
   Pencil,
   Trash2,
   XCircle,
@@ -31,11 +32,13 @@ import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
+  CRM_NEED_TYPE_TONE,
   CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_PROGRESS_STEPS,
   CRM_STAGE_DEFAULT_PROBABILITY,
   CRM_STAGE_TONE,
+  normalizeLeadNeedType,
   resolveCrmProgressStepIndex,
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
@@ -136,6 +139,9 @@ export const CrmOpportunityDetailView = ({
 
   const isClosed = opty.stage === "CLOSED_WON" || opty.stage === "CLOSED_LOST";
   const currentStepIdx = resolveCrmProgressStepIndex(opty.stage);
+  const normalizedNeed = normalizeLeadNeedType(opty.needDescription);
+  const needLabel =
+    opty.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
 
   const handleDelete = () => {
     confirmDestructive({
@@ -341,6 +347,18 @@ export const CrmOpportunityDetailView = ({
                   ),
                 },
                 {
+                  label: t("leads.fields.needDescription"),
+                  value: needLabel ? (
+                    <StatusBadge
+                      tone={normalizedNeed ? CRM_NEED_TYPE_TONE[normalizedNeed] : "neutral"}
+                    >
+                      {needLabel}
+                    </StatusBadge>
+                  ) : (
+                    "—"
+                  ),
+                },
+                {
                   label: t("opportunities.fields.expectedValue"),
                   value: formatVndCurrency(opty.expectedValue),
                 },
@@ -407,6 +425,19 @@ export const CrmOpportunityDetailView = ({
                       "—"
                     ),
                 },
+                {
+                  label: t("opportunities.fields.saasSubscription"),
+                  value:
+                    opty.saasSubscriptionId || opty.saasProductName || opty.saasCategoryName
+                      ? [
+                          opty.saasProductName,
+                          opty.saasCategoryName,
+                          opty.saasSubscriptionId ? `#${opty.saasSubscriptionId}` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")
+                      : "—",
+                },
                 { label: t("leads.fields.owner"), value: opty.ownerName || "—" },
                 { label: t("leads.fields.notes"), value: opty.notes || "—" },
               ]}
@@ -449,6 +480,27 @@ export const CrmOpportunityDetailView = ({
             )}
           </SectionCard>
         </div>
+
+        {Boolean(opty.saasSubscriptionId || opty.saasProductName) && (
+          <SectionCard title={t("opportunities.saasSection")} titleIcon={Layers}>
+            <CrmKeyValueList
+              rows={[
+                {
+                  label: t("opportunities.fields.saasProduct"),
+                  value: opty.saasProductName || "—",
+                },
+                {
+                  label: t("opportunities.fields.saasCategory"),
+                  value: opty.saasCategoryName || "—",
+                },
+                {
+                  label: t("opportunities.fields.saasSubscription"),
+                  value: opty.saasSubscriptionId ? `#${opty.saasSubscriptionId}` : "—",
+                },
+              ]}
+            />
+          </SectionCard>
+        )}
       </div>
 
       {canManage && (

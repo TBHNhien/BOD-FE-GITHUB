@@ -42,6 +42,10 @@ export interface CrmFunnelData {
   totalPipelineValue: number;
   weightedPipelineValue: number;
   wonValue: number;
+  /** Số Opty thắng gắn Dự án (DASHBO-130). */
+  wonProjectCount?: number;
+  /** Số Opty thắng gắn thuê bao SaaS (DASHBO-130). */
+  wonSaasCount?: number;
   stageBreakdowns: readonly CrmStageBreakdown[];
 }
 
@@ -236,6 +240,16 @@ export interface CrmOpportunityListItem {
   leadCompanyName: string | null;
   partnerId?: number | null;
   partnerName: string | null;
+  needDescription?: string | null;
+  needDescriptionLabel?: string | null;
+  projectId?: number | null;
+  projectCode?: string | null;
+  projectName?: string | null;
+  saasSubscriptionId?: number | null;
+  saasProductId?: number | null;
+  saasProductName?: string | null;
+  saasCategoryId?: number | null;
+  saasCategoryName?: string | null;
   opportunityType: CrmOpportunityType;
   stage: CrmPipelineStage;
   stageLabel: string;
@@ -268,6 +282,7 @@ export interface CrmOpportunityPipelineData {
 export interface CrmPipelineParams {
   q?: string;
   opportunityType?: CrmOpportunityType;
+  needDescription?: CrmLeadNeedType;
   ownerUserId?: number;
 }
 
@@ -275,6 +290,7 @@ export interface CrmOpportunityListParams {
   q?: string;
   stage?: CrmPipelineStage;
   opportunityType?: CrmOpportunityType;
+  needDescription?: CrmLeadNeedType;
   ownerUserId?: number;
   partnerId?: number;
   leadId?: number;
@@ -301,7 +317,6 @@ export interface CrmOpportunityDetail extends CrmOpportunityListItem {
   closedAt?: string | null;
   lostReason: string | null;
   notes: string | null;
-  projectId?: number | null;
   projectCode: string | null;
   projectName: string | null;
   partnerCode?: string | null;
@@ -314,6 +329,7 @@ export interface CrmOpportunityCreatePayload {
   name: string;
   leadId?: number | null;
   partnerId?: number | null;
+  needDescription?: CrmLeadNeedType | null;
   opportunityType: CrmOpportunityType;
   stage?: CrmOpenPipelineStage;
   expectedValue: number;
@@ -326,10 +342,13 @@ export interface CrmOpportunityCreatePayload {
 export interface CrmOpportunityUpdatePayload {
   name: string;
   partnerId?: number | null;
+  needDescription?: CrmLeadNeedType | null;
   opportunityType: CrmOpportunityType;
   expectedValue: number;
   probability: number;
   expectedCloseDate?: string | null;
+  projectId?: number | null;
+  saasSubscriptionId?: number | null;
   ownerUserId?: number | null;
   notes?: string | null;
 }
@@ -341,6 +360,10 @@ export interface CrmOpportunityStagePayload {
   notes?: string | null;
 }
 
+export type CrmCloseWonSaasStatus = "NEW" | "ACTIVE" | "CANCELED";
+
+export type CrmCloseWonBillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
+
 export interface CrmCloseWonPayload {
   finalValue?: number | null;
   closedAt?: string | null;
@@ -350,6 +373,17 @@ export interface CrmCloseWonPayload {
   projectDescription?: string | null;
   projectStartDate?: string | null;
   managerUserId?: number | null;
+  /** CĐS: bật cờ Partner khi chưa là digital-transform. */
+  provinceId?: number | null;
+  /** SaaS: gắn thuê bao có sẵn — khi có thì không cần `productId`. */
+  saasSubscriptionId?: number | null;
+  productId?: number | null;
+  saasCategoryId?: number | null;
+  billingCycle?: CrmCloseWonBillingCycle | null;
+  mrr?: number | null;
+  saasStartDate?: string | null;
+  saasEndDate?: string | null;
+  saasStatus?: CrmCloseWonSaasStatus | null;
   notes?: string | null;
 }
 
@@ -359,11 +393,21 @@ export interface CrmCloseWonResult {
   partnerId: number;
   partnerCode: string;
   partnerName: string;
+  partnerStatus?: string | null;
   partnerCreated: boolean;
+  partnerActivated?: boolean;
   projectId: number | null;
   projectCode: string | null;
   projectName: string | null;
   projectCreated: boolean;
+  needDescription?: string | null;
+  needDescriptionLabel?: string | null;
+  saasSubscriptionId?: number | null;
+  saasProductId?: number | null;
+  saasProductName?: string | null;
+  saasCategoryId?: number | null;
+  saasCategoryName?: string | null;
+  saasSubscriptionCreated?: boolean;
   finalValue?: number;
   closedAt?: string;
 }

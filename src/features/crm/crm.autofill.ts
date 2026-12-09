@@ -88,6 +88,7 @@ export const buildRandomConvertToCustomerForm = (): {
 
 export const buildRandomOpportunityForm = (): {
   name: string;
+  needDescription: CrmLeadNeedType;
   expectedValue: string;
   probability: number;
   expectedCloseDate: string;
@@ -99,6 +100,7 @@ export const buildRandomOpportunityForm = (): {
   closeDate.setDate(closeDate.getDate() + randomInt(30, 120));
   return {
     name: `${getRandomItem(COMPANY_NAMES)} ${suffix} - Giải pháp MebiOS`,
+    needDescription: getRandomItem(CRM_LEAD_NEED_TYPES),
     expectedValue: String(valueBillion * 1_000_000_000),
     probability: getRandomItem([20, 40, 60, 80]),
     expectedCloseDate: closeDate.toISOString().slice(0, 10),

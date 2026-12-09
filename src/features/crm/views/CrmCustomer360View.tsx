@@ -35,6 +35,7 @@ import { PATHS } from "@/shared/config/paths";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_LEAD_STATUS_TONE,
+  CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_TONE,
   normalizeLeadNeedType,
@@ -355,6 +356,17 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                         <span className="text-foreground text-sm font-extrabold tabular-nums">
                           {formatVndCurrency(opty.expectedValue)}
                         </span>
+                        {(() => {
+                          const need = normalizeLeadNeedType(opty.needDescription);
+                          const needLabel =
+                            opty.needDescriptionLabel ||
+                            (need ? t(`enums.leadNeed.${need}`) : null);
+                          return needLabel ? (
+                            <StatusBadge tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}>
+                              {needLabel}
+                            </StatusBadge>
+                          ) : null;
+                        })()}
                         <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[opty.opportunityType]}>
                           {t(`enums.opportunityType.${opty.opportunityType}`)}
                         </StatusBadge>

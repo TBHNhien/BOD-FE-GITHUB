@@ -30,11 +30,14 @@ import { cn } from "@/shared/utils/cn";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_ALL_STAGES,
+  CRM_LEAD_NEED_TYPES,
+  CRM_NEED_TYPE_TONE,
   CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPES,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_DEFAULT_PROBABILITY,
   CRM_STAGE_TONE,
+  normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
@@ -58,6 +61,7 @@ const PIPELINE_PARSERS = {
   q: parseAsString.withDefault(""),
   stage: parseAsStringLiteral(["", ...CRM_ALL_STAGES] as const).withDefault(""),
   opportunityType: parseAsStringLiteral(["", ...CRM_OPPORTUNITY_TYPES] as const).withDefault(""),
+  needDescription: parseAsStringLiteral(["", ...CRM_LEAD_NEED_TYPES] as const).withDefault(""),
   ownerUserId: parseAsInteger,
   page: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(10),
@@ -83,6 +87,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
   const [draft, setDraft] = useState({
     stage: params.stage,
     opportunityType: params.opportunityType,
+    needDescription: params.needDescription,
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
   });
 
@@ -98,6 +103,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
   const queryParams = {
     q: params.q.trim() || undefined,
     opportunityType: params.opportunityType || undefined,
+    needDescription: params.needDescription || undefined,
     ownerUserId: params.ownerUserId ?? undefined,
   };
   const pipelineQueryKey = crmKeys.pipeline(queryParams);
@@ -202,12 +208,16 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
     moveStageMutation.mutate({ id, stage: targetStage });
   };
 
-  const activeFilterCount = (params.opportunityType ? 1 : 0) + (params.ownerUserId ? 1 : 0);
+  const activeFilterCount =
+    (params.opportunityType ? 1 : 0) +
+    (params.needDescription ? 1 : 0) +
+    (params.ownerUserId ? 1 : 0);
 
   const openFilterDrawer = () => {
     setDraft({
       stage: params.stage,
       opportunityType: params.opportunityType,
+      needDescription: params.needDescription,
       ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
     });
     setFilterOpen(true);
@@ -217,6 +227,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
     void setParams({
       stage: draft.stage || null,
       opportunityType: draft.opportunityType || null,
+      needDescription: draft.needDescription || null,
       ownerUserId: draft.ownerUserId ? Number(draft.ownerUserId) : null,
       page: 1,
     });
@@ -224,8 +235,14 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
   };
 
   const resetFilter = () => {
-    setDraft({ stage: "", opportunityType: "", ownerUserId: "" });
-    void setParams({ stage: null, opportunityType: null, ownerUserId: null, page: 1 });
+    setDraft({ stage: "", opportunityType: "", needDescription: "", ownerUserId: "" });
+    void setParams({
+      stage: null,
+      opportunityType: null,
+      needDescription: null,
+      ownerUserId: null,
+      page: 1,
+    });
     setFilterOpen(false);
   };
 
@@ -402,9 +419,26 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                                   <User className="size-3 shrink-0" aria-hidden />
                                   <TruncatedText text={item.ownerName || "—"} lines={1} />
                                 </span>
-                                <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}>
-                                  {t(`enums.opportunityType.${item.opportunityType}`)}
-                                </StatusBadge>
+                                <div className="flex flex-wrap items-center justify-end gap-1.5">
+                                  {(() => {
+                                    const need = normalizeLeadNeedType(item.needDescription);
+                                    const needLabel =
+                                      item.needDescriptionLabel ||
+                                      (need ? t(`enums.leadNeed.${need}`) : null);
+                                    return needLabel ? (
+                                      <StatusBadge
+                                        tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
+                                      >
+                                        {needLabel}
+                                      </StatusBadge>
+                                    ) : null;
+                                  })()}
+                                  <StatusBadge
+                                    tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}
+                                  >
+                                    {t(`enums.opportunityType.${item.opportunityType}`)}
+                                  </StatusBadge>
+                                </div>
                               </div>
                             </article>
                           ))}
@@ -461,6 +495,17 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                         <StatusBadge tone={CRM_STAGE_TONE[item.stage]}>
                           {item.stageLabel || t(`enums.stage.${item.stage}`)}
                         </StatusBadge>
+                        {(() => {
+                          const need = normalizeLeadNeedType(item.needDescription);
+                          const needLabel =
+                            item.needDescriptionLabel ||
+                            (need ? t(`enums.leadNeed.${need}`) : null);
+                          return needLabel ? (
+                            <StatusBadge tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}>
+                              {needLabel}
+                            </StatusBadge>
+                          ) : null;
+                        })()}
                         <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}>
                           {t(`enums.opportunityType.${item.opportunityType}`)}
                         </StatusBadge>
@@ -519,7 +564,9 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         open={filterOpen}
         onOpenChange={setFilterOpen}
         title={t("opportunities.filterTitle")}
-        hasActiveDraft={Boolean(draft.stage || draft.opportunityType || draft.ownerUserId)}
+        hasActiveDraft={Boolean(
+          draft.stage || draft.opportunityType || draft.needDescription || draft.ownerUserId,
+        )}
         onApply={applyFilter}
         onClear={resetFilter}
       >
@@ -555,6 +602,21 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
             options={CRM_OPPORTUNITY_TYPES.map((value) => ({
               value,
               label: t(`enums.opportunityType.${value}`),
+            }))}
+          />
+          <FilterSelect
+            label={t("leads.fields.needDescription")}
+            value={draft.needDescription}
+            onChange={(val) =>
+              setDraft((prev) => ({
+                ...prev,
+                needDescription: val as typeof prev.needDescription,
+              }))
+            }
+            allLabel={t("common.all")}
+            options={CRM_LEAD_NEED_TYPES.map((value) => ({
+              value,
+              label: t(`enums.leadNeed.${value}`),
             }))}
           />
           {owners.length > 0 && (

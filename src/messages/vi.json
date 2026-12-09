@@ -2608,7 +2608,7 @@
         "pipelineValue": "Giá trị cơ hội dự kiến",
         "weightedPipeline": "Có trọng số: {value}",
         "wonValue": "Giá trị đã chốt thắng",
-        "wonCount": "{won} thắng · {lost} thua"
+        "wonCount": "{won} thắng · {lost} thua · {projects} dự án · {saas} SaaS"
       },
       "funnel": {
         "title": "Phễu Chuyển Đổi Khách Hàng",
@@ -2777,13 +2777,32 @@
       "closeWonSubmit": "Xác nhận chốt thắng",
       "closeWonSuccess": "Đã chốt thắng cơ hội thành công.",
       "closeWonCreated": "Đã chốt thắng và tự động khởi tạo khách hàng \"{name}\".",
+      "closeWonPartnerActivated": "Đã kích hoạt khách hàng \"{name}\" (ACTIVE).",
       "closeWonProjectCreated": "Đã chốt thắng và tạo dự án \"{name}\" (Chưa triển khai).",
       "closeWonProjectLinked": "Đã chốt thắng và gắn vào dự án có sẵn.",
+      "closeWonSaasCreated": "Đã chốt thắng và tạo thuê bao SaaS \"{name}\".",
       "projectCreateNew": "Tạo dự án mới (PLANNED)",
+      "saasSection": "Thuê Bao SaaS Liên Kết",
+      "saasStatus": {
+        "NEW": "Mới",
+        "ACTIVE": "Đang hoạt động"
+      },
+      "placeholders": {
+        "province": "Chọn tỉnh / thành",
+        "saasProduct": "Chọn sản phẩm SaaS",
+        "saasCategory": "Chọn gói dịch vụ (tuỳ chọn)",
+        "billingCycle": "Theo gói / tự tính"
+      },
+      "validation": {
+        "saasProductRequired": "Vui lòng chọn sản phẩm SaaS khi chốt thắng cơ hội SaaS.",
+        "provinceRequired": "Vui lòng chọn tỉnh / thành để bật cờ Chuyển đổi số."
+      },
       "hints": {
         "closeWonCustomer": "Khách hàng: {name} — đã gắn sẵn trên cơ hội.",
+        "closeWonNeed": "Loại nhu cầu: {need}.",
         "projectMode": "Mặc định tạo dự án mới. Chỉ chọn dự án có sẵn khi muốn gắn lại.",
-        "projectNameDefault": "Để trống thì BE lấy tên cơ hội."
+        "projectNameDefault": "Để trống thì BE lấy tên cơ hội.",
+        "saasMode": "Để trống MRR / chu kỳ thì BE tự tính theo gói hoặc giá trị chốt."
       },
       "closeLostButton": "Đóng thất bại",
       "closeLostTitle": "Đóng Cơ Hội Thất Bại (Close Lost)",
@@ -2806,6 +2825,15 @@
         "projectDescription": "Mô tả dự án",
         "projectStartDate": "Ngày bắt đầu dự án",
         "managerUserId": "Quản lý dự án (PM)",
+        "provinceId": "Tỉnh / Thành (CĐS)",
+        "saasProduct": "Sản phẩm SaaS",
+        "saasCategory": "Gói dịch vụ SaaS",
+        "saasSubscription": "Thuê bao SaaS",
+        "billingCycle": "Chu kỳ thanh toán",
+        "mrr": "MRR",
+        "saasStartDate": "Ngày bắt đầu thuê bao",
+        "saasEndDate": "Ngày kết thúc thuê bao",
+        "saasStatus": "Trạng thái thuê bao",
         "lostReason": "Lý do thất bại",
         "customerOrLead": "Khách hàng / Doanh nghiệp"
       },
