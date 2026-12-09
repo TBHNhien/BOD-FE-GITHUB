@@ -488,6 +488,9 @@ const withQuery = (path: string, parts: string[]): string => {
 const statusQuery = (status: string | null): string =>
   status && status !== "all" ? `status=${encodeURIComponent(status)}` : "";
 
+const numericIdQuery = (key: string, value?: string | null): string =>
+  value && /^\d+$/.test(value) ? `${key}=${encodeURIComponent(value)}` : "";
+
 const listResponse = async <TBackend, TRecord>(
   request: Request,
   path: string,
@@ -576,10 +579,23 @@ export const backendPaymentMilestones = {
 };
 
 export const backendSubscriptions = {
-  list: (request: Request, status: string | null) =>
+  list: (
+    request: Request,
+    params: {
+      status?: string | null;
+      partnerId?: string | null;
+      productId?: string | null;
+      saasCategoryId?: string | null;
+    },
+  ) =>
     listResponse(
       request,
-      withQuery(BackendApiPaths.DATA_ENTRY.SAAS_SUBSCRIPTIONS, [statusQuery(status)]),
+      withQuery(BackendApiPaths.DATA_ENTRY.SAAS_SUBSCRIPTIONS, [
+        statusQuery(params.status ?? null),
+        numericIdQuery("partnerId", params.partnerId),
+        numericIdQuery("productId", params.productId),
+        numericIdQuery("saasCategoryId", params.saasCategoryId),
+      ]),
       toSubscriptionRecord,
     ),
   create: (request: Request, body: unknown) =>

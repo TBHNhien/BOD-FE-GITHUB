@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
+import { dataEntryQueries } from "@/features/data-entry";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -44,6 +45,7 @@ import {
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { CrossSellDrawer } from "../components/CrossSellDrawer";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
+import { CustomerSaasSubscriptionsTab } from "../components/CustomerSaasSubscriptionsTab";
 import { crmQueries } from "../queries/crm.queries";
 
 const CUSTOMER_TABS = ["profile", "projects", "saas", "opportunities", "leads"] as const;
@@ -68,6 +70,15 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
 
   const detailQuery = useQuery(crmQueries.customer360(id));
   const customer = detailQuery.data;
+
+  const canReadSubs = can("SaasSubscription.ReadAll");
+  const saasSubsQuery = useQuery({
+    ...dataEntryQueries.subscriptions({ partnerId: customer?.id }),
+    enabled: canReadSubs && Boolean(customer?.id),
+  });
+  const saasTabCount = canReadSubs
+    ? (saasSubsQuery.data?.items.length ?? customer?.saasProducts.length ?? 0)
+    : (customer?.saasProducts.length ?? 0);
 
   const canReadList = can("CrmCustomer.ReadAll");
   const breadcrumb = [
@@ -174,7 +185,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
             </TabsTrigger>
             <TabsTrigger value="saas" className="gap-1.5 px-3">
               <Layers className="size-3.5" aria-hidden />
-              {t("customers.tabs.saas", { count: customer.saasProducts.length })}
+              {t("customers.tabs.saas", { count: saasTabCount })}
             </TabsTrigger>
             <TabsTrigger value="opportunities" className="gap-1.5 px-3">
               <BriefcaseBusiness className="size-3.5" aria-hidden />
@@ -280,40 +291,11 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
           </TabsContent>
 
           <TabsContent value="saas" className="mt-6">
-            <SectionCard title={t("customers.saasSection")} titleIcon={Layers}>
-              {customer.saasProducts.length === 0 ? (
-                <p className="text-muted-foreground text-sm">{t("customers.emptySaas")}</p>
-              ) : (
-                <ul className="divide-border divide-y">
-                  {customer.saasProducts.map((prod) => (
-                    <li
-                      key={prod.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                    >
-                      <div className="min-w-0 space-y-0.5">
-                        {can("Product.Read") ? (
-                          <Link
-                            href={PATHS.PRODUCTS.DETAIL(prod.id)}
-                            className="text-foreground hover:text-primary inline-flex items-center gap-1 text-sm font-bold"
-                          >
-                            {prod.name}
-                            <ArrowRight className="size-3.5" aria-hidden />
-                          </Link>
-                        ) : (
-                          <p className="text-foreground text-sm font-bold">{prod.name}</p>
-                        )}
-                        <p className="text-muted-foreground text-xs">
-                          {[prod.code, prod.pricingModel, prod.relationType]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </p>
-                      </div>
-                      <StatusBadge tone="success">{prod.status}</StatusBadge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </SectionCard>
+            <CustomerSaasSubscriptionsTab
+              customerId={customer.id}
+              customerName={customer.name}
+              customerCode={customer.code}
+            />
           </TabsContent>
 
           <TabsContent value="opportunities" className="mt-6">

@@ -2906,6 +2906,19 @@
       "crossSellButton": "Create Cross-sell / Upsell",
       "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
+      "saasAttach": {
+        "button": "Attach SaaS plan",
+        "createTitle": "Attach SaaS Plan To Customer",
+        "editTitle": "Edit SaaS Subscription",
+        "submit": "Attach plan",
+        "createSuccess": "SaaS plan attached to customer.",
+        "updateSuccess": "SaaS subscription updated.",
+        "deleteTitle": "Delete SaaS plan “{product}”?",
+        "deleteDescription": "This SaaS subscription will be soft-deleted from the customer and MRR reports.",
+        "deleteSuccess": "SaaS subscription deleted.",
+        "noAccess": "Your account does not have permission to view SaaS subscriptions.",
+        "monthUnit": "month"
+      },
       "fields": {
         "code": "Customer code",
         "codeHint": "Max 100 characters, case-sensitive. Must be unique across partners/customers (including soft-deleted).",

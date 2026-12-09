@@ -2906,6 +2906,19 @@
       "crossSellButton": "Tạo Cross-sell / Upsell",
       "crossSellTitle": "Tạo Cơ Hội Bán Chéo / Nâng Cấp",
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
+      "saasAttach": {
+        "button": "Gắn gói SaaS",
+        "createTitle": "Gắn Gói SaaS Cho Khách Hàng",
+        "editTitle": "Cập Nhật Gói SaaS",
+        "submit": "Xác nhận gắn gói",
+        "createSuccess": "Đã gắn gói SaaS cho khách hàng.",
+        "updateSuccess": "Đã cập nhật thuê bao SaaS.",
+        "deleteTitle": "Xoá gói SaaS “{product}”?",
+        "deleteDescription": "Thuê bao SaaS này sẽ bị xoá mềm khỏi danh sách của khách hàng và báo cáo MRR.",
+        "deleteSuccess": "Đã xoá thuê bao SaaS.",
+        "noAccess": "Tài khoản chưa có quyền xem danh sách thuê bao SaaS.",
+        "monthUnit": "tháng"
+      },
       "fields": {
         "code": "Mã khách hàng",
         "codeHint": "Tối đa 100 ký tự, phân biệt hoa/thường. Không trùng mã khách/đối tác khác (kể cả bản ghi đã xoá mềm).",

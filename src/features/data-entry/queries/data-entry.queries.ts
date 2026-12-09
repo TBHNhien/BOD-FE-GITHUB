@@ -26,8 +26,20 @@ export const dataEntryKeys = {
   paymentMilestones: (month?: string, status?: string) =>
     [...dataEntryKeys.all, "payment-milestones", month ?? "all", status ?? "all"] as const,
   hr: (month: string) => [...dataEntryKeys.all, "hr", month] as const,
-  subscriptions: (status?: string) =>
-    [...dataEntryKeys.all, "subscriptions", status ?? "all"] as const,
+  subscriptions: (params?: {
+    status?: string;
+    partnerId?: number;
+    productId?: number;
+    saasCategoryId?: number;
+  }) =>
+    [
+      ...dataEntryKeys.all,
+      "subscriptions",
+      params?.status ?? "all",
+      params?.partnerId ?? "all",
+      params?.productId ?? "all",
+      params?.saasCategoryId ?? "all",
+    ] as const,
   saasCosts: (month: string) => [...dataEntryKeys.all, "saas-costs", month] as const,
   projectOptions: () => [...dataEntryKeys.all, "project-options"] as const,
   productOptions: () => [...dataEntryKeys.all, "product-options"] as const,
@@ -75,6 +87,8 @@ export const refreshHrMonth = (queryClient: QueryClient, month: string) =>
 export const refreshSaasSubscriptions = (queryClient: QueryClient) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: [...dataEntryKeys.all, "subscriptions"] }),
+    queryClient.invalidateQueries({ queryKey: ["crm", "customers"] }),
+    queryClient.invalidateQueries({ queryKey: ["saas"] }),
     refreshDataEntryStatus(queryClient),
   ]);
 
@@ -123,9 +137,14 @@ export const dataEntryQueries = {
       queryKey: dataEntryKeys.hr(month),
       queryFn: async ({ signal }) => unwrapApiResult(await getHrMonth(month, { signal })),
     }),
-  subscriptions: (params: { status?: string }) =>
+  subscriptions: (params: {
+    status?: string;
+    partnerId?: number;
+    productId?: number;
+    saasCategoryId?: number;
+  }) =>
     queryOptions({
-      queryKey: dataEntryKeys.subscriptions(params.status),
+      queryKey: dataEntryKeys.subscriptions(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getSaasSubscriptions(params, { signal })),
     }),

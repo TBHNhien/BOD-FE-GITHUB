@@ -1,6 +1,16 @@
 export { DataEntryView } from "./views/DataEntryView";
 export { RevenueCostTotalsCard } from "./components/RevenueCostTotalsCard";
-export { HR_WORKFORCE_KEYS } from "./constants/data-entry.constants";
+export { HR_WORKFORCE_KEYS, SAAS_SUBSCRIPTION_STATUSES } from "./constants/data-entry.constants";
+export {
+  dataEntryKeys,
+  dataEntryQueries,
+  refreshSaasSubscriptions,
+} from "./queries/data-entry.queries";
+export {
+  createSaasSubscription,
+  deleteSaasSubscription,
+  updateSaasSubscription,
+} from "./services/data-entry.service";
 export type {
   HrWorkforceKey,
   AccountingMonthData,
