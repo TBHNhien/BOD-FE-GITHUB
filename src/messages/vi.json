@@ -1146,253 +1146,42 @@
       "partnersLoadError": "Không tải được danh mục đối tác."
     },
     "analytics": {
-      "subtitle": "Tổng quan doanh thu dự án, độ phủ AI và mức tiêu thụ LLM theo từng sản phẩm",
+      "subtitle": "Tổng quan doanh thu và số dự án liên kết theo từng sản phẩm",
       "kpi": {
-        "catalog": "Danh mục & Độ phủ AI",
-        "catalogHint": "{active} đang chạy · {aiEnabled} có AI ({models} model active)",
-        "totalModelsDetail": "Tổng cộng {total} cấu hình AI model",
+        "catalog": "Danh mục sản phẩm",
+        "catalogHint": "{active} đang hoạt động",
         "revenue": "Doanh thu dự án",
-        "revenueHint": "{projects} dự án liên kết trên {products} sản phẩm",
-        "tokens": "Tổng Token AI",
-        "tokensHint": "In {input} · Cache {cached} · Out {output}",
-        "llmCost": "Chi phí & Hiệu suất LLM",
-        "llmCostHint": "{requests} lượt gọi · {rate} thành công",
-        "llmErrorsDetail": "{requests} lượt gọi · {errors} lỗi · {rate} thành công"
+        "revenueHint": "Từ {products} sản phẩm có dự án",
+        "linkedProjects": "Dự án liên kết",
+        "linkedProjectsHint": "Trên {products} sản phẩm"
       },
       "matrix": {
-        "title": "Hiệu quả kinh doanh & Tiêu thụ AI theo Sản phẩm",
+        "title": "Hiệu quả kinh doanh theo Sản phẩm",
         "subtitle": "{count} sản phẩm trong {period} — bấm vào một sản phẩm để mở trang chi tiết",
         "modes": {
           "revenue": "Doanh thu dự án",
-          "tokens": "Token AI",
-          "cost": "Chi phí AI"
+          "projects": "Dự án kỳ này"
         },
         "emptyTitle": "Chưa Có Sản Phẩm Phù Hợp",
         "emptyDescription": "Thay đổi bộ lọc hiện tại hoặc khởi tạo sản phẩm mới.",
         "partnersCount": "{count} đối tác",
-        "modelsCount": "{active}/{total} AI model",
-        "aiUsageBar": "Tiêu thụ AI",
-        "linkedProjects": "{period} dự án kỳ này / {total} tổng",
-        "requestsCount": "{count} lượt gọi AI",
         "tooltipRevenue": "Doanh thu: {value}",
-        "tooltipTokens": "Token: {total} ({share}%)",
-        "tooltipProviders": "Nhà cung cấp: {list}",
         "clickToOpen": "Bấm để xem nhanh",
         "sortBy": "Sắp xếp theo",
-        "revenueShare": "{share}% doanh thu danh mục",
         "revenueAllTime": "Lũy kế {value}",
-        "tileProjects": "Dự án kỳ này",
-        "tileProjectsTotal": "{total} tổng cộng",
-        "tileTokensShare": "{share}% danh mục",
-        "tileCostHint": "{requests} lượt gọi · {rate} thành công",
-        "insightCostNoRevenue": "Phát sinh chi phí AI nhưng chưa có doanh thu trong kỳ",
-        "insightErrors": "Có lượt gọi AI lỗi trong kỳ, kiểm tra tab AI",
-        "insightNotOperating": "Đang hoạt động nhưng chưa có dự án và AI model",
-        "projectsInPeriod": "{count} dự án trong kỳ",
-        "callsCount": "{count} lượt gọi",
-        "tileCalls": "Lượt gọi",
-        "tileSuccess": "Thành công",
-        "tileErrors": "Lỗi",
-        "tokenShareLabel": "{share}% tổng token danh mục",
-        "tokenBreakdown": "In {input} · Cache {cached} · Out {output}",
+        "insightNotOperating": "Đang hoạt động nhưng chưa có dự án liên kết",
         "ownerLabel": "Chủ sở hữu: {owner}",
         "industriesLabel": "Lĩnh vực",
-        "viewDetail": "Xem chi tiết"
-      },
-      "preview": {
-        "description": "Tóm tắt trong {period}",
-        "openDetail": "Mở chi tiết sản phẩm",
-        "trendTitle": "Tiêu Thụ AI Theo Tháng",
-        "trendSubtitle": "Token của sản phẩm trong từng tháng của kỳ đã chọn",
-        "trendEmpty": "Chưa có lượt gọi AI trong kỳ này.",
-        "barTokens": "Token: {value}",
-        "industries": "Lĩnh vực"
-      },
-      "trend": {
-        "title": "Xu Hướng Tiêu Thụ AI Theo Sản Phẩm",
-        "subtitle": "Tổng hợp theo từng mốc thời gian trong kỳ đã chọn",
-        "metrics": {
-          "tokens": "Token",
-          "costUsd": "Chi phí (USD)"
-        },
-        "emptyTitle": "Chưa Có Phát Sinh Tiêu Thụ AI Trong Kỳ",
-        "emptyDescription": "Vào Tab AI của từng sản phẩm để nhập số liệu tiêu thụ.",
-        "tooltipRequests": "{count} lượt gọi",
-        "tooltipTokens": "Token: {value}",
-        "tooltipCost": "Chi phí: {value}"
+        "viewDetail": "Xem chi tiết",
+        "projectsTotal": "{total} dự án tổng cộng"
       },
       "breakdowns": {
         "empty": "Chưa có dữ liệu trong kỳ này.",
         "industryTitle": "Cơ Cấu Theo Lĩnh Vực",
-        "industrySubtitle": "Số sản phẩm, doanh thu dự án và tiêu thụ AI",
-        "industryCount": "{count} SP ({ai} có AI)",
-        "modelTitle": "Hãng & Model AI",
-        "modelSubtitle": "Tỷ trọng token và chi phí theo từng model",
-        "modelUnit": "model",
-        "tasksTitle": "Top Tác Vụ AI",
-        "tasksSubtitle": "Các tác vụ tiêu tốn nhiều token nhất trong kỳ",
-        "taskCalls": "{count} lượt gọi",
-        "taskErrors": "{count} lỗi"
-      }
-    },
-    "detailTabs": {
-      "info": "Thông tin",
-      "ai": "AI"
-    },
-    "ai": {
-      "kpi": {
-        "activeModels": "AI đang hoạt động",
-        "activeOf": "{active} / {total} model đã gắn",
-        "requests": "Tổng lượt gọi",
-        "errors": "{count} lượt lỗi",
-        "tokens": "Tổng token",
-        "tokensHint": "Input {input} · Cached {cached} · Output {output}",
-        "cost": "Tổng chi phí",
-        "noCost": "Chưa có chi phí trong kỳ",
-        "successRate": "Thành công {rate}",
-        "cacheHit": "Cache hit {rate}",
-        "savings": "Tiết kiệm nhờ cache {value}",
-        "avgPer1k": "TB {value} / 1.000 lượt"
-      },
-      "analytics": {
-        "title": "Phân Tích AI",
-        "subtitle": "Số liệu trong {period}, theo kỳ và AI model đang lọc",
-        "empty": {
-          "title": "Chưa Có Dữ Liệu AI Trong Kỳ",
-          "description": "Ghi nhận số liệu tiêu thụ hoặc đổi kỳ lọc để xem phân tích."
-        },
-        "trend": {
-          "title": "Chi Phí & Lượt Gọi Theo Thời Gian",
-          "subtitle": "Chi phí tách theo Input, Cached input và Output",
-          "modes": {
-            "cost": "Chi phí",
-            "requests": "Lượt gọi"
-          },
-          "tooltipRequests": "{count} lượt gọi",
-          "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
-        },
-        "tasks": {
-          "title": "Chi Phí Theo Tác Vụ",
-          "subtitle": "Các tác vụ tiêu tốn nhiều ngân sách AI nhất",
-          "empty": "Chưa có tác vụ trong kỳ",
-          "requests": "{count} lượt gọi · {errors} lỗi",
-          "per1k": "{value} / 1.000 lượt",
-          "share": "{value}% chi phí"
-        },
-        "tiers": {
-          "title": "Cơ Cấu Input · Cached · Output",
-          "subtitle": "So sánh tỷ trọng token với tỷ trọng chi phí của từng nhóm",
-          "empty": "Chưa có dữ liệu token trong kỳ",
-          "INPUT": "Input",
-          "CACHED_INPUT": "Cached input",
-          "OUTPUT": "Output",
-          "tokens": "{value} token",
-          "tokenShare": "Tỷ trọng token",
-          "costShare": "Tỷ trọng chi phí"
-        },
-        "models": {
-          "title": "Chi Phí Theo AI Model",
-          "subtitle": "Chi phí 3 chiều của từng model",
-          "empty": "Chưa có AI model trong kỳ",
-          "meta": "{requests} lượt gọi · Cache hit {cacheHit} · Tiết kiệm {savings}",
-          "price": "Đơn giá trên 1 triệu token: input {input} · cached {cached} · output {output}"
-        }
-      },
-      "statusLabels": {
-        "ACTIVE": "Đang hoạt động",
-        "INACTIVE": "Tạm ngưng",
-        "DEPRECATED": "Ngừng hỗ trợ"
-      },
-      "models": {
-        "title": "AI Model Đã Gắn",
-        "description": "Cấu hình AI sử dụng cho sản phẩm và đơn giá tham chiếu trên 1 triệu token.",
-        "add": "Thêm AI",
-        "empty": "Sản phẩm chưa gắn AI model nào.",
-        "pricing": "Đơn giá input / cached / output: {value} (trên 1 triệu token)",
-        "noPricing": "Chưa cấu hình đơn giá",
-        "calls": "{count} lượt gọi",
-        "createdSuccess": "Đã thêm AI model cho sản phẩm.",
-        "updatedSuccess": "Đã cập nhật AI model.",
-        "deletedSuccess": "Đã gỡ AI model khỏi sản phẩm."
-      },
-      "usage": {
-        "title": "Nhật Ký Tiêu Thụ",
-        "description": "Số liệu theo ngày và tác vụ. Để trống chi phí để hệ thống tự ước tính theo đơn giá model.",
-        "add": "Nhập số liệu",
-        "empty": "Chưa có dữ liệu tiêu thụ trong bộ lọc này.",
-        "createdSuccess": "Đã ghi nhận số liệu tiêu thụ.",
-        "updatedSuccess": "Đã cập nhật số liệu tiêu thụ.",
-        "deletedSuccess": "Đã xóa dòng tiêu thụ.",
-        "columns": {
-          "date": "Ngày",
-          "model": "AI model",
-          "task": "Tác vụ",
-          "requests": "Lượt gọi",
-          "tokens": "Token",
-          "cost": "Chi phí",
-          "errorsSuffix": "lỗi"
-        }
-      },
-      "filters": {
-        "model": "AI model",
-        "allModels": "Tất cả AI model",
-        "from": "Từ ngày",
-        "to": "Đến ngày",
-        "search": "Tìm tác vụ, model, ghi chú...",
-        "title": "Bộ Lọc Tiêu Thụ AI",
-        "description": "Áp dụng cho KPI, danh sách model và nhật ký tiêu thụ"
-      },
-      "modelForm": {
-        "createTitle": "Thêm AI Model",
-        "editTitle": "Sửa AI Model",
-        "createDescription": "Khai báo AI được sử dụng trong sản phẩm này.",
-        "editDescription": "Cập nhật cấu hình và đơn giá tham chiếu.",
-        "fields": {
-          "name": "Tên hiển thị",
-          "provider": "Nhà cung cấp",
-          "modelName": "Mã model kỹ thuật",
-          "externalKey": "Mã liên kết nội bộ",
-          "status": "Trạng thái",
-          "currency": "Tiền tệ",
-          "inputPrice": "Đơn giá input / 1 triệu token",
-          "cachedInputPrice": "Đơn giá cached input / 1 triệu token",
-          "outputPrice": "Đơn giá output / 1 triệu token",
-          "description": "Mô tả"
-        },
-        "hints": {
-          "name": "VD: GPT-4o Chatbot CSKH",
-          "provider": "VD: OpenAI, Google, Anthropic",
-          "modelName": "VD: gpt-4o",
-          "externalKey": "Để trống nếu chưa đồng bộ với hệ thống AI nội bộ.",
-          "price": "Để trống nếu chưa có đơn giá tham chiếu.",
-          "description": "Mục đích sử dụng AI này trong sản phẩm."
-        }
-      },
-      "usageForm": {
-        "createTitle": "Nhập Số Liệu Tiêu Thụ",
-        "editTitle": "Sửa Số Liệu Tiêu Thụ",
-        "createDescription": "Mỗi dòng là 1 AI model trong 1 ngày và 1 tác vụ.",
-        "editDescription": "Cập nhật số liệu đã ghi nhận.",
-        "fields": {
-          "model": "AI model",
-          "date": "Ngày ghi nhận",
-          "task": "Tên tác vụ",
-          "requests": "Lượt gọi",
-          "errors": "Lượt lỗi",
-          "inputTokens": "Input token",
-          "cachedTokens": "Cached input token",
-          "outputTokens": "Output token",
-          "cost": "Chi phí",
-          "notes": "Ghi chú"
-        },
-        "hints": {
-          "modelPlaceholder": "Chọn AI model",
-          "task": "VD: chat_support, ocr_hoa_don",
-          "cost": "Để trống để tự tính theo đơn giá của model.",
-          "costEstimate": "Tự động ước tính: {value}. Để trống ô này để dùng giá trị ước tính.",
-          "currency": "Tiền tệ lấy theo AI model: {currency}",
-          "notes": "Ghi chú thêm (không bắt buộc)"
-        }
+        "industrySubtitle": "Số sản phẩm và doanh thu dự án",
+        "statusTitle": "Cơ Cấu Theo Trạng Thái",
+        "statusSubtitle": "Số sản phẩm theo trạng thái vận hành",
+        "productCount": "{count} sản phẩm"
       }
     }
   },

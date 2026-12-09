@@ -14,17 +14,6 @@ export type {
   ProductOwnerOptionsResult,
 } from "./types/product.type";
 export type {
-  ProductAiModel,
-  ProductAiModelStatus,
-  ProductAiModelWritePayload,
-  ProductAiUsage,
-  ProductAiUsageWritePayload,
-} from "./types/product-ai.type";
-export type {
-  ProductAiAnalyticsFilterParams,
-  ProductAiAnalyticsResponse,
-} from "./types/product-ai-analytics.type";
-export type {
   ProductAnalyticsFilterParams,
   ProductAnalyticsItem,
   ProductAnalyticsResponse,

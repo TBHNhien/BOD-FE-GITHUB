@@ -1146,253 +1146,42 @@
       "partnersLoadError": "Could not load the partner catalog."
     },
     "analytics": {
-      "subtitle": "Project revenue, AI adoption, and LLM usage overview across SaaS products",
+      "subtitle": "Overview of revenue and linked projects by product",
       "kpi": {
-        "catalog": "Catalog & AI Coverage",
-        "catalogHint": "{active} active · {aiEnabled} AI-enabled ({models} active models)",
-        "totalModelsDetail": "{total} total AI model configurations",
-        "revenue": "Project Revenue",
-        "revenueHint": "{projects} linked projects across {products} products",
-        "tokens": "Total AI Tokens",
-        "tokensHint": "In {input} · Cache {cached} · Out {output}",
-        "llmCost": "LLM Cost & Reliability",
-        "llmCostHint": "{requests} requests · {rate} success",
-        "llmErrorsDetail": "{requests} requests · {errors} errors · {rate} success"
+        "catalog": "Product catalog",
+        "catalogHint": "{active} active",
+        "revenue": "Project revenue",
+        "revenueHint": "From {products} products with projects",
+        "linkedProjects": "Linked projects",
+        "linkedProjectsHint": "Across {products} products"
       },
       "matrix": {
-        "title": "Product Revenue & AI Consumption",
+        "title": "Business performance by product",
         "subtitle": "{count} products in {period} — click a product to open its detail page",
         "modes": {
           "revenue": "Project revenue",
-          "tokens": "AI tokens",
-          "cost": "AI cost"
+          "projects": "Projects this period"
         },
         "emptyTitle": "No Matching Products",
         "emptyDescription": "Adjust the current filters or create a new product.",
         "partnersCount": "{count} partners",
-        "modelsCount": "{active}/{total} AI models",
-        "aiUsageBar": "AI usage",
-        "linkedProjects": "{period} projects in period / {total} total",
-        "requestsCount": "{count} AI calls",
         "tooltipRevenue": "Revenue: {value}",
-        "tooltipTokens": "Tokens: {total} ({share}%)",
-        "tooltipProviders": "Providers: {list}",
         "clickToOpen": "Click for a quick view",
         "sortBy": "Sort by",
-        "revenueShare": "{share}% of catalog revenue",
         "revenueAllTime": "All-time {value}",
-        "tileProjects": "Projects this period",
-        "tileProjectsTotal": "{total} total",
-        "tileTokensShare": "{share}% of catalog",
-        "tileCostHint": "{requests} calls · {rate} success",
-        "insightCostNoRevenue": "AI cost incurred with no revenue this period",
-        "insightErrors": "Failed AI calls this period, check the AI tab",
-        "insightNotOperating": "Active but has no projects or AI models yet",
-        "projectsInPeriod": "{count} projects in period",
-        "callsCount": "{count} calls",
-        "tileCalls": "Calls",
-        "tileSuccess": "Success",
-        "tileErrors": "Errors",
-        "tokenShareLabel": "{share}% of catalog tokens",
-        "tokenBreakdown": "In {input} · Cache {cached} · Out {output}",
+        "insightNotOperating": "Active but no linked projects yet",
         "ownerLabel": "Owner: {owner}",
         "industriesLabel": "Industries",
-        "viewDetail": "View details"
-      },
-      "preview": {
-        "description": "Summary for {period}",
-        "openDetail": "Open product details",
-        "trendTitle": "AI Usage By Month",
-        "trendSubtitle": "Product tokens for each month in the selected period",
-        "trendEmpty": "No AI calls in this period.",
-        "barTokens": "Tokens: {value}",
-        "industries": "Industries"
-      },
-      "trend": {
-        "title": "AI Consumption Trend By Product",
-        "subtitle": "Aggregated across time buckets in the selected period",
-        "metrics": {
-          "tokens": "Tokens",
-          "costUsd": "Cost (USD)"
-        },
-        "emptyTitle": "No AI Usage Recorded In This Period",
-        "emptyDescription": "Open a product's AI tab to log usage data.",
-        "tooltipRequests": "{count} requests",
-        "tooltipTokens": "Tokens: {value}",
-        "tooltipCost": "Cost: {value}"
+        "viewDetail": "View details",
+        "projectsTotal": "{total} projects in total"
       },
       "breakdowns": {
-        "empty": "No data available for this period.",
-        "industryTitle": "Breakdown By Industry",
-        "industrySubtitle": "Product count, project revenue, and AI usage",
-        "industryCount": "{count} products ({ai} with AI)",
-        "modelTitle": "AI Providers & Models",
-        "modelSubtitle": "Token share and cost per model",
-        "modelUnit": "models",
-        "tasksTitle": "Top AI Tasks",
-        "tasksSubtitle": "Highest token-consuming tasks in this period",
-        "taskCalls": "{count} calls",
-        "taskErrors": "{count} errors"
-      }
-    },
-    "detailTabs": {
-      "info": "Information",
-      "ai": "AI"
-    },
-    "ai": {
-      "kpi": {
-        "activeModels": "Active AI",
-        "activeOf": "{active} / {total} linked models",
-        "requests": "Total requests",
-        "errors": "{count} errors",
-        "tokens": "Total tokens",
-        "tokensHint": "Input {input} · Cached {cached} · Output {output}",
-        "cost": "Total cost",
-        "noCost": "No cost in this period",
-        "successRate": "Success {rate}",
-        "cacheHit": "Cache hit {rate}",
-        "savings": "Saved by cache {value}",
-        "avgPer1k": "Avg {value} / 1,000 calls"
-      },
-      "analytics": {
-        "title": "AI Analytics",
-        "subtitle": "Figures for {period}, filtered by the period and AI model above",
-        "empty": {
-          "title": "No AI Data In This Period",
-          "description": "Log usage data or change the period to see the analytics."
-        },
-        "trend": {
-          "title": "Cost & Calls Over Time",
-          "subtitle": "Cost split into input, cached input and output",
-          "modes": {
-            "cost": "Cost",
-            "requests": "Calls"
-          },
-          "tooltipRequests": "{count} calls",
-          "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
-        },
-        "tasks": {
-          "title": "Cost By Task",
-          "subtitle": "Tasks consuming the most AI budget",
-          "empty": "No tasks in this period",
-          "requests": "{count} calls · {errors} errors",
-          "per1k": "{value} / 1,000 calls",
-          "share": "{value}% of cost"
-        },
-        "tiers": {
-          "title": "Input · Cached · Output Mix",
-          "subtitle": "Compare each tier's share of tokens with its share of cost",
-          "empty": "No token data in this period",
-          "INPUT": "Input",
-          "CACHED_INPUT": "Cached input",
-          "OUTPUT": "Output",
-          "tokens": "{value} tokens",
-          "tokenShare": "Token share",
-          "costShare": "Cost share"
-        },
-        "models": {
-          "title": "Cost By AI Model",
-          "subtitle": "Three-tier cost of each model",
-          "empty": "No AI model in this period",
-          "meta": "{requests} calls · Cache hit {cacheHit} · Saved {savings}",
-          "price": "Unit price per 1M tokens: input {input} · cached {cached} · output {output}"
-        }
-      },
-      "statusLabels": {
-        "ACTIVE": "Active",
-        "INACTIVE": "Inactive",
-        "DEPRECATED": "Deprecated"
-      },
-      "models": {
-        "title": "Linked AI Models",
-        "description": "AI configurations used by this product and reference prices per 1 million tokens.",
-        "add": "Add AI",
-        "empty": "This product has no AI model linked yet.",
-        "pricing": "Input / cached / output price: {value} (per 1 million tokens)",
-        "noPricing": "No pricing configured",
-        "calls": "{count} calls",
-        "createdSuccess": "AI model added to the product.",
-        "updatedSuccess": "AI model updated.",
-        "deletedSuccess": "AI model removed from the product."
-      },
-      "usage": {
-        "title": "Usage Log",
-        "description": "Figures by day and task. Leave cost empty to let the system estimate it from the model pricing.",
-        "add": "Log usage",
-        "empty": "No usage data matches this filter.",
-        "createdSuccess": "Usage data recorded.",
-        "updatedSuccess": "Usage data updated.",
-        "deletedSuccess": "Usage row deleted.",
-        "columns": {
-          "date": "Date",
-          "model": "AI model",
-          "task": "Task",
-          "requests": "Calls",
-          "tokens": "Tokens",
-          "cost": "Cost",
-          "errorsSuffix": "errors"
-        }
-      },
-      "filters": {
-        "model": "AI model",
-        "allModels": "All AI models",
-        "from": "From date",
-        "to": "To date",
-        "search": "Search task, model, notes...",
-        "title": "AI Usage Filters",
-        "description": "Applies to KPIs, the model list and the usage log"
-      },
-      "modelForm": {
-        "createTitle": "Add AI Model",
-        "editTitle": "Edit AI Model",
-        "createDescription": "Declare an AI used in this product.",
-        "editDescription": "Update the configuration and reference prices.",
-        "fields": {
-          "name": "Display name",
-          "provider": "Provider",
-          "modelName": "Technical model code",
-          "externalKey": "Internal link key",
-          "status": "Status",
-          "currency": "Currency",
-          "inputPrice": "Input price / 1 million tokens",
-          "cachedInputPrice": "Cached input price / 1 million tokens",
-          "outputPrice": "Output price / 1 million tokens",
-          "description": "Description"
-        },
-        "hints": {
-          "name": "e.g. GPT-4o Customer Chatbot",
-          "provider": "e.g. OpenAI, Google, Anthropic",
-          "modelName": "e.g. gpt-4o",
-          "externalKey": "Leave empty if not synced with an internal AI system.",
-          "price": "Leave empty if no reference price is set.",
-          "description": "Purpose of this AI in the product."
-        }
-      },
-      "usageForm": {
-        "createTitle": "Log Usage Data",
-        "editTitle": "Edit Usage Data",
-        "createDescription": "Each row is 1 AI model, 1 day and 1 task.",
-        "editDescription": "Update the recorded figures.",
-        "fields": {
-          "model": "AI model",
-          "date": "Recorded date",
-          "task": "Task name",
-          "requests": "Calls",
-          "errors": "Errors",
-          "inputTokens": "Input tokens",
-          "cachedTokens": "Cached input tokens",
-          "outputTokens": "Output tokens",
-          "cost": "Cost",
-          "notes": "Notes"
-        },
-        "hints": {
-          "modelPlaceholder": "Select an AI model",
-          "task": "e.g. chat_support, ocr_invoice",
-          "cost": "Leave empty to calculate from the model pricing.",
-          "costEstimate": "Estimated automatically: {value}. Leave this empty to use the estimate.",
-          "currency": "Currency from the AI model: {currency}",
-          "notes": "Optional notes"
-        }
+        "empty": "No data in this period.",
+        "industryTitle": "Breakdown by Industry",
+        "industrySubtitle": "Product count and project revenue",
+        "statusTitle": "Breakdown by Status",
+        "statusSubtitle": "Product count by operating status",
+        "productCount": "{count} products"
       }
     }
   },

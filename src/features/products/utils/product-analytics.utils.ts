@@ -1,5 +1,4 @@
 import type { StatusTone } from "@/shared/components";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   PRODUCT_PRICING_MODEL_PRESETS,
   PRODUCT_STATUS_PRESETS,
@@ -7,7 +6,6 @@ import {
   type KnownProductStatus,
 } from "../constants/product.constants";
 import type { ProductAnalyticsItem } from "../types/product-analytics.type";
-import { formatAiMoney } from "./product-ai.format";
 
 export const CHART_PALETTE = [
   "var(--chart-1)",
@@ -47,66 +45,38 @@ export const resolveAnalyticsStatusTone = (raw: string): StatusTone => {
   return known ? STATUS_TONE_MAP[known] : "info";
 };
 
-export const formatCompactTokens = (value: number | null | undefined): string => {
-  if (value === null || value === undefined || Number.isNaN(value)) return "0";
-  const abs = Math.abs(value);
-  if (abs >= 1_000_000_000) return `${formatDecimal(value / 1_000_000_000)}B`;
-  if (abs >= 1_000_000) return `${formatDecimal(value / 1_000_000)}M`;
-  if (abs >= 1_000) return `${formatDecimal(value / 1_000)}K`;
-  return formatNumber(value);
-};
-
 export const parsePositiveId = (raw: string): number | undefined => {
   const trimmed = raw.trim();
   if (!/^[1-9]\d*$/.test(trimmed)) return undefined;
   return Number(trimmed);
 };
 
-export const ANALYTICS_METRIC_MODES = ["revenue", "tokens", "cost"] as const;
+export const ANALYTICS_METRIC_MODES = ["revenue", "projects"] as const;
 
 export type AnalyticsMetricMode = (typeof ANALYTICS_METRIC_MODES)[number];
 
 export const getAnalyticsMetricValue = (
   item: ProductAnalyticsItem,
   mode: AnalyticsMetricMode,
-  hasUsdCost: boolean,
-): number => {
-  if (mode === "revenue") return item.contractRevenue;
-  if (mode === "tokens") return item.totalTokens;
-  return hasUsdCost ? item.aiCostUsd : item.aiCostVnd;
-};
+): number => (mode === "revenue" ? (item.contractRevenue ?? 0) : item.periodLinkedProjects);
 
-export const formatAnalyticsPrimaryMetric = (
-  item: ProductAnalyticsItem,
-  mode: AnalyticsMetricMode,
+/** Format doanh thu theo `contractCurrency`; `MULTI` / thiếu → VND mặc định của màn. */
+export const formatAnalyticsRevenue = (
+  amount: number | null,
+  currency: string | null | undefined,
+  formatVnd: (value: number) => string,
+  formatMoney: (value: number, currency: string) => string,
 ): string => {
-  if (mode === "revenue") return formatVndCurrency(item.contractRevenue);
-  if (mode === "tokens") return formatCompactTokens(item.totalTokens);
-  if (item.aiCostsByCurrency.length > 0) {
-    return item.aiCostsByCurrency
-      .map((entry) => formatAiMoney(entry.amount, entry.currency))
-      .join(" · ");
-  }
-  return formatAiMoney(item.aiCostUsd, "USD");
+  if (amount === null) return "—";
+  const code = currency?.trim().toUpperCase();
+  if (!code || code === "VND" || code === "MULTI") return formatVnd(amount);
+  return formatMoney(amount, code);
 };
 
-export const formatSuccessRate = (rate: number | null): string =>
-  rate === null ? "—" : `${formatDecimal(rate)}%`;
-
-export type AnalyticsInsightKey = "insightCostNoRevenue" | "insightErrors" | "insightNotOperating";
+export type AnalyticsInsightKey = "insightNotOperating";
 
 export const resolveAnalyticsInsight = (
   item: ProductAnalyticsItem,
   isActive: boolean,
-): AnalyticsInsightKey | null => {
-  const hasAiSpend =
-    item.aiCostUsd > 0 ||
-    item.aiCostVnd > 0 ||
-    item.aiCostsByCurrency.some((entry) => entry.amount > 0);
-  if (hasAiSpend && item.contractRevenue === 0) return "insightCostNoRevenue";
-  if (item.aiErrors > 0) return "insightErrors";
-  if (isActive && item.totalLinkedProjects === 0 && item.activeAiModelCount === 0) {
-    return "insightNotOperating";
-  }
-  return null;
-};
+): AnalyticsInsightKey | null =>
+  isActive && item.totalLinkedProjects === 0 ? "insightNotOperating" : null;
