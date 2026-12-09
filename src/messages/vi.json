@@ -732,7 +732,12 @@
       "saveTitle": "Báo Cáo Tiến Độ",
       "saveDescription": "Báo cáo cập nhật phần trăm và trạng thái tiến độ, không đổi vòng đời dự án.",
       "historyTitle": "Lịch Sử Tiến Độ",
-      "unknownAuthor": "Không có thông tin"
+      "unknownAuthor": "Không có thông tin",
+      "plannedLabel": "Tiến độ kế hoạch (%)",
+      "plannedHint": "Để trống nếu chưa có kế hoạch.",
+      "updateButton": "Cập nhật tiến độ",
+      "summaryPlaceholder": "VD: Hoàn thành phân hệ báo cáo, đang kiểm thử tích hợp.",
+      "blockersPlaceholder": "VD: Chờ khách hàng cung cấp dữ liệu."
     },
     "progressMethod": {
       "MANUAL": "Nhập tay"
@@ -3839,6 +3844,11 @@
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
               "Quản lý dự án → Thông tin chung (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ)",
               "Chưa gắn sản phẩm triển khai thì hiện các giai đoạn"
+            ],
+            [
+              "Chi Tiết → Hồ Sơ Tổng Quan (Tiến độ dự án)",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → mở dự án → thanh tiến độ ở đầu trang → Cập nhật tiến độ",
+              "Ghi % thực tế, % kế hoạch (có thể để trống), trạng thái tiến độ, tóm tắt, vướng mắc. Mỗi lần lưu là một báo cáo mới, không đổi trạng thái dự án"
             ],
             [
               "Chi Tiết → Cơ Cấu Nhân Sự Dự Án",

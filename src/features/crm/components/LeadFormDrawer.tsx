@@ -365,7 +365,64 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           }}
           className="space-y-5"
         >
-          {/* Vùng 1: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
+          {/* Vùng 1: Thông tin riêng của Tiềm năng (Lead) */}
+          <section className="border-border bg-card space-y-4 rounded-2xl border p-4">
+            <header className="flex items-center gap-2.5">
+              <span className="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg">
+                <UserPlus className="size-4" aria-hidden />
+              </span>
+              <h3 className="text-foreground text-sm font-bold">{t("leads.sections.leadInfo")}</h3>
+            </header>
+
+            <SelectField
+              name="needDescription"
+              label={t("leads.fields.needDescription")}
+              options={[
+                { value: NONE_VALUE, label: t("common.noneOption") },
+                ...CRM_LEAD_NEED_TYPES.map((value) => ({
+                  value,
+                  label: t(`enums.leadNeed.${value}`),
+                })),
+              ]}
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <SelectField
+                name="source"
+                label={t("leads.fields.source")}
+                required
+                options={CRM_LEAD_SOURCES.map((value) => ({
+                  value,
+                  label: t(`enums.leadSource.${value}`),
+                }))}
+              />
+              <SelectField
+                name="priority"
+                label={t("leads.fields.priority")}
+                required
+                options={CRM_LEAD_PRIORITIES.map((value) => ({
+                  value,
+                  label: t(`enums.priority.${value}`),
+                }))}
+              />
+            </div>
+
+            {isEdit && (
+              <SelectField
+                name="status"
+                label={t("leads.fields.status")}
+                required
+                options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
+                  value,
+                  label: t(`enums.leadStatus.${value}`),
+                }))}
+              />
+            )}
+
+            <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
+          </section>
+
+          {/* Vùng 2: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
           <section className="border-primary/25 bg-brand-soft/20 space-y-4 rounded-2xl border p-4">
             <header className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5">
@@ -383,7 +440,10 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   </p>
                 </div>
               </div>
-              <StatusBadge tone={isNewCustomer ? "warning" : "info"}>
+              <StatusBadge
+                tone={isNewCustomer ? "warning" : "info"}
+                className="shrink-0 whitespace-nowrap"
+              >
                 {isNewCustomer
                   ? t("leads.sections.customerDraftBadge")
                   : t("leads.sections.customerLinkedBadge")}
@@ -406,6 +466,23 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                     {t("leads.hints.partnerDraftSync")}
                   </p>
                 ) : null}
+              </div>
+            )}
+
+            {showProvincePicker && (
+              <div className="space-y-1.5">
+                <SelectField
+                  name="provinceId"
+                  label={t("customers.fields.province")}
+                  options={[
+                    { value: NONE_VALUE, label: t("common.noneOption") },
+                    ...provinces.map((province) => ({
+                      value: String(province.id),
+                      label: province.name,
+                    })),
+                  ]}
+                />
+                <p className="text-muted-foreground text-xs">{t("leads.hints.provinceForDt")}</p>
               </div>
             )}
 
@@ -454,80 +531,6 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                 )}
               </div>
             )}
-          </section>
-
-          {/* Vùng 2: Thông tin riêng của Tiềm năng (Lead) */}
-          <section className="border-border bg-card space-y-4 rounded-2xl border p-4">
-            <header className="flex items-center gap-2.5">
-              <span className="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg">
-                <UserPlus className="size-4" aria-hidden />
-              </span>
-              <h3 className="text-foreground text-sm font-bold">{t("leads.sections.leadInfo")}</h3>
-            </header>
-
-            <SelectField
-              name="needDescription"
-              label={t("leads.fields.needDescription")}
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...CRM_LEAD_NEED_TYPES.map((value) => ({
-                  value,
-                  label: t(`enums.leadNeed.${value}`),
-                })),
-              ]}
-            />
-
-            {showProvincePicker && (
-              <div className="space-y-1.5">
-                <SelectField
-                  name="provinceId"
-                  label={t("customers.fields.province")}
-                  options={[
-                    { value: NONE_VALUE, label: t("common.noneOption") },
-                    ...provinces.map((province) => ({
-                      value: String(province.id),
-                      label: province.name,
-                    })),
-                  ]}
-                />
-                <p className="text-muted-foreground text-xs">{t("leads.hints.provinceForDt")}</p>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <SelectField
-                name="source"
-                label={t("leads.fields.source")}
-                required
-                options={CRM_LEAD_SOURCES.map((value) => ({
-                  value,
-                  label: t(`enums.leadSource.${value}`),
-                }))}
-              />
-              <SelectField
-                name="priority"
-                label={t("leads.fields.priority")}
-                required
-                options={CRM_LEAD_PRIORITIES.map((value) => ({
-                  value,
-                  label: t(`enums.priority.${value}`),
-                }))}
-              />
-            </div>
-
-            {isEdit && (
-              <SelectField
-                name="status"
-                label={t("leads.fields.status")}
-                required
-                options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
-                  value,
-                  label: t(`enums.leadStatus.${value}`),
-                }))}
-              />
-            )}
-
-            <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
           </section>
         </form>
       </FormProvider>

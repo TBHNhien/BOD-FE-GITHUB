@@ -1,10 +1,15 @@
-import type { KeyboardEvent, ReactNode } from "react";
+"use client";
+
+import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { formatDecimal } from "@/shared/utils/format.utils";
 
 export interface DonutSegment {
   label: string;
   value: number;
   /** CSS color, ưu tiên token: `var(--chart-1)`. */
   color: string;
+  /** Chuỗi giá trị định dạng sẵn để hiện trong tooltip khi hover (tuỳ chọn). */
+  tooltipValue?: string;
 }
 
 interface DonutChartProps {
@@ -24,7 +29,7 @@ interface DonutChartProps {
   fluid?: boolean;
 }
 
-/** Biểu đồ vòng thuần SVG (stroke-dasharray) — không cần thư viện chart. */
+/** Biểu đồ vòng thuần SVG (stroke-dasharray) — kèm tooltip nổi khi hover từng lát. */
 export const DonutChart = ({
   segments,
   size = 148,
@@ -36,26 +41,59 @@ export const DonutChart = ({
   activeLabel,
   fluid = false,
 }: DonutChartProps) => {
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
+
   const radius = (size - thickness) / 2;
   const circumference = 2 * Math.PI * radius;
   const total = segments.reduce((sum, seg) => sum + Math.max(0, seg.value), 0);
 
-  const arcs = segments.reduce<{ seg: DonutSegment; length: number; offset: number }[]>(
-    (acc, seg) => {
-      const length = total > 0 ? (Math.max(0, seg.value) / total) * circumference : 0;
-      const offset = acc.reduce((sum, a) => sum + a.length, 0);
-      return [...acc, { seg, length, offset }];
-    },
-    [],
-  );
+  const arcs = segments.reduce<
+    { seg: DonutSegment; length: number; offset: number; fraction: number }[]
+  >((acc, seg) => {
+    const positive = Math.max(0, seg.value);
+    const fraction = total > 0 ? positive / total : 0;
+    const length = fraction * circumference;
+    const offset = acc.reduce((sum, a) => sum + a.length, 0);
+    return [...acc, { seg, length, offset, fraction }];
+  }, []);
 
+  const hoveredArc = hoveredLabel ? (arcs.find((a) => a.seg.label === hoveredLabel) ?? null) : null;
   const holeInsetPercent = ((thickness + 2) / size) * 100;
 
   return (
     <div
       className={fluid ? "@container relative w-full" : "@container relative shrink-0"}
       style={fluid ? { maxWidth: size, aspectRatio: "1 / 1" } : { width: size, height: size }}
+      onMouseLeave={() => setHoveredLabel(null)}
     >
+      {Boolean(hoveredArc) && (
+        <div
+          role="tooltip"
+          className="border-border bg-popover text-popover-foreground pointer-events-none absolute -top-2 left-1/2 z-20 -translate-x-1/2 -translate-y-full rounded-xl border px-3 py-1.5 text-xs whitespace-nowrap shadow-lg"
+        >
+          <div className="flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className="size-2 shrink-0 rounded-full"
+              style={{ backgroundColor: hoveredArc!.seg.color }}
+            />
+            <span className="font-semibold">{hoveredArc!.seg.label}</span>
+          </div>
+          <p className="mt-0.5 font-bold tabular-nums">
+            {hoveredArc!.seg.tooltipValue ? (
+              <>
+                {hoveredArc!.seg.tooltipValue}
+                <span className="text-muted-foreground ml-1.5 font-normal">
+                  ({formatDecimal(hoveredArc!.fraction * 100)}%)
+                </span>
+              </>
+            ) : (
+              `${formatDecimal(hoveredArc!.fraction * 100)}%`
+            )}
+          </p>
+        </div>
+      )}
+
       <svg
         viewBox={`0 0 ${size} ${size}`}
         width={fluid ? "100%" : size}
@@ -72,40 +110,51 @@ export const DonutChart = ({
           stroke="var(--muted)"
           strokeWidth={thickness}
         />
-        {arcs.map(({ seg, length, offset }) => (
-          <circle
-            key={seg.label}
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke={seg.color}
-            strokeWidth={thickness}
-            strokeDasharray={`${Math.max(0, length - 2)} ${circumference - Math.max(0, length - 2)}`}
-            strokeDashoffset={-offset}
-            opacity={activeLabel && activeLabel !== seg.label ? 0.3 : 1}
-            {...(onSegmentClick
-              ? {
-                  role: "button",
-                  tabIndex: 0,
-                  "aria-label": seg.label,
-                  "aria-pressed": activeLabel === seg.label,
-                  className:
-                    "cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-none",
-                  onClick: () => onSegmentClick(seg.label),
-                  onKeyDown: (event: KeyboardEvent<SVGCircleElement>) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      onSegmentClick(seg.label);
-                    }
-                  },
-                }
-              : {})}
-          />
-        ))}
+        {arcs.map(({ seg, length, offset }) => {
+          const dash = Math.max(0, length - 2);
+          if (dash <= 0) return null;
+          const isHovered = hoveredLabel === seg.label;
+          const dimmed =
+            (Boolean(activeLabel) && activeLabel !== seg.label) ||
+            (Boolean(hoveredLabel) && !isHovered);
+          return (
+            <circle
+              key={seg.label}
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke={seg.color}
+              strokeWidth={isHovered ? thickness + 2 : thickness}
+              strokeDasharray={`${dash} ${circumference - dash}`}
+              strokeDashoffset={-offset}
+              opacity={dimmed ? 0.35 : 1}
+              className={
+                onSegmentClick
+                  ? "cursor-pointer transition-all duration-150 focus-visible:outline-none"
+                  : "cursor-pointer transition-all duration-150"
+              }
+              onMouseEnter={() => setHoveredLabel(seg.label)}
+              {...(onSegmentClick
+                ? {
+                    role: "button",
+                    tabIndex: 0,
+                    "aria-label": seg.label,
+                    "aria-pressed": activeLabel === seg.label,
+                    onClick: () => onSegmentClick(seg.label),
+                    onKeyDown: (event: KeyboardEvent<SVGCircleElement>) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        onSegmentClick(seg.label);
+                      }
+                    },
+                  }
+                : {})}
+            />
+          );
+        })}
         {showPercent &&
-          arcs.map(({ seg, length, offset }) => {
-            const fraction = circumference > 0 ? length / circumference : 0;
+          arcs.map(({ seg, length, offset, fraction }) => {
             if (fraction < 0.05) return null;
             const angle = ((offset + length / 2) / circumference) * 2 * Math.PI;
             const x = size / 2 + radius * Math.cos(angle);

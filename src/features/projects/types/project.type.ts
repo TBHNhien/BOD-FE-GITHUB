@@ -239,6 +239,8 @@ export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;
 export interface ProjectProgressWritePayload {
   reportDate: string;
   progressPercent: number;
+  /** `null` = chưa có kế hoạch. */
+  plannedProgressPercent: number | null;
   scheduleStatus: ProjectScheduleStatus;
   summary: string;
   blockers: string | null;

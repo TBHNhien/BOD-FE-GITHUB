@@ -27,7 +27,7 @@ import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import type { RevenueStructureItem } from "../types/executive.type";
 import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.utils";
-import { deriveExecutiveFinance, deriveProfitabilityFromEntry } from "../utils/profitability.utils";
+import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
 const BILLION = 1_000_000_000;
 
@@ -125,22 +125,47 @@ export const DashboardView = () => {
 
   if (overview && extra) {
     const effectiveFinance = deriveExecutiveFinance(extra, realOpexVnd);
-    const profitability = deriveProfitabilityFromEntry(extra.enteredFinance);
+
+    // Gom chi phí doanh nghiệp (company-expenses) thành 4 nhóm để dùng chung cho cả P&L (COGS / OPEX) và Cơ cấu chi phí.
+    const costTotals = new Map<CostGroup, number>();
+    if (hasRealCost && realCost) {
+      for (const c of realCost.byCategory) {
+        const group = costGroupOf(c.categoryCode);
+        costTotals.set(group, (costTotals.get(group) ?? 0) + toAmountNumber(c.totals.totalAmount));
+      }
+    }
+
+    const personnelBillion = (costTotals.get("personnel") ?? 0) / BILLION;
+    const infraBillion = (costTotals.get("infrastructure") ?? 0) / BILLION;
+    const operationsBillion = (costTotals.get("operations") ?? 0) / BILLION;
+    const otherCostBillion = (costTotals.get("other") ?? 0) / BILLION;
 
     const realRevBillion = effectiveFinance.revenueVnd / BILLION;
     const realCostBillion = effectiveFinance.costVnd / BILLION;
     const hasRealPnl = realRevBillion > 0 || realCostBillion > 0;
 
-    // Số thật từ BE + Nhập số liệu; kỳ chưa phát sinh thì để 0 (thẻ tự hiện "—"), không bù số mẫu.
-    const ebt = hasRealPnl
-      ? (profitability.profitBeforeTaxBillion ?? realRevBillion - realCostBillion)
+    // COGS = toàn bộ chi phí doanh nghiệp (Nhân sự + Hạ tầng & TB + Vận hành + Khác);
+    // LN gộp = Doanh thu − COGS = Thuế + LN sau thuế.
+    const cogsBillion = hasRealCost
+      ? personnelBillion + infraBillion + operationsBillion + otherCostBillion
+      : realCostBillion;
+    const grossProfitBillion = hasRealPnl ? realRevBillion - cogsBillion : null;
+    const ebt = grossProfitBillion ?? 0;
+    const tax = hasRealPnl
+      ? extra.enteredFinance.taxAmountVnd !== null
+        ? extra.enteredFinance.taxAmountVnd / BILLION
+        : Math.max(0, ebt * 0.2)
       : 0;
-    const tax = hasRealPnl ? (profitability.taxAmountBillion ?? Math.max(0, ebt * 0.2)) : 0;
-    const eat = hasRealPnl ? (profitability.profitAfterTaxBillion ?? ebt - tax) : 0;
+    const eat = hasRealPnl ? ebt - tax : 0;
+
     pnlFigures = {
       revenueBillion: realRevBillion,
-      totalCostBillion: realCostBillion,
-      grossProfitBillion: profitability.grossProfitBillion,
+      cogsBillion,
+      personnelBillion,
+      infraBillion,
+      operationsBillion,
+      otherCostBillion: hasRealCost ? otherCostBillion : realCostBillion,
+      grossProfitBillion,
       profitAfterTaxBillion: eat,
       taxBillion: Math.max(0, tax),
       mock: false,
@@ -190,14 +215,9 @@ export const DashboardView = () => {
 
     // Biểu đồ 3: Cơ cấu chi phí gom đúng 4 nhóm (Nhân sự, Hạ tầng Cloud, Vận hành, Khác) từ chi phí thật.
     if (hasRealCost && realCost) {
-      const totals = new Map<CostGroup, number>();
-      for (const c of realCost.byCategory) {
-        const group = costGroupOf(c.categoryCode);
-        totals.set(group, (totals.get(group) ?? 0) + toAmountNumber(c.totals.totalAmount));
-      }
-      const totalVnd = [...totals.values()].reduce((sum, v) => sum + v, 0);
+      const totalVnd = [...costTotals.values()].reduce((sum, v) => sum + v, 0);
       costItems = COST_GROUPS.map(({ key }) => {
-        const vnd = totals.get(key) ?? 0;
+        const vnd = costTotals.get(key) ?? 0;
         return {
           key,
           label: t(`costCategories.${key}`),

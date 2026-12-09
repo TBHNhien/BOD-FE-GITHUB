@@ -599,6 +599,12 @@ export const toPhaseWrite = (
   return payload;
 };
 
+const isValidOptionalPercent = (value: string): boolean => {
+  if (value === "") return true;
+  if (!/^\d{1,3}([.,]\d{1,2})?$/.test(value)) return false;
+  return Number(value.replace(",", ".")) <= 100;
+};
+
 export const progressSchema = z.object({
   progressPercent: z
     .number()
@@ -607,12 +613,12 @@ export const progressSchema = z.object({
     .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, {
       message: "Tối đa 2 chữ số thập phân.",
     }),
+  /** Để trống = chưa có kế hoạch (gửi null, không phải 0). */
+  plannedProgressPercent: z.string().trim().refine(isValidOptionalPercent, {
+    message: "Nhập từ 0 đến 100, tối đa 2 chữ số thập phân.",
+  }),
   scheduleStatus: z.enum(PROJECT_SCHEDULE_LIST, "Vui lòng chọn trạng thái tiến độ."),
-  summary: z
-    .string()
-    .trim()
-    .min(1, "Vui lòng nhập tóm tắt.")
-    .max(4000, "Tóm tắt tối đa 4000 ký tự."),
+  summary: z.string().trim().max(4000, "Tóm tắt tối đa 4000 ký tự."),
   blockers: z.string().trim().max(4000, "Vướng mắc tối đa 4000 ký tự."),
 });
 
@@ -620,6 +626,7 @@ export type ProgressFormValues = z.infer<typeof progressSchema>;
 
 export const PROGRESS_FORM_DEFAULTS: ProgressFormValues = {
   progressPercent: 0,
+  plannedProgressPercent: "",
   scheduleStatus: "NOT_ASSESSED",
   summary: "",
   blockers: "",
@@ -630,6 +637,7 @@ export const toProgressFormValues = (
   project: Pick<ProjectDetail, "progressPercent" | "scheduleStatus">,
 ): ProgressFormValues => ({
   progressPercent: project.progressPercent,
+  plannedProgressPercent: "",
   scheduleStatus: project.scheduleStatus,
   summary: "",
   blockers: "",
@@ -642,6 +650,10 @@ export const toProgressWrite = (
   expectedProjectRevision,
   reportDate: todayInBusinessZone(),
   progressPercent: Math.round(values.progressPercent * 100) / 100,
+  plannedProgressPercent:
+    values.plannedProgressPercent === ""
+      ? null
+      : Math.round(Number(values.plannedProgressPercent.replace(",", ".")) * 100) / 100,
   scheduleStatus: values.scheduleStatus,
   summary: values.summary.trim(),
   blockers: emptyToNull(values.blockers),

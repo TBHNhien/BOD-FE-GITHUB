@@ -63,6 +63,7 @@ export const buildPhaseAutofillValues = (): PhaseFormValues => {
 
 export const buildProgressAutofillValues = (): ProgressFormValues => ({
   progressPercent: 30,
+  plannedProgressPercent: "35",
   scheduleStatus: "ON_TRACK",
   summary: "Đã chốt phạm vi và đang triển khai.",
   blockers: "",

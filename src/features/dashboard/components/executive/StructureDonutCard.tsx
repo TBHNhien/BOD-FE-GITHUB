@@ -2,7 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
-import { formatBillionVnd } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { RevenueStructureItem } from "../../types/executive.type";
 
 interface StructureDonutCardProps {
@@ -48,6 +48,10 @@ export const StructureDonutCard = ({
                 label: item.label,
                 value: item.valueBillion ?? 0,
                 color: colors[i % colors.length],
+                tooltipValue:
+                  item.valueBillion !== null
+                    ? formatVndCurrency(item.valueBillion * 1_000_000_000)
+                    : undefined,
               }))}
               center={
                 <>
