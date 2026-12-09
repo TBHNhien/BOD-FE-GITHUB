@@ -4,25 +4,19 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookOpen,
   BrainCircuit,
-  BriefcaseBusiness,
   Building2,
-  FilePenLine,
   FileText,
   FolderKanban,
   Handshake,
   Landmark,
   Layers,
-  Network,
   Package,
   ScrollText,
   Settings,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   Users,
-  Workflow,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -35,7 +29,6 @@ import {
   type NavigationItem,
 } from "@/app/_config/navigation";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
@@ -55,31 +48,6 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   handshake: Handshake,
   scroll: ScrollText,
   settings: Settings,
-};
-
-const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
-  ...OVERVIEW_ICONS,
-  projectOverview: TrendingUp,
-  projectDetail: FileText,
-  saasOverview: TrendingUp,
-  saasDetail: Package,
-  govDxOverview: TrendingUp,
-  govDxDetail: FileText,
-  documentsOverview: FileText,
-  documentsAi: Sparkles,
-  org: Network,
-  workflow: Workflow,
-  access: Users,
-  catalog: Layers,
-  dataEntry: FilePenLine,
-  audit: ScrollText,
-  guide: BookOpen,
-  crmOverview: TrendingUp,
-  crmDetail: Building2,
-  crmLeads: Users,
-  crmOpportunities: BriefcaseBusiness,
-  crmCustomers: Building2,
-  crmPartners: Handshake,
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
@@ -217,12 +185,12 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                   </MaybeTooltip>
 
                   {expanded && (
-                    <ul className="ml-4 space-y-1.5">
+                    // Menu con dạng cây: đường dọc nối các chấm; mục đang mở có chấm cam + chữ cam đậm.
+                    <ul className="before:bg-border relative ml-[1.35rem] py-1 before:absolute before:inset-y-2 before:left-[5px] before:w-px">
                       {item
                         .children!.filter((child) => isNavChildVisible(child, can))
                         .map((child) => {
                           const childActive = isNavChildActive(child, pathname);
-                          const ChildIcon = NAV_CHILD_ICON_MAP[child.key] ?? Layers;
                           return (
                             <li key={child.key}>
                               <Link
@@ -230,22 +198,21 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                                 onClick={onNavigate}
                                 aria-current={childActive ? "page" : undefined}
                                 className={cn(
-                                  "focus-visible:ring-ring/50 group flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs leading-snug font-semibold transition duration-200 outline-none focus-visible:ring-2 active:scale-[0.985]",
+                                  "focus-visible:ring-ring/50 group relative flex items-center rounded-lg py-1.5 pr-2 pl-5 text-sm leading-snug transition-colors duration-200 outline-none focus-visible:ring-2",
                                   childActive
-                                    ? "border-[#ffd8c7] bg-[#fff5f0] text-[#f53d00] dark:border-[#5c2c1d] dark:bg-[#2b1a14] dark:text-[#ff7849]"
-                                    : "border-border/85 bg-background/55 text-[#526259] hover:border-[#ffd8c7] hover:bg-[#fff7f3] hover:text-[#f53d00] dark:bg-white/[0.03] dark:text-[#b4c6bc] dark:hover:border-[#5c2c1d] dark:hover:bg-[#2b1a14]/70 dark:hover:text-[#ff7849]",
+                                    ? "font-bold text-[#f53d00] dark:text-[#ff7849]"
+                                    : "font-medium text-[#526259] hover:text-[#f53d00] dark:text-[#b4c6bc] dark:hover:text-[#ff7849]",
                                 )}
                               >
                                 <span
+                                  aria-hidden
                                   className={cn(
-                                    "flex size-6 shrink-0 items-center justify-center rounded-full transition duration-200",
+                                    "absolute top-1/2 -translate-y-1/2 rounded-full transition-all duration-200",
                                     childActive
-                                      ? "bg-[#ffe8de] text-[#f53d00] dark:bg-[#3d231a] dark:text-[#ff7849]"
-                                      : "group-hover:bg-card bg-[#fff4ed] text-[#f19768] group-hover:text-[#f53d00] dark:bg-white/5 dark:text-[#ff9b73]",
+                                      ? "left-0 size-[11px] bg-[#f53d00] ring-4 ring-[#f53d00]/15 dark:bg-[#ff7849] dark:ring-[#ff7849]/20"
+                                      : "left-[1px] size-2 bg-[#d3dcd7] group-hover:bg-[#f19768] dark:bg-white/20",
                                   )}
-                                >
-                                  <ChildIcon className="size-3.5" />
-                                </span>
+                                />
                                 <span>{tNav(child.labelKey)}</span>
                               </Link>
                             </li>

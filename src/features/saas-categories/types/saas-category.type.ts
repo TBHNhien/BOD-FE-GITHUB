@@ -1,14 +1,10 @@
 export type SaasBillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
 
-export interface SaasCategoryProduct {
+export interface SaasCategoryRecord {
+  id: number;
   productId: number;
   productCode: string;
   productName: string;
-  revenueSharePercent: number | null;
-}
-
-export interface SaasCategoryRecord {
-  id: number;
   code: string;
   name: string;
   description: string | null;
@@ -18,8 +14,6 @@ export interface SaasCategoryRecord {
   currency: string;
   sortOrder: number;
   isActive: boolean;
-  isCombo: boolean;
-  products: SaasCategoryProduct[];
   creatorId: number | null;
   createdAt: string | null;
   lastModifierId: number | null;
@@ -31,22 +25,14 @@ export interface SaasCategoryListParams {
   /** Bỏ trống để lấy cả đang dùng và ngừng sử dụng. */
   isActive?: boolean;
   productId?: number;
-  isCombo?: boolean;
-}
-
-export interface SaasCategoryProductLinkPayload {
-  productId: number;
-  revenueSharePercent?: number | null;
 }
 
 export interface SaasCategoryWritePayload {
+  productId: number;
   name: string;
   description: string | null;
   price: number | null;
   billingCycle: SaasBillingCycle;
   sortOrder: number;
   isActive: boolean;
-  /** Gửi `[]` để xoá hết SP; gửi danh sách mới để thay thế. */
-  products?: SaasCategoryProductLinkPayload[] | null;
-  productIds?: number[] | null;
 }

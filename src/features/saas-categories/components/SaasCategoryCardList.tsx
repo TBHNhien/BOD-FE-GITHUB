@@ -14,8 +14,7 @@ interface SaasCategoryCardListProps {
   statusLabel: (isActive: boolean) => string;
   sortLabel: (order: number) => string;
   billingCycleLabel: (cycle: SaasCategoryRecord["billingCycle"]) => string;
-  comboLabel: string;
-  productsLabel: (count: number) => string;
+  freeLabel: string;
   rowActions: (record: SaasCategoryRecord) => {
     onEdit: () => void;
     readOnly?: boolean;
@@ -30,15 +29,14 @@ export const SaasCategoryCardList = ({
   statusLabel,
   sortLabel,
   billingCycleLabel,
-  comboLabel,
-  productsLabel,
+  freeLabel,
   rowActions,
   onOpenDetail,
 }: SaasCategoryCardListProps) => (
   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((category) => {
       const actions = rowActions(category);
-      const productCount = category.products?.length ?? 0;
+      const isFree = category.price === 0;
       return (
         <div
           key={category.id}
@@ -56,15 +54,15 @@ export const SaasCategoryCardList = ({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
               <h3 className="text-foreground text-base leading-snug font-bold">{category.name}</h3>
-              <p className="text-muted-foreground text-xs">{category.code}</p>
+              <p className="text-muted-foreground font-mono text-xs">{category.code}</p>
             </div>
             <div
-              className="flex shrink-0 items-center gap-1"
+              className="flex shrink-0 items-center gap-1.5"
               onClick={(event) => event.stopPropagation()}
             >
-              {category.isCombo && (
+              {Boolean(category.productName) && (
                 <StatusBadge tone="info" className="whitespace-nowrap">
-                  {comboLabel}
+                  {category.productName}
                 </StatusBadge>
               )}
               <StatusBadge
@@ -78,20 +76,19 @@ export const SaasCategoryCardList = ({
           </div>
           <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
             <span className="text-foreground font-semibold">
-              {category.price == null ? "—" : formatVndCurrency(category.price)}
+              {category.price == null
+                ? "—"
+                : isFree
+                  ? freeLabel
+                  : `${formatVndCurrency(category.price)} / ${billingCycleLabel(category.billingCycle).toLowerCase()}`}
             </span>
-            <span>{billingCycleLabel(category.billingCycle)}</span>
-            {category.monthlyEquivalentPrice != null && (
-              <span>≈ {formatVndCurrency(category.monthlyEquivalentPrice)}/tháng</span>
-            )}
+            {!isFree &&
+              category.billingCycle !== "MONTHLY" &&
+              category.monthlyEquivalentPrice != null && (
+                <span>≈ {formatVndCurrency(category.monthlyEquivalentPrice)}/tháng</span>
+              )}
             <span>{sortLabel(category.sortOrder)}</span>
-            <span>{productsLabel(productCount)}</span>
           </div>
-          {productCount > 0 && (
-            <p className="text-muted-foreground text-xs">
-              {category.products.map((product) => product.productName).join(" · ")}
-            </p>
-          )}
           {Boolean(category.description) && (
             <TruncatedText
               text={category.description!}

@@ -8,6 +8,7 @@ import { ArrowLeft, ExternalLink, Eye, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { PartnerLinksSection } from "@/features/partners";
+import { ProductSaasPackagesSection } from "@/features/saas-categories";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -113,6 +114,12 @@ export const ProductDetailView = ({ id }: { id: string }) => {
           />
         </form>
       </FormProvider>
+
+      <ProductSaasPackagesSection
+        productId={product.id}
+        productName={product.name}
+        productCode={product.code}
+      />
 
       <PartnerLinksSection
         links={product.partners ?? []}

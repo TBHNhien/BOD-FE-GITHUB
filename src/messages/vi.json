@@ -1608,10 +1608,11 @@
     }
   },
   "saasCategories": {
-    "subtitle": "Gói sản phẩm SaaS (giá, chu kỳ, sản phẩm). Mã do hệ thống tạo và không đổi.",
+    "subtitle": "Gói dịch vụ SaaS gắn theo từng sản phẩm (Free, Basic, Pro, Plus, Enterprise...). Mã do hệ thống tạo và không đổi.",
     "createButton": "Thêm gói",
     "createTitle": "Thêm Gói SaaS",
-    "createDescription": "Gói đang bật sẽ xuất hiện khi nhập thuê bao.",
+    "createDescription": "Gói đang bật sẽ xuất hiện khi chọn sản phẩm lúc nhập thuê bao.",
+    "createForProductDescription": "Gắn gói mới trực tiếp cho sản phẩm {product}.",
     "editTitle": "Chỉnh Sửa Gói SaaS",
     "searchPlaceholder": "Tìm theo mã hoặc tên gói...",
     "createdSuccess": "Đã thêm gói SaaS.",
@@ -1622,24 +1623,25 @@
     "deleteTitle": "Xoá gói “{name}”?",
     "deleteDescription": "Gói biến khỏi danh sách chọn mới. Thuê bao đã gắn vẫn giữ tên gói này.",
     "sortLabel": "Thứ tự {order}",
-    "comboBadge": "Combo",
-    "productsCount": "{count} sản phẩm",
+    "freePlanLabel": "Miễn phí",
+    "quickPresets": "Gợi ý tên gói nhanh",
+    "productSectionTitle": "Gói Dịch Vụ SaaS ({count})",
+    "productEmptyTitle": "Chưa có gói dịch vụ nào",
+    "productEmptyDescription": "Thêm các gói (VD: Free, Basic, Pro, Plus, Enterprise) để chọn nhanh khi tạo thuê bao SaaS cho sản phẩm này.",
     "fields": {
       "code": "Mã gói",
+      "product": "Sản phẩm SaaS",
       "name": "Tên gói",
       "description": "Mô tả",
       "price": "Giá niêm yết",
       "billingCycle": "Chu kỳ thanh toán",
-      "products": "Sản phẩm trong gói",
-      "revenueShare": "Phân bổ doanh thu (%)",
       "sortOrder": "Thứ tự",
       "isActive": "Đang sử dụng"
     },
     "placeholders": {
-      "name": "VD: Combo SME (HRM + CRM)",
-      "description": "Mô tả gói lẻ / combo / gói chung.",
-      "products": "Chọn 0, 1 hoặc nhiều sản phẩm...",
-      "revenueShare": "VD: 60",
+      "product": "Chọn sản phẩm SaaS...",
+      "name": "VD: Free, Basic, Pro, Enterprise...",
+      "description": "Mô tả quyền lợi, giới hạn người dùng hoặc tính năng của gói.",
       "sortOrder": "0"
     },
     "billingCycle": {
@@ -1649,10 +1651,7 @@
     },
     "hints": {
       "isActive": "Tắt để ngừng chọn cho thuê bao mới. Thuê bao cũ vẫn giữ gói này.",
-      "products": "0 SP = gói chung · 1 SP = gói lẻ · ≥ 2 SP = gói combo.",
-      "productsNoAccess": "Không có quyền đọc danh mục sản phẩm — không gắn được SP vào gói.",
-      "combo": "Gói Combo — có thể nhập % phân bổ doanh thu (tổng 100%) hoặc để trống để chia đều.",
-      "revenueShare": "Để trống tất cả = chia đều. Nếu nhập một ô thì phải nhập đủ và tổng = 100.",
+      "productsNoAccess": "Không có quyền đọc danh mục sản phẩm — không chọn được sản phẩm cho gói.",
       "monthlyEquivalent": "Tương đương ≈ {value}/tháng"
     },
     "status": {
@@ -3375,6 +3374,9 @@
       "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại.",
       "uncategorized": "Chưa phân loại",
+      "pickProductFirst": "Chọn sản phẩm trước...",
+      "noProductPackages": "Sản phẩm chưa có gói",
+      "freeShort": "Miễn phí",
       "categoryRetired": "{name} (Ngưng sử dụng)"
     },
     "pickMonth": "Chọn tháng nhập liệu",

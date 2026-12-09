@@ -214,58 +214,37 @@ const SubscriptionRowEditor = ({
     }
   }, [selectedPartnerId]);
 
+  const selectedProductId = useWatch({ control: form.control, name: "productId" });
   const selectedCategoryId = useWatch({ control: form.control, name: "saasCategoryId" });
-  const selectedCategory = useMemo(
-    () => categories.find((category) => String(category.id) === selectedCategoryId) ?? null,
-    [categories, selectedCategoryId],
+
+  const numericProductId =
+    selectedProductId && selectedProductId !== SAAS_PRODUCT_NONE ? Number(selectedProductId) : null;
+
+  const productCategories = useMemo(
+    () =>
+      numericProductId == null
+        ? []
+        : categories.filter((category) => category.productId === numericProductId),
+    [categories, numericProductId],
   );
 
-  const categoryMode = useMemo(() => {
-    if (!selectedCategoryId || selectedCategoryId === SAAS_CATEGORY_NONE) return "custom" as const;
-    if (!selectedCategory) {
-      if (record?.isCombo) return "combo" as const;
-      if ((record?.products?.length ?? 0) === 0 && record?.productId) return "generic" as const;
-      return "single" as const;
-    }
-    const count = selectedCategory.products?.length ?? 0;
-    if (selectedCategory.isCombo || count >= 2) return "combo" as const;
-    if (count === 1) return "single" as const;
-    return "generic" as const;
-  }, [record, selectedCategory, selectedCategoryId]);
+  const selectedCategory = useMemo(
+    () => productCategories.find((category) => String(category.id) === selectedCategoryId) ?? null,
+    [productCategories, selectedCategoryId],
+  );
 
-  const productRequired = categoryMode === "custom" || categoryMode === "generic";
-  const linkedCategoryProducts = (() => {
-    if (selectedCategory?.products && selectedCategory.products.length > 0) {
-      return selectedCategory.products;
-    }
-    if (record?.products && record.products.length > 0) {
-      return record.products;
-    }
-    if (categoryMode === "single" && record?.productId != null) {
-      return [
-        {
-          productId: record.productId,
-          productCode: "",
-          productName: record.productName ?? `#${record.productId}`,
-          revenueSharePercent: 100,
-        },
-      ];
-    }
-    return [];
-  })();
-
+  // Đổi sản phẩm thì xóa lựa chọn gói cũ nếu gói đó không thuộc sản phẩm mới.
   useEffect(() => {
-    if (categoryMode === "combo") {
-      form.setValue("productId", SAAS_PRODUCT_NONE, { shouldValidate: true });
+    if (!selectedCategoryId || selectedCategoryId === SAAS_CATEGORY_NONE) return;
+    if (numericProductId == null) {
+      form.setValue("saasCategoryId", SAAS_CATEGORY_NONE, { shouldValidate: true });
       return;
     }
-    if (categoryMode === "single") {
-      const only = selectedCategory?.products?.[0]?.productId ?? record?.productId ?? null;
-      if (only != null) {
-        form.setValue("productId", String(only), { shouldValidate: true });
-      }
+    const matched = categories.find((category) => String(category.id) === selectedCategoryId);
+    if (matched && matched.productId !== numericProductId) {
+      form.setValue("saasCategoryId", SAAS_CATEGORY_NONE, { shouldValidate: true });
     }
-  }, [categoryMode, form, record?.productId, selectedCategory]);
+  }, [categories, form, numericProductId, selectedCategoryId]);
 
   useEffect(() => {
     if (!selectedCategory) return;
@@ -280,7 +259,7 @@ const SubscriptionRowEditor = ({
   const { submitForm, isPending } = useFormAction({
     form,
     action: (values) => {
-      if (productRequired && (!values.productId || values.productId === SAAS_PRODUCT_NONE)) {
+      if (!values.productId || values.productId === SAAS_PRODUCT_NONE) {
         return Promise.resolve({
           result: false as const,
           data: null,
@@ -290,11 +269,7 @@ const SubscriptionRowEditor = ({
         });
       }
 
-      const payload = toSaasSubscriptionPayload({
-        ...values,
-        productId: categoryMode === "combo" ? SAAS_PRODUCT_NONE : values.productId,
-      });
-
+      const payload = toSaasSubscriptionPayload(values);
       return isEdit ? updateSaasSubscription(record.id, payload) : createSaasSubscription(payload);
     },
     successMessage: isEdit ? t("saas.updatedSuccess") : t("saas.createdSuccess"),
@@ -329,13 +304,26 @@ const SubscriptionRowEditor = ({
 
   const categoryOptions = withRetiredOption(
     [
-      { value: SAAS_CATEGORY_NONE, label: t("saas.uncategorized") },
-      ...categories.map((category) => ({
+      {
+        value: SAAS_CATEGORY_NONE,
+        label:
+          numericProductId == null
+            ? t("saas.pickProductFirst")
+            : productCategories.length === 0
+              ? t("saas.noProductPackages")
+              : t("saas.uncategorized"),
+      },
+      ...productCategories.map((category) => ({
         value: String(category.id),
-        label: category.isCombo ? `${category.name} · Combo` : category.name,
+        label:
+          category.price != null
+            ? `${category.name} (${category.price === 0 ? t("saas.freeShort") : formatVndCurrency(category.price)})`
+            : category.name,
       })),
     ],
-    record?.saasCategoryId ? String(record.saasCategoryId) : null,
+    record?.saasCategoryId && numericProductId === record.productId
+      ? String(record.saasCategoryId)
+      : null,
     record?.saasCategoryName ?? record?.saasCategoryCode,
     (name) => t("saas.categoryRetired", { name }),
   );
@@ -400,41 +388,22 @@ const SubscriptionRowEditor = ({
                 {t("saas.hints.partnerNoAccess")}
               </p>
             )}
+            <SelectField<SaasSubscriptionFormValues>
+              name="productId"
+              label={t("saas.fields.product")}
+              required
+              options={productOptions}
+              hasMore={productsHasMore}
+              isLoadingMore={productsLoadingMore}
+              loadingMoreLabel={tCommon("loading")}
+              onLoadMore={onLoadMoreProducts}
+            />
             {canPickCategory && (
               <SelectField<SaasSubscriptionFormValues>
                 name="saasCategoryId"
                 label={t("saas.fields.category")}
                 options={categoryOptions}
-              />
-            )}
-            {categoryMode === "combo" || categoryMode === "single" ? (
-              <div className="space-y-1.5">
-                <p className="text-foreground text-sm font-medium">{t("saas.fields.product")}</p>
-                <div className="flex min-h-9 flex-wrap items-center gap-1.5">
-                  {categoryMode === "combo" && (
-                    <StatusBadge tone="info">{t("saas.comboBadge")}</StatusBadge>
-                  )}
-                  {linkedCategoryProducts.map((product) => {
-                    const share = categoryMode === "single" ? 100 : product.revenueSharePercent;
-                    return (
-                      <StatusBadge key={product.productId} tone="neutral">
-                        {product.productName}
-                        {share != null ? ` · ${share}%` : ""}
-                      </StatusBadge>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : (
-              <SelectField<SaasSubscriptionFormValues>
-                name="productId"
-                label={t("saas.fields.product")}
-                required={productRequired}
-                options={productOptions}
-                hasMore={productsHasMore}
-                isLoadingMore={productsLoadingMore}
-                loadingMoreLabel={tCommon("loading")}
-                onLoadMore={onLoadMoreProducts}
+                disabled={numericProductId == null}
               />
             )}
             <MoneyField<SaasSubscriptionFormValues>
@@ -489,16 +458,20 @@ const SubscriptionRowEditor = ({
                 className="mr-auto"
                 disabled={isPending}
                 leftIcon={<Zap className="text-warning size-3.5" />}
-                onClick={() =>
+                onClick={() => {
+                  const sampleProduct = products[0];
+                  const sampleCategory = sampleProduct
+                    ? categories.find((c) => c.productId === sampleProduct.id)
+                    : undefined;
                   form.reset(
                     buildSaasSubscriptionAutofill(defaultStartDate, {
                       partner: partners[0],
-                      product: products[0],
-                      category: categories[0],
+                      product: sampleProduct,
+                      category: sampleCategory,
                     }),
                     { keepDefaultValues: false },
-                  )
-                }
+                  );
+                }}
               >
                 {tCommon("autofill")}
               </AppButton>

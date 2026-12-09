@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Layers, Save, Sparkles } from "lucide-react";
+import { Layers, Package, Save, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { productQueries } from "@/features/products";
@@ -14,7 +14,6 @@ import {
   FormDrawer,
   InputField,
   MoneyField,
-  MultiSelectField,
   SelectField,
   Skeleton,
   SwitchField,
@@ -22,8 +21,8 @@ import {
 } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { randomInt } from "@/shared/utils/autofill.utils";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { SAAS_BILLING_CYCLES } from "../constants/saas-category.constants";
 import {
   refreshSaasCategoryConsumers,
@@ -32,6 +31,7 @@ import {
 import {
   SAAS_CATEGORY_FORM_DEFAULTS,
   SAAS_CATEGORY_FORM_FIELD_MAP,
+  SAAS_PACKAGE_PRODUCT_NONE,
   previewMonthlyEquivalent,
   saasCategorySchema,
   toSaasCategoryFormValues,
@@ -43,21 +43,41 @@ import type { SaasCategoryRecord } from "../types/saas-category.type";
 
 const FORM_ID = "saas-category-form";
 
-const SAMPLE_NAMES = ["Gói Doanh nghiệp", "Gói Khởi nghiệp", "Combo SME (HRM + CRM)"] as const;
+const QUICK_TIER_PRESETS = [
+  { name: "Free", price: "0" },
+  { name: "Basic", price: "" },
+  { name: "Plus", price: "" },
+  { name: "Pro", price: "" },
+  { name: "Enterprise", price: "" },
+] as const;
+
+export interface LockedSaasProduct {
+  id: number;
+  name: string;
+  code?: string;
+}
 
 export interface SaasCategoryFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   record: SaasCategoryRecord | null;
+  /** Cố định sản phẩm khi mở ngay trong trang Chi Tiết Sản Phẩm. */
+  lockedProduct?: LockedSaasProduct;
+  /** Thứ tự gợi ý cho gói mới (VD: số gói hiện tại + 1). */
+  defaultSortOrder?: number;
 }
 
 const SaasCategoryFormBody = ({
   record,
+  lockedProduct,
+  defaultSortOrder = 0,
   canEdit,
   onClose,
   onPendingChange,
 }: {
   record: SaasCategoryRecord | null;
+  lockedProduct?: LockedSaasProduct;
+  defaultSortOrder?: number;
   canEdit: boolean;
   onClose: () => void;
   onPendingChange: (pending: boolean) => void;
@@ -67,7 +87,7 @@ const SaasCategoryFormBody = ({
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const { can } = usePermissions();
-  const canReadProducts = can("Product.ReadAll");
+  const canReadProducts = !lockedProduct && can("Product.ReadAll");
 
   const detail = useQuery({
     ...saasCategoryQueries.detail(String(record?.id ?? "")),
@@ -79,44 +99,50 @@ const SaasCategoryFormBody = ({
   });
   const source = detail.data ?? record;
 
+  const initialDefaults: SaasCategoryFormValues = source
+    ? toSaasCategoryFormValues(source)
+    : {
+        ...SAAS_CATEGORY_FORM_DEFAULTS,
+        productId: lockedProduct ? String(lockedProduct.id) : SAAS_PACKAGE_PRODUCT_NONE,
+        sortOrder: String(Math.max(0, defaultSortOrder)),
+      };
+
   const form = useForm<SaasCategoryFormValues>({
     resolver: zodResolver(saasCategorySchema),
     disabled: !canEdit,
-    defaultValues: source ? toSaasCategoryFormValues(source) : SAAS_CATEGORY_FORM_DEFAULTS,
+    defaultValues: initialDefaults,
   });
 
-  const productIds = useWatch({ control: form.control, name: "productIds" });
   const price = useWatch({ control: form.control, name: "price" });
   const billingCycle = useWatch({ control: form.control, name: "billingCycle" });
+  const currentName = useWatch({ control: form.control, name: "name" });
+
   useEffect(() => {
     if (detail.data) form.reset(toSaasCategoryFormValues(detail.data), { keepDirtyValues: true });
   }, [detail.data, form]);
 
-  const productOptions = useMemo(
-    () =>
-      (productsQuery.data?.items ?? []).map((product) => ({
-        value: product.id,
-        label: product.name,
+  const productOptions = useMemo(() => {
+    const base = [
+      { value: SAAS_PACKAGE_PRODUCT_NONE, label: t("placeholders.product") },
+      ...(productsQuery.data?.items ?? []).map((product) => ({
+        value: String(product.id),
+        label: product.code ? `${product.name} (${product.code})` : product.name,
       })),
-    [productsQuery.data],
-  );
-
-  const productNameById = (() => {
-    const map = new Map<number, string>();
-    for (const option of productOptions) map.set(option.value, option.label);
-    if (source?.products) {
-      for (const linked of source.products) {
-        if (!map.has(linked.productId)) map.set(linked.productId, linked.productName);
-      }
+    ];
+    if (
+      source &&
+      source.productId > 0 &&
+      !base.some((opt) => opt.value === String(source.productId))
+    ) {
+      base.splice(1, 0, {
+        value: String(source.productId),
+        label: source.productName || `#${source.productId}`,
+      });
     }
-    return map;
-  })();
+    return base;
+  }, [productsQuery.data, source, t]);
 
   const monthlyPreview = previewMonthlyEquivalent(price ?? "", billingCycle);
-  const isCombo = (productIds?.length ?? 0) >= 2;
-  const shareError =
-    form.formState.errors.shareByProductId?.message ??
-    form.formState.errors.shareByProductId?.root?.message;
 
   const { submitForm, isPending } = useFormAction({
     form,
@@ -147,51 +173,112 @@ const SaasCategoryFormBody = ({
           event.stopPropagation();
           if (canEdit) submitForm();
         }}
-        className="space-y-5"
+        className="space-y-4"
       >
         {isEdit && detail.isPending && detail.fetchStatus === "fetching" && (
           <Skeleton className="h-1 w-full rounded-full" />
         )}
+
         {ENV.IS_LOCAL && !isEdit && canEdit && (
           <AppButton
             type="button"
             variant="outline"
+            size="sm"
             leftIcon={<Sparkles className="size-4" />}
-            onClick={() =>
+            onClick={() => {
+              const preset = QUICK_TIER_PRESETS[randomInt(0, QUICK_TIER_PRESETS.length - 1)]!;
+              const firstProductId = lockedProduct
+                ? String(lockedProduct.id)
+                : (productsQuery.data?.items?.[0]?.id?.toString() ?? SAAS_PACKAGE_PRODUCT_NONE);
               form.reset({
                 ...SAAS_CATEGORY_FORM_DEFAULTS,
-                name: SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0],
-                description: "Gói dịch vụ SaaS dùng cho khách hàng trong kỳ báo cáo.",
-                price: String(randomInt(2, 12) * 1_000_000),
+                productId: firstProductId,
+                name: preset.name,
+                description: `Gói ${preset.name} dành cho khách hàng SaaS.`,
+                price: preset.price || String(randomInt(2, 15) * 1_000_000),
                 billingCycle: "MONTHLY",
-                sortOrder: String(randomInt(1, 9)),
+                sortOrder: String(Math.max(0, defaultSortOrder)),
                 isActive: true,
-                productIds: productOptions.slice(0, 1).map((item) => item.value),
-                shareByProductId: {},
-              })
-            }
+              });
+            }}
           >
             {tCommon("autofill")}
           </AppButton>
         )}
-        <div className="space-y-1.5">
-          <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
-          <p className="text-muted-foreground text-sm">
-            {isEdit ? record.code : tCommon("codeAutoGenerated")}
-          </p>
-        </div>
+
+        {/* Sản phẩm sở hữu gói */}
+        {lockedProduct ? (
+          <div className="border-border bg-muted/35 flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5">
+            <span className="bg-brand-soft text-primary flex size-8 shrink-0 items-center justify-center rounded-lg">
+              <Package className="size-4" aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <p className="text-muted-foreground text-[11px] font-medium">{t("fields.product")}</p>
+              <p className="text-foreground truncate text-sm font-semibold">
+                {lockedProduct.name}
+                {lockedProduct.code ? (
+                  <span className="text-muted-foreground ml-1.5 font-mono text-xs font-normal">
+                    ({lockedProduct.code})
+                  </span>
+                ) : null}
+              </p>
+            </div>
+          </div>
+        ) : canReadProducts ? (
+          <SelectField<SaasCategoryFormValues>
+            name="productId"
+            label={t("fields.product")}
+            required
+            options={productOptions}
+          />
+        ) : (
+          <p className="text-muted-foreground text-xs">{t("hints.productsNoAccess")}</p>
+        )}
+
+        {/* Gợi ý nhanh tên gói phổ biến khi tạo mới */}
+        {!isEdit && canEdit && (
+          <div className="space-y-1.5">
+            <p className="text-muted-foreground text-xs font-medium">{t("quickPresets")}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {QUICK_TIER_PRESETS.map((preset) => {
+                const selected = currentName.trim().toLowerCase() === preset.name.toLowerCase();
+                return (
+                  <button
+                    key={preset.name}
+                    type="button"
+                    onClick={() => {
+                      form.setValue("name", preset.name, {
+                        shouldValidate: true,
+                        shouldDirty: true,
+                      });
+                      if (preset.price !== "") {
+                        form.setValue("price", preset.price, {
+                          shouldValidate: true,
+                          shouldDirty: true,
+                        });
+                      }
+                    }}
+                    className={
+                      selected
+                        ? "border-primary bg-primary text-primary-foreground cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
+                        : "border-border bg-background text-foreground hover:border-primary/50 hover:bg-brand-soft/40 cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+                    }
+                  >
+                    {preset.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <InputField<SaasCategoryFormValues>
           name="name"
           label={t("fields.name")}
           placeholder={t("placeholders.name")}
           required
         />
-        <TextareaField<SaasCategoryFormValues>
-          name="description"
-          label={t("fields.description")}
-          placeholder={t("placeholders.description")}
-          rows={3}
-        />
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <MoneyField<SaasCategoryFormValues> name="price" label={t("fields.price")} />
           <SelectField<SaasCategoryFormValues>
@@ -204,45 +291,36 @@ const SaasCategoryFormBody = ({
           />
         </div>
         {monthlyPreview !== null && (
-          <p className="text-muted-foreground text-xs tabular-nums">
-            {t("hints.monthlyEquivalent", { value: formatVndCurrency(monthlyPreview) })}
+          <p className="text-muted-foreground -mt-2 text-xs tabular-nums">
+            {monthlyPreview === 0
+              ? t("freePlanLabel")
+              : t("hints.monthlyEquivalent", { value: formatVndCurrency(monthlyPreview) })}
           </p>
         )}
-        {canReadProducts ? (
-          <MultiSelectField<SaasCategoryFormValues>
-            name="productIds"
-            label={t("fields.products")}
-            options={productOptions}
-            placeholder={t("placeholders.products")}
-            helperText={isCombo ? t("hints.combo") : t("hints.products")}
-            loading={productsQuery.isLoading}
-          />
-        ) : (
-          <p className="text-muted-foreground text-xs">{t("hints.productsNoAccess")}</p>
-        )}
-        {isCombo && (
-          <div className="space-y-3">
-            <p className="text-foreground text-sm font-medium">{t("fields.revenueShare")}</p>
-            <p className="text-muted-foreground text-xs">{t("hints.revenueShare")}</p>
-            {(productIds ?? []).map((productId) => (
-              <InputField<SaasCategoryFormValues>
-                key={productId}
-                name={`shareByProductId.${productId}`}
-                label={productNameById.get(productId) ?? `#${productId}`}
-                inputMode="decimal"
-                placeholder={t("placeholders.revenueShare")}
-              />
-            ))}
-            {Boolean(shareError) && (
-              <p className="text-destructive text-xs">{String(shareError)}</p>
-            )}
-          </div>
-        )}
-        <InputField<SaasCategoryFormValues>
-          name="sortOrder"
-          label={t("fields.sortOrder")}
-          placeholder={t("placeholders.sortOrder")}
+
+        <TextareaField<SaasCategoryFormValues>
+          name="description"
+          label={t("fields.description")}
+          placeholder={t("placeholders.description")}
+          rows={3}
         />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <InputField<SaasCategoryFormValues>
+            name="sortOrder"
+            label={t("fields.sortOrder")}
+            placeholder={t("placeholders.sortOrder")}
+          />
+          {isEdit && (
+            <div className="space-y-1.5">
+              <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
+              <p className="border-border bg-muted/40 text-muted-foreground flex h-9 items-center rounded-xl border px-3 font-mono text-xs">
+                {record.code}
+              </p>
+            </div>
+          )}
+        </div>
+
         <SwitchField<SaasCategoryFormValues>
           name="isActive"
           label={t("fields.isActive")}
@@ -257,6 +335,8 @@ export const SaasCategoryFormDrawer = ({
   open,
   onOpenChange,
   record,
+  lockedProduct,
+  defaultSortOrder = 0,
 }: SaasCategoryFormDrawerProps) => {
   const t = useTranslations("saasCategories");
   const tCommon = useTranslations("common");
@@ -270,7 +350,13 @@ export const SaasCategoryFormDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("editTitle") : t("createTitle")}
-      description={isEdit ? record.code : t("createDescription")}
+      description={
+        isEdit
+          ? record.code
+          : lockedProduct
+            ? t("createForProductDescription", { product: lockedProduct.name })
+            : t("createDescription")
+      }
       icon={<Layers className="size-4" />}
       footer={
         <>
@@ -300,8 +386,10 @@ export const SaasCategoryFormDrawer = ({
     >
       {open && (
         <SaasCategoryFormBody
-          key={record?.id ?? "create"}
+          key={`${record?.id ?? "create"}-${lockedProduct?.id ?? "any"}`}
           record={record}
+          lockedProduct={lockedProduct}
+          defaultSortOrder={defaultSortOrder}
           canEdit={canEdit}
           onClose={() => onOpenChange(false)}
           onPendingChange={setPending}
