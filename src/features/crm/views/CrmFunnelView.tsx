@@ -294,6 +294,8 @@ export const CrmFunnelView = () => {
                 meta={t("overview.kpi.wonCount", {
                   won: formatNumber(data!.wonOpportunityCount),
                   lost: formatNumber(data!.lostOpportunityCount),
+                  projects: formatNumber(data!.wonProjectCount ?? 0),
+                  saas: formatNumber(data!.wonSaasCount ?? 0),
                 })}
                 href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
               />

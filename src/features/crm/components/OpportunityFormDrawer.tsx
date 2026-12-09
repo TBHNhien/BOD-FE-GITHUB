@@ -18,11 +18,16 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { CRM_OPEN_STAGES, CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
+import {
+  CRM_LEAD_NEED_TYPES,
+  CRM_OPEN_STAGES,
+  CRM_OPPORTUNITY_TYPES,
+  normalizeLeadNeedType,
+} from "../constants/crm.constants";
 import { buildRandomOpportunityForm } from "../crm.autofill";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
-import type { CrmOpportunityDetail } from "../types/crm.type";
+import type { CrmLeadNeedType, CrmOpportunityDetail } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
 
@@ -31,6 +36,7 @@ const opportunitySchema = z
     name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội."),
     opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
     stage: z.enum(["DISCOVERY", "EVALUATION", "PROPOSAL", "NEGOTIATION"]),
+    needDescription: z.string(),
     expectedValue: z
       .string()
       .trim()
@@ -54,6 +60,11 @@ const opportunitySchema = z
       });
     }
   });
+
+const toOptionalNeedType = (value: string): CrmLeadNeedType | null => {
+  if (!value || value === NONE_VALUE) return null;
+  return normalizeLeadNeedType(value);
+};
 
 type OpportunityFormValues = z.infer<typeof opportunitySchema>;
 
@@ -99,6 +110,7 @@ export const OpportunityFormDrawer = ({
       name: "",
       opportunityType: "NEW_BUSINESS",
       stage: "DISCOVERY",
+      needDescription: NONE_VALUE,
       expectedValue: "0",
       probability: 20,
       expectedCloseDate: "",
@@ -115,10 +127,12 @@ export const OpportunityFormDrawer = ({
         opportunity.stage === "CLOSED_WON" || opportunity.stage === "CLOSED_LOST"
           ? "NEGOTIATION"
           : opportunity.stage;
+      const normalizedNeed = normalizeLeadNeedType(opportunity.needDescription);
       form.reset({
         name: opportunity.name,
         opportunityType: opportunity.opportunityType,
         stage: openStage,
+        needDescription: normalizedNeed ?? NONE_VALUE,
         expectedValue: String(opportunity.expectedValue ?? 0),
         probability: opportunity.probability ?? 20,
         expectedCloseDate: opportunity.expectedCloseDate?.slice(0, 10) ?? "",
@@ -131,6 +145,7 @@ export const OpportunityFormDrawer = ({
         name: "",
         opportunityType: "NEW_BUSINESS",
         stage: "DISCOVERY",
+        needDescription: NONE_VALUE,
         expectedValue: "0",
         probability: 20,
         expectedCloseDate: "",
@@ -150,6 +165,7 @@ export const OpportunityFormDrawer = ({
       const base = {
         name: values.name.trim(),
         opportunityType: values.opportunityType,
+        needDescription: toOptionalNeedType(values.needDescription),
         expectedValue: Number(values.expectedValue) || 0,
         probability: values.probability,
         expectedCloseDate: values.expectedCloseDate?.trim() || null,
@@ -173,6 +189,7 @@ export const OpportunityFormDrawer = ({
   const handleAutofill = () => {
     const sample = buildRandomOpportunityForm();
     form.setValue("name", sample.name, { shouldValidate: true });
+    form.setValue("needDescription", sample.needDescription);
     form.setValue("expectedValue", sample.expectedValue);
     form.setValue("probability", sample.probability);
     form.setValue("expectedCloseDate", sample.expectedCloseDate);
@@ -224,6 +241,17 @@ export const OpportunityFormDrawer = ({
                 value,
                 label: t(`enums.opportunityType.${value}`),
               }))}
+            />
+            <SelectField
+              name="needDescription"
+              label={t("leads.fields.needDescription")}
+              options={[
+                { value: NONE_VALUE, label: t("common.noneOption") },
+                ...CRM_LEAD_NEED_TYPES.map((value) => ({
+                  value,
+                  label: t(`enums.leadNeed.${value}`),
+                })),
+              ]}
             />
             {!isEdit && (
               <SelectField

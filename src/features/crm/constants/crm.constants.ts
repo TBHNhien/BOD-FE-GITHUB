@@ -187,6 +187,17 @@ export const CRM_OPPORTUNITY_TYPE_TONE: Record<CrmOpportunityType, StatusTone> =
   UPSELL: "success",
 };
 
+export const CRM_NEED_TYPE_TONE: Record<CrmLeadNeedType, StatusTone> = {
+  PROJECT: "info",
+  SAAS: "success",
+  DIGITAL_TRANSFORMATION: "warning",
+  OTHER: "neutral",
+};
+
+export const CRM_CLOSE_WON_BILLING_CYCLES = ["MONTHLY", "QUARTERLY", "YEARLY"] as const;
+
+export const CRM_CLOSE_WON_SAAS_STATUSES = ["NEW", "ACTIVE"] as const;
+
 export const resolveCustomerStatusTone = (status: string): StatusTone => {
   const normalized = status.trim().toUpperCase();
   if (normalized === "ACTIVE") return "success";

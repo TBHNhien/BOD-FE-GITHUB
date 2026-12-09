@@ -2608,7 +2608,7 @@
         "pipelineValue": "Expected opportunity value",
         "weightedPipeline": "Weighted: {value}",
         "wonValue": "Closed won value",
-        "wonCount": "{won} won · {lost} lost"
+        "wonCount": "{won} won · {lost} lost · {projects} projects · {saas} SaaS"
       },
       "funnel": {
         "title": "Customer Conversion Funnel",
@@ -2777,13 +2777,32 @@
       "closeWonSubmit": "Confirm Close Won",
       "closeWonSuccess": "Opportunity closed as won.",
       "closeWonCreated": "Opportunity closed won and customer \"{name}\" was created automatically.",
+      "closeWonPartnerActivated": "Customer \"{name}\" activated (ACTIVE).",
       "closeWonProjectCreated": "Closed won and created project \"{name}\" (Planned).",
       "closeWonProjectLinked": "Closed won and linked to an existing project.",
+      "closeWonSaasCreated": "Closed won and created SaaS subscription \"{name}\".",
       "projectCreateNew": "Create new project (PLANNED)",
+      "saasSection": "Linked SaaS Subscription",
+      "saasStatus": {
+        "NEW": "New",
+        "ACTIVE": "Active"
+      },
+      "placeholders": {
+        "province": "Select province",
+        "saasProduct": "Select SaaS product",
+        "saasCategory": "Select plan (optional)",
+        "billingCycle": "From plan / auto"
+      },
+      "validation": {
+        "saasProductRequired": "Select a SaaS product when closing a SaaS opportunity.",
+        "provinceRequired": "Select a province to enable Digital Transformation on the partner."
+      },
       "hints": {
         "closeWonCustomer": "Customer: {name} — already linked on the opportunity.",
+        "closeWonNeed": "Need type: {need}.",
         "projectMode": "Creates a new project by default. Pick an existing one only to relink.",
-        "projectNameDefault": "Leave blank to use the opportunity name."
+        "projectNameDefault": "Leave blank to use the opportunity name.",
+        "saasMode": "Leave MRR / billing cycle blank for the BE to compute from the plan or final value."
       },
       "closeLostButton": "Close Lost",
       "closeLostTitle": "Close Opportunity As Lost",
@@ -2806,6 +2825,15 @@
         "projectDescription": "Project description",
         "projectStartDate": "Project start date",
         "managerUserId": "Project manager",
+        "provinceId": "Province (Digital Transform)",
+        "saasProduct": "SaaS product",
+        "saasCategory": "SaaS plan",
+        "saasSubscription": "SaaS subscription",
+        "billingCycle": "Billing cycle",
+        "mrr": "MRR",
+        "saasStartDate": "Subscription start date",
+        "saasEndDate": "Subscription end date",
+        "saasStatus": "Subscription status",
         "lostReason": "Lost reason",
         "customerOrLead": "Customer / Company"
       },
