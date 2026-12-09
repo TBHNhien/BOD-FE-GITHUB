@@ -90,7 +90,8 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
     const needLabel =
       lead.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
     form.reset({
-      opportunityName: needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName,
+      opportunityName:
+        lead.name?.trim() || (needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName),
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
       probability: 20,
