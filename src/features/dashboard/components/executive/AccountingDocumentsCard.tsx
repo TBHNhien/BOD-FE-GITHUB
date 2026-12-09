@@ -7,9 +7,9 @@ import { useTranslations } from "next-intl";
 import {
   ACCOUNTING_STATUS_TONE,
   accountingDocumentQueries,
-  PdfPreviewSheet,
+  FilePreviewSheet,
   type AccountingDocument,
-  type PdfPreviewTarget,
+  type FilePreviewTarget,
 } from "@/features/accounting-documents";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton, ErrorState, SectionCard, Skeleton, StatusBadge } from "@/shared/components";
@@ -33,7 +33,7 @@ export const AccountingDocumentsCard = ({
   const query = useQuery(accountingDocumentQueries.executive(year));
   const groups = query.data ?? [];
 
-  const [preview, setPreview] = useState<PdfPreviewTarget | null>(null);
+  const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
   const viewPdf = (doc: AccountingDocument) =>
     setPreview({
       title: doc.title,
@@ -43,7 +43,7 @@ export const AccountingDocumentsCard = ({
 
   return (
     <>
-      <PdfPreviewSheet target={preview} onClose={() => setPreview(null)} />
+      <FilePreviewSheet target={preview} onClose={() => setPreview(null)} />
       <SectionCard
         titleIcon={FileSpreadsheet}
         title={t("documentsTitle")}

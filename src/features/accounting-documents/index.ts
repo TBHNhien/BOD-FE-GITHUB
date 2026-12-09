@@ -4,7 +4,7 @@ export {
   accountingDocumentKeys,
 } from "./queries/accounting-document.queries";
 export { ACCOUNTING_STATUS_TONE } from "./utils/accounting-document.utils";
-export { PdfPreviewSheet, type PdfPreviewTarget } from "./components/PdfPreviewSheet";
+export { FilePreviewSheet, type FilePreviewTarget } from "./components/FilePreviewSheet";
 export type {
   AccountingDocument,
   AccountingDocumentCategory,

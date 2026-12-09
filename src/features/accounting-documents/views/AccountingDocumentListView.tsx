@@ -43,7 +43,7 @@ import type {
   AccountingDocumentStatus,
 } from "../types/accounting-document.type";
 import { ACCOUNTING_STATUS_TONE } from "../utils/accounting-document.utils";
-import { PdfPreviewSheet, type PdfPreviewTarget } from "../components/PdfPreviewSheet";
+import { FilePreviewSheet, type FilePreviewTarget } from "../components/FilePreviewSheet";
 
 const TABS = ["documents", "categories"] as const;
 const CURRENT_YEAR = new Date().getFullYear();
@@ -117,7 +117,7 @@ export const AccountingDocumentListView = () => {
   const activeFilterCount = (params.categoryId ? 1 : 0) + (params.status ? 1 : 0);
   const nextSortOrder = categories.reduce((max, c) => Math.max(max, c.sortOrder), 0) + 10;
 
-  const [preview, setPreview] = useState<PdfPreviewTarget | null>(null);
+  const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
   const viewPdf = (doc: AccountingDocument) =>
     setPreview({
       title: doc.title,
@@ -372,7 +372,7 @@ export const AccountingDocumentListView = () => {
         record={docDrawer.record}
         defaultYear={params.year}
       />
-      <PdfPreviewSheet target={preview} onClose={() => setPreview(null)} />
+      <FilePreviewSheet target={preview} onClose={() => setPreview(null)} />
       <AccountingCategoryFormDrawer
         open={catDrawer.open}
         onOpenChange={(open) => setCatDrawer((s) => ({ ...s, open }))}

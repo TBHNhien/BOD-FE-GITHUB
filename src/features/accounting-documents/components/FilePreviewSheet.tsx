@@ -5,17 +5,32 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { callBlob } from "@/shared/api/handle-api";
-import { AppButton, DetailSheet, ErrorState, Skeleton } from "@/shared/components";
+import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
+import { saveBlobAsFile } from "@/shared/utils/download.utils";
 
-export interface PdfPreviewTarget {
+export interface FilePreviewTarget {
   title: string;
   fileName: string;
   /** Route BFF cùng domain trả nội dung file PDF. */
   url: string;
 }
 
-const normalizePdfBlob = (blob: Blob): Blob =>
-  blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+type PreviewKind = "pdf" | "image" | "download";
+
+/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF/ảnh xem trực tiếp, Word/Excel tải xuống. */
+const resolvePreviewKind = (blob: Blob): PreviewKind => {
+  const mime = blob.type.split(";")[0]!.trim().toLowerCase();
+  if (mime === "application/pdf") return "pdf";
+  if (mime === "image/png" || mime === "image/jpeg") return "image";
+  return "download";
+};
+
+const BlobImage = ({ blob, title }: { blob: Blob; title: string }) => {
+  const url = useMemo(() => URL.createObjectURL(blob), [blob]);
+  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={url} alt={title} className="mx-auto max-h-[75vh] max-w-full object-contain" />;
+};
 
 /**
  * Component con chỉ mount bên trong Portal của `DetailSheet` khi đã có `Blob`,
@@ -50,11 +65,11 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
  * Tải ngầm qua `fetch` (`callBlob`) → ép MIME `application/pdf` → gán `blob:#navpanes=0&view=FitH`
  * vào `ref` của `<iframe>` giống `FilePreviewModal` bên `recruitment-system` để IDM không bắt link tải về.
  */
-export const PdfPreviewSheet = ({
+export const FilePreviewSheet = ({
   target,
   onClose,
 }: {
-  target: PdfPreviewTarget | null;
+  target: FilePreviewTarget | null;
   onClose: () => void;
 }) => {
   const t = useTranslations("accountingDocuments.preview");
@@ -69,10 +84,19 @@ export const PdfPreviewSheet = ({
     refetchOnWindowFocus: false,
   });
 
-  const normalizedBlob = useMemo(
-    () => (contentQuery.data ? normalizePdfBlob(contentQuery.data) : null),
-    [contentQuery.data],
-  );
+  const normalizedBlob = contentQuery.data ?? null;
+  const kind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
+
+  // Word/Excel: tải xuống một lần rồi đóng khung xem.
+  const downloadedRef = useRef<Blob | null>(null);
+  useEffect(() => {
+    if (!normalizedBlob || !target || kind !== "download") return;
+    if (downloadedRef.current === normalizedBlob) return;
+    downloadedRef.current = normalizedBlob;
+    saveBlobAsFile(normalizedBlob, target.fileName);
+    toast.info(t("downloadedOffice"));
+    onClose();
+  }, [normalizedBlob, kind, target, onClose, t]);
 
   const handleOpenTab = () => {
     if (!normalizedBlob) return;
@@ -130,8 +154,11 @@ export const PdfPreviewSheet = ({
             <ErrorState error={contentQuery.error} onRetry={() => void contentQuery.refetch()} />
           )}
 
-          {!contentQuery.isLoading && !contentQuery.isError && Boolean(normalizedBlob) && (
+          {!contentQuery.isLoading && !contentQuery.isError && kind === "pdf" && (
             <PdfBlobFrame blob={normalizedBlob!} title={target!.title} />
+          )}
+          {!contentQuery.isLoading && !contentQuery.isError && kind === "image" && (
+            <BlobImage blob={normalizedBlob!} title={target!.title} />
           )}
         </div>
       )}
