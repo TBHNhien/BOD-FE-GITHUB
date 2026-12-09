@@ -15,7 +15,15 @@ import type { CrmLeadNeedType, CrmLeadPriority, CrmLeadSource } from "./types/cr
 const COMPANY_PREFIXES = ["Tập đoàn", "Công ty CP", "Công ty TNHH", "Tổng công ty"];
 const COMPANY_NAMES = ["Nam Việt", "Thái Dương", "Đại An", "Bình Minh", "Tân Tiến", "Hưng Thịnh"];
 
+const LEAD_TOPICS = [
+  "Triển khai hệ thống CRM",
+  "Giải pháp MebiHRM & Chấm công",
+  "Chuyển đổi số quản trị vận hành",
+  "Gói SaaS tổng đài đa kênh",
+];
+
 export const buildRandomLeadForm = (): {
+  name: string;
   companyName: string;
   contactName: string;
   email: string;
@@ -27,8 +35,10 @@ export const buildRandomLeadForm = (): {
 } => {
   const suffix = uniqueSuffix();
   const person = randomPersonName();
-  const company = `${getRandomItem(COMPANY_PREFIXES)} ${getRandomItem(COMPANY_NAMES)} ${suffix}`;
+  const baseCompany = getRandomItem(COMPANY_NAMES);
+  const company = `${getRandomItem(COMPANY_PREFIXES)} ${baseCompany} ${suffix}`;
   return {
+    name: `${getRandomItem(LEAD_TOPICS)} — ${baseCompany} ${suffix}`,
     companyName: company,
     contactName: person.fullName,
     email: `contact.${suffix.toLowerCase()}@mebisoft-demo.vn`,

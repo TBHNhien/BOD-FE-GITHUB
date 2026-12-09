@@ -472,12 +472,14 @@ export const CrmFunnelView = () => {
                             </span>
                             <div className="min-w-0 space-y-0.5">
                               <TruncatedText
-                                text={lead.companyName}
+                                text={lead.name || lead.companyName}
                                 lines={1}
                                 className="text-foreground text-sm font-semibold"
                               />
                               <p className="text-muted-foreground text-xs">
-                                {lead.industryName || "—"}
+                                {[lead.name ? lead.companyName : null, lead.industryName]
+                                  .filter(Boolean)
+                                  .join(" · ") || "—"}
                               </p>
                             </div>
                           </div>

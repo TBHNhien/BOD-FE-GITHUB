@@ -236,8 +236,13 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
                       )}
                     </div>
                     <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                      {lead.companyName}
+                      {lead.name || lead.companyName}
                     </h3>
+                    {Boolean(lead.name) && lead.name !== lead.companyName && (
+                      <p className="text-muted-foreground text-xs font-medium">
+                        {lead.companyName}
+                      </p>
+                    )}
                     {(() => {
                       const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
                       const needLabel =

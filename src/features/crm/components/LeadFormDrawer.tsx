@@ -41,6 +41,7 @@ const NONE_VALUE = "__none__";
 
 const leadFormSchema = z
   .object({
+    name: z.string().trim().max(250, "Tên tiềm năng tối đa 250 ký tự.").optional(),
     partnerId: z.string(),
     provinceId: z.string(),
     companyName: z.string().trim().optional(),
@@ -112,6 +113,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(leadFormSchema),
     defaultValues: {
+      name: "",
       partnerId: NONE_VALUE,
       provinceId: NONE_VALUE,
       companyName: "",
@@ -149,6 +151,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       const editableStatus = lead.status === "CONVERTED" ? "QUALIFIED" : lead.status;
       const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
       form.reset({
+        name: lead.name ?? "",
         partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
         provinceId: NONE_VALUE,
         companyName: lead.companyName ?? "",
@@ -166,6 +169,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       return;
     }
     form.reset({
+      name: "",
       partnerId: NONE_VALUE,
       provinceId: NONE_VALUE,
       companyName: "",
@@ -191,6 +195,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         : null;
 
     return {
+      name: values.name?.trim() || null,
       partnerId,
       provinceId,
       companyName: values.companyName?.trim() || "",
@@ -208,6 +213,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   };
 
   const buildUpdatePayload = (values: LeadFormValues) => ({
+    name: values.name?.trim() || null,
     partnerId: toOptionalNumber(values.partnerId),
     companyName: values.companyName?.trim() || "",
     contactName: values.contactName?.trim() || null,
@@ -235,6 +241,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   >({
     form,
     fieldMapping: {
+      Name: "name",
+      name: "name",
       PartnerId: "partnerId",
       partnerId: "partnerId",
       ProvinceId: "provinceId",
@@ -291,6 +299,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
   const handleAutofill = () => {
     const sample = buildRandomLeadForm();
+    form.setValue("name", sample.name);
     form.setValue("partnerId", NONE_VALUE, { shouldValidate: true });
     form.setValue("provinceId", NONE_VALUE);
     form.setValue("companyName", sample.companyName, { shouldValidate: true });
@@ -373,6 +382,12 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               </span>
               <h3 className="text-foreground text-sm font-bold">{t("leads.sections.leadInfo")}</h3>
             </header>
+
+            <InputField
+              name="name"
+              label={t("leads.fields.name")}
+              placeholder={t("leads.placeholders.name")}
+            />
 
             <SelectField
               name="needDescription"

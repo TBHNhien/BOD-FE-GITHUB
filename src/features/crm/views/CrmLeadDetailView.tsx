@@ -70,9 +70,10 @@ export const CrmLeadDetailView = ({
   const lead = detailQuery.data;
 
   const canReadList = can("CrmLead.ReadAll");
+  const leadDisplayName = lead ? lead.name || lead.companyName : id;
   const breadcrumb = [
     ...(canReadList ? [{ label: t("leads.title"), href: listHref }] : []),
-    { label: lead ? `${lead.code} — ${lead.companyName}` : id },
+    { label: lead ? `${lead.code} — ${leadDisplayName}` : id },
   ];
 
   if (detailQuery.isLoading) {
@@ -128,8 +129,8 @@ export const CrmLeadDetailView = ({
 
   return (
     <Page
-      title={lead.companyName}
-      subtitle={lead.code}
+      title={lead.name || lead.companyName}
+      subtitle={lead.name ? `${lead.code} · ${lead.companyName}` : lead.code}
       titleIcon={UserPlus}
       breadcrumb={breadcrumb}
       actions={
@@ -193,6 +194,8 @@ export const CrmLeadDetailView = ({
             <CrmKeyValueList
               rows={[
                 { label: t("leads.fields.code"), value: lead.code },
+                { label: t("leads.fields.name"), value: lead.name || "—" },
+                { label: t("leads.fields.companyName"), value: lead.companyName || "—" },
                 {
                   label: t("leads.fields.status"),
                   value: (

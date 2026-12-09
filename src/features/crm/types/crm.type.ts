@@ -69,6 +69,7 @@ export interface CrmLeadOpportunityRef {
 export interface CrmLeadListItem {
   id: number;
   code: string;
+  name?: string | null;
   companyName: string;
   contactName: string | null;
   email: string | null;
@@ -111,6 +112,8 @@ export interface CrmLeadListParams {
 }
 
 export interface CrmLeadCreatePayload {
+  /** Tên tiềm năng (tuỳ chọn, tối đa 250 ký tự). */
+  name?: string | null;
   /** Tuỳ chọn — `null` sẽ tự tạo Customer `DRAFT`; có giá trị thì gắn vào Customer hiện có. */
   partnerId?: number | null;
   /** Bắt buộc khi `partnerId = null` (trừ trường hợp CĐS đã chọn `provinceId`). */
@@ -132,6 +135,7 @@ export interface CrmLeadCreatePayload {
 export interface CrmLeadCreatedResult {
   id: number;
   code: string;
+  name?: string | null;
   partnerId: number | null;
   partnerCode: string | null;
   partnerName: string | null;

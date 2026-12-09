@@ -2690,6 +2690,7 @@
       "duplicateConfirm": "Create anyway",
       "fields": {
         "code": "Code",
+        "name": "Lead name",
         "companyName": "Company name",
         "contactName": "Contact person",
         "email": "Email",
@@ -2717,6 +2718,7 @@
         "leadInfo": "Lead Details"
       },
       "placeholders": {
+        "name": "e.g. CRM implementation for retail chain...",
         "partner": "Select a CRM customer...",
         "partnerNewDraft": "New customer (auto-create draft)",
         "keepCurrentPartner": "Keep lead's current customer"

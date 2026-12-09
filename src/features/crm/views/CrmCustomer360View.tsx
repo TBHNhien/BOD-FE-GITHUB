@@ -398,11 +398,13 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                             href={PATHS.CRM.LEAD_DETAIL(lead.id)}
                             className="text-foreground hover:text-primary inline-flex items-center gap-1 text-sm font-bold"
                           >
-                            {lead.companyName}
+                            {lead.name || lead.companyName}
                             <ArrowRight className="size-3.5" aria-hidden />
                           </Link>
                         ) : (
-                          <p className="text-foreground text-sm font-bold">{lead.companyName}</p>
+                          <p className="text-foreground text-sm font-bold">
+                            {lead.name || lead.companyName}
+                          </p>
                         )}
                         <p className="text-muted-foreground text-xs">
                           {lead.code} ·{" "}

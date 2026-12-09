@@ -102,7 +102,8 @@ export const LeadConvertToCustomerDrawer = ({
       customerName: lead.companyName,
       taxCode: "",
       address: "",
-      opportunityName: needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName,
+      opportunityName:
+        lead.name?.trim() || (needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName),
       opportunityType: "NEW_BUSINESS",
       finalValue: "0",
       closedAt: new Date().toISOString().slice(0, 10),

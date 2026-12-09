@@ -2690,6 +2690,7 @@
       "duplicateConfirm": "Vẫn tạo mới",
       "fields": {
         "code": "Mã",
+        "name": "Tên tiềm năng",
         "companyName": "Tên công ty",
         "contactName": "Người liên hệ",
         "email": "Email",
@@ -2717,6 +2718,7 @@
         "leadInfo": "Thông Tin Tiềm Năng"
       },
       "placeholders": {
+        "name": "VD: Triển khai CRM cho chuỗi bán lẻ...",
         "partner": "Chọn khách hàng CRM...",
         "partnerNewDraft": "Khách hàng mới (tự tạo bản nháp)",
         "keepCurrentPartner": "Giữ nguyên khách hàng hiện tại của Lead"
