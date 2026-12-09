@@ -7,7 +7,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ExternalLink, Eye, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
-import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { PartnerLinksSection } from "@/features/partners";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
@@ -18,17 +17,12 @@ import {
   ErrorState,
   Page,
   StatusBadge,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
   useConfirm,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { ProductFormFields } from "../components/ProductFormFields";
-import { ProductAiTab } from "../components/ai/ProductAiTab";
 import { resolveProductStatusTone } from "../configs/product.columns";
 import { PRODUCT_STATUS_PRESETS, type KnownProductStatus } from "../constants/product.constants";
 import { productKeys, productQueries } from "../queries/product.queries";
@@ -43,16 +37,12 @@ import {
 const isKnownStatus = (val: string): val is KnownProductStatus =>
   (PRODUCT_STATUS_PRESETS as readonly string[]).includes(val);
 
-const DETAIL_TABS = ["info", "ai"] as const;
-type ProductDetailTab = (typeof DETAIL_TABS)[number];
-
 export const ProductDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
   // Danh sách cần Product.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
   const { canList } = useResourcePermissions("Product");
   const queryClient = useQueryClient();
   const tProducts = useTranslations("products");
-  const tDetailTabs = useTranslations("products.detailTabs");
   const tFields = useTranslations("products.fields");
   const tStatus = useTranslations("products.status");
   const tCommon = useTranslations("common");
@@ -61,17 +51,6 @@ export const ProductDetailView = ({ id }: { id: string }) => {
 
   const canUpdate = can("Product.Update");
   const canDelete = can("Product.Delete");
-  const canReadAi = can("Product.Read");
-
-  const [activeTab, setActiveTab] = useQueryState(
-    "tab",
-    parseAsStringLiteral(DETAIL_TABS).withDefault("info").withOptions({
-      history: "replace",
-      clearOnDefault: true,
-    }),
-  );
-  const resolvedTab: ProductDetailTab = canReadAi ? activeTab : "info";
-
   const query = useQuery(productQueries.detail(id));
   const ownersQuery = useQuery({ ...productQueries.owners(), enabled: can("User.ReadAll") });
 
@@ -190,7 +169,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
               {tCommon("delete")}
             </AppButton>
           )}
-          {Boolean(product && canUpdate && resolvedTab === "info") && (
+          {Boolean(product && canUpdate) && (
             <AppButton
               type="button"
               loading={isPending}
@@ -249,25 +228,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
             </div>
           </div>
 
-          {canReadAi ? (
-            <Tabs
-              value={resolvedTab}
-              onValueChange={(val) => void setActiveTab(val as ProductDetailTab)}
-            >
-              <TabsList>
-                <TabsTrigger value="info">{tDetailTabs("info")}</TabsTrigger>
-                <TabsTrigger value="ai">{tDetailTabs("ai")}</TabsTrigger>
-              </TabsList>
-              <TabsContent value="info" className="mt-4 space-y-4">
-                {infoSections}
-              </TabsContent>
-              <TabsContent value="ai" className="mt-4">
-                <ProductAiTab productId={id} canUpdate={canUpdate} />
-              </TabsContent>
-            </Tabs>
-          ) : (
-            infoSections
-          )}
+          {infoSections}
         </div>
       )}
     </Page>

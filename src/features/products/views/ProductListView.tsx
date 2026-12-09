@@ -17,7 +17,6 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { ProductFilterFields } from "../components/ProductFilterFields";
-import { ProductAiTrendCard } from "../components/analytics/ProductAiTrendCard";
 import { ProductAnalyticsKpiCards } from "../components/analytics/ProductAnalyticsKpiCards";
 import { ProductAnalyticsSkeleton } from "../components/analytics/ProductAnalyticsSkeleton";
 import { ProductBreakdownGrid } from "../components/analytics/ProductBreakdownGrid";
@@ -153,23 +152,15 @@ export const ProductListView = () => {
 
             <ProductComparisonChart
               products={data!.products}
-              topAiTasks={data!.topAiTasks}
               periodLabel={data!.periodInfo.displayText}
               canReadDetail={canReadDetail}
               onSelectProduct={(id) => router.push(PATHS.PRODUCTS.DETAIL(id))}
               emptyAction={createAction}
             />
 
-            <ProductAiTrendCard trend={data!.productAiTrend} />
-
             <ProductBreakdownGrid
               industryBreakdown={data!.industryBreakdown}
-              aiModelBreakdown={data!.aiModelBreakdown}
-              topAiTasks={data!.topAiTasks}
-              canReadDetail={canReadDetail}
-              onOpenProductAi={(productId) =>
-                router.push(`${PATHS.PRODUCTS.DETAIL(productId)}?tab=ai`)
-              }
+              statusBreakdown={data!.statusBreakdown}
             />
           </div>
         )}

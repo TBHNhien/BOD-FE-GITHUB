@@ -104,20 +104,6 @@ Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy
 | Bộ lọc Sản phẩm / Dự án                               | `GET /products`, `GET /projects` | `Product.ReadAll` / `Project.ReadAll` | ẩn từng bộ lọc              |
 | Tên sản phẩm / dự án thành link sang chi tiết         | —                                | `Product.Read` / `Project.Read`       | hiện chữ thường, không link |
 
-## Tab AI — chi tiết sản phẩm (`/products/{id}?tab=ai`)
-
-Tab hiện khi có `Product.Read` (cũng là quyền của `PolicyGuard` route). Mục AI rời đã ẩn khỏi sidebar (`hidden`), truy cập trực tiếp qua chi tiết sản phẩm.
-
-| Thao tác                                                | API (BFF)                                                                                         | Policy           | Khi thiếu quyền                                   |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------- |
-| KPI, phân tích AI, danh sách AI model, nhật ký tiêu thụ | `GET /products/{id}/ai-analytics`, `GET /products/{id}/ai-models`, `GET /products/{id}/ai-usages` | `Product.Read`   | báo thiếu quyền                                   |
-| **Thêm AI** / **Sửa** AI model                          | `POST /products/{id}/ai-models`, `PUT /products/{id}/ai-models/{aiId}`                            | `Product.Update` | ẩn nút **Thêm AI**; row menu thành "Xem chi tiết" |
-| **Xoá** AI model                                        | `DELETE /products/{id}/ai-models/{aiId}`                                                          | `Product.Update` | ẩn mục Xoá                                        |
-| **Nhập số liệu** / **Sửa** dòng tiêu thụ                | `POST /products/{id}/ai-usages`, `PUT /products/{id}/ai-usages/{id}`                              | `Product.Update` | ẩn nút **Nhập số liệu**; row menu "Xem chi tiết"  |
-| **Xoá** dòng tiêu thụ                                   | `DELETE /products/{id}/ai-usages/{id}`                                                            | `Product.Update` | ẩn mục Xoá                                        |
-
-Nút **Lưu** của form Thông tin chỉ hiện ở tab Thông tin.
-
 ## Cấu hình hệ thống — nhóm menu + tab theo `SETTINGS_GROUPS`
 
 Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Workflow / Audit). Nhóm **Danh mục** gồm Lĩnh vực, Dự án, Sản phẩm, Chi phí DN, **Lead** (`/leads`), **Cơ hội** (`/opportunities`), Các màn danh sách dùng `SettingsSectionPage` + tab theo nhóm. CRM (`/crm/leads`, `/crm/opportunities`, `/crm/partners`) chỉ xem cho BOD (ẩn Tạo / Sửa / Xoá; Cơ hội vẫn giữ Close Won/Lost).

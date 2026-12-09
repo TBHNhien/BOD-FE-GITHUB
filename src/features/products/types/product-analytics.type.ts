@@ -53,39 +53,13 @@ export interface ProductAnalyticsPeriodInfo {
   displayText: string;
 }
 
-export interface ProductAnalyticsCurrencySummary {
-  currency: string;
-  currentAmount: number;
-  compareAmount: number;
-  growthPercent: number | null;
-}
-
 export interface ProductAnalyticsSummary {
   totalProducts: number;
   activeProducts: number;
-  aiEnabledProducts: number;
   productsWithProjects: number;
   totalLinkedProjects: number;
   totalContractRevenue: number;
   revenueGrowthPercent: number | null;
-  totalAiModels: number;
-  activeAiModels: number;
-  totalAiRequests: number;
-  totalAiErrors: number;
-  aiSuccessRatePercent: number | null;
-  totalInputTokens: number;
-  totalCachedInputTokens: number;
-  totalOutputTokens: number;
-  totalAiTokens: number;
-  tokenGrowthPercent: number | null;
-  totalAiCostUsd: number;
-  totalAiCostVnd: number;
-  aiCostsByCurrency: ProductAnalyticsCurrencySummary[];
-}
-
-export interface ProductAnalyticsCurrencyAmount {
-  currency: string;
-  amount: number;
 }
 
 export interface ProductAnalyticsItem {
@@ -103,56 +77,19 @@ export interface ProductAnalyticsItem {
   industries: ProductIndustry[];
   partnerCount: number;
   partners: PartnerLink[];
+  /** Tiền tệ HĐ liên kết; `MULTI` khi nhiều loại tiền. */
+  contractCurrency: string | null;
   totalLinkedProjects: number;
   periodLinkedProjects: number;
-  contractRevenue: number;
-  totalContractRevenueAllTime: number;
+  /** Có thể `null` khi BE không có số liệu kỳ. */
+  contractRevenue: number | null;
+  totalContractRevenueAllTime: number | null;
   revenueGrowthPercent: number | null;
-  aiModelCount: number;
-  activeAiModelCount: number;
-  aiProviders: string[];
-  aiRequests: number;
-  aiErrors: number;
-  aiSuccessRatePercent: number | null;
-  inputTokens: number;
-  cachedInputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-  tokenSharePercent: number;
-  aiCostUsd: number;
-  aiCostVnd: number;
-  aiCostsByCurrency: ProductAnalyticsCurrencyAmount[];
-}
-
-export interface ProductAiTrendByProduct {
-  productId: number;
-  productCode: string;
-  productName: string;
-  requestCount: number;
-  totalTokens: number;
-  costUsd: number;
-  costVnd: number;
-}
-
-export interface ProductAiTrendPoint {
-  label: string;
-  fromDate: string;
-  toDate: string;
-  totalRequests: number;
-  totalInputTokens: number;
-  totalCachedInputTokens: number;
-  totalOutputTokens: number;
-  totalTokens: number;
-  totalCostUsd: number;
-  totalCostVnd: number;
-  byProduct: ProductAiTrendByProduct[];
 }
 
 export interface ProductStatusBreakdownItem {
   status: string;
   productCount: number;
-  aiEnabledProductCount: number;
-  totalAiTokens: number;
 }
 
 export interface ProductIndustryBreakdownItem {
@@ -160,52 +97,13 @@ export interface ProductIndustryBreakdownItem {
   industryCode: string;
   industryName: string;
   productCount: number;
-  aiEnabledProductCount: number;
   contractRevenue: number;
-  totalAiTokens: number;
-  aiCostUsd: number;
-  aiCostVnd: number;
-}
-
-export interface ProductAiModelBreakdownItem {
-  provider: string;
-  modelName: string;
-  productCount: number;
-  productNames: string[];
-  requestCount: number;
-  inputTokens: number;
-  cachedInputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-  tokenSharePercent: number;
-  costUsd: number;
-  costVnd: number;
-  costsByCurrency: ProductAnalyticsCurrencyAmount[];
-}
-
-export interface ProductTopAiTaskItem {
-  productId: number;
-  productCode: string;
-  productName: string;
-  productAiModelId: number;
-  aiModelDisplayName: string;
-  provider: string;
-  modelName: string;
-  taskName: string;
-  requestCount: number;
-  errorCount: number;
-  totalTokens: number;
-  cost: number;
-  currency: string;
 }
 
 export interface ProductAnalyticsResponse {
   periodInfo: ProductAnalyticsPeriodInfo;
   summary: ProductAnalyticsSummary;
   products: ProductAnalyticsItem[];
-  productAiTrend: ProductAiTrendPoint[];
   statusBreakdown: ProductStatusBreakdownItem[];
   industryBreakdown: ProductIndustryBreakdownItem[];
-  aiModelBreakdown: ProductAiModelBreakdownItem[];
-  topAiTasks: ProductTopAiTaskItem[];
 }
