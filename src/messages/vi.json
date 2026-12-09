@@ -3565,7 +3565,83 @@
     "aiTitle": "Tương Tác AI — BOD Sales",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
     "developingTitle": "Đang Phát Triển",
-    "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
+    "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật.",
+    "ai": {
+      "mockBadge": "Dữ liệu mẫu (Mock nghiệp vụ)",
+      "newChat": "Cuộc hội thoại mới",
+      "newThreadTitle": "Cuộc trao đổi mới",
+      "newThreadTag": "Tra cứu mới",
+      "justNow": "Vừa xong",
+      "historyTitle": "Lịch sử tra cứu",
+      "knowledgeSources": "Kho tài liệu kết nối",
+      "assistantName": "Trợ lý BOD Sales (Jane)",
+      "assistantRoleHint": "Tra cứu tài liệu dự án, case study, khung báo giá và soạn đề xuất gửi khách",
+      "scopeActive": "Phạm vi: {scope}",
+      "welcomeTitle": "Bạn đang chuẩn bị cho cơ hội hay buổi pitching nào?",
+      "welcomeShort": "Hỏi nhanh dự án, báo giá hoặc hồ sơ năng lực — nhận ngay bộ tài liệu chuẩn để gửi khách.",
+      "welcomeDescription": "Nhập tên dự án, ngành khách hàng hoặc nhu cầu báo giá — trợ lý sẽ tổng hợp thông tin trọng tâm kèm danh sách tài liệu gốc liên quan ngay bên phải.",
+      "scopeLabel": "Phạm vi tìm",
+      "scopeBarTooltip": "Lọc nhóm tài liệu cho câu hỏi sắp gửi.",
+      "scopes": {
+        "ALL": "Tất cả tài liệu",
+        "PROJECT": "Dự án triển khai",
+        "SAAS": "Sản phẩm SaaS",
+        "QUOTATION": "Báo giá mẫu",
+        "CASE_STUDY": "Hồ sơ năng lực"
+      },
+      "scopeTooltips": {
+        "ALL": "Tìm toàn bộ kho tài liệu BOD Sales",
+        "PROJECT": "Case study, hợp đồng SoW, biên bản nghiệm thu",
+        "SAAS": "Slide giải pháp & bảng giá sản phẩm SaaS",
+        "QUOTATION": "Bảng giá niêm yết, chiết khấu, gói combo",
+        "CASE_STUDY": "Case study, hồ sơ năng lực & BBNT dự thầu"
+      },
+      "scopePlaceholders": {
+        "ALL": "VD: Cho tôi tài liệu dự án CRM, case study bán lẻ và bảng giá gói Pro...",
+        "PROJECT": "Tìm trong Dự án triển khai: VD mẫu SoW CRM, case study 65 điểm bán, BBNT tỉnh...",
+        "SAAS": "Tìm trong Sản phẩm SaaS: VD slide MebiCRM, tính năng MebiHRM & Call Center...",
+        "QUOTATION": "Tìm trong Báo giá mẫu: VD bảng giá MebiCRM gói Pro, chiết khấu Combo HRM + CRM...",
+        "CASE_STUDY": "Tìm trong Hồ sơ năng lực: VD HSNL Chuyển đổi số 2026, case study bán lẻ, BBNT..."
+      },
+      "docTypes": {
+        "PRODUCT_DECK": "Slide giải pháp",
+        "CASE_STUDY": "Case study",
+        "QUOTATION": "Bảng giá",
+        "CONTRACT": "Hợp đồng & SoW",
+        "PROPOSAL": "Hồ sơ năng lực",
+        "ACCEPTANCE": "Nghiệm thu"
+      },
+      "matchScore": "Khớp {score}%",
+      "previewDoc": "Xem nhanh",
+      "askAboutDoc": "Hỏi về file này",
+      "askAboutTemplate": "Tóm tắt các điểm quan trọng cần trình bày với khách hàng từ tài liệu \"{title}\" ({code}).",
+      "copy": "Sao chép",
+      "copiedAnswer": "Đã sao chép nội dung trả lời.",
+      "copiedSummary": "Đã sao chép tóm tắt tài liệu.",
+      "copyFailed": "Không thể sao chép vào bộ nhớ tạm.",
+      "downloadMockNotice": "Bản mock giao diện — khi BE nối kho tài liệu thật sẽ tải trực tiếp tệp {file}.",
+      "citedLabel": "Tài liệu trích dẫn",
+      "thinking": "Đang tra cứu kho tài liệu BOD Sales...",
+      "inputPlaceholder": "VD: Cho tôi tài liệu dự án CRM, case study bán lẻ và bảng giá gói Pro...",
+      "send": "Gửi",
+      "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng. Thử hỏi về CRM, MebiHRM, Chuyển đổi số hoặc soạn email.",
+      "sourcesTitle": "Tài liệu liên quan",
+      "sourcesCount": "{count} tệp",
+      "allDocTypes": "Tất cả",
+      "noSourcesTitle": "Chưa có tài liệu trích dẫn",
+      "noSourcesDescription": "Hãy đặt câu hỏi về một dự án, sản phẩm hoặc gói dịch vụ để xem danh sách tài liệu gốc tương ứng.",
+      "sheet": {
+        "linkedEntity": "Dự án / Sản phẩm",
+        "owner": "Đơn vị phụ trách",
+        "updatedAt": "Cập nhật lần cuối",
+        "fileName": "Tên tệp gốc",
+        "summaryTitle": "Tóm tắt nội dung",
+        "matchedExcerpt": "Đoạn trích khớp câu hỏi",
+        "highlightsTitle": "Điểm nổi bật dùng cho Sales",
+        "downloadFile": "Tải tệp gốc",
+        "copySummary": "Sao chép tóm tắt"
+      }
+    }
   },
   "userGuide": {
     "sections": [
