@@ -6,15 +6,11 @@ import { useQuery } from "@tanstack/react-query";
 import {
   BarChart3,
   Building2,
-  CalendarClock,
   CircleDollarSign,
   Cloud,
   Layers,
   PieChart,
-  TrendingUp,
-  UserPlus,
   Users,
-  UserX,
   Wallet,
 } from "lucide-react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
@@ -42,6 +38,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
 import { SaasDonutLegend, type SaasDonutLegendItem } from "../components/SaasDonutLegend";
 import { SaasKpiCard } from "../components/SaasKpiCard";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
@@ -111,8 +108,8 @@ const buildDonutSegments = (
 
 /**
  * 3.1 SaaS Portfolio – Tổng quan danh mục sản phẩm SaaS (`GET /api/v1/saas/portfolio`):
- * - Bộ lọc Tháng – Năm thống nhất (`periodType=Month|Year`)
- * - 3 Section: Tổng quan danh mục · Tăng trưởng & Phân nhóm KH · Danh sách sản phẩm (lọc client-side).
+ * Layout Designer: KPI → (2 donut | 4 ô KH) → chart tăng trưởng full-width → lưới SP.
+ * Ô KH thiếu field BE (KH cũ / % enrichment) → mock + `data-mock`.
  */
 export const SaasPortfolioView = () => {
   const router = useRouter();
@@ -283,7 +280,7 @@ export const SaasPortfolioView = () => {
 
       {!portfolioQuery.isLoading && !portfolioQuery.error && Boolean(data) && (
         <div className="space-y-7">
-          {/* Section 1: Tổng quan danh mục SaaS */}
+          {/* Một khung overview như mock: KPI → (donut dọc | KH 4 hàng) → chart full-width */}
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
             <div className="space-y-5">
               <div
@@ -324,21 +321,22 @@ export const SaasPortfolioView = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} stretch>
-                  <div className="@container my-auto">
-                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                      <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
+              <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
+                {/* 1 phần donut · 2 phần KH — hai cột cùng cao theo cột cao nhất */}
+                <div className="grid h-full grid-cols-1 grid-rows-2 gap-5 xl:col-span-4">
+                  <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} centerBody>
+                    <div className="flex flex-col items-center justify-center gap-4">
+                      <div className="w-36 shrink-0 sm:w-40">
                         <DonutChart
                           fluid
                           segments={revenueSegments}
-                          size={170}
+                          size={160}
                           thickness={32}
                           showPercent
                           ariaLabel={t("chart.productMixTitle")}
                           center={
                             <>
-                              <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
+                              <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                                 {formatVndCurrency(summary?.totalRevenue ?? 0)}
                               </span>
                               <span className="text-muted-foreground text-xs">
@@ -348,7 +346,7 @@ export const SaasPortfolioView = () => {
                           }
                         />
                       </div>
-                      <div className="min-w-0">
+                      <div className="flex justify-center">
                         {revenueSegments.length > 0 ? (
                           <SaasDonutLegend segments={revenueSegments} />
                         ) : (
@@ -356,23 +354,21 @@ export const SaasPortfolioView = () => {
                         )}
                       </div>
                     </div>
-                  </div>
-                </SectionCard>
+                  </SectionCard>
 
-                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} stretch>
-                  <div className="@container my-auto">
-                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                      <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
+                  <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} centerBody>
+                    <div className="flex flex-col items-center justify-center gap-4">
+                      <div className="w-36 shrink-0 sm:w-40">
                         <DonutChart
                           fluid
                           segments={customerSegments}
-                          size={170}
+                          size={160}
                           thickness={32}
                           showPercent
                           ariaLabel={t("chart.customerMixTitle")}
                           center={
                             <>
-                              <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
+                              <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                                 {formatNumber(summary?.totalCustomers ?? 0)}
                               </span>
                               <span className="text-muted-foreground text-xs">
@@ -382,7 +378,7 @@ export const SaasPortfolioView = () => {
                           }
                         />
                       </div>
-                      <div className="min-w-0">
+                      <div className="flex justify-center">
                         {customerSegments.length > 0 ? (
                           <SaasDonutLegend segments={customerSegments} />
                         ) : (
@@ -390,90 +386,49 @@ export const SaasPortfolioView = () => {
                         )}
                       </div>
                     </div>
-                  </div>
-                </SectionCard>
-              </div>
-            </div>
-          </OverviewGroup>
+                  </SectionCard>
+                </div>
 
-          {/* Section 2: Tăng trưởng doanh thu & Phân nhóm khách hàng */}
-          <OverviewGroup title={t("sections.growthAndCustomers")} icon={TrendingUp} tier="primary">
-            <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+                <SaasCustomerStatusPanel
+                  status={customerStatus}
+                  customerGrowthPercent={summary?.customerGrowthPercent}
+                  className="xl:col-span-8"
+                />
+              </div>
+
               <SaasRevenueGrowthCard
                 labels={monthlyLabels}
                 revenueValues={monthlyRevenueBillion}
                 growthValues={monthlyGrowthPercent}
-                className="xl:col-span-7"
               />
-
-              <SectionCard
-                title={t("customerStatus.title")}
-                titleIcon={Users}
-                stretch
-                className="xl:col-span-5"
-              >
-                <dl className="my-auto grid grid-cols-2 gap-3">
-                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
-                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
-                      <Users className="text-success size-4 shrink-0" aria-hidden />
-                      {t("customerStatus.active")}
-                    </dt>
-                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(customerStatus?.active ?? 0)}
-                    </dd>
-                  </div>
-
-                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
-                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
-                      <UserPlus className="text-primary size-4 shrink-0" aria-hidden />
-                      {t("customerStatus.new")}
-                    </dt>
-                    <dd className="text-success mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      +{formatNumber(customerStatus?.newCustomers ?? 0)}
-                    </dd>
-                  </div>
-
-                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
-                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
-                      <CalendarClock className="text-warning size-4 shrink-0" aria-hidden />
-                      {t("customerStatus.renewal")}
-                    </dt>
-                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(customerStatus?.renewalDue ?? 0)}
-                    </dd>
-                  </div>
-
-                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
-                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
-                      <UserX className="text-destructive size-4 shrink-0" aria-hidden />
-                      {t("customerStatus.churned")}
-                    </dt>
-                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(customerStatus?.churned ?? 0)}
-                    </dd>
-                  </div>
-                </dl>
-              </SectionCard>
             </div>
           </OverviewGroup>
 
-          {/* Section 3: Danh sách sản phẩm SaaS */}
           <OverviewGroup title={t("sections.productList")} icon={Layers} tier="primary">
             <div className="space-y-4">
-              <div className="border-border bg-card flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-2xl border p-3">
-                <div className="max-w-full overflow-x-auto">
-                  <Tabs value={status} onValueChange={handleStatusChange}>
-                    <TabsList className="w-max">
-                      {STATUS_FILTERS.map((value) => (
-                        <TabsTrigger key={value} value={value} className="px-3 whitespace-nowrap">
-                          {t(`status.${value}`)}
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
-                  </Tabs>
+              <div className="border-border bg-card flex flex-wrap items-start justify-between gap-x-4 gap-y-2.5 rounded-2xl border p-3">
+                {/* Cột trái: tab + search cùng chiều ngang (w-fit theo TabsList). */}
+                <div className="flex w-fit max-w-full flex-col gap-2.5">
+                  <div className="max-w-full overflow-x-auto">
+                    <Tabs value={status} onValueChange={handleStatusChange}>
+                      <TabsList className="w-max">
+                        {STATUS_FILTERS.map((value) => (
+                          <TabsTrigger key={value} value={value} className="px-3 whitespace-nowrap">
+                            {t(`status.${value}`)}
+                          </TabsTrigger>
+                        ))}
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                  <AppSearchInput
+                    value={q}
+                    placeholder={t("searchPlaceholder")}
+                    onDebouncedValueChange={(value) => void setQ(value || null)}
+                    className="w-full min-w-0 sm:w-full"
+                  />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                   <FilterPillSelect
                     compact
                     icon={Building2}
@@ -494,19 +449,15 @@ export const SaasPortfolioView = () => {
                     }))}
                   />
                 </div>
-
-                <AppSearchInput
-                  value={q}
-                  placeholder={t("searchPlaceholder")}
-                  onDebouncedValueChange={(value) => void setQ(value || null)}
-                  className="w-full sm:ml-auto sm:w-64"
-                />
               </div>
 
               {filteredProducts.length === 0 ? (
                 <EmptyState title={t("empty.title")} description={t("empty.description")} />
               ) : (
-                <div aria-label={t("list.label")} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div
+                  aria-label={t("list.label")}
+                  className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                >
                   {filteredProducts.map((product) => (
                     <SaasProductCard
                       key={product.id}

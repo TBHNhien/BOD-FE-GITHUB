@@ -23,7 +23,7 @@ export const mapSaasProductStatus = (raw: string): SaasProductStatus => {
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
   deploying: "warning",
-  developing: "info",
+  developing: "warning",
 };
 
 const computeMomGrowth = (monthly: readonly (number | null)[]): number | null => {
@@ -46,8 +46,8 @@ const MiniSparkline = ({
   ariaLabel: string;
   positive?: boolean;
 }) => {
-  const w = 96;
-  const h = 28;
+  const w = 120;
+  const h = 36;
   const pad = 3;
   const strokeColor = positive ? "var(--success)" : "var(--destructive)";
 
@@ -57,7 +57,7 @@ const MiniSparkline = ({
         viewBox={`0 0 ${w} ${h}`}
         role="img"
         aria-label={ariaLabel}
-        className="h-7 w-full max-w-24"
+        className="h-9 w-full max-w-36"
       >
         <line
           x1={pad}
@@ -88,7 +88,7 @@ const MiniSparkline = ({
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={ariaLabel}
-      className="h-7 w-full max-w-24"
+      className="h-9 w-full max-w-36"
     >
       <polygon points={areaPoints} fill={strokeColor} opacity={0.14} />
       <polyline
@@ -108,7 +108,9 @@ interface SaasProductCardProps {
   onOpen: (product: SaasPortfolioProductDto) => void;
 }
 
-/** Thẻ sản phẩm SaaS 5 cột chỉ số (KH · Doanh thu · MRR · ARR · Sparkline MoM) từ API thật. */
+/**
+ * Card SP theo mock Designer: header → mô tả → khối sparkline MoM → list metric dọc (nhãn | giá trị).
+ */
 export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const t = useTranslations("saas.card");
   const tStatus = useTranslations("saas.status");
@@ -125,16 +127,43 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const momGrowth = computeMomGrowth(product.monthlyRevenue ?? []);
   const isPositive = momGrowth === null || momGrowth >= 0;
 
+  const metrics = [
+    {
+      key: "customers",
+      label: t("customers"),
+      value: formatNumber(customers),
+      icon: Users,
+    },
+    {
+      key: "revenue",
+      label: t("revenue"),
+      value: formatVndCurrency(revenue),
+      icon: Layers,
+    },
+    {
+      key: "mrr",
+      label: breakLabelNote(t("mrr")),
+      value: formatVndCurrency(mrr),
+      icon: Wallet,
+    },
+    {
+      key: "arr",
+      label: breakLabelNote(t("arr")),
+      value: formatVndCurrency(arr),
+      icon: BarChart3,
+    },
+  ] as const;
+
   return (
     <button
       type="button"
       onClick={() => onOpen(product)}
-      className="focus-visible:ring-ring border-border bg-card hover:bg-muted/40 @container w-full cursor-pointer space-y-4 rounded-2xl border p-4 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 sm:p-5"
+      className="focus-visible:ring-ring border-border bg-card hover:bg-muted/40 @container w-full cursor-pointer space-y-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="text-primary flex size-9 shrink-0 items-center justify-center sm:size-10">
-            <SaasProductIcon productId={product.code.toLowerCase()} className="size-7 sm:size-8" />
+          <span className="text-primary flex size-9 shrink-0 items-center justify-center">
+            <SaasProductIcon productId={product.code.toLowerCase()} className="size-7" />
           </span>
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
@@ -154,81 +183,50 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
         </StatusBadge>
       </div>
 
-      <dl className="border-border/70 grid grid-cols-2 items-start gap-3 border-t pt-3.5 @min-[32rem]:grid-cols-5">
-        <div className="flex items-start gap-1.5">
-          <Users className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="min-w-0 space-y-0.5">
-            <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {formatNumber(customers)}
-            </dd>
-            <dt className="text-muted-foreground text-xs leading-snug">{t("customers")}</dt>
-          </div>
+      <div className="border-border/70 flex items-center justify-between gap-3 border-t pt-3.5">
+        <MiniSparkline
+          values={sparklineValues}
+          positive={isPositive}
+          ariaLabel={t("shareAria", { name: product.name })}
+        />
+        <div className="flex shrink-0 flex-col items-end gap-0.5">
+          <p
+            className={cn(
+              "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+              momGrowth === null
+                ? "text-muted-foreground"
+                : isPositive
+                  ? "text-success"
+                  : "text-destructive",
+            )}
+          >
+            {momGrowth !== null &&
+              (isPositive ? (
+                <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+              ) : (
+                <ArrowDownRight className="size-3.5 shrink-0" aria-hidden />
+              ))}
+            {formatSignedPercent(momGrowth, "—")}
+          </p>
+          <p className="text-muted-foreground text-xs leading-snug">{t("vsLastMonth")}</p>
         </div>
+      </div>
 
-        <div className="flex items-start gap-1.5">
-          <Layers className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="min-w-0 space-y-0.5">
-            <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {formatVndCurrency(revenue)}
-            </dd>
-            <dt className="text-muted-foreground text-xs leading-snug">{t("revenue")}</dt>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-1.5">
-          <Wallet className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="min-w-0 space-y-0.5">
-            <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {formatVndCurrency(mrr)}
-            </dd>
-            <dt className="text-muted-foreground text-xs leading-snug whitespace-pre-line">
-              {breakLabelNote(t("mrr"))}
-            </dt>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-1.5">
-          <BarChart3 className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="min-w-0 space-y-0.5">
-            <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {formatVndCurrency(arr)}
-            </dd>
-            <dt className="text-muted-foreground text-xs leading-snug whitespace-pre-line">
-              {breakLabelNote(t("arr"))}
-            </dt>
-          </div>
-        </div>
-
-        <div className="col-span-2 flex flex-row items-center justify-between gap-2 @min-[32rem]:col-span-1 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
-          <MiniSparkline
-            values={sparklineValues}
-            positive={isPositive}
-            ariaLabel={t("shareAria", { name: product.name })}
-          />
-          <div className="flex items-center gap-1.5 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
-            <p
-              className={cn(
-                "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
-                momGrowth === null
-                  ? "text-muted-foreground"
-                  : isPositive
-                    ? "text-success"
-                    : "text-destructive",
-              )}
-            >
-              {momGrowth !== null &&
-                (isPositive ? (
-                  <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-                ) : (
-                  <ArrowDownRight className="size-3.5 shrink-0" aria-hidden />
-                ))}
-              {formatSignedPercent(momGrowth, "—")}
-            </p>
-            <p className="text-muted-foreground text-xs leading-snug @min-[32rem]:text-right">
-              {t("vsLastMonth")}
-            </p>
-          </div>
-        </div>
+      <dl className="space-y-2.5">
+        {metrics.map((metric) => {
+          const Icon = metric.icon;
+          return (
+            <div key={metric.key} className="flex items-center justify-between gap-3">
+              <dt className="text-muted-foreground inline-flex min-w-0 items-center gap-2 text-xs">
+                <Icon className="text-primary size-3.5 shrink-0" aria-hidden />
+                <span className="leading-snug whitespace-pre-line">{metric.label}</span>
+              </dt>
+              <dd className="text-foreground shrink-0 text-sm font-bold tabular-nums">
+                {metric.value}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </button>
   );

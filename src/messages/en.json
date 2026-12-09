@@ -2123,7 +2123,7 @@
     "ungrouped": "Ungrouped",
     "other": "Other",
     "noData": "No data yet",
-    "tierFilter": "Customers",
+    "tierFilter": "Segment",
     "tier": {
       "all": "All",
       "key": "Key (≥20)",
@@ -2131,7 +2131,7 @@
     },
     "sections": {
       "overview": "SaaS Portfolio Overview",
-      "growthAndCustomers": "Revenue Growth & Customer Groups",
+      "growthAndCustomers": "Mix & SaaS Growth",
       "productList": "SaaS Product List"
     },
     "searchPlaceholder": "Search products...",
@@ -2144,9 +2144,9 @@
     "kpi": {
       "label": "SaaS Portfolio KPIs",
       "products": "Total SaaS products",
-      "customers": "Total active customers",
+      "customers": "Total customers in use",
       "revenue": "SaaS revenue (YTD)",
-      "mrr": "MRR (Monthly avg)",
+      "mrr": "MRR (Monthly)",
       "arr": "ARR (Annual)",
       "growth": "SaaS revenue growth (YoY)",
       "millionValue": "{value}M",
@@ -2164,16 +2164,25 @@
     },
     "customerStatus": {
       "title": "SaaS Customer Status",
+      "chartCaption": "Customer count by status",
+      "totalUsing": "Total customers in use: {count}",
       "active": "Active customers",
       "new": "New customers",
+      "returning": "Returning customers",
       "renewal": "Renewal due",
-      "churned": "Churned"
+      "churned": "Churned customers",
+      "short": {
+        "active": "Active",
+        "new": "New",
+        "renewal": "Renewal",
+        "churned": "Churned"
+      }
     },
     "card": {
-      "customers": "Customers",
+      "customers": "Customers in use",
       "revenue": "Cumulative revenue",
-      "mrr": "MRR (Avg/mo)",
-      "arr": "ARR (Annual)",
+      "mrr": "MRR (Month)",
+      "arr": "ARR (Year)",
       "vsLastMonth": "vs last month",
       "shareAria": "Revenue share of {name}",
       "billion": "{value}B",
@@ -3876,9 +3885,9 @@
               "Contract value of projects linked to the product, not subscriptions"
             ],
             [
-              "Customers, Customer Structure, Customer Status, Monthly Revenue Growth",
-              "Sample data – no input yet",
-              ""
+              "Customers, Customer Structure, Customer Status (New / Returning / Renewal due / Churned), Monthly Revenue Growth",
+              "Portfolio numbers from the SaaS API; “Returning customers” and status % hints may be sample when BE fields are incomplete",
+              "Dashed amber border shows in local env only"
             ],
             [
               "Product Detail page",

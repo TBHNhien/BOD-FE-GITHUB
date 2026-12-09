@@ -88,8 +88,9 @@ export const SectionCard = ({
       <div
         className={cn(
           "mt-4",
-          stretch && "flex flex-1 flex-col justify-end",
-          centerBody && "flex flex-1 flex-col justify-center",
+          // `justify-start` + `flex-1` children: card cao theo ô lưới, nội dung tự giãn đều (không để khoảng trống đáy).
+          stretch && "flex min-h-0 flex-1 flex-col justify-start",
+          centerBody && "flex min-h-0 flex-1 flex-col justify-center",
         )}
       >
         {children}
