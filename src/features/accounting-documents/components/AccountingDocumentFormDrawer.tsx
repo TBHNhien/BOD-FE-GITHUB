@@ -20,6 +20,7 @@ import {
   refreshAccountingDocuments,
 } from "../queries/accounting-document.queries";
 import {
+  ACCOUNTING_FILE_ACCEPT,
   ACCOUNTING_DOCUMENT_FIELD_MAP,
   ACCOUNTING_DOCUMENT_STATUSES,
   accountingDocumentSchema,
@@ -183,7 +184,7 @@ const AccountingDocumentFormBody = ({
               <input
                 ref={fileRef}
                 type="file"
-                accept="application/pdf,.pdf"
+                accept={ACCOUNTING_FILE_ACCEPT}
                 className="sr-only"
                 tabIndex={-1}
                 aria-hidden

@@ -4174,8 +4174,8 @@
     "searchPlaceholder": "Search by title, period label or file name...",
     "yearOption": "Year {year}",
     "viewPdf": "View PDF",
-    "pickFile": "Choose PDF file",
-    "replaceFile": "Replace PDF file",
+    "pickFile": "Choose file",
+    "replaceFile": "Replace file",
     "removeFile": "Remove selected file",
     "currentFile": "Current file: {name} ({size})",
     "status": {
@@ -4196,7 +4196,7 @@
       "periodLabel": "Period label",
       "documentDate": "Document date",
       "status": "Status",
-      "file": "PDF file"
+      "file": "Record file"
     },
     "placeholders": {
       "category": "Choose a category",
@@ -4205,7 +4205,7 @@
     },
     "hints": {
       "documentDate": "Leave empty to use today.",
-      "file": "PDF only, up to 20 MB."
+      "file": "PDF, Word, Excel, PNG, JPG (.pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg), up to 20 MB."
     },
     "categories": {
       "createButton": "Add category",
@@ -4235,7 +4235,8 @@
     },
     "preview": {
       "openTab": "Open in new tab",
-      "download": "Download"
+      "download": "Download",
+      "downloadedOffice": "Word/Excel files can't be previewed, so it was downloaded."
     }
   }
 }

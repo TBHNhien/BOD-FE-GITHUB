@@ -4174,8 +4174,8 @@
     "searchPlaceholder": "Tìm theo tên hồ sơ, nhãn kỳ hoặc tên file...",
     "yearOption": "Năm {year}",
     "viewPdf": "Xem PDF",
-    "pickFile": "Chọn file PDF",
-    "replaceFile": "Thay file PDF",
+    "pickFile": "Chọn file",
+    "replaceFile": "Thay file",
     "removeFile": "Bỏ file đã chọn",
     "currentFile": "File hiện tại: {name} ({size})",
     "status": {
@@ -4196,7 +4196,7 @@
       "periodLabel": "Nhãn kỳ",
       "documentDate": "Ngày tài liệu",
       "status": "Trạng thái",
-      "file": "File PDF"
+      "file": "File hồ sơ"
     },
     "placeholders": {
       "category": "Chọn danh mục",
@@ -4205,7 +4205,7 @@
     },
     "hints": {
       "documentDate": "Bỏ trống thì lấy ngày hôm nay.",
-      "file": "Chỉ nhận PDF, tối đa 20 MB."
+      "file": "Nhận PDF, Word, Excel, PNG, JPG (.pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg), tối đa 20 MB."
     },
     "categories": {
       "createButton": "Thêm danh mục",
@@ -4235,7 +4235,8 @@
     },
     "preview": {
       "openTab": "Mở tab mới",
-      "download": "Tải về"
+      "download": "Tải về",
+      "downloadedOffice": "File Word/Excel không xem trực tiếp được, đã tải về máy."
     }
   }
 }

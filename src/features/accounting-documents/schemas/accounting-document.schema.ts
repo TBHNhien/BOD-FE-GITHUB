@@ -13,11 +13,29 @@ export const ACCOUNTING_DOCUMENT_STATUSES = [
 ] as const satisfies readonly AccountingDocumentStatus[];
 
 /** BE chặn > 20 MB (`20 * 1024 * 1024`); FE chặn trước để khỏi tải lên rồi mới báo lỗi. */
-export const MAX_PDF_BYTES = 20 * 1024 * 1024;
+export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
-const isPdfName = (name: string) => name.toLowerCase().endsWith(".pdf");
+/** Đuôi file BE cho phép (khớp `AccountingDocumentFileValidation`). */
+export const ACCOUNTING_FILE_EXTENSIONS = [
+  ".pdf",
+  ".doc",
+  ".docx",
+  ".xls",
+  ".xlsx",
+  ".png",
+  ".jpg",
+  ".jpeg",
+] as const;
 
-/** `requireFile` = tạo mới (bắt buộc chọn PDF); sửa thì chỉ gửi khi chọn file thay thế. */
+/** Giá trị cho `<input type="file" accept>`. */
+export const ACCOUNTING_FILE_ACCEPT = ACCOUNTING_FILE_EXTENSIONS.join(",");
+
+const isAllowedFileName = (name: string) => {
+  const lower = name.toLowerCase();
+  return ACCOUNTING_FILE_EXTENSIONS.some((ext) => lower.endsWith(ext));
+};
+
+/** `requireFile` = tạo mới (bắt buộc chọn file); sửa thì chỉ gửi khi chọn file thay thế. */
 export const accountingDocumentSchema = (requireFile: boolean) =>
   z
     .object({
@@ -41,16 +59,20 @@ export const accountingDocumentSchema = (requireFile: boolean) =>
     .superRefine((v, ctx) => {
       if (!v.file) {
         if (requireFile)
-          ctx.addIssue({ code: "custom", path: ["file"], message: "Vui lòng chọn file PDF." });
+          ctx.addIssue({ code: "custom", path: ["file"], message: "Vui lòng chọn file hồ sơ." });
         return;
       }
-      if (!isPdfName(v.file.name)) {
-        ctx.addIssue({ code: "custom", path: ["file"], message: "Chỉ nhận file PDF (.pdf)." });
-      } else if (v.file.size <= 0 || v.file.size > MAX_PDF_BYTES) {
+      if (!isAllowedFileName(v.file.name)) {
         ctx.addIssue({
           code: "custom",
           path: ["file"],
-          message: "Dung lượng file PDF phải lớn hơn 0 và không vượt quá 20 MB.",
+          message: "Chỉ nhận file .pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg.",
+        });
+      } else if (v.file.size <= 0 || v.file.size > MAX_FILE_BYTES) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["file"],
+          message: "Dung lượng file phải lớn hơn 0 và không vượt quá 20 MB.",
         });
       }
     });
