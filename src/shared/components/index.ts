@@ -32,6 +32,11 @@ export {
 export { FormDrawer, type FormDrawerProps } from "./data-display/FormDrawer";
 export { DetailSheet, type DetailSheetProps } from "./data-display/DetailSheet";
 export {
+  InfoFieldList,
+  type InfoFieldListProps,
+  type InfoFieldRow,
+} from "./data-display/InfoFieldList";
+export {
   RecordPreviewSheet,
   type RecordPreviewField,
   type RecordPreviewSheetProps,

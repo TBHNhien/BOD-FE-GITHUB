@@ -197,7 +197,9 @@ Mebisoft keeps that geometry and refuses the illustration's coral gradient. The 
 ### Inputs / Fields & Filter Drawers
 
 - **Control Geometry:** Toolbar and multi-column form inputs/selects share an exact `36px` (`h-9`) height and `14px` (`px-3.5`) horizontal inset; stacked `FilterDrawer` fields step up to `40px` (`h-10`) height with `8px` (`space-y-2`) label-to-control proximity and `20px` (`space-y-5`) inter-field separation.
-- **Drawer & Dialog Alignment:** Right-side sheets (`FilterDrawer`, `sm:max-w-[420px]`) enforce a continuous `24px` (`px-6`) horizontal padding rail across Header (`px-6 py-4 pr-14`), scrollable Body (`px-6 py-5`), and Footer (`px-6 py-4`).
+- **Drawer Width Rule _(Design Lock)_:** Every right-side drawer (`FilterDrawer`, `FormDrawer`, `DetailSheet`, default `SheetContent side="right"`) is capped at **`sm:max-w-[578px]`** (`578px`; `w-full` under that). Do not invent other widths (`420`, `460`, `480`, `50vw`). Mobile nav (`MobileTopbar` left sheet) is exempt.
+- **Drawer & Dialog Alignment:** Right-side sheets enforce a continuous `24px` (`px-6`) horizontal padding rail across Header (`px-6 py-4 pr-14`), scrollable Body (`px-6 py-5`), and Footer (`px-6 py-4`).
+- **Drawer InfoFieldList Rule _(Design Lock)_:** Read-only key–value rows inside a `DetailSheet` / Drawer view use shared `InfoFieldList` only — `[icon] label | value`, fixed `w-40` label column, equal `py-3` per row, `items-center`, `divide-y`. Do **not** apply it to page `SectionCard` blocks; create/edit drawers keep form fields. Never hand-roll uneven `first:pt-0 last:pb-0` / outer `border-y` lists (see `docs/architecture/02-design-system-fe.md` §3.7).
 
 ### Donut Charts & Filter Tabs
 

@@ -1,8 +1,24 @@
 "use client";
 
-import { CheckCircle2, Copy, Download, MessageSquarePlus } from "lucide-react";
+import {
+  Building2,
+  CalendarDays,
+  CheckCircle2,
+  Copy,
+  Download,
+  FileText,
+  MessageSquarePlus,
+  User,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppButton, DetailSheet, StatusBadge, toast, type StatusTone } from "@/shared/components";
+import {
+  AppButton,
+  DetailSheet,
+  InfoFieldList,
+  StatusBadge,
+  toast,
+  type StatusTone,
+} from "@/shared/components";
 import type { BodSalesDocumentType, BodSalesSourceDoc } from "../types/bod-sales-ai.type";
 
 const DOC_TYPE_TONE: Record<BodSalesDocumentType, StatusTone> = {
@@ -65,26 +81,34 @@ export const SourceDocumentSheet = ({ doc, onClose, onAskAbout }: SourceDocument
             </span>
           </div>
 
-          <dl className="divide-border border-border divide-y border-y text-sm">
-            <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-muted-foreground">{t("sheet.linkedEntity")}</dt>
-              <dd className="text-foreground font-semibold">{doc!.linkedEntityName}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-muted-foreground">{t("sheet.owner")}</dt>
-              <dd className="text-foreground font-medium">{doc!.ownerName}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-muted-foreground">{t("sheet.updatedAt")}</dt>
-              <dd className="text-foreground font-medium tabular-nums">{doc!.updatedAt}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-muted-foreground">{t("sheet.fileName")}</dt>
-              <dd className="text-foreground text-right font-mono text-xs break-all">
-                {doc!.fileName}
-              </dd>
-            </div>
-          </dl>
+          <InfoFieldList
+            rows={[
+              {
+                id: "linkedEntity",
+                icon: Building2,
+                label: t("sheet.linkedEntity"),
+                value: doc!.linkedEntityName,
+              },
+              {
+                id: "owner",
+                icon: User,
+                label: t("sheet.owner"),
+                value: doc!.ownerName,
+              },
+              {
+                id: "updatedAt",
+                icon: CalendarDays,
+                label: t("sheet.updatedAt"),
+                value: doc!.updatedAt,
+              },
+              {
+                id: "fileName",
+                icon: FileText,
+                label: t("sheet.fileName"),
+                value: <span className="font-mono text-sm break-all">{doc!.fileName}</span>,
+              },
+            ]}
+          />
 
           <div className="space-y-2">
             <h4 className="text-foreground text-sm font-semibold">{t("sheet.summaryTitle")}</h4>

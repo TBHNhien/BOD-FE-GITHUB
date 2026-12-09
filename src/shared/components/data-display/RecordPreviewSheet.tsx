@@ -1,11 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { DetailSheet } from "./DetailSheet";
+import { InfoFieldList } from "./InfoFieldList";
 
 export interface RecordPreviewField {
   label: string;
   value: ReactNode;
+  icon?: LucideIcon;
+  id?: string;
 }
 
 export interface RecordPreviewView {
@@ -44,19 +48,14 @@ export const RecordPreviewSheet = <T,>({
         <div className="flex flex-wrap items-center gap-2">{view?.badge}</div>
       )}
       {view !== null && (
-        <dl className="divide-border divide-y">
-          {view.fields.map((field) => (
-            <div
-              key={field.label}
-              className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-4 py-3"
-            >
-              <dt className="text-muted-foreground text-xs font-medium">{field.label}</dt>
-              <dd className="text-foreground min-w-0 text-sm font-medium break-words">
-                {field.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <InfoFieldList
+          rows={view.fields.map((field, index) => ({
+            id: field.id ?? `${field.label}-${index}`,
+            label: field.label,
+            value: field.value,
+            icon: field.icon,
+          }))}
+        />
       )}
     </DetailSheet>
   );

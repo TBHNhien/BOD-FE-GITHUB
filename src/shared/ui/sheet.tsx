@@ -42,7 +42,7 @@ function SheetOverlay({
 const SHEET_SIDE_CLASSES: Record<"top" | "right" | "bottom" | "left", string> = {
   top: "inset-x-0 top-0 h-auto border-b data-open:slide-in-from-top-10 data-closed:slide-out-to-top-10",
   right:
-    "inset-y-0 right-0 h-full w-full border-l sm:max-w-[420px] data-open:slide-in-from-right-10 data-closed:slide-out-to-right-10",
+    "inset-y-0 right-0 h-full w-full border-l sm:max-w-[578px] data-open:slide-in-from-right-10 data-closed:slide-out-to-right-10",
   bottom:
     "inset-x-0 bottom-0 h-auto border-t data-open:slide-in-from-bottom-10 data-closed:slide-out-to-bottom-10",
   left: "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm data-open:slide-in-from-left-10 data-closed:slide-out-to-left-10",

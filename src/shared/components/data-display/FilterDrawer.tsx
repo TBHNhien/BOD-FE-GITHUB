@@ -38,7 +38,7 @@ export const FilterDrawer = ({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-[420px]">
+      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-[578px]">
         <SheetHeader className="border-border flex-row items-center gap-3 border-b px-6 py-4 pr-14">
           <span className="bg-brand-soft text-primary flex size-9 shrink-0 items-center justify-center rounded-full">
             <SlidersHorizontal className="size-4" />
