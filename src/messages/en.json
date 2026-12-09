@@ -732,7 +732,12 @@
       "saveTitle": "Progress Report",
       "saveDescription": "A report updates percent and schedule status. It does not change the project lifecycle.",
       "historyTitle": "Progress History",
-      "unknownAuthor": "Unknown"
+      "unknownAuthor": "Unknown",
+      "plannedLabel": "Planned progress (%)",
+      "plannedHint": "Leave empty if there is no plan yet.",
+      "updateButton": "Update progress",
+      "summaryPlaceholder": "E.g. Reporting module done, integration testing in progress.",
+      "blockersPlaceholder": "E.g. Waiting for the customer to provide data."
     },
     "progressMethod": {
       "MANUAL": "Manual entry"
@@ -3864,6 +3869,11 @@
               "Detail → Legal & PDF Documents",
               "Project management → Documents tab (Contract, Addendum, SoW, Acceptance) with the file",
               "“Preview PDF” opens the original file"
+            ],
+            [
+              "Detail → Profile Overview (Project progress)",
+              "System Settings → Catalogs → Project management → open a project → progress bar at the top → Update progress",
+              "Records actual %, planned % (may be left empty), schedule status, summary and blockers. Each save is a new report and does not change the project status"
             ]
           ]
         }

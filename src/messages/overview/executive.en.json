@@ -168,10 +168,17 @@
   "pnlOverview": {
     "title": "P&L Overview",
     "revenue": "Revenue",
-    "cost": "Cost",
+    "innerRingTitle": "Inner ring · 100% Revenue",
+    "outerRingTitle": "Outer ring · Breakdown",
+    "cogs": "Total cost (COGS)",
     "grossProfit": "Gross profit",
+    "personnel": "Personnel",
+    "infra": "Infra & Devices",
+    "operations": "Operations",
+    "otherCost": "Other costs",
     "tax": "Tax",
-    "profitAfterTax": "Profit after tax"
+    "profitAfterTax": "Net profit",
+    "formulaTooltip": "COGS = all company expenses (Personnel + Infra & Devices + Operations + Other). Gross profit = Revenue − COGS = Tax + Net profit."
   },
   "revenueSources": {
     "saas": "SaaS products",

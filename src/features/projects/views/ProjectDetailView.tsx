@@ -194,7 +194,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </div>
           )}
 
-          <ProjectHealthStrip project={query.data!} />
+          <ProjectHealthStrip project={query.data!} canUpdate={canUpdate} />
 
           <Tabs
             value={activeTab}

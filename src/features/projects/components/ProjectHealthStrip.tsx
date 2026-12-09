@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { AlertTriangle } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { AlertTriangle, Gauge } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { StatusBadge } from "@/shared/components";
+import { AppButton, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatSignedBillionVnd } from "@/shared/utils/format.utils";
 import { LIFECYCLE_TONE } from "../configs/project.columns";
@@ -16,6 +16,7 @@ import {
 } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
 import { ProjectHealthBar } from "./ProjectHealthBar";
+import { ProjectProgressDrawer } from "./ProjectProgressDrawer";
 
 const Fact = ({
   label,
@@ -43,8 +44,17 @@ const SCHEDULE_TEXT: Record<ProjectScheduleState["kind"], string> = {
   overdue: "text-destructive",
 };
 
-export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
+export const ProjectHealthStrip = ({
+  project,
+  canUpdate = false,
+}: {
+  project: ProjectDetail;
+  /** Có quyền `Project.Update` thì hiện nút Cập nhật tiến độ. */
+  canUpdate?: boolean;
+}) => {
   const t = useTranslations("projects.health");
+  const tProgress = useTranslations("projects.progressHistory");
+  const [isProgressOpen, setProgressOpen] = useState(false);
   const tStatus = useTranslations("projects.status");
   const figures = readProjectFigures(project);
   const schedule = getProjectScheduleState(project);
@@ -73,8 +83,19 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
     <section className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-          <span className="text-foreground font-semibold tabular-nums">
+          <span className="text-foreground inline-flex items-center gap-2 font-semibold tabular-nums">
             {t("progress", { value: formatNumber(project.progressPercent) })}
+            {canUpdate && (
+              <AppButton
+                type="button"
+                size="sm"
+                variant="outline"
+                leftIcon={<Gauge className="size-3.5" />}
+                onClick={() => setProgressOpen(true)}
+              >
+                {tProgress("updateButton")}
+              </AppButton>
+            )}
           </span>
           <span
             className={cn(
@@ -133,6 +154,13 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
             })}
           </div>
         </dl>
+      )}
+      {canUpdate && (
+        <ProjectProgressDrawer
+          open={isProgressOpen}
+          onOpenChange={setProgressOpen}
+          project={project}
+        />
       )}
     </section>
   );
