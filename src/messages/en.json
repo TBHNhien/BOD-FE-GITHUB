@@ -3565,7 +3565,83 @@
     "aiTitle": "AI Interaction — BOD Sales",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
     "developingTitle": "Under Development",
-    "developingDescription": "This screen is currently under development and will be available soon."
+    "developingDescription": "This screen is currently under development and will be available soon.",
+    "ai": {
+      "mockBadge": "Mock workflow preview",
+      "newChat": "New conversation",
+      "newThreadTitle": "New conversation",
+      "newThreadTag": "New lookup",
+      "justNow": "Just now",
+      "historyTitle": "Recent lookups",
+      "knowledgeSources": "Connected libraries",
+      "assistantName": "BOD Sales Assistant (Jane)",
+      "assistantRoleHint": "Search project documents, case studies, pricing sheets, and draft client proposals",
+      "scopeActive": "Scope: {scope}",
+      "welcomeTitle": "Which client opportunity or pitch are you preparing?",
+      "welcomeShort": "Ask about any project, quote, or credential — get ready-to-share documents instantly.",
+      "welcomeDescription": "Ask about a project, client industry, or commercial quote — the assistant summarizes key talking points with verified source documents on the right.",
+      "scopeLabel": "Search scope",
+      "scopeBarTooltip": "Filter document group for your next message.",
+      "scopes": {
+        "ALL": "All documents",
+        "PROJECT": "Delivery projects",
+        "SAAS": "SaaS products",
+        "QUOTATION": "Pricing & quotes",
+        "CASE_STUDY": "Credentials & cases"
+      },
+      "scopeTooltips": {
+        "ALL": "Search the entire BOD Sales library",
+        "PROJECT": "Case studies, SoW contracts, acceptance records",
+        "SAAS": "SaaS solution decks & subscription pricing",
+        "QUOTATION": "Price sheets, discounts & combo bundles",
+        "CASE_STUDY": "Case studies, capability profiles & bidding records"
+      },
+      "scopePlaceholders": {
+        "ALL": "e.g. Find CRM project documents, retail case studies, and Pro tier pricing...",
+        "PROJECT": "Search Delivery projects: e.g. CRM SoW template, 65-store case study, provincial acceptance...",
+        "SAAS": "Search SaaS products: e.g. MebiCRM deck, MebiHRM & Call Center capabilities...",
+        "QUOTATION": "Search Pricing & quotes: e.g. MebiCRM Pro tier pricing, HRM + CRM combo discount...",
+        "CASE_STUDY": "Search Credentials & cases: e.g. 2026 DX capability profile, retail case study, acceptance docs..."
+      },
+      "docTypes": {
+        "PRODUCT_DECK": "Solution deck",
+        "CASE_STUDY": "Case study",
+        "QUOTATION": "Pricing sheet",
+        "CONTRACT": "Contract & SoW",
+        "PROPOSAL": "Capability profile",
+        "ACCEPTANCE": "Acceptance record"
+      },
+      "matchScore": "{score}% match",
+      "previewDoc": "Quick preview",
+      "askAboutDoc": "Ask about this file",
+      "askAboutTemplate": "Summarize the key client talking points from \"{title}\" ({code}).",
+      "copy": "Copy",
+      "copiedAnswer": "Copied response to clipboard.",
+      "copiedSummary": "Copied document summary.",
+      "copyFailed": "Could not copy to clipboard.",
+      "downloadMockNotice": "Mock preview — once BE connects document storage, this will download {file}.",
+      "citedLabel": "Cited sources",
+      "thinking": "Searching BOD Sales document library...",
+      "inputPlaceholder": "e.g. Find CRM project documents, retail case studies, and Pro tier pricing...",
+      "send": "Send",
+      "composerHint": "Press Enter to send, Shift + Enter for a new line. Try asking about CRM, MebiHRM, Digital Transformation, or drafting an email.",
+      "sourcesTitle": "Related documents",
+      "sourcesCount": "{count} files",
+      "allDocTypes": "All",
+      "noSourcesTitle": "No cited documents yet",
+      "noSourcesDescription": "Ask about a project, product, or service package to surface matching source documents here.",
+      "sheet": {
+        "linkedEntity": "Project / Product",
+        "owner": "Owner team",
+        "updatedAt": "Last updated",
+        "fileName": "Source file",
+        "summaryTitle": "Document summary",
+        "matchedExcerpt": "Matched excerpt",
+        "highlightsTitle": "Sales highlights",
+        "downloadFile": "Download original",
+        "copySummary": "Copy summary"
+      }
+    }
   },
   "userGuide": {
     "sections": [

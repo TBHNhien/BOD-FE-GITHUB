@@ -234,9 +234,25 @@ const SubscriptionRowEditor = ({
   }, [record, selectedCategory, selectedCategoryId]);
 
   const productRequired = categoryMode === "custom" || categoryMode === "generic";
-  const productLocked = categoryMode === "combo" || categoryMode === "single";
-  const comboProducts =
-    selectedCategory?.products ?? (record?.isCombo ? (record.products ?? []) : []);
+  const linkedCategoryProducts = (() => {
+    if (selectedCategory?.products && selectedCategory.products.length > 0) {
+      return selectedCategory.products;
+    }
+    if (record?.products && record.products.length > 0) {
+      return record.products;
+    }
+    if (categoryMode === "single" && record?.productId != null) {
+      return [
+        {
+          productId: record.productId,
+          productCode: "",
+          productName: record.productName ?? `#${record.productId}`,
+          revenueSharePercent: 100,
+        },
+      ];
+    }
+    return [];
+  })();
 
   useEffect(() => {
     if (categoryMode === "combo") {
@@ -391,19 +407,22 @@ const SubscriptionRowEditor = ({
                 options={categoryOptions}
               />
             )}
-            {categoryMode === "combo" ? (
-              <div className="space-y-1.5 sm:col-span-2">
+            {categoryMode === "combo" || categoryMode === "single" ? (
+              <div className="space-y-1.5">
                 <p className="text-foreground text-sm font-medium">{t("saas.fields.product")}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  <StatusBadge tone="info">{t("saas.comboBadge")}</StatusBadge>
-                  {comboProducts.map((product) => (
-                    <StatusBadge key={product.productId} tone="neutral">
-                      {product.productName}
-                      {product.revenueSharePercent != null
-                        ? ` · ${product.revenueSharePercent}%`
-                        : ""}
-                    </StatusBadge>
-                  ))}
+                <div className="flex min-h-9 flex-wrap items-center gap-1.5">
+                  {categoryMode === "combo" && (
+                    <StatusBadge tone="info">{t("saas.comboBadge")}</StatusBadge>
+                  )}
+                  {linkedCategoryProducts.map((product) => {
+                    const share = categoryMode === "single" ? 100 : product.revenueSharePercent;
+                    return (
+                      <StatusBadge key={product.productId} tone="neutral">
+                        {product.productName}
+                        {share != null ? ` · ${share}%` : ""}
+                      </StatusBadge>
+                    );
+                  })}
                 </div>
               </div>
             ) : (
@@ -411,7 +430,6 @@ const SubscriptionRowEditor = ({
                 name="productId"
                 label={t("saas.fields.product")}
                 required={productRequired}
-                disabled={productLocked && categoryMode === "single"}
                 options={productOptions}
                 hasMore={productsHasMore}
                 isLoadingMore={productsLoadingMore}
