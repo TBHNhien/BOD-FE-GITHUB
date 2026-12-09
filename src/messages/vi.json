@@ -683,6 +683,8 @@
       "noCustomer": "Chưa chọn khách hàng",
       "customerLocked": "Không đổi khách hàng sau khi đã có hợp đồng hoặc bản chụp tài chính.",
       "noIndustries": "Chưa có danh mục lĩnh vực.",
+      "noIndustry": "Chưa chọn lĩnh vực",
+      "multiIndustryWarning": "Dự án đang gắn nhiều lĩnh vực ({names}). Vui lòng chọn lại một lĩnh vực trước khi lưu.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
       "statusChangeReasonPlaceholder": "VD: Mở lại để bổ sung giai đoạn và ghi tài chính tháng thiếu.",

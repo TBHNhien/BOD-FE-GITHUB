@@ -71,6 +71,8 @@ export const toProjectResourcesForm = (resources: ProjectDetail["resources"]): P
   return next;
 };
 
+export const LEGACY_MULTI_INDUSTRY = "__multi__";
+
 export const projectSchema = z
   .object({
     code: z
@@ -86,7 +88,12 @@ export const projectSchema = z
     description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
     customerPartnerId: z.string(),
     managerUserId: z.string(),
-    industryIds: z.array(z.number().int().positive()),
+    industryId: z
+      .string()
+      .refine(
+        (value) => value !== LEGACY_MULTI_INDUSTRY,
+        "Mỗi dự án chỉ được gắn tối đa một lĩnh vực.",
+      ),
     salesUserIds: z.array(z.number().int().positive()),
     resources: z.object({
       dev: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
@@ -152,7 +159,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   description: "",
   customerPartnerId: "none",
   managerUserId: "none",
-  industryIds: [],
+  industryId: "none",
   salesUserIds: [],
   resources: { ...EMPTY_PROJECT_RESOURCES },
   architectureType: "modular_monolith",
@@ -178,7 +185,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   Description: "description",
   CustomerPartnerId: "customerPartnerId",
   ManagerUserId: "managerUserId",
-  IndustryIds: "industryIds",
+  IndustryIds: "industryId",
   SalesUserIds: "salesUserIds",
   Resources: "resources",
   ArchitectureType: "architectureType",
@@ -223,7 +230,16 @@ const profileFieldsOf = (values: ProjectFormValues, options: ProjectWriteOptions
   name: values.name,
   description: emptyToNull(values.description),
   managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
-  ...(options.includeIndustries === false ? {} : { industryIds: values.industryIds }),
+  ...(options.includeIndustries === false
+    ? {}
+    : {
+        industryIds:
+          values.industryId === "none" ||
+          values.industryId === LEGACY_MULTI_INDUSTRY ||
+          !values.industryId
+            ? []
+            : [Number(values.industryId)],
+      }),
   architectureType: values.architectureType.trim(),
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
@@ -240,7 +256,12 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   description: record.description ?? "",
   customerPartnerId: record.customerPartnerId ? String(record.customerPartnerId) : "none",
   managerUserId: record.managerUserId ? String(record.managerUserId) : "none",
-  industryIds: record.industries.map((industry) => industry.id),
+  industryId:
+    record.industries.length === 0
+      ? "none"
+      : record.industries.length === 1
+        ? String(record.industries[0].id)
+        : LEGACY_MULTI_INDUSTRY,
   architectureType: record.architectureType || PROJECT_FORM_DEFAULTS.architectureType,
   technologyStack: record.technologyStack ?? "",
   objective: record.objective ?? "",

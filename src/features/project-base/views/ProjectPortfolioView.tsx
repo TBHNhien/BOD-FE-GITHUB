@@ -383,47 +383,18 @@ export const ProjectPortfolioView = () => {
               )}
 
               {!isDx && (
-                <SectionCard
-                  className="h-full"
+                <LegendDonutCard
                   title={t("portfolio.sectorCard.title")}
                   titleIcon={ChartPie}
-                >
-                  {data!.industryBreakdown.length === 0 ? (
-                    <p className="text-muted-foreground text-xs">
-                      {t("portfolio.sectorCard.empty")}
-                    </p>
-                  ) : (
-                    <ul className="space-y-3" aria-label={t("portfolio.sectorCard.aria")}>
-                      {data!.industryBreakdown.map((item) => {
-                        const maxCount = Math.max(
-                          1,
-                          ...data!.industryBreakdown.map((row) => row.projectCount),
-                        );
-                        return (
-                          <li
-                            key={`${item.industryId ?? "none"}-${item.code}`}
-                            className="space-y-1.5"
-                          >
-                            <div className="flex items-baseline justify-between gap-3">
-                              <span className="text-foreground min-w-0 text-sm leading-snug font-semibold wrap-break-word">
-                                {item.name}
-                              </span>
-                              <span className="text-foreground shrink-0 text-sm font-bold tabular-nums">
-                                {item.projectCount} ({formatDecimal(item.percentage)}%)
-                              </span>
-                            </div>
-                            <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
-                              <div
-                                className="bg-chart-1 h-full rounded-full"
-                                style={{ width: `${(item.projectCount / maxCount) * 100}%` }}
-                              />
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </SectionCard>
+                  ariaLabel={t("portfolio.sectorCard.aria")}
+                  rows={data!.industryBreakdown.map((item) => ({
+                    label: item.name,
+                    value: item.projectCount,
+                    ...(item.industryId === null ? { color: "var(--muted-foreground)" } : {}),
+                    text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
+                  }))}
+                  center={totalCenter}
+                />
               )}
 
               <LegendDonutCard
