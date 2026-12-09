@@ -35,7 +35,7 @@ export const saasCategorySchema = z
     isActive: z.boolean(),
     productIds: z.array(z.number()),
     /** Key = productId dạng string; trống = chia đều. */
-    shareByProductId: z.record(z.string(), z.string()),
+    shareByProductId: z.record(z.string(), z.string().optional()),
   })
   .superRefine((values, ctx) => {
     if (values.productIds.length < 2) return;

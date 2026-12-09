@@ -12,6 +12,7 @@ export const PB_PALETTE = [
 ] as const;
 
 export interface LegendRow {
+  key?: string;
   label: string;
   value: number;
   /** Chuỗi hiển thị bên phải chú giải (đã format). */
@@ -67,7 +68,7 @@ export const LegendDonutCard = ({
             items={colored
               .filter((row) => !row.hideInLegend)
               .map((row) => ({
-                key: row.label,
+                key: row.key ?? row.label,
                 label: row.label,
                 color: row.legendOnly ? undefined : row.color,
                 value: row.text,

@@ -229,9 +229,7 @@ const SaasCategoryFormBody = ({
                 key={productId}
                 name={`shareByProductId.${productId}`}
                 label={productNameById.get(productId) ?? `#${productId}`}
-                type="number"
-                min={0}
-                max={100}
+                inputMode="decimal"
                 placeholder={t("placeholders.revenueShare")}
               />
             ))}
