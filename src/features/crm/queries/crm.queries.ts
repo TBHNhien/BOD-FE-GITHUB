@@ -31,7 +31,7 @@ export const crmKeys = {
   customerPortfolio: (params: CrmCustomerPortfolioParams) =>
     [...crmKeys.customersRoot(), "portfolio", params] as const,
   customer360: (id: string | number) => [...crmKeys.customersRoot(), "360", String(id)] as const,
-  lookups: (kind: "industries" | "owners" | "partners" | "projects") =>
+  lookups: (kind: "industries" | "owners" | "partners" | "activeCustomers" | "projects") =>
     [...crmKeys.all, "lookups", kind] as const,
 };
 
@@ -116,6 +116,8 @@ export const useCrmLookups = (opts?: {
   industries?: boolean;
   owners?: boolean;
   partners?: boolean;
+  /** Chỉ tải khách hàng chính thức (`GET /api/partners/all?isCustomer=true&status=ACTIVE`). */
+  activeCustomers?: boolean;
   projects?: boolean;
   /** Chỉ tải dự án chưa gắn Opportunity (`hasOpportunity=false`), dùng cho modal Chốt Thắng. */
   unlinkedProjects?: boolean;
@@ -143,6 +145,14 @@ export const useCrmLookups = (opts?: {
     staleTime: 5 * 60_000,
   });
 
+  const activeCustomersQuery = useQuery({
+    queryKey: crmKeys.lookups("activeCustomers"),
+    queryFn: ({ signal }) =>
+      crmService.getPartnerOptions({ signal, isCustomer: true, status: "ACTIVE" }),
+    enabled: Boolean(opts?.activeCustomers) && can("Partner.ReadAll"),
+    staleTime: 60_000,
+  });
+
   const projectsQuery = useQuery({
     queryKey: opts?.unlinkedProjects
       ? [...crmKeys.lookups("projects"), "unlinked"]
@@ -160,6 +170,7 @@ export const useCrmLookups = (opts?: {
     industries: industriesQuery.data ?? [],
     owners: ownersQuery.data ?? [],
     partners: partnersQuery.data ?? [],
+    activeCustomers: activeCustomersQuery.data ?? [],
     projects: projectsQuery.data ?? [],
   };
 };

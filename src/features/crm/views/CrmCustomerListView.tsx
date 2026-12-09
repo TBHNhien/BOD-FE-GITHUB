@@ -295,7 +295,9 @@ export const CrmCustomerListView = () => {
                         </button>
                         <div className="flex shrink-0 flex-col items-end gap-2">
                           <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
-                            {customer.status === "ACTIVE" || customer.status === "INACTIVE"
+                            {customer.status === "ACTIVE" ||
+                            customer.status === "DRAFT" ||
+                            customer.status === "INACTIVE"
                               ? t(`customers.statusOptions.${customer.status}`)
                               : customer.status}
                           </StatusBadge>
@@ -404,6 +406,7 @@ export const CrmCustomerListView = () => {
             allLabel={t("common.all")}
             options={[
               { value: "ACTIVE", label: t("customers.statusOptions.ACTIVE") },
+              { value: "DRAFT", label: t("customers.statusOptions.DRAFT") },
               { value: "INACTIVE", label: t("customers.statusOptions.INACTIVE") },
             ]}
           />

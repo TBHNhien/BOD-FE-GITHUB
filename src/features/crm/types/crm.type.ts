@@ -7,6 +7,8 @@ export type CrmLeadPriority = "HIGH" | "MEDIUM" | "LOW";
 
 export type CrmLeadStatus = "NEW" | "CONTACTED" | "QUALIFIED" | "CONVERTED" | "DISQUALIFIED";
 
+export type CrmLeadNeedType = "PROJECT" | "SAAS" | "DIGITAL_TRANSFORMATION" | "OTHER";
+
 export type CrmOpportunityType = "NEW_BUSINESS" | "CROSS_SELL" | "UPSELL";
 
 export type CrmOpenPipelineStage = "DISCOVERY" | "EVALUATION" | "PROPOSAL" | "NEGOTIATION";
@@ -69,6 +71,7 @@ export interface CrmLeadListItem {
   phone: string | null;
   source: CrmLeadSource;
   needDescription: string | null;
+  needDescriptionLabel?: string | null;
   industryId: number | null;
   industryName: string | null;
   priority: CrmLeadPriority;
@@ -78,6 +81,7 @@ export interface CrmLeadListItem {
   partnerId: number | null;
   partnerCode: string | null;
   partnerName: string | null;
+  partnerStatus?: string | null;
   notes: string | null;
   createdAt: string;
   updatedAt: string;
@@ -92,6 +96,7 @@ export interface CrmLeadListParams {
   priority?: CrmLeadPriority;
   status?: CrmLeadStatus;
   source?: CrmLeadSource;
+  needDescription?: CrmLeadNeedType;
   industryId?: number;
   ownerUserId?: number;
   partnerId?: number;
@@ -102,15 +107,17 @@ export interface CrmLeadListParams {
 }
 
 export interface CrmLeadCreatePayload {
-  /** Bắt buộc — Customer CRM (`isCustomer = true`). */
-  partnerId: number;
-  /** Tuỳ chọn — để trống thì BE kế thừa từ Customer. */
+  /** Tuỳ chọn — `null` sẽ tự tạo Customer `DRAFT`; có giá trị thì gắn vào Customer hiện có. */
+  partnerId?: number | null;
+  /** Bắt buộc khi `partnerId = null` (trừ trường hợp CĐS đã chọn `provinceId`). */
   companyName?: string | null;
+  /** Tuỳ chọn — chỉ dùng khi tạo mới mảng `DIGITAL_TRANSFORMATION` với `partnerId = null`. */
+  provinceId?: number | null;
   contactName?: string | null;
   email?: string | null;
   phone?: string | null;
   source: CrmLeadSource;
-  needDescription?: string | null;
+  needDescription?: CrmLeadNeedType | null;
   industryId?: number | null;
   priority: CrmLeadPriority;
   ownerUserId?: number | null;
@@ -118,7 +125,20 @@ export interface CrmLeadCreatePayload {
   allowDuplicate?: boolean;
 }
 
-export interface CrmLeadUpdatePayload extends Omit<CrmLeadCreatePayload, "allowDuplicate"> {
+export interface CrmLeadCreatedResult {
+  id: number;
+  code: string;
+  partnerId: number | null;
+  partnerCode: string | null;
+  partnerName: string | null;
+  partnerStatus: string | null;
+  partnerCreated: boolean;
+}
+
+export interface CrmLeadUpdatePayload extends Omit<
+  CrmLeadCreatePayload,
+  "allowDuplicate" | "provinceId"
+> {
   status: Exclude<CrmLeadStatus, "CONVERTED">;
 }
 
@@ -134,10 +154,18 @@ export interface CrmLeadConvertPayload {
 }
 
 export interface CrmLeadConvertResult {
+  leadId?: number;
+  leadCode?: string;
   opportunityId: number;
   opportunityCode: string;
+  opportunityName?: string;
   stage: CrmPipelineStage;
   workflowStep: CrmWorkflowStep;
+  partnerId?: number | null;
+  partnerCode?: string | null;
+  partnerName?: string | null;
+  partnerStatus?: string | null;
+  partnerActivated?: boolean;
 }
 
 /** Payload chuyển thẳng Lead → Customer (mọi field optional — `{}` = 1-click). */

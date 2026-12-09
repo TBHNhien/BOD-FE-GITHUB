@@ -24,11 +24,14 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import {
+  CRM_LEAD_NEED_TYPES,
   CRM_LEAD_PRIORITIES,
   CRM_LEAD_SOURCES,
   CRM_LEAD_STATUSES,
   CRM_LEAD_STATUS_TONE,
   CRM_PRIORITY_TONE,
+  normalizeLeadNeedType,
+  resolveCustomerStatusTone,
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
@@ -39,6 +42,7 @@ const LIST_PARSERS = {
   priority: parseAsStringLiteral(["", ...CRM_LEAD_PRIORITIES] as const).withDefault(""),
   status: parseAsStringLiteral(["", ...CRM_LEAD_STATUSES] as const).withDefault(""),
   source: parseAsStringLiteral(["", ...CRM_LEAD_SOURCES] as const).withDefault(""),
+  needDescription: parseAsStringLiteral(["", ...CRM_LEAD_NEED_TYPES] as const).withDefault(""),
   industryId: parseAsInteger,
   ownerUserId: parseAsInteger,
   page: parseAsInteger.withDefault(1),
@@ -64,6 +68,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
     priority: params.priority,
     status: params.status,
     source: params.source,
+    needDescription: params.needDescription,
     industryId: params.industryId ? String(params.industryId) : "",
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
   });
@@ -81,6 +86,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
       priority: params.priority || undefined,
       status: params.status || undefined,
       source: params.source || undefined,
+      needDescription: params.needDescription || undefined,
       industryId: params.industryId ?? undefined,
       ownerUserId: params.ownerUserId ?? undefined,
       page: params.page,
@@ -102,6 +108,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
     (params.priority ? 1 : 0) +
     (params.status ? 1 : 0) +
     (params.source ? 1 : 0) +
+    (params.needDescription ? 1 : 0) +
     (params.industryId ? 1 : 0) +
     (params.ownerUserId ? 1 : 0);
 
@@ -110,6 +117,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
       priority: params.priority,
       status: params.status,
       source: params.source,
+      needDescription: params.needDescription,
       industryId: params.industryId ? String(params.industryId) : "",
       ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
     });
@@ -121,6 +129,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
       priority: draft.priority || null,
       status: draft.status || null,
       source: draft.source || null,
+      needDescription: draft.needDescription || null,
       industryId: draft.industryId ? Number(draft.industryId) : null,
       ownerUserId: draft.ownerUserId ? Number(draft.ownerUserId) : null,
       page: 1,
@@ -129,11 +138,19 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
   };
 
   const resetFilter = () => {
-    setDraft({ priority: "", status: "", source: "", industryId: "", ownerUserId: "" });
+    setDraft({
+      priority: "",
+      status: "",
+      source: "",
+      needDescription: "",
+      industryId: "",
+      ownerUserId: "",
+    });
     void setParams({
       priority: null,
       status: null,
       source: null,
+      needDescription: null,
       industryId: null,
       ownerUserId: null,
       page: 1,
@@ -203,20 +220,36 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
                 className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="text-muted-foreground font-mono text-xs font-medium">
-                      {lead.code}
-                    </p>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-muted-foreground font-mono text-xs font-medium">
+                        {lead.code}
+                      </p>
+                      {Boolean(lead.partnerStatus) && (
+                        <StatusBadge tone={resolveCustomerStatusTone(lead.partnerStatus!)}>
+                          {lead.partnerStatus === "ACTIVE" ||
+                          lead.partnerStatus === "DRAFT" ||
+                          lead.partnerStatus === "INACTIVE"
+                            ? t(`customers.statusOptions.${lead.partnerStatus}`)
+                            : lead.partnerStatus}
+                        </StatusBadge>
+                      )}
+                    </div>
                     <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
                       {lead.companyName}
                     </h3>
-                    {Boolean(lead.needDescription) && (
-                      <TruncatedText
-                        text={lead.needDescription!}
-                        lines={2}
-                        className="text-muted-foreground text-xs leading-relaxed"
-                      />
-                    )}
+                    {(() => {
+                      const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+                      const needLabel =
+                        lead.needDescriptionLabel ||
+                        (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
+                      return needLabel ? (
+                        <p className="text-muted-foreground text-xs">
+                          {t("leads.fields.needDescription")}:{" "}
+                          <span className="text-foreground font-medium">{needLabel}</span>
+                        </p>
+                      ) : null;
+                    })()}
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1.5">
                     <StatusBadge tone={CRM_LEAD_STATUS_TONE[lead.status]}>
@@ -275,12 +308,32 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
         onOpenChange={setFilterOpen}
         title={t("leads.filterTitle")}
         hasActiveDraft={Boolean(
-          draft.status || draft.source || draft.priority || draft.ownerUserId || draft.industryId,
+          draft.status ||
+          draft.source ||
+          draft.priority ||
+          draft.needDescription ||
+          draft.ownerUserId ||
+          draft.industryId,
         )}
         onApply={applyFilter}
         onClear={resetFilter}
       >
         <div className="space-y-5">
+          <FilterSelect
+            label={t("leads.fields.needDescription")}
+            value={draft.needDescription}
+            onChange={(val) =>
+              setDraft((prev) => ({
+                ...prev,
+                needDescription: val as typeof prev.needDescription,
+              }))
+            }
+            allLabel={t("common.all")}
+            options={CRM_LEAD_NEED_TYPES.map((value) => ({
+              value,
+              label: t(`enums.leadNeed.${value}`),
+            }))}
+          />
           <FilterSelect
             label={t("leads.fields.status")}
             value={draft.status}

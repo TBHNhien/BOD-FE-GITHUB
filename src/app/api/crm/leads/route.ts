@@ -14,6 +14,7 @@ const ALLOWED_PARAMS = [
   "priority",
   "status",
   "source",
+  "needDescription",
   "industryId",
   "ownerUserId",
   "partnerId",

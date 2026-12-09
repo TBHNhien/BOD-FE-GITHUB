@@ -16,10 +16,11 @@ import {
   MoneyField,
   SelectField,
   TextareaField,
+  toast,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
+import { CRM_OPPORTUNITY_TYPES, normalizeLeadNeedType } from "../constants/crm.constants";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmLeadConvertResult, CrmLeadDetail, CrmLeadListItem } from "../types/crm.type";
@@ -64,7 +65,10 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { owners, partners } = useCrmLookups({ owners: open, partners: open });
+  const { owners, activeCustomers } = useCrmLookups({
+    owners: open,
+    activeCustomers: open,
+  });
 
   const form = useForm<ConvertValues>({
     resolver: zodResolver(convertSchema),
@@ -82,19 +86,20 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
 
   useEffect(() => {
     if (!open || !lead) return;
+    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+    const needLabel =
+      lead.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
     form.reset({
-      opportunityName: lead.needDescription
-        ? `${lead.companyName} - ${lead.needDescription}`
-        : lead.companyName,
+      opportunityName: needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName,
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
       probability: 20,
       expectedCloseDate: "",
-      partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
+      partnerId: NONE_VALUE,
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
       notes: lead.notes ?? "",
     });
-  }, [form, lead, open]);
+  }, [form, lead, open, t]);
 
   const { submitForm, isPending } = useFormAction<ConvertValues, CrmLeadConvertResult>({
     form,
@@ -118,10 +123,13 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
         notes: values.notes?.trim() || null,
       });
     },
-    successMessage: t("leads.convertSuccess"),
     onSuccess: (data) => {
+      toast.success(
+        data?.partnerActivated ? t("leads.convertSuccessActivated") : t("leads.convertSuccess"),
+      );
       void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
+      void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
       onOpenChange(false);
@@ -187,18 +195,25 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
               label={t("opportunities.fields.expectedCloseDate")}
             />
           </div>
-          {partners.length > 0 && (
-            <SelectField
-              name="partnerId"
-              label={t("leads.fields.partner")}
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...partners.map((item) => ({
-                  value: String(item.id),
-                  label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
-                })),
-              ]}
-            />
+          {activeCustomers.length > 0 && (
+            <div className="space-y-1.5">
+              <SelectField
+                name="partnerId"
+                label={t("leads.fields.partner")}
+                options={[
+                  { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
+                  ...activeCustomers.map((item) => ({
+                    value: String(item.id),
+                    label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                  })),
+                ]}
+              />
+              {Boolean(lead?.partnerName) && (
+                <p className="text-muted-foreground text-xs">
+                  {t("leads.hints.convertKeepPartner", { name: lead!.partnerName! })}
+                </p>
+              )}
+            </div>
           )}
           {owners.length > 0 && (
             <SelectField

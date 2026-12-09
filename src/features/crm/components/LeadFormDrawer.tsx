@@ -3,16 +3,18 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Sparkles, UserPlus } from "lucide-react";
+import { Building2, Sparkles, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   FormDrawer,
   InputField,
   SelectField,
+  StatusBadge,
   TextareaField,
   toast,
   useConfirm,
@@ -20,19 +22,27 @@ import {
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
   CRM_EDITABLE_LEAD_STATUSES,
+  CRM_LEAD_NEED_TYPES,
   CRM_LEAD_PRIORITIES,
   CRM_LEAD_SOURCES,
+  normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { buildRandomLeadForm } from "../crm.autofill";
-import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
+import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
-import type { CrmLeadDetail, CrmLeadListItem } from "../types/crm.type";
+import type {
+  CrmLeadCreatedResult,
+  CrmLeadDetail,
+  CrmLeadListItem,
+  CrmLeadNeedType,
+} from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
 
 const leadFormSchema = z
   .object({
     partnerId: z.string(),
+    provinceId: z.string(),
     companyName: z.string().trim().optional(),
     contactName: z.string().trim().optional(),
     email: z
@@ -45,15 +55,21 @@ const leadFormSchema = z
     status: z.enum(["NEW", "CONTACTED", "QUALIFIED", "DISQUALIFIED"]),
     industryId: z.string(),
     ownerUserId: z.string(),
-    needDescription: z.string().trim().optional(),
+    needDescription: z.string(),
     notes: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
-    if (!values.partnerId || values.partnerId === NONE_VALUE) {
+    const isNewCustomer = !values.partnerId || values.partnerId === NONE_VALUE;
+    const isDigitalTransformationWithProvince =
+      values.needDescription === "DIGITAL_TRANSFORMATION" &&
+      Boolean(values.provinceId) &&
+      values.provinceId !== NONE_VALUE;
+
+    if (isNewCustomer && !isDigitalTransformationWithProvince && !values.companyName?.trim()) {
       ctx.addIssue({
         code: "custom",
-        path: ["partnerId"],
-        message: "Vui lòng chọn khách hàng CRM.",
+        path: ["companyName"],
+        message: "Vui lòng nhập tên công ty cho khách hàng mới.",
       });
     }
   });
@@ -64,6 +80,11 @@ const toOptionalNumber = (value: string): number | null => {
   if (!value || value === NONE_VALUE) return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+};
+
+const toOptionalNeedType = (value: string): CrmLeadNeedType | null => {
+  if (!value || value === NONE_VALUE) return null;
+  return normalizeLeadNeedType(value);
 };
 
 interface LeadFormDrawerProps {
@@ -80,26 +101,19 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const { confirmDestructive } = useConfirm();
   const { can } = usePermissions();
   const isEdit = Boolean(lead);
-  const canReadCustomers = can("CrmCustomer.ReadAll");
+  const canReadPartners = can("Partner.ReadAll");
 
-  const { industries, owners } = useCrmLookups({
+  const { industries, owners, activeCustomers } = useCrmLookups({
     industries: open,
     owners: open,
-  });
-  const customersQuery = useQuery({
-    ...crmQueries.customerPortfolio({
-      isCustomer: true,
-      page: 1,
-      pageSize: 100,
-      status: "ACTIVE",
-    }),
-    enabled: open && canReadCustomers,
+    activeCustomers: open,
   });
 
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(leadFormSchema),
     defaultValues: {
       partnerId: NONE_VALUE,
+      provinceId: NONE_VALUE,
       companyName: "",
       contactName: "",
       email: "",
@@ -109,21 +123,34 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       status: "NEW",
       industryId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
-      needDescription: "",
+      needDescription: NONE_VALUE,
       notes: "",
     },
   });
 
   const selectedPartnerId = useWatch({ control: form.control, name: "partnerId" });
-  const customers = customersQuery.data?.customers.items ?? [];
-  const selectedCustomer = customers.find((item) => String(item.id) === selectedPartnerId);
+  const selectedNeed = useWatch({ control: form.control, name: "needDescription" });
+  const selectedProvinceId = useWatch({ control: form.control, name: "provinceId" });
+
+  const isNewCustomer = !selectedPartnerId || selectedPartnerId === NONE_VALUE;
+  const showProvincePicker = !isEdit && isNewCustomer && selectedNeed === "DIGITAL_TRANSFORMATION";
+  const hasProvinceSelected = showProvincePicker && selectedProvinceId !== NONE_VALUE;
+  const selectedCustomer = activeCustomers.find((item) => String(item.id) === selectedPartnerId);
+
+  const provincesQuery = useQuery({
+    ...dxRevenueQueries.provinces(),
+    enabled: open && showProvincePicker,
+  });
+  const provinces = provincesQuery.data ?? [];
 
   useEffect(() => {
     if (!open) return;
     if (lead) {
       const editableStatus = lead.status === "CONVERTED" ? "QUALIFIED" : lead.status;
+      const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
       form.reset({
         partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
+        provinceId: NONE_VALUE,
         companyName: lead.companyName ?? "",
         contactName: lead.contactName ?? "",
         email: lead.email ?? "",
@@ -133,13 +160,14 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         status: editableStatus,
         industryId: lead.industryId ? String(lead.industryId) : NONE_VALUE,
         ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
-        needDescription: lead.needDescription ?? "",
+        needDescription: normalizedNeed ?? NONE_VALUE,
         notes: lead.notes ?? "",
       });
       return;
     }
     form.reset({
       partnerId: NONE_VALUE,
+      provinceId: NONE_VALUE,
       companyName: "",
       contactName: "",
       email: "",
@@ -149,19 +177,23 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       status: "NEW",
       industryId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
-      needDescription: "",
+      needDescription: NONE_VALUE,
       notes: "",
     });
   }, [form, lead, open]);
 
-  const buildPayload = (values: LeadFormValues, allowDuplicate = false) => {
+  const buildCreatePayload = (values: LeadFormValues, allowDuplicate = false) => {
     const partnerId = toOptionalNumber(values.partnerId);
-    if (partnerId == null) {
-      throw new Error("partnerId required");
-    }
+    const needDescription = toOptionalNeedType(values.needDescription);
+    const provinceId =
+      partnerId == null && needDescription === "DIGITAL_TRANSFORMATION"
+        ? toOptionalNumber(values.provinceId)
+        : null;
+
     return {
       partnerId,
-      companyName: values.companyName?.trim() || null,
+      provinceId,
+      companyName: values.companyName?.trim() || "",
       contactName: values.contactName?.trim() || null,
       email: values.email.trim() || null,
       phone: values.phone?.trim() || null,
@@ -169,33 +201,54 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       priority: values.priority,
       industryId: toOptionalNumber(values.industryId),
       ownerUserId: toOptionalNumber(values.ownerUserId),
-      needDescription: values.needDescription?.trim() || null,
+      needDescription,
       notes: values.notes?.trim() || null,
       allowDuplicate,
     };
   };
 
+  const buildUpdatePayload = (values: LeadFormValues) => ({
+    partnerId: toOptionalNumber(values.partnerId),
+    companyName: values.companyName?.trim() || "",
+    contactName: values.contactName?.trim() || null,
+    email: values.email.trim() || null,
+    phone: values.phone?.trim() || null,
+    source: values.source,
+    priority: values.priority,
+    status: values.status,
+    industryId: toOptionalNumber(values.industryId),
+    ownerUserId: toOptionalNumber(values.ownerUserId),
+    needDescription: toOptionalNeedType(values.needDescription),
+    notes: values.notes?.trim() || null,
+  });
+
   const invalidateAfterSave = () => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
   };
 
-  const { submitForm, isPending } = useFormAction<LeadFormValues, CrmLeadDetail | null>({
+  const { submitForm, isPending } = useFormAction<
+    LeadFormValues,
+    CrmLeadCreatedResult | CrmLeadDetail | null
+  >({
     form,
     fieldMapping: {
       PartnerId: "partnerId",
       partnerId: "partnerId",
+      ProvinceId: "provinceId",
+      provinceId: "provinceId",
       CompanyName: "companyName",
+      companyName: "companyName",
+      NeedDescription: "needDescription",
+      needDescription: "needDescription",
     },
     action: async (values) => {
       if (isEdit && lead) {
-        return crmService.updateLead(lead.id, {
-          ...buildPayload(values),
-          status: values.status,
-        });
+        return crmService.updateLead(lead.id, buildUpdatePayload(values));
       }
-      const res = await crmService.createLead(buildPayload(values, false));
+      const res = await crmService.createLead(buildCreatePayload(values, false));
       if (!res.result && res.statusCode === 409) {
         confirmDestructive({
           title: t("leads.duplicateTitle"),
@@ -203,9 +256,13 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           confirmText: t("leads.duplicateConfirm"),
           cancelText: tCommon("cancel"),
           onConfirm: async () => {
-            const retry = await crmService.createLead(buildPayload(values, true));
+            const retry = await crmService.createLead(buildCreatePayload(values, true));
             if (retry.result) {
-              toast.success(t("leads.createSuccess"));
+              toast.success(
+                retry.data?.partnerCreated
+                  ? t("leads.createSuccessWithDraft")
+                  : t("leads.createSuccess"),
+              );
               invalidateAfterSave();
               onOpenChange(false);
               onSaved?.();
@@ -217,8 +274,15 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       }
       return res;
     },
-    successMessage: isEdit ? t("leads.updateSuccess") : t("leads.createSuccess"),
-    onSuccess: () => {
+    onSuccess: (data) => {
+      if (isEdit) {
+        toast.success(t("leads.updateSuccess"));
+      } else {
+        const created = data as CrmLeadCreatedResult | null;
+        toast.success(
+          created?.partnerCreated ? t("leads.createSuccessWithDraft") : t("leads.createSuccess"),
+        );
+      }
       invalidateAfterSave();
       onOpenChange(false);
       onSaved?.();
@@ -227,33 +291,40 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
   const handleAutofill = () => {
     const sample = buildRandomLeadForm();
-    const firstCustomer = customers[0];
-    form.setValue("partnerId", firstCustomer ? String(firstCustomer.id) : NONE_VALUE, {
-      shouldValidate: true,
-    });
-    form.setValue("companyName", "");
+    form.setValue("partnerId", NONE_VALUE, { shouldValidate: true });
+    form.setValue("provinceId", NONE_VALUE);
+    form.setValue("companyName", sample.companyName, { shouldValidate: true });
     form.setValue("contactName", sample.contactName);
     form.setValue("email", sample.email);
     form.setValue("phone", sample.phone);
     form.setValue("source", sample.source);
     form.setValue("priority", sample.priority);
-    form.setValue("needDescription", sample.needDescription);
+    form.setValue(
+      "needDescription",
+      sample.needDescription === "DIGITAL_TRANSFORMATION" ? "PROJECT" : sample.needDescription,
+    );
     form.setValue("notes", sample.notes);
   };
 
   const partnerOptions = (() => {
     const options = [
-      { value: NONE_VALUE, label: t("leads.placeholders.partner") },
-      ...customers.map((item) => ({
+      { value: NONE_VALUE, label: t("leads.placeholders.partnerNewDraft") },
+      ...activeCustomers.map((item) => ({
         value: String(item.id),
-        label: `${item.name} (${item.code})`,
+        label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
       })),
     ];
-    if (lead?.partnerId != null && !customers.some((item) => item.id === lead.partnerId)) {
+    if (lead?.partnerId != null && !activeCustomers.some((item) => item.id === lead.partnerId)) {
       const name = lead.partnerName ?? lead.companyName ?? String(lead.partnerId);
+      const statusSuffix =
+        lead.partnerStatus === "DRAFT"
+          ? t("customers.statusOptions.DRAFT")
+          : lead.partnerStatus === "INACTIVE"
+            ? t("customers.statusOptions.INACTIVE")
+            : lead.partnerStatus || "";
       options.splice(1, 0, {
         value: String(lead.partnerId),
-        label: t("leads.partnerRetired", { name }),
+        label: statusSuffix ? `${name} (${statusSuffix})` : name,
       });
     }
     return options;
@@ -292,99 +363,172 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             e.preventDefault();
             submitForm();
           }}
-          className="space-y-4"
+          className="space-y-5"
         >
-          {canReadCustomers ? (
-            <div className="space-y-1.5">
-              <SelectField
-                name="partnerId"
-                label={t("leads.fields.partner")}
-                required
-                options={partnerOptions}
+          {/* Vùng 1: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
+          <section className="border-primary/25 bg-brand-soft/20 space-y-4 rounded-2xl border p-4">
+            <header className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5">
+                <span className="bg-brand-soft text-primary mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg">
+                  <Building2 className="size-4" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-foreground text-sm font-bold">
+                    {t("leads.sections.customerInfo")}
+                  </h3>
+                  <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
+                    {isNewCustomer
+                      ? t("leads.sections.customerInfoNewDesc")
+                      : t("leads.sections.customerInfoExistingDesc")}
+                  </p>
+                </div>
+              </div>
+              <StatusBadge tone={isNewCustomer ? "warning" : "info"}>
+                {isNewCustomer
+                  ? t("leads.sections.customerDraftBadge")
+                  : t("leads.sections.customerLinkedBadge")}
+              </StatusBadge>
+            </header>
+
+            {canReadPartners && (
+              <div className="space-y-1.5">
+                <SelectField
+                  name="partnerId"
+                  label={t("leads.fields.partner")}
+                  options={partnerOptions}
+                />
+                {selectedCustomer ? (
+                  <p className="text-muted-foreground text-xs">
+                    {t("leads.hints.partnerSelected", { name: selectedCustomer.label })}
+                  </p>
+                ) : isEdit && lead?.partnerStatus === "DRAFT" ? (
+                  <p className="text-muted-foreground text-xs">
+                    {t("leads.hints.partnerDraftSync")}
+                  </p>
+                ) : null}
+              </div>
+            )}
+
+            <InputField
+              name="companyName"
+              label={t("leads.fields.companyName")}
+              required={isNewCustomer && !hasProvinceSelected}
+              helperText={
+                !isNewCustomer
+                  ? t("leads.hints.inheritFromCustomer")
+                  : hasProvinceSelected
+                    ? t("leads.hints.companyNameFromProvince")
+                    : undefined
+              }
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <InputField
+                name="contactName"
+                label={t("leads.fields.contactName")}
+                helperText={!isNewCustomer ? t("leads.hints.inheritFromCustomer") : undefined}
               />
-              <p className="text-muted-foreground text-xs">
-                {selectedCustomer
-                  ? t("leads.hints.partnerSelected", { name: selectedCustomer.name })
-                  : t("leads.hints.partnerRequired")}
-              </p>
+              <InputField name="phone" label={t("leads.fields.phone")} />
             </div>
-          ) : (
-            <p className="text-muted-foreground text-xs">{t("leads.hints.partnerNoAccess")}</p>
-          )}
-          <div className="space-y-1.5">
-            <TextareaField
+            <InputField name="email" label={t("leads.fields.email")} type="email" />
+            {(industries.length > 0 || owners.length > 0) && (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {industries.length > 0 && (
+                  <SelectField
+                    name="industryId"
+                    label={t("leads.fields.industry")}
+                    options={[
+                      { value: NONE_VALUE, label: t("common.noneOption") },
+                      ...industries.map((item) => ({ value: String(item.id), label: item.label })),
+                    ]}
+                  />
+                )}
+                {owners.length > 0 && (
+                  <SelectField
+                    name="ownerUserId"
+                    label={t("leads.fields.owner")}
+                    options={[
+                      { value: NONE_VALUE, label: t("common.selfDefaultOption") },
+                      ...owners.map((item) => ({ value: String(item.id), label: item.label })),
+                    ]}
+                  />
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* Vùng 2: Thông tin riêng của Tiềm năng (Lead) */}
+          <section className="border-border bg-card space-y-4 rounded-2xl border p-4">
+            <header className="flex items-center gap-2.5">
+              <span className="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg">
+                <UserPlus className="size-4" aria-hidden />
+              </span>
+              <h3 className="text-foreground text-sm font-bold">{t("leads.sections.leadInfo")}</h3>
+            </header>
+
+            <SelectField
               name="needDescription"
               label={t("leads.fields.needDescription")}
-              rows={3}
-            />
-            <p className="text-muted-foreground text-xs">{t("leads.hints.needDescription")}</p>
-          </div>
-          <InputField
-            name="companyName"
-            label={t("leads.fields.companyName")}
-            helperText={t("leads.hints.inheritFromCustomer")}
-          />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField
-              name="contactName"
-              label={t("leads.fields.contactName")}
-              helperText={t("leads.hints.inheritFromCustomer")}
-            />
-            <InputField name="phone" label={t("leads.fields.phone")} />
-          </div>
-          <InputField name="email" label={t("leads.fields.email")} type="email" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <SelectField
-              name="source"
-              label={t("leads.fields.source")}
-              required
-              options={CRM_LEAD_SOURCES.map((value) => ({
-                value,
-                label: t(`enums.leadSource.${value}`),
-              }))}
-            />
-            <SelectField
-              name="priority"
-              label={t("leads.fields.priority")}
-              required
-              options={CRM_LEAD_PRIORITIES.map((value) => ({
-                value,
-                label: t(`enums.priority.${value}`),
-              }))}
-            />
-          </div>
-          {isEdit && (
-            <SelectField
-              name="status"
-              label={t("leads.fields.status")}
-              required
-              options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
-                value,
-                label: t(`enums.leadStatus.${value}`),
-              }))}
-            />
-          )}
-          {industries.length > 0 && (
-            <SelectField
-              name="industryId"
-              label={t("leads.fields.industry")}
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
-                ...industries.map((item) => ({ value: String(item.id), label: item.label })),
+                ...CRM_LEAD_NEED_TYPES.map((value) => ({
+                  value,
+                  label: t(`enums.leadNeed.${value}`),
+                })),
               ]}
             />
-          )}
-          {owners.length > 0 && (
-            <SelectField
-              name="ownerUserId"
-              label={t("leads.fields.owner")}
-              options={[
-                { value: NONE_VALUE, label: t("common.selfDefaultOption") },
-                ...owners.map((item) => ({ value: String(item.id), label: item.label })),
-              ]}
-            />
-          )}
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
+
+            {showProvincePicker && (
+              <div className="space-y-1.5">
+                <SelectField
+                  name="provinceId"
+                  label={t("customers.fields.province")}
+                  options={[
+                    { value: NONE_VALUE, label: t("common.noneOption") },
+                    ...provinces.map((province) => ({
+                      value: String(province.id),
+                      label: province.name,
+                    })),
+                  ]}
+                />
+                <p className="text-muted-foreground text-xs">{t("leads.hints.provinceForDt")}</p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <SelectField
+                name="source"
+                label={t("leads.fields.source")}
+                required
+                options={CRM_LEAD_SOURCES.map((value) => ({
+                  value,
+                  label: t(`enums.leadSource.${value}`),
+                }))}
+              />
+              <SelectField
+                name="priority"
+                label={t("leads.fields.priority")}
+                required
+                options={CRM_LEAD_PRIORITIES.map((value) => ({
+                  value,
+                  label: t(`enums.priority.${value}`),
+                }))}
+              />
+            </div>
+
+            {isEdit && (
+              <SelectField
+                name="status"
+                label={t("leads.fields.status")}
+                required
+                options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
+                  value,
+                  label: t(`enums.leadStatus.${value}`),
+                }))}
+              />
+            )}
+
+            <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
+          </section>
         </form>
       </FormProvider>
     </FormDrawer>

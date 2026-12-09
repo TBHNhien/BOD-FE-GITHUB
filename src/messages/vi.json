@@ -2760,6 +2760,12 @@
         "CONVERTED": "Đã chuyển đổi",
         "DISQUALIFIED": "Đã loại"
       },
+      "leadNeed": {
+        "PROJECT": "Dự án",
+        "SAAS": "SaaS",
+        "DIGITAL_TRANSFORMATION": "Chuyển đổi số",
+        "OTHER": "Khác"
+      },
       "opportunityType": {
         "NEW_BUSINESS": "Khách hàng mới",
         "CROSS_SELL": "Bán chéo",
@@ -2850,7 +2856,7 @@
       "searchPlaceholder": "Tìm theo tên công ty, mã, email, số điện thoại...",
       "createButton": "Tạo Lead",
       "createTitle": "Tạo Tiềm Năng Mới",
-      "createDescription": "Chọn khách hàng CRM trước, rồi mô tả nhu cầu dự án tiềm năng.",
+      "createDescription": "Chọn khách hàng cũ hoặc để trống để hệ thống tự tạo khách hàng nháp (DRAFT).",
       "editTitle": "Cập Nhật Khách Hàng Tiềm Năng",
       "filterTitle": "Lọc Khách Hàng Tiềm Năng",
       "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
@@ -2864,12 +2870,14 @@
       "convertTitle": "Chuyển Lead Sang Cơ Hội",
       "convertSubmit": "Xác nhận chuyển đổi",
       "convertSuccess": "Đã chuyển đổi Lead sang Cơ hội thành công.",
+      "convertSuccessActivated": "Đã chuyển đổi sang Cơ hội và kích hoạt khách hàng thành chính thức.",
       "convertToCustomerButton": "Chuyển thành Khách hàng",
       "convertToCustomerTitle": "Chuyển Lead Thành Khách Hàng",
       "convertToCustomerSubmit": "Xác nhận chuyển thành khách",
       "convertToCustomerSuccess": "Đã chuyển Lead thành Khách hàng thành công.",
       "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên không thể chỉnh sửa hoặc xóa.",
       "createSuccess": "Đã tạo khách hàng tiềm năng thành công.",
+      "createSuccessWithDraft": "Đã tạo Lead và khởi tạo khách hàng nháp (DRAFT).",
       "updateSuccess": "Đã cập nhật khách hàng tiềm năng.",
       "deleteTitle": "Xóa khách hàng tiềm năng?",
       "deleteDescription": "Bạn có chắc muốn xóa Lead \"{name}\"? Thao tác này không thể hoàn tác.",
@@ -2890,20 +2898,35 @@
         "owner": "Người phụ trách",
         "partner": "Khách hàng CRM",
         "project": "Dự án liên kết",
-        "needDescription": "Nhu cầu / tên dự án tiềm năng",
+        "needDescription": "Loại nhu cầu",
         "notes": "Ghi chú",
         "finalValue": "Giá trị chốt hợp đồng",
         "closedAt": "Ngày chốt",
         "createdAt": "Ngày tạo",
         "updatedAt": "Cập nhật gần nhất"
       },
+      "sections": {
+        "customerInfo": "Thông Tin Khách Hàng",
+        "customerInfoNewDesc": "Các thông tin này sẽ được lưu sang hồ sơ Khách hàng (Nháp) và kích hoạt chính thức khi chuyển đổi.",
+        "customerInfoExistingDesc": "Gắn với khách hàng đã có — để trống tên/liên hệ sẽ tự kế thừa từ hồ sơ khách hàng.",
+        "customerDraftBadge": "Lưu sang Customer",
+        "customerLinkedBadge": "Khách hàng cũ",
+        "leadInfo": "Thông Tin Tiềm Năng"
+      },
       "placeholders": {
-        "partner": "Chọn khách hàng CRM..."
+        "partner": "Chọn khách hàng CRM...",
+        "partnerNewDraft": "Khách hàng mới (tự tạo bản nháp)",
+        "keepCurrentPartner": "Giữ nguyên khách hàng hiện tại của Lead"
       },
       "partnerRetired": "{name} (Ngưng sử dụng)",
       "hints": {
         "partnerRequired": "Bắt buộc chọn khách hàng đã tạo trước (isCustomer).",
         "partnerSelected": "Đã chọn: {name}. Để trống tên/liên hệ → BE kế thừa từ khách hàng.",
+        "partnerNewDraft": "Hệ thống sẽ tự tạo khách hàng Nháp (DRAFT) và kích hoạt chính thức khi chuyển đổi.",
+        "partnerDraftSync": "Đang gắn khách hàng Nháp — chỉnh sửa thông tin Lead sẽ tự đồng bộ sang bản nháp.",
+        "provinceForDt": "Chọn tỉnh/thành cho mảng Chuyển đổi số để tự tạo khách hàng Nhà nước (DRAFT).",
+        "companyNameFromProvince": "Có thể để trống — hệ thống sẽ lấy tên tỉnh đã chọn làm tên khách hàng.",
+        "convertKeepPartner": "Để trống để giữ nguyên khách hàng hiện tại ({name}) và tự kích hoạt nếu đang Nháp.",
         "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
         "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
         "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn."
@@ -3026,6 +3049,7 @@
       },
       "statusOptions": {
         "ACTIVE": "Đang hoạt động",
+        "DRAFT": "Nháp",
         "INACTIVE": "Ngưng hoạt động"
       },
       "emptyTitle": "Chưa Có Khách Hàng Nào",
