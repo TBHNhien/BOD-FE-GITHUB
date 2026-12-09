@@ -30,11 +30,11 @@
     "margin": "Biên lợi nhuận"
   },
   "revenueStructure": {
-    "title": "Cơ Cấu Doanh Thu",
+    "title": "Doanh Thu",
     "center": "Doanh thu"
   },
   "costStructure": {
-    "title": "Cơ Cấu Chi Phí",
+    "title": "Chi Phí",
     "center": "Chi phí"
   },
   "business": {
@@ -166,29 +166,29 @@
     "low": "Thấp"
   },
   "pnlOverview": {
-    "title": "Tổng Quan P&L",
+    "title": "P&L",
     "revenue": "Doanh thu",
-    "innerRingTitle": "Vòng trong · 100% Doanh thu",
-    "outerRingTitle": "Vòng ngoài · Chi tiết",
-    "cogs": "Giá vốn (COGS)",
+    "innerRingTitle": "Vòng trong",
+    "outerRingTitle": "Vòng ngoài",
+    "cogs": "COGS",
     "grossProfit": "LN gộp",
     "personnel": "Nhân sự",
-    "infra": "Hạ tầng & TB",
+    "infra": "Hạ tầng",
     "operations": "Vận hành",
-    "otherCost": "Chi phí khác",
+    "otherCost": "Khác",
     "tax": "Thuế",
     "profitAfterTax": "LN sau thuế",
-    "formulaTooltip": "COGS = toàn bộ chi phí doanh nghiệp (Nhân sự + Hạ tầng & TB + Vận hành + Khác). LN gộp = Doanh thu − COGS = Thuế + LN sau thuế."
+    "formulaTooltip": "COGS = toàn bộ chi phí doanh nghiệp (Nhân sự + Hạ tầng + Vận hành + Khác). LN gộp = Doanh thu − COGS = Thuế + LN sau thuế."
   },
   "revenueSources": {
-    "saas": "Sản phẩm SaaS",
+    "saas": "SaaS",
     "project": "Dự án",
-    "digitalTransformation": "Chuyển đổi số",
+    "digitalTransformation": "CĐS",
     "other": "Khác"
   },
   "costCategories": {
     "personnel": "Nhân sự",
-    "infrastructure": "Hạ tầng (Cloud)",
+    "infrastructure": "Hạ tầng",
     "operations": "Vận hành",
     "other": "Khác"
   },
@@ -199,7 +199,7 @@
       "RECONCILING": "Đang đối soát",
       "CLOSED": "Đã chốt sổ"
     },
-    "revenueCostTitle": "Doanh Thu Và Chi Phí",
+    "revenueCostTitle": "Doanh Thu & Chi Phí",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",

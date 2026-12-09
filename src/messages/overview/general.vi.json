@@ -21,12 +21,12 @@
     "cumulative": "Lũy kế"
   },
   "revenueMix": {
-    "title": "Cơ Cấu Doanh Thu",
+    "title": "Doanh Thu",
     "center": "Doanh thu",
     "aria": "Biểu đồ vòng cơ cấu doanh thu",
     "project": "Dự án",
     "saas": "SaaS",
-    "other": "Dịch vụ khác"
+    "other": "Khác"
   },
   "contractMix": {
     "title": "Cơ Cấu Giá Trị Hợp Đồng",
@@ -132,19 +132,19 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Doanh Thu Chi Tiết",
-    "customerDistribution": "Phân Bổ Khách Hàng Theo Mảng"
+    "revenueByPillar": "Doanh Thu",
+    "customerDistribution": "Khách Hàng Theo Mảng"
   },
   "pillars": {
-    "projectTitle": "Mảng Dự Án",
-    "saasTitle": "Mảng SaaS",
-    "dxProvinceTitle": "Chuyển Đổi Số Theo Tỉnh/Thành",
+    "projectTitle": "Dự Án",
+    "saasTitle": "SaaS",
+    "dxProvinceTitle": "CĐS Theo Tỉnh",
     "centerRevenue": "Doanh thu",
-    "otherProjects": "Dự án khác",
-    "otherProducts": "Sản phẩm khác",
+    "otherProjects": "Khác",
+    "otherProducts": "Khác",
     "projectShort": "Dự án",
     "saasShort": "SaaS",
-    "dxShort": "Chuyển đổi số"
+    "dxShort": "CĐS"
   },
   "provinces": {
     "tayNinh": "Tây Ninh",
@@ -153,10 +153,10 @@
     "canTho": "Cần Thơ"
   },
   "customerDistribution": {
-    "title": "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
-    "subtitle": "So sánh quy mô tệp khách hàng đang phục vụ theo từng mảng kinh doanh",
-    "totalLabel": "Tổng lượt KH theo mảng",
-    "customerUnit": "{count} khách hàng",
+    "title": "Khách Hàng 3 Mảng",
+    "subtitle": "Quy mô khách hàng đang phục vụ theo từng mảng",
+    "totalLabel": "Tổng KH",
+    "customerUnit": "{count} KH",
     "provinceUnit": "{count} tỉnh"
   }
 }
