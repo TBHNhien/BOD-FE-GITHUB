@@ -35,8 +35,8 @@ const BILLION = 1_000_000_000;
 const SHOW_CASHFLOW_SECTION: boolean = false;
 
 const REVENUE_4_COLORS = [
-  "var(--chart-4)",
   "var(--chart-1)",
+  "var(--chart-4)",
   "var(--chart-2)",
   "var(--chart-5)",
 ] as const;
@@ -146,7 +146,7 @@ export const DashboardView = () => {
       mock: false,
     };
 
-    // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn (SaaS · Dự án · Chuyển đổi số · Khác)
+    // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn theo thứ tự sidebar (Dự án · Sản phẩm SaaS · Chuyển đổi số · Khác)
     const ef = extra.enteredFinance;
     // Cơ cấu chia theo các khoản ở Nhập số liệu → Tài chính (lát Dự án = Doanh thu dự án), không theo số tổng.
     const projVnd = ef.revenueProjectAdjVnd ?? 0;
@@ -159,16 +159,16 @@ export const DashboardView = () => {
       const pct = (v: number) => Math.round((v / totalRevVnd) * 100);
       revenueItems = [
         {
-          key: "saas",
-          label: t("revenueSources.saas"),
-          valueBillion: saasVnd / BILLION,
-          percent: pct(saasVnd),
-        },
-        {
           key: "project",
           label: t("revenueSources.project"),
           valueBillion: projVnd / BILLION,
           percent: pct(projVnd),
+        },
+        {
+          key: "saas",
+          label: t("revenueSources.saas"),
+          valueBillion: saasVnd / BILLION,
+          percent: pct(saasVnd),
         },
         {
           key: "dx",

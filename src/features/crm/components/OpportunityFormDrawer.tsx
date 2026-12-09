@@ -86,7 +86,7 @@ export const OpportunityFormDrawer = ({
     ...crmQueries.customerPortfolio({
       isCustomer: true,
       page: 1,
-      pageSize: 200,
+      pageSize: 100,
       status: "ACTIVE",
     }),
     enabled: open && canReadCustomers,
