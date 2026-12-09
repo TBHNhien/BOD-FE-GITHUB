@@ -9,11 +9,9 @@ const listPath = (request: NextRequest): string => {
   const query = new URLSearchParams();
   const q = source.get("q")?.trim();
   const isActive = source.get("isActive");
-  const isCombo = source.get("isCombo");
   const productId = source.get("productId")?.trim();
   if (q) query.set("q", q);
   if (isActive === "true" || isActive === "false") query.set("isActive", isActive);
-  if (isCombo === "true" || isCombo === "false") query.set("isCombo", isCombo);
   if (productId && /^\d+$/.test(productId)) query.set("productId", productId);
   const suffix = query.size > 0 ? `?${query.toString()}` : "";
   return `${BackendApiPaths.SAAS_CATEGORIES.ROOT}${suffix}`;

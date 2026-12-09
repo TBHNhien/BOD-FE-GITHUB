@@ -10,12 +10,13 @@ import type {
 
 const normalizeCategory = (record: SaasCategoryRecord): SaasCategoryRecord => ({
   ...record,
+  productId: Number(record.productId ?? 0),
+  productCode: record.productCode ?? "",
+  productName: record.productName ?? "",
   price: record.price ?? null,
   billingCycle: (record.billingCycle ?? "MONTHLY") as SaasBillingCycle,
   monthlyEquivalentPrice: record.monthlyEquivalentPrice ?? null,
   currency: record.currency ?? "VND",
-  isCombo: Boolean(record.isCombo),
-  products: record.products ?? [],
 });
 
 const mapList = (res: ApiResponse<SaasCategoryRecord[]>): ApiResponse<SaasCategoryRecord[]> =>

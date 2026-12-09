@@ -125,7 +125,10 @@ export const saveHrMonth = (month: string, payload: HrMonthUpsertPayload) =>
 
 /* ── 6. SaaS ── */
 
-export const getSaasSubscriptions = (params: { status?: string }, options?: RequestOptions) =>
+export const getSaasSubscriptions = (
+  params: { status?: string; partnerId?: number; productId?: number; saasCategoryId?: number },
+  options?: RequestOptions,
+) =>
   callApi<SaasSubscriptionListResult>(ApiRouters.DATA_ENTRY.SUBSCRIPTIONS, params, "get", options);
 
 export const createSaasSubscription = (payload: SaasSubscriptionUpsertPayload) =>

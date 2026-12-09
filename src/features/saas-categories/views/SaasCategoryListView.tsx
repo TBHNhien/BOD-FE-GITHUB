@@ -90,8 +90,7 @@ export const SaasCategoryListView = () => {
             statusLabel={statusLabel}
             sortLabel={sortLabel}
             billingCycleLabel={(cycle) => t(`billingCycle.${cycle}`)}
-            comboLabel={t("comboBadge")}
-            productsLabel={(count) => t("productsCount", { count })}
+            freeLabel={t("freePlanLabel")}
             rowActions={rowActions}
             onOpenDetail={openEdit}
           />

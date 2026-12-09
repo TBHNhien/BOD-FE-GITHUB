@@ -530,7 +530,7 @@ export interface CrmCustomerProjectRef {
 }
 
 export interface CrmCustomerSaasRef {
-  id: number;
+  productId: number;
   code: string;
   name: string;
   pricingModel: string | null;

@@ -1608,10 +1608,11 @@
     }
   },
   "saasCategories": {
-    "subtitle": "SaaS product plans (price, billing cycle, products). The code is generated and never changes.",
+    "subtitle": "SaaS plans attached to each product (Free, Basic, Pro, Plus, Enterprise...). The code is generated and never changes.",
     "createButton": "Add plan",
     "createTitle": "Add SaaS Plan",
-    "createDescription": "Active plans appear when entering a subscription.",
+    "createDescription": "Active plans appear when picking that product on a subscription.",
+    "createForProductDescription": "Attach a new plan directly to {product}.",
     "editTitle": "Edit SaaS Plan",
     "searchPlaceholder": "Search by plan code or name...",
     "createdSuccess": "SaaS plan added.",
@@ -1622,24 +1623,25 @@
     "deleteTitle": "Delete plan “{name}”?",
     "deleteDescription": "The plan leaves the picker for new subscriptions. Existing subscriptions keep this label.",
     "sortLabel": "Order {order}",
-    "comboBadge": "Combo",
-    "productsCount": "{count} products",
+    "freePlanLabel": "Free",
+    "quickPresets": "Quick tier presets",
+    "productSectionTitle": "SaaS Plans ({count})",
+    "productEmptyTitle": "No plans yet",
+    "productEmptyDescription": "Add plans (e.g. Free, Basic, Pro, Plus, Enterprise) to select them when recording SaaS subscriptions for this product.",
     "fields": {
       "code": "Plan code",
+      "product": "SaaS product",
       "name": "Plan name",
       "description": "Description",
       "price": "List price",
       "billingCycle": "Billing cycle",
-      "products": "Products in plan",
-      "revenueShare": "Revenue share (%)",
       "sortOrder": "Sort order",
       "isActive": "Active"
     },
     "placeholders": {
-      "name": "e.g. SME Combo (HRM + CRM)",
-      "description": "Single, combo, or generic plan notes.",
-      "products": "Pick 0, 1, or many products...",
-      "revenueShare": "e.g. 60",
+      "product": "Select a SaaS product...",
+      "name": "e.g. Free, Basic, Pro, Enterprise...",
+      "description": "Plan perks, user limits, or included features.",
       "sortOrder": "0"
     },
     "billingCycle": {
@@ -1649,10 +1651,7 @@
     },
     "hints": {
       "isActive": "Turn off to hide it from new subscriptions. Existing subscriptions keep this plan.",
-      "products": "0 products = generic · 1 = single · ≥ 2 = combo.",
-      "productsNoAccess": "No product catalog access — cannot link products to this plan.",
-      "combo": "Combo plan — optionally enter revenue share % (must total 100) or leave blank to split evenly.",
-      "revenueShare": "Leave all blank to split evenly. If one is filled, all must be filled and total 100.",
+      "productsNoAccess": "No product catalog access — cannot choose a product for this plan.",
       "monthlyEquivalent": "Equivalent ≈ {value}/month"
     },
     "status": {
@@ -2907,6 +2906,19 @@
       "crossSellButton": "Create Cross-sell / Upsell",
       "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
+      "saasAttach": {
+        "button": "Attach SaaS plan",
+        "createTitle": "Attach SaaS Plan To Customer",
+        "editTitle": "Edit SaaS Subscription",
+        "submit": "Attach plan",
+        "createSuccess": "SaaS plan attached to customer.",
+        "updateSuccess": "SaaS subscription updated.",
+        "deleteTitle": "Delete SaaS plan “{product}”?",
+        "deleteDescription": "This SaaS subscription will be soft-deleted from the customer and MRR reports.",
+        "deleteSuccess": "SaaS subscription deleted.",
+        "noAccess": "Your account does not have permission to view SaaS subscriptions.",
+        "monthUnit": "month"
+      },
       "fields": {
         "code": "Customer code",
         "codeHint": "Max 100 characters, case-sensitive. Must be unique across partners/customers (including soft-deleted).",
@@ -3375,6 +3387,9 @@
       "emptyTitle": "No SaaS Subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share.",
       "uncategorized": "Uncategorized",
+      "pickProductFirst": "Pick a product first...",
+      "noProductPackages": "No plans for this product",
+      "freeShort": "Free",
       "categoryRetired": "{name} (Retired)"
     },
     "pickMonth": "Choose entry month",
