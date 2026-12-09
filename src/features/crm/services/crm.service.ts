@@ -17,6 +17,7 @@ import type {
   CrmFunnelParams,
   CrmLeadConvertPayload,
   CrmLeadConvertResult,
+  CrmLeadCreatedResult,
   CrmLeadCreatePayload,
   CrmLeadDetail,
   CrmLeadListItem,
@@ -85,8 +86,8 @@ export const crmService = {
   ): Promise<ApiResponse<CrmLeadDetail>> =>
     callApi<CrmLeadDetail>(ApiRouters.CRM.LEAD_DETAIL(id), undefined, "get", options),
 
-  createLead: (payload: CrmLeadCreatePayload): Promise<ApiResponse<CrmLeadDetail | null>> =>
-    callApi<CrmLeadDetail | null>(ApiRouters.CRM.LEADS, payload, "post"),
+  createLead: (payload: CrmLeadCreatePayload): Promise<ApiResponse<CrmLeadCreatedResult | null>> =>
+    callApi<CrmLeadCreatedResult | null>(ApiRouters.CRM.LEADS, payload, "post"),
 
   updateLead: (
     id: string | number,
@@ -234,15 +235,23 @@ export const crmService = {
     }));
   },
 
-  getPartnerOptions: async (options?: { signal?: AbortSignal }): Promise<CrmLookupOption[]> => {
-    const res = await callApi<PaginatedData<{ id: number; code: string; name: string }>>(
-      `${ApiRouters.PARTNERS.ROOT}?page=1&pageSize=100`,
+  getPartnerOptions: async (options?: {
+    signal?: AbortSignal;
+    isCustomer?: boolean;
+    status?: string;
+  }): Promise<CrmLookupOption[]> => {
+    const qs = toQueryString({
+      isCustomer: options?.isCustomer,
+      status: options?.status,
+    });
+    const res = await callApi<{ id: number; code: string; name: string }[]>(
+      `${ApiRouters.PARTNERS.ALL}${qs}`,
       undefined,
       "get",
-      options,
+      { signal: options?.signal },
     );
-    if (!res.result || !Array.isArray(res.data?.items)) return [];
-    return res.data.items.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
+    if (!res.result || !Array.isArray(res.data)) return [];
+    return res.data.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
   },
 
   getProjectOptions: async (options?: {

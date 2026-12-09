@@ -1,5 +1,6 @@
 import type { StatusTone } from "@/shared/components";
 import type {
+  CrmLeadNeedType,
   CrmLeadPriority,
   CrmLeadSource,
   CrmLeadStatus,
@@ -20,6 +21,23 @@ export const CRM_LEAD_SOURCES: readonly CrmLeadSource[] = [
 ];
 
 export const CRM_LEAD_PRIORITIES: readonly CrmLeadPriority[] = ["HIGH", "MEDIUM", "LOW"];
+
+export const CRM_LEAD_NEED_TYPES: readonly CrmLeadNeedType[] = [
+  "PROJECT",
+  "SAAS",
+  "DIGITAL_TRANSFORMATION",
+  "OTHER",
+];
+
+export const normalizeLeadNeedType = (raw?: string | null): CrmLeadNeedType | null => {
+  if (!raw) return null;
+  const upper = raw.trim().toUpperCase();
+  if (!upper) return null;
+  const canonical = upper === "OTHERS" ? "OTHER" : upper;
+  return (CRM_LEAD_NEED_TYPES as readonly string[]).includes(canonical)
+    ? (canonical as CrmLeadNeedType)
+    : null;
+};
 
 export const CRM_LEAD_STATUSES: readonly CrmLeadStatus[] = [
   "NEW",
@@ -172,6 +190,7 @@ export const CRM_OPPORTUNITY_TYPE_TONE: Record<CrmOpportunityType, StatusTone> =
 export const resolveCustomerStatusTone = (status: string): StatusTone => {
   const normalized = status.trim().toUpperCase();
   if (normalized === "ACTIVE") return "success";
+  if (normalized === "DRAFT") return "warning";
   if (normalized === "INACTIVE" || normalized === "SUSPENDED") return "danger";
-  return "warning";
+  return "neutral";
 };

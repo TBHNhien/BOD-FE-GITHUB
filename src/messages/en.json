@@ -2760,6 +2760,12 @@
         "CONVERTED": "Converted",
         "DISQUALIFIED": "Disqualified"
       },
+      "leadNeed": {
+        "PROJECT": "Project",
+        "SAAS": "SaaS",
+        "DIGITAL_TRANSFORMATION": "Digital transformation",
+        "OTHER": "Other"
+      },
       "opportunityType": {
         "NEW_BUSINESS": "New business",
         "CROSS_SELL": "Cross-sell",
@@ -2850,7 +2856,7 @@
       "searchPlaceholder": "Search by company, code, email, phone...",
       "createButton": "Create Lead",
       "createTitle": "Create New Lead",
-      "createDescription": "Pick a CRM customer first, then describe the prospective project need.",
+      "createDescription": "Pick an existing customer or leave blank to auto-create a draft customer (DRAFT).",
       "editTitle": "Edit Lead",
       "filterTitle": "Filter Leads",
       "emptyTitle": "No Leads Found",
@@ -2864,12 +2870,14 @@
       "convertTitle": "Convert Lead To Opportunity",
       "convertSubmit": "Confirm conversion",
       "convertSuccess": "Lead converted to opportunity successfully.",
+      "convertSuccessActivated": "Converted to opportunity and activated the customer to official status.",
       "convertToCustomerButton": "Convert to Customer",
       "convertToCustomerTitle": "Convert Lead To Customer",
       "convertToCustomerSubmit": "Confirm convert to customer",
       "convertToCustomerSuccess": "Lead converted to customer successfully.",
       "convertedLockedNotice": "This lead has already been converted to an opportunity and can no longer be edited or deleted.",
       "createSuccess": "Lead created successfully.",
+      "createSuccessWithDraft": "Lead created with a linked draft customer (DRAFT).",
       "updateSuccess": "Lead updated successfully.",
       "deleteTitle": "Delete lead?",
       "deleteDescription": "Are you sure you want to delete lead \"{name}\"? This cannot be undone.",
@@ -2890,20 +2898,35 @@
         "owner": "Owner",
         "partner": "CRM customer",
         "project": "Linked project",
-        "needDescription": "Need / prospective project name",
+        "needDescription": "Need type",
         "notes": "Notes",
         "finalValue": "Closed contract value",
         "closedAt": "Closed date",
         "createdAt": "Created at",
         "updatedAt": "Last updated"
       },
+      "sections": {
+        "customerInfo": "Customer Information",
+        "customerInfoNewDesc": "These fields are saved to the draft Customer profile and activated when converted.",
+        "customerInfoExistingDesc": "Linked to an existing customer — blank fields inherit from the customer profile.",
+        "customerDraftBadge": "Saved to Customer",
+        "customerLinkedBadge": "Existing customer",
+        "leadInfo": "Lead Details"
+      },
       "placeholders": {
-        "partner": "Select a CRM customer..."
+        "partner": "Select a CRM customer...",
+        "partnerNewDraft": "New customer (auto-create draft)",
+        "keepCurrentPartner": "Keep lead's current customer"
       },
       "partnerRetired": "{name} (Retired)",
       "hints": {
         "partnerRequired": "A CRM customer (isCustomer) must be selected first.",
         "partnerSelected": "Selected: {name}. Leave company/contact blank to inherit from the customer.",
+        "partnerNewDraft": "A draft customer (DRAFT) will be created automatically and activated on conversion.",
+        "partnerDraftSync": "Linked to a draft customer — updates on this lead sync automatically to the draft.",
+        "provinceForDt": "Select a province for Digital Transformation to auto-create a government draft customer.",
+        "companyNameFromProvince": "Optional — leave blank to use the selected province name.",
+        "convertKeepPartner": "Leave blank to keep the current customer ({name}) and activate it if still Draft.",
         "partnerNoAccess": "No CRM customer access — cannot create leads.",
         "needDescription": "Describe the need clearly when one customer has multiple leads.",
         "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer."
@@ -3026,6 +3049,7 @@
       },
       "statusOptions": {
         "ACTIVE": "Active",
+        "DRAFT": "Draft",
         "INACTIVE": "Inactive"
       },
       "emptyTitle": "No Customers Found",

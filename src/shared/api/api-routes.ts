@@ -272,6 +272,7 @@ export const ApiRouters = {
   },
   PARTNERS: {
     ROOT: "/api/partners",
+    ALL: "/api/partners/all",
     DETAIL: (id: string | number) => `/api/partners/${id}`,
   },
   ROLES: {
@@ -367,6 +368,7 @@ export const BackendApiPaths = {
   },
   PARTNERS: {
     ROOT: "/api/partners",
+    ALL: "/api/partners/all",
     DETAIL: (id: string | number) => `/api/partners/${id}`,
   },
   CRM: {

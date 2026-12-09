@@ -20,7 +20,7 @@ import {
 import { projectKeys } from "@/features/projects";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
+import { CRM_OPPORTUNITY_TYPES, normalizeLeadNeedType } from "../constants/crm.constants";
 import { buildRandomConvertToCustomerForm } from "../crm.autofill";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
@@ -70,9 +70,9 @@ export const LeadConvertToCustomerDrawer = ({
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { owners, partners, projects } = useCrmLookups({
+  const { owners, activeCustomers, projects } = useCrmLookups({
     owners: open,
-    partners: open,
+    activeCustomers: open,
     projects: open,
   });
 
@@ -95,22 +95,23 @@ export const LeadConvertToCustomerDrawer = ({
 
   useEffect(() => {
     if (!open || !lead) return;
+    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+    const needLabel =
+      lead.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
     form.reset({
       customerName: lead.companyName,
       taxCode: "",
       address: "",
-      opportunityName: lead.needDescription
-        ? `${lead.companyName} - ${lead.needDescription}`
-        : lead.companyName,
+      opportunityName: needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName,
       opportunityType: "NEW_BUSINESS",
       finalValue: "0",
       closedAt: new Date().toISOString().slice(0, 10),
-      partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
+      partnerId: NONE_VALUE,
       projectId: NONE_VALUE,
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
       notes: lead.notes ?? "",
     });
-  }, [form, lead, open]);
+  }, [form, lead, open, t]);
 
   const { submitForm, isPending } = useFormAction<
     ConvertToCustomerValues,
@@ -217,18 +218,25 @@ export const LeadConvertToCustomerDrawer = ({
             }))}
           />
           <MoneyField name="finalValue" label={t("leads.fields.finalValue")} />
-          {partners.length > 0 && (
-            <SelectField
-              name="partnerId"
-              label={t("leads.fields.partner")}
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...partners.map((item) => ({
-                  value: String(item.id),
-                  label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
-                })),
-              ]}
-            />
+          {activeCustomers.length > 0 && (
+            <div className="space-y-1.5">
+              <SelectField
+                name="partnerId"
+                label={t("leads.fields.partner")}
+                options={[
+                  { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
+                  ...activeCustomers.map((item) => ({
+                    value: String(item.id),
+                    label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                  })),
+                ]}
+              />
+              {Boolean(lead?.partnerName) && (
+                <p className="text-muted-foreground text-xs">
+                  {t("leads.hints.convertKeepPartner", { name: lead!.partnerName! })}
+                </p>
+              )}
+            </div>
           )}
           {projects.length > 0 && (
             <SelectField

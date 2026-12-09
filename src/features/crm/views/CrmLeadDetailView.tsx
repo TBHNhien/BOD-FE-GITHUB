@@ -33,6 +33,8 @@ import {
   CRM_LEAD_STATUS_TONE,
   CRM_PRIORITY_TONE,
   CRM_STAGE_TONE,
+  normalizeLeadNeedType,
+  resolveCustomerStatusTone,
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
@@ -113,7 +115,9 @@ export const CrmLeadDetailView = ({
         if (res.result) {
           toast.success(t("leads.deleteSuccess"));
           void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
+          void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
           void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+          void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
           if (canReadList) router.push(listHref);
         } else {
           toast.error(res.message || tCommon("errorDescription"));
@@ -218,16 +222,34 @@ export const CrmLeadDetailView = ({
                   label: t("leads.fields.partner"),
                   value:
                     lead.partnerId && lead.partnerName ? (
-                      can("Partner.Read") ? (
-                        <Link
-                          href={PATHS.CRM.PARTNER_DETAIL(lead.partnerId)}
-                          className="text-primary hover:underline"
-                        >
-                          {lead.partnerName}
-                        </Link>
-                      ) : (
-                        lead.partnerName
-                      )
+                      <span className="inline-flex flex-wrap items-center gap-2">
+                        {can("CrmCustomer.Read") ? (
+                          <Link
+                            href={PATHS.CRM.CUSTOMER_DETAIL(lead.partnerId)}
+                            className="text-primary hover:underline"
+                          >
+                            {lead.partnerName}
+                          </Link>
+                        ) : can("Partner.Read") ? (
+                          <Link
+                            href={PATHS.CRM.PARTNER_DETAIL(lead.partnerId)}
+                            className="text-primary hover:underline"
+                          >
+                            {lead.partnerName}
+                          </Link>
+                        ) : (
+                          lead.partnerName
+                        )}
+                        {Boolean(lead.partnerStatus) && (
+                          <StatusBadge tone={resolveCustomerStatusTone(lead.partnerStatus!)}>
+                            {lead.partnerStatus === "ACTIVE" ||
+                            lead.partnerStatus === "DRAFT" ||
+                            lead.partnerStatus === "INACTIVE"
+                              ? t(`customers.statusOptions.${lead.partnerStatus}`)
+                              : lead.partnerStatus}
+                          </StatusBadge>
+                        )}
+                      </span>
                     ) : (
                       "—"
                     ),
@@ -244,7 +266,16 @@ export const CrmLeadDetailView = ({
                 <p className="text-muted-foreground text-xs font-medium">
                   {t("leads.fields.needDescription")}
                 </p>
-                <p className="text-foreground leading-relaxed">{lead.needDescription || "—"}</p>
+                <p className="text-foreground leading-relaxed">
+                  {(() => {
+                    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+                    return (
+                      lead.needDescriptionLabel ||
+                      (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null) ||
+                      "—"
+                    );
+                  })()}
+                </p>
               </div>
               <div className="border-border/70 space-y-1 border-t pt-4">
                 <p className="text-muted-foreground text-xs font-medium">

@@ -37,6 +37,7 @@ import {
   CRM_LEAD_STATUS_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_TONE,
+  normalizeLeadNeedType,
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
@@ -193,7 +194,11 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                     label: t("customers.fields.status"),
                     value: (
                       <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
-                        {customer.status}
+                        {customer.status === "ACTIVE" ||
+                        customer.status === "DRAFT" ||
+                        customer.status === "INACTIVE"
+                          ? t(`customers.statusOptions.${customer.status}`)
+                          : customer.status}
                       </StatusBadge>
                     ),
                   },
@@ -388,7 +393,15 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                           <p className="text-foreground text-sm font-bold">{lead.companyName}</p>
                         )}
                         <p className="text-muted-foreground text-xs">
-                          {lead.code} · {lead.needDescription || "—"}
+                          {lead.code} ·{" "}
+                          {(() => {
+                            const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+                            return (
+                              lead.needDescriptionLabel ||
+                              (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null) ||
+                              "—"
+                            );
+                          })()}
                         </p>
                       </div>
                       <StatusBadge tone={CRM_LEAD_STATUS_TONE[lead.status]}>

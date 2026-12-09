@@ -41,7 +41,7 @@ const customerFormSchema = z
     phone: z.string().trim().optional(),
     address: z.string().trim().optional(),
     notes: z.string().trim().optional(),
-    status: z.enum(["ACTIVE", "INACTIVE"]),
+    status: z.enum(["ACTIVE", "DRAFT", "INACTIVE"]),
     onboardedDate: z.string().optional(),
     industryId: z.string(),
     ownerUserId: z.string(),
@@ -142,7 +142,12 @@ export const CustomerFormDrawer = ({
         phone: customer.phone ?? "",
         address: customer.address ?? "",
         notes: customer.notes ?? "",
-        status: customer.status === "INACTIVE" ? "INACTIVE" : "ACTIVE",
+        status:
+          customer.status === "INACTIVE"
+            ? "INACTIVE"
+            : customer.status === "DRAFT"
+              ? "DRAFT"
+              : "ACTIVE",
         onboardedDate: customer.onboardedDate ?? "",
         industryId: customer.industryId ? String(customer.industryId) : NONE_VALUE,
         ownerUserId: customer.ownerUserId ? String(customer.ownerUserId) : NONE_VALUE,
@@ -322,6 +327,9 @@ export const CustomerFormDrawer = ({
               required
               options={[
                 { value: "ACTIVE", label: t("customers.statusOptions.ACTIVE") },
+                ...(customer?.status === "DRAFT"
+                  ? [{ value: "DRAFT", label: t("customers.statusOptions.DRAFT") }]
+                  : []),
                 { value: "INACTIVE", label: t("customers.statusOptions.INACTIVE") },
               ]}
             />
