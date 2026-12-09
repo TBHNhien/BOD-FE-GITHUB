@@ -92,14 +92,14 @@
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
   },
   "activities": {
-    "title": "Phân Bổ Nhân Sự Theo Hoạt Động",
-    "subtitle": "Nguồn lực đang dành cho từng mảng việc",
+    "title": "Nhân Sự Theo Hoạt Động",
+    "subtitle": "Nguồn lực theo mảng việc",
     "aria": "Biểu đồ vòng phân bổ nhân sự theo hoạt động",
-    "project": "Dự án (Project Base)",
-    "saas": "Sản phẩm SaaS",
-    "rnd": "R&D / AI Engine",
-    "sales": "Kinh doanh & CS",
-    "ops": "Vận hành nội bộ"
+    "project": "Dự án",
+    "saas": "SaaS",
+    "rnd": "R&D / AI",
+    "sales": "KD & CSKH",
+    "ops": "Vận hành"
   },
   "projectStaffing": {
     "title": "Phân Bổ Nhân Sự Theo Dự Án (Top 5)",
@@ -131,8 +131,8 @@
   },
   "levels": {
     "title": "Cấp Độ",
-    "subtitle": "Cơ cấu cấp bậc nhân sự toàn công ty",
-    "executive": "Ban điều hành",
+    "subtitle": "Cấp bậc nhân sự",
+    "executive": "BOD",
     "manager": "Quản lý",
     "staff": "Nhân viên"
   },
@@ -209,15 +209,15 @@
     }
   },
   "sections": {
-    "info": "Thông Tin Nhân Sự",
-    "structure": "Cơ Cấu & Phân Loại",
+    "info": "Nhân Sự",
+    "structure": "Phân Loại",
     "orgChart": "Sơ Đồ Tổ Chức"
   },
   "divisions": {
     "project": "Dự án",
-    "saas": "Sản phẩm SaaS",
-    "backoffice": "Khối HCNS – Kế toán – Legal",
-    "bod": "Ban điều hành"
+    "saas": "SaaS",
+    "backoffice": "HCNS · KT · Pháp chế",
+    "bod": "BOD"
   },
   "headcountFlow": {
     "title": "Nhân Sự",
@@ -225,7 +225,7 @@
     "existing": "Hiện hữu",
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
-    "avgCostLabel": "Chi phí nhân sự bình quân",
+    "avgCostLabel": "Lương TB",
     "avgCostUnit": "/ người / tháng"
   }
 }
