@@ -2637,10 +2637,8 @@
         },
         "note": "Conversion rates are calculated for the selected report period."
       },
-      "pipeline": {
-        "title": "Opportunities By Sales Stage",
-        "open": "View all opportunities",
-        "note": "Each segment's length reflects its share of the stage's value."
+      "trend": {
+        "title": "Leads · Opportunities · Closed Won By Month"
       },
       "priorityLeads": {
         "title": "Priority Leads",
@@ -3744,9 +3742,9 @@
               "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
             ],
             [
-              "Opportunities (Opty), Opportunities By Stage, Line-specific Close-Won",
+              "Opportunities (Opty), Leads · Opportunities · Closed Won By Month, Line-specific Close-Won",
               "Opty → Create opportunity, or Lead → Convert to opportunity; drag and drop to change stage; click Close won to complete",
-              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE"
+              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Leads · Opportunities · Closed Won By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
             ],
             [
               "Existing customers, Customer Portfolio & Province Filter",
@@ -3757,11 +3755,6 @@
               "Attach & Manage SaaS Packages on Customer 360",
               "Customer → open Customer Detail → SaaS Products tab → click “+ Attach SaaS package” (pick Product → SaaS Package → MRR & dates)",
               "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → SaaS and Module 3"
-            ],
-            [
-              "Expected opportunity value, Closed-won value",
-              "Opty → Expected value, Probability (%)",
-              "Closed-won sums Expected value, not Final value"
             ],
             ["Priority Leads", "Lead → Priority = High", ""],
             [

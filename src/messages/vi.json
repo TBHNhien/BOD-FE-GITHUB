@@ -2637,10 +2637,8 @@
         },
         "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
       },
-      "pipeline": {
-        "title": "Cơ Hội Theo Giai Đoạn Bán Hàng",
-        "open": "Xem tất cả cơ hội",
-        "note": "Độ dài từng đoạn tương ứng với tỷ trọng giá trị của giai đoạn."
+      "trend": {
+        "title": "Tiềm Năng · Cơ Hội · Chốt Thắng Theo Tháng"
       },
       "priorityLeads": {
         "title": "Khách Hàng Tiềm Năng Ưu Tiên",
@@ -3748,9 +3746,9 @@
               "Nếu không chọn khách hàng cũ, hệ thống tự tạo Khách hàng Nháp (DRAFT). Khách hàng Nháp được lưu sẵn để theo dõi nhưng KHÔNG tính vào biểu đồ khách hàng chính thức cho đến khi chuyển đổi / chốt thắng"
             ],
             [
-              "Cơ hội kinh doanh (Opty), Cơ Hội Theo Giai Đoạn Bán Hàng, Chốt Thắng theo mảng",
+              "Cơ hội kinh doanh (Opty), Tiềm Năng · Cơ Hội · Chốt Thắng Theo Tháng, Chốt Thắng theo mảng",
               "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; kéo thả để đổi giai đoạn; bấm Chốt thắng để hoàn tất",
-              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / SaaS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao SaaS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động"
+              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / SaaS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao SaaS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động. Khối Tiềm Năng · Cơ Hội · Chốt Thắng Theo Tháng đếm số Lead, Opty và Opty chốt thắng phát sinh trong từng tháng (T1–T12) của năm hiện tại; chú giải bên phải là tổng theo bộ lọc đang chọn"
             ],
             [
               "Khách hàng hiện hữu, Danh Mục Khách Hàng & Bộ lọc Tỉnh/Thành",
@@ -3761,11 +3759,6 @@
               "Gắn & Quản lý Gói SaaS trên Chi Tiết Khách Hàng",
               "Customer → mở chi tiết khách hàng → tab Sản phẩm SaaS → bấm “+ Gắn gói SaaS” (chọn Sản phẩm → Gói SaaS → MRR & thời hạn)",
               "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm SaaS ở Danh Mục Khách Hàng, Nhập số liệu → SaaS và Phân hệ 3 tự đồng bộ"
-            ],
-            [
-              "Giá trị cơ hội dự kiến, Giá trị đã chốt thắng",
-              "Opty → Giá trị dự kiến, Xác suất (%)",
-              "Giá trị đã chốt thắng cộng Giá trị dự kiến, không phải Giá trị chốt cuối"
             ],
             ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
             [
