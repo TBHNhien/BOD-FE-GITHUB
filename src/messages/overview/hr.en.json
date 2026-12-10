@@ -221,7 +221,7 @@
   },
   "headcountFlow": {
     "title": "Workforce",
-    "aria": "Donut of headcount, new hires and leavers",
+    "aria": "Donut of current headcount split into existing staff and new hires",
     "existing": "Existing",
     "hires": "New hires",
     "leavers": "Leavers",

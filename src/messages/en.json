@@ -3544,7 +3544,7 @@
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
-              "Workforce (Existing / Hires / Leavers)",
+              "Workforce (donut centre = Headcount; ring split into Existing / New hires; Leavers shown separately below the ring)",
               "System Settings → Data entry → HR → Reference headcount, Hires, Leavers",
               "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0"
             ],
@@ -3913,7 +3913,7 @@
           ]
         },
         "notes": [
-          "Shown in Module 1 → HR (month 11/2026): Workforce (Existing 43, Hires 3, Leavers 1), Tenure, Levels.",
+          "Shown in Module 1 → HR (month 11/2026): Workforce (centre 46 = Existing 43 + New hires 3; Leavers: 1 line below the ring), Tenure, Levels.",
           "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
           "Average personnel cost in the Workforce footer reads the Average salary field directly (20.4 million/person/month); when filtered by Year it shows the 12-month average."
         ]

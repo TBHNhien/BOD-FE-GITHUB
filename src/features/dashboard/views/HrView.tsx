@@ -1,13 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Award, CalendarDays, ChartPie, Network, Users, Wallet } from "lucide-react";
+import { Award, CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { orgChartQueries, resolveOrgNodeLabel, type OrgChartNode } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
@@ -25,7 +25,7 @@ const TENURE_COLORS = [
   "var(--chart-1)",
 ] as const;
 /** Hiện hữu · Tuyển mới (xanh) · Nghỉ việc (đỏ). */
-const FLOW_COLORS = ["var(--chart-4)", "var(--success)", "var(--destructive)"] as const;
+const FLOW_COLORS = ["var(--chart-4)", "var(--success)"] as const;
 const LEVEL_COLORS = ["var(--chart-3)", "var(--chart-1)", "var(--chart-4)"] as const;
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
@@ -126,7 +126,8 @@ export const HrView = () => {
   const avgCostVnd = data?.personnelCost?.averageSalaryVnd ?? null;
   const kpiOf = (key: HrKpi["key"]) => data?.kpis.find((k) => k.key === key);
 
-  // Chart 1 (thay dải thẻ KPI): Tổng = Hiện hữu + Tuyển mới (xanh); Nghỉ việc (đỏ); chân thẻ là chi phí bình quân.
+  // Chart 1: tâm = quân số hiện tại (headcount, đã gồm người tuyển mới) = Hiện hữu + Tuyển mới.
+  // Nghỉ việc là người đã rời đi → không cộng vào vòng, hiện riêng ở chân thẻ.
   const hiresNow = kpiOf("hires")?.value ?? 0;
   const leaversNow = kpiOf("leavers")?.value ?? 0;
   const flowRows: HrDonutRow[] = [
@@ -136,7 +137,6 @@ export const HrView = () => {
       headcount: Math.max(0, rawHeadcount - hiresNow),
     },
     { code: "hires", label: t("headcountFlow.hires"), headcount: hiresNow },
-    { code: "leavers", label: t("headcountFlow.leavers"), headcount: leaversNow },
   ];
 
   // Section 2: 3 Biểu đồ tròn (Cơ cấu khối · Level · Thâm niên)
@@ -211,6 +211,13 @@ export const HrView = () => {
                 palette={FLOW_COLORS}
                 footer={
                   <>
+                    <p className="text-muted-foreground mb-2 flex items-center justify-center gap-1.5">
+                      <UserMinus aria-hidden className="text-destructive size-4 shrink-0" />
+                      {t("headcountFlow.leavers")}:
+                      <span className="text-destructive text-sm font-bold tabular-nums">
+                        {formatNumber(leaversNow)}
+                      </span>
+                    </p>
                     <p className="text-muted-foreground inline-flex items-center gap-1.5">
                       <Wallet aria-hidden className="text-primary size-4 shrink-0" />
                       {t("headcountFlow.avgCostLabel")}
