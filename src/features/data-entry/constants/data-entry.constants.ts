@@ -48,6 +48,7 @@ export const PAYMENT_MILESTONE_STATUSES: readonly PaymentMilestoneStatus[] = [
 export const SAAS_PLAN_TIERS: readonly SaasPlanTier[] = ["STARTER", "PRO", "ENTERPRISE"] as const;
 
 export const SAAS_SUBSCRIPTION_STATUSES: readonly SaasSubscriptionStatus[] = [
+  "NEW",
   "ACTIVE",
   "CANCELED",
 ] as const;

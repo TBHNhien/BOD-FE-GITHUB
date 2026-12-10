@@ -47,6 +47,7 @@ const NONE_VALUE = "__none__";
 const FORM_ID = "customer-saas-subscription-form";
 
 const STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
+  NEW: "info",
   ACTIVE: "success",
   CANCELED: "neutral",
 };
@@ -68,7 +69,7 @@ const subscriptionFormSchema = z.object({
     }),
   startDate: z.string().trim().min(1, "Vui lòng chọn ngày bắt đầu."),
   endDate: z.string().trim().optional(),
-  status: z.enum(["ACTIVE", "CANCELED"]),
+  status: z.enum(SAAS_SUBSCRIPTION_STATUSES),
   renewedAt: z.string().trim().optional(),
   notes: z.string().trim().max(2000).optional(),
 });

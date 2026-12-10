@@ -3360,6 +3360,7 @@
       },
       "status": {
         "ACTIVE": "Đang hoạt động",
+        "NEW": "Mới",
         "CANCELED": "Đã huỷ"
       },
       "fields": {

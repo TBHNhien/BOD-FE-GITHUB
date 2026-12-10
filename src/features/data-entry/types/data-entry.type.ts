@@ -250,7 +250,7 @@ export interface HrMonthUpsertPayload extends HrMonthData {
 /* ── 6. SaaS — thuê bao và chi phí sản phẩm (mục SAAS_COST) ── */
 
 export type SaasPlanTier = "STARTER" | "PRO" | "ENTERPRISE";
-export type SaasSubscriptionStatus = "ACTIVE" | "CANCELED";
+export type SaasSubscriptionStatus = "NEW" | "ACTIVE" | "CANCELED";
 export type SaasBillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
 export type ProductCostType = "INFRASTRUCTURE" | "SUPPORT" | "RND" | "OTHER";
 
