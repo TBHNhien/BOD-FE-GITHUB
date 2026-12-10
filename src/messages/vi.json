@@ -3544,7 +3544,7 @@
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Nhân Sự (Hiện hữu / Tuyển mới / Nghỉ việc)",
+              "Nhân Sự (tâm vòng = Quân số; vòng chia Hiện hữu / Tuyển mới; Nghỉ việc ghi riêng dưới vòng)",
               "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
               "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0"
             ],
@@ -3911,7 +3911,7 @@
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (Hiện hữu 43, Tuyển mới 3, Nghỉ việc 1), Thâm Niên, Cấp Độ.",
+          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (tâm vòng 46 = Hiện hữu 43 + Tuyển mới 3; dòng Nghỉ việc: 1 dưới vòng), Thâm Niên, Cấp Độ.",
           "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
           "Chi phí nhân sự bình quân ở chân thẻ Nhân Sự lấy trực tiếp từ ô Lương trung bình (20,4 triệu/người/tháng); khi lọc theo Năm sẽ lấy trung bình cộng 12 tháng."
         ]

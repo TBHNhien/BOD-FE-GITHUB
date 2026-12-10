@@ -221,7 +221,7 @@
   },
   "headcountFlow": {
     "title": "Nhân Sự",
-    "aria": "Biểu đồ vòng tổng nhân sự, tuyển mới và nghỉ việc",
+    "aria": "Biểu đồ vòng quân số hiện tại gồm hiện hữu và tuyển mới",
     "existing": "Hiện hữu",
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
