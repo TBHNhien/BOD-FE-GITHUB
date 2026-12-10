@@ -356,7 +356,7 @@
     "progressLabel": "Tiến độ: {progress}%",
     "tabs": {
       "info": "Thông tin chung & Tài chính",
-      "delivery": "Giai đoạn",
+      "delivery": "Hợp đồng & Giai đoạn",
       "documents": "Hồ sơ & Tài liệu",
       "contract": "Hợp đồng",
       "phases": "Giai đoạn",
@@ -419,7 +419,7 @@
       "complete": "Đủ số liệu",
       "incomplete": "Thiếu số liệu",
       "writeViaPhases": "Ghi tài chính qua từng giai đoạn.",
-      "goToPhases": "Mở tab Giai đoạn"
+      "goToPhases": "Mở tab Hợp đồng & Giai đoạn"
     },
     "contract": {
       "emptyTitle": "Chưa Có Hợp Đồng",
@@ -470,6 +470,8 @@
       "deleteDescription": "Chỉ xoá được giai đoạn chưa nghiệm thu, chưa phát sinh ngày hoặc số tiền.",
       "deleteConfirm": "Xoá giai đoạn",
       "save": "Lưu giai đoạn",
+      "copyFromContract": "Sao chép từ hợp đồng",
+      "copyFromContractHint": "Điền sẵn tên, giá trị HĐ, ngày bắt đầu (ngày hiệu lực hoặc ngày ký) và ngày kết thúc (ngày hết hạn) từ hợp đồng chính. Chưa lưu cho tới khi bấm Lưu giai đoạn.",
       "noData": "Chưa có dữ liệu",
       "groups": {
         "basic": "Cơ bản",
@@ -645,7 +647,7 @@
         "OTHER": "Chi phí khác"
       },
       "arUnknown": "Chưa đủ số liệu",
-      "arReadOnlyHint": "Chỉ đọc: BE tổng hợp từ công nợ các giai đoạn (Giá trị HĐ − Thực thu chưa VAT), không gồm dòng chung chưa phân bổ. Nhập ở tab Giai đoạn.",
+      "arReadOnlyHint": "Chỉ đọc: BE tổng hợp từ công nợ các giai đoạn (Giá trị HĐ − Thực thu chưa VAT), không gồm dòng chung chưa phân bổ. Nhập ở tab Hợp đồng & Giai đoạn.",
       "arPartial": "Mới có số của {known}/{total} giai đoạn nên chưa tính được tổng."
     },
     "documents": {
@@ -2385,7 +2387,7 @@
         "FINANCE_INCOMPLETE": "Thiếu giá trị HĐ, thực thu hoặc chi phí ở một hoặc nhiều giai đoạn.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Tổng giá trị phân bổ các giai đoạn chưa khớp hoặc chưa đủ so với giá trị hợp đồng.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn.",
-        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Giai đoạn để rà soát và nhập Thực thu chưa VAT."
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Hợp đồng & Giai đoạn để rà soát và nhập Thực thu chưa VAT."
       },
       "dxTitle": "Chi Tiết Chuyển Đổi Số"
     },
@@ -3614,23 +3616,28 @@
             ],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục",
-              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn (Giá trị HĐ, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Thông tin chung & Tài chính (Cơ cấu chi phí)",
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Giá trị HĐ hợp đồng và giai đoạn, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Thông tin chung & Tài chính (Cơ cấu chi phí)",
               "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ. Giai đoạn còn số cũ được báo riêng"
             ],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
-              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí 4 nhóm); Giá trị HĐ ở tab Hợp đồng",
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí 4 nhóm); Giá trị HĐ ở phần Hợp đồng cùng tab",
               "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Doanh thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; tháng chưa có số để trống, không vẽ thành 0. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
             ],
             [
               "Chi Tiết → Nghiệm Thu & Thanh Toán → Công nợ giai đoạn",
-              "Quản lý dự án → tab Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn và Thực thu (chưa VAT)",
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn và Thực thu (chưa VAT)",
               "BE tính Giá trị HĐ giai đoạn − Thực thu; âm khi thu vượt HĐ, không ép về 0. Thiếu một trong hai thì hiện —. Cho phép thêm giai đoạn kể cả khi dự án đã nghiệm thu"
             ],
             [
               "Chi Tiết → Nghiệm Thu & Thanh Toán → nhãn trạng thái thanh toán của giai đoạn",
-              "Quản lý dự án → tab Giai đoạn → ô Trạng thái thanh toán (Chưa thanh toán / Thanh toán một phần / Đã thanh toán đủ (Hết công nợ) / Chưa chọn)",
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn → ô Trạng thái thanh toán (Chưa thanh toán / Thanh toán một phần / Đã thanh toán đủ (Hết công nợ) / Chưa chọn)",
               "Hiện đúng lựa chọn đã lưu, tách riêng khỏi Trạng thái nghiệm thu; Chưa chọn thì không hiện nhãn. Số Thực thu và Công nợ vẫn lấy từ các ô tiền, không tự đổi theo lựa chọn này"
+            ],
+            [
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn → nút Sao chép từ hợp đồng",
+              "Hợp đồng chính ở đầu tab (Tên, Giá trị chưa thuế, Ngày hiệu lực / Ngày ký, Ngày hết hạn)",
+              "Điền sẵn Tên giai đoạn, Giá trị HĐ, Ngày bắt đầu và Ngày kết thúc thực tế; ô hợp đồng trống thì giữ nguyên. Chỉ hiện khi dự án đã có hợp đồng; phải bấm Lưu giai đoạn mới ghi"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
@@ -3654,7 +3661,7 @@
             ],
             [
               "Chi Tiết → Hiệu Quả Tài Chính Dự Án (PnL), Thực Thu & Thực Chi",
-              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
+              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
               "Doanh thu và thực thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; giai đoạn thiếu ngày chỉ có trong tổng hiện tại. Thực chi chưa có nguồn nhập nên để trống"
             ],
             [
@@ -3908,7 +3915,7 @@
         "title": "Ví Dụ: Ghi Tài Chính Dự Án (Màn Dự Án)",
         "intro": "Hiện ở Phân hệ 2 → Dự Án (Tổng Quan Tài Chính Danh Mục, thẻ từng dự án, trang Chi Tiết). Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
         "steps": [
-          "Vào Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án, chọn dự án, mở tab Giai đoạn.",
+          "Vào Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án, chọn dự án, mở tab Hợp đồng & Giai đoạn.",
           "Nếu dự án chưa có giai đoạn, thêm một giai đoạn tên “Tài chính chung” rồi lưu.",
           "Trên thẻ giai đoạn, bấm “Ghi tài chính”.",
           "Chọn Ngày báo cáo là ngày cuối tháng muốn ghi (ví dụ 31/10/2026). Không chọn được ngày tương lai.",

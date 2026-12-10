@@ -27,6 +27,7 @@ export const ProjectPhasesTab = ({
   const projectAccepted = project.status === PROJECT_LIFECYCLE.ACCEPTED;
 
   const phasesQuery = useQuery(projectQueries.phases(projectId));
+  const contract = useQuery(projectQueries.contract(projectId)).data ?? null;
   const [addingNew, setAddingNew] = useState(false);
 
   const phases = [...(phasesQuery.data ?? [])].sort((a, b) => a.sequence - b.sequence);
@@ -92,6 +93,7 @@ export const ProjectPhasesTab = ({
             <ProjectPhaseInlineCard
               project={project}
               phase={null}
+              contract={contract}
               projectAccepted={projectAccepted}
               canUpdate={canUpdate}
               canFinanceUpdate={canFinanceUpdate}
@@ -104,6 +106,7 @@ export const ProjectPhasesTab = ({
               key={phase.id}
               project={project}
               phase={phase}
+              contract={contract}
               projectAccepted={projectAccepted}
               canUpdate={canUpdate}
               canFinanceUpdate={canFinanceUpdate}

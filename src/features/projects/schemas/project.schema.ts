@@ -561,6 +561,17 @@ export const PHASE_FORM_FIELD_MAP: Record<string, Path<PhaseFormValues>> = {
   AcceptedDate: "acceptedDate",
 };
 
+/** Nút "Sao chép từ hợp đồng": chỉ lấy các ô hợp đồng có dữ liệu, ô trống không ghi đè giai đoạn. */
+export const contractToPhaseValues = (contract: ProjectContract): Partial<PhaseFormValues> => {
+  const values: Partial<PhaseFormValues> = {
+    name: contract.name,
+    contractValue: apiMoneyToInput(contract.contractValue),
+    actualStartDate: contract.effectiveDate ?? contract.signedDate ?? "",
+    actualEndDate: contract.expiryDate ?? "",
+  };
+  return Object.fromEntries(Object.entries(values).filter(([, value]) => value !== ""));
+};
+
 export const isLegacyPhase = (phase: Pick<ProjectPhase, "financeMode"> | null): boolean =>
   phase?.financeMode === PROJECT_PHASE_FINANCE_MODE.LEGACY;
 
