@@ -20,8 +20,6 @@ import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryKeys, dataEntryQueries } from "../queries/data-entry.queries";
 import { saveRevenueCostTotals } from "../services/data-entry.service";
 import { buildRevenueTotalsAutofill } from "../utils/data-entry.autofill";
-import { findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
-import { TotalMismatchNotice } from "./TotalMismatchNotice";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 const ROWS = ["revenueTotal"] as const;
@@ -67,17 +65,6 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
 
   const dirtyMonths = MONTHS.filter((month) =>
     ROWS.some((row) => valueOf(row, month) !== baseline(row, month)),
-  );
-
-  // So với số đang gõ (chưa lưu) để thấy lệch ngay.
-  const mismatches = MONTHS.flatMap((month) =>
-    [
-      findMismatch(
-        month,
-        toNumber(valueOf("revenueTotal", month)),
-        monthOf(month)?.revenueParts ?? null,
-      ),
-    ].filter((x): x is TotalMismatch => x !== null),
   );
 
   const onSave = async () => {
@@ -256,7 +243,6 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
               </tbody>
             </table>
           </div>
-          <TotalMismatchNotice mismatches={mismatches} hint={t("mismatchHint")} />
         </div>
       )}
     </SectionCard>

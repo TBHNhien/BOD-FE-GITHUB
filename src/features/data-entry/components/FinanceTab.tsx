@@ -3,16 +3,9 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  CircleDollarSign,
-  FileText,
-  Percent,
-  ReceiptText,
-  TrendingDown,
-  TrendingUp,
-} from "lucide-react";
+import { FileText, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import {
   DetailFormSkeleton,
   ErrorState,
@@ -21,7 +14,7 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_FINANCE_FORM,
@@ -33,15 +26,8 @@ import {
 import { saveFinanceMonth } from "../services/data-entry.service";
 import type { ActiveTabController } from "../types/data-entry.type";
 import { buildFinanceAutofill } from "../utils/data-entry.autofill";
-import {
-  canonicalToNullableNumber,
-  formatShortMonthLabel,
-  shiftYearMonth,
-  sumNullable,
-} from "../utils/data-entry.utils";
-import { findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
+import { formatShortMonthLabel, shiftYearMonth } from "../utils/data-entry.utils";
 import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
-import { TotalMismatchNotice } from "./TotalMismatchNotice";
 import { applyPreviousMonthValues } from "./copy-previous-month";
 import { DataEntryNumericField } from "./DataEntryNumericField";
 import { useFastEntryForm } from "./use-fast-entry-form";
@@ -51,9 +37,6 @@ interface FinanceTabProps {
   canWrite: boolean;
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
-
-const REVENUE_KEYS = ["revProject", "revSaas", "revService", "revOther"] as const;
-const COGS_KEYS = ["cogsProject", "cogsSaas", "cogsService", "cogsOther"] as const;
 
 /** Số đầy đủ (vd 2.750.000.000 ₫) — không rút tỷ/triệu để copy khớp lưới tổng. */
 const formatCurrencyOrDash = (value: number | null): string =>
@@ -98,39 +81,11 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     onSubmit: submitForm,
   });
 
-  const watched = useWatch({ control: form.control });
-  const live = useMemo(() => {
-    const revProject = canonicalToNullableNumber(watched.revProject ?? "");
-    const revSaas = canonicalToNullableNumber(watched.revSaas ?? "");
-    const revService = canonicalToNullableNumber(watched.revService ?? "");
-    const revOther = canonicalToNullableNumber(watched.revOther ?? "");
-
-    const cogsProject = canonicalToNullableNumber(watched.cogsProject ?? "");
-    const cogsSaas = canonicalToNullableNumber(watched.cogsSaas ?? "");
-    const cogsService = canonicalToNullableNumber(watched.cogsService ?? "");
-    const cogsOther = canonicalToNullableNumber(watched.cogsOther ?? "");
-    const taxAmount = canonicalToNullableNumber(watched.taxAmount ?? "");
-
-    const totalRevenue = sumNullable([revProject, revSaas, revService, revOther]);
-    const totalCogs = sumNullable([cogsProject, cogsSaas, cogsService, cogsOther]);
-    const grossProfit =
-      totalRevenue !== null || totalCogs !== null ? (totalRevenue ?? 0) - (totalCogs ?? 0) : null;
-    const grossMargin =
-      grossProfit !== null && totalRevenue !== null && totalRevenue > 0
-        ? (grossProfit / totalRevenue) * 100
-        : null;
-    const afterTaxRef = grossProfit !== null && taxAmount !== null ? grossProfit - taxAmount : null;
-
-    return { totalRevenue, totalCogs, grossProfit, grossMargin, afterTaxRef };
-  }, [watched]);
-
-  // So tổng doanh thu đang gõ với Tổng doanh thu nhập ở lưới tổng (tab Chi phí doanh nghiệp).
-  const mismatches = [
-    findMismatch(Number(month.slice(5, 7)), record?.totals.revenue ?? null, live.totalRevenue),
-  ].filter((x): x is TotalMismatch => x !== null);
-
-  const prevValues = useMemo(() => (prev ? toFinanceFormValues(prev) : null), [prev]);
-  const hasPreviousMonthData = Boolean(prevValues && Object.values(prevValues).some(Boolean));
+  const prevValues = useMemo(
+    () => (prev ? { taxAmount: toFinanceFormValues(prev).taxAmount } : null),
+    [prev],
+  );
+  const hasPreviousMonthData = Boolean(prevValues?.taxAmount);
 
   const handleCopyPrevious = useCallback(() => {
     applyPreviousMonthValues({
@@ -199,112 +154,13 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         }}
         className="space-y-5"
       >
-        {/* Tổng doanh thu toàn công ty (nhập ở lưới Chi phí DN) — hiện luôn trên tab để so với cộng nguồn. */}
+        {/* Tổng doanh thu toàn công ty (nhập ở lưới Chi phí DN) — hiển thị tham chiếu. */}
         <KpiTile
           label={t("finance.kpi.companyRevenueTotal")}
           value={formatCurrencyOrDash(record?.totals.revenue ?? null)}
           icon={<TrendingUp />}
           iconTone="success"
         />
-
-        {/* Dải chỉ số tính live từ các ô theo nguồn */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-          <KpiTile
-            label={t("finance.kpi.totalRevenue")}
-            value={formatCurrencyOrDash(live.totalRevenue)}
-            icon={<TrendingUp />}
-            iconTone="success"
-          />
-          <KpiTile
-            label={t("finance.kpi.totalCogs")}
-            value={formatCurrencyOrDash(live.totalCogs)}
-            icon={<TrendingDown />}
-            iconTone="warning"
-          />
-          <KpiTile
-            label={t("finance.kpi.grossProfit")}
-            value={formatCurrencyOrDash(live.grossProfit)}
-            icon={<CircleDollarSign />}
-            iconTone={live.grossProfit !== null && live.grossProfit < 0 ? "danger" : "primary"}
-          />
-          <KpiTile
-            label={t("finance.kpi.grossMargin")}
-            value={live.grossMargin === null ? "—" : `${formatDecimal(live.grossMargin)}%`}
-            icon={<Percent />}
-            iconTone={live.grossMargin !== null && live.grossMargin < 0 ? "danger" : "info"}
-          />
-          <KpiTile
-            label={t("finance.kpi.afterTaxRef")}
-            value={formatCurrencyOrDash(live.afterTaxRef)}
-            icon={<ReceiptText />}
-            iconTone="primary"
-          />
-        </div>
-
-        <TotalMismatchNotice mismatches={mismatches} hint={t("totalMismatch.financeHint")} />
-
-        {/* Doanh thu & Giá vốn 2 thẻ song song */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-          <SectionCard
-            titleIcon={TrendingUp}
-            title={t("finance.revenueCard")}
-            headerRight={
-              <div className="flex items-center gap-3">
-                <span className="text-foreground text-sm font-semibold tabular-nums">
-                  {t("finance.cardTotal", { value: formatCurrencyOrDash(live.totalRevenue) })}
-                </span>
-                {canWrite && (
-                  <ClearCardButton
-                    title={t("finance.revenueCard")}
-                    onClear={() => clearFields(REVENUE_KEYS)}
-                  />
-                )}
-              </div>
-            }
-          >
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {REVENUE_KEYS.map((key) => (
-                  <DataEntryNumericField<FinanceFormValues>
-                    key={key}
-                    name={key}
-                    label={t(`finance.fields.${key}`)}
-                  />
-                ))}
-              </div>
-            </div>
-          </SectionCard>
-
-          <SectionCard
-            titleIcon={ReceiptText}
-            title={t("finance.cogsCard")}
-            headerRight={
-              <div className="flex items-center gap-3">
-                <span className="text-foreground text-sm font-semibold tabular-nums">
-                  {t("finance.cardTotal", { value: formatCurrencyOrDash(live.totalCogs) })}
-                </span>
-                {canWrite && (
-                  <ClearCardButton
-                    title={t("finance.cogsCard")}
-                    onClear={() => clearFields(COGS_KEYS)}
-                  />
-                )}
-              </div>
-            }
-          >
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {COGS_KEYS.map((key) => (
-                  <DataEntryNumericField<FinanceFormValues>
-                    key={key}
-                    name={key}
-                    label={t(`finance.fields.${key}`)}
-                  />
-                ))}
-              </div>
-            </div>
-          </SectionCard>
-        </div>
 
         <SectionCard
           titleIcon={FileText}
@@ -330,12 +186,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           canWrite={canWrite}
           onAutofill={() => {
             const sample = buildFinanceAutofill();
-            for (const [key, val] of Object.entries(sample) as [
-              keyof FinanceFormValues,
-              string,
-            ][]) {
-              form.setValue(key, val, { shouldDirty: true });
-            }
+            form.setValue("taxAmount", sample.taxAmount, { shouldDirty: true });
           }}
         />
       </form>

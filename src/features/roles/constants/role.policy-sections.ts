@@ -48,8 +48,11 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
   {
     key: "documents",
     icon: "file",
-    // shortcut: BE chưa có Document.* — phân hệ hiện cho mọi tài khoản, gắn quyền khi BE cấp.
-    screens: [{ key: "documents", modules: [] }],
+    screens: [
+      // shortcut: BE chưa có Document.* — Tổng quan hiện cho mọi tài khoản, gắn quyền khi BE cấp.
+      { key: "documents", modules: [] },
+      { key: "documentsAi", modules: ["Ai"] },
+    ],
   },
   {
     key: "crm",
@@ -103,4 +106,5 @@ export const POLICY_ACTION_ORDER: readonly string[] = [
   "DocumentConfirm",
   "DocumentCorrect",
   "FinanceUpdate",
+  "Chat",
 ];
