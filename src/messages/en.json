@@ -2651,7 +2651,7 @@
         "wonCount": "{won} won · {lost} lost · {projects} projects · {saas} SaaS"
       },
       "funnel": {
-        "title": "Customer Conversion Funnel",
+        "title": "Conversion Funnel (Total)",
         "leads": "Leads",
         "opportunities": "Opportunities",
         "customers": "Customers",
@@ -2665,7 +2665,7 @@
         "note": "Conversion rates are calculated for the selected report period."
       },
       "trend": {
-        "title": "Leads · Opportunities · Closed Won By Month"
+        "title": "Conversion Funnel By Month"
       },
       "priorityLeads": {
         "title": "Priority Leads",
@@ -3791,9 +3791,9 @@
               "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
             ],
             [
-              "Opportunities (Opty), Leads · Opportunities · Closed Won By Month, Line-specific Close-Won",
+              "Opportunities (Opty), Conversion Funnel By Month, Line-specific Close-Won",
               "Opty → Create opportunity, or Lead → Convert to opportunity; drag and drop to change stage; click Close won to complete",
-              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Leads · Opportunities · Closed Won By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
+              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
             ],
             [
               "Existing customers, Customer Portfolio & Province Filter",
