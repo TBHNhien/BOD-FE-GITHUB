@@ -3504,14 +3504,14 @@
               "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
             ],
             [
-              "Tổng Quan P&L – Giá vốn (COGS) & LN gộp (vòng trong)",
-              "Không nhập tổng: Giá vốn (COGS) lấy tổng toàn bộ các nhóm ở lưới Chi phí năm (Chi phí doanh nghiệp)",
-              "Vòng trong cộng đúng 100% Doanh thu: Giá vốn (COGS) = tổng chi phí doanh nghiệp; LN gộp = Doanh thu − Giá vốn (COGS)"
+              "P&L – lát Chi phí",
+              "Không nhập tổng: Chi phí lấy tổng toàn bộ các nhóm ở lưới Chi phí năm (Chi phí doanh nghiệp)",
+              "Biểu đồ một vòng, tâm là Doanh thu: Chi phí + Thuế + LN sau thuế = 100% Doanh thu"
             ],
             [
-              "Tổng Quan P&L – Chi tiết, Thuế & LN sau thuế (vòng ngoài)",
-              "Chi tiết chi phí lấy từ lưới Chi phí năm; Thuế nhập ở Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
-              "Bỏ trống Thuế thì tự tính 20% trên LN gộp; LN sau thuế = LN gộp − Thuế. Di chuột vào từng lát (vòng trong & vòng ngoài) để xem giá trị và tỷ trọng chi tiết"
+              "P&L – lát Thuế & LN sau thuế",
+              "Thuế nhập ở Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
+              "Bỏ trống Thuế thì tự tính 20% trên (Doanh thu − Chi phí); LN sau thuế = Doanh thu − Chi phí − Thuế. Di chuột vào từng lát để xem giá trị chi tiết; chi tiết từng nhóm chi phí xem ở biểu đồ Chi Phí bên cạnh"
             ],
             [
               "Doanh Thu (biểu đồ tròn 3 mảng)",
@@ -3792,12 +3792,9 @@
             ],
             [
               "Danh mục & từ điển → Chi phí doanh nghiệp (lưới Chi phí năm theo nhóm)",
-              "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và Tổng Quan P&L (Giá vốn COGS vòng trong, chi tiết chi phí vòng ngoài & tính LN gộp = Doanh thu − COGS)"
+              "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và P&L (lát Chi phí; LN sau thuế = Doanh thu − Chi phí − Thuế)"
             ],
-            [
-              "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
-              "1 → Điều Hành → Tổng Quan P&L (lát Thuế ở vòng ngoài)"
-            ],
+            ["Nhập số liệu → Tài chính → Thuế TNDN thực nộp", "1 → Điều Hành → P&L (lát Thuế)"],
             [
               "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
               "1 → Điều Hành → Hồ Sơ Kế Toán"
@@ -3862,7 +3859,7 @@
           "rows": [["Thuế TNDN thực nộp", "50.000.000"]]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Tổng Quan P&L (lát Thuế ở vòng ngoài; nếu bỏ trống hệ thống tự tính 20% trên LN gộp).",
+          "Hiện ở Phân hệ 1 → Điều Hành → P&L (lát Thuế; nếu bỏ trống hệ thống tự tính 20% trên Doanh thu − Chi phí).",
           "Biểu đồ tròn Doanh Thu (3 mảng) được BE tổng hợp tự động từ Dự án, SaaS và Chuyển đổi số; Giá vốn (COGS) lấy tổng từ lưới Chi phí doanh nghiệp."
         ]
       },
@@ -3890,7 +3887,7 @@
           ]
         },
         "notes": [
-          "Tổng Quan P&L lọc Tháng 10/2026: tâm 5 tỷ Doanh thu; vòng trong gồm Giá vốn (COGS) 2 tỷ (40%) và LN gộp 3 tỷ (60%); vòng ngoài gồm chi tiết từng nhóm chi phí (tổng 40%), Thuế 0,6 tỷ (12%) và LN sau thuế 2,4 tỷ (48%).",
+          "Tổng Quan P&L lọc Tháng 10/2026: tâm 5 tỷ Doanh thu; một vòng gồm Chi phí 2 tỷ (40%), Thuế 0,6 tỷ (12%) và LN sau thuế 2,4 tỷ (48%).",
           "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
           "Lưu tab Tài chính không làm mất Tổng doanh thu; lưu thẻ Tổng Doanh Thu không làm mất số ở tab Tài chính."
         ]
