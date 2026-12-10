@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { ChartColumnIncreasing } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
@@ -19,9 +20,9 @@ const PLOT_H = H - PAD.top - PAD.bottom;
 
 const COLORS = {
   opening: "var(--primary)",
-  hires: "var(--chart-1)",
-  leavers: "var(--chart-2)",
-  total: "var(--chart-4)",
+  hires: CHART_PALETTE[0],
+  leavers: CHART_PALETTE[1],
+  total: CHART_PALETTE[2],
 } as const;
 
 const range = (from: number, to: number, step: number): number[] =>

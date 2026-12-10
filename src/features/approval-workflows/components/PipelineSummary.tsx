@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Workflow } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
@@ -9,13 +10,7 @@ import type { WorkflowProcess } from "../types/workflow.type";
 import { currentStep } from "../utils/workflow.utils";
 import { STEP_ICONS } from "./WorkflowStepper";
 
-const STEP_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-] as const;
+const STEP_COLORS = CHART_PALETTE;
 
 /** Mũi tên chỉ sang phải (từ md): cạnh phải nhọn, cạnh trái lõm trừ bước đầu. Màn hẹp: mũi tên chỉ xuống. */
 const CHEVRON_FIRST =

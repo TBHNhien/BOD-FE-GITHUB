@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -204,7 +205,7 @@ export const ProjectPortfolioView = () => {
           {
             label: t("portfolio.customerCard.others", { count: restCustomers.length }),
             value: restCount,
-            color: "var(--chart-5)",
+            color: CHART_PALETTE[4],
             text: `${restCount} (${formatDecimal(percentOfTotal(restCount))}%)`,
           },
         ]
@@ -453,19 +454,19 @@ export const ProjectPortfolioView = () => {
                     bars={[
                       {
                         label: t("portfolio.pnlCard.revenue"),
-                        color: "var(--chart-1)",
+                        color: CHART_PALETTE[0],
                         values: trend.map((point) => point.revenue),
                       },
                       {
                         label: t("portfolio.pnlCard.cost"),
-                        color: "var(--chart-2)",
+                        color: CHART_PALETTE[1],
                         values: trend.map((point) => point.cost),
                       },
                     ]}
                     lines={[
                       {
                         label: t("portfolio.pnlCard.profit"),
-                        color: "var(--chart-4)",
+                        color: CHART_PALETTE[2],
                         values: trend.map((point) => point.profit),
                       },
                     ]}
@@ -475,9 +476,9 @@ export const ProjectPortfolioView = () => {
                   <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
                     {(
                       [
-                        ["revenue", "var(--chart-1)"],
-                        ["cost", "var(--chart-2)"],
-                        ["profit", "var(--chart-4)"],
+                        ["revenue", CHART_PALETTE[0]],
+                        ["cost", CHART_PALETTE[1]],
+                        ["profit", CHART_PALETTE[2]],
                       ] as const
                     ).map(([key, color]) => (
                       <span key={key} className="inline-flex shrink-0 items-center gap-1.5">

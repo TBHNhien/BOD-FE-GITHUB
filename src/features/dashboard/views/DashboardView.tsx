@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { ChartPie, Landmark, ReceiptText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -34,7 +35,7 @@ const BILLION = 1_000_000_000;
 // shortcut: Dòng tiền tạm ẩn (CHRO 05/12/2026) vì BE chưa có số thực thu/thực chi; bật lại khi BE trả dòng tiền thật.
 const SHOW_CASHFLOW_SECTION: boolean = false;
 
-const REVENUE_3_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
+const REVENUE_3_COLORS = CHART_PALETTE;
 
 const REVENUE_SEGMENT_LABEL_KEY = {
   PROJECT: "revenueSources.project",
@@ -46,9 +47,9 @@ type CostGroup = "personnel" | "infrastructure" | "operations" | "other";
 
 /** 4 nhóm chi phí chốt trong họp BOD 04/12/2026 (đồng bộ báo cáo kế toán tháng). */
 const COST_GROUPS: readonly { key: CostGroup; color: string }[] = [
-  { key: "personnel", color: "var(--chart-1)" },
-  { key: "infrastructure", color: "var(--chart-3)" },
-  { key: "operations", color: "var(--chart-5)" },
+  { key: "personnel", color: CHART_PALETTE[0] },
+  { key: "infrastructure", color: CHART_PALETTE[1] },
+  { key: "operations", color: CHART_PALETTE[2] },
   { key: "other", color: "var(--muted-foreground)" },
 ];
 

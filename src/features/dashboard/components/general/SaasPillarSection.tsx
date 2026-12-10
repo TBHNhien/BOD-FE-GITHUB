@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { ArrowDownRight, ArrowUpRight, Layers, Tags, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard, TruncatedText } from "@/shared/components";
@@ -18,9 +19,9 @@ import type {
 } from "../../types/general.type";
 
 const TIER_COLORS: Record<SaasPricingTierCode, string> = {
-  enterprise: "var(--chart-1)",
-  pro: "var(--chart-4)",
-  starter: "var(--chart-2)",
+  enterprise: CHART_PALETTE[0],
+  pro: CHART_PALETTE[1],
+  starter: CHART_PALETTE[2],
 };
 
 interface SaasPortfolioSummaryCardProps {

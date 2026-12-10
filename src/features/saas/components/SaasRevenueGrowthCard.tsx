@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
@@ -24,7 +25,7 @@ const PLOT_H = H - PAD.top - PAD.bottom;
 
 const COLORS = {
   revenue: "var(--primary)",
-  growth: "var(--chart-4)",
+  growth: CHART_PALETTE[1],
 } as const;
 
 const isFiniteNum = (v: number | null | undefined): v is number =>

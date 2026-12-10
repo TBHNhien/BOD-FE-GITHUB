@@ -1,10 +1,6 @@
-export const CHART_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-] as const;
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
+
+export const CHART_COLORS = CHART_PALETTE;
 
 interface LineLegendProps {
   items: readonly { label: string; color: string; shape?: "square" | "dot" }[];

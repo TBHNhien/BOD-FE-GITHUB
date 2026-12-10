@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ComboChart, SectionCard } from "@/shared/components";
@@ -61,12 +62,12 @@ export const ExecutiveCashflowBarCard = ({
           bars={[
             {
               label: t("actualIn"),
-              color: "var(--chart-1)",
+              color: CHART_PALETTE[0],
               values: points.map((p) => p.cashInBillion),
             },
             {
               label: t("actualOut"),
-              color: "var(--chart-2)",
+              color: CHART_PALETTE[1],
               values: points.map((p) => p.cashOutBillion),
             },
           ]}
@@ -76,8 +77,8 @@ export const ExecutiveCashflowBarCard = ({
         />
         <SeriesLegend
           items={[
-            { label: t("actualIn"), color: "var(--chart-1)" },
-            { label: t("actualOut"), color: "var(--chart-2)" },
+            { label: t("actualIn"), color: CHART_PALETTE[0] },
+            { label: t("actualOut"), color: CHART_PALETTE[1] },
           ]}
         />
       </div>

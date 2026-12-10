@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { ChartColumn } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,8 +13,8 @@ import {
 import { SeriesLegend } from "./chart-parts";
 
 const BILLION = 1_000_000_000;
-const REVENUE_COLOR = "var(--chart-1)";
-const COST_COLOR = "var(--chart-2)";
+const REVENUE_COLOR = CHART_PALETTE[0];
+const COST_COLOR = CHART_PALETTE[1];
 
 /**
  * Kế toán — "Doanh thu và Chi phí", số phát sinh từng tháng. Theo bộ lọc kỳ: Năm → 12 tháng, Tháng → đúng tháng đó.

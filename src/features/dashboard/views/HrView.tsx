@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { Award, CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,15 +19,10 @@ import {
 import { hrQueries } from "../queries/hr.queries";
 import type { HrDepartment, HrKpi } from "../types/hr.type";
 
-const TENURE_COLORS = [
-  "var(--chart-2)",
-  "var(--chart-5)",
-  "var(--chart-4)",
-  "var(--chart-1)",
-] as const;
+const TENURE_COLORS = CHART_PALETTE;
 /** Hiện hữu · Tuyển mới (xanh) · Nghỉ việc (đỏ). */
 const FLOW_COLORS = ["var(--chart-4)", "var(--success)"] as const;
-const LEVEL_COLORS = ["var(--chart-3)", "var(--chart-1)", "var(--chart-4)"] as const;
+const LEVEL_COLORS = CHART_PALETTE;
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
 const buildDivisionRows = (

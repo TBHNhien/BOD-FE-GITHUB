@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
@@ -37,13 +38,13 @@ export const ExecutivePnlDonutCard = ({
     revenueBillion > 0 ? `${Math.round((value / revenueBillion) * 100)}%` : undefined;
 
   const items = [
-    { key: "cost", label: t("cost"), value: costBillion, color: "var(--chart-3)" },
-    { key: "tax", label: t("tax"), value: taxBillion, color: "var(--chart-2)" },
+    { key: "cost", label: t("cost"), value: costBillion, color: CHART_PALETTE[1] },
+    { key: "tax", label: t("tax"), value: taxBillion, color: CHART_PALETTE[2] },
     {
       key: "eat",
       label: t("profitAfterTax"),
       value: profitAfterTaxBillion,
-      color: "var(--chart-1)",
+      color: CHART_PALETTE[0],
     },
   ];
 

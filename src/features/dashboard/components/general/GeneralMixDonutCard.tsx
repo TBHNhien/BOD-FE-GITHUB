@@ -1,14 +1,15 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { LucideIcon } from "lucide-react";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { GeneralAmount, GeneralRevenueCode } from "../../types/general.type";
 
 const COLORS: Record<GeneralRevenueCode, string> = {
-  project: "var(--chart-1)",
-  saas: "var(--chart-4)",
-  other: "var(--chart-5)",
+  project: CHART_PALETTE[0],
+  saas: CHART_PALETTE[1],
+  other: CHART_PALETTE[2],
 };
 
 interface GeneralMixDonutCardProps {

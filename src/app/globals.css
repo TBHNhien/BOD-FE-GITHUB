@@ -25,6 +25,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-chart-6: var(--chart-6);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -134,6 +135,8 @@
   --chart-3: #fb6b3d;
   --chart-4: #4285f4;
   --chart-5: #7c5dfa;
+  /* Đỏ gạch — màu phân loại thứ 4 của biểu đồ; KHÁC --destructive (đỏ báo lỗi). */
+  --chart-6: #b5473c;
   --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #3d4f46;
@@ -178,6 +181,7 @@
   --chart-3: #ff7849;
   --chart-4: #60a5fa;
   --chart-5: #a78bfa;
+  --chart-6: #d9625a;
   --sidebar: #131d18;
   --sidebar-foreground: #cfe0d7;
   --sidebar-primary: #34d399;

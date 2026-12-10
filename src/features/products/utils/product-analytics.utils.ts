@@ -1,3 +1,4 @@
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { StatusTone } from "@/shared/components";
 import {
   PRODUCT_PRICING_MODEL_PRESETS,
@@ -7,13 +8,7 @@ import {
 } from "../constants/product.constants";
 import type { ProductAnalyticsItem } from "../types/product-analytics.type";
 
-export const CHART_PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-] as const;
+export { CHART_PALETTE };
 
 export const getChartColor = (index: number): string => CHART_PALETTE[index % CHART_PALETTE.length];
 

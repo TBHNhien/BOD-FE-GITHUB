@@ -1,15 +1,9 @@
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 
-export const PB_PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-3)",
-  "var(--chart-2)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--muted-foreground)",
-] as const;
+export const PB_PALETTE = CHART_PALETTE;
 
 export interface LegendRow {
   key?: string;

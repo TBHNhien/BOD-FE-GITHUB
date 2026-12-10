@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -59,16 +60,7 @@ const isStatusFilter = (value: string): value is StatusFilter =>
 const isCustomerTier = (value: string): value is CustomerTier =>
   (CUSTOMER_TIERS as readonly string[]).includes(value);
 
-const CHART_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--primary)",
-  "var(--success)",
-  "var(--warning)",
-] as const;
+const CHART_COLORS = CHART_PALETTE;
 
 const normalizeSearch = (raw: string): string =>
   raw

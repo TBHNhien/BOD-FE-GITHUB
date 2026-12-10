@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Coins } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
@@ -13,10 +14,10 @@ import type {
 import { deriveHrCostMetrics } from "../../utils/hr-cost.utils";
 
 const CATEGORY_COLORS: Record<HrCostCategoryKey, string> = {
-  salary: "var(--chart-1)",
-  bonus: "var(--chart-4)",
-  benefits: "var(--chart-2)",
-  trainingRecruit: "var(--chart-5)",
+  salary: CHART_PALETTE[0],
+  bonus: CHART_PALETTE[1],
+  benefits: CHART_PALETTE[2],
+  trainingRecruit: CHART_PALETTE[3],
 };
 
 const ORDERED_KEYS: readonly HrCostCategoryKey[] = [
