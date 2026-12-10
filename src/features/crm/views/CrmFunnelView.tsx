@@ -9,6 +9,7 @@ import {
   Building2,
   Filter,
   Handshake,
+  Info,
   Layers,
   TrendingUp,
   UserPlus,
@@ -19,6 +20,7 @@ import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  AppTooltip,
   DataCardSkeleton,
   DateInput,
   ErrorState,
@@ -33,6 +35,7 @@ import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { CRM_OPEN_STAGES, CRM_PRIORITY_TONE } from "../constants/crm.constants";
+import { CrmConversionFunnel } from "../components/CrmConversionFunnel";
 import { CrmKeyValueList, CrmKpiCard } from "../components/crm-ui";
 import { CrmStatusBreakdownSection } from "../components/CrmStatusBreakdownSection";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
@@ -44,8 +47,6 @@ const FILTER_PARSERS = {
   ownerUserId: parseAsInteger,
   industryId: parseAsInteger,
 };
-
-const FUNNEL_MIN_WIDTH_PCT = 40;
 
 const STAGE_TILE_CLASS: Record<CrmOpenPipelineStage, string> = {
   DISCOVERY: "border border-chart-4/50 bg-chart-4/12",
@@ -174,37 +175,6 @@ export const CrmFunnelView = () => {
   const opportunityCount = data?.opportunityCount ?? 0;
   const customerCount = data?.customerCount ?? 0;
 
-  const funnelBase = Math.max(leadCount, opportunityCount, customerCount, 1);
-  const toFunnelWidth = (count: number) =>
-    Math.min(Math.max((count / funnelBase) * 100, FUNNEL_MIN_WIDTH_PCT), 100);
-
-  const funnelTiers = [
-    {
-      key: "leads",
-      label: t("overview.funnel.leads"),
-      count: leadCount,
-      widthPct: toFunnelWidth(leadCount),
-      href: canReadLeads ? PATHS.CRM.LEADS : undefined,
-      barClass: "bg-chart-1 text-primary-foreground",
-    },
-    {
-      key: "opportunities",
-      label: t("overview.funnel.opportunities"),
-      count: opportunityCount,
-      widthPct: toFunnelWidth(opportunityCount),
-      href: canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined,
-      barClass: "bg-brand text-brand-foreground",
-    },
-    {
-      key: "customers",
-      label: t("overview.funnel.customers"),
-      count: customerCount,
-      widthPct: toFunnelWidth(customerCount),
-      href: canReadCustomers ? PATHS.CRM.CUSTOMERS : undefined,
-      barClass: "bg-destructive text-primary-foreground",
-    },
-  ];
-
   const stageRows = CRM_OPEN_STAGES.map((stage) => {
     const item = data?.stageBreakdowns.find((breakdown) => breakdown.stage === stage);
     return {
@@ -306,45 +276,28 @@ export const CrmFunnelView = () => {
                 title={t("overview.funnel.title")}
                 titleIcon={TrendingUp}
                 className="h-full"
+                headerRight={
+                  <AppTooltip content={t("overview.funnel.note")} side="left">
+                    <button
+                      type="button"
+                      aria-label={t("overview.funnel.note")}
+                      className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-7 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      <Info className="size-4" aria-hidden />
+                    </button>
+                  </AppTooltip>
+                }
               >
-                <div className="space-y-5">
-                  <div className="space-y-2">
-                    {funnelTiers.map((tier) => (
-                      <div key={tier.key} className="space-y-2">
-                        <div className="flex justify-center">
-                          <MaybeLink
-                            href={tier.href}
-                            style={{ width: `${tier.widthPct}%` }}
-                            className={cn(
-                              "flex h-11 items-center justify-between gap-2 rounded-xl px-4 whitespace-nowrap transition-opacity",
-                              tier.count > 0
-                                ? tier.barClass
-                                : "border-border text-muted-foreground bg-muted/40 border border-dashed",
-                            )}
-                          >
-                            <span className="text-sm font-semibold">{tier.label}</span>
-                            <span className="text-sm font-bold tabular-nums">
-                              {formatNumber(tier.count)}
-                            </span>
-                          </MaybeLink>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="border-border/70 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
-                    <span className="text-muted-foreground">{t("overview.funnel.note")}</span>
-                    <span className="text-foreground font-semibold tabular-nums">
-                      {t("overview.kpi.leadToOpty", {
-                        rate: formatDecimal(data!.leadToOpportunityRate),
-                      })}{" "}
-                      ·{" "}
-                      {t("overview.kpi.optyToCustomer", {
-                        rate: formatDecimal(data!.opportunityToCustomerRate),
-                      })}
-                    </span>
-                  </div>
-                </div>
+                <CrmConversionFunnel
+                  leadCount={leadCount}
+                  opportunityCount={opportunityCount}
+                  wonCount={data!.wonOpportunityCount}
+                  lostCount={data!.lostOpportunityCount}
+                  leadToOpportunityRate={data!.leadToOpportunityRate}
+                  opportunityToWonRate={data!.opportunityToCustomerRate}
+                  leadsHref={canReadLeads ? PATHS.CRM.LEADS : undefined}
+                  opportunitiesHref={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
+                />
               </SectionCard>
 
               <SectionCard

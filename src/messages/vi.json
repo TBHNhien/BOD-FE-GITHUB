@@ -2615,6 +2615,13 @@
         "leads": "Tiềm năng",
         "opportunities": "Cơ hội",
         "customers": "Khách hàng",
+        "won": "Chốt thắng",
+        "lost": "{count} cơ hội thua",
+        "steps": {
+          "leadToOpty": "Lead → Cơ hội",
+          "optyToWon": "Cơ hội → Chốt thắng",
+          "leadToWon": "Lead → Chốt thắng"
+        },
         "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
       },
       "pipeline": {
@@ -3723,7 +3730,7 @@
             ],
             [
               "Khách hàng hiện hữu, Danh Mục Khách Hàng & Bộ lọc Tỉnh/Thành",
-              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
+              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng",
               "Hỗ trợ lọc theo Trạng thái (Đang hoạt động / Bản nháp / Ngưng hoạt động), Tỉnh/Thành, Lĩnh vực và Người phụ trách"
             ],
             [
@@ -3744,7 +3751,7 @@
             ],
             [
               "Cơ Cấu Customer",
-              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
+              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng",
               "Chỉ tính khách hàng chính thức (Đang hoạt động / Ngưng hoạt động), không tính Bản nháp (DRAFT)"
             ]
           ]
