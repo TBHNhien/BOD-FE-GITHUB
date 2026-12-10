@@ -2,9 +2,11 @@ import type { Path } from "react-hook-form";
 import { z } from "zod";
 import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import {
+  PHASE_PAYMENT_STATUS_NONE,
   PROJECT_CONTRACT_STATUS_LIST,
   PROJECT_LIFECYCLE_LIST,
   PROJECT_PHASE_FINANCE_MODE,
+  PROJECT_PHASE_PAYMENT_STATUS_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_STATUS_LIST,
   PROJECT_RESOURCE_ROLES,
@@ -502,6 +504,7 @@ export const phaseSchema = z
       .min(1, "Vui lòng nhập tên giai đoạn.")
       .max(200, "Tên giai đoạn tối đa 200 ký tự."),
     status: z.enum(PROJECT_PHASE_STATUS_LIST, "Vui lòng chọn trạng thái giai đoạn."),
+    paymentStatus: z.enum([PHASE_PAYMENT_STATUS_NONE, ...PROJECT_PHASE_PAYMENT_STATUS_LIST]),
     contractValue: phaseMoneyField,
     receivedAmount: phaseMoneyField,
     notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
@@ -537,6 +540,7 @@ export type PhaseFormValues = z.infer<typeof phaseSchema>;
 export const PHASE_FORM_DEFAULTS: PhaseFormValues = {
   name: "",
   status: PROJECT_PHASE_STATUS.NOT_ACCEPTED,
+  paymentStatus: PHASE_PAYMENT_STATUS_NONE,
   contractValue: "",
   receivedAmount: "",
   notes: "",
@@ -548,6 +552,7 @@ export const PHASE_FORM_DEFAULTS: PhaseFormValues = {
 export const PHASE_FORM_FIELD_MAP: Record<string, Path<PhaseFormValues>> = {
   Name: "name",
   Status: "status",
+  PaymentStatus: "paymentStatus",
   ContractValue: "contractValue",
   ReceivedAmount: "receivedAmount",
   Notes: "notes",
@@ -562,6 +567,7 @@ export const isLegacyPhase = (phase: Pick<ProjectPhase, "financeMode"> | null): 
 export const toPhaseFormValues = (phase: ProjectPhase): PhaseFormValues => ({
   name: phase.name,
   status: phase.status,
+  paymentStatus: phase.paymentStatus ?? PHASE_PAYMENT_STATUS_NONE,
   contractValue: apiMoneyToInput(phase.contractValue ?? phase.latestFinance?.allocatedValue),
   // Phase legacy: không điền sẵn doanh thu/thực thu cũ (có thể gồm VAT). Người dùng tự xác nhận số mới.
   receivedAmount: isLegacyPhase(phase) ? "" : apiMoneyToInput(phase.receivedAmount),
@@ -585,6 +591,7 @@ export const toPhaseWrite = (
     expectedProjectRevision,
     name: values.name.trim(),
     status: values.status,
+    paymentStatus: values.paymentStatus === PHASE_PAYMENT_STATUS_NONE ? null : values.paymentStatus,
     actualStartDate: emptyToNull(values.actualStartDate),
     actualEndDate: emptyToNull(values.actualEndDate),
     acceptedDate: emptyToNull(values.acceptedDate),

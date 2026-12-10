@@ -168,7 +168,8 @@ export interface ProjectOverviewQuery {
 export type ProjectResourceRole = "DEV" | "BA" | "QA" | "IMPLEMENTATION" | "SUPPORT_OPS" | "PMO";
 export type ProjectCostCategory =
   "PERSONNEL" | "INFRA_CLOUD" | "EQUIPMENT_IOT" | "OUTSOURCE" | "OPERATIONS" | "OTHER";
-export type ProjectPaymentStatus = "UNKNOWN" | "NOT_RECEIVED" | "PARTIAL" | "COLLECTED";
+/** Trạng thái thanh toán người dùng chọn trên Phase (`null` = chưa chọn); BE không còn tự tính. */
+export type ProjectPaymentStatus = NonNullable<ProjectPhase["paymentStatus"]>;
 export type ProjectOverviewWarning =
   | "CONTRACT_MISSING"
   | "CUSTOMER_MISSING"
@@ -314,6 +315,8 @@ export interface ProjectOverview {
       name: string;
       sequence: number;
       status: ProjectPhase["status"];
+      /** Nguồn hiển thị trạng thái thanh toán của overview (theo hướng dẫn BE). */
+      paymentStatus?: ProjectPaymentStatus | null;
       /** `RECEIPT_NET` hoặc `LEGACY`; số legacy vẫn đọc theo nguồn cũ. */
       financeMode?: ProjectPhase["financeMode"];
       /** Giá trị HĐ phân bổ cho Phase (BE đặt tên `contractValue`, nguồn `AllocatedValue`). */
@@ -331,7 +334,8 @@ export interface ProjectOverview {
     collectibleAmount: Money;
     receivedAmountCumulative: Money;
     remainingAmount: Money;
-    paymentStatus: ProjectPaymentStatus;
+    /** Bản sao của `phase.paymentStatus`; FE đọc `phase.paymentStatus`. */
+    paymentStatus: ProjectPaymentStatus | null;
     isOverdue: boolean;
     contractSharePercent: Money;
   }[];

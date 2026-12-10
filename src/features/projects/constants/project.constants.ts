@@ -160,6 +160,31 @@ export const PROJECT_PHASE_WRITE_STATUS_LIST: readonly ProjectPhaseStatus[] = [
 export const isPhaseStatus = (value: string): value is ProjectPhaseStatus =>
   (PROJECT_PHASE_STATUS_LIST as readonly string[]).includes(value);
 
+/** Trạng thái thanh toán Phase do người dùng chọn — tách khỏi trạng thái nghiệm thu; `null` = chưa chọn. */
+export const PROJECT_PHASE_PAYMENT_STATUS = {
+  NOT_RECEIVED: "NOT_RECEIVED",
+  PARTIAL: "PARTIAL",
+  COLLECTED: "COLLECTED",
+} as const;
+
+export type ProjectPhasePaymentStatus =
+  (typeof PROJECT_PHASE_PAYMENT_STATUS)[keyof typeof PROJECT_PHASE_PAYMENT_STATUS];
+
+export const PROJECT_PHASE_PAYMENT_STATUS_LIST: readonly ProjectPhasePaymentStatus[] =
+  Object.values(PROJECT_PHASE_PAYMENT_STATUS);
+
+/** Giá trị form cho "Chưa chọn" — Radix Select không nhận item rỗng; gửi BE là `null`. */
+export const PHASE_PAYMENT_STATUS_NONE = "NONE" as const;
+
+export const PHASE_PAYMENT_STATUS_TONE: Record<
+  ProjectPhasePaymentStatus,
+  "success" | "warning" | "info"
+> = {
+  NOT_RECEIVED: "warning",
+  PARTIAL: "info",
+  COLLECTED: "success",
+};
+
 /** `RECEIPT_NET`: mô hình thực thu chưa VAT; `LEGACY`: số cũ, đọc theo nguồn cũ. */
 export const PROJECT_PHASE_FINANCE_MODE = {
   RECEIPT_NET: "RECEIPT_NET",
