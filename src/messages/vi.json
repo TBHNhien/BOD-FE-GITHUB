@@ -1956,16 +1956,29 @@
       "growing": "Tăng trưởng (<20 KH)"
     },
     "sections": {
-      "overview": "Tổng Quan Danh Mục SaaS",
+      "overview": "Tổng Quan",
+      "pnl": "Hiệu Quả Tài Chính (P&L)",
       "growthAndCustomers": "Cơ Cấu & Tăng Trưởng SaaS",
       "productList": "Danh Sách Sản Phẩm SaaS"
     },
+    "pnl": {
+      "summaryTitle": "Tổng Quan Tài Chính SaaS",
+      "chartTitle": "Doanh Thu – Chi Phí – Lợi Nhuận",
+      "revenue": "Doanh Thu",
+      "mrr": "MRR (Hàng Tháng)",
+      "arr": "ARR (Hàng Năm)",
+      "cost": "Chi Phí",
+      "grossProfit": "Lợi Nhuận Gộp",
+      "profit": "Lợi Nhuận",
+      "noData": "Chưa có số liệu doanh thu SaaS trong kỳ này.",
+      "noCostSource": "Chi phí & lợi nhuận theo mảng SaaS chưa có nguồn nhập ở BE; biểu đồ đang hiển thị doanh thu thực tế."
+    },
     "searchPlaceholder": "Tìm sản phẩm...",
     "status": {
-      "all": "Tất cả",
-      "active": "Đang kinh doanh",
-      "deploying": "Đang triển khai",
-      "developing": "Phát triển"
+      "all": "Tất Cả",
+      "active": "Đang Kinh Doanh",
+      "deploying": "Đang Triển Khai",
+      "developing": "Phát Triển"
     },
     "kpi": {
       "label": "Chỉ số SaaS Portfolio",
@@ -1981,27 +1994,28 @@
     "chart": {
       "revenueTitle": "Tăng Trưởng Doanh Thu SaaS Theo Tháng",
       "revenueSubtitle": "Cột: Doanh thu SaaS (tỷ đồng)",
-      "revenueSeries": "Doanh thu SaaS",
-      "growthSeries": "Tăng trưởng (%)",
+      "revenueSeries": "Doanh Thu SaaS",
+      "growthSeries": "Tăng Trưởng (%)",
       "productMixTitle": "Cơ Cấu Doanh Thu SaaS",
-      "revenueLabel": "Doanh thu",
+      "revenueLabel": "Doanh Thu",
       "customerMixTitle": "Cơ Cấu Khách Hàng",
-      "customerLabel": "Khách hàng"
+      "customerLabel": "Khách Hàng"
     },
     "customerStatus": {
       "title": "Tình Trạng Khách Hàng SaaS",
+      "centerLabel": "Đang Dùng",
       "chartCaption": "Số lượng khách hàng theo trạng thái",
       "totalUsing": "Tổng khách hàng đang sử dụng: {count}",
-      "active": "Khách hàng hiện có",
-      "new": "Khách hàng mới",
-      "returning": "Khách hàng cũ",
-      "renewal": "Cần gia hạn",
-      "churned": "Khách hàng ngừng sử dụng",
+      "active": "Khách Hàng Hiện Có",
+      "new": "Khách Hàng Mới",
+      "returning": "Khách Hàng Cũ",
+      "renewal": "Cần Gia Hạn",
+      "churned": "Khách Hàng Ngừng Sử Dụng",
       "short": {
-        "active": "Hiện có",
-        "new": "Khách mới",
-        "renewal": "Cần gia hạn",
-        "churned": "Ngưng sử dụng"
+        "active": "Hiện Có",
+        "new": "Khách Mới",
+        "renewal": "Cần Gia Hạn",
+        "churned": "Ngưng Sử Dụng"
       }
     },
     "card": {
@@ -2147,9 +2161,9 @@
     "allValue": "Tất cả",
     "salesFilter": "Sales",
     "status": {
-      "inProgress": "Đang triển khai",
-      "completed": "Hoàn thành",
-      "delayed": "Chậm tiến độ"
+      "inProgress": "Đang Triển Khai",
+      "completed": "Hoàn Thành",
+      "delayed": "Chậm Tiến Độ"
     },
     "health": {
       "onTrack": "Đúng tiến độ",
@@ -2164,7 +2178,7 @@
       "other": "Khác"
     },
     "portfolio": {
-      "title": "Danh Mục Dự Án",
+      "title": "Dự Án",
       "subtitle": "Toàn cảnh danh mục dự án: cơ cấu, tiến độ, tài chính và tình trạng từng dự án.",
       "sections": {
         "overview": "Tổng Quan",
@@ -2172,29 +2186,29 @@
         "list": "Danh Sách Dự Án Triển Khai"
       },
       "filters": {
-        "time": "Thời gian",
+        "time": "Thời Gian",
         "year": "Năm 2026",
         "yearOption": "Năm {year}",
-        "sector": "Lĩnh vực",
-        "client": "Khách hàng",
-        "pm": "PM phụ trách",
-        "status": "Trạng thái"
+        "sector": "Lĩnh Vực",
+        "client": "Khách Hàng",
+        "pm": "PM Phụ Trách",
+        "status": "Trạng Thái"
       },
       "kpi": {
-        "total": "Tổng dự án"
+        "total": "Tổng Dự Án"
       },
       "sectorCard": {
-        "title": "Lĩnh Vực",
-        "center": "Dự án",
-        "aria": "Lĩnh vực",
+        "title": "Lĩnh Vực Của Dự Án",
+        "center": "Dự Án",
+        "aria": "Lĩnh Vực Của Dự Án",
         "empty": "Chưa có dữ liệu"
       },
       "financeCard": {
         "title": "Tổng Quan Tài Chính Danh Mục",
-        "contract": "Giá trị HĐ",
-        "revenue": "Doanh thu ghi nhận",
-        "cost": "Tổng chi phí",
-        "grossProfit": "Lợi nhuận gộp",
+        "contract": "Giá Trị HĐ",
+        "revenue": "Doanh Thu Ghi Nhận",
+        "cost": "Tổng Chi Phí",
+        "grossProfit": "Lợi Nhuận Gộp",
         "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
         "noData": "Chưa có dữ liệu",
         "currencyGroup": "Tiền tệ {currency}",
@@ -2205,43 +2219,56 @@
       "pnlCard": {
         "title": "Doanh Thu – Chi Phí – Lợi Nhuận",
         "aria": "Doanh thu, chi phí và lợi nhuận theo tháng",
-        "revenue": "Doanh thu",
-        "cost": "Chi phí",
-        "profit": "Lợi nhuận",
+        "revenue": "Doanh Thu",
+        "cost": "Chi Phí",
+        "profit": "Lợi Nhuận",
         "noData": "Chưa có số liệu doanh thu – chi phí trong kỳ này.",
         "multiCurrency": "Danh mục có nhiều loại tiền nên chưa vẽ biểu đồ chung. Xem số liệu theo từng loại tiền ở khối bên trái.",
         "noMonthlyCost": "Chi phí theo tháng chưa có nguồn nhập nên biểu đồ chỉ hiện các điểm có số thật."
       },
       "statusCard": {
-        "title": "Tình Trạng",
-        "center": "Dự án",
-        "aria": "Tình trạng tiến độ",
+        "title": "Tình Trạng Dự Án",
+        "center": "Dự Án",
+        "aria": "Tình Trạng Dự Án",
         "other": "Khác"
       },
       "list": {
-        "title": "Danh Mục Dự Án Nổi Bật",
-        "tabAll": "Tất cả",
+        "title": "Danh Sách Dự Án",
+        "tabAll": "Tất Cả",
         "empty": "Không có dự án nào ở trạng thái này.",
-        "contract": "Giá trị HĐ",
-        "revenue": "Doanh thu",
-        "cost": "Chi phí",
-        "profit": "Lợi nhuận",
-        "noCustomer": "Chưa gắn khách hàng",
-        "noIndustry": "Chưa phân loại",
-        "provinceGroup": "{province} ({count} dự án)",
-        "noProvince": "Chưa có tỉnh/thành"
+        "contract": "Giá Trị HĐ",
+        "revenue": "Doanh Thu",
+        "cost": "Chi Phí",
+        "profit": "Lợi Nhuận",
+        "noCustomer": "Chưa Gắn Khách Hàng",
+        "noIndustry": "Chưa Phân Loại",
+        "provinceGroup": "{province} ({count} Dự Án)",
+        "noProvince": "Chưa Có Tỉnh/Thành",
+        "quarterGroup": "Quý {quarter} ({count} Dự Án)",
+        "noStartDateGroup": "Chưa Có Ngày Bắt Đầu ({count} Dự Án)",
+        "pageSummary": "Trang {page}/{totalPages} · {total} Dự Án",
+        "prevPage": "Trang Trước",
+        "nextPage": "Trang Sau"
       },
       "customerCard": {
-        "title": "Khách Hàng",
-        "others": "Khách hàng khác ({count})",
-        "none": "Chưa có khách hàng"
+        "title": "Số Lượng Dự Án Theo Khách Hàng",
+        "others": "Khác ({count})",
+        "none": "Chưa Có KH"
       },
       "dxTitle": "Chuyển Đổi Số Nhà Nước",
       "provinceRevenueCard": {
-        "title": "Cơ Cấu Doanh Thu Theo Tỉnh",
-        "aria": "Cơ cấu doanh thu theo tỉnh/thành",
-        "center": "Tổng doanh thu",
-        "other": "Tỉnh khác"
+        "title": "Doanh Thu Theo Tỉnh",
+        "aria": "Doanh Thu Theo Tỉnh",
+        "center": "Tổng Doanh Thu",
+        "other": "Khác"
+      },
+      "dxIndustryRevenueCard": {
+        "title": "Doanh Thu Theo Lĩnh Vực",
+        "aria": "Doanh Thu Theo Lĩnh Vực"
+      },
+      "dxProvinceProjectsCard": {
+        "title": "Số Lượng Dự Án Theo Tỉnh",
+        "aria": "Số Lượng Dự Án Theo Tỉnh"
       }
     },
     "detail": {
@@ -3453,12 +3480,34 @@
     }
   },
   "documents": {
-    "overviewTitle": "Tổng Quan — BOD Sales",
-    "overviewSubtitle": "Thư viện tài liệu sản phẩm SaaS, danh mục giải pháp đóng gói và bảng giá thương mại.",
+    "overviewTitle": "Tổng Quan - Tài Liệu",
+    "overviewSubtitle": "Thư viện cây thư mục tài liệu SubSystem, Giải Pháp và Đối Tác Liên Kết.",
     "aiTitle": "Tương Tác AI — BOD Sales",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật.",
+    "library": {
+      "treeTitle": "Cây Thư Mục Tài Liệu",
+      "searchPlaceholder": "Tìm tài liệu...",
+      "empty": "Không có tài liệu nào khớp bộ lọc.",
+      "updatedLabel": "Cập Nhật",
+      "askAi": "Hỏi Trợ Lý AI",
+      "askAiShort": "Hỏi AI →",
+      "folders": {
+        "subsystem": {
+          "name": "SubSystem",
+          "description": "Tài liệu giới thiệu từng SubSystem độc lập trong hệ sinh thái Mebisoft."
+        },
+        "solutions": {
+          "name": "Giải Pháp",
+          "description": "Bộ tài liệu giải pháp đóng gói theo ngành, Chuyển Đổi Số Nhà Nước và doanh nghiệp."
+        },
+        "partners": {
+          "name": "Đối Tác Liên Kết",
+          "description": "Tài liệu giới thiệu hệ sinh thái gửi các đối tác liên kết không xung đột nghiệp vụ (VD: IOTLink / Map4D)."
+        }
+      }
+    },
     "ai": {
       "assistantName": "Trợ lý BOD Sales",
       "welcomeTitle": "Bạn cần trợ lý hỗ trợ gì hôm nay?",

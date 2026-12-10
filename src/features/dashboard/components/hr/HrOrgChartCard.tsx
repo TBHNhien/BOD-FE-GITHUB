@@ -41,7 +41,7 @@ const DownLink = ({ stem = "h-3" }: { stem?: string }) => (
 );
 
 const DeptCard = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
-  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center">
+  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-3 py-2.5 text-center">
     <Users className="text-success size-5 shrink-0" />
     <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
       {resolveOrgNodeLabel(node, locale)}
@@ -49,17 +49,48 @@ const DeptCard = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
     <span className="text-foreground mt-auto shrink-0 text-xl font-bold tracking-tight tabular-nums">
       {formatNumber(node.subtreeHeadcount)}
     </span>
+  </div>
+);
+
+/**
+ * Chia danh sách đơn vị cùng tầng thành các hàng tối đa 3 đơn vị để hiển thị rõ theo 3 cấp
+ * (BOD → CEO/Điều hành → Khối/Phòng) và xem trên mobile không phải kéo ngang.
+ */
+const splitRows = <T,>(items: readonly T[], perRow = 3): T[][] => {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += perRow) {
+    rows.push(items.slice(i, i + perRow));
+  }
+  return rows;
+};
+
+const TierDeptBranch = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
+  <div className="flex w-full flex-col items-center">
+    <DeptCard node={node} locale={locale} />
     {node.children.length > 0 ? (
-      <ul className="border-border mt-1 w-full space-y-1 border-t pt-1">
-        {node.children.map((team) => (
-          <li key={team.id} className="text-muted-foreground text-xs leading-snug">
-            {resolveOrgNodeLabel(team, locale)}
-            <span className="ml-1 font-semibold tabular-nums">
-              ({formatNumber(team.subtreeHeadcount)})
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-1 flex w-full flex-col items-center">
+        <DownLink stem="h-2.5" />
+        <div
+          className={cn(
+            "grid w-full gap-2",
+            node.children.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2",
+          )}
+        >
+          {node.children.map((sub) => (
+            <div
+              key={sub.id}
+              className="border-border bg-card flex flex-col items-center gap-0.5 rounded-lg border px-2 py-2 text-center"
+            >
+              <span className="text-muted-foreground text-xs leading-snug font-medium">
+                {resolveOrgNodeLabel(sub, locale)}
+              </span>
+              <span className="text-foreground text-sm font-bold tabular-nums">
+                {formatNumber(sub.subtreeHeadcount)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     ) : null}
   </div>
 );
@@ -209,32 +240,38 @@ export const HrOrgChartCard = ({
                             </span>
                           </span>
                           <span className="bg-success/60 h-3 w-px" aria-hidden />
-                          <div className="mx-auto flex min-w-max flex-col items-stretch px-2">
-                            <div className="flex flex-nowrap items-stretch justify-center">
-                              {exec.children.map((dept, index) => (
+                          <div className="flex w-full max-w-4xl flex-col items-center gap-3 px-1">
+                            {splitRows(exec.children, 3).map((row, rowIdx) => (
+                              <div
+                                key={row[0]?.id ?? rowIdx}
+                                className="flex w-full flex-col items-center"
+                              >
+                                {rowIdx > 0 && <DownLink stem="h-3" />}
                                 <div
-                                  key={dept.id}
-                                  className="relative flex w-47 shrink-0 flex-col items-center px-1.5"
+                                  className="border-success/60 hidden w-4/5 border-t sm:block"
+                                  aria-hidden
+                                />
+                                <div
+                                  className={cn(
+                                    "grid w-full gap-3",
+                                    row.length === 1
+                                      ? "max-w-xs grid-cols-1"
+                                      : row.length === 2
+                                        ? "max-w-xl grid-cols-1 sm:grid-cols-2"
+                                        : "grid-cols-1 sm:grid-cols-3",
+                                  )}
                                 >
-                                  {index > 0 && (
-                                    <span
-                                      aria-hidden
-                                      className="border-success/60 absolute top-0 left-0 w-1/2 border-t"
-                                    />
-                                  )}
-                                  {index < exec.children.length - 1 && (
-                                    <span
-                                      aria-hidden
-                                      className="border-success/60 absolute top-0 right-0 w-1/2 border-t"
-                                    />
-                                  )}
-                                  <DownLink stem="h-2" />
-                                  <div className="flex w-full flex-1 flex-col">
-                                    <DeptCard node={dept} locale={locale} />
-                                  </div>
+                                  {row.map((dept) => (
+                                    <div key={dept.id} className="flex flex-col items-center">
+                                      <DownLink stem="h-2" />
+                                      <div className="flex w-full flex-1 flex-col">
+                                        <TierDeptBranch node={dept} locale={locale} />
+                                      </div>
+                                    </div>
+                                  ))}
                                 </div>
-                              ))}
-                            </div>
+                              </div>
+                            ))}
                           </div>
                         </>
                       ) : (

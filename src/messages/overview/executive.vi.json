@@ -31,11 +31,11 @@
   },
   "revenueStructure": {
     "title": "Doanh Thu",
-    "center": "Doanh thu"
+    "center": "Doanh Thu"
   },
   "costStructure": {
     "title": "Chi Phí",
-    "center": "Chi phí"
+    "center": "Chi Phí"
   },
   "business": {
     "title": "Kinh Doanh Theo Lĩnh Vực",
@@ -167,33 +167,34 @@
   },
   "pnlOverview": {
     "title": "P&L",
-    "revenue": "Doanh thu",
-    "cost": "Chi phí",
+    "revenue": "Doanh Thu",
+    "cost": "Chi Phí",
     "tax": "Thuế",
-    "profitAfterTax": "LN sau thuế"
+    "profitAfterTax": "Lợi Nhuận"
   },
   "revenueSources": {
     "saas": "SaaS",
-    "project": "Dự án",
+    "project": "Dự Án",
     "digitalTransformation": "CĐS",
     "other": "Khác"
   },
   "costCategories": {
-    "personnel": "Nhân sự",
-    "infrastructure": "Hạ tầng",
-    "operations": "Vận hành",
+    "personnel": "Nhân Sự",
+    "infrastructure": "Hạ Tầng",
+    "operations": "Vận Hành",
     "other": "Khác"
   },
   "accountingSection": {
     "documentsTitle": "Hồ Sơ Kế Toán",
     "viewPdf": "Xem PDF",
+    "updatedDateLabel": "Cập Nhật",
     "docStatus": {
-      "RECONCILING": "Đang đối soát",
-      "CLOSED": "Đã chốt sổ"
+      "RECONCILING": "Đang Đối Soát",
+      "CLOSED": "Đã Chốt Sổ"
     },
     "revenueCostTitle": "Doanh Thu & Chi Phí",
-    "revenue": "Doanh thu",
-    "cost": "Chi phí",
+    "revenue": "Doanh Thu",
+    "cost": "Chi Phí",
     "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
     "documentsEmpty": "Chưa có hồ sơ kế toán năm {year}."
   },

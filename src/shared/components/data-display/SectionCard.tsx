@@ -57,7 +57,7 @@ export const SectionCard = ({
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="border-border -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 pb-3">
         <div className="min-w-0">
           <h2 className="text-foreground inline-flex items-center gap-2 text-sm leading-snug font-semibold tracking-tight">
             {TitleIcon && (

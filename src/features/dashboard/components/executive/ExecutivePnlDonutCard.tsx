@@ -51,8 +51,8 @@ export const ExecutivePnlDonutCard = ({
   return (
     <SectionCard mock={mock} titleIcon={Scale} title={t("title")} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-3.5 @min-[24rem]:gap-6">
-          <div className="w-36 shrink-0 @min-[18rem]:w-2/5 @min-[18rem]:max-w-40 @min-[18rem]:self-start">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-4 @min-[18rem]:grid-cols-2 @min-[18rem]:justify-items-stretch @min-[18rem]:gap-4">
+          <div className="mx-auto w-36 max-w-40 @min-[18rem]:w-full">
             <DonutChart
               fluid
               size={160}
@@ -77,6 +77,7 @@ export const ExecutivePnlDonutCard = ({
             />
           </div>
           <DonutLegend
+            className="w-full grid-cols-[minmax(0,1fr)_auto]"
             items={items.map((item) => ({
               key: item.key,
               label: item.label,

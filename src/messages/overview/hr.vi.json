@@ -87,8 +87,8 @@
   },
   "structure": {
     "title": "Phòng Ban",
-    "subtitle": "Theo phòng ban",
-    "center": "Nhân sự",
+    "subtitle": "Theo Phòng Ban",
+    "center": "Nhân Sự",
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
   },
   "activities": {
@@ -131,17 +131,17 @@
   },
   "levels": {
     "title": "Cấp Độ",
-    "subtitle": "Cấp bậc nhân sự",
+    "subtitle": "Cấp Bậc Nhân Sự",
     "executive": "BOD",
-    "manager": "Quản lý",
-    "staff": "Nhân viên"
+    "manager": "Quản Lý",
+    "staff": "Nhân Viên"
   },
   "tenures": {
     "title": "Thâm Niên",
-    "subtitle": "Theo thời gian gắn bó",
+    "subtitle": "Theo Thời Gian Gắn Bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
-    "from6to12m": "> 6 tháng",
-    "over1y": "> 1 năm"
+    "from6to12m": "> 6 Tháng",
+    "over1y": "> 1 Năm"
   },
   "openings": {
     "title": "Vị Trí Đang Tuyển (Top 5)",
@@ -214,18 +214,18 @@
     "orgChart": "Sơ Đồ Tổ Chức"
   },
   "divisions": {
-    "project": "Dự án",
+    "project": "Dự Án",
     "saas": "SaaS",
-    "backoffice": "HCNS · KT · Pháp chế",
+    "backoffice": "HCNS · KT · Pháp Chế",
     "bod": "BOD"
   },
   "headcountFlow": {
     "title": "Nhân Sự",
     "aria": "Biểu đồ vòng quân số hiện tại gồm hiện hữu và tuyển mới",
-    "existing": "Hiện hữu",
-    "hires": "Tuyển mới",
-    "leavers": "Nghỉ việc",
+    "existing": "Hiện Hữu",
+    "hires": "Tuyển Mới",
+    "leavers": "Nghỉ Việc",
     "avgCostLabel": "Lương TB",
-    "avgCostUnit": "/ người / tháng"
+    "avgCostUnit": "/ Người / Tháng"
   }
 }

@@ -104,7 +104,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
   return (
     <Link
       href={basePaths.DETAIL(project.id)}
-      className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container block rounded-2xl border p-5 shadow-2xs transition outline-none focus-visible:ring-2"
+      className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container flex h-full flex-col rounded-2xl border p-4 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
         <EntityLogo
@@ -117,11 +117,11 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
           alt={project.name}
           fallbackIcon={Layers}
           size="md"
-          className="mt-0.5"
+          className="mt-0.5 shrink-0"
         />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-foreground font-mono text-sm font-bold tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <p className="text-foreground font-mono text-xs font-bold tabular-nums">
               {project.code}
             </p>
             <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
@@ -132,18 +132,20 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
           <TruncatedText
             text={project.name}
             lines={1}
-            className="text-foreground text-sm font-bold"
+            className="text-foreground mt-0.5 text-sm font-bold"
           />
-          <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
-            <span className="inline-flex items-center gap-1">
-              <Building2 aria-hidden className="size-3.5" />
-              {project.customerName ?? t("portfolio.list.noCustomer")}
+          <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <Building2 aria-hidden className="size-3.5 shrink-0" />
+              <TruncatedText
+                text={project.customerName ?? t("portfolio.list.noCustomer")}
+                lines={1}
+              />
             </span>
             <span className="inline-flex items-center gap-1 tabular-nums">
-              <CalendarDays aria-hidden className="size-3.5" />
+              <CalendarDays aria-hidden className="size-3.5 shrink-0" />
               {formatDateRange(project.startDate, project.plannedEndDate, project.actualEndDate)}
             </span>
-            {/* Chuyển đổi số không có lĩnh vực. */}
             {!isDx && (
               <span className="inline-flex min-w-0 items-center gap-1">
                 <Layers aria-hidden className="size-3.5 shrink-0" />
@@ -154,11 +156,11 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex items-center gap-2.5">
         <ProgressBar value={project.progressPercent ?? 0} tone={barTone} ariaLabel={project.name} />
         <span
           className={cn(
-            "shrink-0 text-sm font-bold tabular-nums",
+            "shrink-0 text-xs font-bold tabular-nums",
             delayed || atRisk ? "text-warning" : "text-success",
           )}
         >
@@ -167,28 +169,30 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
         <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
       </div>
 
-      <div className="mt-3 flex flex-col gap-3 @min-[26rem]:flex-row @min-[26rem]:items-end">
-        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2.5 @min-[28rem]:grid-cols-4">
+      <div className="border-border mt-auto border-t pt-3">
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-2">
           {metrics.map((metric) => (
-            <div key={metric.label} className="min-w-0 text-left @min-[28rem]:text-center">
-              <metric.icon aria-hidden className="text-primary size-4 @min-[28rem]:mx-auto" />
-              <dd className="text-foreground mt-0.5 text-sm font-bold tabular-nums">
+            <div key={metric.label} className="min-w-0">
+              <dt className="text-muted-foreground inline-flex items-center gap-1 text-[11px] leading-tight">
+                <metric.icon aria-hidden className="text-primary size-3 shrink-0" />
+                <span className="truncate">{metric.label}</span>
+              </dt>
+              <dd className="text-foreground mt-0.5 text-xs font-bold tabular-nums">
                 {formatProjectMoney(metric.value, project.currency)}
               </dd>
-              <dt className="text-muted-foreground text-xs leading-tight">{metric.label}</dt>
             </div>
           ))}
         </dl>
         <p
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold @min-[26rem]:flex-col @min-[26rem]:gap-0.5",
+            "mt-2.5 inline-flex items-center gap-1 text-xs font-semibold",
             SCHEDULE_TONE[project.scheduleStatus] === "danger" && "text-destructive",
             SCHEDULE_TONE[project.scheduleStatus] === "warning" && "text-warning",
             SCHEDULE_TONE[project.scheduleStatus] === "success" && "text-success",
             SCHEDULE_TONE[project.scheduleStatus] === "neutral" && "text-muted-foreground",
           )}
         >
-          <ScheduleIcon aria-hidden className="size-4" />
+          <ScheduleIcon aria-hidden className="size-3.5" />
           {tProjects(`schedule.${project.scheduleStatus}`)}
         </p>
       </div>

@@ -1,13 +1,16 @@
 "use client";
 
-import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import { useMemo } from "react";
+import { CHART_OTHER_COLOR, PNL_SEMANTIC_COLORS } from "@/shared/config/chart-palette";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
   Building2,
+  CalendarRange,
   ChartColumnIncreasing,
   ChartPie,
+  ChevronLeft,
+  ChevronRight,
   Coins,
   FolderKanban,
   Layers,
@@ -23,8 +26,9 @@ import {
   useDashboardSearchParams,
 } from "@/features/dashboard";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
-import { projectQueries, useProjectScope } from "@/features/projects";
+import { type ProjectLifecycleStatus, projectQueries, useProjectScope } from "@/features/projects";
 import {
+  AppButton,
   ComboChart,
   DashboardSkeleton,
   ErrorState,
@@ -36,6 +40,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
@@ -49,6 +54,31 @@ import type {
 } from "../types/project-dashboard.type";
 import { toBillionOrNull } from "../utils/project-dashboard.utils";
 
+const ITEMS_PER_PAGE = 9;
+
+const STATUS_SORT_ORDER: Record<ProjectLifecycleStatus, number> = {
+  IN_PROGRESS: 0,
+  ACCEPTED: 1,
+  PLANNED: 2,
+  ON_HOLD: 3,
+  CANCELLED: 4,
+};
+
+const shortProvinceName = (name: string): string => {
+  const trimmed = name.trim();
+  if (/^(thành phố |tp\.?\s*)?hồ chí minh$/i.test(trimmed)) return "TP.HCM";
+  return trimmed.replace(/^(tỉnh|thành phố)\s+/i, "");
+};
+
+const quarterOfStartDate = (startDate: string | null): number | null => {
+  if (!startDate) return null;
+  const match = /^(\d{4})-(\d{2})/.exec(startDate);
+  if (!match) return null;
+  const month = Number(match[2]);
+  if (!Number.isInteger(month) || month < 1 || month > 12) return null;
+  return Math.floor((month - 1) / 3) + 1;
+};
+
 const filterParsers = {
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
   salesUserId: parseAsString.withDefault(""),
@@ -58,6 +88,7 @@ const filterParsers = {
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
+  const [listPage, setListPage] = useState(1);
 
   const {
     params: periodParams,
@@ -84,7 +115,7 @@ export const ProjectPortfolioView = () => {
       year: periodParams.year,
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
       featuredTab: params.featuredTab,
-      featuredLimit: 12,
+      featuredLimit: 100,
       isDigitalTransformation,
       ...(isDx && params.province ? { provinceId: Number(params.province) } : {}),
       ...(params.salesUserId ? { salesUserId: Number(params.salesUserId) } : {}),
@@ -132,6 +163,7 @@ export const ProjectPortfolioView = () => {
   else if (!hasTrendData) trendNote = t("portfolio.pnlCard.noData");
 
   const setFeaturedTab = (tab: FeaturedTabUi) => {
+    setListPage(1);
     void setParams({ featuredTab: tab });
   };
 
@@ -181,14 +213,14 @@ export const ProjectPortfolioView = () => {
           {
             label: t("portfolio.statusCard.other"),
             value: otherStatus,
-            color: "var(--muted-foreground)",
+            color: CHART_OTHER_COLOR,
             text: countText(otherStatus),
           },
         ]
       : []),
   ];
-  // Chart 3 Khách Hàng: tên rút gọn; 4 khách nhiều dự án nhất, còn lại gộp "Khác"; dự án chưa có khách để cuối.
-  const CUSTOMER_TOP = 4;
+  // Chart 3 Khách Hàng: hiển thị tới 18 khách hàng (≤10: 6:6, >10: tự chẻ 6:3:3), còn lại gộp "Khác".
+  const CUSTOMER_TOP = 18;
   const customerItems = data?.customerBreakdown ?? [];
   const assignedCustomers = customerItems.filter((item) => item.customerPartnerId !== null);
   const restCustomers = assignedCustomers.slice(CUSTOMER_TOP);
@@ -196,7 +228,7 @@ export const ProjectPortfolioView = () => {
   const noCustomer = customerItems.find((item) => item.customerPartnerId === null);
   const customerRows = [
     ...assignedCustomers.slice(0, CUSTOMER_TOP).map((item) => ({
-      label: shortCompanyName(item.name),
+      label: isDx ? shortProvinceName(item.name) : shortCompanyName(item.name),
       value: item.projectCount,
       text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
     })),
@@ -205,7 +237,7 @@ export const ProjectPortfolioView = () => {
           {
             label: t("portfolio.customerCard.others", { count: restCustomers.length }),
             value: restCount,
-            color: CHART_PALETTE[4],
+            color: CHART_OTHER_COLOR,
             text: `${restCount} (${formatDecimal(percentOfTotal(restCount))}%)`,
           },
         ]
@@ -215,37 +247,75 @@ export const ProjectPortfolioView = () => {
           {
             label: t("portfolio.customerCard.none"),
             value: noCustomer.projectCount,
-            color: "var(--muted-foreground)",
+            color: CHART_OTHER_COLOR,
             text: `${noCustomer.projectCount} (${formatDecimal(noCustomer.percentage)}%)`,
           },
         ]
       : []),
   ];
 
-  // Chuyển đổi số: gộp dự án theo Tỉnh/Thành của khách hàng chính (BE không trả tỉnh ở từng dự án nổi bật
-  // nên tra qua lookups khách hàng theo `customerPartnerId`). Dự án chưa có tỉnh xếp cuối.
+  // Gom nhóm cấp 1 theo 4 Quý (dựa theo ngày bắt đầu), cấp 2 sort theo Khách Hàng (hoặc Tỉnh ở CĐS) + Trạng Thái,
+  // rồi phân trang theo lưới 3:9 (3 cột × 9 dự án/trang).
   const provinceByCustomer = new Map(
     (lookups.data?.customers ?? []).map((customer) => [customer.id, customer.provinceName ?? null]),
   );
   const featuredItems = data?.featuredProjects.items ?? [];
-  const featuredGroups = (() => {
-    if (!isDx) return [{ key: "all", province: null, items: featuredItems }];
-    const groups = new Map<string, typeof featuredItems>();
-    for (const project of featuredItems) {
-      const province =
-        (project.customerPartnerId !== null
-          ? provinceByCustomer.get(project.customerPartnerId)
-          : null) ?? "";
-      groups.set(province, [...(groups.get(province) ?? []), project]);
+  const sortedFeaturedItems = [...featuredItems].sort((a, b) => {
+    const qa = quarterOfStartDate(a.startDate) ?? 99;
+    const qb = quarterOfStartDate(b.startDate) ?? 99;
+    if (qa !== qb) return qa - qb;
+
+    if (isDx) {
+      const pa =
+        (a.customerPartnerId !== null ? provinceByCustomer.get(a.customerPartnerId) : null) ?? "";
+      const pb =
+        (b.customerPartnerId !== null ? provinceByCustomer.get(b.customerPartnerId) : null) ?? "";
+      if (pa !== pb) {
+        if (!pa) return 1;
+        if (!pb) return -1;
+        return pa.localeCompare(pb, "vi");
+      }
+    } else {
+      const ca = a.customerName ?? "";
+      const cb = b.customerName ?? "";
+      if (ca !== cb) {
+        if (!ca) return 1;
+        if (!cb) return -1;
+        return ca.localeCompare(cb, "vi");
+      }
+    }
+
+    const sa = STATUS_SORT_ORDER[a.status] ?? 99;
+    const sb = STATUS_SORT_ORDER[b.status] ?? 99;
+    if (sa !== sb) return sa - sb;
+    return a.name.localeCompare(b.name, "vi");
+  });
+
+  const totalListPages = Math.max(1, Math.ceil(sortedFeaturedItems.length / ITEMS_PER_PAGE));
+  const safeListPage = Math.min(listPage, totalListPages);
+  const pagedFeaturedItems = sortedFeaturedItems.slice(
+    (safeListPage - 1) * ITEMS_PER_PAGE,
+    safeListPage * ITEMS_PER_PAGE,
+  );
+
+  const featuredQuarterGroups = (() => {
+    const groups = new Map<number | null, typeof pagedFeaturedItems>();
+    for (const project of pagedFeaturedItems) {
+      const quarter = quarterOfStartDate(project.startDate);
+      groups.set(quarter, [...(groups.get(quarter) ?? []), project]);
     }
     return [...groups.entries()]
-      .sort(([a], [b]) => (a === "" ? 1 : b === "" ? -1 : a.localeCompare(b, "vi")))
-      .map(([province, items]) => ({ key: province || "none", province, items }));
+      .sort(([a], [b]) => (a ?? 99) - (b ?? 99))
+      .map(([quarter, items]) => ({
+        key: quarter !== null ? `Q${quarter}` : "no-start-date",
+        quarter,
+        items,
+      }));
   })();
 
   // Cơ cấu doanh thu theo tỉnh (Chuyển đổi số): lấy thẳng từ `projects/dashboard` (`provinceRevenueBreakdown`).
   // Nếu có nhiều loại tiền (`currency = "MULTI"`), ưu tiên lọc theo VND (hoặc đồng tiền đầu tiên) trước khi vẽ.
-  const PROVINCE_TOP = 5;
+  const PROVINCE_TOP = 18;
   const provinceCurrencyGroup = isMultiCurrency
     ? (financial?.byCurrency.find((group) => group.currency === "VND") ??
       financial?.byCurrency[0] ??
@@ -259,7 +329,7 @@ export const ProjectPortfolioView = () => {
         : item;
       return {
         provinceId: item.provinceId,
-        provinceName: item.provinceName,
+        provinceName: shortProvinceName(item.provinceName),
         revenue: scoped?.revenue ?? null,
         percentage: scoped?.percentage ?? null,
       };
@@ -286,12 +356,69 @@ export const ProjectPortfolioView = () => {
             key: "other-provinces",
             label: t("portfolio.provinceRevenueCard.other"),
             value: restProvinceRevenue,
-            color: "var(--muted-foreground)",
+            color: CHART_OTHER_COLOR,
             text: `${formatVndCurrency(restProvinceRevenue)} (${formatDecimal(restProvincePercent)}%)`,
           },
         ]
       : []),
   ];
+
+  // Doanh thu theo lĩnh vực (Chuyển đổi số — chốt họp BOD 10/12 thay thế biểu đồ Tình Trạng).
+  const rawDxIndustryRevenueList = (data?.industryRevenueBreakdown ?? [])
+    .map((item) => {
+      const scoped = isMultiCurrency
+        ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
+        : item;
+      return {
+        industryId: item.industryId,
+        code: item.code,
+        name: item.name,
+        revenue: scoped?.revenue ?? null,
+        percentage: scoped?.percentage ?? null,
+      };
+    })
+    .filter((item) => item.revenue !== null && item.revenue > 0);
+
+  const dxIndustryRevenueRows = rawDxIndustryRevenueList.map((item) => ({
+    key: item.industryId !== null ? String(item.industryId) : item.code,
+    label: item.name,
+    value: item.revenue ?? 0,
+    ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
+    text:
+      item.percentage !== null
+        ? `${formatVndCurrency(item.revenue)} (${formatDecimal(item.percentage)}%)`
+        : formatVndCurrency(item.revenue),
+  }));
+
+  // Số lượng dự án theo tỉnh (Chuyển đổi số — lấy thẳng projectCount & projectPercentage từ BE).
+  const provinceProjectList = [...(data?.provinceRevenueBreakdown ?? [])].sort(
+    (a, b) => b.projectCount - a.projectCount || a.provinceName.localeCompare(b.provinceName, "vi"),
+  );
+  const restProvinceProjects = provinceProjectList.slice(PROVINCE_TOP);
+  const restProvinceProjectCount = restProvinceProjects.reduce((sum, p) => sum + p.projectCount, 0);
+  const dxProvinceProjectRows = [
+    ...provinceProjectList.slice(0, PROVINCE_TOP).map((province) => {
+      const pct = province.projectPercentage ?? percentOfTotal(province.projectCount);
+      return {
+        key: `prov-cnt-${province.provinceId}`,
+        label: shortProvinceName(province.provinceName),
+        value: province.projectCount,
+        text: `${province.projectCount} (${formatDecimal(pct)}%)`,
+      };
+    }),
+    ...(restProvinceProjectCount > 0
+      ? [
+          {
+            key: "other-province-projects",
+            label: t("portfolio.provinceRevenueCard.other"),
+            value: restProvinceProjectCount,
+            color: CHART_OTHER_COLOR,
+            text: `${restProvinceProjectCount} (${formatDecimal(percentOfTotal(restProvinceProjectCount))}%)`,
+          },
+        ]
+      : []),
+  ];
+
   const showProvinceRevenue = isDx;
 
   const totalCenter = (
@@ -349,11 +476,11 @@ export const ProjectPortfolioView = () => {
         </div>
       }
     >
-      {query.isLoading && <DashboardSkeleton />}
-      {Boolean(query.error) && !query.isLoading && (
+      {query.isLoading && !data && <DashboardSkeleton />}
+      {Boolean(query.error) && !query.isLoading && !data && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
-      {Boolean(data) && !query.isLoading && !query.error && (
+      {Boolean(data) && (
         <div className="space-y-7">
           {/* Section 1: Tổng quan tiến độ & Cơ cấu dự án */}
           <OverviewGroup
@@ -361,15 +488,36 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
-            {/* Đúng 3 biểu đồ tròn theo CEO 05/12: Tình Trạng · Lĩnh Vực · Khách Hàng (cùng tâm "Tổng dự án"). Chuyển đổi số bỏ Lĩnh Vực. */}
+            {/* Dự Án: Tình Trạng · Lĩnh Vực · Số Lượng Dự Án Theo Khách Hàng. CĐS (chốt 10/12): Doanh Thu Theo Lĩnh Vực · Doanh Thu Theo Tỉnh · Số Lượng Dự Án Theo Tỉnh. */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              <LegendDonutCard
-                title={t("portfolio.statusCard.title")}
-                titleIcon={Activity}
-                ariaLabel={t("portfolio.statusCard.aria")}
-                rows={statusRows}
-                center={totalCenter}
-              />
+              {isDx ? (
+                <LegendDonutCard
+                  title={t("portfolio.dxIndustryRevenueCard.title")}
+                  titleIcon={ChartPie}
+                  ariaLabel={t("portfolio.dxIndustryRevenueCard.aria")}
+                  rows={dxIndustryRevenueRows}
+                  center={
+                    <>
+                      <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
+                        {provinceTotalRevenue !== null
+                          ? formatVndCurrency(provinceTotalRevenue)
+                          : t("portfolio.financeCard.noData")}
+                      </span>
+                      <span className="text-muted-foreground text-xs">
+                        {t("portfolio.provinceRevenueCard.center")}
+                      </span>
+                    </>
+                  }
+                />
+              ) : (
+                <LegendDonutCard
+                  title={t("portfolio.statusCard.title")}
+                  titleIcon={Activity}
+                  ariaLabel={t("portfolio.statusCard.aria")}
+                  rows={statusRows}
+                  center={totalCenter}
+                />
+              )}
 
               {showProvinceRevenue && (
                 <LegendDonutCard
@@ -400,7 +548,7 @@ export const ProjectPortfolioView = () => {
                   rows={data!.industryBreakdown.map((item) => ({
                     label: item.name,
                     value: item.projectCount,
-                    ...(item.industryId === null ? { color: "var(--muted-foreground)" } : {}),
+                    ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
                     text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
                   }))}
                   center={totalCenter}
@@ -409,10 +557,18 @@ export const ProjectPortfolioView = () => {
 
               <LegendDonutCard
                 className={isDx && showProvinceRevenue ? undefined : "md:col-span-2 xl:col-span-1"}
-                title={t("portfolio.customerCard.title")}
-                titleIcon={Building2}
-                ariaLabel={t("portfolio.customerCard.title")}
-                rows={customerRows}
+                title={
+                  isDx
+                    ? t("portfolio.dxProvinceProjectsCard.title")
+                    : t("portfolio.customerCard.title")
+                }
+                titleIcon={isDx ? MapPin : Building2}
+                ariaLabel={
+                  isDx
+                    ? t("portfolio.dxProvinceProjectsCard.aria")
+                    : t("portfolio.customerCard.title")
+                }
+                rows={isDx ? dxProvinceProjectRows : customerRows}
                 center={totalCenter}
               />
             </div>
@@ -454,19 +610,19 @@ export const ProjectPortfolioView = () => {
                     bars={[
                       {
                         label: t("portfolio.pnlCard.revenue"),
-                        color: CHART_PALETTE[0],
+                        color: PNL_SEMANTIC_COLORS.revenue,
                         values: trend.map((point) => point.revenue),
                       },
                       {
                         label: t("portfolio.pnlCard.cost"),
-                        color: CHART_PALETTE[1],
+                        color: PNL_SEMANTIC_COLORS.cost,
                         values: trend.map((point) => point.cost),
                       },
                     ]}
                     lines={[
                       {
                         label: t("portfolio.pnlCard.profit"),
-                        color: CHART_PALETTE[2],
+                        color: PNL_SEMANTIC_COLORS.profit,
                         values: trend.map((point) => point.profit),
                       },
                     ]}
@@ -476,9 +632,9 @@ export const ProjectPortfolioView = () => {
                   <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
                     {(
                       [
-                        ["revenue", CHART_PALETTE[0]],
-                        ["cost", CHART_PALETTE[1]],
-                        ["profit", CHART_PALETTE[2]],
+                        ["revenue", PNL_SEMANTIC_COLORS.revenue],
+                        ["cost", PNL_SEMANTIC_COLORS.cost],
+                        ["profit", PNL_SEMANTIC_COLORS.profit],
                       ] as const
                     ).map(([key, color]) => (
                       <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
@@ -526,36 +682,70 @@ export const ProjectPortfolioView = () => {
                 </div>
               }
             >
-              {data!.featuredProjects.items.length === 0 ? (
-                <p className="text-muted-foreground py-6 text-center text-sm">
-                  {t("portfolio.list.empty")}
-                </p>
-              ) : (
-                <div
-                  className={
-                    isDx ? "grid grid-cols-1 items-start gap-5 lg:grid-cols-2" : "space-y-5"
-                  }
-                >
-                  {featuredGroups.map((group) => (
-                    <section key={group.key} className="space-y-3">
-                      {isDx && (
-                        <h4 className="text-foreground flex items-center gap-1.5 text-sm font-bold">
-                          <MapPin aria-hidden className="text-primary size-4" />
-                          {t("portfolio.list.provinceGroup", {
-                            province: group.province || t("portfolio.list.noProvince"),
-                            count: group.items.length,
-                          })}
+              <div className={cn("transition-opacity", query.isFetching && "opacity-60")}>
+                {pagedFeaturedItems.length === 0 ? (
+                  <p className="text-muted-foreground py-6 text-center text-sm">
+                    {t("portfolio.list.empty")}
+                  </p>
+                ) : (
+                  <div className="space-y-6">
+                    {featuredQuarterGroups.map((group) => (
+                      <section key={group.key} className="space-y-3">
+                        <h4 className="text-foreground border-border flex items-center gap-1.5 border-b pb-2 text-sm font-bold">
+                          <CalendarRange aria-hidden className="text-primary size-4" />
+                          {group.quarter !== null
+                            ? t("portfolio.list.quarterGroup", {
+                                quarter: group.quarter,
+                                count: group.items.length,
+                              })
+                            : t("portfolio.list.noStartDateGroup", {
+                                count: group.items.length,
+                              })}
                         </h4>
-                      )}
-                      <div className={isDx ? "space-y-4" : "grid grid-cols-1 gap-4 lg:grid-cols-2"}>
-                        {group.items.map((project) => (
-                          <PortfolioProjectCard key={project.id} project={project} />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-              )}
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                          {group.items.map((project) => (
+                            <PortfolioProjectCard key={project.id} project={project} />
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )}
+
+                {totalListPages > 1 && (
+                  <div className="border-border mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+                    <span className="text-muted-foreground text-xs tabular-nums">
+                      {t("portfolio.list.pageSummary", {
+                        page: safeListPage,
+                        totalPages: totalListPages,
+                        total: sortedFeaturedItems.length,
+                      })}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <AppButton
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={safeListPage <= 1}
+                        leftIcon={<ChevronLeft className="size-3.5" />}
+                        onClick={() => setListPage(Math.max(1, safeListPage - 1))}
+                      >
+                        {t("portfolio.list.prevPage")}
+                      </AppButton>
+                      <AppButton
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={safeListPage >= totalListPages}
+                        onClick={() => setListPage(Math.min(totalListPages, safeListPage + 1))}
+                      >
+                        {t("portfolio.list.nextPage")}
+                        <ChevronRight className="size-3.5" aria-hidden />
+                      </AppButton>
+                    </div>
+                  </div>
+                )}
+              </div>
             </SectionCard>
           </OverviewGroup>
         </div>

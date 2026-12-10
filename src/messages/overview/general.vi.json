@@ -133,16 +133,16 @@
   },
   "sections": {
     "revenueByPillar": "Doanh Thu",
-    "customerDistribution": "Khách Hàng Theo Mảng"
+    "customerDistribution": "Khách Hàng"
   },
   "pillars": {
     "projectTitle": "Dự Án",
     "saasTitle": "SaaS",
     "dxProvinceTitle": "CĐS Theo Tỉnh",
-    "centerRevenue": "Doanh thu",
+    "centerRevenue": "Doanh Thu",
     "otherProjects": "Khác",
     "otherProducts": "Khác",
-    "projectShort": "Dự án",
+    "projectShort": "Dự Án",
     "saasShort": "SaaS",
     "dxShort": "CĐS"
   },
@@ -153,10 +153,10 @@
     "canTho": "Cần Thơ"
   },
   "customerDistribution": {
-    "title": "Khách Hàng 3 Mảng",
+    "title": "Theo Mảng Kinh Doanh",
     "subtitle": "Quy mô khách hàng đang phục vụ theo từng mảng",
     "totalLabel": "Tổng KH",
     "customerUnit": "{count} KH",
-    "provinceUnit": "{count} tỉnh"
+    "provinceUnit": "{count} Tỉnh"
   }
 }
