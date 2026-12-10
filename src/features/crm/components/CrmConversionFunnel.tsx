@@ -31,9 +31,9 @@ const TIER_INSETS = [
 ] as const;
 
 const TIER_TONE = [
-  "bg-chart-1 text-primary-foreground",
+  "bg-chart-2 text-primary-foreground",
   "bg-brand text-brand-foreground",
-  "bg-destructive text-primary-foreground",
+  "bg-chart-1 text-primary-foreground",
 ] as const;
 
 const toPercentOfTop = (count: number, top: number): number | null =>
