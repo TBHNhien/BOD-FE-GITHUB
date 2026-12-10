@@ -13,8 +13,8 @@ import {
   getProjectPhase,
   getProjectPhases,
   getProjects,
+  getProjectSaasSubscriptions,
   getProjectStatusCounts,
-  searchProductOptions,
 } from "../services/project.service";
 import {
   getAcceptance,
@@ -68,7 +68,9 @@ export const projectKeys = {
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   financialDetails: (id: string) => [...projectKeys.detail(id), "financial-details"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
-  productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
+  saasSubscriptionsAll: (id: string) => [...projectKeys.detail(id), "saas-subscriptions"] as const,
+  saasSubscriptions: (id: string, available: boolean) =>
+    [...projectKeys.saasSubscriptionsAll(id), available ? "available" : "assigned"] as const,
   overview: (id: string, params: ProjectOverviewQuery = {}) =>
     [...projectKeys.detail(id), "overview", params] as const,
   documents: (id: string) => [...projectKeys.detail(id), "documents"] as const,
@@ -233,14 +235,11 @@ export const projectQueries = {
         ),
       getNextPageParam: nextPageOf,
     }),
-  productOptions: (search: string) =>
-    infiniteQueryOptions({
-      queryKey: projectKeys.productOptions(search),
-      initialPageParam: 1,
-      queryFn: async ({ pageParam, signal }) =>
-        unwrapApiResult(await searchProductOptions(search, pageParam, { signal })),
-      getNextPageParam: nextPageOf,
-      staleTime: 30_000,
+  saasSubscriptions: (id: string, available: boolean) =>
+    queryOptions({
+      queryKey: projectKeys.saasSubscriptions(id, available),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectSaasSubscriptions(id, available, { signal })),
     }),
   overview: (id: string, params: ProjectOverviewQuery = {}) =>
     queryOptions({

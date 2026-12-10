@@ -1,4 +1,3 @@
-import type { ProductListResult } from "@/features/products";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
@@ -28,7 +27,7 @@ import type {
   ProjectPhaseFinance,
   ProjectPhaseUpdatePayload,
   ProjectProductLink,
-  ProjectProductLinkWriteItem,
+  ProjectSaasSubscription,
   ProjectProgressReport,
   ProjectProgressWritePayload,
   SaveProjectFinancialDetailsPayload,
@@ -210,11 +209,30 @@ export const createProgressReport = (id: string | number, payload: ProjectProgre
 export const getProjectProducts = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectProductLink[]>(ApiRouters.PROJECTS.PRODUCTS(id), undefined, "get", options);
 
-export const replaceProjectProducts = (
+/** `available=true`: thuê bao của khách hàng chính chưa gắn dự án nào (không gồm dòng đang gắn). */
+export const getProjectSaasSubscriptions = (
   id: string | number,
-  items: ProjectProductLinkWriteItem[],
+  available: boolean,
+  options?: RequestOptions,
+) =>
+  callApi<ProjectSaasSubscription[]>(
+    ApiRouters.PROJECTS.SAAS_SUBSCRIPTIONS(id),
+    available ? { available: true } : undefined,
+    "get",
+    options,
+  );
+
+/** PUT thay toàn bộ danh sách thuê bao đang gắn — gửi `[]` để gỡ hết. */
+export const replaceProjectSaasSubscriptions = (
+  id: string | number,
+  subscriptionIds: number[],
   expectedProjectRevision: number,
-) => callApi<null>(ApiRouters.PROJECTS.PRODUCTS(id), { expectedProjectRevision, items }, "put");
+) =>
+  callApi<ProjectDossierMutationResult>(
+    ApiRouters.PROJECTS.SAAS_SUBSCRIPTIONS(id),
+    { expectedProjectRevision, subscriptionIds },
+    "put",
+  );
 
 export const getProjectPartners = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectPartnerLink[]>(ApiRouters.PROJECTS.PARTNERS(id), undefined, "get", options);
@@ -230,14 +248,3 @@ export const uploadProjectLogo = (id: string | number, file: File) => {
 
 export const deleteProjectLogo = (id: string | number) =>
   callApi<null>(ApiRouters.PROJECTS.LOGO(id), undefined, "delete");
-
-export const LINK_OPTION_PAGE_SIZE = 10;
-
-/** Nguồn chọn sản phẩm khi gắn vào dự án — cần quyền `Product.ReadAll`, tìm bằng `search`. */
-export const searchProductOptions = (search: string, page: number, options?: RequestOptions) =>
-  callApi<ProductListResult>(
-    ApiRouters.PRODUCTS.ROOT,
-    { search: search || undefined, page, pageSize: LINK_OPTION_PAGE_SIZE },
-    "get",
-    options,
-  );

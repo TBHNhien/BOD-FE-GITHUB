@@ -1,3 +1,4 @@
+import type { SaasPlanTier } from "@/features/data-entry";
 import type { PartnerLink, PartnerLinkWriteItem } from "@/features/partners";
 import type {
   ProjectContractStatus,
@@ -120,7 +121,9 @@ export interface ProjectDetail extends ProjectListItem {
   objective: string;
   businessValue: string;
   configuration: ProjectConfiguration | null;
+  /** Liên kết sản phẩm cũ — chỉ đọc; nguồn chọn mới là `saasSubscriptions`. */
   products?: ProjectProductLink[];
+  saasSubscriptions?: ProjectSaasSubscription[];
   partners?: ProjectPartnerLink[];
   salesUserIds?: number[];
   /** BE trả breakdown `items[]`; form map sang `ProjectResources` phẳng khi sửa. */
@@ -257,9 +260,17 @@ export interface ProjectStatusWritePayload {
   reason?: string | null;
 }
 
-export interface ProjectProductLinkWriteItem {
-  productId: number;
-  relationType: string;
+/** Thuê bao SaaS của khách hàng chính gắn vào dự án (`GET /api/projects/{id}/saas-subscriptions`). */
+export interface ProjectSaasSubscription {
+  id: number;
+  productId: number | null;
+  productName: string;
+  saasCategoryName: string | null;
+  planTier: SaasPlanTier | null;
+  startDate: string;
+  endDate: string | null;
+  /** BE có thể trả thêm trạng thái mới ngoài bộ FE đang biết — hiển thị nguyên mã khi chưa có nhãn. */
+  status: string;
 }
 
 export type ProjectPartnerLinkWriteItem = PartnerLinkWriteItem;

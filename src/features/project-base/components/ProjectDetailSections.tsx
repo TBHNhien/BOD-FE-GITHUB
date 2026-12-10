@@ -209,12 +209,22 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
     },
   ];
 
-  const products = overview.products.map((p) => ({
-    key: `prod-${p.productId}`,
-    name: p.name,
-    scope: [p.code, p.description].filter(Boolean).join(" · "),
+  // Thuê bao SaaS là nguồn mới; liên kết sản phẩm cũ chỉ dùng khi dự án chưa gắn thuê bao nào.
+  const subscriptions = (overview.saasSubscriptions ?? []).map((s) => ({
+    key: `sub-${s.id}`,
+    name: s.productName,
+    scope: s.saasCategoryName ?? s.planTier ?? "",
     kind: "product" as const,
   }));
+  const products =
+    subscriptions.length > 0
+      ? subscriptions
+      : overview.products.map((p) => ({
+          key: `prod-${p.productId}`,
+          name: p.name,
+          scope: [p.code, p.description].filter(Boolean).join(" · "),
+          kind: "product" as const,
+        }));
   const phases = overview.phases.map(({ phase }) => ({
     key: `phase-${phase.id}`,
     name: phase.name,

@@ -156,6 +156,7 @@ export const ApiRouters = {
     FINANCIAL_DETAILS: (id: string | number) => `/api/projects/${id}/financial-details`,
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
     PRODUCTS: (id: string | number) => `/api/projects/${id}/products`,
+    SAAS_SUBSCRIPTIONS: (id: string | number) => `/api/projects/${id}/saas-subscriptions`,
     PARTNERS: (id: string | number) => `/api/projects/${id}/partners`,
     LOGO: (id: string | number) => `/api/projects/${id}/logo`,
   },

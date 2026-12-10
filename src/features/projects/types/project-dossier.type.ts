@@ -3,7 +3,12 @@ import type {
   ProjectLifecycleStatus,
   ProjectPhaseStatus,
 } from "../constants/project.constants";
-import type { ProjectContract, ProjectPhase, ProjectPhaseFinance } from "./project.type";
+import type {
+  ProjectContract,
+  ProjectPhase,
+  ProjectPhaseFinance,
+  ProjectSaasSubscription,
+} from "./project.type";
 
 export type UpdateOrigin = "MANUAL" | "ACCEPTANCE" | "ADDENDUM" | "SYSTEM";
 
@@ -229,7 +234,9 @@ export interface ProjectOverview {
     isComplete: boolean;
     items: { role: ProjectResourceRole; count: number | null; percentage: Money }[];
   };
+  /** Liên kết sản phẩm cũ (chỉ `IMPLEMENTATION`) — chỉ dùng khi chưa có thuê bao. */
   products: { productId: number; code: string; name: string; description: string | null }[];
+  saasSubscriptions?: ProjectSaasSubscription[];
   customer: {
     id: number;
     code: string | null;
