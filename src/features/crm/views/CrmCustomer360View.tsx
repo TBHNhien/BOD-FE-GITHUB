@@ -22,7 +22,9 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   DetailFormSkeleton,
+  EntityLogo,
   ErrorState,
+  getCustomerLogoUrl,
   Page,
   ProgressBar,
   SectionCard,
@@ -199,6 +201,20 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
 
           <TabsContent value="profile" className="mt-6">
             <SectionCard title={t("customers.profileSection")} titleIcon={Building2}>
+              {customer.logoFileId != null && (
+                <div className="mb-4 flex items-center gap-3">
+                  <EntityLogo
+                    src={getCustomerLogoUrl(customer.id, customer.logoFileId)}
+                    alt={customer.name}
+                    fallbackIcon={Building2}
+                    size="lg"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-foreground truncate text-sm font-bold">{customer.name}</p>
+                    <p className="text-muted-foreground font-mono text-xs">{customer.code}</p>
+                  </div>
+                </div>
+              )}
               <CrmKeyValueList
                 rows={[
                   { label: t("leads.fields.code"), value: customer.code },

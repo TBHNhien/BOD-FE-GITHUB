@@ -173,6 +173,8 @@ export interface ProjectDashboardFeaturedProject {
   scheduleStatus: ProjectScheduleStatus;
   customerPartnerId: number | null;
   customerName: string | null;
+  logoFileId?: number | null;
+  customerLogoFileId?: number | null;
   managerUserId: number | null;
   managerName: string | null;
   primaryIndustryName: string | null;

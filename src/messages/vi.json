@@ -75,6 +75,18 @@
     "add": "Thêm",
     "optionsLoadError": "Không tải được danh mục.",
     "view": "Xem chi tiết",
+    "logo": {
+      "upload": "Tải logo lên",
+      "replace": "Thay logo",
+      "remove": "Xoá logo",
+      "hint": "Ảnh PNG, JPG, WEBP hoặc GIF, tối đa 5 MB.",
+      "invalidType": "Chỉ hỗ trợ ảnh PNG, JPG, WEBP hoặc GIF.",
+      "tooLarge": "Ảnh logo tối đa 5 MB.",
+      "projectLabel": "Logo dự án",
+      "projectFallbackHint": "Chưa tải logo riêng — đang hiển thị logo của khách hàng mặc định. Hỗ trợ PNG, JPG, WEBP, GIF (tối đa 5 MB).",
+      "customerLabel": "Logo khách hàng",
+      "customerHint": "Dùng cho hồ sơ khách hàng và làm logo mặc định cho các dự án chưa có logo riêng (PNG, JPG, WEBP, GIF · tối đa 5 MB)."
+    },
     "chartAxis": {
       "month": "Tháng",
       "year": "Năm",

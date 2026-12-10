@@ -202,6 +202,18 @@ export const crmService = {
   ): Promise<ApiResponse<null>> =>
     callApi<null>(ApiRouters.CRM.CUSTOMER_DETAIL(id), payload, "put"),
 
+  uploadCustomerLogo: (
+    id: string | number,
+    file: File,
+  ): Promise<ApiResponse<{ logoFileId: number }>> => {
+    const formData = new FormData();
+    formData.append("file", file, file.name);
+    return callApi<{ logoFileId: number }>(ApiRouters.CRM.CUSTOMER_LOGO(id), formData, "post");
+  },
+
+  deleteCustomerLogo: (id: string | number): Promise<ApiResponse<null>> =>
+    callApi<null>(ApiRouters.CRM.CUSTOMER_LOGO(id), undefined, "delete"),
+
   createCrossSell: (
     customerId: string | number,
     payload: CrmCrossSellPayload,

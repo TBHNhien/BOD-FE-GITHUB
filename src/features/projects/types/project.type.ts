@@ -88,6 +88,8 @@ export interface ProjectListItem {
   name: string;
   description: string | null;
   customerPartnerId?: number | null;
+  logoFileId?: number | null;
+  customerLogoFileId?: number | null;
   customer?: ProjectCustomerRef | null;
   managerUserId: number | null;
   managerName: string | null;

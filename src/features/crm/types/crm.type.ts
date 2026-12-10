@@ -425,6 +425,7 @@ export interface CrmCustomerListItem {
   id: number;
   code: string;
   name: string;
+  logoFileId?: number | null;
   partnerType: string;
   taxCode: string | null;
   contactName: string | null;
@@ -542,6 +543,7 @@ export interface CrmCustomer360Data {
   id: number;
   code: string;
   name: string;
+  logoFileId?: number | null;
   partnerType: string;
   taxCode: string | null;
   contactName: string | null;

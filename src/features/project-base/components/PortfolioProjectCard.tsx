@@ -19,7 +19,14 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
-import { ProgressBar, StatusBadge, TruncatedText, type StatusTone } from "@/shared/components";
+import {
+  EntityLogo,
+  ProgressBar,
+  resolveProjectDisplayLogoUrl,
+  StatusBadge,
+  TruncatedText,
+  type StatusTone,
+} from "@/shared/components";
 import { useProjectScope } from "@/features/projects";
 import { cn } from "@/shared/utils/cn";
 import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
@@ -100,7 +107,18 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
       className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container block rounded-2xl border p-5 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
-        <Layers aria-hidden className="text-primary mt-0.5 size-5 shrink-0" />
+        <EntityLogo
+          src={resolveProjectDisplayLogoUrl({
+            projectId: project.id,
+            logoFileId: project.logoFileId,
+            customerPartnerId: project.customerPartnerId,
+            customerLogoFileId: project.customerLogoFileId,
+          })}
+          alt={project.name}
+          fallbackIcon={Layers}
+          size="md"
+          className="mt-0.5"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-foreground font-mono text-sm font-bold tabular-nums">

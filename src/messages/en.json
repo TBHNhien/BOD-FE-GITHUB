@@ -75,6 +75,18 @@
     "add": "Add",
     "optionsLoadError": "Could not load the catalog.",
     "view": "View details",
+    "logo": {
+      "upload": "Upload logo",
+      "replace": "Replace logo",
+      "remove": "Remove logo",
+      "hint": "PNG, JPG, WEBP or GIF image, up to 5 MB.",
+      "invalidType": "Only PNG, JPG, WEBP or GIF images are supported.",
+      "tooLarge": "Logo image must be 5 MB or smaller.",
+      "projectLabel": "Project logo",
+      "projectFallbackHint": "No custom project logo yet — showing the customer's logo by default. Supports PNG, JPG, WEBP, GIF (max 5 MB).",
+      "customerLabel": "Customer logo",
+      "customerHint": "Shown on the customer profile and used as the fallback logo for projects without a custom logo (PNG, JPG, WEBP, GIF · max 5 MB)."
+    },
     "chartAxis": {
       "month": "Month",
       "year": "Year",

@@ -118,4 +118,12 @@ export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";
 export { ProgressBar, type ProgressTone } from "./charts/ProgressBar";
 export { SectionCard } from "./data-display/SectionCard";
+export {
+  EntityLogo,
+  getCustomerLogoUrl,
+  getProjectLogoUrl,
+  resolveProjectDisplayLogoUrl,
+  type EntityLogoProps,
+} from "./data-display/EntityLogo";
+export { LogoUploadField, type LogoUploadFieldProps } from "./form/LogoUploadField";
 export { KpiTile, type KpiTileTone } from "./data-display/KpiTile";
