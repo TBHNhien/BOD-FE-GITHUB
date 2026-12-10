@@ -243,7 +243,12 @@ Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portf
 
 ## Tài Liệu (SaaS, Solution) — `/documents` (Tổng Quan) & `/documents/ai` (Tương Tác AI)
 
-Hai màn hình placeholder ("Đang phát triển") khi BE chưa cấp policy `Document.*`; hiển thị cho mọi tài khoản đã đăng nhập.
+`/documents` (Tổng Quan) vẫn là placeholder ("Đang phát triển") khi BE chưa cấp policy `Document.*`; hiển thị cho mọi tài khoản đã đăng nhập.
+
+| Thao tác trên giao diện                            | API (BFF → BE)                               | Policy                      | Khi thiếu quyền                                 |
+| -------------------------------------------------- | -------------------------------------------- | --------------------------- | ----------------------------------------------- |
+| Mở Tương Tác AI, xem lịch sử, cuộn tải lượt cũ hơn | `GET /api/ai/chat/history?beforeId&pageSize` | `Ai.Chat` (route, menu con) | ẩn menu con Tương Tác AI; route báo thiếu quyền |
+| Gửi câu hỏi                                        | `POST /api/ai/chat`                          | `Ai.Chat`                   | (không vào được màn)                            |
 
 ## Đối Tác & Khách Hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`)
 

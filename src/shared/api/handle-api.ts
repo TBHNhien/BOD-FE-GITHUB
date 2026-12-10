@@ -59,6 +59,8 @@ export const callApi = async <T>(
     body: hasBody && isFormData ? payload : undefined,
     signal: options?.signal,
     headers: options?.headers,
+    // Only set when given: an explicit `undefined` would replace the client's 30s default.
+    ...(options?.timeout ? { timeout: options.timeout } : {}),
   });
 
   let parsed: unknown = null;

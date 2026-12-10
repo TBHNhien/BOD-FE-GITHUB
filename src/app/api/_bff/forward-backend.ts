@@ -26,6 +26,8 @@ export interface ForwardBackendOptions<TRaw = unknown, TOut = TRaw> {
   /** Thông báo thay cho message gốc khi BE trả 409 (BE có thể trả tiếng Anh). */
   conflictMessage?: string;
   transformData?: (rawData: TRaw) => TOut;
+  /** Ghi đè timeout gọi BE (mặc định 20s) — cho API chờ dịch vụ ngoài lâu như AI chat. */
+  timeoutMs?: number;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -96,6 +98,7 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
     conflictField,
     conflictMessage,
     transformData,
+    timeoutMs = UPSTREAM_TIMEOUT_MS,
   } = options;
 
   const cookieStore = await cookies();
@@ -146,7 +149,7 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
       headers: buildForwardedHeaders(request, token, locale, hasJsonBody),
       body: serializedBody,
       cache: "no-store",
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
   let upstreamResponse: Response;
