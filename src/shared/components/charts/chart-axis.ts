@@ -5,6 +5,7 @@
 export type ChartAxisKind =
   | "month"
   | "people"
+  | "count"
   | "year"
   | "billionVnd"
   | "millionVnd"

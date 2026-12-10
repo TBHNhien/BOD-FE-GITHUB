@@ -1,20 +1,9 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  Building2,
-  Filter,
-  Handshake,
-  Info,
-  Layers,
-  TrendingUp,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { Filter, Handshake, Info, Layers, TrendingUp, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -32,14 +21,24 @@ import {
   TruncatedText,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { CRM_OPEN_STAGES, CRM_PRIORITY_TONE } from "../constants/crm.constants";
+import { CRM_PRIORITY_TONE } from "../constants/crm.constants";
 import { CrmConversionFunnel } from "../components/CrmConversionFunnel";
-import { CrmKeyValueList, CrmKpiCard } from "../components/crm-ui";
+import { CrmFunnelTrendChart } from "../components/CrmFunnelTrendChart";
 import { CrmStatusBreakdownSection } from "../components/CrmStatusBreakdownSection";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
-import type { CrmOpenPipelineStage } from "../types/crm.type";
+
+/** 12 tháng của năm hiện tại: mỗi tháng một khoảng `fromDate`–`toDate` (YYYY-MM-DD) để gọi API phễu. */
+const buildMonthRanges = (year: number) =>
+  Array.from({ length: 12 }, (_, index) => {
+    const month = String(index + 1).padStart(2, "0");
+    const lastDay = new Date(year, index + 1, 0).getDate();
+    return {
+      month: index + 1,
+      label: `T${index + 1}`,
+      fromDate: `${year}-${month}-01`,
+      toDate: `${year}-${month}-${String(lastDay).padStart(2, "0")}`,
+    };
+  });
 
 const FILTER_PARSERS = {
   fromDate: parseAsString.withDefault(""),
@@ -47,48 +46,6 @@ const FILTER_PARSERS = {
   ownerUserId: parseAsInteger,
   industryId: parseAsInteger,
 };
-
-const STAGE_TILE_CLASS: Record<CrmOpenPipelineStage, string> = {
-  DISCOVERY: "border border-chart-4/50 bg-chart-4/12",
-  EVALUATION: "border border-chart-5/50 bg-chart-5/12",
-  PROPOSAL: "border border-chart-2/50 bg-chart-2/15",
-  NEGOTIATION: "border border-chart-1/50 bg-chart-1/12",
-};
-
-const STAGE_SEGMENT_CLASS: Record<CrmOpenPipelineStage, string> = {
-  DISCOVERY: "bg-chart-4",
-  EVALUATION: "bg-chart-5",
-  PROPOSAL: "bg-chart-2",
-  NEGOTIATION: "bg-chart-1",
-};
-
-const MaybeLink = ({
-  href,
-  className,
-  style,
-  children,
-}: {
-  href?: string;
-  className: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}) =>
-  href ? (
-    <Link
-      href={href}
-      style={style}
-      className={cn(
-        className,
-        "focus-visible:ring-ring hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none",
-      )}
-    >
-      {children}
-    </Link>
-  ) : (
-    <div style={style} className={className}>
-      {children}
-    </div>
-  );
 
 export const CrmFunnelView = () => {
   const t = useTranslations("crm");
@@ -169,22 +126,36 @@ export const CrmFunnelView = () => {
 
   const canReadLeads = can("CrmLead.ReadAll");
   const canReadOpportunities = can("CrmOpportunity.ReadAll");
-  const canReadCustomers = can("CrmCustomer.ReadAll");
 
   const leadCount = data?.leadCount ?? 0;
   const opportunityCount = data?.opportunityCount ?? 0;
-  const customerCount = data?.customerCount ?? 0;
 
-  const stageRows = CRM_OPEN_STAGES.map((stage) => {
-    const item = data?.stageBreakdowns.find((breakdown) => breakdown.stage === stage);
-    return {
-      stage,
-      label: item?.stageLabel || t(`enums.stage.${stage}`),
-      count: item?.count ?? 0,
-      totalValue: item?.totalValue ?? 0,
-    };
+  const wonCount = data?.wonOpportunityCount ?? 0;
+
+  // BE chưa có API xu hướng theo tháng → gọi API phễu 12 lần (mỗi tháng một khoảng ngày), giữ bộ lọc người phụ trách / lĩnh vực.
+  const monthRanges = buildMonthRanges(new Date().getFullYear());
+  const trendQueries = useQueries({
+    queries: monthRanges.map((range) =>
+      crmQueries.funnel({
+        fromDate: range.fromDate,
+        toDate: range.toDate,
+        ownerUserId: queryParams.ownerUserId,
+        industryId: queryParams.industryId,
+      }),
+    ),
   });
-  const stageTotalValue = stageRows.reduce((sum, row) => sum + row.totalValue, 0);
+  const trendLoading = trendQueries.some((query) => query.isLoading);
+  const trendError = trendQueries.find((query) => query.error)?.error;
+  const trendMonths = monthRanges.map((range, index) => ({
+    month: range.month,
+    label: range.label,
+    counts: {
+      lead: trendQueries[index]?.data?.leadCount ?? 0,
+      opportunity: trendQueries[index]?.data?.opportunityCount ?? 0,
+      won: trendQueries[index]?.data?.wonOpportunityCount ?? 0,
+    },
+  }));
+  const shareOfLead = (count: number) => (leadCount > 0 ? (count / leadCount) * 100 : null);
 
   return (
     <Page
@@ -209,73 +180,11 @@ export const CrmFunnelView = () => {
 
         {!funnelQuery.isLoading && !funnelQuery.error && Boolean(data) && (
           <div className="space-y-6">
-            <section
-              aria-label={t("overview.kpiAria")}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
-            >
-              <CrmKpiCard
-                icon={Users}
-                iconTone="info"
-                label={t("overview.kpi.leads")}
-                value={formatNumber(leadCount)}
-                meta={t("overview.kpi.leadToOpty", {
-                  rate: formatDecimal(data!.leadToOpportunityRate),
-                })}
-                metaTone="success"
-                href={canReadLeads ? PATHS.CRM.LEADS : undefined}
-              />
-              <CrmKpiCard
-                icon={Handshake}
-                iconTone="warning"
-                label={t("overview.kpi.opportunities")}
-                value={formatNumber(opportunityCount)}
-                meta={t("overview.kpi.optyToCustomer", {
-                  rate: formatDecimal(data!.opportunityToCustomerRate),
-                })}
-                metaTone="success"
-                href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
-              />
-              <CrmKpiCard
-                icon={Building2}
-                iconTone="success"
-                label={t("overview.kpi.customers")}
-                value={formatNumber(customerCount)}
-                meta={t("overview.kpi.newCustomers", {
-                  count: formatNumber(data!.newCustomerCount),
-                })}
-                metaTone="success"
-                href={canReadCustomers ? PATHS.CRM.CUSTOMERS : undefined}
-              />
-              <CrmKpiCard
-                icon={Layers}
-                iconTone="info"
-                label={t("overview.kpi.pipelineValue")}
-                value={formatVndCurrency(data!.totalPipelineValue)}
-                meta={t("overview.kpi.weightedPipeline", {
-                  value: formatVndCurrency(data!.weightedPipelineValue),
-                })}
-                href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
-              />
-              <CrmKpiCard
-                icon={TrendingUp}
-                iconTone="success"
-                label={t("overview.kpi.wonValue")}
-                value={formatVndCurrency(data!.wonValue)}
-                meta={t("overview.kpi.wonCount", {
-                  won: formatNumber(data!.wonOpportunityCount),
-                  lost: formatNumber(data!.lostOpportunityCount),
-                  projects: formatNumber(data!.wonProjectCount ?? 0),
-                  saas: formatNumber(data!.wonSaasCount ?? 0),
-                })}
-                href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
-              />
-            </section>
-
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
               <SectionCard
                 title={t("overview.funnel.title")}
                 titleIcon={TrendingUp}
-                className="h-full"
+                className="h-full lg:col-span-2"
                 headerRight={
                   <AppTooltip content={t("overview.funnel.note")} side="left">
                     <button
@@ -301,79 +210,46 @@ export const CrmFunnelView = () => {
               </SectionCard>
 
               <SectionCard
-                title={t("overview.pipeline.title")}
+                title={t("overview.trend.title")}
                 titleIcon={Layers}
-                className="h-full"
-                viewAllHref={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
-                viewAllLabel={t("overview.pipeline.open")}
+                className="h-full lg:col-span-3"
               >
-                <div className="@container space-y-5">
-                  <div className="grid grid-cols-2 gap-3 @min-[28rem]:grid-cols-4">
-                    {stageRows.map((row) => (
-                      <MaybeLink
-                        key={row.stage}
-                        href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
-                        className={cn("space-y-1 rounded-xl p-3.5", STAGE_TILE_CLASS[row.stage])}
-                      >
-                        <p className="text-muted-foreground text-xs font-medium">{row.label}</p>
-                        <p className="text-foreground text-xl font-bold tabular-nums">
-                          {formatNumber(row.count)}
-                        </p>
-                        <p className="text-muted-foreground text-xs font-medium tabular-nums">
-                          {formatVndCurrency(row.totalValue)}
-                        </p>
-                      </MaybeLink>
-                    ))}
-                  </div>
-
-                  <div className="space-y-2">
-                    {stageTotalValue > 0 ? (
-                      <div className="bg-muted flex h-2.5 w-full overflow-hidden rounded-full">
-                        {stageRows.map((row) => {
-                          const pct = (row.totalValue / stageTotalValue) * 100;
-                          return (
-                            <div
-                              key={row.stage}
-                              className={cn("h-full", STAGE_SEGMENT_CLASS[row.stage])}
-                              style={{ width: `${pct}%` }}
-                            />
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="bg-muted/60 h-2.5 w-full rounded-full" />
-                    )}
-                    <ul className="grid grid-cols-2 gap-x-2.5 gap-y-2 text-xs @min-[28rem]:grid-cols-4">
-                      {stageRows.map((row) => {
-                        const pct =
-                          stageTotalValue > 0
-                            ? Math.round((row.totalValue / stageTotalValue) * 100)
-                            : 0;
-                        return (
-                          <li
-                            key={row.stage}
-                            className="flex min-w-0 items-center justify-between gap-1"
-                          >
-                            <span className="inline-flex min-w-0 items-center gap-1.5">
-                              <span
-                                aria-hidden
-                                className={cn(
-                                  "size-2.5 shrink-0 rounded-xs",
-                                  STAGE_SEGMENT_CLASS[row.stage],
-                                )}
-                              />
-                              <TruncatedText text={row.label} lines={1} />
-                            </span>
-                            <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                              {pct}%
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <p className="text-muted-foreground text-xs">{t("overview.pipeline.note")}</p>
-                  </div>
-                </div>
+                {trendLoading && <DataCardSkeleton count={2} columns={2} />}
+                {!trendLoading && Boolean(trendError) && (
+                  <ErrorState
+                    error={trendError}
+                    onRetry={() => trendQueries.forEach((query) => void query.refetch())}
+                  />
+                )}
+                {!trendLoading && !trendError && (
+                  <CrmFunnelTrendChart
+                    ariaLabel={t("overview.trend.title")}
+                    months={trendMonths}
+                    series={[
+                      {
+                        key: "lead",
+                        label: t("overview.funnel.leads"),
+                        count: leadCount,
+                        percent: shareOfLead(leadCount),
+                        color: "var(--chart-2)",
+                      },
+                      {
+                        key: "opportunity",
+                        label: t("overview.funnel.opportunities"),
+                        count: opportunityCount,
+                        percent: shareOfLead(opportunityCount),
+                        color: "var(--brand)",
+                      },
+                      {
+                        key: "won",
+                        label: t("overview.funnel.won"),
+                        count: wonCount,
+                        percent: shareOfLead(wonCount),
+                        color: "var(--chart-1)",
+                      },
+                    ]}
+                  />
+                )}
               </SectionCard>
             </div>
 
@@ -446,68 +322,6 @@ export const CrmFunnelView = () => {
                 )}
               </SectionCard>
             )}
-
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <SectionCard title={t("overview.portfolio.title")} titleIcon={Building2}>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <CrmKpiCard
-                      icon={Users}
-                      iconTone="info"
-                      label={t("overview.portfolio.total")}
-                      value={formatNumber(customerCount)}
-                    />
-                    <CrmKpiCard
-                      icon={UserPlus}
-                      iconTone="success"
-                      label={t("overview.portfolio.new")}
-                      value={t("overview.portfolio.newValue", {
-                        count: formatNumber(data!.newCustomerCount),
-                      })}
-                      valueTone="success"
-                    />
-                  </div>
-
-                  {canReadCustomers && (
-                    <div>
-                      <Link
-                        href={PATHS.CRM.CUSTOMERS}
-                        className="text-success inline-flex items-center gap-1 text-sm font-semibold hover:underline"
-                      >
-                        {t("overview.portfolio.open")}
-                        <ArrowRight aria-hidden className="size-4" />
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              </SectionCard>
-
-              <SectionCard title={t("overview.conversion.title")} titleIcon={TrendingUp}>
-                <CrmKeyValueList
-                  rows={[
-                    {
-                      label: t("overview.conversion.convertedLeads"),
-                      value: formatNumber(data!.convertedLeadCount),
-                    },
-                    {
-                      label: t("overview.conversion.openPipeline"),
-                      value: formatNumber(data!.openPipelineCount),
-                    },
-                    {
-                      label: t("overview.conversion.weightedValue"),
-                      value: formatVndCurrency(data!.weightedPipelineValue),
-                    },
-                    {
-                      label: t("overview.conversion.wonLost"),
-                      value: t("overview.kpi.wonCount", {
-                        won: formatNumber(data!.wonOpportunityCount),
-                        lost: formatNumber(data!.lostOpportunityCount),
-                      }),
-                    },
-                  ]}
-                />
-              </SectionCard>
-            </div>
           </div>
         )}
       </div>
