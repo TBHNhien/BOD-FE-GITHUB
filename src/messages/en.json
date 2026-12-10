@@ -2615,6 +2615,13 @@
         "leads": "Leads",
         "opportunities": "Opportunities",
         "customers": "Customers",
+        "won": "Closed won",
+        "lost": "{count} lost opportunities",
+        "steps": {
+          "leadToOpty": "Lead → Opportunity",
+          "optyToWon": "Opportunity → Won",
+          "leadToWon": "Lead → Won"
+        },
         "note": "Conversion rates are calculated for the selected report period."
       },
       "pipeline": {
@@ -3719,7 +3726,7 @@
             ],
             [
               "Existing customers, Customer Portfolio & Province Filter",
-              "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
+              "Customer → Add customer, or Opty → Close won",
               "Filterable by Status (Active / Draft / Inactive), Province, Industry and Owner"
             ],
             [
@@ -3740,7 +3747,7 @@
             ],
             [
               "Customer Structure",
-              "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
+              "Customer → Add customer, or Opty → Close won",
               "Counts official customers only (Active / Inactive), excluding Draft (DRAFT)"
             ]
           ]
