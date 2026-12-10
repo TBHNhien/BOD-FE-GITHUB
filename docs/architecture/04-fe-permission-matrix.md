@@ -288,6 +288,7 @@ Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (
 | Xoá dòng (Dự chi, Thu tiền, Thuê bao SaaS)                      | `DELETE /api/mock/data-entry/*/{id}`                                              | `CompanyExpense.Delete`                              | ẩn mục Xoá                                                       |
 | Chọn dự án thật ở tab Thu tiền                                  | `GET /api/projects`                                                               | `Project.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên dự án thủ công             |
 | Chọn sản phẩm thật ở tab SaaS                                   | `GET /api/products`                                                               | `Product.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên sản phẩm thủ công          |
+| **+ Thêm gói** trong ô Gói SaaS (tab SaaS, khoá theo sản phẩm)  | `POST /api/saas-categories`                                                       | `SaasCategory.Create`                                | ẩn lựa chọn + Thêm gói                                           |
 
 ## Hồ sơ kế toán — `/accounting-documents` + khối Hồ Sơ Kế Toán ở Điều Hành `/`
 
