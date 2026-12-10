@@ -24,17 +24,19 @@ export interface PnlOverviewFigures {
 
 const BILLION = 1_000_000_000;
 
+// 4 nhóm chi phí dùng đúng màu của donut "Chi Phí" (COST_GROUPS trong DashboardView) để hai biểu đồ đọc cùng một mã màu.
+// Vòng trong là nhạt của nhóm con: COGS = xám đậm (cha của 4 nhóm chi phí), LN gộp = xanh dương nhạt (cha của LN sau thuế).
 const COLORS = {
   // Tầng 1 (vòng trong): COGS + LN gộp = 100% Doanh thu
-  cogs: "#475569",
-  grossProfit: "#2563eb",
+  cogs: "color-mix(in oklab, var(--foreground) 72%, var(--card))",
+  grossProfit: "color-mix(in oklab, var(--chart-4) 55%, var(--card))",
   // Tầng 2 (vòng ngoài): 4 nhóm chi phí thuộc COGS + Thuế & LN sau thuế thuộc LN gộp
-  personnel: "#64748b",
-  infra: "#94a3b8",
-  operations: "#aeb9c7",
-  otherCost: "#cbd5e1",
-  tax: "#f59e0b",
-  netProfit: "#10b981",
+  personnel: "var(--chart-1)",
+  infra: "var(--chart-3)",
+  operations: "var(--chart-5)",
+  otherCost: "var(--muted-foreground)",
+  tax: "var(--chart-2)",
+  netProfit: "var(--chart-4)",
 } as const;
 
 const CHART_SIZE = 180;
@@ -50,7 +52,6 @@ interface RingSlice {
   value: number;
   color: string;
   ring: "inner" | "outer";
-  darkText?: boolean;
 }
 
 const buildArcs = (slices: readonly RingSlice[], radius: number) => {
@@ -131,7 +132,6 @@ export const ExecutivePnlDonutCard = ({
       value: operationsBillion,
       color: COLORS.operations,
       ring: "outer",
-      darkText: true,
     },
     {
       key: "otherCost",
@@ -139,7 +139,6 @@ export const ExecutivePnlDonutCard = ({
       value: otherCostBillion,
       color: COLORS.otherCost,
       ring: "outer",
-      darkText: true,
     },
     { key: "tax", label: t("tax"), value: taxBillion, color: COLORS.tax, ring: "outer" },
     {
@@ -179,7 +178,7 @@ export const ExecutivePnlDonutCard = ({
                 <div className="flex items-center gap-1.5">
                   <span
                     aria-hidden
-                    className="size-2 shrink-0 rounded-full"
+                    className="size-2.5 shrink-0 rounded-xs"
                     style={{ backgroundColor: hoveredSlice!.color }}
                   />
                   <span className="font-semibold">{hoveredSlice!.label}</span>
@@ -311,10 +310,7 @@ export const ExecutivePnlDonutCard = ({
                       pointerEvents="none"
                       textAnchor="middle"
                       dominantBaseline="central"
-                      className={cn(
-                        "text-[9px] font-bold tabular-nums",
-                        arc.darkText ? "fill-slate-700" : "fill-white",
-                      )}
+                      className="fill-white text-[9px] font-bold tabular-nums"
                     >
                       {Math.round(arc.fraction * 100)}%
                     </text>
@@ -371,10 +367,10 @@ export const ExecutivePnlDonutCard = ({
                   hoveredKey === item.key && "bg-muted/70",
                 )}
               >
-                <span className="text-muted-foreground inline-flex min-w-0 items-center gap-1.5">
+                <span className="text-foreground inline-flex min-w-0 items-center gap-1.5">
                   <span
                     aria-hidden
-                    className="size-2 shrink-0 rounded-full"
+                    className="size-2.5 shrink-0 rounded-xs"
                     style={{ backgroundColor: item.color }}
                   />
                   <span className="truncate">{item.label}</span>
@@ -398,7 +394,7 @@ export const ExecutivePnlDonutCard = ({
               <span className="text-foreground inline-flex min-w-0 items-center gap-1.5 font-semibold">
                 <span
                   aria-hidden
-                  className="size-2 shrink-0 rounded-full"
+                  className="size-2.5 shrink-0 rounded-xs"
                   style={{ backgroundColor: COLORS.netProfit }}
                 />
                 <span className="truncate">{t("profitAfterTax")}</span>
