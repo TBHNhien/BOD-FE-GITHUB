@@ -765,17 +765,25 @@
       "MANUAL": "Nhập tay"
     },
     "links": {
-      "products": "Sản Phẩm Liên Kết",
-      "saveLinks": "Lưu liên kết",
-      "relation": "Vai trò trong dự án",
-      "removeLink": "Gỡ {name} khỏi dự án",
-      "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết.",
-      "savedProducts": "Đã lưu sản phẩm liên kết.",
-      "addProductTitle": "Thêm Sản Phẩm",
-      "searchProductPlaceholder": "Tìm theo mã hoặc tên sản phẩm...",
-      "noProductFound": "Không tìm thấy sản phẩm phù hợp.",
-      "noProductPermission": "Tài khoản chưa có quyền xem danh mục sản phẩm (Product.ReadAll) nên không thể thêm mới. Bạn vẫn có thể đổi vai trò hoặc gỡ các liên kết hiện có.",
-      "emptyEditingProducts": "Chưa có sản phẩm nào. Tìm và thêm sản phẩm ở bên dưới."
+      "subscriptions": "Thuê Bao SaaS",
+      "legacyProducts": "Sản Phẩm Liên Kết Cũ",
+      "unknownSubscription": "Chưa xác định thuê bao",
+      "noSubscriptions": "Chưa gắn thuê bao",
+      "customerRequired": "Lưu khách hàng chính trước khi gắn thuê bao.",
+      "noAvailableSubscriptions": "Khách hàng chính chưa có thuê bao nào còn trống để gắn.",
+      "noPlan": "Chưa có thông tin gói",
+      "noEndDate": "Chưa có ngày kết thúc",
+      "period": "{start} → {end}",
+      "saveSubscriptions": "Lưu thuê bao",
+      "savedSubscriptions": "Đã lưu thuê bao SaaS của dự án.",
+      "subscriptionsUnsavedHint": "Đánh dấu các thuê bao cần gắn. Thay đổi chỉ được lưu khi bấm Lưu thuê bao. Mỗi thuê bao chỉ gắn được vào một dự án.",
+      "subscriptionStatus": {
+        "ACTIVE": "Đang hoạt động",
+        "NEW": "Mới",
+        "RENEWED": "Đã gia hạn",
+        "INACTIVE": "Tạm ngưng",
+        "CANCELED": "Đã huỷ"
+      }
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}",
@@ -3641,8 +3649,8 @@
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
-              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ)",
-              "Chưa gắn sản phẩm triển khai thì hiện các giai đoạn"
+              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Thuê Bao SaaS, tab Hợp đồng & Giai đoạn (Giá trị HĐ)",
+              "Ưu tiên thuê bao SaaS đã gắn (tên sản phẩm + gói); chưa có thì dùng sản phẩm liên kết cũ; cả hai đều trống thì hiện các giai đoạn"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan (Tiến độ dự án)",

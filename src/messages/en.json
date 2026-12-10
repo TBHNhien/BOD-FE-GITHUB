@@ -765,17 +765,25 @@
       "MANUAL": "Manual entry"
     },
     "links": {
-      "products": "Linked Products",
-      "saveLinks": "Save links",
-      "relation": "Role in project",
-      "removeLink": "Remove {name} from the project",
-      "unsavedHint": "Changes are only stored when you click Save links.",
-      "savedProducts": "Linked products saved.",
-      "addProductTitle": "Add Product",
-      "searchProductPlaceholder": "Search by product code or name...",
-      "noProductFound": "No matching products.",
-      "noProductPermission": "Your account cannot read the product catalog (Product.ReadAll), so new products cannot be added. You can still change roles or remove existing links.",
-      "emptyEditingProducts": "No products yet. Search and add products below."
+      "subscriptions": "SaaS Subscriptions",
+      "legacyProducts": "Legacy Linked Products",
+      "unknownSubscription": "Subscription not identified",
+      "noSubscriptions": "No subscriptions linked",
+      "customerRequired": "Save the main customer before linking subscriptions.",
+      "noAvailableSubscriptions": "The main customer has no free subscriptions to link.",
+      "noPlan": "No plan information",
+      "noEndDate": "No end date",
+      "period": "{start} → {end}",
+      "saveSubscriptions": "Save subscriptions",
+      "savedSubscriptions": "Project SaaS subscriptions saved.",
+      "subscriptionsUnsavedHint": "Tick the subscriptions to link. Changes are only stored when you click Save subscriptions. Each subscription can belong to one project only.",
+      "subscriptionStatus": {
+        "ACTIVE": "Active",
+        "NEW": "New",
+        "RENEWED": "Renewed",
+        "INACTIVE": "Inactive",
+        "CANCELED": "Canceled"
+      }
     },
     "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}",
@@ -3637,8 +3645,8 @@
             ],
             [
               "Detail → Project Profile, Workstream / Products",
-              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value)",
-              "Without linked implementation products, phases are shown"
+              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), SaaS subscriptions, Contract & Phases tab (contract value)",
+              "Linked SaaS subscriptions come first (product + plan); otherwise legacy linked products; when both are empty, phases are shown"
             ],
             [
               "Detail → Project Team Structure",
