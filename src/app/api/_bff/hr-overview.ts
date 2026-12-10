@@ -54,7 +54,7 @@ const attrition = (leavers: number, headcount: number): number =>
  */
 export const buildHrFromBackend = (
   be: BackendHrOverview,
-): Omit<HrDashboardData, "personnelCost"> => {
+): Omit<HrDashboardData, "personnelCost" | "existingHeadcount" | "departmentHeadcounts"> => {
   const { comparison, summary } = be;
   const headcount = comparison.headcountAtPeriodEnd;
   const hires = summary.newHiresInPeriod;

@@ -118,6 +118,8 @@ export const buildEmptyHr = (month: string): StoredHrMonth => ({
   periodStart: `${month}-01`,
   metrics: {
     headcount: null,
+    existingHeadcount: null,
+    departments: {},
     workforce: emptyWorkforce(),
   },
   personnelCost: {

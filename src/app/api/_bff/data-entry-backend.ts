@@ -97,6 +97,17 @@ export const callBackend = async <T>(
 const pick = (sheet: BackendSheet | undefined, code: string): number | null =>
   sheet?.values[code] ?? null;
 
+const DEPARTMENT_CODE = /^dept:([1-9]\d*)$/;
+
+/** Các mã động `dept:{orgUnitId}` của mục HR_METRICS → `{ [orgUnitId]: quân số }`. */
+const pickDepartments = (sheet: BackendSheet | undefined): Record<string, number | null> =>
+  Object.fromEntries(
+    Object.entries(sheet?.values ?? {}).flatMap(([code, value]) => {
+      const orgUnitId = DEPARTMENT_CODE.exec(code)?.[1];
+      return orgUnitId ? [[orgUnitId, value ?? null]] : [];
+    }),
+  );
+
 const earliest = (values: (string | null | undefined)[]): string | null =>
   values.filter((v): v is string => Boolean(v)).sort()[0] ?? null;
 
@@ -185,6 +196,8 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         ...buildEmptyHr(month),
         metrics: {
           headcount: pick(metrics, "headcount"),
+          existingHeadcount: pick(metrics, "existingHeadcount"),
+          departments: pickDepartments(metrics),
           workforce: Object.fromEntries(
             HR_WORKFORCE_KEYS.map((key) => [key, pick(metrics, key)]),
           ) as HrMonthData["metrics"]["workforce"],
@@ -421,7 +434,17 @@ export const accountingSections = ({
 export const hrSections = ({ metrics, personnelCost }: HrMonthData): SectionWrite[] => [
   {
     section: "HR_METRICS",
-    values: { headcount: metrics.headcount, ...metrics.workforce },
+    values: {
+      headcount: metrics.headcount,
+      // Chỉ gửi khi có số: PUT thay cả section nên bỏ khoá = để trống (BE cũ chưa có mã này sẽ từ chối khoá null).
+      ...(metrics.existingHeadcount !== null && { existingHeadcount: metrics.existingHeadcount }),
+      ...metrics.workforce,
+      ...Object.fromEntries(
+        Object.entries(metrics.departments).flatMap(([orgUnitId, value]) =>
+          value === null ? [] : [[`dept:${orgUnitId}`, value]],
+        ),
+      ),
+    },
     notes: null,
   },
   {

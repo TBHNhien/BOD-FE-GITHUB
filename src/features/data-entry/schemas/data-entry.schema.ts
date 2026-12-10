@@ -319,8 +319,18 @@ const EMPTY_WORKFORCE_FORM = Object.fromEntries(
   HR_WORKFORCE_KEYS.map((key) => [key, ""]),
 ) as Record<HrWorkforceKey, string>;
 
+const HR_DEPARTMENT_FIELD_PREFIX = "u";
+
+/** Tên ô nhập quân số của một đơn vị trong form Nhân sự (`departments.u{orgUnitId}`). */
+export const toHrDepartmentField = (orgUnitId: number | string) =>
+  `${HR_DEPARTMENT_FIELD_PREFIX}${orgUnitId}`;
+
 export const hrFormSchema = z.object({
   ...workforceShape,
+  existingHeadcount: workforceField,
+  // Khoá `u{orgUnitId}` (có chữ đứng đầu để React Hook Form không hiểu nhầm thành chỉ số mảng).
+  // Ô của đơn vị chưa từng nhập chưa có giá trị trong form (undefined) → coi như để trống.
+  departments: z.record(z.string(), workforceField.optional()),
   headcount: z
     .string()
     .trim()
@@ -335,6 +345,8 @@ export type HrFormValues = z.infer<typeof hrFormSchema>;
 
 export const EMPTY_HR_FORM: HrFormValues = {
   ...EMPTY_WORKFORCE_FORM,
+  existingHeadcount: "",
+  departments: {},
   headcount: "",
   baseSalary: "",
   bonusAllowance: "",
@@ -347,6 +359,13 @@ export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
     HR_WORKFORCE_KEYS.map((key) => [key, nullableNumberToCanonical(record.metrics.workforce[key])]),
   ) as Record<HrWorkforceKey, string>),
   headcount: nullableNumberToCanonical(record.metrics.headcount),
+  existingHeadcount: nullableNumberToCanonical(record.metrics.existingHeadcount),
+  departments: Object.fromEntries(
+    Object.entries(record.metrics.departments).map(([orgUnitId, value]) => [
+      toHrDepartmentField(orgUnitId),
+      nullableNumberToCanonical(value),
+    ]),
+  ),
   baseSalary: nullableNumberToCanonical(record.personnelCost.baseSalary),
   bonusAllowance: nullableNumberToCanonical(record.personnelCost.bonusAllowance),
   insuranceWelfare: nullableNumberToCanonical(record.personnelCost.insuranceWelfare),
@@ -357,6 +376,13 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
   periodStart: toPeriodStart(month),
   metrics: {
     headcount: canonicalToNullableNumber(values.headcount),
+    existingHeadcount: canonicalToNullableNumber(values.existingHeadcount),
+    departments: Object.fromEntries(
+      Object.entries(values.departments).map(([field, value]) => [
+        field.slice(HR_DEPARTMENT_FIELD_PREFIX.length),
+        canonicalToNullableNumber(value ?? ""),
+      ]),
+    ),
     workforce: Object.fromEntries(
       HR_WORKFORCE_KEYS.map((key) => [key, canonicalToNullableNumber(values[key])]),
     ) as HrMonthUpsertPayload["metrics"]["workforce"],

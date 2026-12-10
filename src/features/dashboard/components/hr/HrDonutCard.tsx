@@ -30,6 +30,8 @@ interface HrDonutCardProps {
   className?: string;
   /** Dòng chốt dưới biểu đồ (VD "Bình quân nhân sự: …"). */
   footer?: ReactNode;
+  /** Số ở tâm vòng khi khác tổng các phần (VD Quân số nhập tay); mặc định = tổng các phần. */
+  centerValue?: number;
 }
 
 /** Vòng bên trái, chú giải `số (xx,x%)` bên phải; xếp dọc khi card hẹp. */
@@ -45,6 +47,7 @@ export const HrDonutCard = ({
   mock = false,
   className,
   footer,
+  centerValue,
 }: HrDonutCardProps) => {
   const tCommon = useTranslations("common");
   const total = rows.reduce((sum, row) => sum + row.headcount, 0);
@@ -82,7 +85,7 @@ export const HrDonutCard = ({
                   <>
                     <UsersRound aria-hidden className="text-success size-5" />
                     <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                      {formatNumber(total)}
+                      {formatNumber(centerValue ?? total)}
                     </span>
                     <span className="text-muted-foreground text-xs">{centerLabel}</span>
                   </>

@@ -3,9 +3,16 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Award, Banknote, TriangleAlert, Users } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Award, Banknote, Network, TriangleAlert, Users } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
+import {
+  orgChartQueries,
+  orgDepartmentNodes,
+  refreshOrgChart,
+  resolveOrgNodeLabel,
+} from "@/features/org-chart";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { DetailFormSkeleton, ErrorState, SectionCard, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
@@ -13,6 +20,7 @@ import { dataEntryQueries, refreshHrMonth } from "../queries/data-entry.queries"
 import {
   EMPTY_HR_FORM,
   hrFormSchema,
+  toHrDepartmentField,
   toHrFormValues,
   toHrUpsertPayload,
   type HrFormValues,
@@ -37,7 +45,7 @@ interface HrTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
-const FLOW_KEYS = ["headcount", "hires", "leavers"] as const;
+const FLOW_KEYS = ["headcount", "existingHeadcount", "hires", "leavers"] as const;
 const TENURE_KEYS = ["tenure6To12Months", "tenureOver1Year"] as const;
 const LEVEL_KEYS = ["levelExecutive", "levelManager", "levelStaff"] as const;
 const COST_KEYS = [
@@ -47,9 +55,14 @@ const COST_KEYS = [
   "trainingRecruiting",
 ] as const;
 
+type HrScalarField = Exclude<keyof HrFormValues, "departments">;
+type HrDepartmentPath = `departments.${string}`;
+
 export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const { can } = usePermissions();
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
 
@@ -57,6 +70,20 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
   const record = query.data;
   const prev = record?.previousMonth ?? null;
   const prevMonthLabel = formatShortMonthLabel(shiftYearMonth(month, -1));
+
+  // Ô nhập quân số từng phòng = các phòng trên Sơ đồ tổ chức (cùng danh sách với biểu đồ Phòng ban ở 1.2 Nhân sự).
+  const orgTreeQuery = useQuery({
+    ...orgChartQueries.tree({ includeInactive: false }),
+    enabled: can("OrgUnit.Read"),
+  });
+  const departmentFields = useMemo(
+    () =>
+      orgDepartmentNodes(orgTreeQuery.data ?? []).map((node) => ({
+        path: `departments.${toHrDepartmentField(node.id)}` as HrDepartmentPath,
+        label: resolveOrgNodeLabel(node, locale),
+      })),
+    [locale, orgTreeQuery.data],
+  );
 
   const form = useForm<HrFormValues>({
     resolver: zodResolver(hrFormSchema),
@@ -76,6 +103,8 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     onSuccess: (saved) => {
       form.reset(toHrFormValues(saved));
       void refreshHrMonth(queryClient, month);
+      // BE tự đồng bộ `dept:{id}` của tháng mới nhất sang quân số trên Sơ đồ tổ chức.
+      void refreshOrgChart(queryClient);
     },
   });
 
@@ -99,7 +128,15 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     };
   }, [watched]);
 
-  const prevValues = useMemo(() => (prev ? toHrFormValues(prev) : null), [prev]);
+  const prevValues = useMemo(() => {
+    if (!prev) return null;
+    const { departments, ...scalars } = toHrFormValues(prev);
+    const flat: Partial<Record<HrScalarField | HrDepartmentPath, string>> = { ...scalars };
+    for (const [field, value] of Object.entries(departments)) {
+      flat[`departments.${field}`] = value;
+    }
+    return flat;
+  }, [prev]);
   const hasPreviousMonthData = Boolean(prevValues && Object.values(prevValues).some(Boolean));
 
   const handleCopyPrevious = useCallback(() => {
@@ -152,13 +189,13 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }
 
-  const clearFields = (fields: readonly (keyof HrFormValues)[]) => {
+  const clearFields = (fields: readonly (HrScalarField | HrDepartmentPath)[]) => {
     for (const key of fields) {
       form.setValue(key, "", { shouldDirty: true });
     }
   };
 
-  const peopleField = (key: keyof HrFormValues) => (
+  const peopleField = (key: HrScalarField) => (
     <DataEntryNumericField<HrFormValues>
       key={key}
       name={key}
@@ -245,6 +282,37 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           </SectionCard>
         </div>
 
+        {departmentFields.length > 0 && (
+          <SectionCard
+            titleIcon={Network}
+            title={t("hr.departmentCard")}
+            headerRight={
+              canWrite && (
+                <ClearCardButton
+                  title={t("hr.departmentCard")}
+                  onClear={() => clearFields(departmentFields.map((field) => field.path))}
+                />
+              )
+            }
+          >
+            <div className="@container">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2 @min-[48rem]:grid-cols-3 @min-[68rem]:grid-cols-4">
+                {departmentFields.map((field) => (
+                  <DataEntryNumericField<HrFormValues>
+                    key={field.path}
+                    name={field.path}
+                    label={field.label}
+                    mode="number"
+                    unit={t("hr.units.people")}
+                    maxFractionDigits={0}
+                    maxIntegerDigits={7}
+                  />
+                ))}
+              </div>
+            </div>
+          </SectionCard>
+        )}
+
         <SectionCard
           titleIcon={Banknote}
           title={t("hr.costCard")}
@@ -270,10 +338,13 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         <AuditStampBar
           canWrite={canWrite}
           onAutofill={() => {
-            const sample = buildHrAutofill();
-            for (const [key, val] of Object.entries(sample) as [keyof HrFormValues, string][]) {
+            const { departments, ...scalars } = buildHrAutofill(
+              orgDepartmentNodes(orgTreeQuery.data ?? []).map((node) => node.id),
+            );
+            for (const [key, val] of Object.entries(scalars) as [HrScalarField, string][]) {
               form.setValue(key, val, { shouldDirty: true });
             }
+            form.setValue("departments", departments, { shouldDirty: true });
           }}
         />
       </form>
