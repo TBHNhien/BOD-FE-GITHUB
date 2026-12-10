@@ -112,6 +112,7 @@ const CREATE_CUSTOMER_VALUE = "__create_customer__";
 const CREATE_CATEGORY_VALUE = "__create_category__";
 
 const SUB_STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
+  NEW: "info",
   ACTIVE: "success",
   CANCELED: "neutral",
 };

@@ -268,13 +268,24 @@ export const OrgChartTreeCard = ({
                         </button>
                         <span className="bg-success/60 h-3 w-px" aria-hidden />
                         <div className="mx-auto flex min-w-max flex-col items-stretch px-2">
-                          <div className="border-success/60 border-t" aria-hidden />
-                          <div className="flex flex-nowrap items-stretch justify-center gap-3">
-                            {exec.children.map((dept) => (
+                          <div className="flex flex-nowrap items-stretch justify-center">
+                            {exec.children.map((dept, index) => (
                               <div
                                 key={dept.id}
-                                className="flex w-44 shrink-0 flex-col items-center"
+                                className="relative flex w-47 shrink-0 flex-col items-center px-1.5"
                               >
+                                {index > 0 && (
+                                  <span
+                                    aria-hidden
+                                    className="border-success/60 absolute top-0 left-0 w-1/2 border-t"
+                                  />
+                                )}
+                                {index < exec.children.length - 1 && (
+                                  <span
+                                    aria-hidden
+                                    className="border-success/60 absolute top-0 right-0 w-1/2 border-t"
+                                  />
+                                )}
                                 <DownLink stem="h-2" />
                                 <div className="flex w-full flex-1 flex-col">
                                   <UnitCard

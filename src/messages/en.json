@@ -3360,6 +3360,7 @@
       },
       "status": {
         "ACTIVE": "Active",
+        "NEW": "New",
         "CANCELED": "Canceled"
       },
       "fields": {
