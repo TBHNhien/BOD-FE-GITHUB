@@ -157,6 +157,7 @@ export const ApiRouters = {
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
     PRODUCTS: (id: string | number) => `/api/projects/${id}/products`,
     PARTNERS: (id: string | number) => `/api/projects/${id}/partners`,
+    LOGO: (id: string | number) => `/api/projects/${id}/logo`,
   },
   PRODUCTS: {
     ROOT: "/api/products",
@@ -248,6 +249,7 @@ export const ApiRouters = {
     CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
     CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
     CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
+    CUSTOMER_LOGO: (id: string | number) => `/api/crm/customers/${id}/logo`,
   },
   SAAS: {
     PORTFOLIO: "/api/saas/portfolio",
@@ -375,6 +377,7 @@ export const BackendApiPaths = {
     CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
     CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
     CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
+    CUSTOMER_LOGO: (id: string | number) => `/api/crm/customers/${id}/logo`,
   },
   PROJECTS: {
     ROOT: "/api/projects",
@@ -490,6 +493,7 @@ export const BackendApiPaths = {
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
     PRODUCTS: (id: string | number) => `/api/projects/${id}/products`,
     PARTNERS: (id: string | number) => `/api/projects/${id}/partners`,
+    LOGO: (id: string | number) => `/api/projects/${id}/logo`,
   },
   ORG_CHART: {
     ROOT: "/api/v1/org-chart",

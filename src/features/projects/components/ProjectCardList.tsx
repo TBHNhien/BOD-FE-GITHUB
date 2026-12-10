@@ -3,7 +3,13 @@
 import type { ReactNode } from "react";
 import { Briefcase } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { RowActionsMenu, StatusBadge, TruncatedText } from "@/shared/components";
+import {
+  EntityLogo,
+  resolveProjectDisplayLogoUrl,
+  RowActionsMenu,
+  StatusBadge,
+  TruncatedText,
+} from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import {
@@ -79,9 +85,17 @@ export const ProjectCardList = ({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-1 items-center gap-3">
-                <div className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-                  <Briefcase className="size-5" />
-                </div>
+                <EntityLogo
+                  src={resolveProjectDisplayLogoUrl({
+                    projectId: project.id,
+                    logoFileId: project.logoFileId,
+                    customerPartnerId: project.customerPartnerId ?? project.customer?.id,
+                    customerLogoFileId: project.customerLogoFileId,
+                  })}
+                  alt={project.name}
+                  fallbackIcon={Briefcase}
+                  size="md"
+                />
                 <div className="min-w-0 flex-1">
                   <h3 className="text-foreground text-base leading-snug font-bold">
                     {project.name}

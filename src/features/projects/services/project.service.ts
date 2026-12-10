@@ -222,6 +222,15 @@ export const getProjectPartners = (id: string | number, options?: RequestOptions
 export const replaceProjectPartners = (id: string | number, items: ProjectPartnerLinkWriteItem[]) =>
   callApi<null>(ApiRouters.PROJECTS.PARTNERS(id), { items }, "put");
 
+export const uploadProjectLogo = (id: string | number, file: File) => {
+  const formData = new FormData();
+  formData.append("file", file, file.name);
+  return callApi<{ logoFileId: number }>(ApiRouters.PROJECTS.LOGO(id), formData, "post");
+};
+
+export const deleteProjectLogo = (id: string | number) =>
+  callApi<null>(ApiRouters.PROJECTS.LOGO(id), undefined, "delete");
+
 export const LINK_OPTION_PAGE_SIZE = 10;
 
 /** Nguồn chọn sản phẩm khi gắn vào dự án — cần quyền `Product.ReadAll`, tìm bằng `search`. */

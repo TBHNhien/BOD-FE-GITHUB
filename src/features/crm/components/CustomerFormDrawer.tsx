@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,11 +13,14 @@ import {
   AppButton,
   DatePickerField,
   FormDrawer,
+  getCustomerLogoUrl,
   InputField,
+  LogoUploadField,
   SelectField,
   SwitchField,
   TextareaField,
 } from "@/shared/components";
+import { handleApiResponse } from "@/shared/api/handle-api";
 import { projectKeys } from "@/features/projects";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
@@ -112,6 +115,26 @@ export const CustomerFormDrawer = ({
   const router = useRouter();
   const queryClient = useQueryClient();
   const isEdit = Boolean(customer);
+  const [logoOverride, setLogoOverride] = useState<{
+    customerId: number;
+    logoFileId: number | null;
+  } | null>(null);
+  const [pendingLogoFile, setPendingLogoFile] = useState<File | null>(null);
+  const [logoBusy, setLogoBusy] = useState(false);
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      setPendingLogoFile(null);
+      setLogoOverride(null);
+    }
+    onOpenChange(nextOpen);
+  };
+
+  const effectiveLogoFileId =
+    customer && logoOverride?.customerId === customer.id
+      ? logoOverride.logoFileId
+      : (customer?.logoFileId ?? null);
+  const customerLogoUrl = customer ? getCustomerLogoUrl(customer.id, effectiveLogoFileId) : null;
 
   const { industries, owners } = useCrmLookups({
     industries: open,
@@ -163,6 +186,42 @@ export const CustomerFormDrawer = ({
     void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
     // Form tạo dự án lấy khách từ GET /projects/lookups — phải làm mới sau CRUD CRM.
     void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
+    void queryClient.invalidateQueries({ queryKey: projectKeys.all });
+    void queryClient.invalidateQueries({ queryKey: ["project-base"] });
+  };
+
+  const handleSelectLogo = async (file: File) => {
+    if (!customer) {
+      setPendingLogoFile(file);
+      return;
+    }
+    setLogoBusy(true);
+    try {
+      const res = await crmService.uploadCustomerLogo(customer.id, file);
+      if (handleApiResponse(res) && res.data) {
+        setLogoOverride({ customerId: customer.id, logoFileId: res.data.logoFileId });
+        invalidateCustomerCaches();
+      }
+    } finally {
+      setLogoBusy(false);
+    }
+  };
+
+  const handleRemoveLogo = async () => {
+    if (!customer) {
+      setPendingLogoFile(null);
+      return;
+    }
+    setLogoBusy(true);
+    try {
+      const res = await crmService.deleteCustomerLogo(customer.id);
+      if (handleApiResponse(res)) {
+        setLogoOverride({ customerId: customer.id, logoFileId: null });
+        invalidateCustomerCaches();
+      }
+    } finally {
+      setLogoBusy(false);
+    }
   };
 
   const { submitForm, isPending } = useFormAction<
@@ -235,12 +294,15 @@ export const CustomerFormDrawer = ({
       });
     },
     successMessage: isEdit ? t("customers.updateSuccess") : t("customers.createSuccess"),
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      if (!isEdit && data?.id && pendingLogoFile) {
+        await crmService.uploadCustomerLogo(data.id, pendingLogoFile);
+      }
       invalidateCustomerCaches();
       if (isEdit && customer) {
         void queryClient.invalidateQueries({ queryKey: crmKeys.customer360(customer.id) });
       }
-      onOpenChange(false);
+      handleOpenChange(false);
       onSaved?.(data);
       if (!isEdit && data?.id && redirectOnCreate) {
         router.push(PATHS.CRM.CUSTOMER_DETAIL(data.id));
@@ -253,7 +315,7 @@ export const CustomerFormDrawer = ({
   return (
     <FormDrawer
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       title={isEdit ? t("customers.editTitle") : t("customers.createTitle")}
       icon={<Building2 className="size-4" aria-hidden />}
       footer={
@@ -276,7 +338,7 @@ export const CustomerFormDrawer = ({
               {t("common.autofill")}
             </AppButton>
           )}
-          <AppButton type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          <AppButton type="button" variant="outline" onClick={() => handleOpenChange(false)}>
             {tCommon("cancel")}
           </AppButton>
           <AppButton type="submit" form={formId} variant="default" loading={isPending}>
@@ -294,6 +356,22 @@ export const CustomerFormDrawer = ({
           }}
           className="space-y-4"
         >
+          <LogoUploadField
+            label={tCommon("logo.customerLabel")}
+            hint={tCommon("logo.customerHint")}
+            currentUrl={customerLogoUrl}
+            pendingFile={isEdit ? null : pendingLogoFile}
+            fallbackIcon={Building2}
+            alt={customer?.name ?? tCommon("logo.customerLabel")}
+            loading={logoBusy}
+            uploadLabel={tCommon("logo.upload")}
+            replaceLabel={tCommon("logo.replace")}
+            removeLabel={tCommon("logo.remove")}
+            invalidTypeMessage={tCommon("logo.invalidType")}
+            tooLargeMessage={tCommon("logo.tooLarge")}
+            onSelectFile={handleSelectLogo}
+            onRemove={handleRemoveLogo}
+          />
           <InputField
             name="code"
             label={t("customers.fields.code")}

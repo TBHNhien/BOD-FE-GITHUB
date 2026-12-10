@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -14,7 +15,7 @@ import { ProjectFormFields } from "../components/ProjectFormFields";
 import { useProjectScope } from "../context/project-scope";
 import { projectKeys } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
-import { createProject } from "../services/project.service";
+import { createProject, uploadProjectLogo } from "../services/project.service";
 import { buildProjectAutofillValues } from "../utils/project.autofill";
 import {
   PROJECT_FORM_DEFAULTS,
@@ -31,6 +32,8 @@ export const ProjectCreateView = () => {
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
   const { isDx, paths } = useProjectScope();
+
+  const [pendingLogoFile, setPendingLogoFile] = useState<File | null>(null);
 
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectSchema),
@@ -51,7 +54,14 @@ export const ProjectCreateView = () => {
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("createdSuccess"),
     onSuccess: async (created) => {
-      await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+      if (created && pendingLogoFile) {
+        await uploadProjectLogo(created.id, pendingLogoFile);
+        setPendingLogoFile(null);
+      }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: projectKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["project-base"] }),
+      ]);
       if (created && can("Project.Read")) {
         router.push(paths.DETAIL(created.id));
         return;
@@ -112,7 +122,10 @@ export const ProjectCreateView = () => {
             submitForm();
           }}
         >
-          <ProjectFormFields />
+          <ProjectFormFields
+            pendingLogoFile={pendingLogoFile}
+            onPendingLogoChange={setPendingLogoFile}
+          />
         </form>
       </FormProvider>
     </Page>

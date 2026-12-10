@@ -24,7 +24,6 @@ const baseFields = {
   lastName: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập họ.")
     .max(64, "Họ tối đa 64 ký tự.")
     .refine((value) => !NULL_CHAR.test(value), "Họ chứa ký tự không hợp lệ."),
   phoneNumber: optionalPhone,
@@ -113,7 +112,7 @@ export const toUserUpdateFormValues = (
 export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePayload => ({
   email: values.email.trim(),
   firstName: values.firstName.trim(),
-  lastName: values.lastName.trim(),
+  lastName: values.lastName.trim() || null,
   password: values.password,
   confirmPassword: values.confirmPassword,
   status: values.status,

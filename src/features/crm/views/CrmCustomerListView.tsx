@@ -24,11 +24,13 @@ import {
   DataCardSkeleton,
   DataPagination,
   EmptyState,
+  EntityLogo,
   ErrorState,
   FilterDrawer,
   FilterPillSelect,
   FilterSelect,
   FilterToolbar,
+  getCustomerLogoUrl,
   Page,
   StatusBadge,
   TruncatedText,
@@ -271,27 +273,36 @@ export const CrmCustomerListView = () => {
                         <button
                           type="button"
                           onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
-                          className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
+                          className="focus-visible:ring-ring flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-left outline-none focus-visible:ring-2"
                         >
-                          <p className="text-muted-foreground font-mono text-xs font-medium">
-                            {customer.code}
-                          </p>
-                          <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                            {customer.name}
-                          </h3>
-                          <TruncatedText
-                            text={
-                              [
-                                customer.isDigitalTransformation ? customer.provinceName : null,
-                                customer.industryName,
-                                customer.ownerName,
-                              ]
-                                .filter(Boolean)
-                                .join(" · ") || "—"
-                            }
-                            lines={1}
-                            className="text-muted-foreground text-xs"
+                          <EntityLogo
+                            src={getCustomerLogoUrl(customer.id, customer.logoFileId)}
+                            alt={customer.name}
+                            fallbackIcon={Building2}
+                            size="md"
+                            className="mt-0.5"
                           />
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <p className="text-muted-foreground font-mono text-xs font-medium">
+                              {customer.code}
+                            </p>
+                            <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
+                              {customer.name}
+                            </h3>
+                            <TruncatedText
+                              text={
+                                [
+                                  customer.isDigitalTransformation ? customer.provinceName : null,
+                                  customer.industryName,
+                                  customer.ownerName,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ") || "—"
+                              }
+                              lines={1}
+                              className="text-muted-foreground text-xs"
+                            />
+                          </div>
                         </button>
                         <div className="flex shrink-0 flex-col items-end gap-2">
                           <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>

@@ -1,28 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Info, Plus, RotateCcw } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Info, Layers, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 import {
   AppButton,
-  MultiSelectField,
   FormSection,
+  getProjectLogoUrl,
   InputField,
+  LogoUploadField,
+  MultiSelectField,
   SelectField,
   TextareaField,
 } from "@/shared/components";
+import { handleApiResponse } from "@/shared/api/handle-api";
 import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { isClosedLifecycleStatus, PROJECT_LIFECYCLE_LIST } from "../../constants/project.constants";
 import { useProjectScope } from "../../context/project-scope";
-import { projectQueries } from "../../queries/project.queries";
+import { projectKeys, projectQueries } from "../../queries/project.queries";
 import { LEGACY_MULTI_INDUSTRY, type ProjectFormValues } from "../../schemas/project.schema";
+import { deleteProjectLogo, uploadProjectLogo } from "../../services/project.service";
 import type { ProjectDetail } from "../../types/project.type";
 
-export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) => {
+interface ProjectGeneralSectionProps {
+  project?: ProjectDetail;
+  pendingLogoFile?: File | null;
+  onPendingLogoChange?: (file: File | null) => void;
+}
+
+export const ProjectGeneralSection = ({
+  project,
+  pendingLogoFile = null,
+  onPendingLogoChange,
+}: ProjectGeneralSectionProps) => {
+  const queryClient = useQueryClient();
   const tSections = useTranslations("projects.sections");
   const tStatus = useTranslations("projects.status");
   const tCommon = useTranslations("common");
@@ -37,8 +52,50 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
     enabled: can("Project.ReadAll"),
   });
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
+  const [logoBusy, setLogoBusy] = useState(false);
   const { formState, setValue, watch } = useFormContext<ProjectFormValues>();
   const isReadOnly = Boolean(formState.disabled);
+
+  const projectLogoUrl = project ? getProjectLogoUrl(project.id, project.logoFileId) : null;
+
+  const invalidateProjectLogo = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: projectKeys.all }),
+      queryClient.invalidateQueries({ queryKey: ["project-base"] }),
+    ]);
+  };
+
+  const handleSelectLogo = async (file: File) => {
+    if (!project) {
+      onPendingLogoChange?.(file);
+      return;
+    }
+    setLogoBusy(true);
+    try {
+      const res = await uploadProjectLogo(project.id, file);
+      if (handleApiResponse(res)) {
+        await invalidateProjectLogo();
+      }
+    } finally {
+      setLogoBusy(false);
+    }
+  };
+
+  const handleRemoveLogo = async () => {
+    if (!project) {
+      onPendingLogoChange?.(null);
+      return;
+    }
+    setLogoBusy(true);
+    try {
+      const res = await deleteProjectLogo(project.id);
+      if (handleApiResponse(res)) {
+        await invalidateProjectLogo();
+      }
+    } finally {
+      setLogoBusy(false);
+    }
+  };
   const selectedStatus = watch("status");
   const selectedIndustryId = watch("industryId");
   const hasLegacyMultiIndustry = selectedIndustryId === LEGACY_MULTI_INDUSTRY;
@@ -116,6 +173,29 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       description={tSections("generalDescription")}
       icon={<Info className="size-5" />}
     >
+      <div className="mb-4">
+        <LogoUploadField
+          label={tCommon("logo.projectLabel")}
+          hint={
+            project && !project.logoFileId && project.customerLogoFileId
+              ? tCommon("logo.projectFallbackHint")
+              : tCommon("logo.hint")
+          }
+          currentUrl={projectLogoUrl}
+          pendingFile={project ? null : pendingLogoFile}
+          fallbackIcon={Layers}
+          alt={project?.name ?? tCommon("logo.projectLabel")}
+          disabled={isReadOnly}
+          loading={logoBusy}
+          uploadLabel={tCommon("logo.upload")}
+          replaceLabel={tCommon("logo.replace")}
+          removeLabel={tCommon("logo.remove")}
+          invalidTypeMessage={tCommon("logo.invalidType")}
+          tooLargeMessage={tCommon("logo.tooLarge")}
+          onSelectFile={handleSelectLogo}
+          onRemove={handleRemoveLogo}
+        />
+      </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <InputField<ProjectFormValues>
           name="code"

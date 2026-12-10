@@ -49,7 +49,7 @@ export interface UserCreatePayload {
   username?: string;
   email: string;
   firstName: string;
-  lastName: string;
+  lastName?: string | null;
   password: string;
   confirmPassword: string;
   status: boolean;
@@ -60,7 +60,7 @@ export interface UserCreatePayload {
 
 export interface UserUpdatePayload {
   firstName: string;
-  lastName: string;
+  lastName?: string | null;
   status: boolean;
   roleIds: number[];
   phoneNumber: string | null;
