@@ -1,14 +1,21 @@
 "use client";
 
+import {
+  CHART_OTHER_COLOR,
+  CHART_PALETTE,
+  PNL_SEMANTIC_COLORS,
+} from "@/shared/config/chart-palette";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
   BarChart3,
   Building2,
-  CircleDollarSign,
+  ChartColumnIncreasing,
   Cloud,
+  Coins,
   Layers,
+  Percent,
   PieChart,
   Users,
   Wallet,
@@ -22,10 +29,11 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
+import { LegendDonutCard, type LegendRow } from "@/features/project-base";
 import {
   AppSearchInput,
+  ComboChart,
   DataCardSkeleton,
-  DonutChart,
   EmptyState,
   ErrorState,
   FilterPillSelect,
@@ -39,10 +47,7 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
-import { SaasDonutLegend, type SaasDonutLegendItem } from "../components/SaasDonutLegend";
-import { SaasKpiCard } from "../components/SaasKpiCard";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
-import { SaasRevenueGrowthCard } from "../components/SaasRevenueGrowthCard";
 import { saasQueries } from "../queries/saas.queries";
 
 const BILLION = 1_000_000_000;
@@ -59,17 +64,6 @@ const isStatusFilter = (value: string): value is StatusFilter =>
 const isCustomerTier = (value: string): value is CustomerTier =>
   (CUSTOMER_TIERS as readonly string[]).includes(value);
 
-const CHART_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--primary)",
-  "var(--success)",
-  "var(--warning)",
-] as const;
-
 const normalizeSearch = (raw: string): string =>
   raw
     .normalize("NFD")
@@ -78,38 +72,46 @@ const normalizeSearch = (raw: string): string =>
     .replace(/Đ/g, "D")
     .toLowerCase();
 
-const buildDonutSegments = (
+const buildDonutRows = (
   entries: readonly { label: string; value: number; sharePercent: number }[],
   otherLabel: string,
-): SaasDonutLegendItem[] => {
+  formatVal: (value: number) => string,
+): LegendRow[] => {
   const positive = [...entries].filter((e) => e.value > 0).sort((a, b) => b.value - a.value);
   if (positive.length === 0) return [];
 
-  const sliced =
-    positive.length > 8
+  const TOP_LIMIT = 18;
+  const hasRest = positive.length > TOP_LIMIT;
+  const top = positive.slice(0, TOP_LIMIT);
+  const rest = positive.slice(TOP_LIMIT);
+
+  return [
+    ...top.map((item, index) => ({
+      label: item.label,
+      value: item.value,
+      color: CHART_PALETTE[index % CHART_PALETTE.length],
+      text: `${formatVal(item.value)} (${formatDecimal(item.sharePercent)}%)`,
+    })),
+    ...(hasRest
       ? [
-          ...positive.slice(0, 8),
           {
             label: otherLabel,
-            value: positive.slice(8).reduce((s, e) => s + e.value, 0),
-            sharePercent:
-              Math.round(positive.slice(8).reduce((s, e) => s + e.sharePercent, 0) * 10) / 10,
+            value: rest.reduce((s, e) => s + e.value, 0),
+            color: CHART_OTHER_COLOR,
+            text: `${formatVal(rest.reduce((s, e) => s + e.value, 0))} (${formatDecimal(
+              rest.reduce((s, e) => s + e.sharePercent, 0),
+            )}%)`,
           },
         ]
-      : positive;
-
-  return sliced.map((item, index) => ({
-    label: item.label,
-    value: item.value,
-    color: CHART_COLORS[index % CHART_COLORS.length],
-    displayValue: `${formatDecimal(item.sharePercent)}%`,
-  }));
+      : []),
+  ];
 };
 
 /**
- * 3.1 SaaS Portfolio – Tổng quan danh mục sản phẩm SaaS (`GET /api/v1/saas/portfolio`):
- * Layout Designer: KPI → (2 donut | 4 ô KH) → chart tăng trưởng full-width → lưới SP.
- * Ô KH thiếu field BE (KH cũ / % enrichment) → mock + `data-mock`.
+ * 3.1 SaaS Portfolio — đồng bộ cấu trúc 3 tầng với Dự Án & CĐS (chốt họp BOD 10/12/2026):
+ * 1. Tổng Quan: 3 biểu đồ Donut ngang hàng (Cơ Cấu Doanh Thu SaaS · Cơ Cấu Khách Hàng · Tình Trạng Khách Hàng SaaS)
+ * 2. Hiệu Quả Tài Chính (P&L): P&L gộp chung các system SaaS
+ * 3. Danh Sách Sản Phẩm SaaS: lưới 3 cột với icon riêng cho từng sản phẩm
  */
 export const SaasPortfolioView = () => {
   const router = useRouter();
@@ -202,28 +204,30 @@ export const SaasPortfolioView = () => {
     [allProducts, group, normalizedQuery, status, tier],
   );
 
-  const revenueSegments = useMemo(
+  const revenueRows = useMemo(
     () =>
-      buildDonutSegments(
+      buildDonutRows(
         allProducts.map((p) => ({
           label: p.name,
           value: p.revenue ?? 0,
           sharePercent: p.revenueSharePercent ?? 0,
         })),
         t("other"),
+        (v) => formatVndCurrency(v),
       ),
     [allProducts, t],
   );
 
-  const customerSegments = useMemo(
+  const customerRows = useMemo(
     () =>
-      buildDonutSegments(
+      buildDonutRows(
         allProducts.map((p) => ({
           label: p.name,
           value: p.customers ?? 0,
           sharePercent: p.customerSharePercent ?? 0,
         })),
         t("other"),
+        (v) => formatNumber(v),
       ),
     [allProducts, t],
   );
@@ -243,14 +247,42 @@ export const SaasPortfolioView = () => {
       ),
     [data],
   );
-
-  const monthlyGrowthPercent = useMemo(
-    () => (data?.monthlyTrend ?? []).map((point) => point.growthPercent),
-    [data],
+  const hasMonthlyRevenue = monthlyRevenueBillion.some((v) => v !== null && v > 0);
+  const emptyMonthlySeries = useMemo(
+    () => monthlyLabels.map(() => null as number | null),
+    [monthlyLabels],
   );
 
   const summary = data?.summary;
   const customerStatus = data?.customerStatus;
+
+  const pnlRows = [
+    {
+      icon: ChartColumnIncreasing,
+      label: t("pnl.revenue"),
+      value: formatVndCurrency(summary?.totalRevenue ?? 0),
+    },
+    {
+      icon: Wallet,
+      label: t("pnl.mrr"),
+      value: formatVndCurrency(summary?.mrr ?? 0),
+    },
+    {
+      icon: BarChart3,
+      label: t("pnl.arr"),
+      value: formatVndCurrency(summary?.arr ?? 0),
+    },
+    {
+      icon: Coins,
+      label: t("pnl.cost"),
+      value: "—",
+    },
+    {
+      icon: Percent,
+      label: t("pnl.grossProfit"),
+      value: "—",
+    },
+  ];
 
   return (
     <Page
@@ -280,131 +312,133 @@ export const SaasPortfolioView = () => {
 
       {!portfolioQuery.isLoading && !portfolioQuery.error && Boolean(data) && (
         <div className="space-y-7">
-          {/* Khung overview: KPI → lưới 2×2 (hai donut | tình trạng KH + tăng trưởng doanh thu) */}
+          {/* Tầng 1: Tổng Quan — 3 biểu đồ Donut ngang hàng */}
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
-            <div className="space-y-5">
-              <div
-                aria-label={t("kpi.label")}
-                className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
-              >
-                <SaasKpiCard
-                  label={t("kpi.products")}
-                  value={formatNumber(summary?.totalProducts ?? 0)}
-                  icon={<Layers aria-hidden />}
-                  iconTone="primary"
-                />
-                <SaasKpiCard
-                  label={t("kpi.customers")}
-                  value={formatNumber(summary?.totalCustomers ?? 0)}
-                  icon={<Users aria-hidden />}
-                  iconTone="info"
-                />
-                <SaasKpiCard
-                  label={t("kpi.revenue")}
-                  value={formatVndCurrency(summary?.totalRevenue ?? 0)}
-                  icon={<CircleDollarSign aria-hidden />}
-                  iconTone="success"
-                />
-                <SaasKpiCard
-                  label={t("kpi.mrr")}
-                  value={formatVndCurrency(summary?.mrr ?? 0)}
-                  icon={<Wallet aria-hidden />}
-                  iconTone="primary"
-                />
-                <div className="col-span-2 md:col-span-1">
-                  <SaasKpiCard
-                    label={t("kpi.arr")}
-                    value={formatVndCurrency(summary?.arr ?? 0)}
-                    icon={<BarChart3 aria-hidden />}
-                    iconTone="warning"
-                  />
-                </div>
-              </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <LegendDonutCard
+                title={t("chart.productMixTitle")}
+                titleIcon={PieChart}
+                ariaLabel={t("chart.productMixTitle")}
+                rows={revenueRows}
+                center={
+                  <>
+                    <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                      {formatVndCurrency(summary?.totalRevenue ?? 0)}
+                    </span>
+                    <span className="text-muted-foreground text-xs">{t("chart.revenueLabel")}</span>
+                  </>
+                }
+              />
 
-              {/* Lưới 2×2: hai donut | tình trạng KH + tăng trưởng doanh thu. */}
-              <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-                <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} centerBody>
-                  <div className="@container">
-                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                      <div className="w-36 shrink-0 sm:w-40">
-                        <DonutChart
-                          fluid
-                          segments={revenueSegments}
-                          size={160}
-                          thickness={32}
-                          showPercent
-                          ariaLabel={t("chart.productMixTitle")}
-                          center={
-                            <>
-                              <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                                {formatVndCurrency(summary?.totalRevenue ?? 0)}
-                              </span>
-                              <span className="text-muted-foreground text-xs">
-                                {t("chart.revenueLabel")}
-                              </span>
-                            </>
-                          }
-                        />
-                      </div>
-                      <div className="flex justify-center">
-                        {revenueSegments.length > 0 ? (
-                          <SaasDonutLegend segments={revenueSegments} />
-                        ) : (
-                          <p className="text-muted-foreground text-xs">{t("noData")}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </SectionCard>
+              <LegendDonutCard
+                title={t("chart.customerMixTitle")}
+                titleIcon={Users}
+                ariaLabel={t("chart.customerMixTitle")}
+                rows={customerRows}
+                center={
+                  <>
+                    <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                      {formatNumber(summary?.totalCustomers ?? 0)}
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("chart.customerLabel")}
+                    </span>
+                  </>
+                }
+              />
 
-                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} centerBody>
-                  <div className="@container">
-                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                      <div className="w-36 shrink-0 sm:w-40">
-                        <DonutChart
-                          fluid
-                          segments={customerSegments}
-                          size={160}
-                          thickness={32}
-                          showPercent
-                          ariaLabel={t("chart.customerMixTitle")}
-                          center={
-                            <>
-                              <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                                {formatNumber(summary?.totalCustomers ?? 0)}
-                              </span>
-                              <span className="text-muted-foreground text-xs">
-                                {t("chart.customerLabel")}
-                              </span>
-                            </>
-                          }
-                        />
-                      </div>
-                      <div className="flex justify-center">
-                        {customerSegments.length > 0 ? (
-                          <SaasDonutLegend segments={customerSegments} />
-                        ) : (
-                          <p className="text-muted-foreground text-xs">{t("noData")}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </SectionCard>
-
-                <SaasCustomerStatusPanel
-                  status={customerStatus}
-                  customerGrowthPercent={summary?.customerGrowthPercent}
-                />
-
-                <SaasRevenueGrowthCard
-                  labels={monthlyLabels}
-                  revenueValues={monthlyRevenueBillion}
-                  growthValues={monthlyGrowthPercent}
-                />
-              </div>
+              <SaasCustomerStatusPanel
+                className="md:col-span-2 xl:col-span-1"
+                status={customerStatus}
+              />
             </div>
           </OverviewGroup>
 
+          {/* Tầng 2: Hiệu Quả Tài Chính (P&L) gộp chung toàn bộ các system SaaS */}
+          <OverviewGroup title={t("sections.pnl")} icon={Coins} tier="primary">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <SectionCard
+                className="lg:col-span-5 xl:col-span-4"
+                title={t("pnl.summaryTitle")}
+                titleIcon={Coins}
+              >
+                <div className="space-y-2.5">
+                  {pnlRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5"
+                    >
+                      <row.icon aria-hidden className="text-primary size-4 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-muted-foreground text-xs leading-snug">{row.label}</p>
+                        <p className="text-foreground text-base font-bold tabular-nums">
+                          {row.value}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                  <p className="text-muted-foreground pt-1 text-xs">{t("pnl.noCostSource")}</p>
+                </div>
+              </SectionCard>
+
+              <SectionCard
+                className="lg:col-span-7 xl:col-span-8"
+                title={t("pnl.chartTitle")}
+                titleIcon={ChartColumnIncreasing}
+              >
+                {!hasMonthlyRevenue ? (
+                  <p className="text-muted-foreground py-10 text-center text-sm">
+                    {t("pnl.noData")}
+                  </p>
+                ) : (
+                  <ComboChart
+                    xAxis="month"
+                    yAxis="billionVnd"
+                    ariaLabel={t("pnl.chartTitle")}
+                    labels={monthlyLabels}
+                    height={224}
+                    bars={[
+                      {
+                        label: t("pnl.revenue"),
+                        color: PNL_SEMANTIC_COLORS.revenue,
+                        values: monthlyRevenueBillion,
+                      },
+                      {
+                        label: t("pnl.cost"),
+                        color: PNL_SEMANTIC_COLORS.cost,
+                        values: emptyMonthlySeries,
+                      },
+                    ]}
+                    lines={[
+                      {
+                        label: t("pnl.profit"),
+                        color: PNL_SEMANTIC_COLORS.profit,
+                        values: emptyMonthlySeries,
+                      },
+                    ]}
+                  />
+                )}
+                <div className="mt-2 overflow-x-auto">
+                  <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
+                    {(
+                      [
+                        ["revenue", PNL_SEMANTIC_COLORS.revenue],
+                        ["cost", PNL_SEMANTIC_COLORS.cost],
+                        ["profit", PNL_SEMANTIC_COLORS.profit],
+                      ] as const
+                    ).map(([key, color]) => (
+                      <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
+                        <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
+                        {t(`pnl.${key}`)}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </SectionCard>
+            </div>
+          </OverviewGroup>
+
+          {/* Tầng 3: Danh Sách Sản Phẩm SaaS */}
           <OverviewGroup title={t("sections.productList")} icon={Layers} tier="primary">
             <div className="space-y-4">
               <div className="border-border bg-card flex flex-wrap items-start justify-between gap-x-4 gap-y-2.5 rounded-2xl border p-3">

@@ -1,19 +1,13 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { ReactNode } from "react";
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
-const DEFAULT_PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-3)",
-  "var(--chart-2)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--muted-foreground)",
-] as const;
+const DEFAULT_PALETTE = CHART_PALETTE;
 
 export interface HrDonutRow {
   code: string;

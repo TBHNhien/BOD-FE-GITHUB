@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useState } from "react";
 import {
   BarChart3,
@@ -44,13 +45,7 @@ import { SaasProductIcon } from "./SaasProductIcon";
 
 const BILLION = 1_000_000_000;
 
-const CHART_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-4)",
-  "var(--chart-3)",
-  "var(--chart-5)",
-  "var(--chart-2)",
-] as const;
+const CHART_COLORS = CHART_PALETTE;
 
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
@@ -496,7 +491,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
     {
       label: t("detail.pnl.directCost"),
       value: pnl.directCost ?? 0,
-      color: "var(--chart-3)",
+      color: CHART_PALETTE[1],
       displayValue:
         pnl.directCost !== null
           ? `${formatVndCurrency(pnl.directCost)}${pnl.directCostPercent !== null ? ` (${formatDecimal(pnl.directCostPercent)}%)` : ""}`
@@ -505,7 +500,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
     {
       label: t("detail.pnl.opex"),
       value: pnl.opex ?? 0,
-      color: "var(--chart-4)",
+      color: CHART_PALETTE[2],
       displayValue:
         pnl.opex !== null
           ? `${formatVndCurrency(pnl.opex)}${pnl.opexPercent !== null ? ` (${formatDecimal(pnl.opexPercent)}%)` : ""}`
@@ -514,7 +509,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
     {
       label: t("detail.pnl.profit"),
       value: Math.max(0, pnl.profit ?? 0),
-      color: "var(--chart-2)",
+      color: CHART_PALETTE[0],
       displayValue:
         pnl.profit !== null
           ? `${formatVndCurrency(pnl.profit)}${pnl.marginPercent !== null ? ` (${formatDecimal(pnl.marginPercent)}%)` : ""}`
@@ -582,19 +577,19 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
           bars={[
             {
               label: t("detail.pnl.revenue"),
-              color: "var(--chart-1)",
+              color: CHART_PALETTE[0],
               values: revenueSeries,
             },
             {
               label: t("detail.pnl.totalCost"),
-              color: "var(--chart-3)",
+              color: CHART_PALETTE[1],
               values: costSeries,
             },
           ]}
           lines={[
             {
               label: t("detail.pnl.profit"),
-              color: "var(--chart-2)",
+              color: CHART_PALETTE[2],
               values: profitSeries,
             },
           ]}
@@ -602,9 +597,9 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
         <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
           {(
             [
-              [t("detail.pnl.revenue"), "var(--chart-1)"],
-              [t("detail.pnl.totalCost"), "var(--chart-3)"],
-              [t("detail.pnl.profit"), "var(--chart-2)"],
+              [t("detail.pnl.revenue"), CHART_PALETTE[0]],
+              [t("detail.pnl.totalCost"), CHART_PALETTE[1]],
+              [t("detail.pnl.profit"), CHART_PALETTE[2]],
             ] as const
           ).map(([label, color]) => (
             <span key={label} className="inline-flex shrink-0 items-center gap-1.5">
@@ -673,12 +668,12 @@ export const SaasCashflowSection = ({ overview }: { overview: SaasProductOvervie
           bars={[
             {
               label: t("detail.cashflow.actualIn"),
-              color: "var(--chart-2)",
+              color: CHART_PALETTE[0],
               values: cashInSeries,
             },
             {
               label: t("detail.cashflow.actualOut"),
-              color: "var(--chart-3)",
+              color: CHART_PALETTE[1],
               values: cashOutSeries,
             },
           ]}
@@ -686,11 +681,11 @@ export const SaasCashflowSection = ({ overview }: { overview: SaasProductOvervie
 
         <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-xs whitespace-nowrap">
           <span className="inline-flex shrink-0 items-center gap-1.5">
-            <span className="size-2.5 rounded-xs" style={{ backgroundColor: "var(--chart-2)" }} />
+            <span className="size-2.5 rounded-xs" style={{ backgroundColor: CHART_PALETTE[0] }} />
             {t("detail.cashflow.actualIn")}
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5">
-            <span className="size-2.5 rounded-xs" style={{ backgroundColor: "var(--chart-3)" }} />
+            <span className="size-2.5 rounded-xs" style={{ backgroundColor: CHART_PALETTE[1] }} />
             {t("detail.cashflow.actualOut")}
           </span>
         </div>

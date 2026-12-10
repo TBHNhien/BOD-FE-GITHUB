@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -540,19 +541,19 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
                     bars={[
                       {
                         label: t("pnl.revenueLegend"),
-                        color: "var(--chart-1)",
+                        color: CHART_PALETTE[0],
                         values: months.map((m) => toBn(m.revenue)),
                       },
                       {
                         label: t("pnl.costLegend"),
-                        color: "var(--chart-2)",
+                        color: CHART_PALETTE[1],
                         values: months.map((m) => toBn(m.cost)),
                       },
                     ]}
                     lines={[
                       {
                         label: t("pnl.profitLegend"),
-                        color: "var(--chart-4)",
+                        color: CHART_PALETTE[2],
                         values: months.map((m) => toBn(m.profit)),
                       },
                     ]}
@@ -560,9 +561,9 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
                   <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
                     {(
                       [
-                        ["revenueLegend", "var(--chart-1)"],
-                        ["costLegend", "var(--chart-2)"],
-                        ["profitLegend", "var(--chart-4)"],
+                        ["revenueLegend", CHART_PALETTE[0]],
+                        ["costLegend", CHART_PALETTE[1]],
+                        ["profitLegend", CHART_PALETTE[2]],
                       ] as const
                     ).map(([key, color]) => (
                       <span key={key} className="inline-flex shrink-0 items-center gap-1.5">

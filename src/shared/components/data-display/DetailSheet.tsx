@@ -9,6 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/shared/ui/sheet";
+import { cn } from "@/shared/utils/cn";
 
 export interface DetailSheetProps {
   open: boolean;
@@ -16,10 +17,7 @@ export interface DetailSheetProps {
   title: string;
   description?: string;
   footer?: ReactNode;
-  /**
-   * Giữ API tương thích — mọi size đều `sm:max-w-[578px]` (Drawer Width Rule).
-   * @deprecated Không còn khác độ rộng; sẽ gỡ sau khi caller bỏ prop.
-   */
+  /** `"default"` = `sm:max-w-[578px]`; `"half"` = nửa màn hình (`50vw`) cho xem trước PDF / hồ sơ. */
   size?: "default" | "half";
   children: ReactNode;
 }
@@ -30,11 +28,17 @@ export const DetailSheet = ({
   title,
   description,
   footer,
-  size: _size = "default",
+  size = "default",
   children,
 }: DetailSheetProps) => (
   <Sheet open={open} onOpenChange={onOpenChange}>
-    <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-[578px]">
+    <SheetContent
+      side="right"
+      className={cn(
+        "flex w-full flex-col gap-0 p-0",
+        size === "half" ? "sm:w-1/2 sm:max-w-[50vw] sm:min-w-[578px]" : "sm:max-w-[578px]",
+      )}
+    >
       <SheetHeader className="border-border border-b px-6 py-4 pr-14">
         <SheetTitle className="text-base leading-snug font-bold tracking-tight">{title}</SheetTitle>
         {Boolean(description) && <SheetDescription>{description}</SheetDescription>}

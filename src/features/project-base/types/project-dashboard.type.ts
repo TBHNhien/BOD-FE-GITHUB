@@ -66,6 +66,18 @@ export interface ProjectDashboardProvinceRevenue {
   provinceId: number;
   provinceName: string;
   projectCount: number;
+  projectPercentage?: number;
+  revenue: number | null;
+  percentage: number | null;
+  byCurrency: ProjectDashboardProvinceCurrencyRevenue[];
+}
+
+/** Doanh thu ghi nhận theo lĩnh vực cho mục Chuyển đổi số (mỗi lĩnh vực 1 dòng từ BE). */
+export interface ProjectDashboardIndustryRevenue {
+  industryId: number | null;
+  code: string;
+  name: string;
+  projectCount: number;
   revenue: number | null;
   percentage: number | null;
   byCurrency: ProjectDashboardProvinceCurrencyRevenue[];
@@ -211,6 +223,8 @@ export interface ProjectDashboardData {
   customerBreakdown?: ProjectDashboardCustomerBreakdown[];
   /** Chỉ có khi `isDigitalTransformation=true`: cơ cấu doanh thu theo tỉnh. */
   provinceRevenueBreakdown?: ProjectDashboardProvinceRevenue[] | null;
+  /** Chỉ có khi `isDigitalTransformation=true`: cơ cấu doanh thu theo lĩnh vực. */
+  industryRevenueBreakdown?: ProjectDashboardIndustryRevenue[] | null;
   overallProgress: ProjectDashboardOverallProgress;
   financialOverview: ProjectDashboardFinancialOverview;
   financialTrend: ProjectDashboardFinancialTrendPoint[];

@@ -131,17 +131,17 @@
   },
   "levels": {
     "title": "Levels",
-    "subtitle": "Company-wide seniority level distribution",
-    "executive": "Executive board",
+    "subtitle": "Seniority Distribution",
+    "executive": "BOD",
     "manager": "Managers",
     "staff": "Staff"
   },
   "tenures": {
     "title": "Tenure",
-    "subtitle": "By length of service",
+    "subtitle": "By Length Of Service",
     "aria": "Donut chart of headcount by tenure",
-    "from6to12m": "> 6 months",
-    "over1y": "> 1 year"
+    "from6to12m": "> 6 Months",
+    "over1y": "> 1 Year"
   },
   "openings": {
     "title": "Open Positions (Top 5)",
@@ -223,9 +223,9 @@
     "title": "Workforce",
     "aria": "Donut of current headcount split into existing staff and new hires",
     "existing": "Existing",
-    "hires": "New hires",
+    "hires": "New Hires",
     "leavers": "Leavers",
-    "avgCostLabel": "Average personnel cost",
-    "avgCostUnit": "/ person / month"
+    "avgCostLabel": "Avg Salary",
+    "avgCostUnit": "/ Person / Month"
   }
 }

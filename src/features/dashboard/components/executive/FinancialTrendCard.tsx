@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { ChartColumnIncreasing } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ComboChart, SectionCard } from "@/shared/components";
@@ -30,18 +31,18 @@ export const FinancialTrendCard = ({
         ariaLabel={t("title")}
         labels={trend.labels}
         lines={[
-          { label: t("revenue"), color: "var(--chart-1)", values: trend.revenueBillion },
-          { label: t("cost"), color: "var(--chart-4)", values: trend.costBillion },
-          { label: t("profit"), color: "var(--chart-3)", values: trend.profitBillion },
+          { label: t("revenue"), color: CHART_PALETTE[0], values: trend.revenueBillion },
+          { label: t("cost"), color: CHART_PALETTE[1], values: trend.costBillion },
+          { label: t("profit"), color: CHART_PALETTE[2], values: trend.profitBillion },
         ]}
         height={200}
       />
       <div className="mt-3">
         <SeriesLegend
           items={[
-            { label: t("revenue"), color: "var(--chart-1)", shape: "dot" },
-            { label: t("cost"), color: "var(--chart-4)", shape: "dot" },
-            { label: t("profit"), color: "var(--chart-3)", shape: "dot" },
+            { label: t("revenue"), color: CHART_PALETTE[0], shape: "dot" },
+            { label: t("cost"), color: CHART_PALETTE[1], shape: "dot" },
+            { label: t("profit"), color: CHART_PALETTE[2], shape: "dot" },
           ]}
         />
       </div>

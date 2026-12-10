@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useMemo, useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { FolderKanban, Layers, MapPin, PieChart, UsersRound } from "lucide-react";
@@ -34,13 +35,7 @@ import type { SaasTopProductEntry } from "../types/general.type";
 
 const BILLION = 1_000_000_000;
 
-const DONUT_PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-4)",
-  "var(--chart-2)",
-  "var(--chart-5)",
-  "var(--chart-3)",
-] as const;
+const DONUT_PALETTE = CHART_PALETTE;
 
 const toShareItems = (
   raw: readonly { key: string; label: string; valueBillion: number }[],
@@ -214,9 +209,9 @@ export const GeneralView = () => {
   })();
 
   const segmentStyle: Record<CustomerSegmentCode, { label: string; color: string }> = {
-    PROJECT: { label: t("pillars.projectShort"), color: "var(--chart-1)" },
-    SAAS: { label: t("pillars.saasShort"), color: "var(--chart-4)" },
-    DIGITAL_TRANSFORMATION: { label: t("pillars.dxShort"), color: "var(--chart-2)" },
+    PROJECT: { label: t("pillars.projectShort"), color: CHART_PALETTE[0] },
+    SAAS: { label: t("pillars.saasShort"), color: CHART_PALETTE[1] },
+    DIGITAL_TRANSFORMATION: { label: t("pillars.dxShort"), color: CHART_PALETTE[2] },
   };
   const customerPillars: CustomerPillarItem[] = (segmentsQuery.data?.segments ?? []).map(
     (item) => ({
@@ -225,7 +220,7 @@ export const GeneralView = () => {
       count: item.count,
       percent: item.percentage,
       unit: item.unit,
-      color: segmentStyle[item.segment]?.color ?? "var(--chart-3)",
+      color: segmentStyle[item.segment]?.color ?? CHART_PALETTE[3],
     }),
   );
 
@@ -261,6 +256,7 @@ export const GeneralView = () => {
                 centerLabel={t("pillars.centerRevenue")}
                 items={projectItems}
                 colors={DONUT_PALETTE}
+                splitDivider
               />
               <StructureDonutCard
                 titleIcon={Layers}
@@ -268,6 +264,7 @@ export const GeneralView = () => {
                 centerLabel={t("pillars.centerRevenue")}
                 items={saasItems}
                 colors={DONUT_PALETTE}
+                splitDivider
               />
               {!provinceDonut.hide && (
                 <StructureDonutCard
@@ -277,6 +274,7 @@ export const GeneralView = () => {
                   items={provinceDonut.items}
                   colors={DONUT_PALETTE}
                   mock={provinceDonut.mock}
+                  splitDivider
                   onItemClick={(key) => {
                     const province = dxSummaryQuery.data?.provinces.find(
                       (p) => String(p.provinceId) === key,

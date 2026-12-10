@@ -11,6 +11,10 @@ const devAllowedOrigins = (process.env.DEV_ALLOWED_ORIGINS ?? "")
 const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
   ...(devAllowedOrigins.length > 0 ? { allowedDevOrigins: devAllowedOrigins } : {}),
+  experimental: {
+    // proxy.ts khớp cả /api/* nên buffer body; mặc định 10MB làm đứt upload file (BE cho phép 20MB/file).
+    proxyClientMaxBodySize: "25mb",
+  },
   turbopack: {
     rules: {
       "*.css": {

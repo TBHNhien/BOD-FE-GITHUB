@@ -80,7 +80,10 @@ export const AccountingDocumentsCard = ({
                           <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs tabular-nums">
                             {Boolean(doc.periodLabel) && <span>{doc.periodLabel}</span>}
                             <span>{formatFileSize(doc.fileSizeBytes)}</span>
-                            <span>{formatDisplayDate(doc.documentDate)}</span>
+                            <span>
+                              {t("updatedDateLabel")}:{" "}
+                              {formatDisplayDate(doc.lastModifiedAt ?? doc.documentDate)}
+                            </span>
                           </div>
                         </div>
                       </div>

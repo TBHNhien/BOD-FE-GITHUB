@@ -30,7 +30,8 @@ export async function POST(request: NextRequest) {
     request,
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.ROOT,
     method: "POST",
-    body: await request.formData(),
+    body: request.body,
+    bodyContentType: request.headers.get("content-type") ?? undefined,
     successMessage: "Đã thêm hồ sơ kế toán.",
   });
 }

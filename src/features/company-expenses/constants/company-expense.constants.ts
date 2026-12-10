@@ -1,3 +1,4 @@
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { ExpenseCategorySeedCode } from "../types/company-expense.type";
 
 export const EXPENSE_CATEGORY_SEED_CODES = [
@@ -12,23 +13,16 @@ export const isExpenseCategorySeedCode = (value: string): value is ExpenseCatego
   (EXPENSE_CATEGORY_SEED_CODES as readonly string[]).includes(value);
 
 export const EXPENSE_CATEGORY_SEED_COLORS: Record<ExpenseCategorySeedCode, string> = {
-  PERSONNEL: "var(--chart-1)",
-  INFRASTRUCTURE_CLOUD: "var(--chart-3)",
-  EQUIPMENT_IOT: "var(--chart-4)",
-  OPERATIONS: "var(--chart-5)",
+  PERSONNEL: CHART_PALETTE[0],
+  INFRASTRUCTURE_CLOUD: CHART_PALETTE[1],
+  EQUIPMENT_IOT: CHART_PALETTE[3],
+  OPERATIONS: CHART_PALETTE[2],
   OTHER: "var(--muted-foreground)",
 };
 
 export const EXPENSE_CATEGORY_COLORS = EXPENSE_CATEGORY_SEED_COLORS;
 
-const FALLBACK_PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--muted-foreground)",
-] as const;
+const FALLBACK_PALETTE = CHART_PALETTE;
 
 export const resolveExpenseCategoryColor = (categoryId: number, categoryCode?: string): string => {
   if (categoryCode && isExpenseCategorySeedCode(categoryCode)) {

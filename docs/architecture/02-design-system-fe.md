@@ -144,6 +144,28 @@ Bảng màu bám sát thiết kế gốc `design-dashboard` và đã được ti
 | `--warning` / `--chart-2`   | `#e09112` / biểu đồ `#ffd17e`      | `#f4b942` / `#ffd17e`              | Vàng tươi nguyên bản cho cột `Chi phí` (`#ffb340` / `#ffd17e`) và trạng thái `Cần theo dõi` (`#fff5df`).                      |
 | `--success`                 | `#0c8253` (`4.85:1` trên trắng)    | `#34d399` (`8.61:1` trên tối)      | Xanh Ngọc cho tăng trưởng dương (`+18,4%`), trạng thái `LIVE` / `Đúng tiến độ`, `99,98%` Uptime.                              |
 | `--border`                  | `#e1e8e3`                          | `#26362e`                          | Viền mảnh `1px` của Card, Input và đường phân cách `divide-border`.                                                           |
+| `--chart-6`                 | `#b5473c` (Đỏ gạch)                | `#d9625a`                          | Màu phân loại thứ 4 của biểu đồ. KHÔNG phải `--destructive` (đỏ báo lỗi) — không dùng thay cho nhau.                          |
+
+### Thứ tự màu biểu đồ (BOD chốt 10/12/2026)
+
+Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ **một bảng duy nhất** `CHART_PALETTE` ở `src/shared/config/chart-palette.ts`, theo đúng thứ tự ưu tiên:
+
+| Vị trí | Màu        | Token                |
+| ------ | ---------- | -------------------- |
+| 1      | Xanh lá    | `--chart-1`          |
+| 2      | Cam        | `--chart-3`          |
+| 3      | Vàng       | `--chart-2`          |
+| 4      | Đỏ gạch    | `--chart-6`          |
+| 5      | Xanh dương | `--chart-4`          |
+| 6      | Tím        | `--chart-5`          |
+| 7      | Xám        | `--muted-foreground` |
+
+- Chuỗi/lát thứ N dùng `CHART_PALETTE[N]`. Không khai báo mảng màu riêng trong feature, không viết `"var(--chart-N)"` trực tiếp cho chuỗi phân loại.
+- Số của token (`--chart-2`, `--chart-3`…) **không** phải thứ tự ưu tiên — thứ tự nằm ở `CHART_PALETTE`.
+- Cùng một đối tượng giữ cùng màu trên các màn: Doanh thu / Thực thu = xanh lá, Chi phí / Thực chi = cam, Lợi nhuận trên biểu đồ cột-đường = vàng; mảng Dự án = xanh lá, SaaS = cam, CĐS = vàng.
+- Nhóm gộp "Khác" / chưa phân loại dùng xám (`CHART_OTHER_COLOR`).
+- **Ngoại lệ (không theo thứ tự):** màu mang nghĩa trạng thái hoặc tiến trình — `--success` / `--warning` / `--destructive`, Đúng tiến độ / Cần theo dõi / Chậm, các bước phễu CRM, tuyển mới / nghỉ việc — và tông `info` xanh dương của icon/nhãn.
+- Kiểm tra khi đổi bảng màu: cặp liền kề phải phân biệt được với người mù màu; vàng và cam có độ tương phản thấp trên nền trắng nên biểu đồ luôn phải có chú giải kèm số.
 
 ---
 

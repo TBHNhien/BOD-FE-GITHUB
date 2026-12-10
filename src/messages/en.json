@@ -1956,16 +1956,29 @@
       "growing": "Growing (<20)"
     },
     "sections": {
-      "overview": "SaaS Portfolio Overview",
+      "overview": "Overview",
+      "pnl": "Financial Performance (P&L)",
       "growthAndCustomers": "Mix & SaaS Growth",
       "productList": "SaaS Product List"
+    },
+    "pnl": {
+      "summaryTitle": "SaaS Financial Overview",
+      "chartTitle": "Revenue – Cost – Profit",
+      "revenue": "Revenue",
+      "mrr": "MRR (Monthly)",
+      "arr": "ARR (Annual)",
+      "cost": "Cost",
+      "grossProfit": "Gross Profit",
+      "profit": "Profit",
+      "noData": "No SaaS revenue figures for this period yet.",
+      "noCostSource": "SaaS cost & profit have no backend source yet; the chart displays actual revenue."
     },
     "searchPlaceholder": "Search products...",
     "status": {
       "all": "All",
       "active": "Active",
       "deploying": "Deploying",
-      "developing": "In development"
+      "developing": "In Development"
     },
     "kpi": {
       "label": "SaaS Portfolio KPIs",
@@ -1981,7 +1994,7 @@
     "chart": {
       "revenueTitle": "Monthly SaaS Revenue Growth",
       "revenueSubtitle": "Bars: SaaS revenue (VND billion)",
-      "revenueSeries": "SaaS revenue",
+      "revenueSeries": "SaaS Revenue",
       "growthSeries": "Growth (%)",
       "productMixTitle": "SaaS Revenue Breakdown",
       "revenueLabel": "Revenue",
@@ -1990,13 +2003,14 @@
     },
     "customerStatus": {
       "title": "SaaS Customer Status",
+      "centerLabel": "Active",
       "chartCaption": "Customer count by status",
       "totalUsing": "Total customers in use: {count}",
-      "active": "Active customers",
-      "new": "New customers",
-      "returning": "Returning customers",
-      "renewal": "Renewal due",
-      "churned": "Churned customers",
+      "active": "Active Customers",
+      "new": "New Customers",
+      "returning": "Returning Customers",
+      "renewal": "Renewal Due",
+      "churned": "Churned Customers",
       "short": {
         "active": "Active",
         "new": "New",
@@ -2147,7 +2161,7 @@
     "allValue": "All",
     "salesFilter": "Sales",
     "status": {
-      "inProgress": "In progress",
+      "inProgress": "In Progress",
       "completed": "Completed",
       "delayed": "Delayed"
     },
@@ -2164,7 +2178,7 @@
       "other": "Other"
     },
     "portfolio": {
-      "title": "Project Portfolio",
+      "title": "Projects",
       "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
       "sections": {
         "overview": "Overview",
@@ -2175,26 +2189,26 @@
         "time": "Period",
         "year": "Year 2026",
         "yearOption": "Year {year}",
-        "sector": "Sector",
-        "client": "Client",
-        "pm": "Project manager",
+        "sector": "Industry",
+        "client": "Customer",
+        "pm": "Project Manager",
         "status": "Status"
       },
       "kpi": {
-        "total": "Total projects"
+        "total": "Total Projects"
       },
       "sectorCard": {
-        "title": "Sectors",
+        "title": "Project Industry",
         "center": "Projects",
-        "aria": "Sectors",
+        "aria": "Project Industry",
         "empty": "No data"
       },
       "financeCard": {
         "title": "Portfolio Financial Overview",
-        "contract": "Contract value",
-        "revenue": "Recognized revenue",
-        "cost": "Total cost",
-        "grossProfit": "Gross profit",
+        "contract": "Contract Value",
+        "revenue": "Recognized Revenue",
+        "cost": "Total Cost",
+        "grossProfit": "Gross Profit",
         "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
         "noData": "No data",
         "currencyGroup": "Currency {currency}",
@@ -2213,35 +2227,48 @@
         "noMonthlyCost": "There is no input source for monthly cost, so the chart shows only points with real figures."
       },
       "statusCard": {
-        "title": "Status",
+        "title": "Project Status",
         "center": "Projects",
-        "aria": "Schedule health",
+        "aria": "Project Status",
         "other": "Other"
       },
       "list": {
-        "title": "Featured Projects",
+        "title": "Project List",
         "tabAll": "All",
         "empty": "No projects in this status.",
         "contract": "Contract",
         "revenue": "Revenue",
         "cost": "Cost",
         "profit": "Profit",
-        "noCustomer": "No customer linked",
+        "noCustomer": "No Customer Linked",
         "noIndustry": "Unassigned",
-        "provinceGroup": "{province} ({count, plural, one {# project} other {# projects}})",
-        "noProvince": "No province"
+        "provinceGroup": "{province} ({count, plural, one {# Project} other {# Projects}})",
+        "noProvince": "No Province",
+        "quarterGroup": "Quarter {quarter} ({count, plural, one {# Project} other {# Projects}})",
+        "noStartDateGroup": "No Start Date ({count, plural, one {# Project} other {# Projects}})",
+        "pageSummary": "Page {page}/{totalPages} · {total} Projects",
+        "prevPage": "Previous",
+        "nextPage": "Next"
       },
       "customerCard": {
-        "title": "Customers",
-        "others": "Other customers ({count})",
-        "none": "No customer yet"
+        "title": "Projects By Customer",
+        "others": "Other ({count})",
+        "none": "No Customer"
       },
       "dxTitle": "State Digital Transformation",
       "provinceRevenueCard": {
-        "title": "Revenue Structure By Province",
-        "aria": "Revenue structure by province",
-        "center": "Total revenue",
-        "other": "Other provinces"
+        "title": "Revenue By Province",
+        "aria": "Revenue By Province",
+        "center": "Total Revenue",
+        "other": "Other"
+      },
+      "dxIndustryRevenueCard": {
+        "title": "Revenue By Industry",
+        "aria": "Revenue By Industry"
+      },
+      "dxProvinceProjectsCard": {
+        "title": "Projects By Province",
+        "aria": "Projects By Province"
       }
     },
     "detail": {
@@ -3453,12 +3480,34 @@
     }
   },
   "documents": {
-    "overviewTitle": "Overview — BOD Sales",
-    "overviewSubtitle": "SaaS product library, packaged solution catalog, and commercial pricing sheets.",
+    "overviewTitle": "Overview - Documents",
+    "overviewSubtitle": "Structured document tree for SubSystem, Solutions, and Linked Partners.",
     "aiTitle": "AI Interaction — BOD Sales",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
     "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon.",
+    "library": {
+      "treeTitle": "Document Tree",
+      "searchPlaceholder": "Search documents...",
+      "empty": "No matching documents found.",
+      "updatedLabel": "Updated",
+      "askAi": "Ask AI Assistant",
+      "askAiShort": "Ask AI →",
+      "folders": {
+        "subsystem": {
+          "name": "SubSystem",
+          "description": "Product briefs and capability decks for each independent Mebisoft SubSystem."
+        },
+        "solutions": {
+          "name": "Solutions",
+          "description": "Packaged solution decks for State Digital Transformation and enterprise domains."
+        },
+        "partners": {
+          "name": "Linked Partners",
+          "description": "Partner-ready ecosystem profiles for non-competing joint bids (e.g., IOTLink / Map4D)."
+        }
+      }
+    },
     "ai": {
       "assistantName": "BOD Sales Assistant",
       "welcomeTitle": "How can the assistant help you today?",

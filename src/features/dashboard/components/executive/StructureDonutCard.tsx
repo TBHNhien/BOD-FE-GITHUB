@@ -2,6 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { RevenueStructureItem } from "../../types/executive.type";
 
@@ -15,11 +16,13 @@ interface StructureDonutCardProps {
   className?: string;
   /** Chỉ bật khi thẻ đang hiện số mẫu (BE chưa có API) — xem No Mock Fallback Rule. */
   mock?: boolean;
+  /** Kẻ đường gạch đứt dọc ngăn cách tỷ lệ 6:6 giữa vòng Donut và cột chú giải. */
+  splitDivider?: boolean;
   /** Click legend (VD: drill-down Tỉnh). */
   onItemClick?: (key: string) => void;
 }
 
-/** Cơ cấu doanh thu / chi phí theo hạng mục. Vòng bên trái, chú giải bên phải khi card đủ rộng. */
+/** Cơ cấu doanh thu / chi phí theo hạng mục. Chia cột cứng 6:6 để thẳng hàng trên cả mobile lẫn desktop. */
 export const StructureDonutCard = ({
   title,
   centerLabel,
@@ -28,18 +31,17 @@ export const StructureDonutCard = ({
   colors,
   className,
   mock = false,
+  splitDivider = false,
   onItemClick,
 }: StructureDonutCardProps) => {
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
 
   return (
-    // Nội dung bám mép trên (không canh giữa dọc) để vòng các thẻ cùng hàng thẳng nhau dù chú giải dài ngắn khác nhau.
     <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-3.5 @min-[24rem]:gap-6">
-          {/* Vòng giữ 2/5 bề rộng thẻ (tối đa 10rem), không co; chú giải chỉ dùng phần còn lại và tự cắt chữ. */}
-          <div className="w-36 shrink-0 @min-[18rem]:w-2/5 @min-[18rem]:max-w-40 @min-[18rem]:self-start">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-4 @min-[18rem]:grid-cols-2 @min-[18rem]:justify-items-stretch @min-[18rem]:gap-4">
+          <div className="mx-auto w-36 max-w-40 @min-[18rem]:w-full">
             <DonutChart
               fluid
               size={160}
@@ -65,16 +67,25 @@ export const StructureDonutCard = ({
               }
             />
           </div>
-          <DonutLegend
-            onItemClick={onItemClick}
-            items={items.map((item, i) => ({
-              key: item.key,
-              label: item.label,
-              color: colors[i % colors.length],
-              value: item.valueBillion !== null ? formatBillionVnd(item.valueBillion) : "—",
-              share: item.valueBillion !== null ? `${item.percent ?? 0}%` : undefined,
-            }))}
-          />
+          <div
+            className={cn(
+              "flex w-full min-w-0 items-center",
+              splitDivider &&
+                "@min-[18rem]:border-border @min-[18rem]:border-l @min-[18rem]:border-dashed @min-[18rem]:pl-4",
+            )}
+          >
+            <DonutLegend
+              className="w-full grid-cols-[minmax(0,1fr)_auto]"
+              onItemClick={onItemClick}
+              items={items.map((item, i) => ({
+                key: item.key,
+                label: item.label,
+                color: colors[i % colors.length],
+                value: item.valueBillion !== null ? formatBillionVnd(item.valueBillion) : "—",
+                share: item.valueBillion !== null ? `${item.percent ?? 0}%` : undefined,
+              }))}
+            />
+          </div>
         </div>
       </div>
     </SectionCard>

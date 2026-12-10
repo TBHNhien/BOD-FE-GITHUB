@@ -162,9 +162,11 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="text-primary flex size-9 shrink-0 items-center justify-center">
-            <SaasProductIcon productId={product.code.toLowerCase()} className="size-7" />
-          </span>
+          <SaasProductIcon
+            productId={product.code.toLowerCase()}
+            productName={product.name}
+            className="size-5"
+          />
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {product.name}

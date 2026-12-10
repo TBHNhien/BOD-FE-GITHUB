@@ -30,11 +30,11 @@
     "margin": "Profit margin"
   },
   "revenueStructure": {
-    "title": "Revenue Structure",
+    "title": "Revenue",
     "center": "Revenue"
   },
   "costStructure": {
-    "title": "Cost Structure",
+    "title": "Cost",
     "center": "Cost"
   },
   "business": {
@@ -166,32 +166,33 @@
     "low": "Low"
   },
   "pnlOverview": {
-    "title": "P&L Overview",
+    "title": "P&L",
     "revenue": "Revenue",
     "cost": "Cost",
     "tax": "Tax",
-    "profitAfterTax": "Net profit"
+    "profitAfterTax": "Profit"
   },
   "revenueSources": {
-    "saas": "SaaS products",
+    "saas": "SaaS",
     "project": "Projects",
-    "digitalTransformation": "Digital transformation",
+    "digitalTransformation": "Digital Transformation",
     "other": "Other"
   },
   "costCategories": {
     "personnel": "Personnel",
-    "infrastructure": "Infrastructure (Cloud)",
+    "infrastructure": "Infrastructure",
     "operations": "Operations",
     "other": "Other"
   },
   "accountingSection": {
     "documentsTitle": "Accounting Documents",
     "viewPdf": "Preview PDF",
+    "updatedDateLabel": "Updated",
     "docStatus": {
       "RECONCILING": "Reconciling",
       "CLOSED": "Closed"
     },
-    "revenueCostTitle": "Revenue And Cost",
+    "revenueCostTitle": "Revenue & Cost",
     "revenue": "Revenue",
     "cost": "Cost",
     "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",

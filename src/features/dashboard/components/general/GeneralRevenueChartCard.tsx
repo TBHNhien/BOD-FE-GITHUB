@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Banknote } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EmptyState, SectionCard } from "@/shared/components";
@@ -14,10 +15,10 @@ const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
 const COLORS = {
-  project: "var(--chart-1)",
-  saas: "var(--chart-4)",
-  other: "var(--chart-5)",
-  cumulative: "var(--chart-3)",
+  project: CHART_PALETTE[0],
+  saas: CHART_PALETTE[1],
+  other: CHART_PALETTE[2],
+  cumulative: CHART_PALETTE[3],
 } as const;
 
 const niceCeil = (value: number): number => {

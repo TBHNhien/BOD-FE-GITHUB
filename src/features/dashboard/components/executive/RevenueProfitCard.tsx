@@ -1,5 +1,6 @@
 "use client";
 
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Gauge } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EmptyState, SectionCard } from "@/shared/components";
@@ -32,17 +33,17 @@ export const RevenueProfitCard = ({
             ariaLabel={t("title")}
             labels={monthlyTrend.map((m) => m.label)}
             bars={[
-              { values: monthlyTrend.map((m) => m.revenue / BILLION), color: "var(--chart-1)" },
-              { values: monthlyTrend.map((m) => m.pnl / BILLION), color: "var(--chart-3)" },
+              { values: monthlyTrend.map((m) => m.revenue / BILLION), color: CHART_PALETTE[0] },
+              { values: monthlyTrend.map((m) => m.pnl / BILLION), color: CHART_PALETTE[1] },
             ]}
             lineValues={monthlyTrend.map((m) => (m.revenue > 0 ? (m.pnl / m.revenue) * 100 : 0))}
-            lineColor="var(--chart-4)"
+            lineColor={CHART_PALETTE[2]}
           />
           <SeriesLegend
             items={[
-              { label: t("revenue"), color: "var(--chart-1)" },
-              { label: t("profit"), color: "var(--chart-3)" },
-              { label: t("margin"), color: "var(--chart-4)", shape: "dot" },
+              { label: t("revenue"), color: CHART_PALETTE[0] },
+              { label: t("profit"), color: CHART_PALETTE[1] },
+              { label: t("margin"), color: CHART_PALETTE[2], shape: "dot" },
             ]}
           />
         </div>
