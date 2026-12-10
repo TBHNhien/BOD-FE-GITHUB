@@ -34,10 +34,12 @@ export const StructureDonutCard = ({
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
 
   return (
-    <SectionCard mock={mock} centerBody titleIcon={titleIcon} title={title} className={className}>
+    // Nội dung bám mép trên (không canh giữa dọc) để vòng các thẻ cùng hàng thẳng nhau dù chú giải dài ngắn khác nhau.
+    <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
         <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-3.5 @min-[24rem]:gap-6">
-          <div className="w-36 shrink-0 @min-[18rem]:w-2/5 @min-[18rem]:max-w-40 @min-[18rem]:min-w-28 @min-[18rem]:shrink">
+          {/* Vòng giữ 2/5 bề rộng thẻ (tối đa 10rem), không co; chú giải chỉ dùng phần còn lại và tự cắt chữ. */}
+          <div className="w-36 shrink-0 @min-[18rem]:w-2/5 @min-[18rem]:max-w-40 @min-[18rem]:self-start">
             <DonutChart
               fluid
               size={160}

@@ -3505,14 +3505,14 @@
               "Enter the company-wide total directly; it is NOT summed from the Finance tab"
             ],
             [
-              "P&L Overview – COGS & Gross Profit (inner ring)",
-              "No total to type: COGS sums all cost groups in the Company expenses year grid",
-              "Inner ring totals 100% of Revenue: COGS = total Company expenses; Gross profit = Revenue − COGS"
+              "P&L Overview – Cost slice",
+              "No total to type: Cost sums all cost groups in the Company expenses year grid",
+              "Single-ring chart with Revenue in the center: Cost + Tax + Net profit = 100% of Revenue"
             ],
             [
-              "P&L Overview – Breakdown, Tax & Net Profit (outer ring)",
-              "Cost groups come from the Company expenses year grid; Tax is entered in Data entry → Finance → Corporate income tax paid",
-              "When Tax is left empty, it defaults to 20% of Gross profit; Net profit = Gross profit − Tax. Hover any inner or outer slice for exact values and shares"
+              "P&L Overview – Tax & Net profit slices",
+              "Tax is entered in Data entry → Finance → Corporate income tax paid",
+              "When Tax is left empty, it defaults to 20% of (Revenue − Cost); Net profit = Revenue − Cost − Tax. Hover a slice for exact values; the per-group cost breakdown is in the Cost chart next to it"
             ],
             [
               "Revenue (3-line donut chart)",
@@ -3789,7 +3789,7 @@
             ],
             [
               "Catalogs → Company expenses (year grid by cost group)",
-              "1 → Executive → Cost (donut chart), Revenue And Cost (Cost column), and P&L Overview (inner-ring COGS, outer-ring cost breakdown & Gross profit = Revenue − COGS)"
+              "1 → Executive → Cost (donut chart), Revenue And Cost (Cost column), and P&L Overview (Cost slice; Net profit = Revenue − Cost − Tax)"
             ],
             [
               "Data entry → Finance → Corporate income tax paid",
@@ -3890,7 +3890,7 @@
           ]
         },
         "notes": [
-          "P&L Overview for 10/2026: center 5B Revenue; inner ring shows COGS 2B (40%) and Gross profit 3B (60%); outer ring breaks down cost groups (40% total), Tax 0.6B (12%) and Net profit 2.4B (48%).",
+          "P&L Overview for 10/2026: center 5B Revenue; a single ring with Cost 2B (40%), Tax 0.6B (12%) and Net profit 2.4B (48%).",
           "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
           "Saving the Finance tab keeps Total revenue; saving the Total Revenue card keeps the Finance tab figures."
         ]

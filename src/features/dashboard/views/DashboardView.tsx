@@ -160,12 +160,7 @@ export const DashboardView = () => {
 
     pnlFigures = {
       revenueBillion: realRevBillion,
-      cogsBillion,
-      personnelBillion,
-      infraBillion,
-      operationsBillion,
-      otherCostBillion: hasRealCost ? otherCostBillion : realCostBillion,
-      grossProfitBillion,
+      costBillion: cogsBillion,
       profitAfterTaxBillion: eat,
       taxBillion: Math.max(0, tax),
       mock: false,

@@ -168,17 +168,9 @@
   "pnlOverview": {
     "title": "P&L",
     "revenue": "Doanh thu",
-    "innerRingTitle": "Vòng trong",
-    "outerRingTitle": "Vòng ngoài",
-    "cogs": "COGS",
-    "grossProfit": "LN gộp",
-    "personnel": "Nhân sự",
-    "infra": "Hạ tầng",
-    "operations": "Vận hành",
-    "otherCost": "Khác",
+    "cost": "Chi phí",
     "tax": "Thuế",
-    "profitAfterTax": "LN sau thuế",
-    "formulaTooltip": "COGS = toàn bộ chi phí doanh nghiệp (Nhân sự + Hạ tầng + Vận hành + Khác). LN gộp = Doanh thu − COGS = Thuế + LN sau thuế."
+    "profitAfterTax": "LN sau thuế"
   },
   "revenueSources": {
     "saas": "SaaS",
