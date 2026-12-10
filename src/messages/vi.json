@@ -3522,7 +3522,7 @@
         "title": "Nguyên Tắc Chung",
         "items": [
           "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, SaaS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
-          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
+          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm & Gói SaaS, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
           "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
           "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
           "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
@@ -3535,34 +3535,29 @@
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Tổng Quan P&L – Doanh thu",
+              "Tổng Quan P&L – Doanh thu (tâm biểu đồ)",
               "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu → hàng Tổng doanh thu",
               "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
             ],
             [
-              "Tổng Quan P&L – Chi phí, Lợi nhuận trước thuế",
-              "Không nhập tổng: lấy từ lưới Chi phí năm ở Chi phí doanh nghiệp (BE tự tổng từng tháng, không cộng Giá vốn)",
-              "Chi phí = Chi phí doanh nghiệp (BE tự tổng từng tháng); Lợi nhuận trước thuế = Tổng doanh thu − Chi phí"
+              "Tổng Quan P&L – Giá vốn (COGS) & LN gộp (vòng trong)",
+              "Không nhập tổng: Giá vốn (COGS) lấy tổng toàn bộ các nhóm ở lưới Chi phí năm (Chi phí doanh nghiệp)",
+              "Vòng trong cộng đúng 100% Doanh thu: Giá vốn (COGS) = tổng chi phí doanh nghiệp; LN gộp = Doanh thu − Giá vốn (COGS)"
             ],
             [
-              "Tổng Quan P&L – Lợi nhuận gộp",
-              "Tổng doanh thu (thẻ Tổng Doanh Thu) − Giá vốn ở Nhập số liệu → Tài chính (Giá vốn dự án, SaaS, dịch vụ, khác)",
-              "Chưa nhập giá vốn thì hiện “—”"
+              "Tổng Quan P&L – Chi tiết, Thuế & LN sau thuế (vòng ngoài)",
+              "Chi tiết chi phí lấy từ lưới Chi phí năm; Thuế nhập ở Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
+              "Bỏ trống Thuế thì tự tính 20% trên LN gộp; LN sau thuế = LN gộp − Thuế. Di chuột vào từng lát (vòng trong & vòng ngoài) để xem giá trị và tỷ trọng chi tiết"
             ],
             [
-              "Tổng Quan P&L – Thuế",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
-              "Bỏ trống thì tự tính 20% lợi nhuận trước thuế"
+              "Doanh Thu (biểu đồ tròn)",
+              "Nhập số liệu → Tài chính: Doanh thu dự án → Dự án; SaaS → SaaS; Dịch vụ → Chuyển đổi số; Nguồn khác → Khác",
+              "Hiển thị theo thứ tự sidebar (Dự án → SaaS → Chuyển đổi số → Khác). Cộng các lát có thể khác Doanh thu ở Tổng Quan P&L"
             ],
             [
-              "Cơ Cấu Doanh Thu",
-              "Nhập số liệu → Tài chính: Doanh thu dự án → lát Dự án; SaaS → lát Sản phẩm SaaS; Dịch vụ → lát Chuyển đổi số; Nguồn khác → lát Khác",
-              "Chia theo các khoản ở tab Tài chính, không theo số tổng, nên cộng các lát có thể khác Doanh thu ở Tổng Quan P&L"
-            ],
-            [
-              "Cơ Cấu Chi Phí",
+              "Chi Phí (biểu đồ tròn)",
               "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp",
-              "Mã nhóm quyết định lát: Nhân sự / Hạ tầng (Cloud) / Vận hành / Khác"
+              "Mã nhóm quyết định lát: Nhân sự / Hạ tầng / Vận hành / Khác"
             ],
             [
               "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
@@ -3571,7 +3566,7 @@
             ],
             [
               "Hồ Sơ Kế Toán",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file PDF). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file đính kèm PDF/Word/Excel/ảnh). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026",
               "Hiện theo Năm đang lọc ở Điều Hành, gom theo danh mục; danh mục chưa có hồ sơ trong năm thì không hiện. Thêm loại hồ sơ mới ở tab Danh mục, không cần sửa code"
             ]
           ]
@@ -3590,8 +3585,8 @@
             ],
             [
               "Chi phí nhân sự bình quân (chân thẻ Nhân Sự)",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng (4 ô)",
-              "= tổng 4 ô ÷ quân số. Không nhập thì lấy nhóm Nhân sự ở Chi phí doanh nghiệp"
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → ô Lương trung bình",
+              "Lọc theo Tháng hiển thị đúng số Lương trung bình của tháng đó; lọc theo Năm tính trung bình cộng 12 tháng"
             ],
             [
               "Phòng Ban",
@@ -3623,13 +3618,13 @@
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Mảng Dự Án",
+              "Dự Án",
               "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → tab Hợp đồng → Giá trị chưa thuế",
               "Là giá trị hợp đồng, không phải doanh thu ghi nhận. Hiện 4 dự án lớn nhất, còn lại gộp Khác"
             ],
             [
-              "Mảng SaaS",
-              "Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS (Sản phẩm, MRR / tháng, ngày, Trạng thái)",
+              "SaaS",
+              "Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS, hoặc Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm SaaS",
               "Chỉ tính thuê bao đang hoạt động, quy ra ARR = MRR × 12"
             ],
             [
@@ -3638,9 +3633,9 @@
               "Bấm một lát để xem dự án của tỉnh. Không còn nhập 12 tháng."
             ],
             [
-              "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
-              "Dự án: khách hàng không thuộc chuyển đổi số; SaaS: thuê bao đang hoạt động; Chuyển đổi số: số tỉnh của dự án gắn khách hàng chuyển đổi số",
-              ""
+              "Phân Bổ Khách Hàng Theo Mảng (3 đường theo tháng)",
+              "Tự tổng hợp theo 3 mảng: Dự án (khách hàng không thuộc chuyển đổi số), SaaS (thuê bao đang hoạt động), Chuyển đổi số (khách hàng chuyển đổi số)",
+              "Thể hiện 3 đường riêng biệt thay đổi theo từng tháng trong năm"
             ]
           ]
         }
@@ -3654,29 +3649,33 @@
           "rows": [
             ["Tổng Quan → Tình Trạng", "Quản lý dự án → trạng thái dự án", ""],
             [
-              "Tổng Quan → Lĩnh Vực",
-              "Quản lý dự án → Thông tin chung → Lĩnh vực triển khai",
-              "Chưa gắn lĩnh vực vào nhóm Chưa phân loại"
+              "Tổng Quan → Lĩnh Vực (biểu đồ tròn)",
+              "Quản lý dự án → Thông tin chung & Tài chính → Lĩnh vực dự án (chọn 1 lĩnh vực)",
+              "Mỗi dự án chỉ gắn tối đa 1 lĩnh vực để tổng biểu đồ tròn đúng 100%; chưa gắn lĩnh vực vào nhóm Chưa phân loại"
             ],
-            ["Tổng Quan → Khách Hàng", "Quản lý dự án → Thông tin chung → khách hàng", ""],
+            [
+              "Tổng Quan → Khách Hàng",
+              "Quản lý dự án → Thông tin chung & Tài chính → khách hàng",
+              ""
+            ],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục",
-              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn (Giá trị HĐ, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Tài chính (Cơ cấu chi phí)",
+              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn (Giá trị HĐ, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Thông tin chung & Tài chính (Cơ cấu chi phí)",
               "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ. Giai đoạn còn số cũ được báo riêng"
             ],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
-              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Tài chính (Cơ cấu chi phí 6 nhóm); Giá trị HĐ ở tab Hợp đồng",
-              "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Doanh thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; tháng chưa có số để trống, không vẽ thành 0. Chi phí theo tháng chưa có nguồn nhập nên chỉ hiện điểm có số thật. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
+              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí 4 nhóm); Giá trị HĐ ở tab Hợp đồng",
+              "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Doanh thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; tháng chưa có số để trống, không vẽ thành 0. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
             ],
             [
               "Chi Tiết → Nghiệm Thu & Thanh Toán → Công nợ giai đoạn",
               "Quản lý dự án → tab Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn và Thực thu (chưa VAT)",
-              "BE tính Giá trị HĐ giai đoạn − Thực thu; âm khi thu vượt HĐ, không ép về 0. Thiếu một trong hai thì hiện —. Công nợ của dự án và của khách hàng do BE tổng hợp từ công nợ các giai đoạn"
+              "BE tính Giá trị HĐ giai đoạn − Thực thu; âm khi thu vượt HĐ, không ép về 0. Thiếu một trong hai thì hiện —. Cho phép thêm giai đoạn kể cả khi dự án đã nghiệm thu"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
-              "Quản lý dự án → Thông tin chung (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ)",
+              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ)",
               "Chưa gắn sản phẩm triển khai thì hiện các giai đoạn"
             ],
             [
@@ -3686,23 +3685,23 @@
             ],
             [
               "Chi Tiết → Cơ Cấu Nhân Sự Dự Án",
-              "Quản lý dự án → Thông tin chung → Nhân lực (6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & Vận hành, PMO)",
+              "Quản lý dự án → Thông tin chung & Tài chính → Nhân lực (6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & Vận hành, PMO)",
               "Chỉ vẽ biểu đồ khi nhập đủ cả 6 vai trò"
             ],
             [
               "Chi Tiết → Customer 360, Quan Hệ Hợp Tác Với Mebisoft, Danh Mục Dự Án Của Khách",
-              "Quản lý dự án → Thông tin chung → Khách hàng; hồ sơ khách ở Đối Tác & Khách Hàng; giá trị HĐ, doanh thu, công nợ (AR) lấy từ các dự án cùng khách trong năm đang lọc",
+              "Quản lý dự án → Thông tin chung & Tài chính → Khách hàng; hồ sơ khách ở Đối Tác & Khách Hàng; giá trị HĐ, doanh thu, công nợ (AR) lấy từ các dự án cùng khách trong năm đang lọc",
               "Một dự án của khách thiếu giá trị HĐ / doanh thu / AR thì ô tổng hiện “Chưa có dữ liệu”. Không cộng gộp khác loại tiền"
             ],
             [
               "Chi Tiết → Hiệu Quả Tài Chính Dự Án (PnL), Thực Thu & Thực Chi",
-              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
+              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
               "Doanh thu và thực thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; giai đoạn thiếu ngày chỉ có trong tổng hiện tại. Thực chi chưa có nguồn nhập nên để trống"
             ],
             [
               "Chi Tiết → Cơ Cấu Chi Phí",
-              "Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí (6 nhóm)",
-              "Tổng 6 nhóm là tổng chi phí của dự án, không cộng thêm chi phí giai đoạn. Chỉ vẽ khi đủ 6 nhóm; thiếu nhóm để trống, không coi là 0"
+              "Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí (4 nhóm: Nhân sự, Hạ tầng & Cloud, Vận hành, Khác)",
+              "Tổng 4 nhóm là tổng chi phí của dự án, không cộng thêm chi phí giai đoạn"
             ],
             [
               "Chi Tiết → Hồ Sơ Pháp Lý & Chứng Từ PDF",
@@ -3715,28 +3714,29 @@
       {
         "key": "m3Saas",
         "title": "Phân Hệ 3 · SaaS",
+        "intro": "Mỗi sản phẩm SaaS sở hữu danh sách gói riêng (quan hệ 1–N, ví dụ CRM gồm Free / Basic / Pro; DAT gồm Plus / Enterprise). Doanh thu, MRR/ARR và tình trạng khách hàng ở Phân hệ 3 lấy trực tiếp từ các thuê bao SaaS.",
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Tổng sản phẩm SaaS, Danh Sách Sản Phẩm SaaS (tên, mô tả, nhóm, mô hình giá)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm",
-              ""
+              "Danh mục Sản phẩm SaaS & Gói SaaS theo sản phẩm (1–N)",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm → mở Chi tiết sản phẩm → mục Gói SaaS của sản phẩm",
+              "Tạo nhanh các gói phổ biến (Free, Basic, Plus, Pro, Enterprise) kèm giá niêm yết và chu kỳ thanh toán (Tháng / Quý / Năm). Không còn màn Danh mục thẻ SaaS riêng"
             ],
             [
-              "Doanh thu SaaS (lũy kế), Cơ Cấu Doanh Thu SaaS",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → Sản Phẩm Liên Kết + tab Hợp đồng",
-              "Là giá trị hợp đồng của dự án gắn sản phẩm, không lấy từ thuê bao ở tab SaaS"
+              "Thuê bao SaaS (Doanh thu, MRR / ARR, Tăng trưởng theo tháng)",
+              "Nhập ở Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Thêm thuê bao, hoặc gắn trực tiếp tại Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm SaaS",
+              "Nhập theo trình tự: Khách hàng → Sản phẩm (bắt buộc) → Gói SaaS. Dropdown Gói tự lọc đúng gói thuộc sản phẩm đã chọn và tự gợi ý MRR/tháng"
             ],
             [
-              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng (Mới / Cũ / Cần gia hạn / Ngừng dùng), Tăng Trưởng Doanh Thu Theo Tháng",
-              "Số liệu portfolio từ API SaaS; ô “Khách hàng cũ” và % phụ trên tình trạng KH có thể là số mẫu khi BE chưa trả đủ field",
-              "Viền đứt màu hổ phách chỉ hiện ở môi trường local"
+              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng (Mới / Cũ / Cần gia hạn / Ngừng dùng)",
+              "Tự tổng hợp từ API SaaS Portfolio theo các thuê bao SaaS đã nhập",
+              "Cần gia hạn tính các thuê bao sắp đến hạn; Ngừng dùng lấy từ thuê bao trạng thái Đã huỷ / Ngừng hoạt động"
             ],
             [
-              "Trang Chi Tiết sản phẩm",
-              "Số mẫu – chưa có nơi nhập",
-              "Chỉ mã, tên, nhóm, mô hình giá là số thật (nhập ở Sản phẩm)"
+              "Trang Chi Tiết Sản Phẩm SaaS",
+              "Tổng hợp từ thông tin Sản phẩm, danh sách Gói SaaS và các thuê bao gắn sản phẩm đó",
+              "Xem doanh thu theo tháng, MRR/ARR, khách hàng đang dùng và phân bổ theo gói của riêng sản phẩm"
             ]
           ]
         }
@@ -3747,13 +3747,16 @@
         "items": [
           "Cùng bố cục Phân hệ 2 · Dự Án, chỉ lấy các dự án có khách hàng chính là khách hàng chuyển đổi số; khác Dự Án ở chỗ không có Lĩnh vực (thay bằng Tỉnh/Thành).",
           "Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chuyển đổi số: tạo dự án, hợp đồng, giai đoạn, tài chính như Quản lý dự án. Khách hàng chuyển đổi số (có tỉnh) tạo ở Đối Tác & Khách Hàng → Customer; một tỉnh có nhiều khách hàng.",
+          "Ô Cơ cấu doanh thu theo tỉnh lấy trực tiếp từ tổng doanh thu ghi nhận của các dự án Chuyển đổi số gom theo từng tỉnh (lọc đồng bộ theo năm / kỳ và đơn vị tiền tệ).",
           "Tổng quan lọc được theo Tỉnh/Thành và Sales. Bấm một dự án để mở Chi Tiết 360°."
         ]
       },
       {
         "key": "m5Docs",
         "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
-        "items": ["Phân hệ đang phát triển, chưa có khối số liệu nào."]
+        "items": [
+          "Đã có giao diện mẫu Tương Tác AI — BOD Sales cho phép hỏi đáp tài liệu dự án/sản phẩm, chọn phạm vi tìm kiếm (kèm nút giải thích) và xem nhanh thẻ tài liệu trích dẫn; dữ liệu thực đang trong quá trình tích hợp từ BE."
+        ]
       },
       {
         "key": "m6Crm",
@@ -3762,16 +3765,25 @@
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
-            ["Khách hàng tiềm năng", "Lead → Tạo Lead", "Đếm Lead chưa chuyển đổi"],
             [
-              "Cơ hội kinh doanh, Cơ Hội Theo Giai Đoạn Bán Hàng, Cơ Cấu Opty",
-              "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; đổi giai đoạn bằng kéo thả",
-              ""
+              "Khách hàng tiềm năng (Lead) & Khách hàng Nháp (DRAFT)",
+              "Lead → Tạo tiềm năng mới: form gồm 2 vùng rõ ràng (Thông Tin Tiềm Năng ở trên gồm Tên tiềm năng, Loại nhu cầu, Nguồn, Độ ưu tiên; Thông Tin Khách Hàng ở dưới)",
+              "Nếu không chọn khách hàng cũ, hệ thống tự tạo Khách hàng Nháp (DRAFT). Khách hàng Nháp được lưu sẵn để theo dõi nhưng KHÔNG tính vào biểu đồ khách hàng chính thức cho đến khi chuyển đổi / chốt thắng"
             ],
             [
-              "Khách hàng hiện hữu, Danh Mục Khách Hàng",
+              "Cơ hội kinh doanh (Opty), Cơ Hội Theo Giai Đoạn Bán Hàng, Chốt Thắng theo mảng",
+              "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; kéo thả để đổi giai đoạn; bấm Chốt thắng để hoàn tất",
+              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / SaaS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao SaaS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động"
+            ],
+            [
+              "Khách hàng hiện hữu, Danh Mục Khách Hàng & Bộ lọc Tỉnh/Thành",
               "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
-              ""
+              "Hỗ trợ lọc theo Trạng thái (Đang hoạt động / Bản nháp / Ngưng hoạt động), Tỉnh/Thành, Lĩnh vực và Người phụ trách"
+            ],
+            [
+              "Gắn & Quản lý Gói SaaS trên Chi Tiết Khách Hàng",
+              "Customer → mở chi tiết khách hàng → tab Sản phẩm SaaS → bấm “+ Gắn gói SaaS” (chọn Sản phẩm → Gói SaaS → MRR & thời hạn)",
+              "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm SaaS ở Danh Mục Khách Hàng, Nhập số liệu → SaaS và Phân hệ 3 tự đồng bộ"
             ],
             [
               "Giá trị cơ hội dự kiến, Giá trị đã chốt thắng",
@@ -3781,13 +3793,13 @@
             ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
             [
               "Cơ Cấu Lead",
-              "Lead → Tạo Lead, rồi chọn Trạng thái",
+              "Lead → Tạo tiềm năng mới, rồi chọn Trạng thái",
               "Mới tiếp nhận, Đã liên hệ, Đủ điều kiện, Đã chuyển đổi, Không phù hợp"
             ],
             [
               "Cơ Cấu Customer",
               "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
-              "Đang hoạt động hoặc Ngưng hoạt động"
+              "Chỉ tính khách hàng chính thức (Đang hoạt động / Ngưng hoạt động), không tính Bản nháp (DRAFT)"
             ]
           ]
         }
@@ -3799,20 +3811,20 @@
           "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
           "rows": [
             [
-              "Nhập số liệu → Tài chính → Doanh thu dự án, SaaS, Dịch vụ, Nguồn khác",
-              "1 → Điều Hành → Cơ Cấu Doanh Thu; Doanh thu dự án còn hiện ở 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
-            ],
-            [
-              "Nhập số liệu → Tài chính → Giá vốn dự án, SaaS, dịch vụ, khác",
-              "1 → Điều Hành → Tổng Quan P&L (Lợi nhuận gộp); Giá vốn dự án còn hiện ở 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
-            ],
-            [
               "Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (1 hàng × 12 tháng)",
-              "1 → Điều Hành → Doanh Thu Và Chi Phí (cột Doanh thu); Tổng Quan P&L (Doanh thu)"
+              "1 → Điều Hành → Doanh Thu Và Chi Phí (cột Doanh thu) và Tổng Quan P&L (Doanh thu tâm biểu đồ)"
+            ],
+            [
+              "Danh mục & từ điển → Chi phí doanh nghiệp (lưới Chi phí năm theo nhóm)",
+              "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và Tổng Quan P&L (Giá vốn COGS vòng trong, chi tiết chi phí vòng ngoài & tính LN gộp = Doanh thu − COGS)"
+            ],
+            [
+              "Nhập số liệu → Tài chính → Doanh thu dự án, SaaS, Dịch vụ, Nguồn khác",
+              "1 → Điều Hành → Doanh Thu (biểu đồ tròn cơ cấu theo mảng)"
             ],
             [
               "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
-              "1 → Điều Hành → Tổng Quan P&L (lát Thuế)"
+              "1 → Điều Hành → Tổng Quan P&L (lát Thuế ở vòng ngoài)"
             ],
             [
               "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
@@ -3829,39 +3841,42 @@
               "1 → Nhân Sự → Thâm Niên / Cấp Độ"
             ],
             [
-              "Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng",
+              "Nhập số liệu → Nhân sự → ô Lương trung bình",
               "1 → Nhân Sự → Nhân Sự (Chi phí nhân sự bình quân)"
             ],
             [
-              "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
-              "1 → Kinh Doanh → Mảng SaaS và Số Lượng Khách Hàng (không hiện ở Phân hệ 3)"
+              "Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm → Gói SaaS của sản phẩm",
+              "Dropdown chọn Gói SaaS khi tạo thuê bao (Nhập số liệu → SaaS, Customer → tab Sản phẩm SaaS, Opty → Chốt thắng SaaS) và Phân hệ 3 → Chi tiết sản phẩm"
+            ],
+            [
+              "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS (hoặc Customer → Chi tiết → tab Sản phẩm SaaS)",
+              "1 → Kinh Doanh → SaaS và Phân Bổ Khách Hàng; 3 → SaaS (tổng quan & chi tiết sản phẩm); 6 → Customer (số lượng sản phẩm SaaS & tab Sản phẩm SaaS)"
             ],
             ["Nhập số liệu → SaaS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
             [
               "Khách hàng → Chuyển đổi số + tỉnh, rồi dự án của khách đó",
-              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Số Lượng Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước"
+              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Phân Bổ Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước (kể cả Cơ cấu doanh thu theo tỉnh)"
             ],
             [
               "Quản lý dự án → Hợp đồng → Giá trị chưa thuế",
-              "1 → Kinh Doanh → Mảng Dự Án; 2 → Dự Án → Tổng Quan Tài Chính Danh Mục; 3 → SaaS → Doanh thu SaaS"
+              "1 → Kinh Doanh → Dự Án; 2 → Dự Án → Tổng Quan Tài Chính Danh Mục"
             ],
             [
-              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền; Tài chính → Cơ cấu chi phí",
+              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền; Thông tin chung & Tài chính → Cơ cấu chi phí",
               "2 → Dự Án → Tổng Quan Tài Chính Danh Mục, Danh Mục Dự Án Nổi Bật và trang Chi Tiết"
             ],
             [
               "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT)",
               "2 → Dự Án → Chi Tiết → Thực Thu & Công Nợ"
             ],
-            [
-              "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
-              "1 → Điều Hành → Cơ Cấu Chi Phí; là Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
-            ],
             ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Phòng Ban, Sơ Đồ Tổ Chức"],
-            ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
+            [
+              "Lead → Trạng thái / Loại nhu cầu",
+              "6 → Tổng Quan → Cơ Cấu Lead (và tự sinh Khách hàng Nháp DRAFT nếu chưa chọn KH cũ)"
+            ],
             [
               "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",
-              "6 → Tổng Quan → Cơ Cấu Customer"
+              "6 → Tổng Quan → Cơ Cấu Customer (không đếm DRAFT)"
             ]
           ]
         }
@@ -3877,40 +3892,38 @@
             ["SaaS", "350.000.000"],
             ["Dịch vụ", "120.000.000"],
             ["Nguồn khác", "0"],
-            ["Giá vốn dự án", "500.000.000"],
-            ["Giá vốn SaaS", "90.000.000"],
             ["Thuế TNDN thực nộp", "50.000.000"]
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Chi phí = Chi phí doanh nghiệp (không cộng Giá vốn)."
+          "Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu (lát Dự án 800 triệu, SaaS 350 triệu, Chuyển đổi số 120 triệu) và lát Thuế ở Tổng Quan P&L. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
         "title": "Ví Dụ: Tổng Doanh Thu và Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
-        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí không nhập tổng: BE lấy Chi phí doanh nghiệp của tháng (không cộng Giá vốn). Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
+        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí / Giá vốn (COGS) không nhập tổng: BE tự cộng toàn bộ các nhóm trong lưới Chi phí năm theo từng tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
         "steps": [
           "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu và lưới chi phí).",
           "Gõ số TỔNG doanh thu toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu, không cộng dồn, rồi bấm “Lưu tổng” ngay trong thẻ.",
-          "Nhập chi phí từng nhóm ở lưới Chi phí năm bên dưới (nút Lưu đầu trang) và Giá vốn ở Nhập số liệu → Tài chính."
+          "Nhập chi phí từng nhóm (Nhân sự, Hạ tầng, Vận hành, Khác) ở lưới Chi phí năm bên dưới rồi bấm Lưu đầu trang."
         ],
         "table": {
           "columns": [
             "Tháng",
             "Tổng doanh thu",
-            "Giá vốn (tab Tài chính)",
-            "Chi phí doanh nghiệp (lưới Chi phí năm)",
-            "Chi phí (BE tự cộng)"
+            "Tổng chi phí doanh nghiệp / COGS (BE tự cộng)",
+            "LN gộp (Doanh thu − COGS)",
+            "Thuế TNDN (tab Tài chính hoặc 20%)"
           ],
           "rows": [
-            ["Tháng 10/2026", "5.000.000.000", "1.200.000.000", "2.000.000.000", "3.200.000.000"],
-            ["Tháng 11/2026", "4.500.000.000", "1.100.000.000", "1.900.000.000", "3.000.000.000"],
-            ["Tháng 12/2026", "6.000.000.000", "1.600.000.000", "2.500.000.000", "4.100.000.000"]
+            ["Tháng 10/2026", "5.000.000.000", "2.000.000.000", "3.000.000.000", "600.000.000"],
+            ["Tháng 11/2026", "4.500.000.000", "1.900.000.000", "2.600.000.000", "520.000.000"],
+            ["Tháng 12/2026", "6.000.000.000", "2.500.000.000", "3.500.000.000", "700.000.000"]
           ]
         },
         "notes": [
-          "Tổng Quan P&L lọc Tháng 10/2026: Doanh thu 5 tỷ, Chi phí 3,2 tỷ (1,2 + 2,0), Lợi nhuận trước thuế 1,8 tỷ. Lợi nhuận gộp = 5 tỷ − giá vốn 1,2 tỷ = 3,8 tỷ.",
+          "Tổng Quan P&L lọc Tháng 10/2026: tâm 5 tỷ Doanh thu; vòng trong gồm Giá vốn (COGS) 2 tỷ (40%) và LN gộp 3 tỷ (60%); vòng ngoài gồm chi tiết từng nhóm chi phí (tổng 40%), Thuế 0,6 tỷ (12%) và LN sau thuế 2,4 tỷ (48%).",
           "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
           "Lưu tab Tài chính không làm mất Tổng doanh thu; lưu thẻ Tổng Doanh Thu không làm mất số ở tab Tài chính."
         ]
@@ -3926,7 +3939,7 @@
             ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
             ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
             ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
-            ["Lương trung bình", "667.000.000"],
+            ["Lương trung bình", "20.400.000"],
             ["Thưởng & phụ cấp", "110.400.000"],
             ["BHXH & phúc lợi", "143.405.000"],
             ["Đào tạo & tuyển dụng", "18.500.000"]
@@ -3935,7 +3948,7 @@
         "notes": [
           "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (Hiện hữu 43, Tuyển mới 3, Nghỉ việc 1), Thâm Niên, Cấp Độ.",
           "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
-          "Chi phí nhân sự bình quân = 939.305.000 ÷ 46 ≈ 20,4 triệu/người/tháng."
+          "Chi phí nhân sự bình quân ở chân thẻ Nhân Sự lấy trực tiếp từ ô Lương trung bình (20,4 triệu/người/tháng); khi lọc theo Năm sẽ lấy trung bình cộng 12 tháng."
         ]
       },
       {
@@ -3986,7 +3999,15 @@
             ],
             [
               "Doanh thu ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
-              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Chi phí = Chi phí doanh nghiệp (không cộng Giá vốn); Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
+              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp; LN gộp = Doanh thu − COGS."
+            ],
+            [
+              "Không chọn được Gói SaaS khi thêm thuê bao",
+              "Cần chọn Sản phẩm trước, vì mỗi sản phẩm có danh sách gói riêng (1–N). Nếu sản phẩm chưa có gói, vào Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm để tạo gói trước."
+            ],
+            [
+              "Dự án cũ báo lỗi khi lưu vì có nhiều lĩnh vực",
+              "Mỗi dự án hiện chỉ được chọn tối đa 1 lĩnh vực chính để biểu đồ tròn Lĩnh Vực cộng đúng 100%. Chọn lại 1 lĩnh vực rồi lưu."
             ],
             [
               "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",

@@ -3522,7 +3522,7 @@
         "title": "General Rules",
         "items": [
           "The first 6 sidebar modules (Finance - Accounting, Projects, SaaS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
-          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products, Organization & Org Chart, digital-transformation customers.",
+          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products & SaaS packages, Organization & Org Chart, digital-transformation customers.",
           "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
           "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
           "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
@@ -3535,34 +3535,29 @@
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
-              "P&L Overview – Revenue",
+              "P&L Overview – Revenue (chart center)",
               "System Settings → Catalogs → Company expenses → Total Revenue card → Total revenue row",
               "Enter the company-wide total directly; it is NOT summed from the Finance tab"
             ],
             [
-              "P&L Overview – Cost, Profit before tax",
-              "No total to type: taken from the Company expenses year grid (the backend totals it per month, COGS is not added)",
-              "Cost = Company expenses (totalled per month by the backend); Profit before tax = Total revenue − Cost"
+              "P&L Overview – COGS & Gross Profit (inner ring)",
+              "No total to type: COGS sums all cost groups in the Company expenses year grid",
+              "Inner ring totals 100% of Revenue: COGS = total Company expenses; Gross profit = Revenue − COGS"
             ],
             [
-              "P&L Overview – Gross profit",
-              "Total revenue (Total Revenue card) − COGS in Data entry → Finance (project, SaaS, service, other COGS)",
-              "Shows “—” until COGS is entered"
+              "P&L Overview – Breakdown, Tax & Net Profit (outer ring)",
+              "Cost groups come from the Company expenses year grid; Tax is entered in Data entry → Finance → Corporate income tax paid",
+              "When Tax is left empty, it defaults to 20% of Gross profit; Net profit = Gross profit − Tax. Hover any inner or outer slice for exact values and shares"
             ],
             [
-              "P&L Overview – Tax",
-              "System Settings → Data entry → Finance → Corporate income tax paid",
-              "Left empty: 20% of profit before tax"
+              "Revenue (donut chart)",
+              "Data entry → Finance: Project revenue → Projects; SaaS → SaaS; Service → Digital transformation; Other → Other",
+              "Ordered to match the sidebar (Projects → SaaS → Digital transformation → Other). Slices may differ from P&L total revenue"
             ],
             [
-              "Revenue Structure",
-              "Data entry → Finance: Project revenue → Project slice; SaaS → SaaS products; Service → Digital transformation; Other → Other",
-              "Split by the Finance tab items, not by the totals, so the slices may not add up to P&L revenue"
-            ],
-            [
-              "Cost Structure",
+              "Cost (donut chart)",
               "System Settings → Catalogs → Company expenses",
-              "Category code decides the slice: Personnel / Infrastructure (Cloud) / Operations / Other"
+              "Category code decides the slice: Personnel / Infrastructure / Operations / Other"
             ],
             [
               "Revenue And Cost (Accounting group)",
@@ -3571,7 +3566,7 @@
             ],
             [
               "Accounting Documents",
-              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF file). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF/Word/Excel/image attachment). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026",
               "Follows the Year filter on the Executive screen, grouped by category; a category with no document that year is hidden. Add new document types in the Categories tab, no code change needed"
             ]
           ]
@@ -3590,8 +3585,8 @@
             ],
             [
               "Average personnel cost (Workforce footer)",
-              "System Settings → Data entry → HR → Monthly personnel cost (4 fields)",
-              "= sum ÷ headcount. Falls back to the Personnel group of Company expenses"
+              "System Settings → Data entry → HR → Average salary field",
+              "Month filter displays that month's Average salary directly; Year filter computes the 12-month average"
             ],
             [
               "Departments",
@@ -3629,7 +3624,7 @@
             ],
             [
               "SaaS",
-              "System Settings → Data entry → SaaS → SaaS subscriptions (Product, MRR / month, dates, Status)",
+              "System Settings → Data entry → SaaS → SaaS subscriptions, or Partners & Customers → Customer → Detail → SaaS Products tab",
               "Active subscriptions only, shown as ARR = MRR × 12"
             ],
             [
@@ -3638,9 +3633,9 @@
               "Open a slice to see that province's projects. The 12-month grid is gone."
             ],
             [
-              "Customers Across The 3 Main Lines",
-              "Projects: customers that are not digital transformation; SaaS: active subscriptions; Digital transformation: provinces of projects linked to a digital-transformation customer",
-              ""
+              "Customer Distribution By Business Line (3 monthly lines)",
+              "Aggregated across 3 lines: Projects (non-DT customers), SaaS (active subscriptions), Digital transformation (DT customers)",
+              "Displays 3 separate trend lines changing month by month across the year"
             ]
           ]
         }
@@ -3654,50 +3649,50 @@
           "rows": [
             ["Overview → Status", "Project management → project status", ""],
             [
-              "Overview → Industry",
-              "Project management → General info → Industries",
-              "Untagged projects go to Unclassified"
+              "Overview → Industry (donut chart)",
+              "Project management → General & Finance → Project industry (single select)",
+              "Each project selects at most 1 primary industry so the donut chart totals 100%; untagged projects go to Unclassified"
             ],
-            ["Overview → Customers", "Project management → General info → customer", ""],
+            ["Overview → Customers", "Project management → General & Finance → customer", ""],
             [
               "Overview → Portfolio Financials",
-              "Project management → Contract tab (contract value) + Phases tab (contract value, received excl. VAT, acceptance / receipt date) + Finance tab (cost structure)",
+              "Project management → Contract tab (contract value) + Phases tab (contract value, received excl. VAT, acceptance / receipt date) + General & Finance tab (cost structure)",
               "Projects without figures are skipped; the card shows “N projects have no finance yet”. Phases still on old figures are flagged separately"
             ],
             [
               "Overview → Portfolio Financial Overview, Revenue – Cost – Profit",
-              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and Finance tab (6-group cost structure); contract value in the Contract tab",
-              "KPIs and chart share one backend source, not the Data entry figures. Monthly revenue uses the month of the acceptance / receipt date; a month without figures stays empty, never drawn as 0. Monthly cost has no input source yet, so only points with real figures appear. With several currencies the KPIs split per currency and no combined chart is drawn"
+              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (4-group cost structure); contract value in the Contract tab",
+              "KPIs and chart share one backend source, not the Data entry figures. Monthly revenue uses the month of the acceptance / receipt date; a month without figures stays empty, never drawn as 0. With several currencies the KPIs split per currency and no combined chart is drawn"
             ],
             [
               "Detail → Acceptance & Payment → Phase receivable",
               "Project management → Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
-              "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Project and customer receivables are summed by the server from the phase receivables"
+              "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Adding phases is allowed even after project acceptance"
             ],
             [
               "Detail → Project Profile, Workstream / Products",
-              "Project management → General info (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value)",
+              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value)",
               "Without linked implementation products, phases are shown"
             ],
             [
               "Detail → Project Team Structure",
-              "Project management → General info → Resources (6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO)",
+              "Project management → General & Finance → Resources (6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO)",
               "The chart shows only when all 6 roles are entered"
             ],
             [
               "Detail → Customer 360, Relationship With Mebisoft, Customer Project Portfolio",
-              "Project management → General info → Customer; customer profile in Partners & Customers; contract value, revenue and AR come from the customer's projects in the selected year",
+              "Project management → General & Finance → Customer; customer profile in Partners & Customers; contract value, revenue and AR come from the customer's projects in the selected year",
               "If one of the customer's projects lacks contract value / revenue / AR, the total shows “No data yet”. Currencies are never mixed"
             ],
             [
               "Detail → Project Financial Performance (PnL), Cash In & Cash Out",
-              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and Finance tab (cost structure); Remaining to collect = contract value − received",
+              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (cost structure); Remaining to collect = contract value − received",
               "Monthly revenue and cash-in use the month of the acceptance / receipt date; phases without a date count only in the current total. Cash-out has no input source yet, so it stays empty"
             ],
             [
               "Detail → Cost Structure",
-              "Project management → Finance & PnL tab → Cost structure (6 groups)",
-              "The 6 groups sum to the project's total cost; phase costs are not added. Drawn only when all 6 are entered; a missing group stays empty, never treated as 0"
+              "Project management → General & Finance tab → Cost structure (4 groups: Personnel, Infrastructure & Cloud, Operations, Other)",
+              "The 4 groups sum to the project's total cost; phase costs are not added"
             ],
             [
               "Detail → Legal & PDF Documents",
@@ -3715,28 +3710,29 @@
       {
         "key": "m3Saas",
         "title": "Module 3 · SaaS",
+        "intro": "Each SaaS product owns its own packages (1–N relation, e.g. CRM has Free / Basic / Pro; DAT has Plus / Enterprise). Revenue, MRR/ARR and customer status in Module 3 are computed directly from SaaS subscriptions.",
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
-              "Total SaaS products, SaaS Product List (name, description, group, pricing model)",
-              "System Settings → Catalogs → Products",
-              ""
+              "SaaS Products & Product-owned Packages (1–N)",
+              "System Settings → Catalogs → Products → open Product Detail → Product SaaS Packages section",
+              "Quick-create common tiers (Free, Basic, Plus, Pro, Enterprise) with list price and billing cycle (Monthly / Quarterly / Yearly). The standalone SaaS tag catalog tab has been removed"
             ],
             [
-              "SaaS revenue (cumulative), SaaS Revenue Structure",
-              "System Settings → Catalogs → Project management → Linked products + Contract tab",
-              "Contract value of projects linked to the product, not subscriptions"
+              "SaaS Subscriptions (Revenue, MRR / ARR, Monthly Growth)",
+              "System Settings → Data entry → SaaS → Add subscription, or directly in Partners & Customers → Customer → Detail → SaaS Products tab",
+              "Flow: Customer → Product (required) → SaaS Package. The Package dropdown filters to the selected product's packages and auto-suggests monthly MRR"
             ],
             [
-              "Customers, Customer Structure, Customer Status (New / Returning / Renewal due / Churned), Monthly Revenue Growth",
-              "Portfolio numbers from the SaaS API; “Returning customers” and status % hints may be sample when BE fields are incomplete",
-              "Dashed amber border shows in local env only"
+              "Active Customers, Customer Structure, Customer Status (New / Returning / Renewal due / Churned)",
+              "Aggregated from the SaaS Portfolio API based on entered SaaS subscriptions",
+              "Renewal due tracks subscriptions approaching end date; Churned reflects Canceled / Inactive subscriptions"
             ],
             [
-              "Product Detail page",
-              "Sample data – no input yet",
-              "Only code, name, group, pricing model are real (entered in Products)"
+              "SaaS Product Detail page",
+              "Aggregated from Product metadata, its SaaS Packages and linked subscriptions",
+              "Shows monthly revenue, MRR/ARR, active customers and package breakdown for that product"
             ]
           ]
         }
@@ -3747,13 +3743,16 @@
         "items": [
           "Same layout as Module 2 · Projects, but only projects whose primary customer is a digital transformation customer; it differs from Projects only by having no Industry (replaced by Province).",
           "Enter data in System Settings → Catalogs → Digital transformation: create projects, contracts, phases and finance as in Project management. Digital transformation customers (with a province) are created in Partners & Customers → Customer; a province can have many customers.",
+          "The Revenue Breakdown By Province chart reads recognized revenue grouped by province directly from Digital Transformation projects (synced with the active period and currency filters).",
           "The overview filters by Province and Sales. Click a project to open the 360° Detail."
         ]
       },
       {
         "key": "m5Docs",
         "title": "Module 5 · BOD Sales (Documents)",
-        "items": ["This module is under development and has no data blocks yet."]
+        "items": [
+          "Includes a prototype BOD Sales AI workspace for querying project/product documents with search-scope filters (with helper tooltips) and cited document cards; live backend document indexing is in progress."
+        ]
       },
       {
         "key": "m6Crm",
@@ -3762,16 +3761,25 @@
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
-            ["Potential customers", "Lead → Create lead", "Counts unconverted leads"],
             [
-              "Opportunities, Opportunities By Stage, Opty Structure",
-              "Opty → Create opportunity, or Lead → Convert to opportunity; change stage by drag and drop",
-              ""
+              "Potential customers (Leads) & Draft Customers (DRAFT)",
+              "Lead → Create lead: form is organized into 2 sections (Lead Info on top with Lead name, Need type, Source, Priority; Customer Info below)",
+              "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
             ],
             [
-              "Existing customers, Customer Portfolio",
+              "Opportunities (Opty), Opportunities By Stage, Line-specific Close-Won",
+              "Opty → Create opportunity, or Lead → Convert to opportunity; drag and drop to change stage; click Close won to complete",
+              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE"
+            ],
+            [
+              "Existing customers, Customer Portfolio & Province Filter",
               "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
-              ""
+              "Filterable by Status (Active / Draft / Inactive), Province, Industry and Owner"
+            ],
+            [
+              "Attach & Manage SaaS Packages on Customer 360",
+              "Customer → open Customer Detail → SaaS Products tab → click “+ Attach SaaS package” (pick Product → SaaS Package → MRR & dates)",
+              "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → SaaS and Module 3"
             ],
             [
               "Expected opportunity value, Closed-won value",
@@ -3787,7 +3795,7 @@
             [
               "Customer Structure",
               "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
-              "Active or Inactive"
+              "Counts official customers only (Active / Inactive), excluding Draft (DRAFT)"
             ]
           ]
         }
@@ -3799,20 +3807,20 @@
           "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
           "rows": [
             [
-              "Data entry → Finance → Project revenue, SaaS, Service, Other",
-              "1 → Executive → Revenue Structure; Project revenue also shows in 2 → Projects → Revenue – Cost – Profit"
-            ],
-            [
-              "Data entry → Finance → Project, SaaS, service, other COGS",
-              "1 → Executive → P&L Overview (Gross profit); Project COGS also shows in 2 → Projects → Revenue – Cost – Profit"
-            ],
-            [
               "Catalogs → Company expenses → Total Revenue card (1 row × 12 months)",
-              "1 → Executive → Revenue And Cost (Revenue column); P&L Overview (Revenue)"
+              "1 → Executive → Revenue And Cost (Revenue column) and P&L Overview (center Revenue)"
+            ],
+            [
+              "Catalogs → Company expenses (year grid by cost group)",
+              "1 → Executive → Cost (donut chart), Revenue And Cost (Cost column), and P&L Overview (inner-ring COGS, outer-ring cost breakdown & Gross profit = Revenue − COGS)"
+            ],
+            [
+              "Data entry → Finance → Project revenue, SaaS, Service, Other",
+              "1 → Executive → Revenue (donut chart by business line)"
             ],
             [
               "Data entry → Finance → Corporate income tax paid",
-              "1 → Executive → P&L Overview (Tax slice)"
+              "1 → Executive → P&L Overview (outer-ring Tax slice)"
             ],
             [
               "Data entry → Accounting documents → Add document / Categories",
@@ -3832,37 +3840,43 @@
               "1 → HR → Tenure / Levels"
             ],
             [
-              "Data entry → HR → Monthly personnel cost",
+              "Data entry → HR → Average salary field",
               "1 → HR → Workforce (Average personnel cost)"
             ],
             [
-              "Data entry → SaaS → SaaS subscriptions",
-              "1 → Business → SaaS and Customers (not shown in Module 3)"
+              "Catalogs → Products → Product Detail → Product SaaS Packages",
+              "SaaS Package dropdown when creating subscriptions (Data entry → SaaS, Customer → SaaS Products tab, Opty → Close-Won SaaS) and Module 3 → Product Detail"
+            ],
+            [
+              "Data entry → SaaS → SaaS subscriptions (or Customer → Detail → SaaS Products tab)",
+              "1 → Business → SaaS and Customer Distribution; 3 → SaaS (portfolio & product detail); 6 → Customer (SaaS product count & SaaS Products tab)"
             ],
             ["Data entry → SaaS → Product operating cost", "Not shown on any BOD screen yet"],
             [
               "Customer → Digital transformation + province, then that customer's projects",
-              "1 → Business → Digital Transformation By Province and Customers; 4 → Government Digital Transformation"
+              "1 → Business → Digital Transformation By Province and Customer Distribution; 4 → Government Digital Transformation (including Revenue Breakdown By Province)"
             ],
             [
               "Project management → Contract → Value before tax",
-              "1 → Business → Projects; 2 → Projects → Portfolio Financials; 3 → SaaS → SaaS revenue"
+              "1 → Business → Projects; 2 → Projects → Portfolio Financials"
             ],
             [
-              "Project management → Phases → Received (excl. VAT), acceptance / receipt date; Finance → Cost structure",
+              "Project management → Phases → Received (excl. VAT), acceptance / receipt date; General & Finance → Cost structure",
               "2 → Projects → Portfolio Financials, Featured Projects and the Detail page"
             ],
             [
               "Project management → Phases → Received (excl. VAT)",
               "2 → Projects → Detail → Cash In & Receivables"
             ],
-            [
-              "Company expenses (category grid)",
-              "1 → Executive → Cost Structure; it is the Cost in P&L Overview and the Revenue And Cost chart"
-            ],
             ["Organization & Org Chart → Headcount", "1 → HR → Departments, Org Chart"],
-            ["Lead → Status", "6 → Overview → Lead Structure"],
-            ["Customer → Status (Active / Inactive)", "6 → Overview → Customer Structure"]
+            [
+              "Lead → Status / Need type",
+              "6 → Overview → Lead Structure (and auto-creates a Draft customer when no existing customer is chosen)"
+            ],
+            [
+              "Customer → Status (Active / Inactive)",
+              "6 → Overview → Customer Structure (excludes DRAFT)"
+            ]
           ]
         }
       },
@@ -3877,40 +3891,38 @@
             ["SaaS", "350,000,000"],
             ["Service", "120,000,000"],
             ["Other", "0"],
-            ["Project COGS", "500,000,000"],
-            ["SaaS COGS", "90,000,000"],
             ["Corporate income tax paid", "50,000,000"]
           ]
         },
         "notes": [
-          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue uses Total revenue in the Total Revenue card; Cost = Company expenses (COGS is not added)."
+          "Shows in Module 1 → Executive → Revenue (Projects 800M, SaaS 350M, Digital transformation 120M) and the Tax slice in P&L Overview. P&L Revenue uses Total revenue in the Total Revenue card; COGS sums all Company expenses."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
         "title": "Example: Total Revenue and Cost (Revenue And Cost Chart, P&L Overview)",
-        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost has no total to type: the backend takes the month's Company expenses (COGS is not added). Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
+        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost / COGS has no total to type: the backend totals all groups in the Company expenses year grid per month. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
         "steps": [
           "Pick the year in the page Year box (shared by the Total Revenue card and the expense grid).",
           "Type the company-wide TOTAL revenue (all lines of business) for each month in the Total revenue row, not cumulative, then click “Save totals” inside the card.",
-          "Enter category costs in the Company expenses year grid below (page Save button)."
+          "Enter category costs (Personnel, Infrastructure, Operations, Other) in the Company expenses year grid below and click Save at the top."
         ],
         "table": {
           "columns": [
             "Month",
             "Total revenue",
-            "COGS (Finance tab)",
-            "Company expenses (year grid)",
-            "Cost (backend adds)"
+            "Total company expenses / COGS (backend totals)",
+            "Gross profit (Revenue − COGS)",
+            "Corporate tax (Finance tab or 20%)"
           ],
           "rows": [
-            ["10/2026", "5,000,000,000", "1,200,000,000", "2,000,000,000", "3,200,000,000"],
-            ["11/2026", "4,500,000,000", "1,100,000,000", "1,900,000,000", "3,000,000,000"],
-            ["12/2026", "6,000,000,000", "1,600,000,000", "2,500,000,000", "4,100,000,000"]
+            ["10/2026", "5,000,000,000", "2,000,000,000", "3,000,000,000", "600,000,000"],
+            ["11/2026", "4,500,000,000", "1,900,000,000", "2,600,000,000", "520,000,000"],
+            ["12/2026", "6,000,000,000", "2,500,000,000", "3,500,000,000", "700,000,000"]
           ]
         },
         "notes": [
-          "P&L Overview for 10/2026: Revenue 5B, Cost 3.2B (1.2 + 2.0), Profit before tax 1.8B. Gross profit = 5B − COGS 1.2B = 3.8B.",
+          "P&L Overview for 10/2026: center 5B Revenue; inner ring shows COGS 2B (40%) and Gross profit 3B (60%); outer ring breaks down cost groups (40% total), Tax 0.6B (12%) and Net profit 2.4B (48%).",
           "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
           "Saving the Finance tab keeps Total revenue; saving the Total Revenue card keeps the Finance tab figures."
         ]
@@ -3926,7 +3938,7 @@
             ["Hires / Leavers in the month", "3 / 1"],
             ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
             ["Executive board · Manager · Staff", "3 · 7 · 36"],
-            ["Average salary", "667,000,000"],
+            ["Average salary", "20,400,000"],
             ["Bonus & allowances", "110,400,000"],
             ["Social insurance & welfare", "143,405,000"],
             ["Training & recruiting", "18,500,000"]
@@ -3935,7 +3947,7 @@
         "notes": [
           "Shown in Module 1 → HR (month 11/2026): Workforce (Existing 43, Hires 3, Leavers 1), Tenure, Levels.",
           "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
-          "Average personnel cost = 939,305,000 ÷ 46 ≈ 20.4 million per person per month."
+          "Average personnel cost in the Workforce footer reads the Average salary field directly (20.4 million/person/month); when filtered by Year it shows the 12-month average."
         ]
       },
       {
@@ -3986,7 +3998,15 @@
             ],
             [
               "P&L Overview revenue differs from the Finance tab or Project management",
-              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; Cost = Company expenses (COGS not added); Gross profit uses Finance tab COGS."
+              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; COGS totals all Company expenses; Gross profit = Revenue − COGS."
+            ],
+            [
+              "Cannot pick a SaaS package when adding a subscription",
+              "Select a Product first, because each product owns its own packages (1–N). If the product has no packages yet, open Catalogs → Products → Product Detail to create them."
+            ],
+            [
+              "Legacy project fails validation for having multiple industries",
+              "Each project now allows at most 1 primary industry so the Industry donut chart totals 100%. Pick 1 industry and save."
             ],
             [
               "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",
