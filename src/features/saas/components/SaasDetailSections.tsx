@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Activity,
   BarChart3,
   Building2,
   CalendarClock,
@@ -11,10 +10,8 @@ import {
   Eye,
   FileSpreadsheet,
   FileText,
-  GitBranch,
   Layers,
   PieChart,
-  ShieldCheck,
   UserPlus,
   Users,
   UserX,
@@ -68,25 +65,12 @@ const GROUP_TONE: Record<SaasCustomerGroup, StatusTone> = {
   churned: "danger",
 };
 
-const ROADMAP_TONE: Record<"released" | "inProgress" | "planned", StatusTone> = {
-  released: "success",
-  inProgress: "warning",
-  planned: "info",
-};
-
 const normalizeCustomerGroup = (raw: string): SaasCustomerGroup => {
   const upper = raw.toUpperCase();
   if (upper === "NEW") return "new";
   if (upper === "RENEWAL") return "renewal";
   if (upper === "CHURNED") return "churned";
   return "active";
-};
-
-const normalizeRoadmapStatus = (raw: string): "released" | "inProgress" | "planned" => {
-  const upper = raw.toUpperCase();
-  if (upper === "RELEASED" || upper === "DONE") return "released";
-  if (upper === "IN_PROGRESS" || upper === "INPROGRESS") return "inProgress";
-  return "planned";
 };
 
 const toSegments = (items: readonly SaasMixItemDto[]): SaasDonutLegendItem[] =>
@@ -118,28 +102,20 @@ const sumNullableValues = (values: readonly (number | null | undefined)[]): numb
 
 /**
  * Section 1 — Product 360°:
- * Thông tin sản phẩm + Cơ cấu gói cước + Phân loại theo ngành + Roadmap (`GET /api/v1/saas/products/{id}/overview`).
+ * Thông tin sản phẩm + Cơ cấu gói cước + Phân loại theo ngành (`GET /api/v1/saas/products/{id}/overview`).
  */
 export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverviewResponse }) => {
   const t = useTranslations("saas");
-  const { product, kpi, usage, packageMix, industryMix, roadmapItems } = overview;
+  const { product, kpi, packageMix, industryMix } = overview;
 
   const statusKey = mapSaasProductStatus(product.status);
   const packageSegments = toSegments(packageMix);
   const industrySegments = toSegments(industryMix);
 
-  const versionText = product.version
-    ? product.versionDate
-      ? `${product.version} (${formatDisplayDate(product.versionDate)})`
-      : product.version
-    : "—";
-
   const infoRows = [
     { label: t("detail.fields.code"), value: product.code || "—" },
     { label: t("detail.fields.group"), value: product.group || "—" },
     { label: t("detail.fields.pricingModel"), value: product.pricingModel || "—" },
-    { label: t("detail.fields.currentVersion"), value: versionText },
-    { label: t("detail.fields.roadmap"), value: product.roadmapLabel || "—" },
   ];
 
   return (
@@ -179,7 +155,7 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
               ))}
             </dl>
 
-            {/* 4 ô thống kê sản phẩm */}
+            {/* 2 ô thống kê sản phẩm */}
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div className="bg-muted/50 rounded-xl px-3 py-2.5">
                 <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
@@ -197,24 +173,6 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                 </p>
                 <p className="text-foreground mt-1 text-base font-bold tabular-nums">
                   {formatVndCurrency(kpi.arr ?? 0)}
-                </p>
-              </div>
-              <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                  <Activity className="text-primary size-3.5 shrink-0" aria-hidden />
-                  {t("detail.usage.activeUsers")}
-                </p>
-                <p className="text-foreground mt-1 text-base font-bold tabular-nums">
-                  {usage.activeUsers !== null ? formatNumber(usage.activeUsers) : "—"}
-                </p>
-              </div>
-              <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                  <ShieldCheck className="text-success size-3.5 shrink-0" aria-hidden />
-                  {t("detail.usage.uptime")}
-                </p>
-                <p className="text-success mt-1 text-base font-bold tabular-nums">
-                  {usage.uptimePercent !== null ? `${formatDecimal(usage.uptimePercent)}%` : "—"}
                 </p>
               </div>
             </div>
@@ -288,40 +246,6 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                 </div>
               </div>
             </div>
-          </SectionCard>
-
-          <SectionCard
-            title={t("detail.roadmapCardTitle")}
-            titleIcon={GitBranch}
-            className="md:col-span-2"
-          >
-            {roadmapItems.length === 0 ? (
-              <p className="text-muted-foreground py-3 text-center text-xs">{t("noData")}</p>
-            ) : (
-              <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                {roadmapItems.map((item) => {
-                  const st = normalizeRoadmapStatus(item.status);
-                  return (
-                    <li
-                      key={`${item.version}-${item.targetDate}`}
-                      className="bg-muted/50 flex flex-col justify-between gap-2 rounded-xl p-3"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-foreground text-sm font-bold tabular-nums">
-                          {item.version} · {formatDisplayDate(item.targetDate)}
-                        </span>
-                        <StatusBadge tone={ROADMAP_TONE[st]}>
-                          {t(`detail.roadmapStatus.${st}`)}
-                        </StatusBadge>
-                      </div>
-                      <p className="text-muted-foreground text-xs leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
           </SectionCard>
         </div>
       </div>

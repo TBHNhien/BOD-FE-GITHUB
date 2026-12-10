@@ -34,12 +34,13 @@ const BILLION = 1_000_000_000;
 // shortcut: Dòng tiền tạm ẩn (CHRO 05/12/2026) vì BE chưa có số thực thu/thực chi; bật lại khi BE trả dòng tiền thật.
 const SHOW_CASHFLOW_SECTION: boolean = false;
 
-const REVENUE_4_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-4)",
-  "var(--chart-2)",
-  "var(--chart-5)",
-] as const;
+const REVENUE_3_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
+
+const REVENUE_SEGMENT_LABEL_KEY = {
+  PROJECT: "revenueSources.project",
+  SAAS: "revenueSources.saas",
+  DIGITAL_TRANSFORMATION: "revenueSources.digitalTransformation",
+} as const;
 
 type CostGroup = "personnel" | "infrastructure" | "operations" | "other";
 
@@ -120,7 +121,6 @@ export const DashboardView = () => {
   // ── Section 1: 3 Biểu đồ tròn Tài chính ──
   let pnlFigures: PnlOverviewFigures | null = null;
   let revenueItems: RevenueStructureItem[] = [];
-  let revenueMock = false;
   let costItems: RevenueStructureItem[] = [];
 
   if (overview && extra) {
@@ -171,45 +171,15 @@ export const DashboardView = () => {
       mock: false,
     };
 
-    // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn theo thứ tự sidebar (Dự án · Sản phẩm SaaS · Chuyển đổi số · Khác)
-    const ef = extra.enteredFinance;
-    // Cơ cấu chia theo các khoản ở Nhập số liệu → Tài chính (lát Dự án = Doanh thu dự án), không theo số tổng.
-    const projVnd = ef.revenueProjectAdjVnd ?? 0;
-    const saasVnd = ef.revenueSaasVnd ?? 0;
-    const dxVnd = ef.revenueServiceVnd ?? 0;
-    const otherVnd = ef.revenueOtherVnd ?? 0;
-    const totalRevVnd = projVnd + saasVnd + dxVnd + otherVnd;
-
-    if (totalRevVnd > 0) {
-      const pct = (v: number) => Math.round((v / totalRevVnd) * 100);
-      revenueItems = [
-        {
-          key: "project",
-          label: t("revenueSources.project"),
-          valueBillion: projVnd / BILLION,
-          percent: pct(projVnd),
-        },
-        {
-          key: "saas",
-          label: t("revenueSources.saas"),
-          valueBillion: saasVnd / BILLION,
-          percent: pct(saasVnd),
-        },
-        {
-          key: "dx",
-          label: t("revenueSources.digitalTransformation"),
-          valueBillion: dxVnd / BILLION,
-          percent: pct(dxVnd),
-        },
-        {
-          key: "other",
-          label: t("revenueSources.other"),
-          valueBillion: otherVnd / BILLION,
-          percent: pct(otherVnd),
-        },
-      ];
-      // Chỉ viền cam khi kỳ mới nhập một phần tháng.
-      revenueMock = ef.revenueStatus === "partial";
+    // Biểu đồ 2: Doanh thu thực tế theo 3 mảng trên sidebar từ BE (Dự án · SaaS · Chuyển đổi số).
+    const segmentData = overview.revenueBySegment;
+    if (segmentData && segmentData.totalRevenue > 0) {
+      revenueItems = segmentData.items.map((item) => ({
+        key: item.key,
+        label: t(REVENUE_SEGMENT_LABEL_KEY[item.key]),
+        valueBillion: item.revenue / BILLION,
+        percent: Math.round(item.percentage),
+      }));
     }
     // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
@@ -271,8 +241,7 @@ export const DashboardView = () => {
                 title={t("revenueStructure.title")}
                 centerLabel={t("revenueStructure.center")}
                 items={revenueItems}
-                colors={REVENUE_4_COLORS}
-                mock={revenueMock}
+                colors={REVENUE_3_COLORS}
               />
               <StructureDonutCard
                 titleIcon={ReceiptText}

@@ -142,10 +142,26 @@ export interface HrKpi {
   lastSyncedAt: string | null;
 }
 
+export type ExecutiveRevenueSegmentKey = "PROJECT" | "SAAS" | "DIGITAL_TRANSFORMATION";
+
+export interface ExecutiveRevenueSegmentItem {
+  key: ExecutiveRevenueSegmentKey;
+  revenue: number;
+  percentage: number;
+}
+
+export interface ExecutiveRevenueBySegment {
+  totalRevenue: number;
+  currency: string;
+  items: ExecutiveRevenueSegmentItem[];
+}
+
 export interface ExecutiveOverviewData {
   periodInfo: DashboardPeriodInfo;
   financialPerformance: FinancialPerformance;
   profitMargin: ProfitMargin;
+  /** Doanh thu thực tế theo 3 mảng chính từ BE (Dự án · SaaS · Chuyển đổi số). */
+  revenueBySegment?: ExecutiveRevenueBySegment;
   monthlyTrend: FinancialTrendPoint[];
   projectsKpi: ProjectsKpi;
   saasProductsKpi: SaasProductsKpi;

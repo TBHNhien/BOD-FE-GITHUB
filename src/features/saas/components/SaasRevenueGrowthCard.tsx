@@ -101,7 +101,7 @@ export const SaasRevenueGrowthCard = ({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={t("revenueTitle")}
-        className="mx-auto h-auto w-full"
+        className="mx-auto h-auto w-full max-w-2xl"
       >
         {revTicks.map((tick, idx) => {
           const lineY = yRev(tick);

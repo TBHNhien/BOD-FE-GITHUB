@@ -1760,7 +1760,8 @@
         "FunnelRead": "Phễu",
         "DocumentConfirm": "Xác nhận HS",
         "DocumentCorrect": "Sửa HS",
-        "FinanceUpdate": "Sửa tài chính"
+        "FinanceUpdate": "Sửa tài chính",
+        "Chat": "Chat"
       },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
@@ -1783,6 +1784,7 @@
         "Setting": "Cấu hình hệ thống",
         "Menu": "Menu",
         "AiAgent": "AI Agent",
+        "Ai": "Trợ lý AI",
         "CrmLead": "Lead CRM",
         "CrmOpportunity": "Cơ hội CRM",
         "CrmCustomer": "Khách hàng CRM",
@@ -1805,7 +1807,8 @@
         "projects": "Dự án (Tổng quan · Chi tiết)",
         "products": "Sản phẩm SaaS (Tổng quan · Chi tiết)",
         "aiAgents": "AI Agent",
-        "documents": "BOD Sales (Tổng quan · Tương tác AI)",
+        "documents": "BOD Sales – Tổng quan",
+        "documentsAi": "BOD Sales – Tương tác AI",
         "crmOverview": "Tổng quan (phễu CRM)",
         "crmLeads": "Lead",
         "crmOpportunities": "Opty",
@@ -2057,11 +2060,8 @@
         "code": "Mã sản phẩm",
         "group": "Nhóm sản phẩm",
         "pricingModel": "Mô hình doanh thu",
-        "currentVersion": "Phiên bản hiện tại",
-        "status": "Trạng thái",
-        "roadmap": "Lộ trình"
+        "status": "Trạng thái"
       },
-      "roadmapCardTitle": "Phiên Bản & Lộ Trình Phát Triển",
       "customerGroupTitle": "Phân Nhóm Khách Hàng (Chọn Nhóm Để Lọc)",
       "customer360ListTitle": "Hồ Sơ Khách Hàng Tiêu Biểu (Customer 360°)",
       "customerCard": {
@@ -2120,18 +2120,7 @@
         "activeValue": "Giá trị hợp đồng (đang hiệu lực)",
         "revenue2026": "Doanh thu 2026 (YTD)"
       },
-      "docsTitle": "Tài Liệu & Liên Kết",
-      "usage": {
-        "activeUsers": "Người dùng hoạt động (MAU)",
-        "uptime": "Tỷ lệ ổn định (Uptime)",
-        "latency": "Độ trễ trung bình",
-        "nps": "Chỉ số hài lòng (NPS)"
-      },
-      "roadmapStatus": {
-        "released": "Đã phát hành",
-        "inProgress": "Đang triển khai",
-        "planned": "Kế hoạch"
-      }
+      "docsTitle": "Tài Liệu & Liên Kết"
     }
   },
   "projectBase": {
@@ -3505,9 +3494,9 @@
               "Bỏ trống Thuế thì tự tính 20% trên LN gộp; LN sau thuế = LN gộp − Thuế. Di chuột vào từng lát (vòng trong & vòng ngoài) để xem giá trị và tỷ trọng chi tiết"
             ],
             [
-              "Doanh Thu (biểu đồ tròn)",
-              "Nhập số liệu → Tài chính: Doanh thu dự án → Dự án; SaaS → SaaS; Dịch vụ → Chuyển đổi số; Nguồn khác → Khác",
-              "Hiển thị theo thứ tự sidebar (Dự án → SaaS → Chuyển đổi số → Khác). Cộng các lát có thể khác Doanh thu ở Tổng Quan P&L"
+              "Doanh Thu (biểu đồ tròn 3 mảng)",
+              "BE tự tổng hợp từ dữ liệu thật của 3 phân hệ trên thanh bên: Dự án (Phân hệ 2) · SaaS (Phân hệ 3) · Chuyển đổi số (Phân hệ 4)",
+              "Không còn nhập tay Doanh thu theo nguồn; BE tính sẵn doanh thu và tỷ trọng % khớp trực tiếp với từng phân hệ"
             ],
             [
               "Chi Phí (biểu đồ tròn)",
@@ -3710,7 +3699,7 @@
         "key": "m5Docs",
         "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
         "items": [
-          "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Vai trò → nhóm Trợ lý AI → Chat với trợ lý AI). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra.",
+          "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Người dùng & phân quyền → Phân quyền → mở vai trò → Gắn Quyền → phân hệ BOD Sales → BOD Sales – Tương tác AI → tick Chat). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra.",
           "Mỗi tài khoản có một luồng trò chuyện riêng, được lưu lại; tải lại trang vẫn thấy lịch sử. Cuộn lên đầu khung hoặc bấm Xem thêm để xem các lượt cũ hơn.",
           "Câu hỏi tối đa 8.000 ký tự. Khi dịch vụ AI lỗi, quá tải hoặc trả lời quá lâu, câu hỏi vẫn được giữ trong ô nhập để bấm Gửi lại."
         ]
@@ -3774,10 +3763,6 @@
             [
               "Danh mục & từ điển → Chi phí doanh nghiệp (lưới Chi phí năm theo nhóm)",
               "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và Tổng Quan P&L (Giá vốn COGS vòng trong, chi tiết chi phí vòng ngoài & tính LN gộp = Doanh thu − COGS)"
-            ],
-            [
-              "Nhập số liệu → Tài chính → Doanh thu dự án, SaaS, Dịch vụ, Nguồn khác",
-              "1 → Điều Hành → Doanh Thu (biểu đồ tròn cơ cấu theo mảng)"
             ],
             [
               "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
@@ -3844,16 +3829,11 @@
         "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Tài chính.",
         "table": {
           "columns": ["Ô nhập", "Giá trị"],
-          "rows": [
-            ["Doanh thu dự án", "800.000.000"],
-            ["SaaS", "350.000.000"],
-            ["Dịch vụ", "120.000.000"],
-            ["Nguồn khác", "0"],
-            ["Thuế TNDN thực nộp", "50.000.000"]
-          ]
+          "rows": [["Thuế TNDN thực nộp", "50.000.000"]]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu (lát Dự án 800 triệu, SaaS 350 triệu, Chuyển đổi số 120 triệu) và lát Thuế ở Tổng Quan P&L. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp."
+          "Hiện ở Phân hệ 1 → Điều Hành → Tổng Quan P&L (lát Thuế ở vòng ngoài; nếu bỏ trống hệ thống tự tính 20% trên LN gộp).",
+          "Biểu đồ tròn Doanh Thu (3 mảng) được BE tổng hợp tự động từ Dự án, SaaS và Chuyển đổi số; Giá vốn (COGS) lấy tổng từ lưới Chi phí doanh nghiệp."
         ]
       },
       {
