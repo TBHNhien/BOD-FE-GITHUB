@@ -13,7 +13,8 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.DETAIL(id),
     method: "PUT",
-    body: await request.formData(),
+    body: request.body,
+    bodyContentType: request.headers.get("content-type") ?? undefined,
     successMessage: "Đã cập nhật hồ sơ kế toán.",
   });
 }
