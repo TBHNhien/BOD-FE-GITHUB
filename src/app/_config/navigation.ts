@@ -198,6 +198,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
         key: "documentsAi",
         href: PATHS.DOCUMENTS.AI,
         labelKey: "documentsAi",
+        policy: "Ai.Chat",
         matchPrefix: true,
       },
     ],

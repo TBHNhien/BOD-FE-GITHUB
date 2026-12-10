@@ -231,6 +231,11 @@ export const ApiRouters = {
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
   },
+  /** 5.2 Tương Tác AI — quyền `Ai.Chat`. */
+  AI_CHAT: {
+    ROOT: "/api/ai/chat",
+    HISTORY: "/api/ai/chat/history",
+  },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
     STATUS_BREAKDOWN: "/api/crm/analytics/status-breakdown",
@@ -512,6 +517,10 @@ export const BackendApiPaths = {
   SAAS: {
     PORTFOLIO: "/api/v1/saas/portfolio",
     PRODUCT_OVERVIEW: (id: string | number) => `/api/v1/saas/products/${id}/overview`,
+  },
+  AI_CHAT: {
+    ROOT: "/api/ai/chat",
+    HISTORY: "/api/ai/chat/history",
   },
   ROLES: {
     ROOT: "/roles",

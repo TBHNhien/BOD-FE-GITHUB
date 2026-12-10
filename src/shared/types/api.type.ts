@@ -23,4 +23,6 @@ export interface PaginatedData<T> {
 export interface RequestOptions {
   signal?: AbortSignal;
   headers?: Record<string, string>;
+  /** Ghi đè timeout mặc định 30s của http client (ms) — cho API chờ lâu như AI chat. */
+  timeout?: number;
 }
