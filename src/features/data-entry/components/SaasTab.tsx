@@ -21,7 +21,11 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { CustomerFormDrawer } from "@/features/crm";
 import { partnerKeys, partnerQueries } from "@/features/partners";
 import { productQueries } from "@/features/products";
-import { saasCategoryQueries, type SaasCategoryRecord } from "@/features/saas-categories";
+import {
+  SaasCategoryFormDrawer,
+  saasCategoryQueries,
+  type SaasCategoryRecord,
+} from "@/features/saas-categories";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -105,6 +109,7 @@ interface SaasTabProps {
 
 const SAAS_COST_KEYS = ["infrastructure", "support", "rnd", "other"] as const;
 const CREATE_CUSTOMER_VALUE = "__create_customer__";
+const CREATE_CATEGORY_VALUE = "__create_category__";
 
 const SUB_STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
   ACTIVE: "success",
@@ -160,6 +165,7 @@ interface SubscriptionRowEditorProps {
   canPickCategory: boolean;
   canPickPartner: boolean;
   canCreateCustomer: boolean;
+  canCreateCategory: boolean;
   onClose: () => void;
   onSavedCreateNext?: () => void;
 }
@@ -190,6 +196,7 @@ const SubscriptionRowEditor = ({
   canPickCategory,
   canPickPartner,
   canCreateCustomer,
+  canCreateCategory,
   onClose,
   onSavedCreateNext,
 }: SubscriptionRowEditorProps) => {
@@ -198,6 +205,7 @@ const SubscriptionRowEditor = ({
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const [customerDrawerOpen, setCustomerDrawerOpen] = useState(false);
+  const [categoryDrawerOpen, setCategoryDrawerOpen] = useState(false);
   const lastPartnerIdRef = useRef(
     record?.partnerId != null ? String(record.partnerId) : SAAS_PARTNER_NONE,
   );
@@ -216,9 +224,18 @@ const SubscriptionRowEditor = ({
 
   const selectedProductId = useWatch({ control: form.control, name: "productId" });
   const selectedCategoryId = useWatch({ control: form.control, name: "saasCategoryId" });
+  const lastCategoryIdRef = useRef(
+    record?.saasCategoryId != null ? String(record.saasCategoryId) : SAAS_CATEGORY_NONE,
+  );
+  useEffect(() => {
+    if (selectedCategoryId && selectedCategoryId !== CREATE_CATEGORY_VALUE) {
+      lastCategoryIdRef.current = selectedCategoryId;
+    }
+  }, [selectedCategoryId]);
 
   const numericProductId =
     selectedProductId && selectedProductId !== SAAS_PRODUCT_NONE ? Number(selectedProductId) : null;
+  const selectedProduct = products.find((product) => product.id === numericProductId) ?? null;
 
   const productCategories = useMemo(
     () =>
@@ -404,6 +421,18 @@ const SubscriptionRowEditor = ({
                 label={t("saas.fields.category")}
                 options={categoryOptions}
                 disabled={numericProductId == null}
+                pinnedOption={
+                  canCreateCategory && numericProductId != null
+                    ? { value: CREATE_CATEGORY_VALUE, label: `+ ${t("saas.createCategory")}` }
+                    : undefined
+                }
+                onValueChange={(value) => {
+                  if (value !== CREATE_CATEGORY_VALUE) return;
+                  form.setValue("saasCategoryId", lastCategoryIdRef.current || SAAS_CATEGORY_NONE, {
+                    shouldValidate: true,
+                  });
+                  setCategoryDrawerOpen(true);
+                }}
               />
             )}
             <MoneyField<SaasSubscriptionFormValues>
@@ -513,6 +542,25 @@ const SubscriptionRowEditor = ({
           }}
         />
       )}
+      {canCreateCategory && numericProductId != null && (
+        <SaasCategoryFormDrawer
+          open={categoryDrawerOpen}
+          onOpenChange={setCategoryDrawerOpen}
+          record={null}
+          lockedProduct={{
+            id: numericProductId,
+            name: selectedProduct?.name ?? record?.productName ?? `#${numericProductId}`,
+          }}
+          defaultSortOrder={productCategories.length + 1}
+          onSaved={(saved) => {
+            if (!saved?.id) return;
+            form.setValue("saasCategoryId", String(saved.id), {
+              shouldValidate: true,
+              shouldDirty: true,
+            });
+          }}
+        />
+      )}
     </>
   );
 };
@@ -540,6 +588,7 @@ export const SaasTab = ({
   const canReadCategories = can("SaasCategory.ReadAll");
   const canReadPartners = can("Partner.ReadAll");
   const canCreateCustomer = can("CrmCustomer.Create");
+  const canCreateCategory = can("SaasCategory.Create");
   const productsQuery = useInfiniteQuery({
     ...productQueries.options(),
     enabled: canReadProducts,
@@ -813,6 +862,7 @@ export const SaasTab = ({
                   canPickCategory={canReadCategories}
                   canPickPartner={canReadPartners}
                   canCreateCustomer={canCreateCustomer}
+                  canCreateCategory={canCreateCategory}
                   onClose={() => setDraftKey(null)}
                   onSavedCreateNext={openNewDraft}
                 />
@@ -838,6 +888,7 @@ export const SaasTab = ({
                     canPickCategory={canReadCategories}
                     canPickPartner={canReadPartners}
                     canCreateCustomer={canCreateCustomer}
+                    canCreateCategory={canCreateCategory}
                     onClose={() => setEditingId(null)}
                   />
                 </li>

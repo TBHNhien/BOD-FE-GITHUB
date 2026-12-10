@@ -3365,6 +3365,7 @@
       },
       "comboBadge": "Combo",
       "createCustomer": "Add customer",
+      "createCategory": "Add plan",
       "partnerRetired": "{name} (Retired)",
       "productRetired": "{name} (Retired)",
       "hints": {
