@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, Plus, Zap } from "lucide-react";
+import { FileText, Plus, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -43,11 +43,9 @@ import { formatProjectMoney } from "../utils/project.money";
 export const ProjectContractTab = ({
   project,
   canUpdate,
-  onBindSubmit,
 }: {
   project: ProjectDetail;
   canUpdate: boolean;
-  onBindSubmit?: (submit: (() => Promise<boolean>) | null) => void;
 }) => {
   const t = useTranslations("projects.contract");
   const tStatus = useTranslations("projects.contractStatus");
@@ -82,10 +80,10 @@ export const ProjectContractTab = ({
     }
   }, [contractQuery.data, contractQuery.isSuccess, form]);
 
-  const { submitFormAsync } = useFormAction({
+  const { submitForm, isPending } = useFormAction({
     form,
     action: async (values) => {
-      // Lấy revision mới nhất: nút Lưu ở đầu trang lưu hồ sơ dự án trước, revision đã tăng.
+      // Lấy revision mới nhất: hồ sơ dự án hoặc giai đoạn có thể vừa được lưu, revision đã tăng.
       const fresh = await getProjectById(projectId);
       const revision =
         fresh.data?.projectRevision ??
@@ -108,14 +106,6 @@ export const ProjectContractTab = ({
       ]);
     },
   });
-
-  // Nút Lưu duy nhất ở đầu trang gọi hàm này; hợp đồng chưa sửa thì bỏ qua, không ghi đè.
-  const isDirty = form.formState.isDirty;
-  useEffect(() => {
-    if (!onBindSubmit) return;
-    onBindSubmit(canEdit ? () => (isDirty ? submitFormAsync() : Promise.resolve(true)) : null);
-    return () => onBindSubmit(null);
-  }, [canEdit, isDirty, onBindSubmit, submitFormAsync]);
 
   const lookupStatuses = (lookupsQuery.data?.projectContractStatuses ?? []).filter(
     isContractStatus,
@@ -184,7 +174,7 @@ export const ProjectContractTab = ({
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (canEdit) void submitFormAsync();
+            if (canEdit) submitForm();
           }}
         >
           <FormSection title={t("formTitle")} icon={<FileText className="size-5" />}>
@@ -266,17 +256,30 @@ export const ProjectContractTab = ({
             <TextareaField<ContractFormValues> name="notes" label={t("fields.notes")} rows={2} />
 
             {canEdit && (
-              <div className="flex flex-wrap items-center gap-3">
-                {canEdit && (
+              <div className="border-border flex flex-wrap items-center justify-end gap-2 border-t pt-4">
+                <AppButton
+                  type="button"
+                  variant="outline"
+                  leftIcon={<Zap className="text-warning size-4" />}
+                  onClick={() => form.reset(buildContractAutofillValues(project.name))}
+                >
+                  {tCommon("autofill")}
+                </AppButton>
+                {isComposing && contractQuery.data === null && (
                   <AppButton
                     type="button"
                     variant="outline"
-                    leftIcon={<Zap className="text-warning size-4" />}
-                    onClick={() => form.reset(buildContractAutofillValues(project.name))}
+                    onClick={() => {
+                      form.reset(CONTRACT_FORM_DEFAULTS);
+                      setIsComposing(false);
+                    }}
                   >
-                    {tCommon("autofill")}
+                    {tCommon("cancel")}
                   </AppButton>
                 )}
+                <AppButton type="submit" loading={isPending} leftIcon={<Save className="size-4" />}>
+                  {t("save")}
+                </AppButton>
               </div>
             )}
           </FormSection>

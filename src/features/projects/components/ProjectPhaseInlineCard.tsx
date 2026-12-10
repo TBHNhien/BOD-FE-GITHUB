@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Layers, Save, Trash2, Zap } from "lucide-react";
+import { Copy, Layers, Save, Trash2, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
@@ -27,6 +27,7 @@ import {
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import {
   canDeletePhase,
+  contractToPhaseValues,
   isLegacyPhase,
   PHASE_FORM_DEFAULTS,
   PHASE_FORM_FIELD_MAP,
@@ -40,7 +41,12 @@ import {
   createProjectPhase,
   updateProjectPhase,
 } from "../services/project.service";
-import type { PhaseContractValueCheck, ProjectDetail, ProjectPhase } from "../types/project.type";
+import type {
+  PhaseContractValueCheck,
+  ProjectContract,
+  ProjectDetail,
+  ProjectPhase,
+} from "../types/project.type";
 import { buildPhaseAutofillValues } from "../utils/project-dossier.autofill";
 import { checkMoneyInput, formatProjectMoney, inputMoneyToApi } from "../utils/project.money";
 
@@ -68,6 +74,8 @@ interface ProjectPhaseInlineCardProps {
   project: ProjectDetail;
   /** `null` khi đang thêm giai đoạn mới trực tiếp trên trang. */
   phase: ProjectPhase | null;
+  /** Hợp đồng chính của dự án — nguồn cho nút "Sao chép từ hợp đồng". */
+  contract: ProjectContract | null;
   projectAccepted: boolean;
   canUpdate: boolean;
   canFinanceUpdate: boolean;
@@ -84,6 +92,7 @@ interface ProjectPhaseInlineCardProps {
 export const ProjectPhaseInlineCard = ({
   project,
   phase,
+  contract,
   projectAccepted,
   canUpdate,
   canFinanceUpdate,
@@ -224,6 +233,16 @@ export const ProjectPhaseInlineCard = ({
   ].map((code) => ({ value: code, label: tPayment(code) }));
   const savedPaymentStatus = phase?.paymentStatus ?? null;
 
+  const copyFromContract = () => {
+    if (!contract) return;
+    for (const [name, value] of Object.entries(contractToPhaseValues(contract))) {
+      form.setValue(name as keyof PhaseFormValues, value, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  };
+
   return (
     <li className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
       <FormProvider {...form}>
@@ -259,6 +278,18 @@ export const ProjectPhaseInlineCard = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {canUpdate && contract && (
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  leftIcon={<Copy className="size-3.5" />}
+                  title={t("copyFromContractHint")}
+                  onClick={copyFromContract}
+                >
+                  {t("copyFromContract")}
+                </AppButton>
+              )}
               {!isEdit && canUpdate && ENV.IS_LOCAL && (
                 <AppButton
                   type="button"

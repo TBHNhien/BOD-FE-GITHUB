@@ -356,7 +356,7 @@
     "progressLabel": "Progress: {progress}%",
     "tabs": {
       "info": "General Info & Finance",
-      "delivery": "Phases",
+      "delivery": "Contract & Phases",
       "documents": "Files & Documents",
       "contract": "Contract",
       "phases": "Phases",
@@ -419,7 +419,7 @@
       "complete": "Complete",
       "incomplete": "Incomplete",
       "writeViaPhases": "Record finance on each phase.",
-      "goToPhases": "Open Phases tab"
+      "goToPhases": "Open Contract & Phases tab"
     },
     "contract": {
       "emptyTitle": "No Contract Yet",
@@ -470,6 +470,8 @@
       "deleteDescription": "Only phases that are not accepted and have no dates or amounts can be deleted.",
       "deleteConfirm": "Delete phase",
       "save": "Save phase",
+      "copyFromContract": "Copy from contract",
+      "copyFromContractHint": "Pre-fills the name, contract value, start date (effective or signed date) and end date (expiry date) from the main contract. Nothing is saved until you click Save phase.",
       "noData": "No data",
       "groups": {
         "basic": "Basics",
@@ -645,7 +647,7 @@
         "OTHER": "Other"
       },
       "arUnknown": "Not enough data",
-      "arReadOnlyHint": "Read only: the server sums the phase receivables (contract value − net received), excluding the unallocated general line. Enter them on the Phases tab.",
+      "arReadOnlyHint": "Read only: the server sums the phase receivables (contract value − net received), excluding the unallocated general line. Enter them on the Contract & Phases tab.",
       "arPartial": "Only {known}/{total} phases have figures, so the total cannot be calculated yet."
     },
     "documents": {
@@ -2385,7 +2387,7 @@
         "FINANCE_INCOMPLETE": "Contract value, received amount or cost is missing on one or more phases.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Phase allocations do not add up to the contract value yet.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase.",
-        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Phases tab to review them and enter the net-of-VAT received amount."
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Contract & Phases tab to review them and enter the net-of-VAT received amount."
       },
       "dxTitle": "Digital Transformation Detail"
     },
@@ -3610,23 +3612,28 @@
             ["Overview → Customers", "Project management → General & Finance → customer", ""],
             [
               "Overview → Portfolio Financials",
-              "Project management → Contract tab (contract value) + Phases tab (contract value, received excl. VAT, acceptance / receipt date) + General & Finance tab (cost structure)",
+              "Project management → Contract & Contract & Phases tab (contract and phase contract value, received excl. VAT, acceptance / receipt date) + General & Finance tab (cost structure)",
               "Projects without figures are skipped; the card shows “N projects have no finance yet”. Phases still on old figures are flagged separately"
             ],
             [
               "Overview → Portfolio Financial Overview, Revenue – Cost – Profit",
-              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (4-group cost structure); contract value in the Contract tab",
+              "Project management → Contract & Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (4-group cost structure); contract value in the Contract section of the same tab",
               "KPIs and chart share one backend source, not the Data entry figures. Monthly revenue uses the month of the acceptance / receipt date; a month without figures stays empty, never drawn as 0. With several currencies the KPIs split per currency and no combined chart is drawn"
             ],
             [
               "Detail → Acceptance & Payment → Phase receivable",
-              "Project management → Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
+              "Project management → Contract & Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
               "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Adding phases is allowed even after project acceptance"
             ],
             [
               "Detail → Acceptance & Payment → phase payment status badge",
-              "Project management → Phases tab → Payment status field (Not paid / Partially paid / Fully paid (no receivable) / Not selected)",
+              "Project management → Contract & Phases tab → Payment status field (Not paid / Partially paid / Fully paid (no receivable) / Not selected)",
               "Shows exactly the saved choice, separate from the acceptance status; nothing is shown when Not selected. Received and receivable amounts still come from the money fields and do not change with this choice"
+            ],
+            [
+              "Project management → Contract & Phases tab → Copy from contract button",
+              "Main contract at the top of the tab (name, value excl. tax, effective / signed date, expiry date)",
+              "Pre-fills the phase name, contract value and actual start / end dates; empty contract fields are left as is. Shown only when the project has a contract; nothing is saved until you click Save phase"
             ],
             [
               "Detail → Project Profile, Workstream / Products",
@@ -3645,7 +3652,7 @@
             ],
             [
               "Detail → Project Financial Performance (PnL), Cash In & Cash Out",
-              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (cost structure); Remaining to collect = contract value − received",
+              "Project management → Contract & Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (cost structure); Remaining to collect = contract value − received",
               "Monthly revenue and cash-in use the month of the acceptance / receipt date; phases without a date count only in the current total. Cash-out has no input source yet, so it stays empty"
             ],
             [
@@ -3907,7 +3914,7 @@
         "title": "Example: Recording Project Finance (Projects Screen)",
         "intro": "Shown in Module 2 → Projects (Portfolio Financials, project cards, Detail page). Entered in System Settings → Catalogs → Project management.",
         "steps": [
-          "Open System Settings → Catalogs → Project management, pick a project, go to the Phases tab.",
+          "Open System Settings → Catalogs → Project management, pick a project, go to the Contract & Phases tab.",
           "If the project has no phase, add one named “General finance” and save.",
           "On the phase card, click “Record finance”.",
           "Pick the Report date as the last day of the month (e.g. 31/10/2026). Future dates are not allowed.",

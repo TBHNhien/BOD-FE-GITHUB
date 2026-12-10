@@ -56,7 +56,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
-  const contractSubmitRef = useRef<(() => Promise<boolean>) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const productLinksSubmitRef = useRef<(() => void) | null>(null);
 
@@ -120,11 +119,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  const bindContractSubmit = useCallback((submit: (() => Promise<boolean>) | null) => {
-    contractSubmitRef.current = submit;
-  }, []);
-
-  /** Một nút Lưu cho cả trang: hồ sơ dự án trước, rồi hợp đồng (nối tiếp vì cùng một revision dự án). */
+  /** Nút Lưu đầu trang lưu hồ sơ dự án; hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn. */
   const handleSave = async () => {
     if (productLinksSubmitRef.current) {
       productLinksSubmitRef.current();
@@ -132,8 +127,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     }
     setIsSaving(true);
     try {
-      const projectSaved = await submitFormAsync();
-      if (projectSaved) await contractSubmitRef.current?.();
+      await submitFormAsync();
     } finally {
       setIsSaving(false);
     }
@@ -222,11 +216,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 canUpdate={canUpdate}
                 onBindProductSubmit={bindProductLinksSubmit}
               />
-              <ProjectContractTab
-                project={query.data!}
-                canUpdate={canUpdate}
-                onBindSubmit={bindContractSubmit}
-              />
               <ProjectFinancialDetailsSection
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}
@@ -235,6 +224,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </TabsContent>
 
             <TabsContent value="delivery" className="mt-4 space-y-4">
+              <ProjectContractTab project={query.data!} canUpdate={canUpdate} />
               <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
             </TabsContent>
 
