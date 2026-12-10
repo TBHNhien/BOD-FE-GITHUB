@@ -2060,11 +2060,8 @@
         "code": "Mã sản phẩm",
         "group": "Nhóm sản phẩm",
         "pricingModel": "Mô hình doanh thu",
-        "currentVersion": "Phiên bản hiện tại",
-        "status": "Trạng thái",
-        "roadmap": "Lộ trình"
+        "status": "Trạng thái"
       },
-      "roadmapCardTitle": "Phiên Bản & Lộ Trình Phát Triển",
       "customerGroupTitle": "Phân Nhóm Khách Hàng (Chọn Nhóm Để Lọc)",
       "customer360ListTitle": "Hồ Sơ Khách Hàng Tiêu Biểu (Customer 360°)",
       "customerCard": {
@@ -2123,18 +2120,7 @@
         "activeValue": "Giá trị hợp đồng (đang hiệu lực)",
         "revenue2026": "Doanh thu 2026 (YTD)"
       },
-      "docsTitle": "Tài Liệu & Liên Kết",
-      "usage": {
-        "activeUsers": "Người dùng hoạt động (MAU)",
-        "uptime": "Tỷ lệ ổn định (Uptime)",
-        "latency": "Độ trễ trung bình",
-        "nps": "Chỉ số hài lòng (NPS)"
-      },
-      "roadmapStatus": {
-        "released": "Đã phát hành",
-        "inProgress": "Đang triển khai",
-        "planned": "Kế hoạch"
-      }
+      "docsTitle": "Tài Liệu & Liên Kết"
     }
   },
   "projectBase": {

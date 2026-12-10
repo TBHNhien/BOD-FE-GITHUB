@@ -2060,11 +2060,8 @@
         "code": "Product code",
         "group": "Product group",
         "pricingModel": "Revenue model",
-        "currentVersion": "Current version",
-        "status": "Status",
-        "roadmap": "Roadmap"
+        "status": "Status"
       },
-      "roadmapCardTitle": "Versions & Product Roadmap",
       "customerGroupTitle": "Customer Groups (Click To Filter)",
       "customer360ListTitle": "Key Customer Profiles (Customer 360°)",
       "customerCard": {
@@ -2123,18 +2120,7 @@
         "activeValue": "Active contract value",
         "revenue2026": "2026 revenue (YTD)"
       },
-      "docsTitle": "Documents & Links",
-      "usage": {
-        "activeUsers": "Monthly active users (MAU)",
-        "uptime": "Uptime",
-        "latency": "Average latency",
-        "nps": "Net Promoter Score (NPS)"
-      },
-      "roadmapStatus": {
-        "released": "Released",
-        "inProgress": "In progress",
-        "planned": "Planned"
-      }
+      "docsTitle": "Documents & Links"
     }
   },
   "projectBase": {

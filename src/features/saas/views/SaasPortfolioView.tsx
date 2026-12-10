@@ -280,7 +280,7 @@ export const SaasPortfolioView = () => {
 
       {!portfolioQuery.isLoading && !portfolioQuery.error && Boolean(data) && (
         <div className="space-y-7">
-          {/* Một khung overview như mock: KPI → (donut dọc | KH 4 hàng) → chart full-width */}
+          {/* Khung overview: KPI → lưới 2×2 (hai donut | tình trạng KH + tăng trưởng doanh thu) */}
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
             <div className="space-y-5">
               <div
@@ -321,11 +321,11 @@ export const SaasPortfolioView = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
-                {/* 1 phần donut · 2 phần KH — hai cột cùng cao theo cột cao nhất */}
-                <div className="grid h-full grid-cols-1 grid-rows-2 gap-5 xl:col-span-4">
-                  <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} centerBody>
-                    <div className="flex flex-col items-center justify-center gap-4">
+              {/* Lưới 2×2: hai donut | tình trạng KH + tăng trưởng doanh thu. */}
+              <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+                <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} centerBody>
+                  <div className="@container">
+                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 sm:w-40">
                         <DonutChart
                           fluid
@@ -354,10 +354,12 @@ export const SaasPortfolioView = () => {
                         )}
                       </div>
                     </div>
-                  </SectionCard>
+                  </div>
+                </SectionCard>
 
-                  <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} centerBody>
-                    <div className="flex flex-col items-center justify-center gap-4">
+                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} centerBody>
+                  <div className="@container">
+                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 sm:w-40">
                         <DonutChart
                           fluid
@@ -386,21 +388,20 @@ export const SaasPortfolioView = () => {
                         )}
                       </div>
                     </div>
-                  </SectionCard>
-                </div>
+                  </div>
+                </SectionCard>
 
                 <SaasCustomerStatusPanel
                   status={customerStatus}
                   customerGrowthPercent={summary?.customerGrowthPercent}
-                  className="xl:col-span-8"
+                />
+
+                <SaasRevenueGrowthCard
+                  labels={monthlyLabels}
+                  revenueValues={monthlyRevenueBillion}
+                  growthValues={monthlyGrowthPercent}
                 />
               </div>
-
-              <SaasRevenueGrowthCard
-                labels={monthlyLabels}
-                revenueValues={monthlyRevenueBillion}
-                growthValues={monthlyGrowthPercent}
-              />
             </div>
           </OverviewGroup>
 
