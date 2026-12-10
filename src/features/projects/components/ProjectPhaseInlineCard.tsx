@@ -17,6 +17,9 @@ import {
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
+  PHASE_PAYMENT_STATUS_NONE,
+  PHASE_PAYMENT_STATUS_TONE,
+  PROJECT_PHASE_PAYMENT_STATUS_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_WRITE_STATUS_LIST,
   type ProjectPhaseStatus,
@@ -90,6 +93,7 @@ export const ProjectPhaseInlineCard = ({
 }: ProjectPhaseInlineCardProps) => {
   const t = useTranslations("projects.phases");
   const tStatus = useTranslations("projects.phaseStatus");
+  const tPayment = useTranslations("projects.phasePaymentStatus");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
 
@@ -214,6 +218,11 @@ export const ProjectPhaseInlineCard = ({
     value: code,
     label: tStatus(code),
   }));
+  const paymentStatusOptions = [
+    PHASE_PAYMENT_STATUS_NONE,
+    ...PROJECT_PHASE_PAYMENT_STATUS_LIST,
+  ].map((code) => ({ value: code, label: tPayment(code) }));
+  const savedPaymentStatus = phase?.paymentStatus ?? null;
 
   return (
     <li className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
@@ -239,6 +248,14 @@ export const ProjectPhaseInlineCard = ({
               <StatusBadge tone={PHASE_TONE[currentStatus]} className="whitespace-nowrap">
                 {tStatus(currentStatus)}
               </StatusBadge>
+              {savedPaymentStatus !== null && (
+                <StatusBadge
+                  tone={PHASE_PAYMENT_STATUS_TONE[savedPaymentStatus]}
+                  className="whitespace-nowrap"
+                >
+                  {tPayment(savedPaymentStatus)}
+                </StatusBadge>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -269,16 +286,24 @@ export const ProjectPhaseInlineCard = ({
 
           {/* 1. Cơ bản */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-            <div className="md:col-span-8">
+            <div className="md:col-span-12 xl:col-span-6">
               <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
             </div>
-            <div className="md:col-span-4">
+            <div className="md:col-span-6 xl:col-span-3">
               <SelectField<PhaseFormValues>
                 name="status"
-                label={t("fields.status")}
+                label={t("fields.acceptanceStatus")}
                 options={statusOptions}
                 disabled={!canUpdate}
                 required
+              />
+            </div>
+            <div className="md:col-span-6 xl:col-span-3">
+              <SelectField<PhaseFormValues>
+                name="paymentStatus"
+                label={t("fields.paymentStatus")}
+                options={paymentStatusOptions}
+                disabled={!canUpdate}
               />
             </div>
           </div>

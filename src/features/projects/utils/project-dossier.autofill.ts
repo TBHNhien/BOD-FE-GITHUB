@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
 import { todayInBusinessZone, URL_DATE_FORMAT } from "@/shared/utils/date.utils";
-import { PROJECT_PHASE_STATUS } from "../constants/project.constants";
+import { PROJECT_PHASE_PAYMENT_STATUS, PROJECT_PHASE_STATUS } from "../constants/project.constants";
 import {
   SOW_NO_BASIS_ADDENDUM,
   type AcceptanceFormValues,
@@ -52,6 +52,7 @@ export const buildPhaseAutofillValues = (): PhaseFormValues => {
   return {
     name: "Triển khai website",
     status: PROJECT_PHASE_STATUS.UAT,
+    paymentStatus: PROJECT_PHASE_PAYMENT_STATUS.PARTIAL,
     contractValue: "500000000",
     receivedAmount: "350000000",
     notes: "Giai đoạn mẫu để kiểm tra thực thu chưa VAT.",

@@ -481,6 +481,8 @@
         "name": "Phase name",
         "sequence": "Sequence",
         "status": "Status",
+        "acceptanceStatus": "Acceptance status",
+        "paymentStatus": "Payment status",
         "progressPercent": "Progress (%)",
         "description": "Description",
         "notes": "Notes",
@@ -506,6 +508,12 @@
       "NOT_ACCEPTED": "Not accepted",
       "UAT": "In UAT",
       "PARTIALLY_ACCEPTED": "Partially accepted"
+    },
+    "phasePaymentStatus": {
+      "NONE": "Not selected",
+      "NOT_RECEIVED": "Not paid",
+      "PARTIAL": "Partially paid",
+      "COLLECTED": "Fully paid (no receivable)"
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -2337,11 +2345,6 @@
         "title": "Acceptance & Payment",
         "receivable": "Phase receivable: {amount}",
         "empty": "This project has no acceptance phases yet.",
-        "payment": {
-          "NOT_RECEIVED": "Not received",
-          "PARTIAL": "Partly received",
-          "COLLECTED": "Fully received"
-        },
         "overdue": "Payment overdue"
       },
       "cash": {
@@ -3619,6 +3622,11 @@
               "Detail → Acceptance & Payment → Phase receivable",
               "Project management → Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
               "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Adding phases is allowed even after project acceptance"
+            ],
+            [
+              "Detail → Acceptance & Payment → phase payment status badge",
+              "Project management → Phases tab → Payment status field (Not paid / Partially paid / Fully paid (no receivable) / Not selected)",
+              "Shows exactly the saved choice, separate from the acceptance status; nothing is shown when Not selected. Received and receivable amounts still come from the money fields and do not change with this choice"
             ],
             [
               "Detail → Project Profile, Workstream / Products",

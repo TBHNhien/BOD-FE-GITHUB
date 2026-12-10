@@ -4,6 +4,7 @@ import type {
   ProjectFinanceSnapshotSource,
   ProjectLifecycleStatus,
   ProjectPhaseFinanceMode,
+  ProjectPhasePaymentStatus,
   ProjectPhaseStatus,
   ProjectScheduleStatus,
 } from "../constants/project.constants";
@@ -403,6 +404,8 @@ export interface ProjectPhase {
   description: string | null;
   sequence: number;
   status: ProjectPhaseStatus;
+  /** Trạng thái thanh toán người dùng chọn; `null` = chưa chọn. Số thực thu/công nợ vẫn đọc từ field tài chính. */
+  paymentStatus?: ProjectPhasePaymentStatus | null;
   progressPercent?: number | null;
   plannedStartDate: string | null;
   plannedEndDate: string | null;
@@ -457,6 +460,8 @@ export interface ProjectPhaseWritePayload {
   /** Mốc nhận tiền của toàn bộ thực thu hiện hành; quyết định tháng của doanh thu/thực thu. */
   acceptedDate?: string | null;
   notes?: string | null;
+  /** Bỏ field = giữ lựa chọn cũ, `null` = xoá lựa chọn. Không gửi chuỗi rỗng (BE trả 400). */
+  paymentStatus?: ProjectPhasePaymentStatus | null;
 }
 
 export type ProjectPhaseCreatePayload = ProjectPhaseWritePayload;

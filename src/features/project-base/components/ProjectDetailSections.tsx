@@ -31,6 +31,7 @@ import {
   downloadDocumentFile,
   type ProjectCostCategory,
   type ProjectOverview,
+  type ProjectPaymentStatus,
   type ProjectResourceRole,
   useProjectScope,
 } from "@/features/projects";
@@ -607,6 +608,12 @@ const PHASE_STYLE: Record<"accepted" | "inProgress" | "pending", { dot: string; 
   pending: { dot: "bg-card border-border border-2", line: "bg-border" },
 };
 
+const PAYMENT_TONE: Record<ProjectPaymentStatus, StatusTone> = {
+  NOT_RECEIVED: "warning",
+  PARTIAL: "info",
+  COLLECTED: "success",
+};
+
 const PHASE_TONE: Record<ProjectOverview["phases"][number]["phase"]["status"], StatusTone> = {
   NOT_ACCEPTED: "neutral",
   UAT: "warning",
@@ -654,6 +661,7 @@ const openPdf = async (projectId: number, fileId: number) => {
 export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
   const tPhase = useTranslations("projects.phaseStatus");
+  const tPayment = useTranslations("projects.phasePaymentStatus");
   const tDocStatus = useTranslations("projects.dossier.status");
   // BE trả chữ tự do hoặc mã (SIGNED…); mã đã có nhãn thì dịch, còn lại hiện nguyên văn.
   const docStatusLabel = (raw: string) => {
@@ -792,11 +800,10 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                         <StatusBadge tone={PHASE_TONE[phase.status]}>
                           {tPhase(phase.status)}
                         </StatusBadge>
-                        {row.paymentStatus !== "UNKNOWN" && (
-                          <StatusBadge
-                            tone={row.paymentStatus === "COLLECTED" ? "success" : "info"}
-                          >
-                            {t(`acceptance.payment.${row.paymentStatus}`)}
+                        {/* Trạng thái thanh toán người dùng chọn; chưa chọn thì không hiện badge. */}
+                        {phase.paymentStatus != null && (
+                          <StatusBadge tone={PAYMENT_TONE[phase.paymentStatus]}>
+                            {tPayment(phase.paymentStatus)}
                           </StatusBadge>
                         )}
                         {row.isOverdue && (
