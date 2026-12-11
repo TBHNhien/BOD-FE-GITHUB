@@ -81,6 +81,8 @@ export interface PartnerListParams {
   q?: string;
   partnerType?: string;
   status?: string;
+  /** Bỏ đối tác nháp (`DRAFT`) khỏi danh sách. */
+  excludeDraft?: boolean;
   productId?: number;
   projectId?: number;
   page?: number;

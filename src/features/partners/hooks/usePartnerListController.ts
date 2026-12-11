@@ -42,6 +42,7 @@ export const usePartnerListController = () => {
       q: params.q || undefined,
       partnerType: params.partnerType || undefined,
       status: params.status || undefined,
+      excludeDraft: true,
       productId: positiveId(params.productId),
       projectId: positiveId(params.projectId),
       page: params.page,
