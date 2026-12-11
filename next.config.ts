@@ -12,8 +12,8 @@ const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
   ...(devAllowedOrigins.length > 0 ? { allowedDevOrigins: devAllowedOrigins } : {}),
   experimental: {
-    // proxy.ts khớp cả /api/* nên buffer body; mặc định 10MB làm đứt upload file (BE cho phép 20MB/file).
-    proxyClientMaxBodySize: "25mb",
+    // proxy.ts khớp cả /api/* nên buffer body; mặc định 10MB làm đứt upload. Cần ≥ 5 ảnh × 5MiB của chat AI.
+    proxyClientMaxBodySize: "30mb",
   },
   turbopack: {
     rules: {

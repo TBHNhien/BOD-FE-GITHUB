@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, SendHorizontal, Sparkles } from "lucide-react";
+import { Copy, Paperclip, SendHorizontal, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
@@ -18,20 +18,39 @@ import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { aiChatQueries, prependSentExchange, toThread } from "../queries/ai-chat.queries";
 import { sendAiChat } from "../services/ai-chat.service";
 import type { AiChatExchange } from "../types/ai-chat.type";
+import {
+  AI_CHAT_IMAGE_ACCEPT,
+  AI_CHAT_IMAGE_MAX_COUNT,
+  AI_CHAT_IMAGE_MAX_MB,
+  pickAcceptedImages,
+} from "../utils/ai-chat-images.utils";
+import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
 
 const MESSAGE_MAX_LENGTH = 8000;
 /** Load older exchanges once the user scrolls this close to the top of the thread. */
 const LOAD_OLDER_THRESHOLD_PX = 80;
 
-/** Statuses the BE returns when the AI service fails; 400/401/403 are handled separately. */
+/** Statuses the BE returns when the AI service or an image fails; 400/401/403 are handled separately. */
 const SEND_ERROR_KEY: Partial<
-  Record<number, `errors.${"rateLimited" | "failed" | "unavailable" | "timeout"}`>
+  Record<
+    number,
+    `errors.${"rateLimited" | "failed" | "unavailable" | "timeout" | "imageTooLarge" | "imageUnsupported"}`
+  >
 > = {
+  413: "errors.imageTooLarge",
+  415: "errors.imageUnsupported",
   429: "errors.rateLimited",
   502: "errors.failed",
   503: "errors.unavailable",
   504: "errors.timeout",
 };
+
+/** An image picked in the composer; `previewUrl` is a blob URL that must be revoked when dropped. */
+interface Attachment {
+  id: number;
+  file: File;
+  previewUrl: string;
+}
 
 /** Renders `**bold**` from the reply; everything else stays plain text (React escapes it). */
 const InlineBold = ({ text }: { text: string }) => (
@@ -66,9 +85,25 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
   const [input, setInput] = useState("");
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  /** Images of the exchange being sent — kept apart so the bubble survives a failed send. */
+  const [pendingAttachments, setPendingAttachments] = useState<Attachment[]>([]);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const nextAttachmentId = useRef(0);
+  const attachmentsRef = useRef<Attachment[]>([]);
+  useEffect(() => {
+    attachmentsRef.current = attachments;
+  }, [attachments]);
+  // Leaving the page drops the draft images, so release their blob URLs.
+  useEffect(
+    () => () => {
+      for (const item of attachmentsRef.current) URL.revokeObjectURL(item.previewUrl);
+    },
+    [],
+  );
   /** Scroll height before an older page is prepended, to keep the reader on the same message. */
   const prependAnchorRef = useRef<number | null>(null);
 
@@ -101,20 +136,63 @@ const AiChatThread = ({ userId }: { userId: string }) => {
     void history.fetchNextPage();
   };
 
+  const addImages = (files: File[]) => {
+    const { accepted, rejected } = pickAcceptedImages(attachments.length, files);
+    if (accepted.length > 0) {
+      setAttachments((current) => [
+        ...current,
+        ...accepted.map((file) => ({
+          id: nextAttachmentId.current++,
+          file,
+          previewUrl: URL.createObjectURL(file),
+        })),
+      ]);
+    }
+    const namesOf = (reason: "type" | "size") =>
+      rejected
+        .filter((item) => item.reason === reason)
+        .map((item) => item.name)
+        .join(", ");
+    if (rejected.some((item) => item.reason === "type")) {
+      toast.error(tAi("imageErrors.badType", { names: namesOf("type") }));
+    }
+    if (rejected.some((item) => item.reason === "size")) {
+      toast.error(
+        tAi("imageErrors.tooLarge", { names: namesOf("size"), max: AI_CHAT_IMAGE_MAX_MB }),
+      );
+    }
+    if (rejected.some((item) => item.reason === "count")) {
+      toast.error(tAi("imageErrors.tooMany", { max: AI_CHAT_IMAGE_MAX_COUNT }));
+    }
+  };
+
+  const removeImage = (id: number) => {
+    const target = attachments.find((item) => item.id === id);
+    if (target) URL.revokeObjectURL(target.previewUrl);
+    setAttachments((current) => current.filter((item) => item.id !== id));
+  };
+
   const handleSend = async () => {
     const message = input.trim();
     if (!message || send.isPending) return;
 
+    const sentAttachments = attachments;
     setPendingMessage(message);
+    setPendingAttachments(sentAttachments);
     setInput("");
     try {
-      const res = await send.mutateAsync(message);
+      const res = await send.mutateAsync({
+        message,
+        images: sentAttachments.map((item) => item.file),
+      });
       if (res.result) {
         queryClient.setQueryData(historyQuery.queryKey, (old) =>
           prependSentExchange(old, res.data),
         );
         // History not loaded yet (error state): refetch instead of faking a first page.
         if (!history.data) void history.refetch();
+        for (const item of sentAttachments) URL.revokeObjectURL(item.previewUrl);
+        setAttachments([]);
         return;
       }
       // Keep the text so the user can resend themselves — an automatic retry could call the AI twice.
@@ -129,6 +207,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
       toast.error(tAi("errors.timeout"));
     } finally {
       setPendingMessage(null);
+      setPendingAttachments([]);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   };
@@ -170,7 +249,17 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
         {thread.map((exchange) => (
           <div key={exchange.id} className="space-y-4">
-            <UserBubble text={exchange.message} />
+            <UserBubble text={exchange.message}>
+              {exchange.images && exchange.images.length > 0 && (
+                <AiChatImageStrip>
+                  {[...exchange.images]
+                    .sort((a, b) => a.sortOrder - b.sortOrder)
+                    .map((image, index) => (
+                      <AiChatStoredImage key={image.id} image={image} index={index} />
+                    ))}
+                </AiChatImageStrip>
+              )}
+            </UserBubble>
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -199,7 +288,15 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
         {pendingMessage !== null && (
           <div className="space-y-4">
-            <UserBubble text={pendingMessage} />
+            <UserBubble text={pendingMessage}>
+              {pendingAttachments.length > 0 && (
+                <AiChatImageStrip>
+                  {pendingAttachments.map((item) => (
+                    <AiChatLocalImage key={item.id} src={item.previewUrl} name={item.file.name} />
+                  ))}
+                </AiChatImageStrip>
+              )}
+            </UserBubble>
             <div className="flex items-center gap-2.5 py-2 text-xs" role="status">
               <span className="bg-primary size-2 animate-pulse rounded-full" />
               <span className="text-muted-foreground">{tAi("thinking")}</span>
@@ -229,36 +326,77 @@ const AiChatThread = ({ userId }: { userId: string }) => {
               event.preventDefault();
               void handleSend();
             }}
-            className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
+            className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 mx-auto max-w-3xl rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
           >
-            <textarea
-              ref={inputRef}
-              rows={1}
-              value={input}
-              maxLength={MESSAGE_MAX_LENGTH}
-              aria-label={tAi("inputPlaceholder")}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault();
-                  void handleSend();
-                }
-              }}
-              placeholder={tAi("inputPlaceholder")}
-              className="text-foreground placeholder:text-muted-foreground max-h-32 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none"
-            />
-            <AppButton
-              type="submit"
-              size="sm"
-              disabled={!input.trim() || send.isPending}
-              loading={send.isPending}
-              leftIcon={<SendHorizontal className="size-4" />}
-            >
-              {tAi("send")}
-            </AppButton>
+            {attachments.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1 pb-2.5">
+                {attachments.map((item) => (
+                  <AiChatLocalImage
+                    key={item.id}
+                    compact
+                    src={item.previewUrl}
+                    name={item.file.name}
+                    onRemove={() => removeImage(item.id)}
+                  />
+                ))}
+              </div>
+            )}
+            <div className="flex items-end gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                hidden
+                accept={AI_CHAT_IMAGE_ACCEPT}
+                onChange={(event) => {
+                  addImages(Array.from(event.target.files ?? []));
+                  // Same file picked twice in a row must still fire `change`.
+                  event.target.value = "";
+                }}
+              />
+              <AppButton
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={tAi("attachImage")}
+                title={tAi("attachImage")}
+                disabled={send.isPending || attachments.length >= AI_CHAT_IMAGE_MAX_COUNT}
+                onClick={() => fileInputRef.current?.click()}
+                leftIcon={<Paperclip className="size-4" />}
+              />
+              <textarea
+                ref={inputRef}
+                rows={1}
+                value={input}
+                maxLength={MESSAGE_MAX_LENGTH}
+                aria-label={tAi("inputPlaceholder")}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void handleSend();
+                  }
+                }}
+                placeholder={tAi("inputPlaceholder")}
+                className="text-foreground placeholder:text-muted-foreground max-h-32 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none"
+              />
+              <AppButton
+                type="submit"
+                size="sm"
+                disabled={!input.trim() || send.isPending}
+                loading={send.isPending}
+                leftIcon={<SendHorizontal className="size-4" />}
+              >
+                {tAi("send")}
+              </AppButton>
+            </div>
           </form>
           <p className="text-muted-foreground mx-auto mt-1.5 flex max-w-3xl justify-between gap-3 text-xs">
-            <span>{tAi("composerHint")}</span>
+            <span>
+              {attachments.length > 0
+                ? tAi("imageHint", { max: AI_CHAT_IMAGE_MAX_COUNT, mb: AI_CHAT_IMAGE_MAX_MB })
+                : tAi("composerHint")}
+            </span>
             <span className="tabular-nums">
               {input.length}/{MESSAGE_MAX_LENGTH}
             </span>
@@ -269,8 +407,9 @@ const AiChatThread = ({ userId }: { userId: string }) => {
   );
 };
 
-const UserBubble = ({ text }: { text: string }) => (
-  <div className="flex justify-end">
+const UserBubble = ({ text, children }: { text: string; children?: React.ReactNode }) => (
+  <div className="flex flex-col items-end gap-2">
+    {children}
     <div className="bg-primary text-primary-foreground max-w-[80%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap shadow-2xs">
       {text}
     </div>

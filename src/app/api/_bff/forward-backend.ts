@@ -21,12 +21,6 @@ export interface ForwardBackendOptions<TRaw = unknown, TOut = TRaw> {
   backendPath: string;
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
-  /**
-   * Dùng khi body là ReadableStream (upload file lớn) — phải chứa multipart boundary nếu là
-   * multipart/form-data. Truyền `request.headers.get("content-type")` ở route handler.
-   * Khi set, body KHÔNG được buffer trước (đừng dùng `await request.formData()`).
-   */
-  bodyContentType?: string;
   successMessage?: string;
   conflictField?: string;
   /** Thông báo thay cho message gốc khi BE trả 409 (BE có thể trả tiếng Anh). */
@@ -44,7 +38,6 @@ const buildForwardedHeaders = (
   accessToken: string,
   locale: AppLocale,
   hasJsonBody: boolean,
-  contentType?: string,
 ): Record<string, string> => {
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -52,9 +45,7 @@ const buildForwardedHeaders = (
     "Accept-Language": locale,
   };
 
-  if (contentType) {
-    headers["Content-Type"] = contentType;
-  } else if (hasJsonBody) {
+  if (hasJsonBody) {
     headers["Content-Type"] = "application/json";
   }
 
@@ -78,7 +69,6 @@ const buildForwardedHeaders = (
 const resolveRequestBody = (body: unknown, hasBody: boolean): BodyInit | undefined => {
   if (!hasBody) return undefined;
   if (body instanceof FormData) return body;
-  if (body instanceof ReadableStream) return body as BodyInit;
   return JSON.stringify(body);
 };
 
@@ -104,7 +94,6 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
     backendPath,
     method = "GET",
     body,
-    bodyContentType,
     successMessage,
     conflictField,
     conflictMessage,
@@ -150,21 +139,18 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
 
   const hasRequestBody = method !== "GET" && body !== undefined;
   const isFormData = body instanceof FormData;
-  const isStream = body instanceof ReadableStream;
-  const hasJsonBody = hasRequestBody && !isFormData && !isStream;
+  const hasJsonBody = hasRequestBody && !isFormData;
   const serializedBody = resolveRequestBody(body, hasRequestBody);
   const targetUrl = `${BACKEND_API_URL}${backendPath}`;
 
   const sendOnce = async (token: string): Promise<Response> =>
     fetch(targetUrl, {
       method,
-      headers: buildForwardedHeaders(request, token, locale, hasJsonBody, bodyContentType),
+      headers: buildForwardedHeaders(request, token, locale, hasJsonBody),
       body: serializedBody,
       cache: "no-store",
       signal: AbortSignal.timeout(timeoutMs),
-      // duplex required by Node.js when body is a ReadableStream
-      ...(isStream ? { duplex: "half" } : {}),
-    } as RequestInit);
+    });
 
   let upstreamResponse: Response;
   try {
