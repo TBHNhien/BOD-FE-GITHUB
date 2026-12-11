@@ -2657,7 +2657,6 @@
         "opportunities": "Opportunities",
         "customers": "Customers",
         "won": "Closed won",
-        "lost": "{count} lost opportunities",
         "steps": {
           "leadToOpty": "Lead → Opportunity",
           "optyToWon": "Opportunity → Won",
@@ -2694,6 +2693,14 @@
         "customers": "Customer Structure",
         "leadsCenter": "Lead",
         "opportunitiesCenter": "Opty",
+        "opportunityStages": {
+          "DISCOVERY": "Needs Discovery",
+          "EVALUATION": "Opportunity Assessment",
+          "PROPOSAL": "Proposal",
+          "NEGOTIATION": "Negotiation",
+          "CLOSED_WON": "Closed Won",
+          "CLOSED_LOST": "Closed Lost"
+        },
         "customersCenter": "Customers",
         "empty": "No data for the selected period."
       }
@@ -3827,6 +3834,16 @@
               "New, Contacted, Qualified, Converted, Disqualified"
             ],
             [
+              "Conversion Funnel (Total)",
+              "Partners & Customers → Lead → Create lead; Lead → Convert to opportunity or Opty → Create opportunity; open opportunity details → Close won / Close lost",
+              "The three tiers show Leads, Opportunities and Closed won for the Overview filters. Lost opportunities are shown in the Closed Lost category in Opty Structure. Example: one lost opportunity makes that category show 1"
+            ],
+            [
+              "Opty Structure",
+              "Partners & Customers → Opty → Create opportunity; open details to change stage or Close won / Close lost",
+              "Total, counts and percentages come directly from the status-breakdown API with the Overview filters; all stages returned by the backend are displayed. Chart-specific labels: Needs Discovery, Opportunity Assessment, Proposal, Negotiation, Closed Won, Closed Lost. Example: move an opportunity to Negotiation, then check Negotiation in Opty Structure"
+            ],
+            [
               "Customer Structure",
               "Customer → Add customer, or Opty → Close won",
               "Counts official customers only (Active / Inactive), excluding Draft (DRAFT)"
@@ -3906,6 +3923,10 @@
             [
               "Lead → Status / Need type",
               "6 → Overview → Lead Structure (and auto-creates a Draft customer when no existing customer is chosen)"
+            ],
+            [
+              "Opty → Create opportunity / Stage / Close won / Close lost",
+              "6 → Overview → Opty Structure (counts and percentages by stage from status-breakdown)"
             ],
             [
               "Customer → Status (Active / Inactive)",

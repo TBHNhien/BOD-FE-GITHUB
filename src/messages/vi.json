@@ -2657,7 +2657,6 @@
         "opportunities": "Cơ hội",
         "customers": "Khách hàng",
         "won": "Chốt thắng",
-        "lost": "{count} cơ hội thua",
         "steps": {
           "leadToOpty": "Lead → Cơ hội",
           "optyToWon": "Cơ hội → Chốt thắng",
@@ -2694,6 +2693,14 @@
         "customers": "Cơ Cấu Customer",
         "leadsCenter": "Lead",
         "opportunitiesCenter": "Opty",
+        "opportunityStages": {
+          "DISCOVERY": "Xác định nhu cầu",
+          "EVALUATION": "Đánh giá cơ hội",
+          "PROPOSAL": "Đề xuất giải pháp",
+          "NEGOTIATION": "Đàm phán",
+          "CLOSED_WON": "Chốt thắng",
+          "CLOSED_LOST": "Không thành công"
+        },
         "customersCenter": "Khách hàng",
         "empty": "Chưa có dữ liệu trong kỳ lọc."
       }
@@ -3831,6 +3838,16 @@
               "Mới tiếp nhận, Đã liên hệ, Đủ điều kiện, Đã chuyển đổi, Không phù hợp"
             ],
             [
+              "Phễu Chuyển Đổi (Total)",
+              "Đối Tác & Khách Hàng → Lead → Tạo tiềm năng mới; Lead → Chuyển sang Cơ hội hoặc Opty → Tạo cơ hội; mở chi tiết Opty → Chốt thắng / Đóng thất bại",
+              "Ba tầng hiển thị Tiềm năng, Cơ hội và Chốt thắng theo bộ lọc Tổng Quan. Xem số cơ hội không thành công tại nhóm Không thành công trong Cơ Cấu Opty. Ví dụ: có 1 cơ hội đóng thất bại thì nhóm Không thành công trong Cơ Cấu Opty hiển thị 1"
+            ],
+            [
+              "Cơ Cấu Opty",
+              "Đối Tác & Khách Hàng → Opty → Tạo cơ hội; mở chi tiết để đổi giai đoạn hoặc Chốt thắng / Đóng thất bại",
+              "Tổng số, số lượng và tỷ lệ lấy trực tiếp từ API status-breakdown theo bộ lọc Tổng Quan; hiển thị các giai đoạn BE trả về. Nhãn riêng trên biểu đồ: Xác định nhu cầu, Đánh giá cơ hội, Đề xuất giải pháp, Đàm phán, Chốt thắng, Không thành công. Ví dụ: đổi một cơ hội sang Đàm phán, rồi xem nhóm Đàm phán trong Cơ Cấu Opty"
+            ],
+            [
               "Cơ Cấu Customer",
               "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng",
               "Chỉ tính khách hàng chính thức (Đang hoạt động / Ngưng hoạt động), không tính Bản nháp (DRAFT)"
@@ -3904,6 +3921,10 @@
             [
               "Lead → Trạng thái / Loại nhu cầu",
               "6 → Tổng Quan → Cơ Cấu Lead (và tự sinh Khách hàng Nháp DRAFT nếu chưa chọn KH cũ)"
+            ],
+            [
+              "Opty → Tạo cơ hội / Giai đoạn / Chốt thắng / Đóng thất bại",
+              "6 → Tổng Quan → Cơ Cấu Opty (số lượng và tỷ lệ theo giai đoạn từ status-breakdown)"
             ],
             [
               "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",

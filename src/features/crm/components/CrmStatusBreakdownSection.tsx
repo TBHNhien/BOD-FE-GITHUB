@@ -5,20 +5,11 @@ import { useTranslations } from "next-intl";
 import { isForbiddenError } from "@/shared/api/errors";
 import { AppButton, DonutChart, DonutLegend, SectionCard, Skeleton } from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
-import {
-  CRM_OPEN_STAGES,
-  CRM_PIPELINE_STAGE_COLOR,
-  resolveStatusBreakdownColor,
-} from "../constants/crm.constants";
-import type {
-  CrmFunnelData,
-  CrmOpenPipelineStage,
-  CrmStatusBreakdownData,
-  CrmStatusCountItem,
-} from "../types/crm.type";
+import { resolveStatusBreakdownColor } from "../constants/crm.constants";
+import type { CrmStatusBreakdownData, CrmStatusCountItem } from "../types/crm.type";
 
 interface CrmStatusBreakdownSectionProps {
-  data: CrmFunnelData;
+  opportunities?: CrmStatusBreakdownData["opportunities"];
   leads?: CrmStatusBreakdownData["leads"];
   customers?: CrmStatusBreakdownData["customers"];
   breakdownLoading?: boolean;
@@ -123,7 +114,7 @@ const StageDonutCard = ({
 };
 
 export const CrmStatusBreakdownSection = ({
-  data,
+  opportunities,
   leads,
   customers,
   breakdownLoading = false,
@@ -131,28 +122,17 @@ export const CrmStatusBreakdownSection = ({
   onRetryBreakdown,
 }: CrmStatusBreakdownSectionProps) => {
   const t = useTranslations("crm");
-
-  const stageLabels = {
-    DISCOVERY: t("enums.stage.DISCOVERY"),
-    EVALUATION: t("enums.stage.EVALUATION"),
-    PROPOSAL: t("enums.stage.PROPOSAL"),
-    NEGOTIATION: t("enums.stage.NEGOTIATION"),
-  } satisfies Record<CrmOpenPipelineStage, string>;
-
-  const optyItems = CRM_OPEN_STAGES.map((stage) => {
-    const row = data.stageBreakdowns.find((item) => item.stage === stage);
-    const count = row?.count ?? 0;
-    return {
-      status: stage,
-      label: stageLabels[stage],
-      count,
-      percentage: 0,
-    };
-  });
-  const optyTotal = optyItems.reduce((sum, item) => sum + item.count, 0);
-  const optyWithShare = optyItems.map((item) => ({
+  const opportunityLabels = new Map([
+    ["DISCOVERY", t("overview.statusBreakdown.opportunityStages.DISCOVERY")],
+    ["EVALUATION", t("overview.statusBreakdown.opportunityStages.EVALUATION")],
+    ["PROPOSAL", t("overview.statusBreakdown.opportunityStages.PROPOSAL")],
+    ["NEGOTIATION", t("overview.statusBreakdown.opportunityStages.NEGOTIATION")],
+    ["CLOSED_WON", t("overview.statusBreakdown.opportunityStages.CLOSED_WON")],
+    ["CLOSED_LOST", t("overview.statusBreakdown.opportunityStages.CLOSED_LOST")],
+  ]);
+  const opportunityItems = (opportunities?.items ?? []).map((item) => ({
     ...item,
-    percentage: optyTotal > 0 ? Math.round((item.count / optyTotal) * 100) : 0,
+    label: opportunityLabels.get(item.status.trim().toUpperCase()) ?? item.label,
   }));
 
   return (
@@ -174,12 +154,13 @@ export const CrmStatusBreakdownSection = ({
       <StageDonutCard
         title={t("overview.statusBreakdown.opportunities")}
         titleIcon={Layers}
-        total={optyTotal}
+        total={opportunities?.total ?? 0}
         centerLabel={t("overview.statusBreakdown.opportunitiesCenter")}
-        items={optyWithShare}
-        colorFor={(status) =>
-          CRM_PIPELINE_STAGE_COLOR[status as CrmOpenPipelineStage] ?? "var(--chart-5)"
-        }
+        items={opportunityItems}
+        colorFor={(status) => resolveStatusBreakdownColor("opportunities", status)}
+        loading={breakdownLoading}
+        error={breakdownError}
+        onRetry={onRetryBreakdown}
       />
       <StageDonutCard
         title={t("overview.statusBreakdown.customers")}

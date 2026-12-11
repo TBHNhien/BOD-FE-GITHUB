@@ -201,7 +201,6 @@ export const CrmFunnelView = () => {
                   leadCount={leadCount}
                   opportunityCount={opportunityCount}
                   wonCount={data!.wonOpportunityCount}
-                  lostCount={data!.lostOpportunityCount}
                   leadToOpportunityRate={data!.leadToOpportunityRate}
                   opportunityToWonRate={data!.opportunityToCustomerRate}
                   leadsHref={canReadLeads ? PATHS.CRM.LEADS : undefined}
@@ -255,7 +254,7 @@ export const CrmFunnelView = () => {
 
             {Boolean(data) && (
               <CrmStatusBreakdownSection
-                data={data!}
+                opportunities={breakdownQuery.data?.opportunities}
                 leads={breakdownQuery.data?.leads}
                 customers={breakdownQuery.data?.customers}
                 breakdownLoading={breakdownQuery.isLoading}

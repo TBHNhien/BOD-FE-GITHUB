@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
@@ -10,7 +9,6 @@ export interface CrmConversionFunnelProps {
   leadCount: number;
   opportunityCount: number;
   wonCount: number;
-  lostCount: number;
   /** Tỷ lệ Lead → Cơ hội do BE tính (Lead đã chuyển / tổng Lead). */
   leadToOpportunityRate: number;
   /** Tỷ lệ Cơ hội → Chốt thắng do BE tính. */
@@ -46,7 +44,6 @@ export const CrmConversionFunnel = ({
   leadCount,
   opportunityCount,
   wonCount,
-  lostCount,
   leadToOpportunityRate,
   opportunityToWonRate,
   leadsHref,
@@ -120,16 +117,9 @@ export const CrmConversionFunnel = ({
         })}
       </ol>
 
-      {lostCount > 0 && (
-        <p className="text-muted-foreground flex items-center justify-center gap-1.5 text-xs">
-          <ArrowDown className="text-destructive size-3.5" aria-hidden />
-          {t("lost", { count: formatNumber(lostCount) })}
-        </p>
-      )}
-
-      <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-4">
+      <dl className="border-border/70 grid grid-cols-3 gap-x-4 gap-y-1 border-t pt-4 text-center">
         {steps.map((step) => (
-          <div key={step.key} className="min-w-0 space-y-1">
+          <div key={step.key} className="row-span-2 grid min-w-0 grid-rows-subgrid">
             <dt className="text-muted-foreground text-xs font-medium">{step.label}</dt>
             <dd className="text-foreground text-lg font-bold tabular-nums">
               {formatRate(step.rate)}
