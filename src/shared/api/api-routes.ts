@@ -236,6 +236,8 @@ export const ApiRouters = {
   AI_CHAT: {
     ROOT: "/api/ai/chat",
     HISTORY: "/api/ai/chat/history",
+    /** multipart: `message` + 1–5 file `image` (JPEG/PNG/WebP). */
+    WITH_IMAGE: "/api/ai/chat/with-image",
   },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
@@ -522,6 +524,9 @@ export const BackendApiPaths = {
   AI_CHAT: {
     ROOT: "/api/ai/chat",
     HISTORY: "/api/ai/chat/history",
+    WITH_IMAGE: "/api/ai/chat/with-image",
+    IMAGE: (exchangeId: string | number, imageId: string | number) =>
+      `/api/ai/chat/${exchangeId}/images/${imageId}`,
   },
   ROLES: {
     ROOT: "/roles",

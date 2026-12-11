@@ -3522,11 +3522,23 @@
       "inputPlaceholder": "Nhập câu hỏi cho trợ lý AI...",
       "send": "Gửi",
       "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng.",
+      "attachImage": "Đính kèm ảnh",
+      "removeImage": "Bỏ ảnh {name}",
+      "imageHint": "Ảnh gửi kèm cần có câu hỏi. Tối đa {max} ảnh JPEG, PNG, WebP, mỗi ảnh ≤ {mb} MB.",
+      "imageAlt": "Ảnh đính kèm {index}",
+      "imageLoadFailed": "Không tải được ảnh.",
+      "imageErrors": {
+        "badType": "Chỉ nhận ảnh JPEG, PNG hoặc WebP: {names}",
+        "tooLarge": "Ảnh vượt quá {max} MB: {names}",
+        "tooMany": "Mỗi câu hỏi chỉ đính kèm tối đa {max} ảnh."
+      },
       "errors": {
         "rateLimited": "Dịch vụ AI đang giới hạn lượt gọi. Vui lòng thử lại sau ít phút.",
         "failed": "Dịch vụ AI gặp lỗi. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
         "unavailable": "Dịch vụ AI tạm chưa sẵn sàng. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
-        "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của bạn vẫn còn trong ô nhập để gửi lại."
+        "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
+        "imageTooLarge": "Ảnh vượt giới hạn dung lượng hoặc độ phân giải. Hãy bỏ bớt hoặc chọn ảnh nhỏ hơn rồi gửi lại.",
+        "imageUnsupported": "Có ảnh bị hỏng hoặc định dạng không được hỗ trợ. Hãy kiểm tra các ảnh đã chọn rồi gửi lại."
       }
     }
   },
@@ -3780,7 +3792,7 @@
         "key": "m5Docs",
         "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
         "items": [
-          "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Người dùng & phân quyền → Phân quyền → mở vai trò → Gắn Quyền → phân hệ BOD Sales → BOD Sales – Tương tác AI → tick Chat). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra.",
+          "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Người dùng & phân quyền → Phân quyền → mở vai trò → Gắn Quyền → phân hệ BOD Sales → BOD Sales – Tương tác AI → tick Chat). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra. Bấm biểu tượng kẹp giấy để đính kèm tối đa 5 ảnh (JPEG, PNG, WebP, mỗi ảnh ≤ 5 MB) cùng câu hỏi; ảnh được lưu trong lịch sử và chỉ tài khoản đã gửi mới xem được.",
           "Mỗi tài khoản có một luồng trò chuyện riêng, được lưu lại; tải lại trang vẫn thấy lịch sử. Cuộn lên đầu khung hoặc bấm Xem thêm để xem các lượt cũ hơn.",
           "Câu hỏi tối đa 8.000 ký tự. Khi dịch vụ AI lỗi, quá tải hoặc trả lời quá lâu, câu hỏi vẫn được giữ trong ô nhập để bấm Gửi lại."
         ]

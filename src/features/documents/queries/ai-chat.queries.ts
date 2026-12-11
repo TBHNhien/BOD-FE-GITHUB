@@ -1,6 +1,6 @@
-import { infiniteQueryOptions, type InfiniteData } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions, type InfiniteData } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
-import { getAiChatHistory } from "../services/ai-chat.service";
+import { getAiChatHistory, getAiChatImage } from "../services/ai-chat.service";
 import type { AiChatExchange, AiChatHistory } from "../types/ai-chat.type";
 
 const HISTORY_PAGE_SIZE = 20;
@@ -9,9 +9,17 @@ export const aiChatKeys = {
   all: ["ai-chat"] as const,
   // Keyed by user: history is per account, so another login never sees this cache.
   history: (userId: string) => [...aiChatKeys.all, "history", userId] as const,
+  image: (url: string) => [...aiChatKeys.all, "image", url] as const,
 };
 
 export const aiChatQueries = {
+  // A saved image never changes, and the url is unique per exchange, so it is cached for the session.
+  image: (url: string) =>
+    queryOptions({
+      queryKey: aiChatKeys.image(url),
+      queryFn: ({ signal }) => getAiChatImage(url, { signal }),
+      staleTime: Infinity,
+    }),
   history: (userId: string) =>
     infiniteQueryOptions({
       queryKey: aiChatKeys.history(userId),
