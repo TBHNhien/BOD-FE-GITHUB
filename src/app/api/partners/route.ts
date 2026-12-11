@@ -28,6 +28,7 @@ const FORWARDED_PARAMS = [
   "q",
   "partnerType",
   "status",
+  "excludeDraft",
   "productId",
   "projectId",
   "sortBy",
