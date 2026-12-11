@@ -40,6 +40,11 @@ export interface HrShare<TCode extends string> {
   headcount: number;
 }
 
+export interface HrOrgUnitHeadcount {
+  orgUnitId: number;
+  headcount: number;
+}
+
 export interface HrMonthlyPoint {
   label: string;
   headcount: number;
@@ -87,5 +92,9 @@ export interface HrDashboardData {
   tenures: HrShare<HrTenureCode>[];
   /** Rỗng khi kỳ đang xem chưa nhập cấp bậc. */
   levels: HrShare<HrLevelCode>[];
+  /** Nhân sự hiện hữu nhập tay (`existingHeadcount`) của tháng mới nhất trong kỳ; `null` = chưa nhập → FE lấy Quân số − Tuyển mới. */
+  existingHeadcount: number | null;
+  /** Quân số từng đơn vị Org Chart nhập tay (`dept:{orgUnitId}`) của tháng mới nhất trong kỳ; rỗng = chưa nhập → FE lấy theo Sơ đồ tổ chức. */
+  departmentHeadcounts: HrOrgUnitHeadcount[];
   costBreakdown: HrCostRatioItem[];
 }

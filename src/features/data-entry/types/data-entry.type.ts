@@ -221,6 +221,10 @@ export type HrWorkforceKey =
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;
   headcount: number | null;
+  /** Nhân sự hiện hữu (tồn cuối tháng, mã `existingHeadcount`). */
+  existingHeadcount: number | null;
+  /** Quân số từng đơn vị trên Sơ đồ tổ chức: khoá = `orgUnitId` (BE lưu thành mã `dept:{orgUnitId}`). */
+  departments: Record<string, number | null>;
 }
 
 export interface PersonnelCostData {

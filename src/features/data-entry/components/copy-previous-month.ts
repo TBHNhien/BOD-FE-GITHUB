@@ -42,12 +42,11 @@ export const applyPreviousMonthValues = <TValues extends FieldValues>({
     return;
   }
 
-  const currentValues = form.getValues();
   const emptyTargets: [Path<TValues>, string][] = [];
   const conflicts: [Path<TValues>, string][] = [];
 
   for (const [key, prevVal] of entries) {
-    const curVal = String(currentValues[key] ?? "").trim();
+    const curVal = String(form.getValues(key) ?? "").trim();
     if (curVal === "") {
       emptyTargets.push([key, prevVal!]);
     } else if (curVal !== prevVal) {

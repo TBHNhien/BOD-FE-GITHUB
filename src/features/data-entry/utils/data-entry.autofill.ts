@@ -3,6 +3,7 @@ import {
   SAAS_CATEGORY_NONE,
   SAAS_PARTNER_NONE,
   SAAS_PRODUCT_NONE,
+  toHrDepartmentField,
   type AccountingFormValues,
   type FinanceFormValues,
   type HrFormValues,
@@ -63,12 +64,18 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
   };
 };
 
-export const buildHrAutofill = (): HrFormValues => {
+export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValues => {
   const levelExecutive = randomInt(4, 6);
   const levelManager = randomInt(12, 18);
   const levelStaff = randomInt(70, 80);
+  const headcount = levelExecutive + levelManager + levelStaff;
+  const hires = randomInt(1, 4);
   return {
-    hires: String(randomInt(1, 4)),
+    hires: String(hires),
+    existingHeadcount: String(headcount - hires),
+    departments: Object.fromEntries(
+      orgUnitIds.map((id) => [toHrDepartmentField(id), String(randomInt(3, 30))]),
+    ),
     leavers: String(randomInt(0, 3)),
     tenure6To12Months: String(randomInt(8, 14)),
     tenureOver1Year: String(randomInt(60, 75)),
@@ -76,7 +83,7 @@ export const buildHrAutofill = (): HrFormValues => {
     levelManager: String(levelManager),
     levelStaff: String(levelStaff),
     // Khớp tổng cấp bậc để không bật cảnh báo lệch quân số.
-    headcount: String(levelExecutive + levelManager + levelStaff),
+    headcount: String(headcount),
     baseSalary: String(randomInt(12, 16) * 100_000_000),
     bonusAllowance: String(randomInt(2, 4) * 100_000_000),
     insuranceWelfare: String(randomInt(2, 3) * 100_000_000),

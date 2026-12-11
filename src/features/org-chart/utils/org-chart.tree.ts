@@ -32,3 +32,11 @@ export const resolveOrgNodeLabel = (
   if (locale.startsWith("en") && node.nameEn) return node.nameEn;
   return node.name;
 };
+
+/** Các phòng dưới từng lãnh đạo của Ban điều hành (lãnh đạo không có phòng con thì tự là một phòng). */
+export const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
+  const bod = roots.find((node) => node.level === 0) ?? roots[0];
+  return (bod?.children ?? []).flatMap((exec) =>
+    exec.children.length > 0 ? exec.children : [exec],
+  );
+};

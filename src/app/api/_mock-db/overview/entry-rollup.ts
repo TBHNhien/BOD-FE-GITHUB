@@ -1202,7 +1202,7 @@ export const buildExecutiveFromEntry = (
   };
 };
 
-type HrBase = Omit<HrDashboardData, "personnelCost">;
+type HrBase = Omit<HrDashboardData, "personnelCost" | "existingHeadcount" | "departmentHeadcounts">;
 
 const HR_LEVEL_KEYS = [
   ["levelExecutive", "executive"],
@@ -1227,9 +1227,16 @@ const overlayHrWorkforce = (
   const metricsOf = (month: string) => state.hrByMonth[month]?.metrics;
   const flow = (months: readonly string[], key: "hires" | "leavers") =>
     sumFlow(months.map((m) => metricsOf(m)?.workforce[key] ?? null)).total;
-  const stockHeadcount = (months: readonly string[]) =>
-    pickStock(months, state.hrByMonth, (rec) => rec.metrics.headcount !== null).record?.metrics
-      .headcount ?? null;
+  // Chưa nhập Quân số nhưng có Nhân sự hiện hữu → Quân số = Hiện hữu + Tuyển mới của tháng đó (DASHBO-142).
+  const stockHeadcount = (months: readonly string[]) => {
+    const metrics = pickStock(
+      months,
+      state.hrByMonth,
+      (rec) => rec.metrics.headcount !== null || rec.metrics.existingHeadcount !== null,
+    ).record?.metrics;
+    if (!metrics) return null;
+    return metrics.headcount ?? (metrics.existingHeadcount ?? 0) + (metrics.workforce.hires ?? 0);
+  };
 
   const hiresCur = flow(cur, "hires");
   const leaversCur = flow(cur, "leavers");
@@ -1327,11 +1334,25 @@ export const buildHrFromEntry = (
     HR_LEVEL_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
   ).record?.metrics.workforce;
 
+  // Nhân sự hiện hữu và quân số phòng ban cũng là số tồn: lấy tháng mới nhất trong kỳ có nhập.
+  const existingHeadcount =
+    pickStock(resolved.months, state.hrByMonth, (rec) => rec.metrics.existingHeadcount !== null)
+      .record?.metrics.existingHeadcount ?? null;
+  const departmentsNow =
+    pickStock(resolved.months, state.hrByMonth, (rec) =>
+      Object.values(rec.metrics.departments).some((value) => value !== null),
+    ).record?.metrics.departments ?? {};
+  const departmentHeadcounts = Object.entries(departmentsNow).flatMap(([orgUnitId, headcount]) =>
+    headcount === null ? [] : [{ orgUnitId: Number(orgUnitId), headcount }],
+  );
+
   return {
     ...base,
     levels: levelNow
       ? HR_LEVEL_KEYS.map(([key, code]) => ({ code, headcount: levelNow[key] ?? 0 }))
       : [],
+    existingHeadcount,
+    departmentHeadcounts,
     personnelCost,
   };
 };

@@ -3349,11 +3349,13 @@
       "flowCard": "Headcount & Movement This Month",
       "tenureCard": "Tenure (Month End)",
       "levelCard": "Levels (Month End)",
+      "departmentCard": "Headcount By Department (Month End)",
       "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
         "headcount": "Reference headcount",
+        "existingHeadcount": "Existing headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
         "tenure6To12Months": "Tenure > 6 months (6 – under 12 months)",
@@ -3593,8 +3595,8 @@
           "rows": [
             [
               "Workforce (donut centre = Headcount; ring split into Existing / New hires; Leavers shown separately below the ring)",
-              "System Settings → Data entry → HR → Reference headcount, Hires, Leavers",
-              "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0"
+              "System Settings → Data entry → HR → Reference headcount, Existing headcount, Hires, Leavers",
+              "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0. The Existing slice uses the Existing headcount field; months without it use Headcount − New hires"
             ],
             [
               "Average personnel cost (Workforce footer)",
@@ -3603,8 +3605,8 @@
             ],
             [
               "Departments",
-              "System Settings → Organization & Org Chart → Org chart → Quick edit headcount",
-              "Falls back to HRM departments"
+              "System Settings → Data entry → HR → Headcount By Department (Month End); or Organization & Org Chart → Org chart → Quick edit headcount",
+              "Uses the latest month in the period with department headcounts entered; otherwise the Org chart headcount, then HRM departments. The latest month entered also updates the Org chart automatically"
             ],
             [
               "Levels",
@@ -3886,6 +3888,10 @@
             ],
             ["Organization & Org Chart → Headcount", "1 → HR → Departments, Org Chart"],
             [
+              "Data entry → HR → Existing headcount, Headcount By Department",
+              "1 → HR → Workforce, Departments, Org Chart"
+            ],
+            [
               "Lead → Status / Need type",
               "6 → Overview → Lead Structure (and auto-creates a Draft customer when no existing customer is chosen)"
             ],
@@ -3946,6 +3952,7 @@
           "columns": ["Field", "Value"],
           "rows": [
             ["Reference headcount", "46"],
+            ["Existing headcount", "43"],
             ["Hires / Leavers in the month", "3 / 1"],
             ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
             ["Executive board · Manager · Staff", "3 · 7 · 36"],

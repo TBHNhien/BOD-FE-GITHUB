@@ -4,7 +4,12 @@ import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { Award, CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { orgChartQueries, resolveOrgNodeLabel, type OrgChartNode } from "@/features/org-chart";
+import {
+  flattenOrgNodes,
+  orgChartQueries,
+  orgDepartmentNodes,
+  resolveOrgNodeLabel,
+} from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
@@ -79,14 +84,6 @@ const buildDivisionRows = (
   ].filter((r) => r.headcount > 0);
 };
 
-/** Các phòng dưới từng lãnh đạo của Ban điều hành (lãnh đạo không có phòng con thì tự là một phòng). */
-const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
-  const bod = roots.find((node) => node.level === 0) ?? roots[0];
-  return (bod?.children ?? []).flatMap((exec) =>
-    exec.children.length > 0 ? exec.children : [exec],
-  );
-};
-
 /**
  * 1.2 Nhân sự — 3 Section tiêu chuẩn theo biên bản họp BOD 03/12/2026:
  * (cập nhật họp BOD 04/12/2026: lọc Tháng/Năm mặc định tháng hiện tại)
@@ -130,7 +127,8 @@ export const HrView = () => {
     {
       code: "existing",
       label: t("headcountFlow.existing"),
-      headcount: Math.max(0, rawHeadcount - hiresNow),
+      // Có nhập Nhân sự hiện hữu thì dùng đúng số đó; tháng cũ chưa nhập thì lấy Quân số − Tuyển mới.
+      headcount: data?.existingHeadcount ?? Math.max(0, rawHeadcount - hiresNow),
     },
     { code: "hires", label: t("headcountFlow.hires"), headcount: hiresNow },
   ];
@@ -159,7 +157,19 @@ export const HrView = () => {
   // Section 3: Org Chart thật; chưa có đơn vị nào thì thẻ hiện "chưa có dữ liệu".
   const orgRoots = orgTreeQuery.data ?? [];
 
-  // Cơ cấu theo phòng ban = các phòng trên Org Chart; không có thì theo phòng ban HRM.
+  // Cơ cấu theo phòng ban: ưu tiên quân số nhập theo tháng (`dept:{id}`, tháng mới nhất trong kỳ);
+  // kỳ chưa nhập thì lấy các phòng trên Org Chart; không có nữa thì theo phòng ban HRM.
+  const orgNodeById = new Map(flattenOrgNodes(orgRoots).map((node) => [node.id, node]));
+  const enteredDepartmentRows: HrDonutRow[] = (data?.departmentHeadcounts ?? [])
+    .map((item) => {
+      const node = orgNodeById.get(item.orgUnitId);
+      return {
+        code: String(item.orgUnitId),
+        label: node ? resolveOrgNodeLabel(node, locale) : `#${item.orgUnitId}`,
+        headcount: item.headcount,
+      };
+    })
+    .filter((row) => row.headcount > 0);
   const orgDepartmentRows: HrDonutRow[] = orgDepartmentNodes(orgRoots)
     .map((node) => ({
       code: String(node.id),
@@ -167,7 +177,9 @@ export const HrView = () => {
       headcount: node.subtreeHeadcount,
     }))
     .filter((row) => row.headcount > 0);
-  const structureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;
+  const fallbackStructureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;
+  const structureRows =
+    enteredDepartmentRows.length > 0 ? enteredDepartmentRows : fallbackStructureRows;
 
   return (
     <Page
@@ -205,6 +217,7 @@ export const HrView = () => {
                 ariaLabel={t("headcountFlow.aria")}
                 rows={flowRows}
                 palette={FLOW_COLORS}
+                centerValue={rawHeadcount > 0 ? rawHeadcount : undefined}
                 footer={
                   <>
                     <p className="text-muted-foreground mb-2 flex items-center justify-center gap-1.5">

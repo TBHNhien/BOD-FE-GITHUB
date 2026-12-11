@@ -24,6 +24,8 @@ interface RouteContext {
   params: Promise<{ month: string }>;
 }
 
+const ORG_UNIT_ID = /^[1-9]\d*$/;
+
 const buildResponse = (stored: StoredHrMonth, prev: StoredHrMonth | undefined): HrMonthRecord => ({
   ...stored,
   previousMonth: prev
@@ -59,6 +61,19 @@ export async function PUT(request: NextRequest, context: RouteContext) {
 
   const metrics = {
     headcount: normalizeNullableNonNegative(m?.headcount, "headcount", errors),
+    existingHeadcount: normalizeNullableNonNegative(
+      m?.existingHeadcount,
+      "existingHeadcount",
+      errors,
+    ),
+    departments: Object.fromEntries(
+      Object.entries(m?.departments ?? {})
+        .filter(([orgUnitId]) => ORG_UNIT_ID.test(orgUnitId))
+        .map(([orgUnitId, value]) => [
+          orgUnitId,
+          normalizeNullableNonNegative(value, `departments.u${orgUnitId}`, errors),
+        ]),
+    ),
     workforce: Object.fromEntries(
       HR_WORKFORCE_KEYS.map((key) => [
         key,

@@ -1,6 +1,6 @@
 export { OrgChartView } from "./views/OrgChartView";
 export { orgChartKeys, orgChartQueries, refreshOrgChart } from "./queries/org-chart.queries";
-export { resolveOrgNodeLabel } from "./utils/org-chart.tree";
+export { flattenOrgNodes, orgDepartmentNodes, resolveOrgNodeLabel } from "./utils/org-chart.tree";
 export type {
   CreateOrgUnitPayload,
   CreateOrgUnitResult,

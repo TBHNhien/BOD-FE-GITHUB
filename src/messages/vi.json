@@ -3349,11 +3349,13 @@
       "flowCard": "Quân Số & Biến Động Trong Tháng",
       "tenureCard": "Thâm Niên (Cuối Tháng)",
       "levelCard": "Cấp Bậc (Cuối Tháng)",
+      "departmentCard": "Quân Số Theo Phòng Ban (Cuối Tháng)",
       "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
         "headcount": "Quân số tham chiếu (người)",
+        "existingHeadcount": "Nhân sự hiện hữu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
         "tenure6To12Months": "Thâm niên > 6 tháng (6 – dưới 12 tháng)",
@@ -3593,8 +3595,8 @@
           "rows": [
             [
               "Nhân Sự (tâm vòng = Quân số; vòng chia Hiện hữu / Tuyển mới; Nghỉ việc ghi riêng dưới vòng)",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
-              "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0"
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Nhân sự hiện hữu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
+              "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0. Phần Hiện hữu lấy đúng ô Nhân sự hiện hữu; tháng chưa nhập ô này thì lấy Quân số − Tuyển mới"
             ],
             [
               "Chi phí nhân sự bình quân (chân thẻ Nhân Sự)",
@@ -3603,8 +3605,8 @@
             ],
             [
               "Phòng Ban",
-              "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Sơ đồ tổ chức → Sửa nhanh nhân sự (Số nhân sự)",
-              "Org chưa có số thì lấy phòng ban từ HRM"
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân Số Theo Phòng Ban (Cuối Tháng); hoặc Tổ chức & Org Chart → Sơ đồ tổ chức → Sửa nhanh nhân sự (Số nhân sự)",
+              "Lấy tháng mới nhất trong kỳ có nhập quân số phòng ban; kỳ chưa nhập thì lấy Số nhân sự trên Sơ đồ tổ chức, Org chưa có số thì lấy phòng ban từ HRM. Số nhập của tháng mới nhất tự cập nhật sang Sơ đồ tổ chức"
             ],
             [
               "Cấp Độ",
@@ -3884,6 +3886,10 @@
             ],
             ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Phòng Ban, Sơ Đồ Tổ Chức"],
             [
+              "Nhập số liệu → Nhân sự → Nhân sự hiện hữu, Quân Số Theo Phòng Ban",
+              "1 → Nhân Sự → Nhân Sự, Phòng Ban, Sơ Đồ Tổ Chức"
+            ],
+            [
               "Lead → Trạng thái / Loại nhu cầu",
               "6 → Tổng Quan → Cơ Cấu Lead (và tự sinh Khách hàng Nháp DRAFT nếu chưa chọn KH cũ)"
             ],
@@ -3944,6 +3950,7 @@
           "columns": ["Ô nhập", "Giá trị"],
           "rows": [
             ["Quân số tham chiếu (người)", "46"],
+            ["Nhân sự hiện hữu (người)", "43"],
             ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
             ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
             ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
