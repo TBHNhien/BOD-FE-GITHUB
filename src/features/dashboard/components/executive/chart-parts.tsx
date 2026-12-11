@@ -8,7 +8,7 @@ interface LineLegendProps {
 
 /** Chú giải đường/cột dưới biểu đồ ComboChart. */
 export const SeriesLegend = ({ items }: LineLegendProps) => (
-  <ul className="text-muted-foreground flex flex-nowrap items-center gap-x-4 overflow-x-auto text-xs font-medium whitespace-nowrap">
+  <ul className="text-muted-foreground flex flex-nowrap items-center gap-x-4 overflow-x-auto text-[11px] font-medium whitespace-nowrap">
     {items.map((item) => (
       <li key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
         <span

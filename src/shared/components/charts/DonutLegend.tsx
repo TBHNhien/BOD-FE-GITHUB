@@ -28,7 +28,7 @@ interface DonutLegendProps {
 export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps) => (
   <ul
     className={cn(
-      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-3 gap-y-2 text-xs",
+      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-3 gap-y-2 text-[11px]",
       className,
     )}
   >

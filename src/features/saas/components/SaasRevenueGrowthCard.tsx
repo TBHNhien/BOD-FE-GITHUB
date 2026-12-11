@@ -229,7 +229,7 @@ export const SaasRevenueGrowthCard = ({
       </svg>
 
       <div className="mt-2.5 overflow-x-auto">
-        <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-5 text-xs font-medium whitespace-nowrap">
+        <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-5 text-[11px] font-medium whitespace-nowrap">
           <li className="inline-flex shrink-0 items-center gap-1.5">
             <span
               className="size-2.5 rounded-xs"

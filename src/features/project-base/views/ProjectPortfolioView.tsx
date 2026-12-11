@@ -635,7 +635,7 @@ export const ProjectPortfolioView = () => {
                   />
                 )}
                 <div className="mt-2 overflow-x-auto">
-                  <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
+                  <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-[11px] whitespace-nowrap">
                     {(
                       [
                         ["revenue", PNL_SEMANTIC_COLORS.revenue],

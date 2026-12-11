@@ -191,7 +191,7 @@ export const GeneralRevenueChartCard = ({
           </svg>
 
           <div className="mt-3 overflow-x-auto">
-            <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-4 text-xs font-medium whitespace-nowrap">
+            <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-4 text-[11px] font-medium whitespace-nowrap">
               {legend.map((item) => (
                 <li key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
                   {item.line ? (
