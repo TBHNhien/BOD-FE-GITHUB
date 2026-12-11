@@ -107,7 +107,7 @@ export interface CrmLeadListParams {
   partnerId?: number;
   page?: number;
   pageSize?: number;
-  sortBy?: "companyName" | "code" | "priority" | "createdAt" | "updatedAt";
+  sortBy?: "companyName" | "code" | "priority" | "createdAt" | "updatedAt" | "expectedValue";
   sortDir?: "asc" | "desc";
 }
 
