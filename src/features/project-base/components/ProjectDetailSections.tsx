@@ -558,7 +558,7 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
                       },
                     ]}
                   />
-                  <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
+                  <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-[11px] whitespace-nowrap">
                     {(
                       [
                         ["revenueLegend", CHART_PALETTE[0]],

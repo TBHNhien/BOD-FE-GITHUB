@@ -169,7 +169,7 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
         </text>
       </svg>
 
-      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-between gap-x-1.5 overflow-x-auto text-xs font-medium whitespace-nowrap xl:gap-x-3">
+      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-between gap-x-1.5 overflow-x-auto text-[11px] font-medium whitespace-nowrap xl:gap-x-3">
         {legend.map((item) => (
           <li key={item.label} className="inline-flex shrink-0 items-center gap-1 xl:gap-1.5">
             {item.line ? (

@@ -594,7 +594,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
             },
           ]}
         />
-        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
+        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-[11px] whitespace-nowrap">
           {(
             [
               [t("detail.pnl.revenue"), CHART_PALETTE[0]],
@@ -679,7 +679,7 @@ export const SaasCashflowSection = ({ overview }: { overview: SaasProductOvervie
           ]}
         />
 
-        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-xs whitespace-nowrap">
+        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-[11px] whitespace-nowrap">
           <span className="inline-flex shrink-0 items-center gap-1.5">
             <span className="size-2.5 rounded-xs" style={{ backgroundColor: CHART_PALETTE[0] }} />
             {t("detail.cashflow.actualIn")}
