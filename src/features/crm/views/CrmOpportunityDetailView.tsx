@@ -152,8 +152,13 @@ export const CrmOpportunityDetailView = ({
         const res = await crmService.deleteOpportunity(opty.id);
         if (res.result) {
           toast.success(t("opportunities.deleteSuccess"));
-          void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
-          void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() }),
+          ]);
           if (canReadList) router.push(listHref);
         } else {
           toast.error(res.message || tCommon("errorDescription"));
@@ -169,36 +174,38 @@ export const CrmOpportunityDetailView = ({
       titleIcon={BriefcaseBusiness}
       breadcrumb={breadcrumb}
       actions={
-        !isClosed ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {canManage && (
-              <Can policy="CrmOpportunity.Delete">
-                <AppButton variant="outline" onClick={handleDelete}>
-                  <Trash2 className="size-4" aria-hidden />
-                  {tCommon("delete")}
-                </AppButton>
-              </Can>
-            )}
-            {canManage && (
-              <Can policy="CrmOpportunity.Update">
-                <AppButton variant="outline" onClick={() => setEditOpen(true)}>
-                  <Pencil className="size-4" aria-hidden />
-                  {tCommon("edit")}
-                </AppButton>
-              </Can>
-            )}
-            <Can policy="CrmOpportunity.Close">
-              <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
-                <XCircle className="size-4" aria-hidden />
-                {t("opportunities.closeLostButton")}
-              </AppButton>
-              <AppButton variant="default" onClick={() => setCloseMode("won")}>
-                <CheckCircle2 className="size-4" aria-hidden />
-                {t("opportunities.closeWonButton")}
+        <div className="flex flex-wrap items-center gap-2">
+          {canManage && (
+            <Can policy="CrmOpportunity.Delete">
+              <AppButton variant="outline" onClick={handleDelete}>
+                <Trash2 className="size-4" aria-hidden />
+                {tCommon("delete")}
               </AppButton>
             </Can>
-          </div>
-        ) : undefined
+          )}
+          {!isClosed && (
+            <>
+              {canManage && (
+                <Can policy="CrmOpportunity.Update">
+                  <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                    <Pencil className="size-4" aria-hidden />
+                    {tCommon("edit")}
+                  </AppButton>
+                </Can>
+              )}
+              <Can policy="CrmOpportunity.Close">
+                <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
+                  <XCircle className="size-4" aria-hidden />
+                  {t("opportunities.closeLostButton")}
+                </AppButton>
+                <AppButton variant="default" onClick={() => setCloseMode("won")}>
+                  <CheckCircle2 className="size-4" aria-hidden />
+                  {t("opportunities.closeWonButton")}
+                </AppButton>
+              </Can>
+            </>
+          )}
+        </div>
       }
     >
       <div className="space-y-6">

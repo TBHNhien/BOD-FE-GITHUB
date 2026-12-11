@@ -3,7 +3,7 @@
 import { useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GripVertical, Plus, User } from "lucide-react";
+import { GripVertical, Plus, Trash2, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -23,6 +23,7 @@ import {
   TruncatedText,
   ViewModeToggle,
   toast,
+  useConfirm,
   type ListViewMode,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
@@ -75,8 +76,32 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
+  const { confirmDestructive } = useConfirm();
   const canUpdateStage = can("CrmOpportunity.Update");
   const detailHref = (id: string | number) => PATHS.CRM.OPPORTUNITY_DETAIL(id);
+
+  const handleDelete = (item: CrmOpportunityListItem) => {
+    confirmDestructive({
+      title: t("opportunities.deleteTitle"),
+      description: t("opportunities.deleteDescription", { name: item.name }),
+      confirmText: tCommon("delete"),
+      onConfirm: async () => {
+        const res = await crmService.deleteOpportunity(item.id);
+        if (res.result) {
+          toast.success(t("opportunities.deleteSuccess"));
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() }),
+          ]);
+        } else {
+          toast.error(res.message || tCommon("errorDescription"));
+        }
+      },
+    });
+  };
 
   const [params, setParams] = useQueryStates(PIPELINE_PARSERS, {
     history: "replace",
@@ -401,12 +426,28 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                                   lines={2}
                                   className="text-foreground text-sm leading-snug font-semibold"
                                 />
-                                {canUpdateStage && (
-                                  <GripVertical
-                                    className="text-muted-foreground size-4 shrink-0"
-                                    aria-hidden
-                                  />
-                                )}
+                                <div className="flex shrink-0 items-center gap-1">
+                                  <Can policy="CrmOpportunity.Delete">
+                                    <button
+                                      type="button"
+                                      aria-label={tCommon("delete")}
+                                      title={tCommon("delete")}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleDelete(item);
+                                      }}
+                                      className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2"
+                                    >
+                                      <Trash2 className="size-3.5" aria-hidden />
+                                    </button>
+                                  </Can>
+                                  {canUpdateStage && (
+                                    <GripVertical
+                                      className="text-muted-foreground size-4 shrink-0"
+                                      aria-hidden
+                                    />
+                                  )}
+                                </div>
                               </div>
 
                               <p className="text-muted-foreground text-xs font-medium tabular-nums">
@@ -428,8 +469,9 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                                     return needLabel ? (
                                       <StatusBadge
                                         tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
+                                        className="max-w-full min-w-0"
                                       >
-                                        {needLabel}
+                                        <TruncatedText text={needLabel} lines={1} />
                                       </StatusBadge>
                                     ) : null;
                                   })()}
@@ -474,70 +516,94 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                 aria-label={t("opportunities.title")}
                 className="grid grid-cols-1 gap-4 lg:grid-cols-2"
               >
-                {listItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => router.push(detailHref(item.id))}
-                    className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 space-y-0.5">
-                        <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
-                        <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                          {item.name}
-                        </h3>
-                        <p className="text-muted-foreground text-xs">
-                          {item.partnerName || item.leadCompanyName || "—"}
-                        </p>
+                {listItems.map((item) => {
+                  const need = normalizeLeadNeedType(item.needDescription);
+                  const needLabel =
+                    item.needDescriptionLabel || (need ? t(`enums.leadNeed.${need}`) : null);
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 w-full space-y-3 overflow-hidden rounded-2xl border p-5 shadow-2xs transition-colors"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={() => router.push(detailHref(item.id))}
+                          className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
+                        >
+                          <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
+                          <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
+                            {item.name}
+                          </h3>
+                          <p className="text-muted-foreground text-xs">
+                            {item.partnerName || item.leadCompanyName || "—"}
+                          </p>
+                        </button>
+                        <div className="flex shrink-0 flex-col items-end gap-2">
+                          <StatusBadge tone={CRM_STAGE_TONE[item.stage]}>
+                            {item.stageLabel || t(`enums.stage.${item.stage}`)}
+                          </StatusBadge>
+                          <Can policy="CrmOpportunity.Delete">
+                            <AppButton
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleDelete(item)}
+                            >
+                              <Trash2 className="size-3.5" aria-hidden />
+                              {tCommon("delete")}
+                            </AppButton>
+                          </Can>
+                        </div>
                       </div>
-                      <div className="flex shrink-0 flex-col items-end gap-1.5">
-                        <StatusBadge tone={CRM_STAGE_TONE[item.stage]}>
-                          {item.stageLabel || t(`enums.stage.${item.stage}`)}
-                        </StatusBadge>
-                        {(() => {
-                          const need = normalizeLeadNeedType(item.needDescription);
-                          const needLabel =
-                            item.needDescriptionLabel ||
-                            (need ? t(`enums.leadNeed.${need}`) : null);
-                          return needLabel ? (
-                            <StatusBadge tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}>
-                              {needLabel}
-                            </StatusBadge>
-                          ) : null;
-                        })()}
+
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}>
                           {t(`enums.opportunityType.${item.opportunityType}`)}
                         </StatusBadge>
+                        {needLabel && (
+                          <StatusBadge
+                            tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
+                            className="max-w-full min-w-0"
+                          >
+                            <TruncatedText text={needLabel} lines={1} />
+                          </StatusBadge>
+                        )}
                       </div>
-                    </div>
 
-                    <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3 text-xs">
-                      <div className="space-y-0.5">
-                        <dt className="text-muted-foreground">
-                          {t("opportunities.fields.expectedValue")}
-                        </dt>
-                        <dd className="text-foreground text-sm font-extrabold tabular-nums">
-                          {formatVndCurrency(item.expectedValue)}
-                        </dd>
-                      </div>
-                      <div className="space-y-0.5">
-                        <dt className="text-muted-foreground">
-                          {t("opportunities.fields.probability")}
-                        </dt>
-                        <dd className="text-foreground text-sm font-semibold tabular-nums">
-                          {item.probability}%
-                        </dd>
-                      </div>
-                      <div className="min-w-0 space-y-0.5">
-                        <dt className="text-muted-foreground">{t("leads.fields.owner")}</dt>
-                        <dd className="text-foreground font-semibold">
-                          <TruncatedText text={item.ownerName || "—"} lines={1} />
-                        </dd>
-                      </div>
-                    </dl>
-                  </button>
-                ))}
+                      <button
+                        type="button"
+                        onClick={() => router.push(detailHref(item.id))}
+                        className="focus-visible:ring-ring w-full cursor-pointer text-left outline-none focus-visible:ring-2"
+                      >
+                        <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3 text-xs">
+                          <div className="space-y-0.5">
+                            <dt className="text-muted-foreground">
+                              {t("opportunities.fields.expectedValue")}
+                            </dt>
+                            <dd className="text-foreground text-sm font-extrabold tabular-nums">
+                              {formatVndCurrency(item.expectedValue)}
+                            </dd>
+                          </div>
+                          <div className="space-y-0.5">
+                            <dt className="text-muted-foreground">
+                              {t("opportunities.fields.probability")}
+                            </dt>
+                            <dd className="text-foreground text-sm font-semibold tabular-nums">
+                              {item.probability}%
+                            </dd>
+                          </div>
+                          <div className="min-w-0 space-y-0.5">
+                            <dt className="text-muted-foreground">{t("leads.fields.owner")}</dt>
+                            <dd className="text-foreground font-semibold">
+                              <TruncatedText text={item.ownerName || "—"} lines={1} />
+                            </dd>
+                          </div>
+                        </dl>
+                      </button>
+                    </div>
+                  );
+                })}
               </section>
 
               <DataPagination
