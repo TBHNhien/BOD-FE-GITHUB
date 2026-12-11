@@ -14,6 +14,9 @@ export type SettingsTabLabelKey =
   | "dataEntry"
   | "digitalTransformProjects"
   | "accountingDocuments"
+  | "crmLeads"
+  | "crmOpportunities"
+  | "crmCustomers"
   | "audits"
   | "userGuide";
 
@@ -22,6 +25,7 @@ export type SettingsGroupLabelKey =
   | "settingsWorkflow"
   | "settingsAccess"
   | "settingsCatalog"
+  | "settingsCrm"
   | "dataEntry"
   | "settingsAudit"
   | "userGuide";
@@ -39,9 +43,8 @@ export interface SettingsGroup {
 }
 
 /**
- * Phân hệ 7 — Cấu hình hệ thống, chia menu con theo ảnh sếp (7.2 / 7.3 / 7.6).
+ * Phân hệ 7 — Cấu Hình Hệ Thống (nhập liệu & CRUD danh mục, tách khỏi báo cáo BOD phân hệ 1–6).
  * Mỗi nhóm = 1 menu con trên sidebar; các màn trong nhóm hiện thành tab ở đầu trang.
- * Chưa có màn: 7.1 Tổ chức & Org Chart, 7.4 Workflow & Phê duyệt, 7.5 Tích hợp & Quản trị dữ liệu.
  */
 export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   {
@@ -66,6 +69,20 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         labelKey: "companyExpenses",
         policy: "CompanyExpense.ReadAll",
       },
+    ],
+  },
+  {
+    // Toàn bộ màn CRUD của Phân hệ 6 (Lead → Opty → Customer) gom về Cấu Hình Hệ Thống.
+    key: "crm",
+    labelKey: "settingsCrm",
+    tabs: [
+      { href: PATHS.CRM.LEADS, labelKey: "crmLeads", policy: "CrmLead.ReadAll" },
+      {
+        href: PATHS.CRM.OPPORTUNITIES,
+        labelKey: "crmOpportunities",
+        policy: "CrmOpportunity.ReadAll",
+      },
+      { href: PATHS.CRM.CUSTOMERS, labelKey: "crmCustomers", policy: "CrmCustomer.ReadAll" },
     ],
   },
   {
