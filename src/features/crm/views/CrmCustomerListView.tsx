@@ -31,7 +31,7 @@ import {
   FilterSelect,
   FilterToolbar,
   getCustomerLogoUrl,
-  Page,
+  SettingsSectionPage,
   StatusBadge,
   TruncatedText,
   toast,
@@ -188,9 +188,8 @@ export const CrmCustomerListView = () => {
   };
 
   return (
-    <Page
-      title={t("customers.title")}
-      titleIcon={Building2}
+    <SettingsSectionPage
+      subtitle={t("customers.subtitle")}
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
           <FilterPillSelect
@@ -460,6 +459,6 @@ export const CrmCustomerListView = () => {
         customer={editCustomer}
         onSaved={() => void portfolioQuery.refetch()}
       />
-    </Page>
+    </SettingsSectionPage>
   );
 };

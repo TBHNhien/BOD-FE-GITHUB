@@ -9,6 +9,7 @@ import {
   CalendarRange,
   ChartColumnIncreasing,
   ChartPie,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Coins,
@@ -89,6 +90,11 @@ export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
   const [listPage, setListPage] = useState(1);
+  const [collapsedQuarters, setCollapsedQuarters] = useState<Record<string, boolean>>({});
+
+  const toggleQuarter = (key: string) => {
+    setCollapsedQuarters((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const {
     params: periodParams,
@@ -688,27 +694,49 @@ export const ProjectPortfolioView = () => {
                     {t("portfolio.list.empty")}
                   </p>
                 ) : (
-                  <div className="space-y-6">
-                    {featuredQuarterGroups.map((group) => (
-                      <section key={group.key} className="space-y-3">
-                        <h4 className="text-foreground border-border flex items-center gap-1.5 border-b pb-2 text-sm font-bold">
-                          <CalendarRange aria-hidden className="text-primary size-4" />
-                          {group.quarter !== null
-                            ? t("portfolio.list.quarterGroup", {
-                                quarter: group.quarter,
-                                count: group.items.length,
-                              })
-                            : t("portfolio.list.noStartDateGroup", {
-                                count: group.items.length,
-                              })}
-                        </h4>
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                          {group.items.map((project) => (
-                            <PortfolioProjectCard key={project.id} project={project} />
-                          ))}
-                        </div>
-                      </section>
-                    ))}
+                  <div className="space-y-5">
+                    {featuredQuarterGroups.map((group) => {
+                      const isCollapsed = Boolean(collapsedQuarters[group.key]);
+                      const groupTitle =
+                        group.quarter !== null
+                          ? t("portfolio.list.quarterGroup", {
+                              quarter: group.quarter,
+                              count: group.items.length,
+                            })
+                          : t("portfolio.list.noStartDateGroup", {
+                              count: group.items.length,
+                            });
+
+                      return (
+                        <section key={group.key} className="space-y-3">
+                          <button
+                            type="button"
+                            aria-expanded={!isCollapsed}
+                            onClick={() => toggleQuarter(group.key)}
+                            className="text-foreground border-border hover:bg-muted/50 focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-b px-1.5 py-2 text-left text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                          >
+                            <span className="inline-flex items-center gap-1.5">
+                              <CalendarRange aria-hidden className="text-primary size-4 shrink-0" />
+                              {groupTitle}
+                            </span>
+                            <ChevronDown
+                              aria-hidden
+                              className={cn(
+                                "text-muted-foreground size-4 shrink-0 transition-transform duration-200",
+                                isCollapsed && "-rotate-90",
+                              )}
+                            />
+                          </button>
+                          {!isCollapsed && (
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                              {group.items.map((project) => (
+                                <PortfolioProjectCard key={project.id} project={project} />
+                              ))}
+                            </div>
+                          )}
+                        </section>
+                      );
+                    })}
                   </div>
                 )}
 

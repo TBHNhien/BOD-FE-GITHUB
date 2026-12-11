@@ -58,6 +58,8 @@ export interface NavigationItem {
   policies?: PolicyCode[];
   /** Prefix path kích hoạt menu (VD settings gồm `/roles`, `/users`, `/industries`, `/audits`). */
   matchPrefixes?: readonly string[];
+  /** Chỉ active khi pathname khớp chính xác `href` (VD `/crm` Tổng Quan, không ăn vào `/crm/leads` đã chuyển sang Cấu Hình Hệ Thống). */
+  exactMatch?: boolean;
   hidden?: boolean;
   /** Màn con — hiện dưới viên thuốc khi menu cha đang active. */
   children?: readonly NavigationChild[];
@@ -204,48 +206,13 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    // 6. Đối Tác & Khách Hàng: Tổng Quan | Lead | Opty | Customer
+    // 6. Đối Tác & Khách Hàng — chỉ giữ màn Tổng Quan (6.1); các màn CRUD Lead / Opty / Customer nằm ở Cấu Hình Hệ Thống → Quản Lý CRM.
     key: "crm",
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
     iconName: "handshake",
-    policies: [
-      ...menuPolicies(MENU_POLICY_KEYS.PARTNER),
-      "CrmAnalytics.FunnelRead",
-      "CrmCustomer.ReadAll",
-      "CrmLead.ReadAll",
-      "CrmOpportunity.ReadAll",
-    ],
-    matchPrefixes: [PATHS.CRM.ROOT],
-    children: [
-      {
-        key: "crmOverview",
-        href: PATHS.CRM.ROOT,
-        labelKey: "subOverview",
-        policy: "CrmAnalytics.FunnelRead",
-      },
-      {
-        key: "crmLeads",
-        href: PATHS.CRM.LEADS,
-        labelKey: "crmLeads",
-        policy: "CrmLead.ReadAll",
-        matchPrefix: true,
-      },
-      {
-        key: "crmOpportunities",
-        href: PATHS.CRM.OPPORTUNITIES,
-        labelKey: "crmOpportunities",
-        policy: "CrmOpportunity.ReadAll",
-        matchPrefix: true,
-      },
-      {
-        key: "crmCustomers",
-        href: PATHS.CRM.CUSTOMERS,
-        labelKey: "crmCustomers",
-        policy: "CrmCustomer.ReadAll",
-        matchPrefix: true,
-      },
-    ],
+    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "CrmAnalytics.FunnelRead"),
+    exactMatch: true,
   },
   {
     key: "ai",
@@ -272,13 +239,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
   },
 ];
 
-const CRM_ENTRY_TABS: readonly { href: string; policy: PolicyCode }[] = [
-  { href: PATHS.CRM.ROOT, policy: "CrmAnalytics.FunnelRead" },
-  { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
-  { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
-  { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
-];
-
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>
   tabs.find((tab) => can(tab.policy));
 
@@ -296,9 +256,6 @@ export const resolveNavHref = (
     if (can("Product.ReadAll")) return PATHS.SAAS.ROOT;
     if (can("Product.Read")) return PATHS.SAAS.DEFAULT_DETAIL;
     return item.href;
-  }
-  if (item.key === "crm") {
-    return CRM_ENTRY_TABS.find((tab) => can(tab.policy))?.href ?? item.href;
   }
   if (item.key !== "settings") return item.href;
   const tab = firstAllowedTab(
@@ -340,6 +297,7 @@ export const isNavChildActive = (child: NavigationChild, pathname: string): bool
 };
 
 export const isNavItemActive = (item: NavigationItem, pathname: string): boolean => {
+  if (item.exactMatch) return pathname === item.href;
   const prefixes = item.matchPrefixes ?? [item.href];
   return prefixes.some((prefix) => {
     if (prefix === PATHS.HOME) return pathname === PATHS.HOME;

@@ -22,14 +22,21 @@ export const SectionTabs = ({ items }: { items: readonly SectionTabItem[] }) => 
     items[0]?.href;
 
   return (
-    <Tabs value={active}>
-      <TabsList>
-        {items.map((item) => (
-          <TabsTrigger key={item.href} value={item.href} asChild className="px-3">
-            <Link href={item.href}>{item.label}</Link>
-          </TabsTrigger>
-        ))}
-      </TabsList>
-    </Tabs>
+    <div className="max-w-full overflow-x-auto pb-0.5">
+      <Tabs value={active}>
+        <TabsList className="w-max flex-nowrap">
+          {items.map((item) => (
+            <TabsTrigger
+              key={item.href}
+              value={item.href}
+              asChild
+              className="px-3.5 whitespace-nowrap"
+            >
+              <Link href={item.href}>{item.label}</Link>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+    </div>
   );
 };

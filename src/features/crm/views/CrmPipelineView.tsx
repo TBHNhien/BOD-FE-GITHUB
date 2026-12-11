@@ -3,7 +3,7 @@
 import { useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BriefcaseBusiness, GripVertical, Plus, User } from "lucide-react";
+import { GripVertical, Plus, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -18,7 +18,7 @@ import {
   FilterSelect,
   FilterToolbar,
   KanbanSkeleton,
-  Page,
+  SettingsSectionPage,
   StatusBadge,
   TruncatedText,
   ViewModeToggle,
@@ -556,9 +556,9 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
 
   return (
     <>
-      <Page title={t("opportunities.title")} titleIcon={BriefcaseBusiness} actions={createAction}>
+      <SettingsSectionPage subtitle={t("opportunities.subtitle")} actions={createAction}>
         <div className="space-y-5">{content}</div>
-      </Page>
+      </SettingsSectionPage>
 
       <FilterDrawer
         open={filterOpen}

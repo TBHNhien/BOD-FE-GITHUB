@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, UserPlus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -17,7 +17,7 @@ import {
   FilterDrawer,
   FilterSelect,
   FilterToolbar,
-  Page,
+  SettingsSectionPage,
   StatusBadge,
   TruncatedText,
 } from "@/shared/components";
@@ -304,9 +304,9 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
 
   return (
     <>
-      <Page title={t("leads.title")} titleIcon={UserPlus} actions={createAction}>
+      <SettingsSectionPage subtitle={t("leads.subtitle")} actions={createAction}>
         <div className="space-y-5">{content}</div>
-      </Page>
+      </SettingsSectionPage>
 
       <FilterDrawer
         open={filterOpen}
