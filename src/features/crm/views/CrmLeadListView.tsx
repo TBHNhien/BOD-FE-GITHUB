@@ -91,7 +91,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
       ownerUserId: params.ownerUserId ?? undefined,
       page: params.page,
       pageSize: params.pageSize,
-      sortBy: "updatedAt",
+      sortBy: "expectedValue",
       sortDir: "desc",
     }),
   );
