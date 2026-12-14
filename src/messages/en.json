@@ -3042,6 +3042,7 @@
     },
     "list": {
       "headcount": "Headcount",
+      "directHeadcount": "Direct: {count}",
       "parent": "Reports to: {name}",
       "rootUnit": "Root unit"
     },

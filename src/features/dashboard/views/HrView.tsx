@@ -167,7 +167,8 @@ export const HrView = () => {
     .map((node) => ({
       code: String(node.id),
       label: resolveOrgNodeLabel(node, locale),
-      headcount: node.subtreeHeadcount,
+      // Dùng quân số trực tiếp của từng đơn vị để không cộng trùng khi có phòng cha – phòng con (VD QLDA → Dự Án/SaaS/CĐS).
+      headcount: node.headcount,
     }))
     .filter((row) => row.headcount > 0);
   const fallbackStructureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;

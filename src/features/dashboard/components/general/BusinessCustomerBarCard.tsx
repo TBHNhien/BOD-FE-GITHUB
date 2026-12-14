@@ -141,10 +141,14 @@ export const BusinessCustomerBarCard = ({
             {/* 3 đường cho 3 mảng: Dự án · SaaS · Chuyển đổi số. */}
             {items.map((series) => {
               const getValue = SERIES_ACCESSOR[series.key];
-              const coords = months.map((m, i) => ({
-                x: xAt(i),
+              // Các tháng đầu chưa có khách của mảng này (=0) thì không vẽ, đường bắt đầu từ tháng đầu tiên có số.
+              const firstIdx = months.findIndex((m) => getValue(m) > 0);
+              if (firstIdx < 0) return null;
+              const coords = months.slice(firstIdx).map((m, k) => ({
+                x: xAt(firstIdx + k),
                 y: yAt(getValue(m) / ceiling),
                 val: getValue(m),
+                monthIdx: firstIdx + k,
               }));
               const polyline = coords.map((p) => `${p.x},${p.y}`).join(" ");
 
@@ -158,11 +162,11 @@ export const BusinessCustomerBarCard = ({
                     strokeLinejoin="round"
                     strokeLinecap="round"
                   />
-                  {coords.map((p, i) => {
-                    const isHovered = hoveredIdx === i;
+                  {coords.map((p) => {
+                    const isHovered = hoveredIdx === p.monthIdx;
                     return (
                       <circle
-                        key={`${series.key}-${months[i].month}`}
+                        key={`${series.key}-${months[p.monthIdx].month}`}
                         cx={p.x}
                         cy={p.y}
                         r={isHovered ? 5.5 : 3.75}

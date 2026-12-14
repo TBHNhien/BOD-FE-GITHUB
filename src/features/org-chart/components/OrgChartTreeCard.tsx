@@ -39,82 +39,135 @@ interface OrgChartTreeCardProps {
   onEditHeadcount: (node: OrgChartNode) => void;
 }
 
-const UnitCard = ({
-  node,
-  locale,
-  canUpdate,
-  onEditUnit,
-  onEditHeadcount,
-  editLabel,
-  headcountLabel,
-}: {
-  node: OrgChartNode;
+interface UnitRenderContext {
   locale: string;
   canUpdate: boolean;
   onEditUnit: (node: OrgChartNode) => void;
   onEditHeadcount: (node: OrgChartNode) => void;
   editLabel: string;
   headcountLabel: string;
-}) => (
-  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center">
+}
+
+const UnitCard = ({ node, ctx }: { node: OrgChartNode; ctx: UnitRenderContext }) => (
+  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-3 py-2.5 text-center">
     <Users className="text-success size-5 shrink-0" />
     <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
-      {resolveOrgNodeLabel(node, locale)}
+      {resolveOrgNodeLabel(node, ctx.locale)}
     </span>
     <button
       type="button"
-      disabled={!canUpdate}
-      onClick={() => onEditHeadcount(node)}
+      disabled={!ctx.canUpdate}
+      onClick={() => ctx.onEditHeadcount(node)}
       className={cn(
         "text-foreground shrink-0 text-xl font-bold tracking-tight tabular-nums",
-        canUpdate && "hover:text-primary",
+        ctx.canUpdate && "hover:text-primary cursor-pointer",
       )}
-      title={canUpdate ? headcountLabel : undefined}
+      title={ctx.canUpdate ? ctx.headcountLabel : undefined}
     >
-      {formatNumber(node.subtreeHeadcount)}
+      {formatNumber(node.headcount)}
     </button>
-    <div className="mt-auto flex w-full flex-col items-center gap-1 pt-1">
-      {canUpdate ? (
+    {ctx.canUpdate ? (
+      <div className="mt-auto flex w-full flex-col items-center pt-1">
         <AppButton
           type="button"
           variant="outline"
           size="sm"
           className="h-7 px-2 text-xs"
           leftIcon={<Pencil className="size-3" />}
-          onClick={() => onEditUnit(node)}
+          onClick={() => ctx.onEditUnit(node)}
         >
-          {editLabel}
+          {ctx.editLabel}
         </AppButton>
-      ) : null}
-      {node.children.length > 0 ? (
-        <ul className="border-border mt-1 w-full space-y-1 border-t pt-1">
-          {node.children.map((team) => (
-            <li key={team.id}>
-              <button
-                type="button"
-                onClick={() => canUpdate && onEditUnit(team)}
-                className={cn(
-                  "text-muted-foreground w-full text-xs leading-snug",
-                  canUpdate && "hover:text-foreground",
-                )}
-              >
-                {resolveOrgNodeLabel(team, locale)}
-                <span className="ml-1 font-semibold tabular-nums">
-                  ({formatNumber(team.subtreeHeadcount)})
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+      </div>
+    ) : null}
   </div>
 );
+
+/**
+ * Kiểm tra trường hợp đối xứng gọn: một hàng có số lẻ đơn vị (≥ 3) và CHỈ duy nhất đơn vị
+ * chính giữa có con (VD `BĐH · QLDA · KT-NS` với `QLDA` ở giữa trỏ xuống `Dự Án · SaaS · CĐS`).
+ * Khi đó vẽ hàng trên sát đều nhau và thả nhánh con thẳng từ giữa đơn vị trung tâm xuống tầng dưới.
+ */
+const findCenteredSingleParent = (nodes: readonly OrgChartNode[]): OrgChartNode | null => {
+  if (nodes.length < 3 || nodes.length % 2 === 0) return null;
+  const parents = nodes.filter((node) => node.children.length > 0);
+  if (parents.length !== 1) return null;
+  const midIndex = Math.floor(nodes.length / 2);
+  return nodes[midIndex]?.id === parents[0]?.id ? parents[0] : null;
+};
+
+const OrgChildrenRow = ({
+  nodes,
+  ctx,
+}: {
+  nodes: readonly OrgChartNode[];
+  ctx: UnitRenderContext;
+}) => {
+  if (nodes.length === 0) return null;
+
+  const centeredParent = findCenteredSingleParent(nodes);
+  if (centeredParent) {
+    return (
+      <div className="mx-auto flex min-w-max flex-col items-center px-2">
+        <div className="flex flex-nowrap items-stretch justify-center">
+          {nodes.map((node, index) => (
+            <div key={node.id} className="relative flex w-48 shrink-0 flex-col items-center px-2">
+              {index > 0 && (
+                <span
+                  aria-hidden
+                  className="border-success/60 absolute top-0 left-0 w-1/2 border-t"
+                />
+              )}
+              {index < nodes.length - 1 && (
+                <span
+                  aria-hidden
+                  className="border-success/60 absolute top-0 right-0 w-1/2 border-t"
+                />
+              )}
+              <DownLink stem="h-2.5" />
+              <div className="flex w-full flex-1 flex-col">
+                <UnitCard node={node} ctx={ctx} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <span className="bg-success/60 h-4 w-px" aria-hidden />
+        <OrgChildrenRow nodes={centeredParent.children} ctx={ctx} />
+      </div>
+    );
+  }
+
+  const hasSiblings = nodes.length > 1;
+  return (
+    <div className="mx-auto flex min-w-max flex-nowrap items-start justify-center px-2">
+      {nodes.map((node, index) => (
+        <div key={node.id} className="relative flex flex-col items-center px-2">
+          {hasSiblings && index > 0 && (
+            <span aria-hidden className="border-success/60 absolute top-0 left-0 w-1/2 border-t" />
+          )}
+          {hasSiblings && index < nodes.length - 1 && (
+            <span aria-hidden className="border-success/60 absolute top-0 right-0 w-1/2 border-t" />
+          )}
+          <DownLink stem="h-2.5" />
+          <div className="w-48 shrink-0">
+            <UnitCard node={node} ctx={ctx} />
+          </div>
+          {node.children.length > 0 && (
+            <div className="flex flex-col items-center">
+              <span className="bg-success/60 h-4 w-px" aria-hidden />
+              <OrgChildrenRow nodes={node.children} ctx={ctx} />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const clampZoom = (value: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(value * 100) / 100));
 
-/** Cây sơ đồ — auto-fit bề ngang khung; ± chỉnh tay; nút xoay = vừa khung lại. */
+/** Cây sơ đồ đa tầng — auto-fit bề ngang khung; ± chỉnh tay; nút xoay = vừa khung lại. */
 export const OrgChartTreeCard = ({
   roots,
   canUpdate,
@@ -130,6 +183,15 @@ export const OrgChartTreeCard = ({
 
   const bod = roots.find((node) => node.level === 0) ?? roots[0];
   const levelOne = bod?.children ?? [];
+
+  const ctx: UnitRenderContext = {
+    locale,
+    canUpdate,
+    onEditUnit,
+    onEditHeadcount,
+    editLabel: t("actions.edit"),
+    headcountLabel: t("actions.editHeadcount"),
+  };
 
   const fitToViewport = useCallback(() => {
     const viewport = viewportRef.current;
@@ -267,53 +329,11 @@ export const OrgChartTreeCard = ({
                           </span>
                         </button>
                         <span className="bg-success/60 h-3 w-px" aria-hidden />
-                        <div className="mx-auto flex min-w-max flex-col items-stretch px-2">
-                          <div className="flex flex-nowrap items-stretch justify-center">
-                            {exec.children.map((dept, index) => (
-                              <div
-                                key={dept.id}
-                                className="relative flex w-47 shrink-0 flex-col items-center px-1.5"
-                              >
-                                {index > 0 && (
-                                  <span
-                                    aria-hidden
-                                    className="border-success/60 absolute top-0 left-0 w-1/2 border-t"
-                                  />
-                                )}
-                                {index < exec.children.length - 1 && (
-                                  <span
-                                    aria-hidden
-                                    className="border-success/60 absolute top-0 right-0 w-1/2 border-t"
-                                  />
-                                )}
-                                <DownLink stem="h-2" />
-                                <div className="flex w-full flex-1 flex-col">
-                                  <UnitCard
-                                    node={dept}
-                                    locale={locale}
-                                    canUpdate={canUpdate}
-                                    onEditUnit={onEditUnit}
-                                    onEditHeadcount={onEditHeadcount}
-                                    editLabel={t("actions.edit")}
-                                    headcountLabel={t("actions.editHeadcount")}
-                                  />
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                        <OrgChildrenRow nodes={exec.children} ctx={ctx} />
                       </>
                     ) : (
                       <div className="w-full max-w-xs">
-                        <UnitCard
-                          node={exec}
-                          locale={locale}
-                          canUpdate={canUpdate}
-                          onEditUnit={onEditUnit}
-                          onEditHeadcount={onEditHeadcount}
-                          editLabel={t("actions.edit")}
-                          headcountLabel={t("actions.editHeadcount")}
-                        />
+                        <UnitCard node={exec} ctx={ctx} />
                       </div>
                     )}
                   </div>

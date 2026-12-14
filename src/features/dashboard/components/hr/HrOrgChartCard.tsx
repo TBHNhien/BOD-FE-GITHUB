@@ -47,58 +47,89 @@ const DeptCard = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
       {resolveOrgNodeLabel(node, locale)}
     </span>
     <span className="text-foreground mt-auto shrink-0 text-xl font-bold tracking-tight tabular-nums">
-      {formatNumber(node.subtreeHeadcount)}
+      {formatNumber(node.headcount)}
     </span>
   </div>
 );
 
 /**
- * Chia danh sách đơn vị cùng tầng thành các hàng tối đa 3 đơn vị để hiển thị rõ theo 3 cấp
- * (BOD → CEO/Điều hành → Khối/Phòng) và xem trên mobile không phải kéo ngang.
+ * Trường hợp đối xứng gọn: hàng có số lẻ đơn vị (≥ 3) và CHỈ duy nhất đơn vị chính giữa có con
+ * (VD `BĐH · QLDA · KT-NS` → nhánh con `Dự Án · SaaS · CĐS` rơi thẳng từ giữa `QLDA` xuống).
  */
-const splitRows = <T,>(items: readonly T[], perRow = 3): T[][] => {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += perRow) {
-    rows.push(items.slice(i, i + perRow));
-  }
-  return rows;
+const findCenteredSingleParent = (nodes: readonly OrgChartNode[]): OrgChartNode | null => {
+  if (nodes.length < 3 || nodes.length % 2 === 0) return null;
+  const parents = nodes.filter((node) => node.children.length > 0);
+  if (parents.length !== 1) return null;
+  const midIndex = Math.floor(nodes.length / 2);
+  return nodes[midIndex]?.id === parents[0]?.id ? parents[0] : null;
 };
 
-const TierDeptBranch = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
-  <div className="flex w-full flex-col items-center">
-    <DeptCard node={node} locale={locale} />
-    {node.children.length > 0 ? (
-      <div className="mt-1 flex w-full flex-col items-center">
-        <DownLink stem="h-2.5" />
-        <div
-          className={cn(
-            "grid w-full gap-2",
-            node.children.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2",
-          )}
-        >
-          {node.children.map((sub) => (
-            <div
-              key={sub.id}
-              className="border-border bg-card flex flex-col items-center gap-0.5 rounded-lg border px-2 py-2 text-center"
-            >
-              <span className="text-muted-foreground text-xs leading-snug font-medium">
-                {resolveOrgNodeLabel(sub, locale)}
-              </span>
-              <span className="text-foreground text-sm font-bold tabular-nums">
-                {formatNumber(sub.subtreeHeadcount)}
-              </span>
+const OrgTreeRow = ({ nodes, locale }: { nodes: readonly OrgChartNode[]; locale: string }) => {
+  if (nodes.length === 0) return null;
+
+  const centeredParent = findCenteredSingleParent(nodes);
+  if (centeredParent) {
+    return (
+      <div className="mx-auto flex min-w-max flex-col items-center px-2">
+        <div className="flex flex-nowrap items-stretch justify-center">
+          {nodes.map((node, index) => (
+            <div key={node.id} className="relative flex w-56 shrink-0 flex-col items-center px-2">
+              {index > 0 && (
+                <span
+                  aria-hidden
+                  className="border-success/60 absolute top-0 left-0 w-1/2 border-t"
+                />
+              )}
+              {index < nodes.length - 1 && (
+                <span
+                  aria-hidden
+                  className="border-success/60 absolute top-0 right-0 w-1/2 border-t"
+                />
+              )}
+              <DownLink stem="h-2.5" />
+              <div className="flex w-full flex-1 flex-col">
+                <DeptCard node={node} locale={locale} />
+              </div>
             </div>
           ))}
         </div>
+        <span className="bg-success/60 h-4 w-px" aria-hidden />
+        <OrgTreeRow nodes={centeredParent.children} locale={locale} />
       </div>
-    ) : null}
-  </div>
-);
+    );
+  }
+
+  const hasSiblings = nodes.length > 1;
+  return (
+    <div className="mx-auto flex min-w-max flex-nowrap items-start justify-center px-2">
+      {nodes.map((node, index) => (
+        <div key={node.id} className="relative flex flex-col items-center px-2">
+          {hasSiblings && index > 0 && (
+            <span aria-hidden className="border-success/60 absolute top-0 left-0 w-1/2 border-t" />
+          )}
+          {hasSiblings && index < nodes.length - 1 && (
+            <span aria-hidden className="border-success/60 absolute top-0 right-0 w-1/2 border-t" />
+          )}
+          <DownLink stem="h-2.5" />
+          <div className="w-56 shrink-0">
+            <DeptCard node={node} locale={locale} />
+          </div>
+          {node.children.length > 0 && (
+            <div className="flex flex-col items-center">
+              <span className="bg-success/60 h-4 w-px" aria-hidden />
+              <OrgTreeRow nodes={node.children} locale={locale} />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const clampZoom = (value: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(value * 100) / 100));
 
-/** Sơ đồ tổ chức HR — OrgUnit read-only, auto-fit + zoom như màn cấu hình. */
+/** Sơ đồ tổ chức HR đa tầng — OrgUnit read-only, vẽ đúng quan hệ cha–con từ BE, auto-fit + zoom. */
 export const HrOrgChartCard = ({
   roots = [],
   isLoading = false,
@@ -240,39 +271,7 @@ export const HrOrgChartCard = ({
                             </span>
                           </span>
                           <span className="bg-success/60 h-3 w-px" aria-hidden />
-                          <div className="flex w-full max-w-4xl flex-col items-center gap-3 px-1">
-                            {splitRows(exec.children, 3).map((row, rowIdx) => (
-                              <div
-                                key={row[0]?.id ?? rowIdx}
-                                className="flex w-full flex-col items-center"
-                              >
-                                {rowIdx > 0 && <DownLink stem="h-3" />}
-                                <div
-                                  className="border-success/60 hidden w-4/5 border-t sm:block"
-                                  aria-hidden
-                                />
-                                <div
-                                  className={cn(
-                                    "grid w-full gap-3",
-                                    row.length === 1
-                                      ? "max-w-xs grid-cols-1"
-                                      : row.length === 2
-                                        ? "max-w-xl grid-cols-1 sm:grid-cols-2"
-                                        : "grid-cols-1 sm:grid-cols-3",
-                                  )}
-                                >
-                                  {row.map((dept) => (
-                                    <div key={dept.id} className="flex flex-col items-center">
-                                      <DownLink stem="h-2" />
-                                      <div className="flex w-full flex-1 flex-col">
-                                        <TierDeptBranch node={dept} locale={locale} />
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                          <OrgTreeRow nodes={exec.children} locale={locale} />
                         </>
                       ) : (
                         <div className="w-full max-w-xs">

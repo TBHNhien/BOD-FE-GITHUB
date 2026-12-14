@@ -79,6 +79,7 @@
     "title": "Org Chart",
     "cardTitle": "Org Chart",
     "empty": "No organization chart data yet",
+    "directHeadcount": "Direct: {count}",
     "zoom": {
       "in": "Zoom in",
       "out": "Zoom out",

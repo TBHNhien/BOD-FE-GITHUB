@@ -3042,6 +3042,7 @@
     },
     "list": {
       "headcount": "Nhân sự",
+      "directHeadcount": "Trực tiếp: {count}",
       "parent": "Trực thuộc: {name}",
       "rootUnit": "Đơn vị gốc"
     },
