@@ -129,21 +129,14 @@
     "sales": "Sales & Customer success",
     "ops": "Operations & Support"
   },
-  "levels": {
-    "title": "Levels",
-    "subtitle": "Seniority Distribution",
-    "executive": "Executive Board",
-    "manager": "Leader",
-    "staff": "Member",
-    "contractor": "Contractor",
-    "intern": "Intern"
-  },
   "tenures": {
     "title": "Tenure",
     "subtitle": "By Length Of Service",
     "aria": "Donut chart of headcount by tenure",
-    "from6to12m": "> 6 Months",
-    "over1y": "> 1 Year"
+    "under3m": "Under 3M",
+    "from3to6m": "Under 6M",
+    "from6to12m": "Under 1Y",
+    "over1y": "Over 1Y"
   },
   "openings": {
     "title": "Open Positions (Top 5)",

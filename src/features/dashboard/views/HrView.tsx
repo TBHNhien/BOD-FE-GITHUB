@@ -2,7 +2,7 @@
 
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
-import { Award, CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
+import { CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   flattenOrgNodes,
@@ -27,7 +27,6 @@ import type { HrDepartment, HrKpi } from "../types/hr.type";
 const TENURE_COLORS = CHART_PALETTE;
 /** Hiện hữu · Tuyển mới (xanh) · Nghỉ việc (đỏ). */
 const FLOW_COLORS = ["var(--chart-4)", "var(--success)"] as const;
-const LEVEL_COLORS = CHART_PALETTE;
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
 const buildDivisionRows = (
@@ -141,12 +140,6 @@ export const HrView = () => {
     bod: t("divisions.bod"),
   });
 
-  // Cấp bậc: số nhập tay (HR_METRICS) tháng mới nhất trong kỳ; chưa nhập thì thẻ hiện trống.
-  const levelRows: HrDonutRow[] = (data?.levels ?? []).map((row) => ({
-    ...row,
-    label: t(`levels.${row.code}`),
-  }));
-
   // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
   // Chỉ có 2 mốc "> 6 tháng" (6 – < 12 tháng) và "> 1 năm".
   const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
@@ -208,7 +201,7 @@ export const HrView = () => {
       {!query.isLoading && !query.error && Boolean(data) && (
         <div className="space-y-7">
           <OverviewGroup title={t("sections.structure")} icon={ChartPie} tier="primary">
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <HrDonutCard
                 titleIcon={Users}
                 title={t("headcountFlow.title")}
@@ -246,15 +239,6 @@ export const HrView = () => {
                 centerLabel={t("structure.center")}
                 ariaLabel={t("structure.aria")}
                 rows={structureRows}
-              />
-              <HrDonutCard
-                titleIcon={Award}
-                title={t("levels.title")}
-                subtitle={t("levels.subtitle")}
-                centerLabel={t("structure.center")}
-                ariaLabel={t("levels.title")}
-                rows={levelRows}
-                palette={LEVEL_COLORS}
               />
               <HrDonutCard
                 titleIcon={CalendarDays}

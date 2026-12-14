@@ -51,8 +51,8 @@ export const ExecutivePnlDonutCard = ({
   return (
     <SectionCard mock={mock} titleIcon={Scale} title={t("title")} className={className}>
       <div className="@container">
-        <div className="grid grid-cols-1 items-center justify-items-center gap-4 @min-[18rem]:grid-cols-2 @min-[18rem]:justify-items-stretch @min-[18rem]:gap-4">
-          <div className="mx-auto w-36 max-w-40 @min-[18rem]:w-full">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">
+          <div className="mx-auto w-36 max-w-40 sm:@min-[18rem]:w-full">
             <DonutChart
               fluid
               size={160}

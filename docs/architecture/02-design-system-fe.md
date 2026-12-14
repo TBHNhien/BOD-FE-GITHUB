@@ -167,6 +167,16 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 - **Ngoại lệ (không theo thứ tự):** màu mang nghĩa trạng thái hoặc tiến trình — `--success` / `--warning` / `--destructive`, Đúng tiến độ / Cần theo dõi / Chậm, các bước phễu CRM, tuyển mới / nghỉ việc — và tông `info` xanh dương của icon/nhãn.
 - Kiểm tra khi đổi bảng màu: cặp liền kề phải phân biệt được với người mù màu; vàng và cam có độ tương phản thấp trên nền trắng nên biểu đồ luôn phải có chú giải kèm số.
 
+### Bố cục donut: dùng chung và ngoại lệ (BOD chốt 14/12/2026)
+
+| Nhóm                      | Component                                                                                                                                                                                    | Bố cục                                                                                                                                                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dùng chung**            | `StructureDonutCard`, `ExecutivePnlDonutCard` (Điều Hành, Kinh Doanh), `LegendDonutCard` (Dự Án), `SaasCustomerStatusPanel` (SaaS), `CrmStatusBreakdownSection` (CRM), `GeneralMixDonutCard` | Vòng và chú giải `DonutLegend` **cạnh nhau 6:6** từ `sm` (640px) trở lên; dưới `sm` (mobile) chú giải **xuống dưới vòng**, rộng hết card để tên không bị cắt.                                                                                   |
+| **Viết riêng (ngoại lệ)** | `HrDonutCard` — chỉ màn 1.2 Nhân Sự                                                                                                                                                          | Vòng **luôn ở trên** (cỡ cố định `w-40`), chú giải **bên dưới chia đôi 6-6** (`@min-[17rem]`: 2 cột, hẹp hơn: 1 cột). Dòng chỉ số phụ (Nghỉ Việc, Lương TB) nằm riêng, rộng hết card ở cuối. Theo ý sếp: "dưới vòng tròn, chia 6-6 hoặc 4-4-4". |
+
+- `HrDonutCard` khác thiết kế có chủ đích; **không "đồng bộ" nó về bố cục dùng chung** và không sửa `DonutLegend` dùng chung để phục vụ riêng màn này.
+- Thêm bố cục biểu đồ riêng mới thì ghi vào bảng này để agent sau biết đó là ngoại lệ, không phải lỗi.
+
 ---
 
 ## 5. Các Quy tắc Cấm & Bắt buộc Tuyệt đối (Hard Guardrails)

@@ -68,7 +68,7 @@ export const LegendDonutCard = ({
             "grid grid-cols-1 items-center justify-items-center gap-4",
             useTwoColLegend
               ? "@min-[28rem]:grid-cols-12 @min-[28rem]:justify-items-stretch @min-[28rem]:gap-4"
-              : "@min-[18rem]:grid-cols-2 @min-[18rem]:justify-items-stretch @min-[18rem]:gap-4",
+              : "sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4",
           )}
         >
           <div
@@ -76,7 +76,7 @@ export const LegendDonutCard = ({
               "mx-auto w-36 max-w-40",
               useTwoColLegend
                 ? "@min-[28rem]:col-span-6 @min-[28rem]:w-full"
-                : "@min-[18rem]:w-full",
+                : "sm:@min-[18rem]:w-full",
             )}
           >
             <DonutChart

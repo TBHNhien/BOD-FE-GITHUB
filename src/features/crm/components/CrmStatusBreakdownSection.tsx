@@ -72,7 +72,7 @@ const StageDonutCard = ({
         <p className="text-muted-foreground text-xs">{t("overview.statusBreakdown.empty")}</p>
       ) : (
         <div className="@container">
-          <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-6">
+          <div className="flex flex-col items-center justify-center gap-4 sm:@min-[18rem]:flex-row sm:@min-[18rem]:gap-6">
             <div className="w-2/5 max-w-40 min-w-28 shrink">
               <DonutChart
                 fluid

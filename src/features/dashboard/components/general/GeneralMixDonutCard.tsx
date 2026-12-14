@@ -40,7 +40,7 @@ export const GeneralMixDonutCard = ({
   return (
     <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center justify-center gap-4 @min-[20rem]:flex-row @min-[20rem]:gap-6">
+        <div className="flex flex-col items-center justify-center gap-4 sm:@min-[20rem]:flex-row sm:@min-[20rem]:gap-6">
           <div className="w-1/2 max-w-40 min-w-36 shrink-0">
             <DonutChart
               fluid

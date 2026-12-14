@@ -37,7 +37,11 @@ interface HrDonutCardProps {
   centerValue?: number;
 }
 
-/** Vòng bên trái, chú giải `số (xx,x%)` bên phải; xếp dọc khi card hẹp. */
+/**
+ * BỐ CỤC RIÊNG có chủ đích (BOD 1.2 Nhân Sự), KHÁC các donut dùng chung (`StructureDonutCard`, `LegendDonutCard`…):
+ * vòng luôn ở trên, chú giải `số (xx,x%)` bên dưới chia đôi 6-6 (1 cột khi card hẹp). Đừng đồng bộ về bố cục chung.
+ * Xem AGENTS.md "Donut Layout Exceptions Rule".
+ */
 export const HrDonutCard = ({
   title,
   subtitle,
@@ -57,6 +61,14 @@ export const HrDonutCard = ({
   const total = rows.reduce((sum, row) => sum + row.headcount, 0);
   const shown = sortDesc ? [...rows].sort((a, b) => b.headcount - a.headcount) : rows;
   const colorOf = (index: number) => palette[index % palette.length];
+  const legendItems: DonutLegendItem[] = shown.map((row, i) => ({
+    key: row.code,
+    label: row.label,
+    color: colorOf(i),
+    value: formatNumber(row.headcount),
+    share: `${formatDecimal((row.headcount / total) * 100)}%`,
+  }));
+  const half = Math.ceil(legendItems.length / 2);
 
   return (
     // Canh trên (không centerBody) để vòng của các thẻ cùng hàng thẳng nhau dù thẻ có/không có chân.
@@ -71,9 +83,9 @@ export const HrDonutCard = ({
         <p className="text-muted-foreground py-8 text-center text-sm">{tCommon("emptyTitle")}</p>
       ) : (
         <div className="@container">
-          {/* Thẻ hẹp (4 thẻ/hàng): chú thích xuống dưới vòng cỡ cố định để tên không bị cắt và vòng các thẻ bằng nhau. */}
-          <div className="flex flex-col items-center justify-center gap-4 @min-[24rem]:flex-row @min-[24rem]:gap-6">
-            <div className="w-40 shrink-0 @min-[24rem]:w-1/2 @min-[24rem]:max-w-44 @min-[24rem]:min-w-28 @min-[24rem]:shrink">
+          <div className="flex flex-col items-center gap-4">
+            {/* Cỡ vòng cố định: các thẻ cùng hàng có vòng bằng nhau dù chú giải dài ngắn khác nhau. */}
+            <div className="w-40 shrink-0">
               <DonutChart
                 fluid
                 size={170}
@@ -96,18 +108,22 @@ export const HrDonutCard = ({
                 }
               />
             </div>
-            <DonutLegend
-              items={[
-                ...shown.map((row, i) => ({
-                  key: row.code,
-                  label: row.label,
-                  color: colorOf(i),
-                  value: formatNumber(row.headcount),
-                  share: `${formatDecimal((row.headcount / total) * 100)}%`,
-                })),
-                ...(extraLegendItems ?? []),
-              ]}
-            />
+            <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[17rem]:grid-cols-2">
+              <DonutLegend
+                className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                items={legendItems.slice(0, half)}
+              />
+              <DonutLegend
+                className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                items={legendItems.slice(half)}
+              />
+            </div>
+            {extraLegendItems && extraLegendItems.length > 0 && (
+              <DonutLegend
+                className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                items={extraLegendItems}
+              />
+            )}
           </div>
         </div>
       )}

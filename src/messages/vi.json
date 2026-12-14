@@ -105,7 +105,7 @@
     "financeAccounting": "Tài Chính - Kế Toán",
     "overview": "Tổng quan",
     "projects": "Quản lý dự án",
-    "products": "Sản phẩm",
+    "products": "SaaS",
     "crm": "Đối Tác & Khách Hàng",
     "ai": "AI",
     "systemStable": "Hệ thống ổn định",
@@ -3370,8 +3370,10 @@
         "existingHeadcount": "Nhân sự hiện hữu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
-        "tenure6To12Months": "Thâm niên > 6 tháng (6 – dưới 12 tháng)",
-        "tenureOver1Year": "Thâm niên > 1 năm",
+        "tenureUnder3Months": "Dưới 3T",
+        "tenure3To6Months": "Dưới 6T (3 – dưới 6 tháng)",
+        "tenure6To12Months": "Dưới 1Y (6 – dưới 12 tháng)",
+        "tenureOver1Year": "Trên 1Y",
         "levelExecutive": "BĐH",
         "levelManager": "Leader",
         "levelStaff": "Member",
@@ -3635,11 +3637,6 @@
               "Lấy tháng mới nhất trong kỳ có nhập quân số phòng ban; kỳ chưa nhập thì lấy Số nhân sự trên Sơ đồ tổ chức, Org chưa có số thì lấy phòng ban từ HRM. Số nhập của tháng mới nhất tự cập nhật sang Sơ đồ tổ chức"
             ],
             [
-              "Cấp Độ",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Ban điều hành (BĐH), Quản lý, Nhân viên",
-              "Lấy tháng mới nhất có nhập trong kỳ"
-            ],
-            [
               "Thâm Niên",
               "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
               "Biểu đồ chỉ hiện 2 mốc: > 6 tháng (6 – < 12 tháng) và > 1 năm; mốc dưới 6 tháng không vẽ. Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
@@ -3888,8 +3885,8 @@
             ],
             ["Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc", "1 → Nhân Sự → Nhân Sự"],
             [
-              "Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm) / 3 ô cấp độ",
-              "1 → Nhân Sự → Thâm Niên / Cấp Độ"
+              "Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
+              "1 → Nhân Sự → Thâm Niên"
             ],
             [
               "Nhập số liệu → Nhân sự → ô Lương trung bình",
@@ -4001,7 +3998,7 @@
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (tâm vòng 46 = Hiện hữu 43 + Tuyển mới 3; dòng Nghỉ việc: 1 dưới vòng), Thâm Niên, Cấp Độ.",
+          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (tâm vòng 46 = Hiện hữu 43 + Tuyển mới 3; dòng Nghỉ việc: 1 dưới vòng), Thâm Niên.",
           "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
           "Chi phí nhân sự bình quân ở chân thẻ Nhân Sự lấy trực tiếp từ ô Lương trung bình (20,4 triệu/người/tháng); khi lọc theo Năm sẽ lấy trung bình cộng 12 tháng."
         ]

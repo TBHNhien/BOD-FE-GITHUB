@@ -105,7 +105,7 @@
     "financeAccounting": "Finance - Accounting",
     "overview": "Overview",
     "projects": "Project management",
-    "products": "Products",
+    "products": "SaaS",
     "crm": "Partners & Customers",
     "ai": "AI",
     "systemStable": "System Operational",
@@ -3370,8 +3370,10 @@
         "existingHeadcount": "Existing headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
-        "tenure6To12Months": "Tenure > 6 months (6 – under 12 months)",
-        "tenureOver1Year": "Tenure > 1 year",
+        "tenureUnder3Months": "Under 3M",
+        "tenure3To6Months": "Under 6M (3 – under 6 months)",
+        "tenure6To12Months": "Under 1Y (6 – under 12 months)",
+        "tenureOver1Year": "Over 1Y",
         "levelExecutive": "Executive Board",
         "levelManager": "Leader",
         "levelStaff": "Member",
@@ -3635,11 +3637,6 @@
               "Uses the latest month in the period with department headcounts entered; otherwise the Org chart headcount, then HRM departments. The latest month entered also updates the Org chart automatically"
             ],
             [
-              "Levels",
-              "System Settings → Data entry → HR → Executive board, Manager, Staff",
-              "Latest month with data in the period"
-            ],
-            [
               "Tenure",
               "System Settings → Data entry → HR → 2 tenure fields (> 6 months, > 1 year)",
               "The chart shows only 2 buckets: > 6 months (6 – < 12 months) and > 1 year; buckets under 6 months are not drawn. If headcount is entered but tenure is not, the card is empty"
@@ -3889,10 +3886,7 @@
               "Not shown on any BOD screen yet"
             ],
             ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → Workforce"],
-            [
-              "Data entry → HR → 2 tenure fields (> 6 months, > 1 year) / 3 level fields",
-              "1 → HR → Tenure / Levels"
-            ],
+            ["Data entry → HR → 2 tenure fields (> 6 months, > 1 year)", "1 → HR → Tenure"],
             [
               "Data entry → HR → Average salary field",
               "1 → HR → Workforce (Average personnel cost)"
@@ -4003,7 +3997,7 @@
           ]
         },
         "notes": [
-          "Shown in Module 1 → HR (month 11/2026): Workforce (centre 46 = Existing 43 + New hires 3; Leavers: 1 line below the ring), Tenure, Levels.",
+          "Shown in Module 1 → HR (month 11/2026): Workforce (centre 46 = Existing 43 + New hires 3; Leavers: 1 line below the ring), Tenure.",
           "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
           "Average personnel cost in the Workforce footer reads the Average salary field directly (20.4 million/person/month); when filtered by Year it shows the 12-month average."
         ]

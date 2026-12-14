@@ -129,21 +129,14 @@
     "sales": "Kinh doanh & CSKH",
     "ops": "Vận hành & Hỗ trợ"
   },
-  "levels": {
-    "title": "Cấp Độ",
-    "subtitle": "Cấp Bậc Nhân Sự",
-    "executive": "BĐH",
-    "manager": "Leader",
-    "staff": "Member",
-    "contractor": "CTV",
-    "intern": "Intern"
-  },
   "tenures": {
     "title": "Thâm Niên",
     "subtitle": "Theo Thời Gian Gắn Bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
-    "from6to12m": "> 6 Tháng",
-    "over1y": "> 1 Năm"
+    "under3m": "Dưới 3T",
+    "from3to6m": "Dưới 6T",
+    "from6to12m": "Dưới 1Y",
+    "over1y": "Trên 1Y"
   },
   "openings": {
     "title": "Vị Trí Đang Tuyển (Top 5)",
