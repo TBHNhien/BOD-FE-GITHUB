@@ -10,10 +10,10 @@ import {
   FilterDrawer,
   FilterToolbar,
   SettingsSectionPage,
-  TableSkeleton,
 } from "@/shared/components";
 import { UserCardList } from "../components/UserCardList";
 import { UserFilterFields } from "../components/UserFilterFields";
+import { UserListSkeleton } from "../components/skeletons/UserListSkeleton";
 import { useUserListController } from "../hooks/useUserListController";
 
 export const UserListView = () => {
@@ -74,7 +74,7 @@ export const UserListView = () => {
           error={query.error}
           isEmpty={items.length === 0}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={6} />}
+          loadingFallback={<UserListSkeleton />}
           emptyAction={createButton}
           toolbar={
             <FilterToolbar

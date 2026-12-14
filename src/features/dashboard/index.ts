@@ -31,6 +31,9 @@ export type {
 export { dashboardKeys, dashboardQueries } from "./queries/dashboard.queries";
 export { HrView } from "./views/HrView";
 export { GeneralView } from "./views/GeneralView";
+export { ExecutiveDashboardSkeleton } from "./components/skeletons/ExecutiveDashboardSkeleton";
+export { HrDashboardSkeleton } from "./components/skeletons/HrDashboardSkeleton";
+export { GeneralDashboardSkeleton } from "./components/skeletons/GeneralDashboardSkeleton";
 export type {
   AccountingBctcSnapshot,
   AccountingFundsSnapshot,

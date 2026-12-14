@@ -33,7 +33,6 @@ import { LegendDonutCard, type LegendRow } from "@/features/project-base";
 import {
   AppSearchInput,
   ComboChart,
-  DataCardSkeleton,
   EmptyState,
   ErrorState,
   FilterPillSelect,
@@ -48,6 +47,7 @@ import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
+import { SaasPortfolioSkeleton } from "../components/skeletons/SaasPortfolioSkeleton";
 import { saasQueries } from "../queries/saas.queries";
 
 const BILLION = 1_000_000_000;
@@ -304,7 +304,7 @@ export const SaasPortfolioView = () => {
         />
       }
     >
-      {portfolioQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+      {portfolioQuery.isLoading && <SaasPortfolioSkeleton />}
 
       {!portfolioQuery.isLoading && Boolean(portfolioQuery.error) && (
         <ErrorState error={portfolioQuery.error} onRetry={() => void portfolioQuery.refetch()} />

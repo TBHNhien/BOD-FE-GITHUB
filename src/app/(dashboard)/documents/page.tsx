@@ -1,10 +1,16 @@
 import { Suspense } from "react";
-import { DocumentsPlaceholderView } from "@/features/documents";
-import { PageLoading } from "@/shared/components";
+import { DocumentsPlaceholderView, DocumentsOverviewSkeleton } from "@/features/documents";
+import { PageSkeleton } from "@/shared/components";
 
 export default function DocumentsOverviewPage() {
   return (
-    <Suspense fallback={<PageLoading variant="cards" withHeader />}>
+    <Suspense
+      fallback={
+        <PageSkeleton withIcon actions={1}>
+          <DocumentsOverviewSkeleton />
+        </PageSkeleton>
+      }
+    >
       <DocumentsPlaceholderView section="overview" />
     </Suspense>
   );

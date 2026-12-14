@@ -11,7 +11,7 @@ import {
   ErrorState,
   LoadMoreButton,
   Page,
-  PageLoading,
+  PageSkeleton,
   toast,
 } from "@/shared/components";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
@@ -25,6 +25,7 @@ import {
   pickAcceptedImages,
 } from "../utils/ai-chat-images.utils";
 import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
+import { AiChatSkeleton, AiChatThreadSkeleton } from "../components/skeletons/AiChatSkeleton";
 
 const MESSAGE_MAX_LENGTH = 8000;
 /** Load older exchanges once the user scrolls this close to the top of the thread. */
@@ -73,7 +74,13 @@ const InlineBold = ({ text }: { text: string }) => (
  */
 export const BodSalesAiView = () => {
   const userId = useAuthStore((s) => s.user?.id);
-  if (!userId) return <PageLoading variant="cards" withHeader />;
+  if (!userId) {
+    return (
+      <PageSkeleton withIcon>
+        <AiChatSkeleton />
+      </PageSkeleton>
+    );
+  }
   // Remount per account so the draft, pending message and scroll state never leak across logins.
   return <AiChatThread key={userId} userId={userId} />;
 };
@@ -222,7 +229,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
   };
 
   const renderThread = () => {
-    if (history.isLoading) return <PageLoading variant="cards" />;
+    if (history.isLoading) return <AiChatThreadSkeleton />;
     if (history.isError && thread.length === 0 && pendingMessage === null) {
       return <ErrorState error={history.error} onRetry={() => void history.refetch()} />;
     }

@@ -10,10 +10,10 @@ import {
   FilterDrawer,
   FilterToolbar,
   SettingsSectionPage,
-  TableSkeleton,
 } from "@/shared/components";
 import { RoleCardList } from "../components/RoleCardList";
 import { RoleFilterFields } from "../components/RoleFilterFields";
+import { RoleListSkeleton } from "../components/skeletons/RoleListSkeleton";
 import { useRoleListController } from "../hooks/useRoleListController";
 
 export const RoleListView = () => {
@@ -55,7 +55,7 @@ export const RoleListView = () => {
           error={query.error}
           isEmpty={items.length === 0}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={6} />}
+          loadingFallback={<RoleListSkeleton />}
           emptyAction={createButton}
           toolbar={
             <FilterToolbar

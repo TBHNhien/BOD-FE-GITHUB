@@ -60,3 +60,4 @@ export type {
   TabCompletionStatus,
   YearMonthOverviewItem,
 } from "./types/data-entry.type";
+export { DataEntryPageSkeleton } from "./components/skeletons/DataEntrySkeleton";

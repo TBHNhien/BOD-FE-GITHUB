@@ -11,3 +11,4 @@ export type {
   AccountingDocumentGroup,
   AccountingDocumentStatus,
 } from "./types/accounting-document.type";
+export { AccountingDocumentListPageSkeleton } from "./components/skeletons/AccountingDocumentListSkeleton";

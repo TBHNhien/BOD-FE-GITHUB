@@ -3,10 +3,11 @@
 import { Building2, Layers, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isForbiddenError } from "@/shared/api/errors";
-import { AppButton, DonutChart, DonutLegend, SectionCard, Skeleton } from "@/shared/components";
+import { AppButton, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { resolveStatusBreakdownColor } from "../constants/crm.constants";
 import type { CrmStatusBreakdownData, CrmStatusCountItem } from "../types/crm.type";
+import { CrmDonutSkeleton } from "./skeletons/CrmFunnelSkeleton";
 
 interface CrmStatusBreakdownSectionProps {
   opportunities?: CrmStatusBreakdownData["opportunities"];
@@ -49,14 +50,7 @@ const StageDonutCard = ({
   return (
     <SectionCard title={title} titleIcon={TitleIcon} className="h-full">
       {loading ? (
-        <div className="flex items-center justify-center gap-6">
-          <Skeleton className="size-40 shrink-0 rounded-full" />
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-3 w-28" />
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="h-3 w-32" />
-          </div>
-        </div>
+        <CrmDonutSkeleton />
       ) : error ? (
         <div className="flex flex-col items-start gap-3">
           <p className="text-muted-foreground text-xs">

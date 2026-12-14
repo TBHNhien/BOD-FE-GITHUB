@@ -15,7 +15,6 @@ import {
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DashboardSkeleton,
   EmptyState,
   ErrorState,
   FilterPillSelect,
@@ -29,6 +28,7 @@ import {
   SaasPnlSection,
   SaasProduct360Section,
 } from "../components/SaasDetailSections";
+import { SaasDetailSkeleton } from "../components/skeletons/SaasDetailSkeleton";
 import { saasQueries } from "../queries/saas.queries";
 
 /**
@@ -172,7 +172,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         </div>
       }
     >
-      {isLoading && <DashboardSkeleton />}
+      {isLoading && <SaasDetailSkeleton />}
 
       {!isLoading && Boolean(activeError) && (
         <ErrorState

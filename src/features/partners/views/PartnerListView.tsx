@@ -11,11 +11,11 @@ import {
   FilterSelect,
   FilterToolbar,
   Page,
-  TableSkeleton,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { PartnerCardList } from "../components/PartnerCardList";
 import { PartnerFilterFields } from "../components/PartnerFilterFields";
+import { PartnerCardsSkeleton } from "../components/skeletons/PartnerListSkeleton";
 import { PARTNER_SORT_PRESETS, usePartnerListController } from "../hooks/usePartnerListController";
 import type { PartnerListItem } from "../types/partner.type";
 
@@ -66,7 +66,7 @@ export const PartnerListView = ({ topSlot }: { topSlot?: ReactNode }) => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<TableSkeleton rows={6} />}
+        loadingFallback={<PartnerCardsSkeleton />}
         toolbar={
           <FilterToolbar
             searchValue={params.q}

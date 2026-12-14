@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { CrmFunnelView } from "@/features/crm";
+import { CrmFunnelView, CrmFunnelSkeleton } from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function CrmFunnelPage() {
-  const fallback = <PageLoading variant="cards" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon actions={1}>
+      <CrmFunnelSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("CrmAnalytics", "FunnelRead")]} loadingFallback={fallback}>

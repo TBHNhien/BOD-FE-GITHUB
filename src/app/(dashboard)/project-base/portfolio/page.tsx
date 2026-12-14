@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { ProjectPortfolioView } from "@/features/project-base";
+import { ProjectPortfolioSkeleton, ProjectPortfolioView } from "@/features/project-base";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function ProjectPortfolioPage() {
-  const fallback = <PageLoading variant="dashboard" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon actions={2}>
+      <ProjectPortfolioSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Project", "ReadAll")]} loadingFallback={fallback}>

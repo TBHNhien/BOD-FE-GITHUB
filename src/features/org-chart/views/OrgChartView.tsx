@@ -13,16 +13,15 @@ import {
   DataListView,
   ErrorState,
   FilterToolbar,
-  PageLoading,
   SectionCard,
   SettingsSectionPage,
-  TableSkeleton,
   useConfirm,
 } from "@/shared/components";
 import { HeadcountQuickDrawer } from "../components/HeadcountQuickDrawer";
 import { OrgChartTreeCard } from "../components/OrgChartTreeCard";
 import { OrgUnitCardList } from "../components/OrgUnitCardList";
 import { OrgUnitFormDrawer } from "../components/OrgUnitFormDrawer";
+import { OrgChartSkeleton, OrgUnitGridSkeleton } from "../components/skeletons/OrgChartSkeleton";
 import { orgChartQueries, refreshOrgChart } from "../queries/org-chart.queries";
 import { deleteOrgUnit } from "../services/org-chart.service";
 import type { OrgChartNode, OrgUnitItem } from "../types/org-chart.type";
@@ -116,7 +115,7 @@ export const OrgChartView = () => {
 
   return (
     <SettingsSectionPage actions={createButton}>
-      {loading && <PageLoading variant="table" />}
+      {loading && <OrgChartSkeleton />}
       {Boolean(error) && !loading && (
         <ErrorState
           error={error}
@@ -141,7 +140,7 @@ export const OrgChartView = () => {
               error={unitsQuery.error}
               isEmpty={units.length === 0}
               onRetry={() => void unitsQuery.refetch()}
-              loadingFallback={<TableSkeleton rows={4} />}
+              loadingFallback={<OrgUnitGridSkeleton />}
               emptyAction={createButton}
               toolbar={
                 <FilterToolbar

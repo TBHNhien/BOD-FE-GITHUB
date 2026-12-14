@@ -11,16 +11,10 @@ import { ApiResultError } from "@/shared/api/errors";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
-import {
-  AppButton,
-  DetailFormSkeleton,
-  ErrorState,
-  Page,
-  StatusBadge,
-  useConfirm,
-} from "@/shared/components";
+import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { RoleFormSkeleton } from "../components/skeletons/RoleFormSkeleton";
 import { RoleFormFields } from "../components/RoleFormFields";
 import { isSystemRoleCode } from "../constants/role.constants";
 import { roleKeys, roleQueries } from "../queries/role.queries";
@@ -135,8 +129,16 @@ export const RoleDetailView = ({ id }: { id: string }) => {
 
   if (detailQuery.isLoading) {
     return (
-      <Page title={t("editTitle")} subtitle={t("subtitle")}>
-        <DetailFormSkeleton />
+      <Page
+        title={t("editTitle")}
+        subtitle={t("subtitle")}
+        // Giữ breadcrumb ngay khi đang tải để tiêu đề không bị đẩy xuống lúc dữ liệu về.
+        breadcrumb={[
+          { label: t("title"), href: canList ? PATHS.ROLES.ROOT : undefined },
+          { label: t("editTitle") },
+        ]}
+      >
+        <RoleFormSkeleton />
       </Page>
     );
   }

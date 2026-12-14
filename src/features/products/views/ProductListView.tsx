@@ -18,9 +18,9 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { ProductFilterFields } from "../components/ProductFilterFields";
 import { ProductAnalyticsKpiCards } from "../components/analytics/ProductAnalyticsKpiCards";
-import { ProductAnalyticsSkeleton } from "../components/analytics/ProductAnalyticsSkeleton";
 import { ProductBreakdownGrid } from "../components/analytics/ProductBreakdownGrid";
 import { ProductComparisonChart } from "../components/analytics/ProductComparisonChart";
+import { ProductAnalyticsSkeleton } from "../components/skeletons/ProductListSkeleton";
 import { useProductAnalyticsSearchParams } from "../hooks/useProductAnalyticsSearchParams";
 import { productQueries } from "../queries/product.queries";
 import type { ProductFilterDraft, ProductOwnerOptionsResult } from "../types/product.type";

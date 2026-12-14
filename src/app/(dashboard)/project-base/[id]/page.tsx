@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { ProjectDetailView } from "@/features/project-base";
+import { ProjectDetailSkeleton, ProjectDetailView } from "@/features/project-base";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default async function ProjectDetail360Page({
@@ -10,7 +10,11 @@ export default async function ProjectDetail360Page({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const fallback = <PageLoading variant="dashboard" withHeader />;
+  const fallback = (
+    <PageSkeleton breadcrumb withIcon actions={2}>
+      <ProjectDetailSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Project", "Read")]} loadingFallback={fallback}>

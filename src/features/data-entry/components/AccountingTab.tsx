@@ -14,17 +14,11 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import {
-  DetailFormSkeleton,
-  ErrorState,
-  KpiTile,
-  SectionCard,
-  SelectField,
-  useConfirm,
-} from "@/shared/components";
+import { ErrorState, KpiTile, SectionCard, SelectField, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { AccountingTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { CLOSING_STATUSES } from "../constants/data-entry.constants";
 import { dataEntryQueries, refreshAccountingMonth } from "../queries/data-entry.queries";
 import {
@@ -216,7 +210,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
     updatedBy,
   ]);
 
-  if (query.isLoading) return <DetailFormSkeleton />;
+  if (query.isLoading) return <AccountingTabSkeleton />;
   if (query.error || !record) {
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }

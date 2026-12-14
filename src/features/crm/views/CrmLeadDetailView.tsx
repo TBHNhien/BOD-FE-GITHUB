@@ -18,7 +18,6 @@ import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DetailFormSkeleton,
   ErrorState,
   Page,
   SectionCard,
@@ -38,6 +37,7 @@ import {
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
+import { CrmLeadDetailSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 
@@ -76,7 +76,7 @@ export const CrmLeadDetailView = ({
   if (detailQuery.isLoading) {
     return (
       <Page title={t("leads.detailTitle")} titleIcon={UserPlus} breadcrumb={breadcrumb}>
-        <DetailFormSkeleton />
+        <CrmLeadDetailSkeleton />
       </Page>
     );
   }

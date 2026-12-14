@@ -1,11 +1,21 @@
 import { Suspense } from "react";
-import { CrmCustomerListView } from "@/features/crm";
+import {
+  CrmCustomerListView,
+  CrmCustomerListSkeleton,
+  CrmPageShellSkeleton,
+  CrmSettingsSkeleton,
+} from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function CrmCustomersPage() {
-  const fallback = <PageLoading variant="cards" withHeader />;
+  const fallback = (
+    <CrmPageShellSkeleton actions={2}>
+      <CrmSettingsSkeleton>
+        <CrmCustomerListSkeleton />
+      </CrmSettingsSkeleton>
+    </CrmPageShellSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("CrmCustomer", "ReadAll")]} loadingFallback={fallback}>

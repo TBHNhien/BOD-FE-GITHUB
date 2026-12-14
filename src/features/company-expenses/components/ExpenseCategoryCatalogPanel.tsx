@@ -13,11 +13,11 @@ import {
   DataListView,
   FilterSelect,
   FilterToolbar,
-  TableSkeleton,
   useConfirm,
 } from "@/shared/components";
 import { ExpenseCategoryCardList } from "./ExpenseCategoryCardList";
 import { ExpenseCategoryFormDrawer } from "./ExpenseCategoryFormDrawer";
+import { ExpenseCategoryGridSkeleton } from "./skeletons/CompanyExpenseSkeleton";
 import {
   companyExpenseCategoryQueries,
   refreshCompanyExpenseCategories,
@@ -114,7 +114,7 @@ export const ExpenseCategoryCatalogPanel = () => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<TableSkeleton rows={4} />}
+        loadingFallback={<ExpenseCategoryGridSkeleton />}
         emptyAction={createButton}
         toolbar={
           <FilterToolbar

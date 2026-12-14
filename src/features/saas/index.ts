@@ -22,3 +22,5 @@ export type {
 } from "./types/saas.type";
 export { SaasPortfolioView } from "./views/SaasPortfolioView";
 export { SaasDetailView } from "./views/SaasDetailView";
+export { SaasPortfolioSkeleton } from "./components/skeletons/SaasPortfolioSkeleton";
+export { SaasDetailSkeleton } from "./components/skeletons/SaasDetailSkeleton";

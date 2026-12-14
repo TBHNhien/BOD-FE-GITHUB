@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import { UserDetailView } from "@/features/users";
+import { UserDetailView, UserFormPageSkeleton } from "@/features/users";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 interface UserDetailPageProps {
@@ -10,7 +9,7 @@ interface UserDetailPageProps {
 
 export default async function UserDetailPage({ params }: UserDetailPageProps) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = <UserFormPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("User", "Read")]} loadingFallback={fallback}>

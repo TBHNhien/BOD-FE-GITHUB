@@ -11,7 +11,7 @@ import {
   fromOverviewPeriod,
 } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, OverviewGroup, Page, Skeleton } from "@/shared/components";
+import { ErrorState, OverviewGroup, Page, Skeleton } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
@@ -19,6 +19,7 @@ import {
   BusinessCustomerBarCard,
   type CustomerPillarItem,
 } from "../components/general/BusinessCustomerBarCard";
+import { GeneralDashboardSkeleton } from "../components/skeletons/GeneralDashboardSkeleton";
 import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
@@ -244,7 +245,7 @@ export const GeneralView = () => {
         />
       }
     >
-      {isLoading && <DashboardSkeleton />}
+      {isLoading && <GeneralDashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && hasData && (
         <div className="space-y-7">

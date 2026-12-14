@@ -1,0 +1,77 @@
+import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+
+const times = (count: number) => Array.from({ length: count }, (_, idx) => idx);
+
+/** Số thư mục con của 3 nhánh gốc (SubSystem / Giải Pháp / Đối Tác Liên Kết). */
+const SUB_FOLDER_COUNTS = [4, 3, 2] as const;
+
+/** 5.1 Tổng Quan - Tài Liệu: cây thư mục (cột trái) + lưới thẻ tài liệu 2 cột có ô tìm ở header (cột phải). */
+export const DocumentsOverviewSkeleton = () => (
+  <SkeletonStatus
+    label="Đang tải thư viện tài liệu..."
+    className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+  >
+    <SectionCardSkeleton className="lg:col-span-4 xl:col-span-3">
+      <div className="space-y-1.5">
+        {SUB_FOLDER_COUNTS.map((subCount, folderIdx) => (
+          <div key={folderIdx} className="space-y-1">
+            <div className="flex items-center gap-2 px-2 py-2">
+              <Skeleton className="size-4 shrink-0" />
+              <Skeleton className="h-5 w-28" />
+              <Skeleton className="ml-auto h-4 w-4 shrink-0" />
+            </div>
+            <div className="border-border ml-5 space-y-0.5 border-l pl-2.5">
+              {times(subCount).map((subIdx) => (
+                <div key={subIdx} className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+                  <Skeleton className="h-4 w-32 max-w-full" />
+                  <Skeleton className="h-4 w-3 shrink-0" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </SectionCardSkeleton>
+
+    {/* Khung chép từ `SectionCardSkeleton` vì header bên phải là ô tìm kiếm (khối chung chỉ có vạch chữ ngắn). */}
+    <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs lg:col-span-8 xl:col-span-9">
+      <div className="border-border -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 pb-3">
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-4 shrink-0 rounded-sm" />
+          <Skeleton className="h-4 w-36" />
+        </div>
+        <Skeleton className="h-9 w-56 rounded-full sm:w-64" />
+      </div>
+      <div className="mt-4">
+        <Skeleton className="mb-4 h-4 w-2/3" />
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          {times(4).map((idx) => (
+            <div
+              key={idx}
+              className="border-border bg-card flex flex-col gap-2.5 rounded-xl border p-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                  <Skeleton className="size-9 shrink-0 rounded-xl" />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <Skeleton className="h-5 w-48 max-w-full" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                </div>
+                <Skeleton className="h-5 w-10 shrink-0" />
+              </div>
+              <div className="space-y-1.5">
+                <Skeleton className="h-3.5 w-full" />
+                <Skeleton className="h-3.5 w-2/3" />
+              </div>
+              <div className="border-border mt-auto flex items-center justify-between border-t pt-2.5">
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-4 w-12" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </SkeletonStatus>
+);

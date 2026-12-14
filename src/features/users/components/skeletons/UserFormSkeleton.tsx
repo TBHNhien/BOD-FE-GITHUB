@@ -1,0 +1,54 @@
+import type { ReactNode } from "react";
+import { PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+
+const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
+  <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
+    <div className="mb-5 flex items-start gap-3">
+      <Skeleton className="size-10 shrink-0 rounded-full" />
+      <div className="min-w-0 space-y-1.5">
+        <Skeleton className="h-5 w-44" />
+        <Skeleton className="h-3 w-64 max-w-full" />
+      </div>
+    </div>
+    <div className="min-w-0 space-y-4">{children}</div>
+  </div>
+);
+
+const FieldSkeleton = () => (
+  <div className="space-y-2">
+    <Skeleton className="h-3.5 w-28" />
+    <Skeleton className="h-9 w-full rounded-lg" />
+  </div>
+);
+
+/** Khớp `UserFormFields`: thẻ Tài khoản (lưới 2 cột) + thẻ Quyền truy cập (vai trò + công tắc trạng thái). */
+export const UserFormSkeleton = () => (
+  <SkeletonStatus label="Đang tải thông tin người dùng..." className="space-y-5">
+    <FormSectionSkeleton>
+      <div className="grid gap-4 md:grid-cols-2">
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <FieldSkeleton key={idx} />
+        ))}
+      </div>
+    </FormSectionSkeleton>
+
+    <FormSectionSkeleton>
+      <div className="grid gap-4 md:grid-cols-2">
+        <FieldSkeleton />
+        <div className="md:col-span-2">
+          <Skeleton className="h-10 w-full rounded-lg" />
+        </div>
+      </div>
+    </FormSectionSkeleton>
+  </SkeletonStatus>
+);
+
+/** Fallback cấp route cho màn chi tiết và màn tạo người dùng: breadcrumb + tiêu đề + 3 nút + form. */
+export const UserFormPageSkeleton = () => (
+  <div className="space-y-6">
+    <Skeleton className="h-4 w-48" />
+    <PageSkeleton actions={3}>
+      <UserFormSkeleton />
+    </PageSkeleton>
+  </div>
+);

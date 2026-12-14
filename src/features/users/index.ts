@@ -10,3 +10,5 @@ export type {
   UserRoleRef,
   UserUpdatePayload,
 } from "./types/user.type";
+export { UserListPageSkeleton } from "./components/skeletons/UserListSkeleton";
+export { UserFormPageSkeleton } from "./components/skeletons/UserFormSkeleton";

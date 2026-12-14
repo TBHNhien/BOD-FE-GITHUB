@@ -11,12 +11,13 @@ import {
   resolveOrgNodeLabel,
 } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
+import { ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
+import { HrDashboardSkeleton } from "../components/skeletons/HrDashboardSkeleton";
 import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
@@ -195,7 +196,7 @@ export const HrView = () => {
         />
       }
     >
-      {query.isLoading && <DashboardSkeleton />}
+      {query.isLoading && <HrDashboardSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

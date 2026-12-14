@@ -19,3 +19,4 @@ export type {
   ExpenseCategorySeedCode,
 } from "./types/company-expense.type";
 export type { ExpenseCategorySeedCode as ExpenseCategory } from "./types/company-expense.type";
+export { CompanyExpensePageSkeleton } from "./components/skeletons/CompanyExpenseSkeleton";

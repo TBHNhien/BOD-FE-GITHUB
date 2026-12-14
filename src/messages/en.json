@@ -4089,6 +4089,9 @@
       "documents": "Documents",
       "categories": "Categories"
     },
+    "categoryTabs": {
+      "all": "All"
+    },
     "createButton": "Add document",
     "createTitle": "Add accounting document",
     "editTitle": "Edit accounting document",

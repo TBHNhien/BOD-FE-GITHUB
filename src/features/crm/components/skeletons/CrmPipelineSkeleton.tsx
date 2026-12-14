@@ -1,0 +1,100 @@
+import { Skeleton, SkeletonStatus } from "@/shared/components";
+import {
+  CrmKpiCardsSkeleton,
+  CrmPaginationSkeleton,
+  CrmToolbarSkeleton,
+  times,
+} from "./CrmSkeletonParts";
+
+const CARDS_PER_COLUMN = [3, 2, 2, 1] as const;
+
+const KanbanShape = () => (
+  <div className="space-y-6">
+    <CrmKpiCardsSkeleton count={3} className="grid grid-cols-1 gap-4 sm:grid-cols-3" />
+
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4">
+      {CARDS_PER_COLUMN.map((cards, colIdx) => (
+        <div
+          key={colIdx}
+          className="border-border bg-card flex min-h-72 flex-col gap-4 rounded-2xl border border-t-4 p-5 shadow-2xs"
+        >
+          <div className="space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <Skeleton className="h-5 w-24" />
+              <Skeleton className="h-4 w-12" />
+            </div>
+            <Skeleton className="h-8 w-32" />
+            <Skeleton className="h-4 w-28" />
+          </div>
+
+          <div className="flex flex-1 flex-col gap-2.5">
+            {times(cards).map((cardIdx) => (
+              <div key={cardIdx} className="bg-muted/45 space-y-2 rounded-xl p-3.5">
+                <Skeleton className="h-5 w-4/5" />
+                <Skeleton className="h-4 w-32" />
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <Skeleton className="h-4 w-20" />
+                  <Skeleton className="h-6 w-20 rounded-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+/** Chế độ Kanban: 3 KPI + 4 cột giai đoạn (card viền trên dày), mỗi cột có tổng giá trị và các thẻ cơ hội. */
+export const CrmPipelineKanbanSkeleton = () => (
+  <SkeletonStatus label="Đang tải bảng cơ hội...">
+    <KanbanShape />
+  </SkeletonStatus>
+);
+
+/** Chế độ danh sách: lưới thẻ cơ hội 2 cột + phân trang. */
+export const CrmOpportunityCardsSkeleton = () => (
+  <SkeletonStatus label="Đang tải danh sách cơ hội..." className="space-y-5">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {times(6).map((idx) => (
+        <div
+          key={idx}
+          className="border-border bg-card space-y-3 rounded-2xl border p-5 shadow-2xs"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-5.5 w-48 max-w-full" />
+              <Skeleton className="h-4 w-32" />
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-2">
+              <Skeleton className="h-6 w-20 rounded-full" />
+              <Skeleton className="h-8 w-16 rounded-full" />
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Skeleton className="h-6 w-20 rounded-full" />
+            <Skeleton className="h-6 w-24 rounded-full" />
+          </div>
+          <div className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3">
+            {times(3).map((cell) => (
+              <div key={cell} className="min-w-0 space-y-0.5">
+                <Skeleton className="h-4 w-16 max-w-full" />
+                <Skeleton className="h-5 w-20 max-w-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <CrmPaginationSkeleton />
+  </SkeletonStatus>
+);
+
+/** Cả thân màn Cơ hội ở chế độ mặc định (Kanban): thanh lọc có nút đổi chế độ → KPI → bảng Kanban. */
+export const CrmPipelineSkeleton = () => (
+  <SkeletonStatus label="Đang tải bảng cơ hội..." className="space-y-6">
+    <CrmToolbarSkeleton viewToggle />
+    <KanbanShape />
+  </SkeletonStatus>
+);

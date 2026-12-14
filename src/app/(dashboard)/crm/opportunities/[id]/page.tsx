@@ -1,7 +1,10 @@
 import { Suspense } from "react";
-import { CrmOpportunityDetailView } from "@/features/crm";
+import {
+  CrmOpportunityDetailView,
+  CrmOpportunityDetailSkeleton,
+  CrmPageShellSkeleton,
+} from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default async function CrmOpportunityDetailPage({
@@ -10,7 +13,11 @@ export default async function CrmOpportunityDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = (
+    <CrmPageShellSkeleton breadcrumb withIcon>
+      <CrmOpportunityDetailSkeleton />
+    </CrmPageShellSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("CrmOpportunity", "Read")]} loadingFallback={fallback}>

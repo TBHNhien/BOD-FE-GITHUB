@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { OrgChartView } from "@/features/org-chart";
+import { OrgChartPageSkeleton, OrgChartView } from "@/features/org-chart";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function OrgChartPage() {
-  const fallback = <PageLoading variant="table" withHeader />;
+  const fallback = <OrgChartPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("OrgUnit", "Read")]} loadingFallback={fallback}>

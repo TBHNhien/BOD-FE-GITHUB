@@ -29,7 +29,6 @@ import { type ProjectLifecycleStatus, projectQueries, useProjectScope } from "@/
 import {
   AppButton,
   ComboChart,
-  DashboardSkeleton,
   EntityLogo,
   ErrorState,
   FilterSelect,
@@ -47,6 +46,7 @@ import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioFinanceGroup } from "../components/PortfolioFinanceGroup";
 import { PortfolioProjectCard } from "../components/PortfolioProjectCard";
+import { ProjectPortfolioSkeleton } from "../components/skeletons/ProjectPortfolioSkeleton";
 import { FEATURED_TAB_VALUES, type FeaturedTabUi } from "../constants/project-dashboard.constants";
 import { pbQueries } from "../queries/project-base.queries";
 import type {
@@ -569,7 +569,7 @@ export const ProjectPortfolioView = () => {
         </div>
       }
     >
-      {query.isLoading && !data && <DashboardSkeleton />}
+      {query.isLoading && !data && <ProjectPortfolioSkeleton isDx={isDx} />}
       {Boolean(query.error) && !query.isLoading && !data && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

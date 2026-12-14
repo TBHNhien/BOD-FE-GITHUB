@@ -10,7 +10,6 @@ import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DataCardSkeleton,
   DataPagination,
   EmptyState,
   ErrorState,
@@ -35,6 +34,10 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
+import {
+  CrmLeadCardsSkeleton,
+  CrmLeadKpiSkeleton,
+} from "../components/skeletons/CrmLeadListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 const LIST_PARSERS = {
@@ -172,6 +175,8 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
 
   const content = (
     <div className="space-y-6">
+      {funnelSummaryQuery.isLoading && <CrmLeadKpiSkeleton />}
+
       {Boolean(funnelSummaryQuery.data) && (
         <section aria-label={t("leads.kpiAria")} className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard
@@ -199,7 +204,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
         onOpenFilter={openFilterDrawer}
       />
 
-      {leadsQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+      {leadsQuery.isLoading && <CrmLeadCardsSkeleton />}
 
       {Boolean(leadsQuery.error) && (
         <ErrorState error={leadsQuery.error} onRetry={() => void leadsQuery.refetch()} />

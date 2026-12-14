@@ -6,3 +6,4 @@ export type {
   IndustryRecord,
   IndustryUpsertPayload,
 } from "./types/industry.type";
+export { IndustryListPageSkeleton } from "./components/skeletons/IndustryListSkeleton";

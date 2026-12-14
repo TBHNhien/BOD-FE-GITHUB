@@ -32,7 +32,6 @@ import {
   AppButton,
   DataListView,
   DatePickerField,
-  DetailFormSkeleton,
   ErrorState,
   FilterSelect,
   InputField,
@@ -42,7 +41,6 @@ import {
   SectionCard,
   SelectField,
   StatusBadge,
-  TableSkeleton,
   TruncatedText,
   useConfirm,
   type StatusTone,
@@ -50,6 +48,7 @@ import {
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { EntryRowListSkeleton, SaasCostsSkeleton } from "./skeletons/DataEntrySkeleton";
 import { SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
 import {
   dataEntryQueries,
@@ -841,7 +840,7 @@ export const SaasTab = ({
           error={subsQuery.error}
           isEmpty={subs.length === 0 && draftKey === null}
           onRetry={() => void subsQuery.refetch()}
-          loadingFallback={<TableSkeleton rows={4} />}
+          loadingFallback={<EntryRowListSkeleton />}
           emptyAction={addButton}
         >
           <ul className="border-border divide-border divide-y border-t">
@@ -982,7 +981,7 @@ export const SaasTab = ({
 
       {/* Phần (b): Form chi phí sản phẩm theo tháng */}
       {costsQuery.isLoading ? (
-        <DetailFormSkeleton />
+        <SaasCostsSkeleton />
       ) : costsQuery.error || !costRecord ? (
         <ErrorState error={costsQuery.error} onRetry={() => void costsQuery.refetch()} />
       ) : (

@@ -10,14 +10,12 @@ import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DataCardSkeleton,
   DataPagination,
   EmptyState,
   ErrorState,
   FilterDrawer,
   FilterSelect,
   FilterToolbar,
-  KanbanSkeleton,
   SettingsSectionPage,
   StatusBadge,
   TruncatedText,
@@ -42,6 +40,10 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
+import {
+  CrmOpportunityCardsSkeleton,
+  CrmPipelineKanbanSkeleton,
+} from "../components/skeletons/CrmPipelineSkeleton";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type {
@@ -313,7 +315,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
 
       {params.view === "kanban" && (
         <>
-          {pipelineQuery.isLoading && <KanbanSkeleton columns={4} />}
+          {pipelineQuery.isLoading && <CrmPipelineKanbanSkeleton />}
 
           {Boolean(pipelineQuery.error) && (
             <ErrorState error={pipelineQuery.error} onRetry={() => void pipelineQuery.refetch()} />
@@ -497,7 +499,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
 
       {params.view === "table" && (
         <>
-          {listQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+          {listQuery.isLoading && <CrmOpportunityCardsSkeleton />}
 
           {Boolean(listQuery.error) && (
             <ErrorState error={listQuery.error} onRetry={() => void listQuery.refetch()} />

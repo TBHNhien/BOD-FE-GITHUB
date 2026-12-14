@@ -27,7 +27,6 @@ import {
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DashboardSkeleton,
   EmptyState,
   ErrorState,
   FilterPillSelect,
@@ -41,6 +40,7 @@ import {
   ProjectFinanceSection,
   ProjectWarnings,
 } from "../components/ProjectDetailSections";
+import { ProjectDetailSkeleton } from "../components/skeletons/ProjectDetailSkeleton";
 
 const EMPTY_PROJECTS: readonly ProjectListItem[] = [];
 
@@ -176,7 +176,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         </div>
       }
     >
-      {isLoading && <DashboardSkeleton />}
+      {isLoading && <ProjectDetailSkeleton />}
       {!isLoading && Boolean(error) && (
         <ErrorState
           error={error}

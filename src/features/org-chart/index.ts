@@ -9,3 +9,4 @@ export type {
   UpdateOrgUnitHeadcountPayload,
   UpdateOrgUnitPayload,
 } from "./types/org-chart.type";
+export { OrgChartPageSkeleton } from "./components/skeletons/OrgChartSkeleton";

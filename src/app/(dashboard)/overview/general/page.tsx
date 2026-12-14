@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { GeneralView } from "@/features/dashboard";
+import { GeneralDashboardSkeleton, GeneralView } from "@/features/dashboard";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function OverviewGeneralPage() {
-  const fallback = <PageLoading variant="dashboard" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon actions={1}>
+      <GeneralDashboardSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Dashboard", "ExecutiveRead")]} loadingFallback={fallback}>

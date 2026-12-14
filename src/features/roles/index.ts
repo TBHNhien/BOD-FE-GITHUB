@@ -13,3 +13,5 @@ export type {
   RolePolicyRef,
   RoleUpdatePayload,
 } from "./types/role.type";
+export { RoleListPageSkeleton } from "./components/skeletons/RoleListSkeleton";
+export { RoleFormPageSkeleton } from "./components/skeletons/RoleFormSkeleton";

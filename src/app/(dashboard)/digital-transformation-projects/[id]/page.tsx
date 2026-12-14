@@ -1,7 +1,10 @@
 import { Suspense } from "react";
-import { ProjectDetailView, ProjectScopeProvider } from "@/features/projects";
+import {
+  ProjectDetailPageSkeleton,
+  ProjectDetailView,
+  ProjectScopeProvider,
+} from "@/features/projects";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 interface DigitalTransformationProjectDetailPageProps {
@@ -12,7 +15,7 @@ export default async function DigitalTransformationProjectDetailPage({
   params,
 }: DigitalTransformationProjectDetailPageProps) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = <ProjectDetailPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("Project", "Read")]} loadingFallback={fallback}>

@@ -17,7 +17,6 @@ import {
   RowActionsMenu,
   SettingsSectionPage,
   StatusBadge,
-  TableSkeleton,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -27,6 +26,10 @@ import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { AccountingCategoryFormDrawer } from "../components/AccountingCategoryFormDrawer";
 import { AccountingDocumentFormDrawer } from "../components/AccountingDocumentFormDrawer";
+import {
+  AccountingCategoryGridSkeleton,
+  AccountingDocumentGridSkeleton,
+} from "../components/skeletons/AccountingDocumentListSkeleton";
 import {
   accountingDocumentQueries,
   refreshAccountingDocuments,
@@ -46,6 +49,7 @@ import { ACCOUNTING_STATUS_TONE } from "../utils/accounting-document.utils";
 import { FilePreviewSheet, type FilePreviewTarget } from "../components/FilePreviewSheet";
 
 const TABS = ["documents", "categories"] as const;
+const ALL_CATEGORY_TAB = "all";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const searchParsers = {
@@ -85,7 +89,7 @@ export const AccountingDocumentListView = () => {
     record: null,
   });
   const [filterOpen, setFilterOpen] = useState(false);
-  const [draft, setDraft] = useState({ categoryId: "", status: "" });
+  const [draft, setDraft] = useState({ status: "" });
 
   const listParams = {
     year: params.year,
@@ -109,12 +113,11 @@ export const AccountingDocumentListView = () => {
       .map((y) => ({ value: String(y), label: t("yearOption", { year: y }) }));
   }, [params.year, t]);
 
-  const categoryOptions = categories.map((c) => ({ value: String(c.id), label: c.name }));
   const statusOptions = ACCOUNTING_DOCUMENT_STATUSES.map((s) => ({
     value: s,
     label: t(`status.${s}`),
   }));
-  const activeFilterCount = (params.categoryId ? 1 : 0) + (params.status ? 1 : 0);
+  const activeFilterCount = params.status ? 1 : 0;
   const nextSortOrder = categories.reduce((max, c) => Math.max(max, c.sortOrder), 0) + 10;
 
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
@@ -200,12 +203,34 @@ export const AccountingDocumentListView = () => {
       </Tabs>
 
       {params.tab === "documents" && (
+        <Tabs
+          value={params.categoryId || ALL_CATEGORY_TAB}
+          onValueChange={(next) =>
+            void setParams({ categoryId: next === ALL_CATEGORY_TAB ? "" : next })
+          }
+        >
+          <TabsList
+            variant="line"
+            aria-label={t("filters.category")}
+            className="max-w-full overflow-x-auto"
+          >
+            <TabsTrigger value={ALL_CATEGORY_TAB}>{t("categoryTabs.all")}</TabsTrigger>
+            {categories.map((category) => (
+              <TabsTrigger key={category.id} value={String(category.id)}>
+                {category.name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      )}
+
+      {params.tab === "documents" && (
         <DataListView
           loading={docsQuery.isLoading}
           error={docsQuery.error}
           isEmpty={docs.length === 0}
           onRetry={() => void docsQuery.refetch()}
-          loadingFallback={<TableSkeleton rows={5} />}
+          loadingFallback={<AccountingDocumentGridSkeleton />}
           emptyAction={createDocButton || undefined}
           toolbar={
             <FilterToolbar
@@ -214,14 +239,6 @@ export const AccountingDocumentListView = () => {
               onSearchChange={(q) => void setParams({ q })}
               inlineFilters={
                 <>
-                  <FilterSelect
-                    value={params.categoryId}
-                    onChange={(categoryId) => void setParams({ categoryId })}
-                    options={categoryOptions}
-                    placeholder={t("filters.category")}
-                    allLabel={t("filters.allCategories")}
-                    className="w-56"
-                  />
                   <FilterSelect
                     value={params.status}
                     onChange={(status) => void setParams({ status })}
@@ -234,7 +251,7 @@ export const AccountingDocumentListView = () => {
               }
               activeFilterCount={activeFilterCount}
               onOpenFilter={() => {
-                setDraft({ categoryId: params.categoryId, status: params.status });
+                setDraft({ status: params.status });
                 setFilterOpen(true);
               }}
             />
@@ -298,7 +315,7 @@ export const AccountingDocumentListView = () => {
           error={categoriesQuery.error}
           isEmpty={categories.length === 0}
           onRetry={() => void categoriesQuery.refetch()}
-          loadingFallback={<TableSkeleton rows={3} />}
+          loadingFallback={<AccountingCategoryGridSkeleton />}
           emptyAction={createCatButton || undefined}
         >
           <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -341,21 +358,13 @@ export const AccountingDocumentListView = () => {
       <FilterDrawer
         open={filterOpen}
         onOpenChange={setFilterOpen}
-        hasActiveDraft={Boolean(draft.categoryId || draft.status)}
-        onClear={() => setDraft({ categoryId: "", status: "" })}
+        hasActiveDraft={Boolean(draft.status)}
+        onClear={() => setDraft({ status: "" })}
         onApply={() => {
           void setParams(draft);
           setFilterOpen(false);
         }}
       >
-        <FilterSelect
-          label={t("filters.category")}
-          value={draft.categoryId}
-          onChange={(categoryId) => setDraft((d) => ({ ...d, categoryId }))}
-          options={categoryOptions}
-          placeholder={t("filters.category")}
-          allLabel={t("filters.allCategories")}
-        />
         <FilterSelect
           label={t("filters.status")}
           value={draft.status}

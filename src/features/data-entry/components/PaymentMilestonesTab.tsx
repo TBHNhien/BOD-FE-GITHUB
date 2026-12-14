@@ -31,7 +31,6 @@ import {
   SectionCard,
   SelectField,
   StatusBadge,
-  TableSkeleton,
   TruncatedText,
   useConfirm,
   type StatusTone,
@@ -43,6 +42,7 @@ import {
   todayInBusinessZone,
 } from "@/shared/utils/date.utils";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { EntryRowListSkeleton } from "./skeletons/DataEntrySkeleton";
 import { PAYMENT_MILESTONE_STATUSES } from "../constants/data-entry.constants";
 import { dataEntryQueries, refreshPaymentMilestones } from "../queries/data-entry.queries";
 import {
@@ -435,7 +435,7 @@ export const PaymentMilestonesTab = ({
           error={query.error}
           isEmpty={items.length === 0 && draftKey === null}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={4} />}
+          loadingFallback={<EntryRowListSkeleton />}
           emptyAction={addButton}
         >
           <ul className="border-border divide-border divide-y border-t">

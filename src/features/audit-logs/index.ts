@@ -8,3 +8,4 @@ export type {
   AuditLogListResult,
   AuditLogModifiedField,
 } from "./types/audit-log.type";
+export { AuditLogListPageSkeleton } from "./components/skeletons/AuditLogListSkeleton";

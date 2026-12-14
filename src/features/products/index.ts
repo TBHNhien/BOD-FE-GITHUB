@@ -19,3 +19,5 @@ export type {
   ProductAnalyticsResponse,
   ProductLookupsResponse,
 } from "./types/product-analytics.type";
+export { ProductListPageSkeleton } from "./components/skeletons/ProductListSkeleton";
+export { ProductFormPageSkeleton } from "./components/skeletons/ProductFormSkeleton";

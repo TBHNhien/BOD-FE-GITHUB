@@ -7,11 +7,11 @@ import {
   FilterDrawer,
   FilterToolbar,
   SettingsSectionPage,
-  TableSkeleton,
 } from "@/shared/components";
 import { AuditLogCardList } from "../components/AuditLogCardList";
 import { AuditLogDetailDrawer } from "../components/AuditLogDetailDrawer";
 import { AuditLogFilterFields } from "../components/AuditLogFilterFields";
+import { AuditLogListSkeleton } from "../components/skeletons/AuditLogListSkeleton";
 import { useAuditLogListController } from "../hooks/useAuditLogListController";
 
 export const AuditLogListView = () => {
@@ -50,7 +50,7 @@ export const AuditLogListView = () => {
           error={query.error}
           isEmpty={items.length === 0}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={6} />}
+          loadingFallback={<AuditLogListSkeleton />}
           toolbar={
             <FilterToolbar
               searchValue={params.q}

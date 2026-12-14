@@ -32,8 +32,8 @@ import {
   RowActionsMenu,
   SectionCard,
   SelectField,
+  SkeletonStatus,
   StatusBadge,
-  TableSkeleton,
   useConfirm,
   type StatusTone,
 } from "@/shared/components";
@@ -42,6 +42,7 @@ import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { crmKeys } from "../queries/crm.queries";
 import { formatCrmDate } from "./crm-ui";
+import { CrmLinkRowsSkeleton } from "./skeletons/CrmSkeletonParts";
 
 const NONE_VALUE = "__none__";
 const FORM_ID = "customer-saas-subscription-form";
@@ -487,7 +488,9 @@ export const CustomerSaasSubscriptionsTab = ({
         {!canReadSubs ? (
           <p className="text-muted-foreground text-sm">{t("customers.saasAttach.noAccess")}</p>
         ) : subsQuery.isLoading ? (
-          <TableSkeleton rows={3} />
+          <SkeletonStatus label="Đang tải gói SaaS của khách hàng...">
+            <CrmLinkRowsSkeleton rows={3} />
+          </SkeletonStatus>
         ) : subsQuery.error ? (
           <ErrorState error={subsQuery.error} onRetry={() => void subsQuery.refetch()} />
         ) : items.length === 0 ? (

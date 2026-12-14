@@ -7,11 +7,12 @@ import { ArrowLeft, Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
-import { AppButton, DetailFormSkeleton, ErrorState, Page, StatusBadge } from "@/shared/components";
+import { AppButton, ErrorState, Page, StatusBadge } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { PartnerFormFields } from "../components/PartnerFormFields";
 import { PartnerUsagePanel } from "../components/PartnerUsagePanel";
+import { PartnerDetailSkeleton } from "../components/skeletons/PartnerDetailSkeleton";
 import {
   resolvePartnerStatusLabel,
   resolvePartnerStatusTone,
@@ -109,7 +110,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
         </>
       }
     >
-      {query.isLoading && <DetailFormSkeleton />}
+      {query.isLoading && <PartnerDetailSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

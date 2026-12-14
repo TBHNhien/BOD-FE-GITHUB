@@ -84,3 +84,8 @@ export type {
   UpdateOrigin,
   UploadedDocumentFile,
 } from "./types/project-dossier.type";
+export { ProjectListPageSkeleton } from "./components/skeletons/ProjectListSkeleton";
+export {
+  ProjectCreatePageSkeleton,
+  ProjectDetailPageSkeleton,
+} from "./components/skeletons/ProjectDetailSkeleton";

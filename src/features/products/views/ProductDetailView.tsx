@@ -12,18 +12,12 @@ import { ProductSaasPackagesSection } from "@/features/saas-categories";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import {
-  AppButton,
-  DetailFormSkeleton,
-  ErrorState,
-  Page,
-  StatusBadge,
-  useConfirm,
-} from "@/shared/components";
+import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { ProductFormFields } from "../components/ProductFormFields";
+import { ProductFormSkeleton } from "../components/skeletons/ProductFormSkeleton";
 import { resolveProductStatusTone } from "../configs/product.columns";
 import { PRODUCT_STATUS_PRESETS, type KnownProductStatus } from "../constants/product.constants";
 import { productKeys, productQueries } from "../queries/product.queries";
@@ -189,7 +183,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
         </>
       }
     >
-      {query.isLoading && <DetailFormSkeleton />}
+      {query.isLoading && <ProductFormSkeleton summary />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

@@ -1,3 +1,5 @@
 export { DocumentsPlaceholderView } from "./views/DocumentsPlaceholderView";
 export { BodSalesAiView } from "./views/BodSalesAiView";
+export { DocumentsOverviewSkeleton } from "./components/skeletons/DocumentsOverviewSkeleton";
+export { AiChatSkeleton } from "./components/skeletons/AiChatSkeleton";
 export type { AiChatExchange, AiChatHistory } from "./types/ai-chat.type";

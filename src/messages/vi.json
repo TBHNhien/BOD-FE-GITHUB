@@ -4090,6 +4090,9 @@
       "documents": "Hồ sơ",
       "categories": "Danh mục"
     },
+    "categoryTabs": {
+      "all": "Tất cả"
+    },
     "createButton": "Thêm hồ sơ",
     "createTitle": "Thêm hồ sơ kế toán",
     "editTitle": "Sửa hồ sơ kế toán",

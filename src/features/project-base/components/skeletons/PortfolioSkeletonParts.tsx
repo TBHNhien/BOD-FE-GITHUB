@@ -1,0 +1,66 @@
+import {
+  ChartSkeleton,
+  DonutRingSkeleton,
+  LegendSkeleton,
+  SectionCardSkeleton,
+  Skeleton,
+} from "@/shared/components";
+
+/** Khớp `LegendDonutCard` / `SaasCustomerStatusPanel`: vòng + chú giải 6:6, xếp dọc khi card hẹp. */
+export const LegendDonutCardSkeleton = ({
+  className,
+  legendRows = 4,
+}: {
+  className?: string;
+  legendRows?: number;
+}) => (
+  <SectionCardSkeleton className={className}>
+    <div className="@container">
+      <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">
+        <DonutRingSkeleton className="mx-auto w-36 max-w-40 sm:@min-[18rem]:w-full" />
+        <LegendSkeleton rows={legendRows} />
+      </div>
+    </div>
+  </SectionCardSkeleton>
+);
+
+/** Khớp `ComboChart` (SVG viewBox 640 co theo bề rộng, trần `max-w-2xl`) + hàng chú giải bên dưới. */
+export const ComboChartSkeleton = ({ series = 3 }: { series?: number }) => (
+  <>
+    <ChartSkeleton className="mx-auto aspect-[640/220] w-full max-w-2xl" />
+    <div className="mt-2 flex justify-center gap-x-5">
+      {Array.from({ length: series }).map((_, idx) => (
+        <Skeleton key={idx} className="h-4 w-16" />
+      ))}
+    </div>
+  </>
+);
+
+/** Khớp tầng P&L của màn Tổng Quan (Dự Án / CĐS / SaaS): thẻ số liệu + biểu đồ theo tháng. */
+export const PortfolioPnlSkeleton = ({
+  rows = 4,
+  withNote = false,
+}: {
+  rows?: number;
+  /** Dòng ghi chú nhỏ dưới các ô số (SaaS). */
+  withNote?: boolean;
+}) => (
+  <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <SectionCardSkeleton className="lg:col-span-5 xl:col-span-4" bodyClassName="space-y-2.5">
+      {Array.from({ length: rows }).map((_, idx) => (
+        <div key={idx} className="bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5">
+          <Skeleton className="size-4 shrink-0 rounded-sm" />
+          <div className="min-w-0 space-y-2">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-5 w-28" />
+          </div>
+        </div>
+      ))}
+      {withNote && <Skeleton className="mt-1 h-4 w-3/4" />}
+    </SectionCardSkeleton>
+
+    <SectionCardSkeleton className="lg:col-span-7 xl:col-span-8">
+      <ComboChartSkeleton />
+    </SectionCardSkeleton>
+  </div>
+);

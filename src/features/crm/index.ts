@@ -6,6 +6,14 @@ export { CrmOpportunityDetailView } from "./views/CrmOpportunityDetailView";
 export { CrmCustomerListView } from "./views/CrmCustomerListView";
 export { CrmCustomer360View } from "./views/CrmCustomer360View";
 export { CustomerFormDrawer } from "./components/CustomerFormDrawer";
+export { CrmPageShellSkeleton, CrmSettingsSkeleton } from "./components/skeletons/CrmSkeletonParts";
+export { CrmFunnelSkeleton } from "./components/skeletons/CrmFunnelSkeleton";
+export { CrmLeadListSkeleton } from "./components/skeletons/CrmLeadListSkeleton";
+export { CrmLeadDetailSkeleton } from "./components/skeletons/CrmLeadDetailSkeleton";
+export { CrmPipelineSkeleton } from "./components/skeletons/CrmPipelineSkeleton";
+export { CrmOpportunityDetailSkeleton } from "./components/skeletons/CrmOpportunityDetailSkeleton";
+export { CrmCustomerListSkeleton } from "./components/skeletons/CrmCustomerListSkeleton";
+export { CrmCustomer360Skeleton } from "./components/skeletons/CrmCustomer360Skeleton";
 export { crmKeys, crmQueries } from "./queries/crm.queries";
 export type {
   CrmCustomer360Data,

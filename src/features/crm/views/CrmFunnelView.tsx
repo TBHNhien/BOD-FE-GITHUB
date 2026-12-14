@@ -10,7 +10,6 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   AppTooltip,
-  DataCardSkeleton,
   DateInput,
   ErrorState,
   FilterDrawer,
@@ -25,6 +24,11 @@ import { CRM_PRIORITY_TONE } from "../constants/crm.constants";
 import { CrmConversionFunnel } from "../components/CrmConversionFunnel";
 import { CrmFunnelTrendChart } from "../components/CrmFunnelTrendChart";
 import { CrmStatusBreakdownSection } from "../components/CrmStatusBreakdownSection";
+import {
+  CrmFunnelSkeleton,
+  CrmPriorityLeadsSkeleton,
+  CrmTrendChartSkeleton,
+} from "../components/skeletons/CrmFunnelSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 /** 12 tháng của năm hiện tại: mỗi tháng một khoảng `fromDate`–`toDate` (YYYY-MM-DD) để gọi API phễu. */
@@ -172,7 +176,7 @@ export const CrmFunnelView = () => {
       }
     >
       <div className="space-y-6">
-        {funnelQuery.isLoading && <DataCardSkeleton count={4} columns={2} />}
+        {funnelQuery.isLoading && <CrmFunnelSkeleton />}
 
         {Boolean(funnelQuery.error) && (
           <ErrorState error={funnelQuery.error} onRetry={() => void funnelQuery.refetch()} />
@@ -213,7 +217,7 @@ export const CrmFunnelView = () => {
                 titleIcon={Layers}
                 className="h-full lg:col-span-3"
               >
-                {trendLoading && <DataCardSkeleton count={2} columns={2} />}
+                {trendLoading && <CrmTrendChartSkeleton />}
                 {!trendLoading && Boolean(trendError) && (
                   <ErrorState
                     error={trendError}
@@ -270,7 +274,7 @@ export const CrmFunnelView = () => {
                 viewAllHref={PATHS.CRM.LEADS}
                 viewAllLabel={t("overview.priorityLeads.viewAll")}
               >
-                {priorityLeadsQuery.isLoading && <DataCardSkeleton count={3} columns={2} />}
+                {priorityLeadsQuery.isLoading && <CrmPriorityLeadsSkeleton />}
 
                 {!priorityLeadsQuery.isLoading && priorityLeads.length === 0 && (
                   <p className="text-muted-foreground py-6 text-center text-sm">

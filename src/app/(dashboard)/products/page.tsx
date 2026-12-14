@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { ProductListView } from "@/features/products";
+import { ProductListPageSkeleton, ProductListView } from "@/features/products";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function ProductsPage() {
-  const fallback = <PageLoading variant="table" withHeader />;
+  const fallback = <ProductListPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("Product", "ReadAll")]} loadingFallback={fallback}>

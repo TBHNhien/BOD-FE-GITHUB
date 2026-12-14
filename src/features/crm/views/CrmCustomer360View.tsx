@@ -21,7 +21,6 @@ import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DetailFormSkeleton,
   EntityLogo,
   ErrorState,
   getCustomerLogoUrl,
@@ -48,6 +47,7 @@ import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "..
 import { CrossSellDrawer } from "../components/CrossSellDrawer";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
 import { CustomerSaasSubscriptionsTab } from "../components/CustomerSaasSubscriptionsTab";
+import { CrmCustomer360Skeleton } from "../components/skeletons/CrmCustomer360Skeleton";
 import { crmQueries } from "../queries/crm.queries";
 
 const CUSTOMER_TABS = ["profile", "projects", "saas", "opportunities", "leads"] as const;
@@ -94,7 +94,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
   if (detailQuery.isLoading) {
     return (
       <Page title={t("customers.detailTitle")} titleIcon={Building2} breadcrumb={breadcrumb}>
-        <DetailFormSkeleton />
+        <CrmCustomer360Skeleton />
       </Page>
     );
   }

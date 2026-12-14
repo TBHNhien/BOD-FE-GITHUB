@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { DataEntryView } from "@/features/data-entry";
+import { DataEntryPageSkeleton, DataEntryView } from "@/features/data-entry";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function DataEntryPage() {
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = <DataEntryPageSkeleton />;
 
   return (
     <PolicyGuard

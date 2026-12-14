@@ -10,10 +10,10 @@ import {
   FilterSelect,
   FilterToolbar,
   SettingsSectionPage,
-  TableSkeleton,
 } from "@/shared/components";
 import { SaasCategoryCardList } from "../components/SaasCategoryCardList";
 import { SaasCategoryFormDrawer } from "../components/SaasCategoryFormDrawer";
+import { SaasCategoryListSkeleton } from "../components/skeletons/SaasCategoryListSkeleton";
 import { useSaasCategoryListController } from "../hooks/useSaasCategoryListController";
 
 const STATUS_VALUES = ["active", "inactive"] as const;
@@ -63,7 +63,7 @@ export const SaasCategoryListView = () => {
           error={query.error}
           isEmpty={items.length === 0}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={6} />}
+          loadingFallback={<SaasCategoryListSkeleton />}
           emptyAction={createButton}
           toolbar={
             <FilterToolbar

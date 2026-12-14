@@ -1,0 +1,64 @@
+import { Skeleton, SkeletonStatus } from "@/shared/components";
+import {
+  CrmKpiCardsSkeleton,
+  CrmPaginationSkeleton,
+  CrmToolbarSkeleton,
+  times,
+} from "./CrmSkeletonParts";
+
+export const CRM_LEAD_KPI_GRID = "grid grid-cols-1 gap-4 md:grid-cols-3";
+
+const LeadCardsShape = () => (
+  <div className="space-y-5">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {times(6).map((idx) => (
+        <div
+          key={idx}
+          className="border-border bg-card space-y-3 rounded-2xl border p-5 shadow-2xs"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-5.5 w-48 max-w-full" />
+              <Skeleton className="h-4 w-40 max-w-full" />
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1.5">
+              <Skeleton className="h-6 w-20 rounded-full" />
+              <Skeleton className="h-6 w-16 rounded-full" />
+            </div>
+          </div>
+          <div className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 sm:grid-cols-3">
+            {times(3).map((cell) => (
+              <div key={cell} className="min-w-0 space-y-0.5">
+                <Skeleton className="h-4 w-14" />
+                <Skeleton className="h-4 w-20 max-w-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <CrmPaginationSkeleton />
+  </div>
+);
+
+/** Hàng 3 KPI tiềm năng (hiện khi truy vấn phễu tổng còn chạy). */
+export const CrmLeadKpiSkeleton = () => (
+  <CrmKpiCardsSkeleton count={3} className={CRM_LEAD_KPI_GRID} />
+);
+
+/** Lưới thẻ tiềm năng + phân trang — thay vùng danh sách khi truy vấn danh sách còn chạy. */
+export const CrmLeadCardsSkeleton = () => (
+  <SkeletonStatus label="Đang tải danh sách tiềm năng...">
+    <LeadCardsShape />
+  </SkeletonStatus>
+);
+
+/** Cả thân màn Tiềm năng: 3 KPI → thanh lọc → lưới thẻ 2 cột → phân trang. */
+export const CrmLeadListSkeleton = () => (
+  <SkeletonStatus label="Đang tải danh sách tiềm năng..." className="space-y-6">
+    <CrmLeadKpiSkeleton />
+    <CrmToolbarSkeleton />
+    <LeadCardsShape />
+  </SkeletonStatus>
+);

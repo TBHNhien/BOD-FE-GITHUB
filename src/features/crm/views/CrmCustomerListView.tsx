@@ -21,7 +21,6 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { Can } from "@/shared/auth/Can";
 import {
   AppButton,
-  DataCardSkeleton,
   DataPagination,
   EmptyState,
   EntityLogo,
@@ -42,6 +41,7 @@ import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
+import { CrmCustomerPortfolioSkeleton } from "../components/skeletons/CrmCustomerListSkeleton";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmCustomer360Data, CrmCustomerListItem } from "../types/crm.type";
@@ -221,7 +221,7 @@ export const CrmCustomerListView = () => {
           onOpenFilter={openFilterDrawer}
         />
 
-        {portfolioQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+        {portfolioQuery.isLoading && <CrmCustomerPortfolioSkeleton />}
 
         {Boolean(portfolioQuery.error) && (
           <ErrorState error={portfolioQuery.error} onRetry={() => void portfolioQuery.refetch()} />

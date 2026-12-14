@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { PartnerListView } from "@/features/partners";
+import { PartnerListView, PartnerListSkeleton } from "@/features/partners";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function CrmPartnersPage() {
-  const fallback = <PageLoading variant="table" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon>
+      <PartnerListSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>

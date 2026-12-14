@@ -6,15 +6,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { FileText, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
-import {
-  DetailFormSkeleton,
-  ErrorState,
-  KpiTile,
-  SectionCard,
-  useConfirm,
-} from "@/shared/components";
+import { ErrorState, KpiTile, SectionCard, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
+import { FinanceTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_FINANCE_FORM,
@@ -132,7 +127,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     updatedBy,
   ]);
 
-  if (query.isLoading) return <DetailFormSkeleton />;
+  if (query.isLoading) return <FinanceTabSkeleton />;
   if (query.error || !record) {
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { SaasDetailView } from "@/features/saas";
+import { SaasDetailSkeleton, SaasDetailView } from "@/features/saas";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 interface SaasDetailPageProps {
@@ -10,7 +10,11 @@ interface SaasDetailPageProps {
 
 export default async function SaasDetailPage({ params }: SaasDetailPageProps) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = (
+    <PageSkeleton breadcrumb withIcon actions={2}>
+      <SaasDetailSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Product", "Read")]} loadingFallback={fallback}>

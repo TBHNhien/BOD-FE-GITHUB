@@ -20,7 +20,6 @@ import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DetailFormSkeleton,
   ErrorState,
   Page,
   SectionCard,
@@ -44,6 +43,7 @@ import {
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
+import { CrmOpportunityDetailSkeleton } from "../components/skeletons/CrmOpportunityDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
@@ -105,7 +105,7 @@ export const CrmOpportunityDetailView = ({
         titleIcon={BriefcaseBusiness}
         breadcrumb={breadcrumb}
       >
-        <DetailFormSkeleton />
+        <CrmOpportunityDetailSkeleton />
       </Page>
     );
   }

@@ -15,7 +15,6 @@ import {
   FilterSelect,
   SectionCard,
   SettingsSectionPage,
-  TableSkeleton,
   Tabs,
   TabsContent,
   TabsList,
@@ -26,6 +25,11 @@ import {
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { ExpenseCategoryCatalogPanel } from "../components/ExpenseCategoryCatalogPanel";
 import { ExpenseYearGrid } from "../components/ExpenseYearGrid";
+import {
+  ExpenseMonthlySkeleton,
+  ExpenseSummarySkeleton,
+  ExpenseYearGridSkeleton,
+} from "../components/skeletons/CompanyExpenseSkeleton";
 import {
   resolveExpenseCategoryColor,
   toAmountNumber,
@@ -235,56 +239,66 @@ export const CompanyExpenseListView = ({
         <TabsContent value="expenses" className="space-y-5">
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
             <SectionCard titleIcon={ChartPie} title={t("summaryTitle")}>
-              {summary.data?.totals.totalAmount === null || byCategory.length === 0 ? (
-                <p className="text-muted-foreground py-6 text-center text-sm">{t("noSummary")}</p>
-              ) : (
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("summaryTitle")}
-                    segments={byCategory.map((c) => ({
-                      label: c.categoryName,
-                      value: toAmountNumber(c.totals.totalAmount),
-                      color: resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
-                    }))}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {formatVndCurrency(total)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">{t("totalLabel")}</span>
-                      </>
-                    }
-                  />
-                  <ul className="w-full space-y-2 text-xs">
-                    {byCategory.map((c) => (
-                      <li key={c.categoryId} className="flex items-center justify-between gap-2">
-                        <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                          <span
-                            className="size-2.5 shrink-0 rounded-xs"
-                            style={{
-                              background: resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
-                            }}
-                          />
-                          <TruncatedText text={c.categoryName} />
-                        </span>
-                        <span className="text-foreground font-semibold tabular-nums">
-                          {formatVndCurrency(toAmountNumber(c.totals.totalAmount))}
-                          {c.sharePercent !== null && ` (${c.sharePercent}%)`}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {summary.isLoading && <ExpenseSummarySkeleton />}
+              {!summary.isLoading &&
+                (summary.data?.totals.totalAmount === null || byCategory.length === 0) && (
+                  <p className="text-muted-foreground py-6 text-center text-sm">{t("noSummary")}</p>
+                )}
+              {!summary.isLoading &&
+                summary.data?.totals.totalAmount !== null &&
+                byCategory.length > 0 && (
+                  <div className="flex flex-col items-center gap-4">
+                    <DonutChart
+                      size={160}
+                      thickness={32}
+                      showPercent
+                      ariaLabel={t("summaryTitle")}
+                      segments={byCategory.map((c) => ({
+                        label: c.categoryName,
+                        value: toAmountNumber(c.totals.totalAmount),
+                        color: resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
+                      }))}
+                      center={
+                        <>
+                          <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                            {formatVndCurrency(total)}
+                          </span>
+                          <span className="text-muted-foreground text-xs">{t("totalLabel")}</span>
+                        </>
+                      }
+                    />
+                    <ul className="w-full space-y-2 text-xs">
+                      {byCategory.map((c) => (
+                        <li key={c.categoryId} className="flex items-center justify-between gap-2">
+                          <span className="text-foreground inline-flex min-w-0 items-center gap-2">
+                            <span
+                              className="size-2.5 shrink-0 rounded-xs"
+                              style={{
+                                background: resolveExpenseCategoryColor(
+                                  c.categoryId,
+                                  c.categoryCode,
+                                ),
+                              }}
+                            />
+                            <TruncatedText text={c.categoryName} />
+                          </span>
+                          <span className="text-foreground font-semibold tabular-nums">
+                            {formatVndCurrency(toAmountNumber(c.totals.totalAmount))}
+                            {c.sharePercent !== null && ` (${c.sharePercent}%)`}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
             </SectionCard>
 
             <SectionCard stretch titleIcon={ChartColumnIncreasing} title={t("monthlyTitle")}>
-              {monthly.length === 0 ? (
+              {summary.isLoading && <ExpenseMonthlySkeleton />}
+              {!summary.isLoading && monthly.length === 0 && (
                 <p className="text-muted-foreground py-6 text-center text-sm">{t("noSummary")}</p>
-              ) : (
+              )}
+              {!summary.isLoading && monthly.length > 0 && (
                 <ComboChart
                   xAxis="month"
                   yAxis="millionVnd"
@@ -343,7 +357,7 @@ export const CompanyExpenseListView = ({
           {canReadTotals && renderTotals?.({ year })}
 
           {gridLoading ? (
-            <TableSkeleton rows={6} />
+            <ExpenseYearGridSkeleton />
           ) : gridError ? (
             <SectionCard titleIcon={LayoutGrid} title={t("gridTitle", { year })}>
               <p className="text-destructive py-6 text-center text-sm">{t("gridLoadError")}</p>

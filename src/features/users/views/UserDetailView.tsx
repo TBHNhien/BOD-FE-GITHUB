@@ -12,16 +12,10 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
-import {
-  AppButton,
-  DetailFormSkeleton,
-  ErrorState,
-  Page,
-  StatusBadge,
-  useConfirm,
-} from "@/shared/components";
+import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { UserFormSkeleton } from "../components/skeletons/UserFormSkeleton";
 import { UserFormFields } from "../components/UserFormFields";
 import { isSystemUserId } from "../constants/user.constants";
 import { userKeys, userQueries } from "../queries/user.queries";
@@ -139,8 +133,16 @@ export const UserDetailView = ({ id }: { id: string }) => {
 
   if (detailQuery.isLoading) {
     return (
-      <Page title={t("editTitle")} subtitle={t("subtitle")}>
-        <DetailFormSkeleton />
+      <Page
+        title={t("editTitle")}
+        subtitle={t("subtitle")}
+        // Giữ breadcrumb ngay khi đang tải để tiêu đề không bị đẩy xuống lúc dữ liệu về.
+        breadcrumb={[
+          { label: t("title"), href: canList ? PATHS.USERS.ROOT : undefined },
+          { label: t("editTitle") },
+        ]}
+      >
+        <UserFormSkeleton />
       </Page>
     );
   }

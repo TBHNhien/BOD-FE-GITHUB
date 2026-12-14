@@ -11,3 +11,4 @@ export type {
   SaasCategoryRecord,
   SaasCategoryWritePayload,
 } from "./types/saas-category.type";
+export { SaasCategoryListPageSkeleton } from "./components/skeletons/SaasCategoryListSkeleton";

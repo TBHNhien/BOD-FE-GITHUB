@@ -22,13 +22,13 @@ import {
   SectionCard,
   SelectField,
   StatusBadge,
-  TableSkeleton,
   TruncatedText,
   useConfirm,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { EntryRowListSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryQueries, refreshPlannedExpenses } from "../queries/data-entry.queries";
 import {
   plannedExpenseRowSchema,
@@ -323,7 +323,7 @@ export const PlannedExpensesTab = ({
           error={query.error}
           isEmpty={items.length === 0 && draftKey === null}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={4} />}
+          loadingFallback={<EntryRowListSkeleton />}
           emptyAction={addButton}
         >
           <ul className="border-border divide-border divide-y border-t">

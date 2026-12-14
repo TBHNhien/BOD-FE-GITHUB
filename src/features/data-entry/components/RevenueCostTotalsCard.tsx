@@ -8,15 +8,10 @@ import { dashboardKeys } from "@/features/dashboard";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { ENV } from "@/shared/config/env";
-import {
-  AppButton,
-  ErrorState,
-  NumericInput,
-  SectionCard,
-  TableSkeleton,
-} from "@/shared/components";
+import { AppButton, ErrorState, NumericInput, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { TotalsGridSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryKeys, dataEntryQueries } from "../queries/data-entry.queries";
 import { saveRevenueCostTotals } from "../services/data-entry.service";
 import { buildRevenueTotalsAutofill } from "../utils/data-entry.autofill";
@@ -144,7 +139,7 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
         )
       }
     >
-      {query.isLoading && <TableSkeleton rows={2} />}
+      {query.isLoading && <TotalsGridSkeleton />}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isSuccess && (
         <div className="space-y-3">

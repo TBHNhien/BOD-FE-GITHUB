@@ -10,11 +10,11 @@ import {
   FilterDrawer,
   FilterToolbar,
   SettingsSectionPage,
-  TableSkeleton,
 } from "@/shared/components";
 import { IndustryCardList } from "../components/IndustryCardList";
 import { IndustryFilterFields } from "../components/IndustryFilterFields";
 import { IndustryFormDrawer } from "../components/IndustryFormDrawer";
+import { IndustryListSkeleton } from "../components/skeletons/IndustryListSkeleton";
 import { useIndustryListController } from "../hooks/useIndustryListController";
 
 /** Danh mục lĩnh vực dùng chung cho Dự án và Sản phẩm — đặt trong Phân hệ Cấu hình hệ thống (6.3). */
@@ -58,7 +58,7 @@ export const IndustryListView = () => {
           error={query.error}
           isEmpty={items.length === 0}
           onRetry={() => void query.refetch()}
-          loadingFallback={<TableSkeleton rows={6} />}
+          loadingFallback={<IndustryListSkeleton />}
           emptyAction={createButton}
           toolbar={
             <FilterToolbar

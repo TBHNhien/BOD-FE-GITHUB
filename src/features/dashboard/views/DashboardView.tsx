@@ -6,9 +6,10 @@ import { ChartPie, Landmark, ReceiptText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
+import { ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
+import { ExecutiveDashboardSkeleton } from "../components/skeletons/ExecutiveDashboardSkeleton";
 import { AccountingDocumentsCard } from "../components/executive/AccountingDocumentsCard";
 import { AccountingRevenueCostCard } from "../components/executive/AccountingRevenueCostCard";
 import {
@@ -224,7 +225,7 @@ export const DashboardView = () => {
         />
       }
     >
-      {isLoading && <DashboardSkeleton />}
+      {isLoading && <ExecutiveDashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && Boolean(overview) && Boolean(extra) && Boolean(pnlFigures) && (
         <div className="space-y-7">

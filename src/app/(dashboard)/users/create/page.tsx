@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { UserCreateView } from "@/features/users";
+import { UserCreateView, UserFormPageSkeleton } from "@/features/users";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function UserCreatePage() {
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = <UserFormPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("User", "Create")]} loadingFallback={fallback}>

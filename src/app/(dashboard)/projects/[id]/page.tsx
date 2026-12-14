@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import { ProjectDetailView } from "@/features/projects";
+import { ProjectDetailPageSkeleton, ProjectDetailView } from "@/features/projects";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 interface ProjectDetailPageProps {
@@ -10,7 +9,7 @@ interface ProjectDetailPageProps {
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
+  const fallback = <ProjectDetailPageSkeleton />;
 
   return (
     <PolicyGuard policies={[buildPolicy("Project", "Read")]} loadingFallback={fallback}>

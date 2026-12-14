@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { DashboardView } from "@/features/dashboard";
+import { DashboardView, ExecutiveDashboardSkeleton } from "@/features/dashboard";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function DashboardPage() {
-  const fallback = <PageLoading variant="dashboard" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon actions={1}>
+      <ExecutiveDashboardSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Dashboard", "ExecutiveRead")]} loadingFallback={fallback}>

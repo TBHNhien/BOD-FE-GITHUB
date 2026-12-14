@@ -95,6 +95,18 @@ export { ErrorState } from "./feedback/ErrorState";
 export { Skeleton } from "@/shared/ui/skeleton";
 export { DashboardSkeleton } from "./feedback/DashboardSkeleton";
 export {
+  ChartSkeleton,
+  DonutRingSkeleton,
+  FilterToolbarSkeleton,
+  LegendSkeleton,
+  OverviewGroupSkeleton,
+  PageHeaderSkeleton,
+  PageSkeleton,
+  SectionCardSkeleton,
+  SkeletonStatus,
+  TabsSkeleton,
+} from "./feedback/SkeletonBlocks";
+export {
   TableSkeleton,
   KanbanSkeleton,
   DataCardSkeleton,

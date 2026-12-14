@@ -12,7 +12,6 @@ import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
-  DetailFormSkeleton,
   ErrorState,
   Page,
   Tabs,
@@ -29,6 +28,7 @@ import { useProjectScope } from "../context/project-scope";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
+import { ProjectDetailSkeleton } from "../components/skeletons/ProjectDetailSkeleton";
 import { isClosedLifecycleStatus } from "../constants/project.constants";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
@@ -175,7 +175,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         </>
       }
     >
-      {query.isLoading && <DetailFormSkeleton />}
+      {query.isLoading && <ProjectDetailSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

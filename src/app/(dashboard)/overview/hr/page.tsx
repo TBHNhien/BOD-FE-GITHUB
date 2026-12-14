@@ -1,11 +1,15 @@
 import { Suspense } from "react";
-import { HrView } from "@/features/dashboard";
+import { HrDashboardSkeleton, HrView } from "@/features/dashboard";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
+import { PageSkeleton } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function OverviewHrPage() {
-  const fallback = <PageLoading variant="dashboard" withHeader />;
+  const fallback = (
+    <PageSkeleton withIcon actions={1}>
+      <HrDashboardSkeleton />
+    </PageSkeleton>
+  );
 
   return (
     <PolicyGuard policies={[buildPolicy("Dashboard", "ExecutiveRead")]} loadingFallback={fallback}>

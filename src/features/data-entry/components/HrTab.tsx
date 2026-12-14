@@ -13,9 +13,10 @@ import {
   resolveOrgNodeLabel,
 } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DetailFormSkeleton, ErrorState, SectionCard, useConfirm } from "@/shared/components";
+import { ErrorState, SectionCard, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
+import { HrTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryQueries, refreshHrMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_HR_FORM,
@@ -195,7 +196,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     updatedBy,
   ]);
 
-  if (query.isLoading) return <DetailFormSkeleton />;
+  if (query.isLoading) return <HrTabSkeleton />;
   if (query.error || !record) {
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }

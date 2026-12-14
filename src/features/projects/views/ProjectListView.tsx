@@ -10,9 +10,7 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  KanbanSkeleton,
   SettingsSectionPage,
-  TableSkeleton,
   toast,
   ViewModeToggle,
   type ListViewMode,
@@ -21,6 +19,10 @@ import { ProjectCardList } from "../components/ProjectCardList";
 import { ProjectFilterFields } from "../components/ProjectFilterFields";
 import { ProjectKanbanBoard } from "../components/ProjectKanbanBoard";
 import { ProjectStatusReasonDrawer } from "../components/ProjectStatusReasonDrawer";
+import {
+  ProjectCardGridSkeleton,
+  ProjectKanbanSkeleton,
+} from "../components/skeletons/ProjectListSkeleton";
 import { useProjectScope } from "../context/project-scope";
 import { useProjectListController } from "../hooks/useProjectListController";
 import type { ProjectListItem } from "../types/project.type";
@@ -95,7 +97,7 @@ export const ProjectListView = () => {
           isEmpty={params.view === "kanban" ? kanbanEmpty : items.length === 0}
           onRetry={() => void (params.view === "kanban" ? refetchKanban() : query.refetch())}
           loadingFallback={
-            params.view === "kanban" ? <KanbanSkeleton /> : <TableSkeleton rows={6} />
+            params.view === "kanban" ? <ProjectKanbanSkeleton /> : <ProjectCardGridSkeleton />
           }
           emptyAction={
             <Can policy="Project.Create">
