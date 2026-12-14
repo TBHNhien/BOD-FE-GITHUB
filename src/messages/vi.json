@@ -2251,6 +2251,7 @@
         "noStartDateGroup": "Chưa Có Ngày Bắt Đầu ({count} Dự Án)",
         "noStartDateLabel": "Chưa Có Ngày Bắt Đầu",
         "projectCount": "{count} Dự Án",
+        "collapsedBadge": "Đã Thu Gọn",
         "pageSummary": "Trang {page}/{totalPages} · {total} Dự Án",
         "prevPage": "Trang Trước",
         "nextPage": "Trang Sau"

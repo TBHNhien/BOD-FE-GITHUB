@@ -110,6 +110,16 @@ export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
   const [listPage, setListPage] = useState(1);
+  const [collapsedQuarters, setCollapsedQuarters] = useState<Record<string, boolean>>({});
+  const [collapsedSubGroups, setCollapsedSubGroups] = useState<Record<string, boolean>>({});
+
+  const toggleQuarter = (key: string) => {
+    setCollapsedQuarters((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleSubGroup = (key: string) => {
+    setCollapsedSubGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const {
     params: periodParams,
@@ -773,6 +783,7 @@ export const ProjectPortfolioView = () => {
                 ) : (
                   <div className="space-y-6">
                     {featuredQuarterGroups.map((group) => {
+                      const isCollapsed = Boolean(collapsedQuarters[group.key]);
                       const quarterLabel =
                         group.quarter !== null
                           ? t("portfolio.list.quarterLabel", { quarter: group.quarter })
@@ -783,89 +794,130 @@ export const ProjectPortfolioView = () => {
 
                       return (
                         <section key={group.key} className="space-y-3.5">
-                          <div className="bg-primary/[0.08] border-l-primary flex items-center justify-between gap-3 rounded-r-xl border-l-[3px] px-4 py-2">
-                            <h3 className="text-accent-foreground text-sm font-bold tracking-tight">
+                          <button
+                            type="button"
+                            aria-expanded={!isCollapsed}
+                            onClick={() => toggleQuarter(group.key)}
+                            className={cn(
+                              "focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-r-xl border-l-[3px] px-4 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                              isCollapsed
+                                ? "bg-muted/65 border-l-muted-foreground/45 hover:bg-muted"
+                                : "bg-primary/[0.08] border-l-primary hover:bg-primary/[0.13]",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "text-sm font-bold tracking-tight",
+                                isCollapsed ? "text-muted-foreground" : "text-accent-foreground",
+                              )}
+                            >
                               {quarterLabel}
-                            </h3>
-                            <span className="bg-card/90 border-primary/15 text-primary shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums">
-                              {quarterCountLabel}
                             </span>
-                          </div>
+                            <span
+                              className={cn(
+                                "shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums",
+                                isCollapsed
+                                  ? "bg-card border-border text-muted-foreground"
+                                  : "bg-card/90 border-primary/15 text-primary",
+                              )}
+                            >
+                              {isCollapsed
+                                ? `${t("portfolio.list.collapsedBadge")} · ${quarterCountLabel}`
+                                : quarterCountLabel}
+                            </span>
+                          </button>
 
-                          <div className="space-y-3.5">
-                            {group.subGroups.map((subGroup) => {
-                              const subLogoUrl = !isDx
-                                ? getCustomerLogoUrl(
-                                    subGroup.customerPartnerId,
-                                    subGroup.customerLogoFileId,
-                                  )
-                                : null;
-                              const subCountLabel = t("portfolio.list.projectCount", {
-                                count: subGroup.items.length,
-                              });
+                          {!isCollapsed && (
+                            <div className="space-y-3.5">
+                              {group.subGroups.map((subGroup) => {
+                                const isSubCollapsed = Boolean(collapsedSubGroups[subGroup.key]);
+                                const subLogoUrl = !isDx
+                                  ? getCustomerLogoUrl(
+                                      subGroup.customerPartnerId,
+                                      subGroup.customerLogoFileId,
+                                    )
+                                  : null;
+                                const subCountLabel = t("portfolio.list.projectCount", {
+                                  count: subGroup.items.length,
+                                });
 
-                              return (
-                                <div
-                                  key={subGroup.key}
-                                  className="bg-muted/45 border-border/75 space-y-3 rounded-2xl border p-3.5"
-                                >
-                                  <div className="flex items-center justify-between gap-3 px-0.5">
-                                    <div className="flex min-w-0 items-center gap-2.5">
-                                      {subLogoUrl ? (
-                                        <EntityLogo
-                                          src={subLogoUrl}
-                                          alt={subGroup.label}
-                                          fallbackIcon={Building2}
-                                          size="sm"
-                                          className="size-6 shrink-0 rounded-md"
-                                        />
-                                      ) : (
+                                return (
+                                  <div
+                                    key={subGroup.key}
+                                    className={cn(
+                                      "border-border/75 rounded-2xl border transition-colors",
+                                      isSubCollapsed
+                                        ? "bg-muted/35 p-2"
+                                        : "bg-muted/45 space-y-3 p-3.5",
+                                    )}
+                                  >
+                                    <button
+                                      type="button"
+                                      aria-expanded={!isSubCollapsed}
+                                      onClick={() => toggleSubGroup(subGroup.key)}
+                                      className="hover:bg-muted/70 focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-1.5 py-1 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                                    >
+                                      <span className="flex min-w-0 items-center gap-2.5">
+                                        {subLogoUrl ? (
+                                          <EntityLogo
+                                            src={subLogoUrl}
+                                            alt={subGroup.label}
+                                            fallbackIcon={Building2}
+                                            size="sm"
+                                            className="size-6 shrink-0 rounded-md"
+                                          />
+                                        ) : (
+                                          <span
+                                            aria-hidden
+                                            className={cn(
+                                              "h-3.5 w-1 shrink-0 rounded-full",
+                                              subGroup.isUnassigned || isSubCollapsed
+                                                ? "bg-muted-foreground/40"
+                                                : "bg-brand/80",
+                                            )}
+                                          />
+                                        )}
                                         <span
-                                          aria-hidden
                                           className={cn(
-                                            "h-3.5 w-1 shrink-0 rounded-full",
-                                            subGroup.isUnassigned
-                                              ? "bg-muted-foreground/40"
-                                              : "bg-brand/80",
+                                            "truncate text-[13px] font-semibold tracking-tight",
+                                            subGroup.isUnassigned || isSubCollapsed
+                                              ? "text-muted-foreground"
+                                              : "text-foreground",
                                           )}
-                                        />
-                                      )}
-                                      <span
-                                        className={cn(
-                                          "truncate text-[13px] font-semibold tracking-tight",
-                                          subGroup.isUnassigned
-                                            ? "text-muted-foreground"
-                                            : "text-foreground",
-                                        )}
-                                      >
-                                        {subGroup.label}
+                                        >
+                                          {subGroup.label}
+                                        </span>
                                       </span>
-                                    </div>
-                                    <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
-                                      {subCountLabel}
-                                    </span>
-                                  </div>
+                                      <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+                                        {isSubCollapsed
+                                          ? `${t("portfolio.list.collapsedBadge")} · ${subCountLabel}`
+                                          : subCountLabel}
+                                      </span>
+                                    </button>
 
-                                  <div className={getSubGroupGridClass(subGroup.items.length)}>
-                                    {subGroup.items.map((project, itemIndex) => (
-                                      <div
-                                        key={project.id}
-                                        className={getSubGroupCardSpanClass(
-                                          subGroup.items.length,
-                                          itemIndex,
-                                        )}
-                                      >
-                                        <PortfolioProjectCard
-                                          project={project}
-                                          hideCustomerMeta={!isDx}
-                                        />
+                                    {!isSubCollapsed && (
+                                      <div className={getSubGroupGridClass(subGroup.items.length)}>
+                                        {subGroup.items.map((project, itemIndex) => (
+                                          <div
+                                            key={project.id}
+                                            className={getSubGroupCardSpanClass(
+                                              subGroup.items.length,
+                                              itemIndex,
+                                            )}
+                                          >
+                                            <PortfolioProjectCard
+                                              project={project}
+                                              hideCustomerMeta={!isDx}
+                                            />
+                                          </div>
+                                        ))}
                                       </div>
-                                    ))}
+                                    )}
                                   </div>
-                                </div>
-                              );
-                            })}
-                          </div>
+                                );
+                              })}
+                            </div>
+                          )}
                         </section>
                       );
                     })}
