@@ -7,6 +7,10 @@ export interface DonutLegendItem {
   label: string;
   /** Màu ô vuông; bỏ trống = không có ô (VD dòng "Tổng") nhưng vẫn giữ thẳng cột. */
   color?: string;
+  /** Icon nhỏ thay cho ô màu lát vòng (dùng cho chỉ số phụ không vẽ lên Donut). */
+  icon?: ReactNode;
+  /** Vẽ đường kẻ đứt mảnh phía trên dòng này để tách lát Donut và chỉ số phụ. */
+  dividerBefore?: boolean;
   /** Giá trị chính, đã format (có thể tô màu riêng). */
   value: ReactNode;
   /** Tỷ trọng, đã format kèm `%` — hiện mờ trong ngoặc sau giá trị. */
@@ -35,16 +39,29 @@ export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps)
     {items.map((item) => {
       const label = (
         <>
-          <span
-            aria-hidden
-            className="size-2.5 shrink-0 rounded-xs"
-            style={{ backgroundColor: item.color ?? "transparent" }}
-          />
+          {item.icon ? (
+            <span aria-hidden className="inline-flex size-3 shrink-0 items-center justify-center">
+              {item.icon}
+            </span>
+          ) : (
+            <span aria-hidden className="inline-flex size-3 shrink-0 items-center justify-center">
+              <span
+                className="size-2.5 rounded-xs"
+                style={{ backgroundColor: item.color ?? "transparent" }}
+              />
+            </span>
+          )}
           <TruncatedText text={item.label} lines={1} className="text-foreground" />
         </>
       );
       return (
         <li key={item.key} className="contents">
+          {item.dividerBefore && (
+            <span
+              aria-hidden
+              className="border-border/80 col-span-2 my-0.5 border-t border-dashed"
+            />
+          )}
           {onItemClick ? (
             <button
               type="button"

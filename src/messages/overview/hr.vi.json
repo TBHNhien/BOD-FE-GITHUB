@@ -132,9 +132,11 @@
   "levels": {
     "title": "Cấp Độ",
     "subtitle": "Cấp Bậc Nhân Sự",
-    "executive": "BOD",
-    "manager": "Quản Lý",
-    "staff": "Nhân Viên"
+    "executive": "BĐH",
+    "manager": "Leader",
+    "staff": "Member",
+    "contractor": "CTV",
+    "intern": "Intern"
   },
   "tenures": {
     "title": "Thâm Niên",

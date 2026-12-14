@@ -132,9 +132,11 @@
   "levels": {
     "title": "Levels",
     "subtitle": "Seniority Distribution",
-    "executive": "BOD",
-    "manager": "Managers",
-    "staff": "Staff"
+    "executive": "Executive Board",
+    "manager": "Leader",
+    "staff": "Member",
+    "contractor": "Contractor",
+    "intern": "Intern"
   },
   "tenures": {
     "title": "Tenure",

@@ -17,6 +17,8 @@ export const HR_WORKFORCE_KEYS: readonly HrWorkforceKey[] = [
   "levelExecutive",
   "levelManager",
   "levelStaff",
+  "levelContractor",
+  "levelIntern",
 ];
 
 export const DATA_ENTRY_TABS: readonly DataEntryTabKey[] = [

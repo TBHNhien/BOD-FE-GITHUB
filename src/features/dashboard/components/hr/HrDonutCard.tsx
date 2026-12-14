@@ -4,7 +4,8 @@ import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { ReactNode } from "react";
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { DonutChart, DonutLegend, type DonutLegendItem, SectionCard } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
 const DEFAULT_PALETTE = CHART_PALETTE;
@@ -28,6 +29,8 @@ interface HrDonutCardProps {
   palette?: readonly string[];
   mock?: boolean;
   className?: string;
+  /** Dòng tổng hợp bổ sung vào cùng bảng chú thích (không tô lát vòng, VD Nghỉ Việc · Lương TB). */
+  extraLegendItems?: readonly DonutLegendItem[];
   /** Dòng chốt dưới biểu đồ (VD "Bình quân nhân sự: …"). */
   footer?: ReactNode;
   /** Số ở tâm vòng khi khác tổng các phần (VD Quân số nhập tay); mặc định = tổng các phần. */
@@ -46,6 +49,7 @@ export const HrDonutCard = ({
   palette = DEFAULT_PALETTE,
   mock = false,
   className,
+  extraLegendItems,
   footer,
   centerValue,
 }: HrDonutCardProps) => {
@@ -61,7 +65,7 @@ export const HrDonutCard = ({
       title={title}
       titleIcon={titleIcon}
       subtitle={subtitle}
-      className={className}
+      className={cn("h-full", className)}
     >
       {total <= 0 ? (
         <p className="text-muted-foreground py-8 text-center text-sm">{tCommon("emptyTitle")}</p>
@@ -93,13 +97,16 @@ export const HrDonutCard = ({
               />
             </div>
             <DonutLegend
-              items={shown.map((row, i) => ({
-                key: row.code,
-                label: row.label,
-                color: colorOf(i),
-                value: formatNumber(row.headcount),
-                share: `${formatDecimal((row.headcount / total) * 100)}%`,
-              }))}
+              items={[
+                ...shown.map((row, i) => ({
+                  key: row.code,
+                  label: row.label,
+                  color: colorOf(i),
+                  value: formatNumber(row.headcount),
+                  share: `${formatDecimal((row.headcount / total) * 100)}%`,
+                })),
+                ...(extraLegendItems ?? []),
+              ]}
             />
           </div>
         </div>

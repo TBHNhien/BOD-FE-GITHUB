@@ -218,32 +218,25 @@ export const HrView = () => {
                 rows={flowRows}
                 palette={FLOW_COLORS}
                 centerValue={rawHeadcount > 0 ? rawHeadcount : undefined}
-                footer={
-                  <>
-                    <p className="text-muted-foreground mb-2 flex items-center justify-center gap-1.5">
-                      <UserMinus aria-hidden className="text-destructive size-4 shrink-0" />
-                      {t("headcountFlow.leavers")}:
-                      <span className="text-destructive text-sm font-bold tabular-nums">
+                extraLegendItems={[
+                  {
+                    key: "leavers",
+                    label: t("headcountFlow.leavers"),
+                    dividerBefore: true,
+                    icon: <UserMinus className="text-destructive size-3" />,
+                    value: (
+                      <span className={leaversNow > 0 ? "text-destructive" : undefined}>
                         {formatNumber(leaversNow)}
                       </span>
-                    </p>
-                    <p className="text-muted-foreground inline-flex items-center gap-1.5">
-                      <Wallet aria-hidden className="text-primary size-4 shrink-0" />
-                      {t("headcountFlow.avgCostLabel")}
-                    </p>
-                    <p className="mt-0.5">
-                      <span className="text-foreground text-base font-bold tabular-nums">
-                        {avgCostVnd !== null ? formatVndCurrency(avgCostVnd) : "—"}
-                      </span>
-                      {avgCostVnd !== null && (
-                        <span className="text-muted-foreground">
-                          {" "}
-                          {t("headcountFlow.avgCostUnit")}
-                        </span>
-                      )}
-                    </p>
-                  </>
-                }
+                    ),
+                  },
+                  {
+                    key: "avgSalary",
+                    label: t("headcountFlow.avgCostLabel"),
+                    icon: <Wallet className="text-primary size-3" />,
+                    value: avgCostVnd !== null ? formatVndCurrency(avgCostVnd) : "—",
+                  },
+                ]}
               />
               <HrDonutCard
                 titleIcon={ChartPie}

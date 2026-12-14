@@ -1208,6 +1208,8 @@ const HR_LEVEL_KEYS = [
   ["levelExecutive", "executive"],
   ["levelManager", "manager"],
   ["levelStaff", "staff"],
+  ["levelContractor", "contractor"],
+  ["levelIntern", "intern"],
 ] as const satisfies readonly (readonly [
   HrWorkforceKey,
   HrDashboardData["levels"][number]["code"],

@@ -4,8 +4,8 @@ import type { BlockDataStatus } from "./dashboard.type";
 
 /** 2 mốc thâm niên: > 6 tháng (6 – < 12 tháng) và > 1 năm (BOD 08/12/2026). */
 export type HrTenureCode = "from6to12m" | "over1y";
-/** Cấp bậc nhập tay (HR_METRICS `levelExecutive/levelManager/levelStaff`). */
-export type HrLevelCode = "executive" | "manager" | "staff";
+/** Cấp bậc nhập tay (HR_METRICS `levelExecutive/levelManager/levelStaff/levelContractor/levelIntern`). */
+export type HrLevelCode = "executive" | "manager" | "staff" | "contractor" | "intern";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
 export type HrKpiKey =
   "headcount" | "hires" | "leavers" | "attritionRate" | "avgCost" | "productivity";

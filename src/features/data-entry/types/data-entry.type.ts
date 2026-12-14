@@ -216,7 +216,9 @@ export type HrWorkforceKey =
   | "tenureOver1Year"
   | "levelExecutive"
   | "levelManager"
-  | "levelStaff";
+  | "levelStaff"
+  | "levelContractor"
+  | "levelIntern";
 
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;

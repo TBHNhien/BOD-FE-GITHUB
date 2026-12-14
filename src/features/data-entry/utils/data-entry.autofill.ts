@@ -66,9 +66,11 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
 
 export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValues => {
   const levelExecutive = randomInt(4, 6);
-  const levelManager = randomInt(12, 18);
-  const levelStaff = randomInt(70, 80);
-  const headcount = levelExecutive + levelManager + levelStaff;
+  const levelManager = randomInt(10, 15);
+  const levelStaff = randomInt(55, 68);
+  const levelContractor = randomInt(4, 8);
+  const levelIntern = randomInt(3, 6);
+  const headcount = levelExecutive + levelManager + levelStaff + levelContractor + levelIntern;
   const hires = randomInt(1, 4);
   return {
     hires: String(hires),
@@ -82,6 +84,8 @@ export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValue
     levelExecutive: String(levelExecutive),
     levelManager: String(levelManager),
     levelStaff: String(levelStaff),
+    levelContractor: String(levelContractor),
+    levelIntern: String(levelIntern),
     // Khớp tổng cấp bậc để không bật cảnh báo lệch quân số.
     headcount: String(headcount),
     baseSalary: String(randomInt(12, 16) * 100_000_000),

@@ -228,10 +228,9 @@ export const DashboardView = () => {
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && Boolean(overview) && Boolean(extra) && Boolean(pnlFigures) && (
         <div className="space-y-7">
-          {/* Section 1: Tài chính (3 biểu đồ tròn) */}
+          {/* Section 1: Tài chính (3 biểu đồ tròn: Doanh Thu → Chi Phí → P&L) */}
           <OverviewGroup title={t("groups.finance")} icon={Landmark} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              <ExecutivePnlDonutCard figures={pnlFigures!} />
               <StructureDonutCard
                 titleIcon={ChartPie}
                 title={t("revenueStructure.title")}
@@ -246,6 +245,7 @@ export const DashboardView = () => {
                 items={costItems}
                 colors={COST_GROUPS.map((g) => g.color)}
               />
+              <ExecutivePnlDonutCard figures={pnlFigures!} />
             </div>
           </OverviewGroup>
 
