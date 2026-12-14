@@ -6,10 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
   Building2,
-  CalendarRange,
   ChartColumnIncreasing,
   ChartPie,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Coins,
@@ -32,8 +30,10 @@ import {
   AppButton,
   ComboChart,
   DashboardSkeleton,
+  EntityLogo,
   ErrorState,
   FilterSelect,
+  getCustomerLogoUrl,
   OverviewGroup,
   Page,
   SectionCard,
@@ -80,6 +80,26 @@ const quarterOfStartDate = (startDate: string | null): number | null => {
   return Math.floor((month - 1) / 3) + 1;
 };
 
+/** Giữ nguyên thứ tự tuần tự, chỉ dàn đều các thẻ dự án bên trong mỗi nhóm cho đầy 100% bề rộng. */
+const getSubGroupGridClass = (count: number): string => {
+  if (count <= 1) return "grid grid-cols-1 gap-4";
+  if (count === 2 || count === 4) return "grid grid-cols-1 gap-4 md:grid-cols-2";
+  if (count === 3) return "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3";
+  return "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6";
+};
+
+const getSubGroupCardSpanClass = (count: number, index: number): string => {
+  if (count === 3 && index === 2) return "md:col-span-2 xl:col-span-1";
+  if (count < 5) return "";
+
+  const mdClass = count % 2 === 1 && index === count - 1 ? "md:col-span-2" : "";
+  const rem = count % 3;
+  let xlClass = "xl:col-span-2";
+  if (rem === 2 && index >= count - 2) xlClass = "xl:col-span-3";
+  else if (rem === 1 && index >= count - 4) xlClass = "xl:col-span-3";
+  return cn(mdClass, xlClass);
+};
+
 const filterParsers = {
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
   salesUserId: parseAsString.withDefault(""),
@@ -90,11 +110,6 @@ export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
   const [listPage, setListPage] = useState(1);
-  const [collapsedQuarters, setCollapsedQuarters] = useState<Record<string, boolean>>({});
-
-  const toggleQuarter = (key: string) => {
-    setCollapsedQuarters((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   const {
     params: periodParams,
@@ -312,11 +327,73 @@ export const ProjectPortfolioView = () => {
     }
     return [...groups.entries()]
       .sort(([a], [b]) => (a ?? 99) - (b ?? 99))
-      .map(([quarter, items]) => ({
-        key: quarter !== null ? `Q${quarter}` : "no-start-date",
-        quarter,
-        items,
-      }));
+      .map(([quarter, items]) => {
+        const quarterKey = quarter !== null ? `Q${quarter}` : "no-start-date";
+        const subMap = new Map<
+          string,
+          {
+            key: string;
+            label: string;
+            isUnassigned: boolean;
+            customerPartnerId: number | null;
+            customerLogoFileId: number | null;
+            items: typeof pagedFeaturedItems;
+          }
+        >();
+
+        for (const project of items) {
+          if (isDx) {
+            const rawProvince =
+              project.customerPartnerId !== null
+                ? (provinceByCustomer.get(project.customerPartnerId) ?? null)
+                : null;
+            const subId = rawProvince ? rawProvince.trim().toLowerCase() : "__no_province__";
+            const subKey = `${quarterKey}::${subId}`;
+            const existing = subMap.get(subKey);
+            if (existing) {
+              existing.items.push(project);
+            } else {
+              subMap.set(subKey, {
+                key: subKey,
+                label: rawProvince ? rawProvince.trim() : t("portfolio.list.noProvince"),
+                isUnassigned: !rawProvince,
+                customerPartnerId: null,
+                customerLogoFileId: null,
+                items: [project],
+              });
+            }
+          } else {
+            const rawCustomer = project.customerName?.trim() || null;
+            const subId =
+              project.customerPartnerId !== null
+                ? `partner-${project.customerPartnerId}`
+                : rawCustomer
+                  ? `name-${rawCustomer.toLowerCase()}`
+                  : "__no_customer__";
+            const subKey = `${quarterKey}::${subId}`;
+            const existing = subMap.get(subKey);
+            if (existing) {
+              existing.items.push(project);
+            } else {
+              subMap.set(subKey, {
+                key: subKey,
+                label: rawCustomer ?? t("portfolio.list.noCustomer"),
+                isUnassigned: !rawCustomer,
+                customerPartnerId: project.customerPartnerId,
+                customerLogoFileId: project.customerLogoFileId ?? null,
+                items: [project],
+              });
+            }
+          }
+        }
+
+        return {
+          key: quarterKey,
+          quarter,
+          items,
+          subGroups: [...subMap.values()],
+        };
+      });
   })();
 
   // Cơ cấu doanh thu theo tỉnh (Chuyển đổi số): lấy thẳng từ `projects/dashboard` (`provinceRevenueBreakdown`).
@@ -694,46 +771,101 @@ export const ProjectPortfolioView = () => {
                     {t("portfolio.list.empty")}
                   </p>
                 ) : (
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     {featuredQuarterGroups.map((group) => {
-                      const isCollapsed = Boolean(collapsedQuarters[group.key]);
-                      const groupTitle =
+                      const quarterLabel =
                         group.quarter !== null
-                          ? t("portfolio.list.quarterGroup", {
-                              quarter: group.quarter,
-                              count: group.items.length,
-                            })
-                          : t("portfolio.list.noStartDateGroup", {
-                              count: group.items.length,
-                            });
+                          ? t("portfolio.list.quarterLabel", { quarter: group.quarter })
+                          : t("portfolio.list.noStartDateLabel");
+                      const quarterCountLabel = t("portfolio.list.projectCount", {
+                        count: group.items.length,
+                      });
 
                       return (
-                        <section key={group.key} className="space-y-3">
-                          <button
-                            type="button"
-                            aria-expanded={!isCollapsed}
-                            onClick={() => toggleQuarter(group.key)}
-                            className="text-foreground border-border hover:bg-muted/50 focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-b px-1.5 py-2 text-left text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                          >
-                            <span className="inline-flex items-center gap-1.5">
-                              <CalendarRange aria-hidden className="text-primary size-4 shrink-0" />
-                              {groupTitle}
+                        <section key={group.key} className="space-y-3.5">
+                          <div className="bg-primary/[0.08] border-l-primary flex items-center justify-between gap-3 rounded-r-xl border-l-[3px] px-4 py-2">
+                            <h3 className="text-accent-foreground text-sm font-bold tracking-tight">
+                              {quarterLabel}
+                            </h3>
+                            <span className="bg-card/90 border-primary/15 text-primary shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums">
+                              {quarterCountLabel}
                             </span>
-                            <ChevronDown
-                              aria-hidden
-                              className={cn(
-                                "text-muted-foreground size-4 shrink-0 transition-transform duration-200",
-                                isCollapsed && "-rotate-90",
-                              )}
-                            />
-                          </button>
-                          {!isCollapsed && (
-                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                              {group.items.map((project) => (
-                                <PortfolioProjectCard key={project.id} project={project} />
-                              ))}
-                            </div>
-                          )}
+                          </div>
+
+                          <div className="space-y-3.5">
+                            {group.subGroups.map((subGroup) => {
+                              const subLogoUrl = !isDx
+                                ? getCustomerLogoUrl(
+                                    subGroup.customerPartnerId,
+                                    subGroup.customerLogoFileId,
+                                  )
+                                : null;
+                              const subCountLabel = t("portfolio.list.projectCount", {
+                                count: subGroup.items.length,
+                              });
+
+                              return (
+                                <div
+                                  key={subGroup.key}
+                                  className="bg-muted/45 border-border/75 space-y-3 rounded-2xl border p-3.5"
+                                >
+                                  <div className="flex items-center justify-between gap-3 px-0.5">
+                                    <div className="flex min-w-0 items-center gap-2.5">
+                                      {subLogoUrl ? (
+                                        <EntityLogo
+                                          src={subLogoUrl}
+                                          alt={subGroup.label}
+                                          fallbackIcon={Building2}
+                                          size="sm"
+                                          className="size-6 shrink-0 rounded-md"
+                                        />
+                                      ) : (
+                                        <span
+                                          aria-hidden
+                                          className={cn(
+                                            "h-3.5 w-1 shrink-0 rounded-full",
+                                            subGroup.isUnassigned
+                                              ? "bg-muted-foreground/40"
+                                              : "bg-brand/80",
+                                          )}
+                                        />
+                                      )}
+                                      <span
+                                        className={cn(
+                                          "truncate text-[13px] font-semibold tracking-tight",
+                                          subGroup.isUnassigned
+                                            ? "text-muted-foreground"
+                                            : "text-foreground",
+                                        )}
+                                      >
+                                        {subGroup.label}
+                                      </span>
+                                    </div>
+                                    <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+                                      {subCountLabel}
+                                    </span>
+                                  </div>
+
+                                  <div className={getSubGroupGridClass(subGroup.items.length)}>
+                                    {subGroup.items.map((project, itemIndex) => (
+                                      <div
+                                        key={project.id}
+                                        className={getSubGroupCardSpanClass(
+                                          subGroup.items.length,
+                                          itemIndex,
+                                        )}
+                                      >
+                                        <PortfolioProjectCard
+                                          project={project}
+                                          hideCustomerMeta={!isDx}
+                                        />
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
                         </section>
                       );
                     })}
