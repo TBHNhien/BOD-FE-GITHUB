@@ -44,6 +44,7 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
@@ -311,7 +312,12 @@ export const SaasPortfolioView = () => {
       )}
 
       {!portfolioQuery.isLoading && !portfolioQuery.error && Boolean(data) && (
-        <div className="space-y-7">
+        <div
+          className={cn(
+            "space-y-7 transition-opacity duration-200",
+            portfolioQuery.isPlaceholderData && "opacity-65",
+          )}
+        >
           {/* Tầng 1: Tổng Quan — 3 biểu đồ Donut ngang hàng */}
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

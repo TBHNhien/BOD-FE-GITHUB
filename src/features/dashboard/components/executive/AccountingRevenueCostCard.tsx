@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartColumn } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ComboChart, ErrorState, SectionCard, Skeleton } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { dashboardQueries } from "../../queries/dashboard.queries";
 import {
   DASHBOARD_PERIOD_TYPE,
@@ -47,7 +48,12 @@ export const AccountingRevenueCostCard = ({
       {query.isLoading && <Skeleton className="h-60 w-full rounded-xl" />}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isSuccess && (
-        <div className="space-y-3 pt-1.5">
+        <div
+          className={cn(
+            "space-y-3 pt-1.5 transition-opacity duration-200",
+            query.isPlaceholderData && "opacity-60",
+          )}
+        >
           <ComboChart
             labels={points.map((p) => `T${p.month}`)}
             bars={[

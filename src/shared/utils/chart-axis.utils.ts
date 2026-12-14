@@ -18,3 +18,24 @@ export const shortenSameYearLabels = (labels: readonly string[]): readonly strin
     ? labels.map((label) => label.slice(0, -(year.length + 1)))
     : labels;
 };
+
+/** Tổng độ dài Euclidean của chuỗi điểm SVG (dùng cho hiệu ứng vẽ đường `stroke-dashoffset`). */
+export const polylineLength = (points: readonly { x: number; y: number }[]): number => {
+  let total = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    total += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+  }
+  return Math.max(1, total);
+};
+
+/** Tạo chuỗi SVG path khép kín từ đường line xuống `baseY` để tô vùng gradient dịu bên dưới. */
+export const buildAreaPath = (
+  points: readonly { x: number; y: number }[],
+  baseY: number,
+): string => {
+  if (points.length < 2) return "";
+  const first = points[0];
+  const last = points[points.length - 1];
+  const line = points.map((p) => `${p.x},${p.y}`).join(" L ");
+  return `M ${first.x},${baseY} L ${line} L ${last.x},${baseY} Z`;
+};

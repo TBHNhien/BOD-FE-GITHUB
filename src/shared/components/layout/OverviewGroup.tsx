@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { AppButton } from "../data-display/AppButton";
+import { CollapsibleContent } from "./CollapsibleContent";
 
 interface ToggleButtonProps {
   expanded: boolean;
@@ -28,7 +29,10 @@ const ToggleButton = ({ expanded, controlsId, title, onToggle }: ToggleButtonPro
     >
       <ChevronDown
         aria-hidden
-        className={cn("size-4 transition-transform duration-200", !expanded && "-rotate-90")}
+        className={cn(
+          "size-4 transition-transform duration-500 ease-[var(--ease-macos)]",
+          !expanded && "-rotate-90",
+        )}
       />
     </AppButton>
   );
@@ -48,7 +52,7 @@ export interface OverviewGroupProps {
  * Section chuẩn cho các màn BOD Dashboard: một khung card lớn bọc trọn các biểu đồ con
  * (Section Wrapper Rule — họp BOD 04/12/2026, để vuốt trên điện thoại không lẫn chart giữa các phân khu).
  * Thanh tiêu đề dính dưới thanh tiêu đề trang khi cuộn (<640px: top-14, md:top-28, lg:top-30),
- * cho phép thu gọn/mở rộng từng section mà vẫn giữ biểu đồ trong DOM.
+ * cho phép thu gọn/mở rộng mượt (`grid-template-rows`) mà vẫn giữ biểu đồ trong DOM.
  */
 export const OverviewGroup = ({
   title,
@@ -68,13 +72,16 @@ export const OverviewGroup = ({
     <section
       aria-label={title}
       className={cn(
-        "bg-card border-border rounded-2xl border px-3 shadow-2xs sm:px-4",
-        expanded && "pb-4",
-        isPrimary ? "space-y-5" : "space-y-4",
+        "ds-reveal-card bg-card border-border rounded-2xl border px-3 shadow-2xs sm:px-4",
         className,
       )}
     >
-      <div className="border-border bg-card/95 sticky top-14 z-10 -mx-3 flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b px-3 py-2.5 backdrop-blur-sm sm:static sm:-mx-4 sm:px-4 md:sticky md:top-28 lg:top-30">
+      <div
+        className={cn(
+          "bg-card/95 sticky top-14 z-10 -mx-3 flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl px-3 py-2.5 backdrop-blur-sm transition-[border-color,border-radius] duration-500 sm:static sm:-mx-4 sm:px-4 md:sticky md:top-28 lg:top-30",
+          expanded ? "border-border border-b" : "rounded-b-2xl border-b border-transparent",
+        )}
+      >
         <h2
           className={cn(
             "text-foreground inline-flex items-center gap-2 tracking-tight",
@@ -107,9 +114,13 @@ export const OverviewGroup = ({
           />
         </div>
       </div>
-      <div id={contentId} hidden={!expanded} className={isPrimary ? "space-y-5" : "space-y-4"}>
+      <CollapsibleContent
+        open={expanded}
+        id={contentId}
+        innerClassName={cn(isPrimary ? "space-y-5 pt-5 pb-4" : "space-y-4 pt-4 pb-4")}
+      >
         {children}
-      </div>
+      </CollapsibleContent>
     </section>
   );
 };

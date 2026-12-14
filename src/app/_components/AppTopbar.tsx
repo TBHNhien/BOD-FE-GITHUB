@@ -20,7 +20,6 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
-import { cn } from "@/shared/utils/cn";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -92,7 +91,11 @@ export const AppTopbar = () => {
     <div className="border-border bg-card/95 sticky top-0 z-40 hidden h-16 items-center gap-4 border-b px-5 backdrop-blur-sm lg:flex">
       {/* Cụm trái rộng đúng bằng cột sidebar (+ lề nội dung) để ô tìm kiếm bắt đầu thẳng hàng với vùng nội dung. */}
       <div
-        className={cn("flex shrink-0 items-center gap-3", !hidden && (collapsed ? "w-20" : "w-70"))}
+        className="flex shrink-0 items-center gap-3"
+        style={{
+          width: hidden ? "11.5rem" : collapsed ? "5rem" : "17.5rem",
+          transition: "width 500ms var(--ease-macos)",
+        }}
       >
         <button
           type="button"

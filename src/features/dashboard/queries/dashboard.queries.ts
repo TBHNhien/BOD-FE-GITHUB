@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getExecutiveCustomerSegments,
@@ -25,23 +25,27 @@ export const dashboardQueries = {
       queryKey: dashboardKeys.overview(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutiveOverview(params, { signal })),
+      placeholderData: keepPreviousData,
     }),
   portfolio: (params: ExecutiveDashboardFilterParams) =>
     queryOptions({
       queryKey: dashboardKeys.portfolio(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutivePortfolio(params, { signal })),
+      placeholderData: keepPreviousData,
     }),
   customerSegments: (params: ExecutiveDashboardFilterParams) =>
     queryOptions({
       queryKey: dashboardKeys.customerSegments(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutiveCustomerSegments(params, { signal })),
+      placeholderData: keepPreviousData,
     }),
   revenueCostMonths: (year: number) =>
     queryOptions({
       queryKey: dashboardKeys.revenueCostMonths(year),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutiveRevenueCostMonths(year, { signal })),
+      placeholderData: keepPreviousData,
     }),
 };

@@ -13,6 +13,7 @@ import {
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
+import { cn } from "@/shared/utils/cn";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
@@ -201,7 +202,12 @@ export const HrView = () => {
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(data) && (
-        <div className="space-y-7">
+        <div
+          className={cn(
+            "space-y-7 transition-opacity duration-200",
+            query.isPlaceholderData && "opacity-65",
+          )}
+        >
           <OverviewGroup title={t("sections.structure")} icon={ChartPie} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <HrDonutCard

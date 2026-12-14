@@ -110,7 +110,7 @@ export const PortfolioProjectCard = ({
   return (
     <Link
       href={basePaths.DETAIL(project.id)}
-      className="border-border/90 bg-card hover:border-primary/45 focus-visible:ring-ring/50 @container flex h-full flex-col rounded-xl border p-4 shadow-2xs transition outline-none focus-visible:ring-2"
+      className="border-border/90 bg-card hover:border-primary/45 focus-visible:ring-ring/50 @container flex h-full flex-col rounded-xl border p-4 shadow-2xs transition-[transform,border-color,box-shadow] duration-250 ease-[var(--ease-macos)] outline-none hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(23,37,30,0.10),0_2px_6px_-2px_rgba(12,130,83,0.08)] focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]"
     >
       <div className="flex flex-1 flex-col @min-[48rem]:grid @min-[48rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[48rem]:items-center @min-[48rem]:gap-6">
         <div className="flex min-w-0 flex-col">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { AnimatedNumber } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
@@ -80,7 +81,7 @@ export const CrmConversionFunnel = ({
               <span className="text-sm font-semibold">
                 {tier.label}:{" "}
                 <span className="text-lg font-extrabold tabular-nums">
-                  {formatNumber(tier.count)}
+                  <AnimatedNumber value={tier.count} format={(n) => formatNumber(Math.round(n))} />
                 </span>
               </span>
               <span className="text-xs font-semibold tabular-nums opacity-85">
@@ -102,7 +103,7 @@ export const CrmConversionFunnel = ({
                   style={{ clipPath }}
                   className={cn(
                     shapeClass,
-                    "focus-visible:ring-ring transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none",
+                    "focus-visible:ring-ring transition-[transform,filter,opacity] duration-200 ease-[var(--ease-macos)] hover:scale-[1.015] hover:brightness-105 focus-visible:ring-2 focus-visible:outline-none active:scale-[0.985]",
                   )}
                 >
                   {content}

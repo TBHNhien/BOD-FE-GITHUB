@@ -51,7 +51,7 @@ export const SectionCard = ({
     <section
       data-mock={mock || undefined}
       className={cn(
-        "bg-card rounded-2xl border p-4 shadow-2xs",
+        "ds-reveal-card bg-card rounded-2xl border p-4 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_20px_-8px_rgba(23,37,30,0.08)]",
         (stretch || centerBody) && "flex h-full flex-col",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         className,

@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { getHrDashboard } from "../services/hr.service";
 import type { ExecutiveDashboardFilterParams } from "../types/dashboard.type";
@@ -13,5 +13,6 @@ export const hrQueries = {
     queryOptions({
       queryKey: hrKeys.detail(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getHrDashboard(params, { signal })),
+      placeholderData: keepPreviousData,
     }),
 };

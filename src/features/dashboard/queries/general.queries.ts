@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { getGeneralMock } from "../services/general.service";
 import type { ExecutiveDashboardFilterParams } from "../types/dashboard.type";
@@ -13,5 +13,6 @@ export const generalQueries = {
     queryOptions({
       queryKey: generalKeys.mock(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getGeneralMock(params, { signal })),
+      placeholderData: keepPreviousData,
     }),
 };

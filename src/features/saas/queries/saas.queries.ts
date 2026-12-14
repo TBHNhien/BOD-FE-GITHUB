@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { getSaasPortfolio, getSaasProductOverview } from "../services/saas.service";
 import type { SaasPeriodQueryParams } from "../types/saas.type";
@@ -16,6 +16,7 @@ export const saasQueries = {
       queryKey: saasKeys.portfolio(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getSaasPortfolio(params, { signal })),
       staleTime: 60_000,
+      placeholderData: keepPreviousData,
     }),
 
   productOverview: (productId: string | number, params: SaasPeriodQueryParams) =>
@@ -24,5 +25,6 @@ export const saasQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getSaasProductOverview(productId, params, { signal })),
       staleTime: 60_000,
+      placeholderData: keepPreviousData,
     }),
 };

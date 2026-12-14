@@ -8,6 +8,7 @@ import { companyExpenseQueries, toAmountNumber } from "@/features/company-expens
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
+import { cn } from "@/shared/utils/cn";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { ExecutiveDashboardSkeleton } from "../components/skeletons/ExecutiveDashboardSkeleton";
 import { AccountingDocumentsCard } from "../components/executive/AccountingDocumentsCard";
@@ -111,6 +112,10 @@ export const DashboardView = () => {
   const realOpexVnd = hasRealCost ? toAmountNumber(realCost!.totals.totalAmount) : null;
 
   const isLoading = overviewQuery.isLoading || extraQuery.isLoading;
+  const isRefreshing =
+    overviewQuery.isPlaceholderData ||
+    extraQuery.isPlaceholderData ||
+    expenseSummary.isPlaceholderData;
   const error = overviewQuery.error ?? extraQuery.error;
   const overview = overviewQuery.data;
   const extra = extraQuery.data;
@@ -228,7 +233,9 @@ export const DashboardView = () => {
       {isLoading && <ExecutiveDashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && Boolean(overview) && Boolean(extra) && Boolean(pnlFigures) && (
-        <div className="space-y-7">
+        <div
+          className={cn("space-y-7 transition-opacity duration-200", isRefreshing && "opacity-65")}
+        >
           {/* Section 1: Tài chính (3 biểu đồ tròn: Doanh Thu → Chi Phí → P&L) */}
           <OverviewGroup title={t("groups.finance")} icon={Landmark} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

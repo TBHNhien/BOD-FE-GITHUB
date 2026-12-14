@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/shared/utils/cn";
+import { useChartReveal } from "./use-chart-reveal";
 
 export type ProgressTone = "success" | "warning" | "danger" | "info" | "brand";
 
@@ -25,8 +28,11 @@ export const ProgressBar = ({
   ariaLabel,
 }: ProgressBarProps) => {
   const clamped = Math.max(0, Math.min(100, value));
+  const { ref, revealed } = useChartReveal<HTMLDivElement>();
+
   return (
     <div
+      ref={ref}
       role="progressbar"
       aria-label={ariaLabel}
       aria-valuenow={Math.round(clamped)}
@@ -36,7 +42,10 @@ export const ProgressBar = ({
     >
       <div
         className={cn("h-full rounded-full", TONE_CLASS[tone])}
-        style={{ width: `${clamped}%` }}
+        style={{
+          width: revealed ? `${clamped}%` : "0%",
+          transition: "width 1300ms var(--ease-macos)",
+        }}
       />
     </div>
   );

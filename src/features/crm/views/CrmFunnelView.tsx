@@ -20,6 +20,7 @@ import {
   TruncatedText,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
 import { CRM_PRIORITY_TONE } from "../constants/crm.constants";
 import { CrmConversionFunnel } from "../components/CrmConversionFunnel";
 import { CrmFunnelTrendChart } from "../components/CrmFunnelTrendChart";
@@ -183,7 +184,13 @@ export const CrmFunnelView = () => {
         )}
 
         {!funnelQuery.isLoading && !funnelQuery.error && Boolean(data) && (
-          <div className="space-y-6">
+          <div
+            className={cn(
+              "space-y-6 transition-opacity duration-200",
+              (funnelQuery.isPlaceholderData || trendQueries.some((q) => q.isPlaceholderData)) &&
+                "opacity-65",
+            )}
+          >
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
               <SectionCard
                 title={t("overview.funnel.title")}

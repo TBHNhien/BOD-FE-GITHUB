@@ -274,8 +274,144 @@
   animation: ds-skeleton-shimmer 1.75s ease-in-out infinite;
 }
 
+@keyframes ds-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ds-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ds-char-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 115%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ds-title-icon-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ds-click-ring {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-50%, -50%, 0) scale(0.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
+@keyframes ds-click-dot {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.15);
+  }
+}
+
+.ds-click-ring {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 58%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 14%, transparent) 0%,
+    transparent 68%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: ds-click-ring 520ms var(--ease-macos) forwards;
+}
+
+.ds-click-dot {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--primary) 34%, transparent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: ds-click-dot 340ms var(--ease-macos) forwards;
+}
+
+.ds-page-enter {
+  animation: ds-page-enter 260ms var(--ease-macos) backwards;
+}
+
+.ds-char-rise {
+  display: inline-block;
+  animation: ds-char-rise 620ms var(--ease-macos) var(--char-delay, 0ms) backwards;
+}
+
+.ds-title-icon-pop {
+  animation: ds-title-icon-pop 520ms var(--ease-macos) backwards;
+}
+
+.ds-reveal-card {
+  animation: ds-card-enter 340ms var(--ease-macos) var(--reveal-delay, 0ms) backwards;
+}
+
+.ds-reveal-card:nth-child(2) {
+  --reveal-delay: 40ms;
+}
+
+.ds-reveal-card:nth-child(3) {
+  --reveal-delay: 80ms;
+}
+
+.ds-reveal-card:nth-child(4) {
+  --reveal-delay: 120ms;
+}
+
+.ds-reveal-card:nth-child(5) {
+  --reveal-delay: 160ms;
+}
+
+.ds-reveal-card:nth-child(6) {
+  --reveal-delay: 200ms;
+}
+
+.ds-reveal-card:nth-child(n + 7) {
+  --reveal-delay: 240ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ds-skeleton {
+  .ds-skeleton,
+  .ds-page-enter,
+  .ds-char-rise,
+  .ds-title-icon-pop,
+  .ds-reveal-card {
     background-image: none;
     animation: none;
   }

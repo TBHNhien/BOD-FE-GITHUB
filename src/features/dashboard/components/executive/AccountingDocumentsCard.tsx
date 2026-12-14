@@ -57,7 +57,12 @@ export const AccountingDocumentsCard = ({
           </p>
         )}
         {groups.length > 0 && (
-          <div className="space-y-4">
+          <div
+            className={cn(
+              "space-y-4 transition-opacity duration-200",
+              query.isPlaceholderData && "opacity-60",
+            )}
+          >
             {groups.map((group) => (
               <section key={group.categoryId} aria-label={group.categoryName} className="space-y-2">
                 <h3 className="text-foreground text-xs font-bold">{group.categoryName}</h3>

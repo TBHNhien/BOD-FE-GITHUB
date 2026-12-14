@@ -1,4 +1,4 @@
-import { queryOptions, type QueryClient } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, type QueryClient } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getCompanyExpenseById,
@@ -55,12 +55,14 @@ export const companyExpenseQueries = {
     queryOptions({
       queryKey: companyExpenseKeys.yearMonths(year),
       queryFn: async ({ signal }) => fetchAllMonthRecords(year, signal),
+      placeholderData: keepPreviousData,
     }),
   summary: (filter: CompanyExpenseFilter) =>
     queryOptions({
       queryKey: companyExpenseKeys.summary(filter),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getCompanyExpenseSummary(filter, { signal })),
+      placeholderData: keepPreviousData,
     }),
   detail: (id: string) =>
     queryOptions({

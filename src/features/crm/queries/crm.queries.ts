@@ -1,4 +1,4 @@
-import { queryOptions, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { crmService } from "../services/crm.service";
@@ -42,6 +42,7 @@ export const crmQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await crmService.getFunnel(params, { signal })),
       staleTime: 60_000,
+      placeholderData: keepPreviousData,
     }),
 
   statusBreakdown: (params: CrmFunnelParams) =>
@@ -50,6 +51,7 @@ export const crmQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await crmService.getStatusBreakdown(params, { signal })),
       staleTime: 60_000,
+      placeholderData: keepPreviousData,
     }),
 
   leads: (params: CrmLeadListParams) =>

@@ -1,5 +1,7 @@
 export { Page, type BreadcrumbItem, type PageProps } from "./layout/Page";
+export { RevealTitle, type RevealTitleProps } from "./layout/RevealTitle";
 export { OverviewGroup, type OverviewGroupProps } from "./layout/OverviewGroup";
+export { CollapsibleContent, type CollapsibleContentProps } from "./layout/CollapsibleContent";
 export { BrandMark } from "./layout/BrandMark";
 export { ThemeToggle } from "./layout/ThemeToggle";
 export { NotificationBell } from "./layout/NotificationBell";
@@ -126,6 +128,7 @@ export {
 export { toast } from "./feedback/toast";
 
 export { AnimatedNumber } from "./charts/AnimatedNumber";
+export { useChartReveal } from "./charts/use-chart-reveal";
 export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";

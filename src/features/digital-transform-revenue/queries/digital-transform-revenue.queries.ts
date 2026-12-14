@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { digitalTransformRevenueService } from "../services/digital-transform-revenue.service";
 import type {
@@ -30,6 +30,7 @@ export const dxRevenueQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await digitalTransformRevenueService.getSummary(params, { signal })),
       staleTime: 60_000,
+      placeholderData: keepPreviousData,
     }),
 
   list: (params: DxRevenueListParams) =>

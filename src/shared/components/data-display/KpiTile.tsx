@@ -54,7 +54,7 @@ export const KpiTile = ({
     <article
       data-mock={mock || undefined}
       className={cn(
-        "bg-card flex flex-col items-start rounded-2xl border px-4 py-3.5 shadow-2xs",
+        "bg-card flex flex-col items-start rounded-2xl border px-4 py-3.5 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_18px_-8px_rgba(23,37,30,0.08)]",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         accent === "warning" && "border-warning/50 bg-warning-soft/70",
         className,

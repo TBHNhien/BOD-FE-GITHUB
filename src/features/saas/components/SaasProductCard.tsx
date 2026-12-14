@@ -158,7 +158,7 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
     <button
       type="button"
       onClick={() => onOpen(product)}
-      className="focus-visible:ring-ring border-border bg-card hover:bg-muted/40 @container w-full cursor-pointer space-y-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+      className="focus-visible:ring-ring border-border bg-card hover:border-primary/45 @container w-full cursor-pointer space-y-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-[transform,border-color,box-shadow,background-color] duration-250 ease-[var(--ease-macos)] outline-none hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(23,37,30,0.10),0_2px_6px_-2px_rgba(12,130,83,0.08)] focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">

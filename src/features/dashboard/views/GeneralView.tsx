@@ -13,6 +13,7 @@ import {
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { ErrorState, OverviewGroup, Page, Skeleton } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
+import { cn } from "@/shared/utils/cn";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
 import {
@@ -157,6 +158,12 @@ export const GeneralView = () => {
   });
 
   const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || mockQuery.isLoading;
+  const isRefreshing =
+    overviewQuery.isPlaceholderData ||
+    portfolioQuery.isPlaceholderData ||
+    mockQuery.isPlaceholderData ||
+    segmentsQuery.isPlaceholderData ||
+    dxSummaryQuery.isPlaceholderData;
   const error = overviewQuery.error ?? portfolioQuery.error ?? mockQuery.error;
   const overview = overviewQuery.data;
   const portfolio = portfolioQuery.data;
@@ -248,7 +255,9 @@ export const GeneralView = () => {
       {isLoading && <GeneralDashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && hasData && (
-        <div className="space-y-7">
+        <div
+          className={cn("space-y-7 transition-opacity duration-200", isRefreshing && "opacity-65")}
+        >
           <OverviewGroup title={t("sections.revenueByPillar")} icon={PieChart} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <StructureDonutCard

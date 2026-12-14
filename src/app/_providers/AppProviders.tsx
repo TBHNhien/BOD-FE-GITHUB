@@ -9,6 +9,7 @@ import { ConfirmProvider } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { Toaster } from "@/shared/ui/sonner";
 import { TooltipProvider } from "@/shared/ui/tooltip";
+import { PointerClickRipple } from "../_components/PointerClickRipple";
 
 export const AppProviders = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
@@ -32,6 +33,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
             <ConfirmProvider>
               {children}
               <Toaster richColors position="top-right" />
+              <PointerClickRipple />
             </ConfirmProvider>
           </TooltipProvider>
         </NuqsAdapter>

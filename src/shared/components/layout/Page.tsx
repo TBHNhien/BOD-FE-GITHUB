@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
+import { RevealTitle } from "./RevealTitle";
 
 export interface BreadcrumbItem {
   label: string;
@@ -54,9 +55,16 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
       )}
     >
       <div className="flex min-w-60 flex-1 items-start gap-3">
-        {TitleIcon && <TitleIcon aria-hidden className="text-success mt-0.5 size-8 shrink-0" />}
+        {TitleIcon && (
+          <TitleIcon
+            aria-hidden
+            className="ds-title-icon-pop text-success mt-0.5 size-8 shrink-0"
+          />
+        )}
         <div className="min-w-0 space-y-1">
-          <h1 className="text-foreground text-2xl font-bold tracking-tight">{title}</h1>
+          <h1 className="text-foreground text-2xl font-bold tracking-tight">
+            <RevealTitle key={title} text={title} />
+          </h1>
         </div>
       </div>
 
@@ -67,6 +75,6 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
       )}
     </header>
 
-    <div className="min-w-0">{children}</div>
+    <div className="ds-page-enter min-w-0">{children}</div>
   </div>
 );

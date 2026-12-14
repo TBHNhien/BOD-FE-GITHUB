@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { niceAxisMax, shortenSameYearLabels } from "@/shared/utils/chart-axis.utils";
+import {
+  buildAreaPath,
+  niceAxisMax,
+  polylineLength,
+  shortenSameYearLabels,
+} from "@/shared/utils/chart-axis.utils";
+import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
 import type { ChartAxisKind } from "./chart-axis";
+import { useChartReveal } from "./use-chart-reveal";
 
 export interface ComboBarSeries {
   label: string;
@@ -54,7 +61,9 @@ const formatTipValue = (value: number | null | undefined) =>
 
 /**
  * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại.
- * Rê chuột, chạm hoặc Tab vào một cột tháng → hộp số chi tiết của mọi chuỗi trong tháng đó.
+ * - Cột mọc mượt từ gốc trục 0 kèm stagger nhẹ T1 → T12 (`--ease-macos`).
+ * - Đường line vẽ lướt từ trái sang phải kèm vùng gradient dịu bên dưới.
+ * - Rê chuột, chạm hoặc Tab → vạch gióng dọc (crosshair) + tooltip bám mượt theo từng tháng.
  */
 export const ComboChart = ({
   labels,
@@ -71,7 +80,13 @@ export const ComboChart = ({
   yAxis,
 }: ComboChartProps) => {
   const tAxis = useTranslations("common.chartAxis");
-  const [active, setActive] = useState<number | null>(null);
+  const chartId = useId().replace(/:/g, "");
+  const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>();
+  const [hoverState, setHoverState] = useState<{ idx: number; visible: boolean }>({
+    idx: 0,
+    visible: false,
+  });
+
   const hasRightAxis = Boolean(rightAxis) && lines.length > 0;
   // Có tên trục đứng thì PAD.top >= 44 (chữ đơn vị y=16, dấu nặng/ngoặc tiếng Việt xuống y=20, số tick cao nhất vươn tới y=37 → cách thoáng 17px).
   const PAD = {
@@ -104,12 +119,17 @@ export const ComboChart = ({
   const toLineY = (v: number) =>
     hasRightAxis ? PAD.top + ((rightCeiling - v) / rightSpan) * plotH : toY(v);
   const zeroY = toY(0);
+  const lineBaseY = Math.max(PAD.top, Math.min(PAD.top + plotH, toLineY(0)));
   const groupW = Math.min(step * 0.72, 40);
   const barW = bars.length > 0 ? groupW / bars.length : 0;
   const ticks = [0, 1, 2, 3, 4].map((i) => floor + (span / 4) * i);
   const rightTicks = hasRightAxis
     ? [0, 1, 2, 3, 4].map((i) => rightFloor + (rightSpan / 4) * i)
     : [];
+
+  const active = hoverState.visible && hoverState.idx < labels.length ? hoverState.idx : null;
+  const displayIdx = Math.min(hoverState.idx, Math.max(0, labels.length - 1));
+  const isTipVisible = active !== null && labels.length > 0;
 
   const unit = yAxis === "none" ? "" : tAxis(yAxis);
   /** Các dòng số của tháng `i`: cột theo trục trái; đường theo trục phải nếu có. */
@@ -139,24 +159,34 @@ export const ComboChart = ({
     const cx = PAD.left + step * i + step / 2;
     // Đặt bên phải nhóm cột; tràn mép phải thì lật sang trái.
     const right = cx + groupW / 2 + 8;
-    const x = right + w > WIDTH - 2 ? cx - groupW / 2 - 8 - w : right;
+    const rawX = right + w > WIDTH - 2 ? cx - groupW / 2 - 8 - w : right;
+    const x = Math.max(2, Math.min(WIDTH - w - 2, rawX));
     const y = PAD.top;
     return (
-      <g pointerEvents="none" aria-hidden>
-        <rect x={x} y={y} width={w} height={h} rx={8} fill="var(--card)" stroke="var(--border)" />
-        <text x={x + 10} y={y + 20} className="fill-foreground text-sm font-semibold">
+      <g
+        pointerEvents="none"
+        aria-hidden
+        style={{
+          transform: `translate(${x}px, ${y}px)`,
+          opacity: isTipVisible ? 1 : 0,
+          transition: "transform 200ms var(--ease-macos), opacity 160ms ease-out",
+          filter: "drop-shadow(0 8px 18px rgba(23, 37, 30, 0.12))",
+        }}
+      >
+        <rect x={0} y={0} width={w} height={h} rx={10} fill="var(--card)" stroke="var(--border)" />
+        <text x={10} y={20} className="fill-foreground text-sm font-semibold">
           {title}
         </text>
         {rows.map((row, r) => {
-          const ry = y + 20 + TIP_ROW_H * (r + 1);
+          const ry = 20 + TIP_ROW_H * (r + 1);
           return (
             <g key={row.label}>
-              <rect x={x + 10} y={ry - 9} width={9} height={9} rx={2} fill={row.color} />
-              <text x={x + 25} y={ry} className="fill-muted-foreground text-sm">
+              <rect x={10} y={ry - 9} width={9} height={9} rx={2} fill={row.color} />
+              <text x={25} y={ry} className="fill-muted-foreground text-sm">
                 {row.label}
               </text>
               <text
-                x={x + w - 10}
+                x={w - 10}
                 y={ry}
                 textAnchor="end"
                 className="fill-foreground text-sm font-semibold tabular-nums"
@@ -170,25 +200,73 @@ export const ComboChart = ({
     );
   };
 
+  const areaTopOpacity = bars.length > 0 ? 0.13 : 0.22;
+
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${WIDTH} ${height}`}
       role="group"
       aria-label={ariaLabel}
-      className="mx-auto h-auto w-full max-w-2xl"
-      onPointerLeave={() => setActive(null)}
+      className="mx-auto h-auto w-full max-w-2xl overflow-visible"
+      onPointerLeave={() => setHoverState((prev) => ({ ...prev, visible: false }))}
     >
-      {active !== null && (
-        <rect
-          x={PAD.left + step * active}
-          y={PAD.top}
-          width={step}
-          height={plotH}
-          fill="var(--muted)"
-          opacity={0.6}
-          pointerEvents="none"
-        />
+      {lines.length > 0 && (
+        <defs>
+          {lines.map((series, idx) =>
+            series.dashed ? null : (
+              <linearGradient
+                key={`grad-${series.label}`}
+                id={`${chartId}-line-${idx}`}
+                gradientUnits="userSpaceOnUse"
+                x1={0}
+                y1={PAD.top}
+                x2={0}
+                y2={lineBaseY}
+              >
+                <stop offset="0%" stopColor={series.color} stopOpacity={areaTopOpacity} />
+                <stop offset="75%" stopColor={series.color} stopOpacity={areaTopOpacity * 0.18} />
+                <stop offset="100%" stopColor={series.color} stopOpacity={0} />
+              </linearGradient>
+            ),
+          )}
+        </defs>
       )}
+
+      {labels.length > 0 && (
+        <>
+          <rect
+            x={0}
+            y={PAD.top}
+            width={step}
+            height={plotH}
+            rx={4}
+            fill="var(--muted)"
+            pointerEvents="none"
+            style={{
+              transform: `translateX(${PAD.left + step * displayIdx}px)`,
+              opacity: isTipVisible ? 0.34 : 0,
+              transition: "transform 200ms var(--ease-macos), opacity 160ms ease-out",
+            }}
+          />
+          <line
+            x1={0}
+            x2={0}
+            y1={PAD.top}
+            y2={PAD.top + plotH}
+            stroke="var(--muted-foreground)"
+            strokeOpacity={0.45}
+            strokeDasharray="3 3"
+            pointerEvents="none"
+            style={{
+              transform: `translateX(${PAD.left + step * displayIdx + step / 2}px)`,
+              opacity: isTipVisible ? 1 : 0,
+              transition: "transform 200ms var(--ease-macos), opacity 160ms ease-out",
+            }}
+          />
+        </>
+      )}
+
       {ticks.map((tick) => (
         <g key={tick}>
           <line
@@ -250,7 +328,10 @@ export const ComboChart = ({
           x={PAD.left + step * i + step / 2}
           y={xAxis === "none" ? height - 9 : height - 40}
           textAnchor="middle"
-          className="fill-muted-foreground text-base"
+          className={cn(
+            "text-base transition-colors duration-150",
+            active === i ? "fill-foreground font-semibold" : "fill-muted-foreground",
+          )}
         >
           {label}
         </text>
@@ -260,16 +341,30 @@ export const ComboChart = ({
         series.values.map((v, i) => {
           if (v === null || !Number.isFinite(v)) return null;
           const x = PAD.left + step * i + step / 2 - groupW / 2 + barW * s;
-          const y = v >= 0 ? toY(v) : zeroY;
+          const targetY = v >= 0 ? toY(v) : zeroY;
+          const targetH = Math.max(1, Math.abs(toY(v) - zeroY));
+          const staggerMs = Math.min(i * 45, 520);
+          const isHoveredMonth = active === i;
+          const isDimmed = active !== null && !isHoveredMonth;
           return (
             <rect
               key={`${series.label}-${i}`}
               x={x}
-              y={y}
+              y={targetY}
               width={Math.max(2, barW - 1.5)}
-              height={Math.max(1, Math.abs(toY(v) - zeroY))}
+              height={targetH}
               rx={2}
               fill={series.color}
+              opacity={isDimmed ? 0.38 : 1}
+              style={{
+                transform: revealed ? "scaleY(1)" : "scaleY(0)",
+                transformBox: "view-box",
+                transformOrigin: `0px ${zeroY}px`,
+                transition: `transform 1350ms var(--ease-macos) ${staggerMs}ms, y 1350ms var(--ease-macos) ${staggerMs}ms, height 1350ms var(--ease-macos) ${staggerMs}ms, opacity 180ms ease-out 0ms, filter 180ms ease-out 0ms`,
+                filter: isHoveredMonth
+                  ? `drop-shadow(0 2px 6px color-mix(in srgb, ${series.color} 35%, transparent))`
+                  : undefined,
+              }}
             />
           );
         }),
@@ -278,57 +373,125 @@ export const ComboChart = ({
       {formatBarValue &&
         bars[0]?.values.map((v, i) => {
           if (v === null || !Number.isFinite(v)) return null;
+          const isDimmed = active !== null && active !== i;
           return (
             <text
               key={`bar-value-${i}`}
               x={PAD.left + step * i + step / 2 - groupW / 2 + barW / 2}
               y={(v >= 0 ? toY(v) : zeroY) - 5}
               textAnchor="middle"
+              opacity={revealed ? (isDimmed ? 0.38 : 1) : 0}
               className="fill-foreground text-sm font-semibold tabular-nums"
+              style={{
+                transition: `opacity ${active !== null ? "180ms ease-out 0ms" : `600ms var(--ease-macos) ${650 + Math.min(i * 45, 500)}ms`}`,
+              }}
             >
               {formatBarValue(v)}
             </text>
           );
         })}
 
-      {lines.map((series) => {
-        const segments: string[] = [];
-        let current: string[] = [];
+      {lines.map((series, seriesIdx) => {
+        const segments: { x: number; y: number }[][] = [];
+        let current: { x: number; y: number }[] = [];
         series.values.forEach((value, index) => {
           if (value === null || !Number.isFinite(value)) {
-            if (current.length > 0) segments.push(current.join(" "));
+            if (current.length > 0) segments.push(current);
             current = [];
             return;
           }
-          current.push(`${PAD.left + step * index + step / 2},${toLineY(value)}`);
+          current.push({ x: PAD.left + step * index + step / 2, y: toLineY(value) });
         });
-        if (current.length > 0) segments.push(current.join(" "));
+        if (current.length > 0) segments.push(current);
+        const seriesDelay = 180 + seriesIdx * 220;
+
         return (
           <g key={series.label}>
-            {segments.map((points) => (
-              <polyline
-                key={points}
-                fill="none"
-                stroke={series.color}
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray={series.dashed ? "5 4" : undefined}
-                points={points}
-              />
-            ))}
+            {!series.dashed &&
+              segments.map((pts, segIdx) => {
+                if (pts.length < 2) return null;
+                const d = buildAreaPath(pts, lineBaseY);
+                return (
+                  <path
+                    key={`area-${segIdx}`}
+                    d={d}
+                    fill={`url(#${chartId}-line-${seriesIdx})`}
+                    opacity={revealed ? 1 : 0}
+                    pointerEvents="none"
+                    style={{
+                      transition: revealed
+                        ? `opacity 1400ms var(--ease-macos) ${seriesDelay + 420}ms`
+                        : "none",
+                    }}
+                  />
+                );
+              })}
+
+            {segments.map((pts, segIdx) => {
+              const pointsAttr = pts.map((p) => `${p.x},${p.y}`).join(" ");
+              if (series.dashed) {
+                return (
+                  <polyline
+                    key={`dashed-${segIdx}`}
+                    fill="none"
+                    stroke={series.color}
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeDasharray="5 4"
+                    opacity={revealed ? 1 : 0}
+                    points={pointsAttr}
+                    style={{
+                      transition: revealed
+                        ? `opacity 1100ms var(--ease-macos) ${seriesDelay + 240}ms`
+                        : "none",
+                    }}
+                  />
+                );
+              }
+              const dashLen = Math.ceil(polylineLength(pts)) + 2;
+              return (
+                <polyline
+                  key={`solid-${segIdx}`}
+                  fill="none"
+                  stroke={series.color}
+                  strokeWidth={2.25}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray={dashLen}
+                  strokeDashoffset={revealed ? 0 : dashLen}
+                  points={pointsAttr}
+                  style={{
+                    transition: revealed
+                      ? `stroke-dashoffset 1900ms var(--ease-macos) ${seriesDelay}ms`
+                      : "none",
+                  }}
+                />
+              );
+            })}
+
             {!series.dashed &&
               series.values.map((v, i) => {
                 if (v === null || !Number.isFinite(v)) return null;
+                const isHoveredMonth = active === i;
                 return (
                   <circle
                     key={`${series.label}-pt-${i}`}
                     cx={PAD.left + step * i + step / 2}
                     cy={toLineY(v)}
-                    r={2.5}
+                    r={isHoveredMonth ? 5 : 2.75}
                     fill="var(--card)"
                     stroke={series.color}
-                    strokeWidth={1.5}
+                    strokeWidth={isHoveredMonth ? 2.5 : 1.75}
+                    opacity={revealed ? 1 : 0}
+                    style={{
+                      transition: revealed
+                        ? `opacity 550ms var(--ease-macos) ${seriesDelay + 500 + Math.min(i * 65, 700)}ms, r 180ms var(--ease-macos) 0ms, stroke-width 180ms var(--ease-macos) 0ms, filter 180ms ease-out 0ms`
+                        : "none",
+                      filter: isHoveredMonth
+                        ? `drop-shadow(0 0 5px color-mix(in srgb, ${series.color} 55%, transparent))`
+                        : undefined,
+                    }}
                   />
                 );
               })}
@@ -351,14 +514,14 @@ export const ComboChart = ({
             .map((r) => `${r.label} ${r.value}`)
             .join(", ")}`}
           className="cursor-pointer outline-none"
-          onPointerEnter={() => setActive(i)}
-          onClick={() => setActive(i)}
-          onFocus={() => setActive(i)}
-          onBlur={() => setActive(null)}
+          onPointerEnter={() => setHoverState({ idx: i, visible: true })}
+          onClick={() => setHoverState({ idx: i, visible: true })}
+          onFocus={() => setHoverState({ idx: i, visible: true })}
+          onBlur={() => setHoverState((prev) => ({ ...prev, visible: false }))}
         />
       ))}
 
-      {active !== null && renderTip(active)}
+      {labels.length > 0 && renderTip(displayIdx)}
     </svg>
   );
 };

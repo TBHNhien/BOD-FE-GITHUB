@@ -1,4 +1,4 @@
-import { queryOptions, type QueryClient } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, type QueryClient } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getAccountingDocumentCategories,
@@ -38,5 +38,6 @@ export const accountingDocumentQueries = {
       queryKey: accountingDocumentKeys.executive(year),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutiveAccountingDocuments(year, { signal })),
+      placeholderData: keepPreviousData,
     }),
 };
