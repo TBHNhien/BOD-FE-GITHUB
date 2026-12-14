@@ -148,6 +148,7 @@
     "crmOverview": "Tổng Quan",
     "crmLeads": "Lead",
     "crmOpportunities": "Opty",
+    "crmClosedWon": "Won",
     "crmCustomers": "Customer",
     "crmPartners": "Đối Tác",
     "leads": "Lead",
@@ -2803,6 +2804,9 @@
     },
     "opportunities": {
       "title": "Cơ Hội & Pipeline",
+      "closedWonTitle": "Won",
+      "closedWonEmptyTitle": "Chưa có cơ hội chốt thắng",
+      "closedWonEmptyDescription": "Các cơ hội đã chốt thắng sẽ hiển thị tại đây.",
       "subtitle": "Quản trị cơ hội theo 4 giai đoạn mở, kéo thả cập nhật tiến độ và chốt hợp đồng.",
       "detailTitle": "Chi Tiết Cơ Hội Kinh Doanh",
       "searchPlaceholder": "Tìm theo tên cơ hội, mã, khách hàng...",
@@ -3822,6 +3826,11 @@
               "Nếu không chọn khách hàng cũ, hệ thống tự tạo Khách hàng Nháp (DRAFT). Khách hàng Nháp được lưu sẵn để theo dõi nhưng KHÔNG tính vào biểu đồ khách hàng chính thức cho đến khi chuyển đổi / chốt thắng"
             ],
             [
+              "Won",
+              "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → mở chi tiết cơ hội → Chốt thắng; xem kết quả ở segment Won",
+              "Chỉ hiển thị cơ hội đã chốt thắng. Tìm kiếm, bộ lọc và phân trang giữ nguyên điều kiện này. Ví dụ: chốt thắng cơ hội Triển khai CRM, sau đó mở Won để xem danh sách dạng thẻ như Lead và bấm thẻ cơ hội để vào chi tiết (cần quyền đọc chi tiết)."
+            ],
+            [
               "Cơ hội kinh doanh (Opty), Phễu Chuyển Đổi Theo Tháng, Chốt Thắng theo mảng",
               "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; kéo thả để đổi giai đoạn; bấm Chốt thắng để hoàn tất",
               "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / SaaS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao SaaS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động. Khối Phễu Chuyển Đổi Theo Tháng đếm số Lead, Opty và Opty chốt thắng phát sinh trong từng tháng (T1–T12) của năm hiện tại; chú giải bên phải là tổng theo bộ lọc đang chọn"
@@ -3836,7 +3845,11 @@
               "Customer → mở chi tiết khách hàng → tab Sản phẩm SaaS → bấm “+ Gắn gói SaaS” (chọn Sản phẩm → Gói SaaS → MRR & thời hạn)",
               "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm SaaS ở Danh Mục Khách Hàng, Nhập số liệu → SaaS và Phân hệ 3 tự đồng bộ"
             ],
-            ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
+            [
+              "Khách Hàng Tiềm Năng Ưu Tiên",
+              "Lead → Độ ưu tiên = Cao",
+              "Hiển thị tối đa 5 Lead ưu tiên cao, được BE sắp xếp theo giá trị dự kiến giảm dần."
+            ],
             [
               "Cơ Cấu Lead",
               "Lead → Tạo tiềm năng mới, rồi chọn Trạng thái",

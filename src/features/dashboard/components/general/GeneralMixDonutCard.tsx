@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { LucideIcon } from "lucide-react";
-import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { GeneralAmount, GeneralRevenueCode } from "../../types/general.type";
 
@@ -34,6 +35,7 @@ export const GeneralMixDonutCard = ({
   mock = false,
   className,
 }: GeneralMixDonutCardProps) => {
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const total = items.reduce((sum, i) => sum + (i.amountBillion ?? 0), 0);
   const hasAnyValue = items.some((i) => i.amountBillion !== null && i.amountBillion > 0);
 
@@ -48,15 +50,19 @@ export const GeneralMixDonutCard = ({
               thickness={32}
               showPercent={hasAnyValue}
               ariaLabel={ariaLabel}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               segments={items.map((i) => ({
                 label: labelOf(i.code),
                 value: i.amountBillion ?? 0,
                 color: COLORS[i.code],
+                tooltipValue:
+                  i.amountBillion !== null ? formatBillionVnd(i.amountBillion) : undefined,
               }))}
               center={
                 <>
                   <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
-                    {hasAnyValue ? formatBillionVnd(total) : "—"}
+                    {hasAnyValue ? <AnimatedNumber value={total} format={formatBillionVnd} /> : "—"}
                   </span>
                   <span className="text-muted-foreground max-w-20 text-xs leading-tight">
                     {centerLabel}
@@ -66,6 +72,8 @@ export const GeneralMixDonutCard = ({
             />
           </div>
           <DonutLegend
+            hoveredLabel={hoveredLabel}
+            onHoverChange={setHoveredLabel}
             items={items.map((i) => ({
               key: i.code,
               label: labelOf(i.code),

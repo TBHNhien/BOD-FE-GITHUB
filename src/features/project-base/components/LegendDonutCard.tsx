@@ -1,5 +1,7 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -43,9 +45,11 @@ export const LegendDonutCard = ({
   className,
   mock = false,
 }: LegendDonutCardProps) => {
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const colored = rows.map((row, i) => ({
     ...row,
     color: row.color ?? PB_PALETTE[i % PB_PALETTE.length],
+    tooltipValue: row.text.split(" (")[0],
   }));
 
   const legendItems = colored
@@ -85,6 +89,8 @@ export const LegendDonutCard = ({
               thickness={32}
               showPercent
               ariaLabel={ariaLabel}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               segments={colored.filter((row) => !row.legendOnly)}
               center={center}
             />
@@ -93,15 +99,24 @@ export const LegendDonutCard = ({
             <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[28rem]:col-span-6 @min-[28rem]:grid-cols-2">
               <DonutLegend
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 items={legendItems.slice(0, midpoint)}
               />
               <DonutLegend
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 items={legendItems.slice(midpoint)}
               />
             </div>
           ) : (
-            <DonutLegend className="w-full grid-cols-[minmax(0,1fr)_auto]" items={legendItems} />
+            <DonutLegend
+              className="w-full grid-cols-[minmax(0,1fr)_auto]"
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
+              items={legendItems}
+            />
           )}
         </div>
       </div>

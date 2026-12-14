@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
 
 export interface PnlOverviewFigures {
@@ -31,6 +32,7 @@ export const ExecutivePnlDonutCard = ({
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.pnlOverview");
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const { revenueBillion, costBillion, taxBillion, profitAfterTaxBillion, mock } = figures;
 
   const hasData = revenueBillion > 0 || costBillion > 0;
@@ -59,6 +61,8 @@ export const ExecutivePnlDonutCard = ({
               thickness={32}
               showPercent={hasData}
               ariaLabel={t("title")}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               // Lỗ (LN âm) không vẽ được thành lát — vòng chỉ còn Chi phí + Thuế, số âm vẫn hiện ở chú giải.
               segments={items.map((item) => ({
                 label: item.label,
@@ -69,7 +73,11 @@ export const ExecutivePnlDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasData ? formatBillionVnd(revenueBillion) : "—"}
+                    {hasData ? (
+                      <AnimatedNumber value={revenueBillion} format={formatBillionVnd} />
+                    ) : (
+                      "—"
+                    )}
                   </span>
                   <span className="text-muted-foreground text-xs">{t("revenue")}</span>
                 </>
@@ -78,6 +86,8 @@ export const ExecutivePnlDonutCard = ({
           </div>
           <DonutLegend
             className="w-full grid-cols-[minmax(0,1fr)_auto]"
+            hoveredLabel={hoveredLabel}
+            onHoverChange={setHoveredLabel}
             items={items.map((item) => ({
               key: item.key,
               label: item.label,

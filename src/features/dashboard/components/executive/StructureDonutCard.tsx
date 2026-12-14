@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { RevenueStructureItem } from "../../types/executive.type";
@@ -34,6 +35,7 @@ export const StructureDonutCard = ({
   splitDivider = false,
   onItemClick,
 }: StructureDonutCardProps) => {
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
 
@@ -48,6 +50,8 @@ export const StructureDonutCard = ({
               thickness={32}
               showPercent={hasAnyValue}
               ariaLabel={title}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               segments={items.map((item, i) => ({
                 label: item.label,
                 value: item.valueBillion ?? 0,
@@ -60,7 +64,7 @@ export const StructureDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasAnyValue ? formatBillionVnd(total) : "—"}
+                    {hasAnyValue ? <AnimatedNumber value={total} format={formatBillionVnd} /> : "—"}
                   </span>
                   <span className="text-muted-foreground text-xs">{centerLabel}</span>
                 </>
@@ -76,6 +80,8 @@ export const StructureDonutCard = ({
           >
             <DonutLegend
               className="w-full grid-cols-[minmax(0,1fr)_auto]"
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               onItemClick={onItemClick}
               items={items.map((item, i) => ({
                 key: item.key,

@@ -1,10 +1,16 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import type { ReactNode } from "react";
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, DonutLegend, type DonutLegendItem, SectionCard } from "@/shared/components";
+import {
+  AnimatedNumber,
+  DonutChart,
+  DonutLegend,
+  type DonutLegendItem,
+  SectionCard,
+} from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
@@ -58,6 +64,7 @@ export const HrDonutCard = ({
   centerValue,
 }: HrDonutCardProps) => {
   const tCommon = useTranslations("common");
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const total = rows.reduce((sum, row) => sum + row.headcount, 0);
   const shown = sortDesc ? [...rows].sort((a, b) => b.headcount - a.headcount) : rows;
   const colorOf = (index: number) => palette[index % palette.length];
@@ -92,16 +99,22 @@ export const HrDonutCard = ({
                 thickness={32}
                 showPercent
                 ariaLabel={ariaLabel}
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 segments={shown.map((row, i) => ({
                   label: row.label,
                   value: row.headcount,
                   color: colorOf(i),
+                  tooltipValue: formatNumber(row.headcount),
                 }))}
                 center={
                   <>
                     <UsersRound aria-hidden className="text-success size-5" />
                     <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                      {formatNumber(centerValue ?? total)}
+                      <AnimatedNumber
+                        value={centerValue ?? total}
+                        format={(n) => formatNumber(Math.round(n))}
+                      />
                     </span>
                     <span className="text-muted-foreground text-xs">{centerLabel}</span>
                   </>
@@ -111,10 +124,14 @@ export const HrDonutCard = ({
             <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[17rem]:grid-cols-2">
               <DonutLegend
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 items={legendItems.slice(0, half)}
               />
               <DonutLegend
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 items={legendItems.slice(half)}
               />
             </div>

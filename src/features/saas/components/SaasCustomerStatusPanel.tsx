@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { Users } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
@@ -19,6 +20,7 @@ interface SaasCustomerStatusPanelProps {
  */
 export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatusPanelProps) => {
   const t = useTranslations("saas.customerStatus");
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
 
   const active = status?.active ?? 0;
   const newCount = status?.newCustomers ?? 0;
@@ -67,15 +69,18 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
               thickness={32}
               showPercent={sliceTotal > 0}
               ariaLabel={t("title")}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               segments={rows.map((item) => ({
                 label: item.label,
                 value: item.value,
                 color: item.color,
+                tooltipValue: formatNumber(item.value),
               }))}
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {formatNumber(active)}
+                    <AnimatedNumber value={active} format={(n) => formatNumber(Math.round(n))} />
                   </span>
                   <span className="text-muted-foreground text-xs">{t("centerLabel")}</span>
                 </>
@@ -84,6 +89,8 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
           </div>
           <DonutLegend
             className="w-full grid-cols-[minmax(0,1fr)_auto]"
+            hoveredLabel={hoveredLabel}
+            onHoverChange={setHoveredLabel}
             items={rows.map((item) => ({
               key: item.key,
               label: item.label,

@@ -27,6 +27,7 @@ import {
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { type ProjectLifecycleStatus, projectQueries, useProjectScope } from "@/features/projects";
 import {
+  AnimatedNumber,
   AppButton,
   ComboChart,
   EntityLogo,
@@ -517,7 +518,7 @@ export const ProjectPortfolioView = () => {
   const totalCenter = (
     <>
       <span className="text-foreground text-lg font-extrabold tabular-nums">
-        {summary.totalProjects}
+        <AnimatedNumber value={summary.totalProjects} format={(n) => String(Math.round(n))} />
       </span>
       <span className="text-muted-foreground text-xs">{t("portfolio.kpi.total")}</span>
     </>
@@ -592,9 +593,11 @@ export const ProjectPortfolioView = () => {
                   center={
                     <>
                       <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
-                        {provinceTotalRevenue !== null
-                          ? formatVndCurrency(provinceTotalRevenue)
-                          : t("portfolio.financeCard.noData")}
+                        {provinceTotalRevenue !== null ? (
+                          <AnimatedNumber value={provinceTotalRevenue} format={formatVndCurrency} />
+                        ) : (
+                          t("portfolio.financeCard.noData")
+                        )}
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {t("portfolio.provinceRevenueCard.center")}
@@ -621,9 +624,11 @@ export const ProjectPortfolioView = () => {
                   center={
                     <>
                       <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
-                        {provinceTotalRevenue !== null
-                          ? formatVndCurrency(provinceTotalRevenue)
-                          : t("portfolio.financeCard.noData")}
+                        {provinceTotalRevenue !== null ? (
+                          <AnimatedNumber value={provinceTotalRevenue} format={formatVndCurrency} />
+                        ) : (
+                          t("portfolio.financeCard.noData")
+                        )}
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {t("portfolio.provinceRevenueCard.center")}

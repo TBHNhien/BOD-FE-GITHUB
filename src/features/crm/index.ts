@@ -1,6 +1,7 @@
 export { CrmFunnelView } from "./views/CrmFunnelView";
 export { CrmLeadListView } from "./views/CrmLeadListView";
 export { CrmLeadDetailView } from "./views/CrmLeadDetailView";
+export { CrmClosedWonListView } from "./views/CrmClosedWonListView";
 export { CrmPipelineView } from "./views/CrmPipelineView";
 export { CrmOpportunityDetailView } from "./views/CrmOpportunityDetailView";
 export { CrmCustomerListView } from "./views/CrmCustomerListView";

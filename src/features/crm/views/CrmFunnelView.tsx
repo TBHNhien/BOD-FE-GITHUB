@@ -90,7 +90,7 @@ export const CrmFunnelView = () => {
       priority: "HIGH",
       page: 1,
       pageSize: 20,
-      sortBy: "updatedAt",
+      sortBy: "expectedValue",
       sortDir: "desc",
     }),
     enabled: can("CrmLead.ReadAll"),

@@ -21,22 +21,45 @@ interface DonutLegendProps {
   items: readonly DonutLegendItem[];
   /** Bấm một dòng (VD drill-down tỉnh). */
   onItemClick?: (key: string) => void;
+  /** Nhãn lát đang được rê chuột (đồng bộ 2 chiều với `DonutChart`). */
+  hoveredLabel?: string | null;
+  /** Callback khi rê chuột vào/ra dòng chú thích (đồng bộ với `DonutChart`). */
+  onHoverChange?: (label: string | null) => void;
   className?: string;
 }
 
 /**
  * Chú giải chuẩn của mọi biểu đồ tròn (Donut Legend Rule): lưới 2 cột vừa nội dung —
  * cột số đứng ngay sau nhãn dài nhất và thẳng cột, không bị đẩy ra mép card.
- * Dòng dùng `display: contents` (không cần `subgrid`) để chạy cả trên trình duyệt/điện thoại cũ.
+ * Hỗ trợ highlight 2 chiều khi đồng bộ `hoveredLabel` / `onHoverChange` với `DonutChart`.
  */
-export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps) => (
+export const DonutLegend = ({
+  items,
+  onItemClick,
+  hoveredLabel,
+  onHoverChange,
+  className,
+}: DonutLegendProps) => (
   <ul
     className={cn(
       "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-3 gap-y-2 text-[11px]",
       className,
     )}
+    onMouseLeave={onHoverChange ? () => onHoverChange(null) : undefined}
   >
     {items.map((item) => {
+      const isSlice = Boolean(item.color);
+      const interactiveHover = Boolean(onHoverChange) && isSlice;
+      const isHovered = isSlice && hoveredLabel === item.label;
+      const isDimmed = Boolean(hoveredLabel) && isSlice && !isHovered;
+
+      const hoverHandlers = interactiveHover
+        ? {
+            onMouseEnter: () => onHoverChange!(item.label),
+            onMouseLeave: () => onHoverChange!(null),
+          }
+        : {};
+
       const label = (
         <>
           {item.icon ? (
@@ -46,14 +69,25 @@ export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps)
           ) : (
             <span aria-hidden className="inline-flex size-3 shrink-0 items-center justify-center">
               <span
-                className="size-2.5 rounded-xs"
+                className={cn(
+                  "size-2.5 rounded-xs transition-transform duration-150",
+                  isHovered && "scale-125",
+                )}
                 style={{ backgroundColor: item.color ?? "transparent" }}
               />
             </span>
           )}
-          <TruncatedText text={item.label} lines={1} className="text-foreground" />
+          <TruncatedText
+            text={item.label}
+            lines={1}
+            className={cn(
+              "text-foreground transition-colors duration-150",
+              isHovered && "font-semibold",
+            )}
+          />
         </>
       );
+
       return (
         <li key={item.key} className="contents">
           {item.dividerBefore && (
@@ -66,14 +100,34 @@ export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps)
             <button
               type="button"
               onClick={() => onItemClick(item.key)}
-              className="hover:bg-muted/40 focus-visible:ring-ring -mx-1 inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1 py-0.5 text-left outline-none focus-visible:ring-2"
+              {...hoverHandlers}
+              className={cn(
+                "hover:bg-muted/40 focus-visible:ring-ring -mx-1 inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-left transition-opacity duration-150 outline-none focus-visible:ring-2",
+                isDimmed && "opacity-40",
+              )}
             >
               {label}
             </button>
           ) : (
-            <span className="inline-flex min-w-0 items-center gap-1.5">{label}</span>
+            <span
+              {...hoverHandlers}
+              className={cn(
+                "inline-flex min-w-0 items-center gap-1.5 transition-opacity duration-150",
+                interactiveHover && "cursor-pointer",
+                isDimmed && "opacity-40",
+              )}
+            >
+              {label}
+            </span>
           )}
-          <span className="text-foreground text-right font-semibold whitespace-nowrap tabular-nums">
+          <span
+            {...hoverHandlers}
+            className={cn(
+              "text-foreground text-right font-semibold whitespace-nowrap tabular-nums transition-opacity duration-150",
+              interactiveHover && "cursor-pointer",
+              isDimmed && "opacity-40",
+            )}
+          >
             {item.value}
             {item.share !== undefined && (
               <span className="text-muted-foreground font-medium"> ({item.share})</span>

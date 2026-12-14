@@ -125,6 +125,7 @@ export {
 } from "./feedback/ConfirmDialogProvider";
 export { toast } from "./feedback/toast";
 
+export { AnimatedNumber } from "./charts/AnimatedNumber";
 export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";

@@ -1,9 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { Building2, Layers, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isForbiddenError } from "@/shared/api/errors";
-import { AppButton, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import {
+  AnimatedNumber,
+  AppButton,
+  DonutChart,
+  DonutLegend,
+  SectionCard,
+} from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { resolveStatusBreakdownColor } from "../constants/crm.constants";
 import type { CrmStatusBreakdownData, CrmStatusCountItem } from "../types/crm.type";
@@ -44,6 +51,7 @@ const StageDonutCard = ({
 }) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const hasData = total > 0;
   const forbidden = isForbiddenError(error);
 
@@ -74,17 +82,20 @@ const StageDonutCard = ({
                 thickness={32}
                 showPercent
                 ariaLabel={title}
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
                 segments={items
                   .filter((item) => item.count > 0)
                   .map((item) => ({
                     label: item.label,
                     value: item.count,
                     color: colorFor(item.status),
+                    tooltipValue: formatNumber(item.count),
                   }))}
                 center={
                   <>
                     <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                      {formatNumber(total)}
+                      <AnimatedNumber value={total} format={(n) => formatNumber(Math.round(n))} />
                     </span>
                     <span className="text-muted-foreground text-xs">{centerLabel}</span>
                   </>
@@ -92,6 +103,8 @@ const StageDonutCard = ({
               />
             </div>
             <DonutLegend
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
               items={items.map((item) => ({
                 key: item.status,
                 label: item.label,

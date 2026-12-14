@@ -148,6 +148,7 @@
     "crmOverview": "Overview",
     "crmLeads": "Lead",
     "crmOpportunities": "Opty",
+    "crmClosedWon": "Won",
     "crmCustomers": "Customer",
     "crmPartners": "Partners",
     "leads": "Lead",
@@ -2803,6 +2804,9 @@
     },
     "opportunities": {
       "title": "Opportunities & Pipeline",
+      "closedWonTitle": "Won",
+      "closedWonEmptyTitle": "No closed won opportunities",
+      "closedWonEmptyDescription": "Closed won opportunities will appear here.",
       "subtitle": "Manage deals across 4 open stages, drag to advance stage and close contracts.",
       "detailTitle": "Opportunity Details",
       "searchPlaceholder": "Search by opportunity name, code, customer...",
@@ -3818,6 +3822,11 @@
               "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
             ],
             [
+              "Won",
+              "System Settings → CRM Management → Opty → open an opportunity → Close won; view the result in the Won segment",
+              "Only closed won opportunities are shown. Search, filters and pagination keep this condition. Example: close the CRM Implementation opportunity as won, then open Won to see a card list like Lead and select an opportunity card to view details (requires detail read permission)."
+            ],
+            [
               "Opportunities (Opty), Conversion Funnel By Month, Line-specific Close-Won",
               "Opty → Create opportunity, or Lead → Convert to opportunity; drag and drop to change stage; click Close won to complete",
               "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
@@ -3832,7 +3841,11 @@
               "Customer → open Customer Detail → SaaS Products tab → click “+ Attach SaaS package” (pick Product → SaaS Package → MRR & dates)",
               "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → SaaS and Module 3"
             ],
-            ["Priority Leads", "Lead → Priority = High", ""],
+            [
+              "Priority Leads",
+              "Lead → Priority = High",
+              "Shows up to 5 high-priority leads, sorted by the backend by expected value in descending order."
+            ],
             [
               "Lead Structure",
               "Lead → Create lead, then set Status",

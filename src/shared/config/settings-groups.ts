@@ -16,6 +16,7 @@ export type SettingsTabLabelKey =
   | "accountingDocuments"
   | "crmLeads"
   | "crmOpportunities"
+  | "crmClosedWon"
   | "crmCustomers"
   | "audits"
   | "userGuide";
@@ -80,6 +81,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       {
         href: PATHS.CRM.OPPORTUNITIES,
         labelKey: "crmOpportunities",
+        policy: "CrmOpportunity.ReadAll",
+      },
+      {
+        href: PATHS.CRM.CLOSED_WON,
+        labelKey: "crmClosedWon",
         policy: "CrmOpportunity.ReadAll",
       },
       { href: PATHS.CRM.CUSTOMERS, labelKey: "crmCustomers", policy: "CrmCustomer.ReadAll" },
