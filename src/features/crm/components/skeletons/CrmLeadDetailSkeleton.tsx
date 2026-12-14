@@ -1,5 +1,12 @@
+"use client";
+
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
-import { CrmKeyValueRowsSkeleton, CrmLinkRowsSkeleton } from "./CrmSkeletonParts";
+import {
+  CrmPageShellSkeleton,
+  CrmKeyValueRowsSkeleton,
+  CrmLinkRowsSkeleton,
+} from "./CrmSkeletonParts";
 
 /** Chi tiết tiềm năng: card thông tin (danh sách nhãn–giá trị) + card nhu cầu/ghi chú, rồi card cơ hội liên kết. */
 export const CrmLeadDetailSkeleton = () => (
@@ -29,3 +36,15 @@ export const CrmLeadDetailSkeleton = () => (
     </SectionCardSkeleton>
   </SkeletonStatus>
 );
+
+export const CrmLeadDetailPageSkeleton = ({ manage = false }: { manage?: boolean }) => {
+  const { can } = usePermissions();
+  const actions = manage
+    ? Number(can("CrmLead.Delete")) + Number(can("CrmLead.Update")) + Number(can("CrmLead.Convert"))
+    : 0;
+  return (
+    <CrmPageShellSkeleton breadcrumb={can("CrmLead.ReadAll")} withIcon actions={actions}>
+      <CrmLeadDetailSkeleton />
+    </CrmPageShellSkeleton>
+  );
+};

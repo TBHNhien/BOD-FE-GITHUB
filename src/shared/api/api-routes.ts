@@ -232,6 +232,17 @@ export const ApiRouters = {
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
   },
+  /** 5.1 Tổng Quan - Tài Liệu — quyền `Document.*` / `DocumentFolder.*`. */
+  DOCUMENTS: {
+    ROOT: "/api/documents",
+    DETAIL: (id: string | number) => `/api/documents/${id}`,
+    FILE: (id: string | number) => `/api/documents/${id}/file`,
+    SYNC_SHAREPOINT: "/api/documents/sync-sharepoint",
+    SYNC_LOGS: "/api/documents/sync-logs",
+    FOLDERS: "/api/document-folders",
+    FOLDER: (id: string | number) => `/api/document-folders/${id}`,
+    FOLDER_TREE: "/api/document-folders/tree",
+  },
   /** 5.2 Tương Tác AI — quyền `Ai.Chat`. */
   AI_CHAT: {
     ROOT: "/api/ai/chat",
@@ -520,6 +531,16 @@ export const BackendApiPaths = {
   SAAS: {
     PORTFOLIO: "/api/v1/saas/portfolio",
     PRODUCT_OVERVIEW: (id: string | number) => `/api/v1/saas/products/${id}/overview`,
+  },
+  DOCUMENTS: {
+    ROOT: "/api/documents",
+    DETAIL: (id: string | number) => `/api/documents/${id}`,
+    FILE: (id: string | number) => `/api/documents/${id}/file`,
+    SYNC_SHAREPOINT: "/api/documents/sync-sharepoint",
+    SYNC_LOGS: "/api/documents/sync-logs",
+    FOLDERS: "/api/document-folders",
+    FOLDER: (id: string | number) => `/api/document-folders/${id}`,
+    FOLDER_TREE: "/api/document-folders/tree",
   },
   AI_CHAT: {
     ROOT: "/api/ai/chat",

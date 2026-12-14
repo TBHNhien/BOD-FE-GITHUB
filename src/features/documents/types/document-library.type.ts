@@ -1,0 +1,114 @@
+/** Thư viện tài liệu — DOCUMENT_LIBRARY_FE_GUIDE (14/12/2026). */
+export type DocumentAccessLevel = "ALL" | "MANAGER" | "ADMIN" | "SUPER_ADMIN";
+export type DocumentSource = "MANUAL" | "SHAREPOINT";
+export type DocumentSyncStatus = "RUNNING" | "SUCCESS" | "FAILED";
+
+export interface DocumentFolderTreeNode {
+  id: number;
+  parentId: number | null;
+  parentName: string | null;
+  code: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  source: DocumentSource;
+  accessLevel: DocumentAccessLevel;
+  accessLevelLabel: string;
+  effectiveAccessLevel: DocumentAccessLevel;
+  externalWebUrl: string | null;
+  lastSyncedAt: string | null;
+  sortOrder: number;
+  isActive: boolean;
+  directDocumentCount: number;
+  /** Số tài liệu tài khoản hiện tại được thấy trong node + các node con. */
+  totalDocumentCount: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+  children: DocumentFolderTreeNode[];
+}
+
+export interface CompanyDocument {
+  id: number;
+  folderId: number;
+  folderCode: string;
+  folderName: string;
+  title: string;
+  summary: string | null;
+  source: DocumentSource;
+  fileAttachmentId: number | null;
+  fileName: string;
+  /** `PDF`, `PPTX`, `DOCX`, `XLSX`, `PNG`, `MD`... */
+  fileType: string;
+  contentType: string | null;
+  /** Bytes. */
+  fileSize: number;
+  accessLevel: DocumentAccessLevel;
+  accessLevelLabel: string;
+  effectiveAccessLevel: DocumentAccessLevel;
+  allowAiRead: boolean;
+  externalWebUrl: string | null;
+  externalLastModifiedAt: string | null;
+  lastSyncedAt: string | null;
+  sortOrder: number;
+  isActive: boolean;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface DocumentListParams {
+  folderId?: number;
+  includeSubFolders?: boolean;
+  q?: string;
+  fileType?: string;
+  source?: DocumentSource;
+  accessLevel?: DocumentAccessLevel;
+  allowAiRead?: boolean;
+  isActive?: boolean;
+  page: number;
+  pageSize: number;
+  sortBy?: "updatedAt" | "createdAt" | "title" | "fileType" | "sortOrder";
+  sortDir?: "asc" | "desc";
+}
+
+/** Body `POST` / `PUT /api/document-folders` (§4.1d–e). */
+export interface DocumentFolderWrite {
+  parentId: number | null;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  accessLevel: DocumentAccessLevel;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface DocumentSyncLog {
+  id: number;
+  triggerSource: string;
+  triggeredByUserId: number | null;
+  status: DocumentSyncStatus;
+  foldersCreated: number;
+  foldersUpdated: number;
+  foldersDeleted: number;
+  documentsCreated: number;
+  documentsUpdated: number;
+  documentsSkipped: number;
+  documentsDeleted: number;
+  errorMessage: string | null;
+  startedAt: string;
+  completedAt: string | null;
+}
+
+export interface DocumentSyncResult {
+  syncLogId: number;
+  status: DocumentSyncStatus;
+  foldersCreated: number;
+  foldersUpdated: number;
+  foldersDeleted: number;
+  documentsCreated: number;
+  documentsUpdated: number;
+  documentsSkipped: number;
+  documentsDeleted: number;
+  errorMessage: string | null;
+  startedAt: string;
+  completedAt: string | null;
+}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Plus, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -16,6 +16,7 @@ import {
   FilterDrawer,
   FilterSelect,
   FilterToolbar,
+  Page,
   SettingsSectionPage,
   StatusBadge,
   TruncatedText,
@@ -52,14 +53,16 @@ const LIST_PARSERS = {
   pageSize: parseAsInteger.withDefault(10),
 };
 
-/** @deprecated mode ignored — CRUD lives under /crm/leads. */
 export type CrmLeadListMode = "view" | "manage";
 
-export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMode }) => {
+export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) => {
+  const canManage = mode === "manage";
+  const ListPage = canManage ? SettingsSectionPage : Page;
   const t = useTranslations("crm");
   const router = useRouter();
   const { can } = usePermissions();
-  const detailHref = (id: string | number) => PATHS.CRM.LEAD_DETAIL(id);
+  const detailHref = (id: string | number) =>
+    canManage ? PATHS.LEADS.DETAIL(id) : PATHS.CRM.LEAD_DETAIL(id);
 
   const [params, setParams] = useQueryStates(LIST_PARSERS, {
     history: "replace",
@@ -221,8 +224,9 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
               <button
                 key={lead.id}
                 type="button"
+                disabled={!can("CrmLead.Read")}
                 onClick={() => router.push(detailHref(lead.id))}
-                className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+                className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
@@ -271,7 +275,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
                   </div>
                 </div>
 
-                <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs sm:grid-cols-3">
+                <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">
                   <div className="min-w-0 space-y-0.5">
                     <dt className="text-muted-foreground">{t("leads.fields.source")}</dt>
                     <dd className="text-foreground font-semibold">
@@ -309,9 +313,13 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
 
   return (
     <>
-      <SettingsSectionPage subtitle={t("leads.subtitle")} actions={createAction}>
+      <ListPage
+        title={t("leads.title")}
+        titleIcon={UserPlus}
+        actions={canManage ? createAction : undefined}
+      >
         <div className="space-y-5">{content}</div>
-      </SettingsSectionPage>
+      </ListPage>
 
       <FilterDrawer
         open={filterOpen}
@@ -397,7 +405,7 @@ export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMo
         </div>
       </FilterDrawer>
 
-      <LeadFormDrawer open={formOpen} onOpenChange={setFormOpen} lead={null} />
+      {canManage && <LeadFormDrawer open={formOpen} onOpenChange={setFormOpen} lead={null} />}
     </>
   );
 };

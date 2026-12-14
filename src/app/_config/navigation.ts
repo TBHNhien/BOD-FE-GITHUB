@@ -33,6 +33,7 @@ export type NavLabelKey =
   | "subDetail"
   | "crmOverview"
   | "crmLeads"
+  | "crmClosedWon"
   | "crmOpportunities"
   | "crmCustomers"
   | "crmPartners";
@@ -184,17 +185,18 @@ export const APP_NAVIGATION: NavigationItem[] = [
   },
   {
     // 5. BOD Sales (Tài Liệu): Tổng Quan | Tương Tác AI
-    // shortcut: BE chưa có policy Document — hiển thị cho mọi tài khoản đã đăng nhập cho tới khi BE cấp quyền.
     key: "documents",
     href: PATHS.DOCUMENTS.ROOT,
     labelKey: "documents",
     iconName: "file",
+    policies: ["Document.ReadAll", "Ai.Chat"],
     matchPrefixes: [PATHS.DOCUMENTS.ROOT],
     children: [
       {
         key: "documentsOverview",
         href: PATHS.DOCUMENTS.ROOT,
         labelKey: "subOverview",
+        policy: "Document.ReadAll",
       },
       {
         key: "documentsAi",
@@ -206,13 +208,40 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    // 6. Đối Tác & Khách Hàng — chỉ giữ màn Tổng Quan (6.1); các màn CRUD Lead / Opty / Customer nằm ở Cấu Hình Hệ Thống → Quản Lý CRM.
+    // 6. Tổng quan + Lead | Opty | Won chỉ xem; nhập liệu tại Cấu Hình Hệ Thống.
     key: "crm",
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
     iconName: "handshake",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "CrmAnalytics.FunnelRead"),
-    exactMatch: true,
+    policies: [
+      ...menuPolicies(MENU_POLICY_KEYS.PARTNER),
+      "CrmAnalytics.FunnelRead",
+      "CrmLead.ReadAll",
+      "CrmOpportunity.ReadAll",
+    ],
+    children: [
+      {
+        key: "crmLeads",
+        href: PATHS.CRM.LEADS,
+        labelKey: "crmLeads",
+        policy: "CrmLead.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmOpportunities",
+        href: PATHS.CRM.OPPORTUNITIES,
+        labelKey: "crmOpportunities",
+        policy: "CrmOpportunity.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmClosedWon",
+        href: PATHS.CRM.CLOSED_WON,
+        labelKey: "crmClosedWon",
+        policy: "CrmOpportunity.ReadAll",
+        matchPrefix: true,
+      },
+    ],
   },
   {
     key: "ai",
@@ -257,6 +286,13 @@ export const resolveNavHref = (
     if (can("Product.Read")) return PATHS.SAAS.DEFAULT_DETAIL;
     return item.href;
   }
+  if (item.key === "documents") {
+    return can("Document.ReadAll") ? item.href : PATHS.DOCUMENTS.AI;
+  }
+  if (item.key === "crm") {
+    if (can("CrmAnalytics.FunnelRead")) return PATHS.CRM.ROOT;
+    return item.children?.find((child) => isNavChildVisible(child, can))?.href ?? item.href;
+  }
   if (item.key !== "settings") return item.href;
   const tab = firstAllowedTab(
     (item.children ?? []).flatMap((child) => child.tabs ?? []),
@@ -298,6 +334,12 @@ export const isNavChildActive = (child: NavigationChild, pathname: string): bool
 
 export const isNavItemActive = (item: NavigationItem, pathname: string): boolean => {
   if (item.exactMatch) return pathname === item.href;
+  if (item.key === "crm") {
+    return (
+      pathname === item.href ||
+      (item.children ?? []).some((child) => isNavChildActive(child, pathname))
+    );
+  }
   const prefixes = item.matchPrefixes ?? [item.href];
   return prefixes.some((prefix) => {
     if (prefix === PATHS.HOME) return pathname === PATHS.HOME;

@@ -16,7 +16,7 @@ const KanbanShape = () => (
       {CARDS_PER_COLUMN.map((cards, colIdx) => (
         <div
           key={colIdx}
-          className="border-border bg-card flex min-h-72 flex-col gap-4 rounded-2xl border border-t-4 p-5 shadow-2xs"
+          className="border-border bg-card @container flex min-h-72 flex-col gap-4 rounded-2xl border border-t-4 p-5 shadow-2xs"
         >
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
@@ -53,13 +53,13 @@ export const CrmPipelineKanbanSkeleton = () => (
 );
 
 /** Chế độ danh sách: lưới thẻ cơ hội 2 cột + phân trang. */
-export const CrmOpportunityCardsSkeleton = () => (
+export const CrmOpportunityCardsSkeleton = ({ readOnly = false }: { readOnly?: boolean }) => (
   <SkeletonStatus label="Đang tải danh sách cơ hội..." className="space-y-5">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {times(6).map((idx) => (
         <div
           key={idx}
-          className="border-border bg-card space-y-3 rounded-2xl border p-5 shadow-2xs"
+          className="border-border bg-card @container space-y-3 rounded-2xl border p-5 shadow-2xs"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-0.5">
@@ -69,14 +69,14 @@ export const CrmOpportunityCardsSkeleton = () => (
             </div>
             <div className="flex shrink-0 flex-col items-end gap-2">
               <Skeleton className="h-6 w-20 rounded-full" />
-              <Skeleton className="h-8 w-16 rounded-full" />
+              {!readOnly && <Skeleton className="h-8 w-16 rounded-full" />}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <Skeleton className="h-6 w-20 rounded-full" />
             <Skeleton className="h-6 w-24 rounded-full" />
           </div>
-          <div className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3">
+          <div className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 @min-[24rem]:grid-cols-3">
             {times(3).map((cell) => (
               <div key={cell} className="min-w-0 space-y-0.5">
                 <Skeleton className="h-4 w-16 max-w-full" />
@@ -97,4 +97,11 @@ export const CrmPipelineSkeleton = () => (
     <CrmToolbarSkeleton viewToggle />
     <KanbanShape />
   </SkeletonStatus>
+);
+
+export const CrmOpportunityListSkeleton = () => (
+  <div className="space-y-6">
+    <CrmToolbarSkeleton />
+    <CrmOpportunityCardsSkeleton readOnly />
+  </div>
 );

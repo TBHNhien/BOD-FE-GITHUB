@@ -37,16 +37,15 @@ import {
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
-import { CrmLeadDetailSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
+import { CrmLeadDetailPageSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 
-/** @deprecated mode ignored — CRUD lives under /crm/leads. */
 export type CrmLeadDetailMode = "view" | "manage";
 
 export const CrmLeadDetailView = ({
   id,
-  mode: _mode = "view",
+  mode = "view",
 }: {
   id: string;
   mode?: CrmLeadDetailMode;
@@ -57,8 +56,9 @@ export const CrmLeadDetailView = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canManage = true;
-  const listHref = PATHS.CRM.LEADS;
+  const canManage = mode === "manage";
+  const listHref = canManage ? PATHS.LEADS.ROOT : PATHS.CRM.LEADS;
+  const opportunityHref = canManage ? PATHS.OPPORTUNITIES.DETAIL : PATHS.CRM.OPPORTUNITY_DETAIL;
 
   const [editOpen, setEditOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
@@ -74,11 +74,7 @@ export const CrmLeadDetailView = ({
   ];
 
   if (detailQuery.isLoading) {
-    return (
-      <Page title={t("leads.detailTitle")} titleIcon={UserPlus} breadcrumb={breadcrumb}>
-        <CrmLeadDetailSkeleton />
-      </Page>
-    );
+    return <CrmLeadDetailPageSkeleton manage={canManage} />;
   }
 
   if (detailQuery.error) {
@@ -131,7 +127,11 @@ export const CrmLeadDetailView = ({
       titleIcon={UserPlus}
       breadcrumb={breadcrumb}
       actions={
-        !isConverted ? (
+        canManage &&
+        !isConverted &&
+        (can("CrmLead.Delete") ||
+          can("CrmLead.Update") ||
+          (canConvert && can("CrmLead.Convert"))) ? (
           <div className="flex flex-wrap items-center gap-2">
             {canManage && (
               <Can policy="CrmLead.Delete">
@@ -149,7 +149,7 @@ export const CrmLeadDetailView = ({
                 </AppButton>
               </Can>
             )}
-            {canConvert && (
+            {canManage && canConvert && (
               <Can policy="CrmLead.Convert">
                 <AppButton variant="default" onClick={() => setConvertOpen(true)}>
                   <ArrowRightLeft className="size-4" aria-hidden />
@@ -169,7 +169,7 @@ export const CrmLeadDetailView = ({
               <AppButton
                 size="sm"
                 variant="outline"
-                onClick={() => router.push(PATHS.CRM.OPPORTUNITY_DETAIL(lead.opportunities[0].id))}
+                onClick={() => router.push(opportunityHref(lead.opportunities[0].id))}
               >
                 {t("leads.openConvertedOpportunity")}
                 <ArrowRight className="size-3.5" aria-hidden />
@@ -215,14 +215,14 @@ export const CrmLeadDetailView = ({
                   value:
                     lead.partnerId && lead.partnerName ? (
                       <span className="inline-flex flex-wrap items-center gap-2">
-                        {can("CrmCustomer.Read") ? (
+                        {canManage && can("CrmCustomer.Read") ? (
                           <Link
                             href={PATHS.CRM.CUSTOMER_DETAIL(lead.partnerId)}
                             className="text-primary hover:underline"
                           >
                             {lead.partnerName}
                           </Link>
-                        ) : can("Partner.Read") ? (
+                        ) : canManage && can("Partner.Read") ? (
                           <Link
                             href={PATHS.CRM.PARTNER_DETAIL(lead.partnerId)}
                             className="text-primary hover:underline"
@@ -292,7 +292,7 @@ export const CrmLeadDetailView = ({
                   <div className="min-w-0 space-y-0.5">
                     {can("CrmOpportunity.Read") ? (
                       <Link
-                        href={PATHS.CRM.OPPORTUNITY_DETAIL(opty.id)}
+                        href={opportunityHref(opty.id)}
                         className="text-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm font-semibold"
                       >
                         <span>{opty.name}</span>
@@ -326,7 +326,9 @@ export const CrmLeadDetailView = ({
           onSaved={() => void detailQuery.refetch()}
         />
       )}
-      <LeadConvertDrawer open={convertOpen} onOpenChange={setConvertOpen} lead={lead} />
+      {canManage && (
+        <LeadConvertDrawer open={convertOpen} onOpenChange={setConvertOpen} lead={lead} />
+      )}
     </Page>
   );
 };

@@ -1,0 +1,76 @@
+import type {
+  CompanyDocument,
+  DocumentAccessLevel,
+  DocumentFolderTreeNode,
+  DocumentSource,
+} from "../types/document-library.type";
+
+/** Thứ tự tăng dần theo mức bảo mật (§3.2). */
+export const DOCUMENT_ACCESS_LEVELS = [
+  "ALL",
+  "MANAGER",
+  "ADMIN",
+  "SUPER_ADMIN",
+] as const satisfies readonly DocumentAccessLevel[];
+
+export const DOCUMENT_SOURCES = [
+  "SHAREPOINT",
+  "MANUAL",
+] as const satisfies readonly DocumentSource[];
+
+/** Giá trị `fileType` BE trả, ứng với các đuôi file được phép upload (§4.2d). */
+export const DOCUMENT_FILE_TYPES = [
+  "PDF",
+  "PPTX",
+  "PPT",
+  "DOCX",
+  "DOC",
+  "XLSX",
+  "XLS",
+  "PNG",
+  "JPG",
+  "JPEG",
+  "TXT",
+  "MD",
+] as const;
+
+export const DOCUMENT_FILE_TYPE_OPTIONS = DOCUMENT_FILE_TYPES.map((type) => ({
+  value: type,
+  label: type,
+}));
+
+/** Office: trình duyệt không vẽ được từ blob nên xem trên SharePoint (PowerPoint/Word/Excel Online). */
+const OFFICE_FILE_TYPES: ReadonlySet<string> = new Set([
+  "PPTX",
+  "PPT",
+  "DOCX",
+  "DOC",
+  "XLSX",
+  "XLS",
+]);
+
+/** Link SharePoint của tài liệu, chỉ nhận `https://` để không mở link lạ từ dữ liệu đồng bộ. */
+export const sharePointUrlOf = (doc: CompanyDocument): string | null =>
+  doc.source === "SHAREPOINT" && doc.externalWebUrl?.startsWith("https://")
+    ? doc.externalWebUrl
+    : null;
+
+/** File Office có link SharePoint: bấm mở SharePoint thay vì tải về. */
+export const opensOnSharePoint = (doc: CompanyDocument): boolean =>
+  sharePointUrlOf(doc) !== null && OFFICE_FILE_TYPES.has(doc.fileType.toUpperCase());
+
+/** Tên icon thư mục mà FE vẽ được; tên khác dùng icon thư mục mặc định. */
+export const FOLDER_ICON_NAMES = ["layers", "lightbulb", "handshake", "shield"] as const;
+
+export interface FlatFolder {
+  node: DocumentFolderTreeNode;
+  depth: number;
+}
+
+/** Trải cây thành danh sách theo thứ tự hiển thị, kèm độ sâu để thụt lề. */
+export const flattenFolders = (nodes: readonly DocumentFolderTreeNode[], depth = 0): FlatFolder[] =>
+  nodes.flatMap((node) => [{ node, depth }, ...flattenFolders(node.children, depth + 1)]);
+
+/** Nhãn thụt lề cho ô chọn thư mục. */
+export const folderOptionLabel = ({ node, depth }: FlatFolder): string =>
+  `${"— ".repeat(depth)}${node.name}`;

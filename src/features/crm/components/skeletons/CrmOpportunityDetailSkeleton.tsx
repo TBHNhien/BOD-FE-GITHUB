@@ -1,8 +1,16 @@
+"use client";
+
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
-import { CrmKeyValueRowsSkeleton, CrmKpiCardsSkeleton, times } from "./CrmSkeletonParts";
+import {
+  CrmPageShellSkeleton,
+  CrmKeyValueRowsSkeleton,
+  CrmKpiCardsSkeleton,
+  times,
+} from "./CrmSkeletonParts";
 
 /** Chi tiết cơ hội: 4 KPI → card tiến trình 5 bước + chuyển nhanh giai đoạn → thông tin | lịch sử giai đoạn. */
-export const CrmOpportunityDetailSkeleton = () => (
+export const CrmOpportunityDetailSkeleton = ({ readOnly = false }: { readOnly?: boolean }) => (
   <SkeletonStatus label="Đang tải chi tiết cơ hội..." className="space-y-6">
     <CrmKpiCardsSkeleton count={4} className="grid grid-cols-2 gap-4 xl:grid-cols-4" />
 
@@ -17,12 +25,14 @@ export const CrmOpportunityDetailSkeleton = () => (
             </div>
           ))}
         </div>
-        <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
-          <Skeleton className="mr-1 h-4 w-24" />
-          {times(4).map((idx) => (
-            <Skeleton key={idx} className="h-8 w-24 rounded-full" />
-          ))}
-        </div>
+        {!readOnly && (
+          <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
+            <Skeleton className="mr-1 h-4 w-24" />
+            {times(4).map((idx) => (
+              <Skeleton key={idx} className="h-8 w-24 rounded-full" />
+            ))}
+          </div>
+        )}
       </div>
     </SectionCardSkeleton>
 
@@ -47,3 +57,21 @@ export const CrmOpportunityDetailSkeleton = () => (
     </div>
   </SkeletonStatus>
 );
+
+export const CrmOpportunityDetailPageSkeleton = ({ manage = false }: { manage?: boolean }) => {
+  const { can } = usePermissions();
+  const actions = manage
+    ? Number(can("CrmOpportunity.Delete")) +
+      Number(can("CrmOpportunity.Update")) +
+      2 * Number(can("CrmOpportunity.Close"))
+    : 0;
+  return (
+    <CrmPageShellSkeleton
+      breadcrumb={can("CrmOpportunity.ReadAll") || can("CrmAnalytics.FunnelRead")}
+      withIcon
+      actions={actions}
+    >
+      <CrmOpportunityDetailSkeleton readOnly={!manage || !can("CrmOpportunity.Update")} />
+    </CrmPageShellSkeleton>
+  );
+};

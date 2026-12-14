@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GripVertical, Plus, Trash2, User } from "lucide-react";
+import { BriefcaseBusiness, GripVertical, Plus, Trash2, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -16,6 +17,7 @@ import {
   FilterDrawer,
   FilterSelect,
   FilterToolbar,
+  Page,
   SettingsSectionPage,
   StatusBadge,
   TruncatedText,
@@ -46,11 +48,7 @@ import {
 } from "../components/skeletons/CrmPipelineSkeleton";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
-import type {
-  CrmOpenPipelineStage,
-  CrmOpportunityListItem,
-  CrmOpportunityPipelineData,
-} from "../types/crm.type";
+import type { CrmOpenPipelineStage, CrmOpportunityListItem } from "../types/crm.type";
 
 const COLUMN_TOP_BORDER: Record<CrmOpenPipelineStage, string> = {
   DISCOVERY: "border-t-chart-4",
@@ -72,15 +70,18 @@ const PIPELINE_PARSERS = {
 
 export type CrmPipelineMode = "view" | "manage";
 
-export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMode }) => {
+export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) => {
+  const canManage = mode === "manage";
+  const ListPage = canManage ? SettingsSectionPage : Page;
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canUpdateStage = can("CrmOpportunity.Update");
-  const detailHref = (id: string | number) => PATHS.CRM.OPPORTUNITY_DETAIL(id);
+  const canUpdateStage = canManage && can("CrmOpportunity.Update");
+  const detailHref = (id: string | number) =>
+    canManage ? PATHS.OPPORTUNITIES.DETAIL(id) : PATHS.CRM.OPPORTUNITY_DETAIL(id);
 
   const handleDelete = (item: CrmOpportunityListItem) => {
     confirmDestructive({
@@ -110,6 +111,8 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
     clearOnDefault: true,
   });
 
+  const listView = !canManage || params.view === "table";
+
   const [filterOpen, setFilterOpen] = useState(false);
   const [draft, setDraft] = useState({
     stage: params.stage,
@@ -133,10 +136,9 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
     needDescription: params.needDescription || undefined,
     ownerUserId: params.ownerUserId ?? undefined,
   };
-  const pipelineQueryKey = crmKeys.pipeline(queryParams);
   const pipelineQuery = useQuery({
     ...crmQueries.pipeline(queryParams),
-    enabled: params.view === "kanban",
+    enabled: !listView,
   });
   const listQuery = useQuery({
     ...crmQueries.opportunities({
@@ -145,7 +147,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
       page: params.page,
       pageSize: params.pageSize,
     }),
-    enabled: params.view === "table",
+    enabled: listView,
   });
   const data = pipelineQuery.data;
   const listItems = listQuery.data?.items ?? [];
@@ -157,56 +159,19 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         stage,
         probability: CRM_STAGE_DEFAULT_PROBABILITY[stage],
       }),
-    onMutate: async ({ id, stage }) => {
-      await queryClient.cancelQueries({ queryKey: pipelineQueryKey });
-      const previous = queryClient.getQueryData<CrmOpportunityPipelineData>(pipelineQueryKey);
-      if (previous) {
-        let moved: CrmOpportunityListItem | undefined;
-        const stripped = previous.columns.map((col) => {
-          const found = col.items.find((item) => item.id === id);
-          if (found) moved = { ...found, stage, probability: CRM_STAGE_DEFAULT_PROBABILITY[stage] };
-          return { ...col, items: col.items.filter((item) => item.id !== id) };
-        });
-        if (moved) {
-          const nextCols = stripped.map((col) => {
-            const nextItems = col.stage === stage ? [moved!, ...col.items] : col.items;
-            const totalValue = nextItems.reduce((s, x) => s + x.expectedValue, 0);
-            const weightedValue = nextItems.reduce(
-              (s, x) => s + Math.round((x.expectedValue * x.probability) / 100),
-              0,
-            );
-            return {
-              ...col,
-              count: nextItems.length,
-              totalValue,
-              weightedValue,
-              items: nextItems,
-            };
-          });
-          queryClient.setQueryData<CrmOpportunityPipelineData>(pipelineQueryKey, {
-            ...previous,
-            columns: nextCols,
-          });
-        }
-      }
-      return { previous };
-    },
-    onSuccess: (res, _vars, ctx) => {
+    onSuccess: async (res) => {
       if (!res.result) {
-        if (ctx?.previous) {
-          queryClient.setQueryData(pipelineQueryKey, ctx.previous);
-        }
         toast.error(res.message || tCommon("errorDescription"));
-      } else {
-        toast.success(t("opportunities.stageUpdated"));
+        return;
       }
-      void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
-      void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+      toast.success(t("opportunities.stageUpdated"));
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() }),
+        queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() }),
+        queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() }),
+      ]);
     },
-    onError: (_err, _vars, ctx) => {
-      if (ctx?.previous) {
-        queryClient.setQueryData(pipelineQueryKey, ctx.previous);
-      }
+    onError: () => {
       toast.error(tCommon("errorDescription"));
     },
   });
@@ -216,7 +181,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
     item: CrmOpportunityListItem,
     stage: CrmOpenPipelineStage,
   ) => {
-    if (!canUpdateStage) return;
+    if (!canUpdateStage || moveStageMutation.isPending) return;
     setDraggingItem({ id: item.id, stage });
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", String(item.id));
@@ -225,7 +190,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
   const handleDrop = (e: DragEvent, targetStage: CrmOpenPipelineStage) => {
     e.preventDefault();
     setDropStage(null);
-    if (!canUpdateStage) return;
+    if (!canUpdateStage || moveStageMutation.isPending) return;
     const rawId = e.dataTransfer.getData("text/plain");
     const id = Number(rawId) || draggingItem?.id;
     setDraggingItem(null);
@@ -303,17 +268,19 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         searchValue={params.q}
         onSearchChange={(q) => void setParams({ q: q || null, page: 1 })}
         searchPlaceholder={t("opportunities.searchPlaceholder")}
-        activeFilterCount={activeFilterCount + (params.view === "table" && params.stage ? 1 : 0)}
+        activeFilterCount={activeFilterCount + (listView && params.stage ? 1 : 0)}
         onOpenFilter={openFilterDrawer}
         actions={
-          <ViewModeToggle
-            value={params.view as ListViewMode}
-            onChange={(nextMode) => void setParams({ view: nextMode, page: 1 })}
-          />
+          canManage && (
+            <ViewModeToggle
+              value={params.view as ListViewMode}
+              onChange={(nextMode) => void setParams({ view: nextMode, page: 1 })}
+            />
+          )
         }
       />
 
-      {params.view === "kanban" && (
+      {!listView && (
         <>
           {pipelineQuery.isLoading && <CrmPipelineKanbanSkeleton />}
 
@@ -406,13 +373,15 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                           {col.items.map((item) => (
                             <article
                               key={item.id}
-                              draggable={canUpdateStage}
+                              draggable={canUpdateStage && !moveStageMutation.isPending}
                               onDragStart={(e) => handleDragStart(e, item, col.stage)}
                               onDragEnd={() => {
                                 setDraggingItem(null);
                                 setDropStage(null);
                               }}
-                              onClick={() => router.push(detailHref(item.id))}
+                              onClick={
+                                canManage ? () => router.push(detailHref(item.id)) : undefined
+                              }
                               className={cn(
                                 "bg-muted/45 hover:bg-muted/75 space-y-2 rounded-xl p-3.5 transition-colors",
                                 canUpdateStage
@@ -429,19 +398,19 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                                   className="text-foreground text-sm leading-snug font-semibold"
                                 />
                                 <div className="flex shrink-0 items-center gap-1">
-                                  <Can policy="CrmOpportunity.Delete">
-                                    <button
-                                      type="button"
+                                  <Can policy="CrmOpportunity.Delete" when={canManage}>
+                                    <AppButton
+                                      variant="ghost"
+                                      size="icon-sm"
                                       aria-label={tCommon("delete")}
                                       title={tCommon("delete")}
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         handleDelete(item);
                                       }}
-                                      className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2"
                                     >
                                       <Trash2 className="size-3.5" aria-hidden />
-                                    </button>
+                                    </AppButton>
                                   </Can>
                                   {canUpdateStage && (
                                     <GripVertical
@@ -497,9 +466,9 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         </>
       )}
 
-      {params.view === "table" && (
+      {listView && (
         <>
-          {listQuery.isLoading && <CrmOpportunityCardsSkeleton />}
+          {listQuery.isLoading && <CrmOpportunityCardsSkeleton readOnly={!canManage} />}
 
           {Boolean(listQuery.error) && (
             <ErrorState error={listQuery.error} onRetry={() => void listQuery.refetch()} />
@@ -523,15 +492,19 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                   const needLabel =
                     item.needDescriptionLabel || (need ? t(`enums.leadNeed.${need}`) : null);
 
+                  const Card = !canManage && can("CrmOpportunity.Read") ? Link : "div";
+                  const CardLink = canManage ? "button" : "div";
                   return (
-                    <div
+                    <Card
+                      href={detailHref(item.id)}
                       key={item.id}
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 w-full space-y-3 overflow-hidden rounded-2xl border p-5 shadow-2xs transition-colors"
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 @container w-full space-y-3 overflow-hidden rounded-2xl border p-5 shadow-2xs transition-colors"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <button
-                          type="button"
-                          onClick={() => router.push(detailHref(item.id))}
+                        <CardLink
+                          type={canManage ? "button" : undefined}
+                          disabled={!can("CrmOpportunity.Read")}
+                          onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
                           className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
                         >
                           <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
@@ -541,12 +514,12 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                           <p className="text-muted-foreground text-xs">
                             {item.partnerName || item.leadCompanyName || "—"}
                           </p>
-                        </button>
+                        </CardLink>
                         <div className="flex shrink-0 flex-col items-end gap-2">
                           <StatusBadge tone={CRM_STAGE_TONE[item.stage]}>
                             {item.stageLabel || t(`enums.stage.${item.stage}`)}
                           </StatusBadge>
-                          <Can policy="CrmOpportunity.Delete">
+                          <Can policy="CrmOpportunity.Delete" when={canManage}>
                             <AppButton
                               size="sm"
                               variant="outline"
@@ -573,12 +546,13 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => router.push(detailHref(item.id))}
+                      <CardLink
+                        type={canManage ? "button" : undefined}
+                        disabled={!can("CrmOpportunity.Read")}
+                        onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
                         className="focus-visible:ring-ring w-full cursor-pointer text-left outline-none focus-visible:ring-2"
                       >
-                        <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3 text-xs">
+                        <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">
                           <div className="space-y-0.5">
                             <dt className="text-muted-foreground">
                               {t("opportunities.fields.expectedValue")}
@@ -602,8 +576,8 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
                             </dd>
                           </div>
                         </dl>
-                      </button>
-                    </div>
+                      </CardLink>
+                    </Card>
                   );
                 })}
               </section>
@@ -624,9 +598,13 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
 
   return (
     <>
-      <SettingsSectionPage subtitle={t("opportunities.subtitle")} actions={createAction}>
+      <ListPage
+        title={t("opportunities.title")}
+        titleIcon={BriefcaseBusiness}
+        actions={canManage ? createAction : undefined}
+      >
         <div className="space-y-5">{content}</div>
-      </SettingsSectionPage>
+      </ListPage>
 
       <FilterDrawer
         open={filterOpen}
@@ -639,7 +617,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         onClear={resetFilter}
       >
         <div className="space-y-5">
-          {params.view === "table" && (
+          {listView && (
             <FilterSelect
               label={t("opportunities.fields.stage")}
               value={draft.stage}
@@ -699,7 +677,7 @@ export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMo
         </div>
       </FilterDrawer>
 
-      <OpportunityFormDrawer open={createOpen} onOpenChange={setCreateOpen} />
+      {canManage && <OpportunityFormDrawer open={createOpen} onOpenChange={setCreateOpen} />}
     </>
   );
 };

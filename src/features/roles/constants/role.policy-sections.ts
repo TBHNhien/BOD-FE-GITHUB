@@ -49,8 +49,7 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     key: "documents",
     icon: "file",
     screens: [
-      // shortcut: BE chưa có Document.* — Tổng quan hiện cho mọi tài khoản, gắn quyền khi BE cấp.
-      { key: "documents", modules: [] },
+      { key: "documents", modules: ["DocumentFolder", "Document"] },
       { key: "documentsAi", modules: ["Ai"] },
     ],
   },

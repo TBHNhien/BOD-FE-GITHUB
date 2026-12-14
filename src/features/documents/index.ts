@@ -1,4 +1,6 @@
 export { DocumentsPlaceholderView } from "./views/DocumentsPlaceholderView";
+export { DocumentManagementView } from "./views/DocumentManagementView";
+export { DocumentManagementPageSkeleton } from "./components/skeletons/DocumentManagementSkeleton";
 export { BodSalesAiView } from "./views/BodSalesAiView";
 export { DocumentsOverviewSkeleton } from "./components/skeletons/DocumentsOverviewSkeleton";
 export { AiChatSkeleton } from "./components/skeletons/AiChatSkeleton";

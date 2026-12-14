@@ -14,6 +14,7 @@ export type SettingsTabLabelKey =
   | "dataEntry"
   | "digitalTransformProjects"
   | "accountingDocuments"
+  | "documentLibrary"
   | "crmLeads"
   | "crmOpportunities"
   | "crmClosedWon"
@@ -77,14 +78,14 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     key: "crm",
     labelKey: "settingsCrm",
     tabs: [
-      { href: PATHS.CRM.LEADS, labelKey: "crmLeads", policy: "CrmLead.ReadAll" },
+      { href: PATHS.LEADS.ROOT, labelKey: "crmLeads", policy: "CrmLead.ReadAll" },
       {
-        href: PATHS.CRM.OPPORTUNITIES,
+        href: PATHS.OPPORTUNITIES.ROOT,
         labelKey: "crmOpportunities",
         policy: "CrmOpportunity.ReadAll",
       },
       {
-        href: PATHS.CRM.CLOSED_WON,
+        href: PATHS.OPPORTUNITIES.CLOSED_WON,
         labelKey: "crmClosedWon",
         policy: "CrmOpportunity.ReadAll",
       },
@@ -101,6 +102,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         href: PATHS.ACCOUNTING_DOCUMENTS.ROOT,
         labelKey: "accountingDocuments",
         policy: "AccountingDocument.ReadAll",
+      },
+      {
+        href: PATHS.DOCUMENT_LIBRARY.ROOT,
+        labelKey: "documentLibrary",
+        policy: "Document.ReadAll",
       },
     ],
   },

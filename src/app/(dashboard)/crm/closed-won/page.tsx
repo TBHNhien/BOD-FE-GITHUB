@@ -1,16 +1,22 @@
 import { Suspense } from "react";
-import { CrmClosedWonListView } from "@/features/crm";
+import {
+  CrmClosedWonListView,
+  CrmClosedWonListSkeleton,
+  CrmPageShellSkeleton,
+} from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
-export default function CrmClosedWonPage() {
-  const fallback = <PageLoading variant="cards" withHeader />;
-
+export default function CrmListPage() {
+  const fallback = (
+    <CrmPageShellSkeleton withIcon>
+      <CrmClosedWonListSkeleton />
+    </CrmPageShellSkeleton>
+  );
   return (
     <PolicyGuard policies={[buildPolicy("CrmOpportunity", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <CrmClosedWonListView />
+        <CrmClosedWonListView mode="view" />
       </Suspense>
     </PolicyGuard>
   );

@@ -156,6 +156,7 @@
     "workflows": "Request Workflows",
     "userGuide": "User Guide",
     "accountingDocuments": "Accounting Documents",
+    "documentLibrary": "Document Management",
     "digitalTransformProjects": "Digital Transformation"
   },
   "settings": {
@@ -1810,7 +1811,9 @@
         "CrmCustomer": "CRM customers",
         "CrmAnalytics": "CRM analytics",
         "DigitalTransformationRevenue": "Digital transformation revenue",
-        "AccountingDocument": "Accounting documents"
+        "AccountingDocument": "Accounting documents",
+        "Document": "Documents",
+        "DocumentFolder": "Document folders"
       },
       "areaHint": "Pick a module on the left, matching the sidebar, then tick single actions or a whole group / module.",
       "areasLabel": "Modules",
@@ -3505,7 +3508,7 @@
   },
   "documents": {
     "overviewTitle": "Overview - Documents",
-    "overviewSubtitle": "Structured document tree for SubSystem, Solutions, and Linked Partners.",
+    "overviewSubtitle": "Document library organised as a folder tree, synced from SharePoint.",
     "aiTitle": "AI Interaction — BOD Sales",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
     "developingTitle": "Under Development",
@@ -3517,19 +3520,123 @@
       "updatedLabel": "Updated",
       "askAi": "Ask AI Assistant",
       "askAiShort": "Ask AI →",
+      "emptyTree": "No document folders yet.",
+      "preview": "Preview document",
+      "syncSharePoint": "Sync SharePoint",
+      "synced": "SharePoint synced.",
+      "syncedDetail": "Folders updated: {folders} · Documents new: {created} · updated: {updated} · removed: {deleted}.",
+      "syncFailed": "SharePoint sync failed. Please try again.",
+      "fileType": "File type",
+      "allFileTypes": "All file types",
+      "openSharePoint": "SharePoint",
+      "openSharePointHint": "Open in SharePoint (requires the company Microsoft 365 sign-in)"
+    },
+    "manage": {
+      "tabs": {
+        "documents": "Documents",
+        "folders": "Folders",
+        "syncLogs": "Sync history"
+      },
+      "inactive": "Inactive",
+      "source": {
+        "SHAREPOINT": "SharePoint",
+        "MANUAL": "Manual upload"
+      },
+      "accessLevel": {
+        "ALL": "Everyone",
+        "MANAGER": "Managers and above",
+        "ADMIN": "Administrators (Admin)",
+        "SUPER_ADMIN": "Senior administrators (SuperAdmin)"
+      },
+      "aiRead": {
+        "allowed": "AI may read",
+        "blocked": "AI may not read"
+      },
+      "filters": {
+        "fileType": "File type",
+        "allFileTypes": "All file types",
+        "source": "Source",
+        "allSources": "All sources",
+        "accessLevel": "Access level",
+        "allAccessLevels": "All access levels",
+        "aiRead": "AI reading",
+        "allAiRead": "Any AI reading"
+      },
+      "documents": {
+        "createButton": "Upload document",
+        "createTitle": "Upload Document",
+        "editTitle": "Edit Document",
+        "createdSuccess": "Document added.",
+        "updatedSuccess": "Document updated.",
+        "deletedSuccess": "Document deleted.",
+        "deleteTitle": "Delete document “{title}”?",
+        "deleteDescription": "The document will no longer appear on Overview - Documents.",
+        "view": "View file"
+      },
       "folders": {
-        "subsystem": {
-          "name": "SubSystem",
-          "description": "Product briefs and capability decks for each independent Mebisoft SubSystem."
-        },
-        "solutions": {
-          "name": "Solutions",
-          "description": "Packaged solution decks for State Digital Transformation and enterprise domains."
-        },
-        "partners": {
-          "name": "Linked Partners",
-          "description": "Partner-ready ecosystem profiles for non-competing joint bids (e.g., IOTLink / Map4D)."
+        "createButton": "Add folder",
+        "createTitle": "Add Folder",
+        "editTitle": "Edit Folder",
+        "createdSuccess": "Folder added.",
+        "updatedSuccess": "Folder updated.",
+        "deletedSuccess": "Folder deleted.",
+        "deleteTitle": "Delete folder “{name}”?",
+        "deleteDescription": "A folder can only be deleted once it has no sub-folders and no documents.",
+        "loading": "Loading folders...",
+        "documentCount": "{count} documents",
+        "sortLabel": "Order: {value}",
+        "noParent": "None (root folder)"
+      },
+      "syncLogs": {
+        "loading": "Loading sync history...",
+        "folderStats": "Folders: +{created} · updated {updated} · removed {deleted}",
+        "documentStats": "Documents: +{created} · updated {updated} · skipped {skipped} · removed {deleted}",
+        "status": {
+          "RUNNING": "Running",
+          "SUCCESS": "Succeeded",
+          "FAILED": "Failed"
         }
+      },
+      "fields": {
+        "folder": "Folder",
+        "title": "Document title",
+        "summary": "Short description",
+        "accessLevel": "Access level",
+        "sortOrder": "Display order",
+        "allowAiRead": "Allow AI to read",
+        "isActive": "Active",
+        "file": "Document file",
+        "code": "Folder code",
+        "name": "Folder name",
+        "parent": "Parent folder",
+        "description": "Description",
+        "icon": "Icon"
+      },
+      "placeholders": {
+        "folder": "Select a folder",
+        "title": "e.g. CRM & Call Center capability profile",
+        "summary": "Summarise what the document covers",
+        "folderName": "e.g. Board internal documents",
+        "description": "What this folder holds"
+      },
+      "hints": {
+        "allowAiRead": "Turn on to let the AI assistant use this document when answering.",
+        "documentActive": "When off, the document is hidden from Overview - Documents.",
+        "folderActive": "When off, the folder is hidden from Overview - Documents.",
+        "file": "Up to 20 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG images, TXT, MD.",
+        "sharePointFile": "The file “{name}” is managed in SharePoint and cannot be replaced here; only the details above can be edited.",
+        "sharePointFolder": "Synced from SharePoint: its name and location are set by SharePoint; the other settings are kept after each sync."
+      },
+      "currentFile": "Current file: {name} · {size}",
+      "removeFile": "Remove selected file",
+      "replaceFile": "Replace file",
+      "pickFile": "Choose file",
+      "icons": {
+        "default": "Default (folder)",
+        "layers": "Layers",
+        "lightbulb": "Light bulb",
+        "handshake": "Handshake",
+        "shield": "Shield"
       }
     },
     "ai": {
@@ -3804,6 +3911,8 @@
         "key": "m5Docs",
         "title": "Module 5 · BOD Sales (Documents)",
         "items": [
+          "Overview - Documents: requires Document → View list (BOD Sales module → BOD Sales – Overview). Pick a folder in the tree on the left to see its documents, including sub-folders; the number beside each folder counts the documents your account may see. Click a document title to preview it (PDF, images). Word, Excel and PowerPoint files from SharePoint open directly in SharePoint (requires the company Microsoft 365 sign-in); manually uploaded Office files are downloaded. The SharePoint link on the card opens the original in SharePoint. Use the File type box to filter by format. Nothing is entered here: documents come from SharePoint or are uploaded in Document Management, and an account with Document → Sync can press Sync SharePoint to refresh them.",
+          "Document Management (System Settings → Data Entry → Document Management, requires Document → View list): the Documents tab uploads files (up to 20 MB; PDF, Word, Excel, PowerPoint, images, TXT, MD), edits details, changes the access level, toggles AI reading and deletes; SharePoint documents can only have their details edited, not their file. The Folders tab adds / edits / deletes folders and sets their access level (documents inside inherit the stricter level of the parent folder); a folder can only be deleted once it has no sub-folders and no documents. The Sync history tab records each SharePoint sync. You cannot assign an access level higher than your own.",
           "AI Interaction — BOD Sales: chat with the AI assistant; requires the Ai.Chat permission (System Settings → Users & permissions → Permissions → open a role → Assign permissions → BOD Sales module → BOD Sales – AI chat → tick Chat). No data entry: answers are generated by the AI service. Use the paperclip to attach up to 5 images (JPEG, PNG, WebP, 5 MB each) to a question; images are kept in the history and only the sending account can view them.",
           "Each account has its own saved chat thread; reloading the page keeps the history. Scroll to the top of the thread or press Load more to see older exchanges.",
           "A question can be up to 8,000 characters. When the AI service fails, is rate limited or times out, the question stays in the input box so you can press Send again."
@@ -3812,23 +3921,23 @@
       {
         "key": "m6Crm",
         "title": "Module 6 · Partners & Customers",
-        "intro": "Data is entered directly on this module's Lead, Opty and Customer screens.",
+        "intro": "Partners & Customers keeps Overview and the read-only Lead | Opty | Won submenu. Click a card to view details. Create, edit, delete, convert, close won/lost and stage changes are available only in System Settings → CRM Management.",
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
               "Potential customers (Leads) & Draft Customers (DRAFT)",
-              "Lead → Create lead: form is organized into 2 sections (Lead Info on top with Lead name, Need type, Source, Priority; Customer Info below)",
+              "System Settings → CRM Management → Lead → Create lead: lead information and customer information",
               "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
             ],
             [
               "Won",
-              "System Settings → CRM Management → Opty → open an opportunity → Close won; view the result in the Won segment",
-              "Only closed won opportunities are shown. Search, filters and pagination keep this condition. Example: close the CRM Implementation opportunity as won, then open Won to see a card list like Lead and select an opportunity card to view details (requires detail read permission)."
+              "System Settings → CRM Management → Opty → opportunity details → Close won; view results in Partners & Customers → Won",
+              "Click the Closed won tier in the Overview conversion funnel to open Won (requires CrmOpportunity.ReadAll). Won always filters CLOSED_WON, including search, filters and pagination. Example: close the CRM deployment opportunity in CRM Management, then open Partners & Customers → Won and click its card for read-only details (requires CrmOpportunity.Read)."
             ],
             [
               "Opportunities (Opty), Conversion Funnel By Month, Line-specific Close-Won",
-              "Opty → Create opportunity, or Lead → Convert to opportunity; drag and drop to change stage; click Close won to complete",
+              "System Settings → CRM Management → Opty → Create opportunity, or Lead → Convert to opportunity. Stage changes and Close won are available only in CRM Management; Partners & Customers → Opty shows read-only cards and details. After a successful stage change, Pipeline totals are refreshed from BE. From Customer → customer details → Lead/Opty tab, select a record to open its management details according to permissions.",
               "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
             ],
             [
@@ -4178,7 +4287,7 @@
     "preview": {
       "openTab": "Open in new tab",
       "download": "Download",
-      "downloadedOffice": "Word/Excel files can't be previewed, so it was downloaded."
+      "downloadedOffice": "This file type can't be previewed, so it was downloaded."
     }
   }
 }

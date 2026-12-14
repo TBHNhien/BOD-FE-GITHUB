@@ -325,7 +325,12 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                       data-nav-active={active ? "true" : undefined}
                       onClick={(event) => {
                         // Menu cha đang active: bấm lần nữa chỉ thu gọn / mở lại menu con, không chuyển trang.
-                        if (!collapsed && active && hasChildren) {
+                        if (
+                          !collapsed &&
+                          active &&
+                          hasChildren &&
+                          (item.key !== "crm" || pathname === href)
+                        ) {
                           event.preventDefault();
                           setCollapsedState({
                             pathname,

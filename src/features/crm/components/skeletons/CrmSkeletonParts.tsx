@@ -89,7 +89,7 @@ export const CrmLinkRowsSkeleton = ({ rows }: { rows: number }) => (
 export const CrmSettingsSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="space-y-5">
     <div className="pb-0.5">
-      <TabsSkeleton tabs={3} />
+      <TabsSkeleton tabs={4} />
     </div>
     <div className="space-y-5">{children}</div>
   </div>

@@ -81,6 +81,10 @@ export const PATHS = {
   ACCOUNTING_DOCUMENTS: {
     ROOT: "/accounting-documents",
   },
+  /** Quản lý tài liệu (CRUD) — màn xem cho BOD là `DOCUMENTS.ROOT`. */
+  DOCUMENT_LIBRARY: {
+    ROOT: "/document-library",
+  },
   ROLES: {
     ROOT: "/roles",
     CREATE: "/roles/create",
@@ -97,6 +101,7 @@ export const PATHS = {
   },
   OPPORTUNITIES: {
     ROOT: "/opportunities",
+    CLOSED_WON: "/opportunities/closed-won",
     DETAIL: (id: string | number) => `/opportunities/${id}`,
   },
   CRM: {
@@ -105,6 +110,7 @@ export const PATHS = {
     LEAD_DETAIL: (id: string | number) => `/crm/leads/${id}`,
     OPPORTUNITIES: "/crm/opportunities",
     CLOSED_WON: "/crm/closed-won",
+    CLOSED_WON_DETAIL: (id: string | number) => `/crm/closed-won/${id}`,
     OPPORTUNITY_DETAIL: (id: string | number) => `/crm/opportunities/${id}`,
     CUSTOMERS: "/crm/customers",
     CUSTOMER_DETAIL: (id: string | number) => `/crm/customers/${id}`,

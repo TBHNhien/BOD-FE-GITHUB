@@ -216,6 +216,7 @@ export const CrmFunnelView = () => {
                   opportunityToWonRate={data!.opportunityToCustomerRate}
                   leadsHref={canReadLeads ? PATHS.CRM.LEADS : undefined}
                   opportunitiesHref={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
+                  wonHref={canReadOpportunities ? PATHS.CRM.CLOSED_WON : undefined}
                 />
               </SectionCard>
 

@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
-  DataCardSkeleton,
+  Page,
   DataPagination,
   EmptyState,
   ErrorState,
@@ -26,6 +27,7 @@ import {
   CRM_STAGE_TONE,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
+import { CrmClosedWonCardsSkeleton } from "../components/skeletons/CrmClosedWonListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 const LIST_PARSERS = {
@@ -37,7 +39,9 @@ const LIST_PARSERS = {
   pageSize: parseAsInteger.withDefault(10),
 };
 
-export const CrmClosedWonListView = () => {
+export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manage" }) => {
+  const canManage = mode === "manage";
+  const ListPage = canManage ? SettingsSectionPage : Page;
   const t = useTranslations("crm");
   const router = useRouter();
   const { can } = usePermissions();
@@ -97,7 +101,7 @@ export const CrmClosedWonListView = () => {
 
   return (
     <>
-      <SettingsSectionPage>
+      <ListPage title={t("opportunities.closedWonTitle")} titleIcon={CheckCircle2}>
         <div className="space-y-6">
           <FilterToolbar
             searchValue={params.q}
@@ -106,7 +110,7 @@ export const CrmClosedWonListView = () => {
             activeFilterCount={activeFilterCount}
             onOpenFilter={openFilterDrawer}
           />
-          {opportunitiesQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+          {opportunitiesQuery.isLoading && <CrmClosedWonCardsSkeleton />}
           {Boolean(opportunitiesQuery.error) && (
             <ErrorState
               error={opportunitiesQuery.error}
@@ -134,7 +138,13 @@ export const CrmClosedWonListView = () => {
                       key={item.id}
                       type="button"
                       disabled={!canReadDetail}
-                      onClick={() => router.push(PATHS.CRM.OPPORTUNITY_DETAIL(item.id))}
+                      onClick={() =>
+                        router.push(
+                          canManage
+                            ? PATHS.OPPORTUNITIES.DETAIL(item.id)
+                            : PATHS.CRM.CLOSED_WON_DETAIL(item.id),
+                        )
+                      }
                       className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -197,7 +207,7 @@ export const CrmClosedWonListView = () => {
             </div>
           )}
         </div>
-      </SettingsSectionPage>
+      </ListPage>
       <FilterDrawer
         open={filterOpen}
         onOpenChange={setFilterOpen}

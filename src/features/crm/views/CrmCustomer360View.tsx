@@ -339,7 +339,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                       <div className="min-w-0 space-y-0.5">
                         {can("CrmOpportunity.Read") ? (
                           <Link
-                            href={PATHS.CRM.OPPORTUNITY_DETAIL(opty.id)}
+                            href={PATHS.OPPORTUNITIES.DETAIL(opty.id)}
                             className="text-foreground hover:text-primary inline-flex items-center gap-1 text-sm font-bold"
                           >
                             {opty.name}
@@ -393,7 +393,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                       <div className="min-w-0 space-y-0.5">
                         {can("CrmLead.Read") ? (
                           <Link
-                            href={PATHS.CRM.LEAD_DETAIL(lead.id)}
+                            href={PATHS.LEADS.DETAIL(lead.id)}
                             className="text-foreground hover:text-primary inline-flex items-center gap-1 text-sm font-bold"
                           >
                             {lead.name || lead.companyName}

@@ -14,7 +14,7 @@ const LeadCardsShape = () => (
       {times(6).map((idx) => (
         <div
           key={idx}
-          className="border-border bg-card space-y-3 rounded-2xl border p-5 shadow-2xs"
+          className="border-border bg-card @container space-y-3 rounded-2xl border p-5 shadow-2xs"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1">
@@ -27,7 +27,7 @@ const LeadCardsShape = () => (
               <Skeleton className="h-6 w-16 rounded-full" />
             </div>
           </div>
-          <div className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 sm:grid-cols-3">
+          <div className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 @min-[24rem]:grid-cols-3">
             {times(3).map((cell) => (
               <div key={cell} className="min-w-0 space-y-0.5">
                 <Skeleton className="h-4 w-14" />

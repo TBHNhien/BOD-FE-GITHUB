@@ -16,6 +16,7 @@ export interface CrmConversionFunnelProps {
   opportunityToWonRate: number;
   leadsHref?: string;
   opportunitiesHref?: string;
+  wonHref?: string;
 }
 
 /**
@@ -49,6 +50,7 @@ export const CrmConversionFunnel = ({
   opportunityToWonRate,
   leadsHref,
   opportunitiesHref,
+  wonHref,
 }: CrmConversionFunnelProps) => {
   const t = useTranslations("crm.overview.funnel");
 
@@ -60,7 +62,7 @@ export const CrmConversionFunnel = ({
       count: opportunityCount,
       href: opportunitiesHref,
     },
-    { key: "won", label: t("won"), count: wonCount, href: opportunitiesHref },
+    { key: "won", label: t("won"), count: wonCount, href: wonHref },
   ];
 
   const leadToWonRate = toPercentOfTop(wonCount, leadCount);

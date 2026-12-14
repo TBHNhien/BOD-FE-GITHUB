@@ -43,7 +43,7 @@ import {
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
-import { CrmOpportunityDetailSkeleton } from "../components/skeletons/CrmOpportunityDetailSkeleton";
+import { CrmOpportunityDetailPageSkeleton } from "../components/skeletons/CrmOpportunityDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
@@ -52,10 +52,12 @@ export type CrmOpportunityDetailMode = "view" | "manage";
 
 export const CrmOpportunityDetailView = ({
   id,
-  mode: _mode = "view",
+  mode = "view",
+  won = false,
 }: {
   id: string;
   mode?: CrmOpportunityDetailMode;
+  won?: boolean;
 }) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
@@ -63,8 +65,9 @@ export const CrmOpportunityDetailView = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canManage = true;
-  const listHref = PATHS.CRM.OPPORTUNITIES;
+  const canManage = mode === "manage";
+  const listHref = canManage ? PATHS.OPPORTUNITIES.ROOT : PATHS.CRM.OPPORTUNITIES;
+  const backHref = won ? PATHS.CRM.CLOSED_WON : listHref;
 
   const [editOpen, setEditOpen] = useState(false);
   const [closeMode, setCloseMode] = useState<"won" | "lost" | null>(null);
@@ -77,7 +80,14 @@ export const CrmOpportunityDetailView = ({
     ...(can("CrmAnalytics.FunnelRead")
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
-    ...(canReadList ? [{ label: t("subNav.opportunities"), href: listHref }] : []),
+    ...(canReadList
+      ? [
+          {
+            label: won ? t("opportunities.closedWonTitle") : t("subNav.opportunities"),
+            href: backHref,
+          },
+        ]
+      : []),
     { label: opty ? `${opty.code} — ${opty.name}` : id },
   ];
 
@@ -99,15 +109,7 @@ export const CrmOpportunityDetailView = ({
   });
 
   if (detailQuery.isLoading) {
-    return (
-      <Page
-        title={t("opportunities.detailTitle")}
-        titleIcon={BriefcaseBusiness}
-        breadcrumb={breadcrumb}
-      >
-        <CrmOpportunityDetailSkeleton />
-      </Page>
-    );
+    return <CrmOpportunityDetailPageSkeleton manage={canManage} />;
   }
 
   if (detailQuery.error) {
@@ -130,7 +132,7 @@ export const CrmOpportunityDetailView = ({
         breadcrumb={breadcrumb}
       >
         <CrmMissingRecord
-          backHref={canReadList ? listHref : undefined}
+          backHref={canReadList ? backHref : undefined}
           backLabel={canReadList ? t("opportunities.backToList") : undefined}
         />
       </Page>
@@ -174,38 +176,42 @@ export const CrmOpportunityDetailView = ({
       titleIcon={BriefcaseBusiness}
       breadcrumb={breadcrumb}
       actions={
-        <div className="flex flex-wrap items-center gap-2">
-          {canManage && (
-            <Can policy="CrmOpportunity.Delete">
-              <AppButton variant="outline" onClick={handleDelete}>
-                <Trash2 className="size-4" aria-hidden />
-                {tCommon("delete")}
-              </AppButton>
-            </Can>
-          )}
-          {!isClosed && (
-            <>
-              {canManage && (
-                <Can policy="CrmOpportunity.Update">
-                  <AppButton variant="outline" onClick={() => setEditOpen(true)}>
-                    <Pencil className="size-4" aria-hidden />
-                    {tCommon("edit")}
-                  </AppButton>
-                </Can>
-              )}
-              <Can policy="CrmOpportunity.Close">
-                <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
-                  <XCircle className="size-4" aria-hidden />
-                  {t("opportunities.closeLostButton")}
-                </AppButton>
-                <AppButton variant="default" onClick={() => setCloseMode("won")}>
-                  <CheckCircle2 className="size-4" aria-hidden />
-                  {t("opportunities.closeWonButton")}
+        canManage &&
+        (can("CrmOpportunity.Delete") ||
+          (!isClosed && (can("CrmOpportunity.Update") || can("CrmOpportunity.Close")))) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {canManage && (
+              <Can policy="CrmOpportunity.Delete">
+                <AppButton variant="outline" onClick={handleDelete}>
+                  <Trash2 className="size-4" aria-hidden />
+                  {tCommon("delete")}
                 </AppButton>
               </Can>
-            </>
-          )}
-        </div>
+            )}
+            {!isClosed && (
+              <>
+                {canManage && (
+                  <Can policy="CrmOpportunity.Update">
+                    <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                      <Pencil className="size-4" aria-hidden />
+                      {tCommon("edit")}
+                    </AppButton>
+                  </Can>
+                )}
+                <Can policy="CrmOpportunity.Close">
+                  <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
+                    <XCircle className="size-4" aria-hidden />
+                    {t("opportunities.closeLostButton")}
+                  </AppButton>
+                  <AppButton variant="default" onClick={() => setCloseMode("won")}>
+                    <CheckCircle2 className="size-4" aria-hidden />
+                    {t("opportunities.closeWonButton")}
+                  </AppButton>
+                </Can>
+              </>
+            )}
+          </div>
+        )
       }
     >
       <div className="space-y-6">
@@ -398,7 +404,7 @@ export const CrmOpportunityDetailView = ({
                   label: t("opportunities.fields.customerOrLead"),
                   value:
                     opty.partnerId && opty.partnerName ? (
-                      can("CrmCustomer.Read") ? (
+                      canManage && can("CrmCustomer.Read") ? (
                         <Link
                           href={PATHS.CRM.CUSTOMER_DETAIL(opty.partnerId)}
                           className="text-primary hover:underline"
@@ -416,7 +422,7 @@ export const CrmOpportunityDetailView = ({
                   label: t("opportunities.fields.project"),
                   value:
                     opty.projectId && opty.projectName ? (
-                      can("Project.Read") ? (
+                      canManage && can("Project.Read") ? (
                         <Link
                           href={PATHS.PROJECTS.DETAIL(opty.projectId)}
                           className="text-primary hover:underline"
@@ -513,11 +519,13 @@ export const CrmOpportunityDetailView = ({
       {canManage && (
         <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
       )}
-      <OpportunityCloseDrawer
-        mode={closeMode}
-        onClose={() => setCloseMode(null)}
-        opportunity={opty}
-      />
+      {canManage && (
+        <OpportunityCloseDrawer
+          mode={closeMode}
+          onClose={() => setCloseMode(null)}
+          opportunity={opty}
+        />
+      )}
     </Page>
   );
 };

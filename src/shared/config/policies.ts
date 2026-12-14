@@ -34,6 +34,8 @@ export const POLICY_CATALOG = {
   User: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   AuditLog: ["ReadAll", "Read"] as const,
   Ai: ["Chat"] as const,
+  Document: ["ReadAll", "Read", "Create", "Update", "Delete", "Sync"] as const,
+  DocumentFolder: ["ReadAll", "Create", "Update", "Delete"] as const,
 } as const;
 
 export type PolicyResource = keyof typeof POLICY_CATALOG;
