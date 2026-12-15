@@ -49,8 +49,10 @@ const OFFICE_FILE_TYPES: ReadonlySet<string> = new Set([
   "XLS",
 ]);
 
-/** Link SharePoint của tài liệu, chỉ nhận `https://` để không mở link lạ từ dữ liệu đồng bộ. */
-export const sharePointUrlOf = (doc: CompanyDocument): string | null =>
+/** Link SharePoint của tài liệu / thư mục, chỉ nhận `https://` để không mở link lạ từ dữ liệu đồng bộ. */
+export const sharePointUrlOf = (
+  doc: Pick<CompanyDocument, "source" | "externalWebUrl">,
+): string | null =>
   doc.source === "SHAREPOINT" && doc.externalWebUrl?.startsWith("https://")
     ? doc.externalWebUrl
     : null;
@@ -58,6 +60,10 @@ export const sharePointUrlOf = (doc: CompanyDocument): string | null =>
 /** File Office có link SharePoint: bấm mở SharePoint thay vì tải về. */
 export const opensOnSharePoint = (doc: CompanyDocument): boolean =>
   sharePointUrlOf(doc) !== null && OFFICE_FILE_TYPES.has(doc.fileType.toUpperCase());
+
+/** Link sang chat AI kèm câu hỏi điền sẵn (`?ask=`); chat chỉ điền vào ô nhập, không tự gửi. */
+export const buildAskAiHref = (chatPath: string, prompt: string): string =>
+  `${chatPath}?ask=${encodeURIComponent(prompt)}`;
 
 /** Tên icon thư mục mà FE vẽ được; tên khác dùng icon thư mục mặc định. */
 export const FOLDER_ICON_NAMES = ["layers", "lightbulb", "handshake", "shield"] as const;

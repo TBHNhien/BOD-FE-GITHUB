@@ -96,7 +96,7 @@ export interface ProjectListItem {
   managerUserId: number | null;
   managerName: string | null;
   industries: ProjectIndustry[];
-  architectureType: string;
+  architectureType: string | null;
   technologyStack: string;
   headcount: number;
   estimatedManMonths: number;
@@ -142,7 +142,7 @@ export interface ProjectProfileWriteFields {
   managerUserId: number | null;
   /** Bỏ field = giữ nguyên lĩnh vực; `[]` là xoá. Mục Chuyển đổi số không hiện ô này nên không gửi. */
   industryIds?: number[];
-  architectureType: string;
+  architectureType: string | null;
   technologyStack: string;
   objective: string;
   businessValue: string;

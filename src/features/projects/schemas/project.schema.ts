@@ -164,7 +164,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   industryId: "none",
   salesUserIds: [],
   resources: { ...EMPTY_PROJECT_RESOURCES },
-  architectureType: "modular_monolith",
+  architectureType: "none",
   technologyStack: "",
   objective: "",
   businessValue: "",
@@ -242,7 +242,8 @@ const profileFieldsOf = (values: ProjectFormValues, options: ProjectWriteOptions
             ? []
             : [Number(values.industryId)],
       }),
-  architectureType: values.architectureType.trim(),
+  architectureType:
+    values.architectureType === "none" ? null : emptyToNull(values.architectureType),
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
   businessValue: values.businessValue.trim(),
@@ -264,7 +265,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
       : record.industries.length === 1
         ? String(record.industries[0].id)
         : LEGACY_MULTI_INDUSTRY,
-  architectureType: record.architectureType || PROJECT_FORM_DEFAULTS.architectureType,
+  architectureType: record.architectureType || "none",
   technologyStack: record.technologyStack ?? "",
   objective: record.objective ?? "",
   businessValue: record.businessValue ?? "",

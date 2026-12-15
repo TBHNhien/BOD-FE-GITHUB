@@ -24,14 +24,18 @@ export const ProjectProfileSection = () => {
     name: "architectureType",
   });
 
-  const architectureValues = isArchitecture(architectureType)
-    ? PROJECT_ARCHITECTURE_LIST
-    : [architectureType, ...PROJECT_ARCHITECTURE_LIST];
+  const architectureValues =
+    architectureType === "none" || isArchitecture(architectureType)
+      ? PROJECT_ARCHITECTURE_LIST
+      : [architectureType, ...PROJECT_ARCHITECTURE_LIST];
 
-  const architectureOptions = architectureValues.map((architecture) => ({
-    value: architecture,
-    label: isArchitecture(architecture) ? tArchitecture(architecture) : architecture,
-  }));
+  const architectureOptions = [
+    { value: "none", label: tHints("noArchitecture") },
+    ...architectureValues.map((architecture) => ({
+      value: architecture,
+      label: isArchitecture(architecture) ? tArchitecture(architecture) : architecture,
+    })),
+  ];
 
   return (
     <FormSection

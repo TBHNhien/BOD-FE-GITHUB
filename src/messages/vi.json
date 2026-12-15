@@ -709,6 +709,7 @@
       "customerLocked": "Không đổi khách hàng sau khi đã có hợp đồng hoặc bản chụp tài chính.",
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "noIndustry": "Chưa chọn lĩnh vực",
+      "noArchitecture": "Chưa chọn kiến trúc",
       "multiIndustryWarning": "Dự án đang gắn nhiều lĩnh vực ({names}). Vui lòng chọn lại một lĩnh vực trước khi lưu.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
@@ -3520,6 +3521,7 @@
       "updatedLabel": "Cập Nhật",
       "askAi": "Hỏi Trợ Lý AI",
       "askAiShort": "Hỏi AI →",
+      "askAiPrompt": "Cho tôi biết nội dung chính của tài liệu “{title}”.",
       "emptyTree": "Chưa có thư mục tài liệu nào.",
       "preview": "Xem trước tài liệu",
       "syncSharePoint": "Đồng bộ SharePoint",
@@ -3529,6 +3531,7 @@
       "fileType": "Định dạng",
       "allFileTypes": "Mọi định dạng",
       "openSharePoint": "SharePoint",
+      "openFolderSharePoint": "Mở thư mục trên SharePoint",
       "openSharePointHint": "Mở trên SharePoint (cần đăng nhập Microsoft 365 công ty)"
     },
     "manage": {
@@ -3915,7 +3918,7 @@
         "key": "m5Docs",
         "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
         "items": [
-          "Tổng Quan - Tài Liệu: cần quyền Document → Xem DS (phân hệ BOD Sales → BOD Sales – Tổng quan). Chọn thư mục ở cây bên trái để xem tài liệu của thư mục đó và các thư mục con; số bên phải mỗi thư mục là số tài liệu tài khoản được phép thấy. Bấm tên tài liệu để xem trước (PDF, ảnh). File Word, Excel, PowerPoint lấy từ SharePoint mở thẳng trên SharePoint (cần đăng nhập Microsoft 365 công ty); file Office upload tay thì được tải về. Link SharePoint ở góc thẻ mở bản gốc trên SharePoint. Lọc nhanh theo định dạng file ở ô Định dạng. Không nhập tay trên màn này: tài liệu lấy từ SharePoint hoặc upload ở màn Quản Lý Tài Liệu, tài khoản có quyền Document → Đồng bộ bấm nút Đồng bộ SharePoint để cập nhật.",
+          "Tổng Quan - Tài Liệu: cần quyền Document → Xem DS (phân hệ BOD Sales → BOD Sales – Tổng quan). Chọn thư mục ở cây bên trái để xem tài liệu của thư mục đó và các thư mục con; số bên phải mỗi thư mục là số tài liệu tài khoản được phép thấy. Bấm tên tài liệu để xem trước (PDF, ảnh). File Word, Excel, PowerPoint lấy từ SharePoint mở thẳng trên SharePoint (cần đăng nhập Microsoft 365 công ty); file Office upload tay thì được tải về. Bấm Hỏi AI ở thẻ tài liệu để sang trợ lý AI với câu hỏi điền sẵn theo tên tài liệu (sửa lại rồi bấm Gửi; trợ lý chưa đọc trực tiếp nội dung file). Link SharePoint ở góc thẻ mở bản gốc trên SharePoint; nút Mở thư mục trên SharePoint ở đầu cột phải mở cả thư mục đang chọn. Lọc nhanh theo định dạng file ở ô Định dạng. Không nhập tay trên màn này: tài liệu lấy từ SharePoint hoặc upload ở màn Quản Lý Tài Liệu, tài khoản có quyền Document → Đồng bộ bấm nút Đồng bộ SharePoint để cập nhật.",
           "Quản Lý Tài Liệu (Cấu Hình Hệ Thống → Nhập số liệu → Quản Lý Tài Liệu, cần quyền Document → Xem DS): tab Tài liệu để upload file (tối đa 20 MB; PDF, Word, Excel, PowerPoint, ảnh, TXT, MD), sửa thông tin, đổi cấp bảo mật, bật / tắt cho AI đọc và xoá; tài liệu từ SharePoint chỉ sửa được thông tin, không thay file. Tab Thư mục để thêm / sửa / xoá thư mục và chọn cấp bảo mật (tài liệu bên trong kế thừa cấp cao hơn của thư mục cha); chỉ xoá được thư mục không còn thư mục con và tài liệu. Tab Lịch sử đồng bộ ghi kết quả từng lần đồng bộ SharePoint. Không được gán cấp bảo mật cao hơn cấp của chính tài khoản.",
           "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Người dùng & phân quyền → Phân quyền → mở vai trò → Gắn Quyền → phân hệ BOD Sales → BOD Sales – Tương tác AI → tick Chat). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra. Bấm biểu tượng kẹp giấy để đính kèm tối đa 5 ảnh (JPEG, PNG, WebP, mỗi ảnh ≤ 5 MB) cùng câu hỏi; ảnh được lưu trong lịch sử và chỉ tài khoản đã gửi mới xem được.",
           "Mỗi tài khoản có một luồng trò chuyện riêng, được lưu lại; tải lại trang vẫn thấy lịch sử. Cuộn lên đầu khung hoặc bấm Xem thêm để xem các lượt cũ hơn.",

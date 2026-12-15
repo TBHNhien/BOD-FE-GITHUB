@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ChevronDown,
   ChevronRight,
+  ExternalLink,
   FileSpreadsheet,
   FileText,
   Folder,
@@ -45,6 +46,7 @@ import { documentLibraryQueries } from "../queries/document-library.queries";
 import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
 import {
   DOCUMENT_FILE_TYPE_OPTIONS,
+  buildAskAiHref,
   opensOnSharePoint,
   sharePointUrlOf,
 } from "../utils/document-library.utils";
@@ -219,7 +221,10 @@ const DocumentCard = ({
           <SharePointLink doc={doc} />
           {doc.allowAiRead && (
             <Link
-              href={PATHS.DOCUMENTS.AI}
+              href={buildAskAiHref(
+                PATHS.DOCUMENTS.AI,
+                t("library.askAiPrompt", { title: doc.title }),
+              )}
               className="text-primary shrink-0 font-semibold hover:underline"
             >
               {t("library.askAiShort")}
@@ -355,6 +360,18 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
             titleIcon={ActiveIcon}
             headerRight={
               <div className="flex flex-wrap items-center gap-2">
+                {activeFolder && sharePointUrlOf(activeFolder) && (
+                  <a
+                    href={sharePointUrlOf(activeFolder)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={t("library.openSharePointHint")}
+                    className="border-border bg-background text-foreground hover:bg-muted focus-visible:ring-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <ExternalLink className="size-3.5" aria-hidden />
+                    {t("library.openFolderSharePoint")}
+                  </a>
+                )}
                 <FilterSelect
                   value={fileType}
                   onChange={(next) => {

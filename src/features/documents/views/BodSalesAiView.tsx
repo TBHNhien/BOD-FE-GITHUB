@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Copy, Paperclip, SendHorizontal, Sparkles } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
@@ -28,6 +29,8 @@ import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../compon
 import { AiChatSkeleton, AiChatThreadSkeleton } from "../components/skeletons/AiChatSkeleton";
 
 const MESSAGE_MAX_LENGTH = 8000;
+/** Query param mang câu hỏi điền sẵn vào ô nhập (xem `buildAskAiHref`). */
+const ASK_PARAM = "ask";
 /** Load older exchanges once the user scrolls this close to the top of the thread. */
 const LOAD_OLDER_THRESHOLD_PX = 80;
 
@@ -89,8 +92,14 @@ const AiChatThread = ({ userId }: { userId: string }) => {
   const t = useTranslations("documents");
   const tAi = useTranslations("documents.ai");
   const queryClient = useQueryClient();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  const [input, setInput] = useState("");
+  // `?ask=` điền sẵn câu hỏi từ thẻ tài liệu; chỉ điền vào ô nhập, người dùng tự bấm Gửi.
+  const [input, setInput] = useState(() =>
+    (searchParams.get(ASK_PARAM) ?? "").slice(0, MESSAGE_MAX_LENGTH),
+  );
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   /** Images of the exchange being sent — kept apart so the bubble survives a failed send. */
@@ -98,6 +107,12 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  // Đã nhận câu hỏi thì bỏ `?ask=` khỏi URL để tải lại trang không điền lại câu cũ.
+  useEffect(() => {
+    if (!searchParams.has(ASK_PARAM)) return;
+    inputRef.current?.focus();
+    router.replace(pathname, { scroll: false });
+  }, [pathname, router, searchParams]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const nextAttachmentId = useRef(0);
   const attachmentsRef = useRef<Attachment[]>([]);
