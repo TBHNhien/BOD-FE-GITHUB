@@ -28,6 +28,9 @@
     ]
   },
   "dependencies": {
+    "@ag-ui/client": "^1.0.5",
+    "@copilotkit/react-core": "^1.92.1",
+    "@copilotkit/runtime": "^1.92.1",
     "@hookform/resolvers": "^7.0.6",
     "@tanstack/react-query": "^5.107.1",
     "@tanstack/react-table": "^9.3.1",

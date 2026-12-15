@@ -21,6 +21,10 @@ export interface AccountingDocumentCategoryWrite {
 
 export interface AccountingDocument {
   id: number;
+  /** Cha trực tiếp; `null` = hồ sơ gốc (FE_ACCOUNTING_DOCUMENTS_PARENT_CHILD_API). Dashboard Điều Hành không dùng. */
+  parentDocumentId?: number | null;
+  /** Chỉ có ở GET danh sách (có con trực tiếp chưa xoá, không phụ thuộc bộ lọc); POST/PUT không trả. */
+  hasChildren?: boolean;
   categoryId: number;
   categoryCode: string;
   categoryName: string;
@@ -44,6 +48,10 @@ export interface AccountingDocumentListParams {
   categoryId?: number;
   status?: AccountingDocumentStatus;
   search?: string;
+  /** Chỉ hồ sơ gốc (`parentDocumentId = null`). Không gửi cùng `parentDocumentId` (BE trả 400). */
+  rootOnly?: boolean;
+  /** Các con trực tiếp của hồ sơ này. */
+  parentDocumentId?: number;
 }
 
 /** Nhóm theo danh mục cho widget Điều Hành; BE chỉ trả danh mục có hồ sơ trong năm. */

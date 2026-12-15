@@ -114,8 +114,13 @@ export const toAccountingDocumentFormValues = (
       };
 
 /** `periodLabel` luôn gửi (rỗng = xoá nhãn khi sửa); `documentDate` bỏ trống thì BE lấy hôm nay / giữ ngày cũ. */
-export const toAccountingDocumentFormData = (values: AccountingDocumentFormValues): FormData => {
+export const toAccountingDocumentFormData = (
+  values: AccountingDocumentFormValues,
+  /** Chỉ khi tạo tài liệu con; PUT không nhận `parentDocumentId`. */
+  parentDocumentId?: number,
+): FormData => {
   const data = new FormData();
+  if (parentDocumentId !== undefined) data.append("parentDocumentId", String(parentDocumentId));
   data.append("categoryId", values.categoryId);
   data.append("year", values.year.trim());
   data.append("title", values.title.trim());

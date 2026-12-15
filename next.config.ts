@@ -10,6 +10,7 @@ const devAllowedOrigins = (process.env.DEV_ALLOWED_ORIGINS ?? "")
 
 const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
+  serverExternalPackages: ["@copilotkit/runtime", "pino", "pino-pretty", "thread-stream"],
   ...(devAllowedOrigins.length > 0 ? { allowedDevOrigins: devAllowedOrigins } : {}),
   experimental: {
     // proxy.ts khớp cả /api/* nên buffer body; mặc định 10MB làm đứt upload. Cần ≥ 5 ảnh × 5MiB của chat AI.

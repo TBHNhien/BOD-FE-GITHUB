@@ -15,6 +15,7 @@ import {
   PageSkeleton,
   toast,
 } from "@/shared/components";
+import { ENV } from "@/shared/config/env";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { aiChatQueries, prependSentExchange, toThread } from "../queries/ai-chat.queries";
 import { sendAiChat } from "../services/ai-chat.service";
@@ -25,7 +26,9 @@ import {
   AI_CHAT_IMAGE_MAX_MB,
   pickAcceptedImages,
 } from "../utils/ai-chat-images.utils";
+import { AiAguiChatThread } from "../components/AiAguiChatThread";
 import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
+import { AiInlineBold, AiUserBubble } from "../components/AiChatPrimitives";
 import { AiChatSkeleton, AiChatThreadSkeleton } from "../components/skeletons/AiChatSkeleton";
 
 const MESSAGE_MAX_LENGTH = 8000;
@@ -56,24 +59,10 @@ interface Attachment {
   previewUrl: string;
 }
 
-/** Renders `**bold**` from the reply; everything else stays plain text (React escapes it). */
-const InlineBold = ({ text }: { text: string }) => (
-  <>
-    {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={i} className="text-foreground font-semibold">
-          {part.slice(2, -2)}
-        </strong>
-      ) : (
-        <span key={i}>{part}</span>
-      ),
-    )}
-  </>
-);
-
 /**
  * 5.2 Tương Tác AI — BOD Sales: one chat thread per account (`Ai.Chat`).
- * History loads newest page first and older pages on scroll up; a sent exchange is appended at the bottom.
+ * - Khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`: dùng CopilotKit (AG-UI + SSE + GenUI Frontend Tools).
+ * - Mặc định (`false`): giữ luồng REST `/api/ai/chat` hoạt động ổn định trong lúc BE triển khai endpoint AG-UI.
  */
 export const BodSalesAiView = () => {
   const userId = useAuthStore((s) => s.user?.id);
@@ -83,6 +72,9 @@ export const BodSalesAiView = () => {
         <AiChatSkeleton />
       </PageSkeleton>
     );
+  }
+  if (ENV.AI_AGUI_ENABLED) {
+    return <AiAguiChatThread key={userId} userId={userId} />;
   }
   // Remount per account so the draft, pending message and scroll state never leak across logins.
   return <AiChatThread key={userId} userId={userId} />;
@@ -271,7 +263,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
         {thread.map((exchange) => (
           <div key={exchange.id} className="space-y-4">
-            <UserBubble text={exchange.message}>
+            <AiUserBubble text={exchange.message}>
               {exchange.images && exchange.images.length > 0 && (
                 <AiChatImageStrip>
                   {[...exchange.images]
@@ -281,7 +273,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
                     ))}
                 </AiChatImageStrip>
               )}
-            </UserBubble>
+            </AiUserBubble>
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -302,7 +294,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
                 </AppButton>
               </div>
               <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-                <InlineBold text={exchange.reply} />
+                <AiInlineBold text={exchange.reply} />
               </p>
             </div>
           </div>
@@ -310,7 +302,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
 
         {pendingMessage !== null && (
           <div className="space-y-4">
-            <UserBubble text={pendingMessage}>
+            <AiUserBubble text={pendingMessage}>
               {pendingAttachments.length > 0 && (
                 <AiChatImageStrip>
                   {pendingAttachments.map((item) => (
@@ -318,7 +310,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
                   ))}
                 </AiChatImageStrip>
               )}
-            </UserBubble>
+            </AiUserBubble>
             <div className="flex items-center gap-2.5 py-2 text-xs" role="status">
               <span className="bg-primary size-2 animate-pulse rounded-full" />
               <span className="text-muted-foreground">{tAi("thinking")}</span>
@@ -428,12 +420,3 @@ const AiChatThread = ({ userId }: { userId: string }) => {
     </Page>
   );
 };
-
-const UserBubble = ({ text, children }: { text: string; children?: React.ReactNode }) => (
-  <div className="flex flex-col items-end gap-2">
-    {children}
-    <div className="bg-primary text-primary-foreground max-w-[80%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap shadow-2xs">
-      {text}
-    </div>
-  </div>
-);

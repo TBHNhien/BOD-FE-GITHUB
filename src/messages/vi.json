@@ -2668,9 +2668,9 @@
         "customers": "Khách hàng",
         "won": "Chốt thắng",
         "steps": {
-          "leadToOpty": "Lead → Cơ hội",
+          "leadToOpty": "Tiềm năng → Cơ hội",
           "optyToWon": "Cơ hội → Chốt thắng",
-          "leadToWon": "Lead → Chốt thắng"
+          "leadToWon": "Tiềm năng → Chốt thắng"
         },
         "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
       },
@@ -3656,8 +3656,48 @@
       "copiedAnswer": "Đã sao chép nội dung trả lời.",
       "copyFailed": "Không thể sao chép vào bộ nhớ tạm.",
       "thinking": "Trợ lý đang trả lời...",
+      "streaming": "Trợ lý đang phản hồi...",
+      "stop": "Dừng",
       "inputPlaceholder": "Nhập câu hỏi cho trợ lý AI...",
       "send": "Gửi",
+      "tools": {
+        "fileCard": {
+          "preparing": "Đang chuẩn bị tài liệu...",
+          "preview": "Xem trước",
+          "openProject": "Mở dự án",
+          "download": "Tải về",
+          "invalidUrl": "Đường dẫn tài liệu không hợp lệ hoặc không an toàn."
+        },
+        "backend": {
+          "searchingDocuments": "Đang tìm kiếm tài liệu BOD...",
+          "searchingWithQuery": "Đang tìm tài liệu với từ khoá “{query}”...",
+          "foundDocuments": "Đã tìm thấy {count} tài liệu liên quan",
+          "moreDocuments": "+{count} tài liệu khác",
+          "readingDocument": "Đang đọc nội dung tài liệu...",
+          "readDocument": "Đã đọc xong tài liệu",
+          "readDocumentNamed": "Đã đọc tài liệu: {name}",
+          "openFile": "Mở tài liệu"
+        },
+        "approval": {
+          "defaultTitle": "Yêu cầu xác nhận thao tác",
+          "notePlaceholder": "Ghi chú thêm cho trợ lý (tuỳ chọn)...",
+          "approve": "Đồng ý",
+          "reject": "Từ chối",
+          "approvedStatus": "Đã đồng ý",
+          "rejectedStatus": "Đã từ chối",
+          "notePrefix": "Ghi chú",
+          "risk": {
+            "low": "Mức thấp",
+            "medium": "Cần xác nhận",
+            "high": "Rủi ro cao"
+          }
+        },
+        "chart": {
+          "defaultTitle": "Biểu đồ minh hoạ",
+          "unit": "Đơn vị: {unit}",
+          "noData": "Chưa có dữ liệu để vẽ biểu đồ."
+        }
+      },
       "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng.",
       "attachImage": "Đính kèm ảnh",
       "removeImage": "Bỏ ảnh {name}",
@@ -3735,7 +3775,7 @@
             ],
             [
               "Hồ Sơ Kế Toán",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file đính kèm PDF/Word/Excel/ảnh). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file đính kèm PDF/Word/Excel/ảnh). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026. Mỗi hồ sơ có thể chứa tài liệu con (VD “Báo cáo thuế năm 2026” → “Báo cáo thuế quý 1/2026”): bấm mũi tên ở thẻ hồ sơ để mở, rồi bấm “Thêm tài liệu con”; hồ sơ còn tài liệu con thì phải xoá con trước khi xoá cha",
               "Hiện theo Năm đang lọc ở Điều Hành, gom theo danh mục; danh mục chưa có hồ sơ trong năm thì không hiện. Thêm loại hồ sơ mới ở tab Danh mục, không cần sửa code"
             ]
           ]
@@ -4260,6 +4300,16 @@
     "replaceFile": "Thay file",
     "removeFile": "Bỏ file đã chọn",
     "currentFile": "File hiện tại: {name} ({size})",
+    "children": {
+      "add": "Thêm tài liệu con",
+      "createTitle": "Thêm tài liệu con",
+      "createdSuccess": "Đã thêm tài liệu con.",
+      "parentLabel": "Thuộc hồ sơ",
+      "expand": "Xem tài liệu con của “{title}”",
+      "collapse": "Ẩn tài liệu con của “{title}”",
+      "empty": "Chưa có tài liệu con.",
+      "deleteBlocked": "Hồ sơ “{title}” còn tài liệu con. Hãy xoá các tài liệu con trước."
+    },
     "status": {
       "RECONCILING": "Đang đối soát",
       "CLOSED": "Đã chốt sổ"

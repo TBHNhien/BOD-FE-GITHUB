@@ -4,7 +4,14 @@ import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import type { AccountingDocument } from "@/features/accounting-documents";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-const LIST_KEYS = ["year", "categoryId", "status", "search"] as const;
+const LIST_KEYS = [
+  "year",
+  "categoryId",
+  "status",
+  "search",
+  "rootOnly",
+  "parentDocumentId",
+] as const;
 
 const listPath = (request: NextRequest): string => {
   const source = request.nextUrl.searchParams;
@@ -31,6 +38,8 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.ROOT,
     method: "POST",
     body: await request.formData(),
+    // Upload file tối đa 20 MB lên BE dev chỉ ~100–200 KB/s: 20s mặc định làm file vài MB bị báo 503 giả.
+    timeoutMs: 180_000,
     successMessage: "Đã thêm hồ sơ kế toán.",
   });
 }

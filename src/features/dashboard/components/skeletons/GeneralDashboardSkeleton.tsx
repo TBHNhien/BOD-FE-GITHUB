@@ -14,9 +14,9 @@ export const GeneralDashboardSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan kinh doanh..." className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <StructureDonutCardSkeleton splitDivider />
-        <StructureDonutCardSkeleton splitDivider />
-        <StructureDonutCardSkeleton splitDivider />
+        <StructureDonutCardSkeleton legendLayout="below-split" rows={5} />
+        <StructureDonutCardSkeleton legendLayout="below-split" rows={5} />
+        <StructureDonutCardSkeleton legendLayout="below-split" rows={5} />
       </div>
     </OverviewGroupSkeleton>
 

@@ -2669,8 +2669,8 @@
         "won": "Closed won",
         "steps": {
           "leadToOpty": "Lead → Opportunity",
-          "optyToWon": "Opportunity → Won",
-          "leadToWon": "Lead → Won"
+          "optyToWon": "Opportunity → Closed won",
+          "leadToWon": "Lead → Closed won"
         },
         "note": "Conversion rates are calculated for the selected report period."
       },
@@ -3656,8 +3656,48 @@
       "copiedAnswer": "Copied response to clipboard.",
       "copyFailed": "Could not copy to clipboard.",
       "thinking": "The assistant is replying...",
+      "streaming": "The assistant is streaming a reply...",
+      "stop": "Stop",
       "inputPlaceholder": "Ask the AI assistant...",
       "send": "Send",
+      "tools": {
+        "fileCard": {
+          "preparing": "Preparing document...",
+          "preview": "Preview",
+          "openProject": "Open project",
+          "download": "Download",
+          "invalidUrl": "The document link is invalid or unsafe."
+        },
+        "backend": {
+          "searchingDocuments": "Searching BOD documents...",
+          "searchingWithQuery": "Searching documents for “{query}”...",
+          "foundDocuments": "Found {count} matching documents",
+          "moreDocuments": "+{count} more",
+          "readingDocument": "Reading document contents...",
+          "readDocument": "Finished reading document",
+          "readDocumentNamed": "Read document: {name}",
+          "openFile": "Open file"
+        },
+        "approval": {
+          "defaultTitle": "Action confirmation required",
+          "notePlaceholder": "Add a note for the assistant (optional)...",
+          "approve": "Approve",
+          "reject": "Reject",
+          "approvedStatus": "Approved",
+          "rejectedStatus": "Rejected",
+          "notePrefix": "Note",
+          "risk": {
+            "low": "Low risk",
+            "medium": "Approval required",
+            "high": "High risk"
+          }
+        },
+        "chart": {
+          "defaultTitle": "Summary Chart",
+          "unit": "Unit: {unit}",
+          "noData": "No chart data available."
+        }
+      },
       "composerHint": "Press Enter to send, Shift + Enter for a new line.",
       "attachImage": "Attach images",
       "removeImage": "Remove {name}",
@@ -3735,7 +3775,7 @@
             ],
             [
               "Accounting Documents",
-              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF/Word/Excel/image attachment). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026",
+              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF/Word/Excel/image attachment). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026. A document can hold child documents (e.g. “Tax report 2026” → “Tax report Q1/2026”): click the arrow on the document card to expand it, then “Add child document”; a document that still has children cannot be deleted until its children are removed",
               "Follows the Year filter on the Executive screen, grouped by category; a category with no document that year is hidden. Add new document types in the Categories tab, no code change needed"
             ]
           ]
@@ -4259,6 +4299,16 @@
     "replaceFile": "Replace file",
     "removeFile": "Remove selected file",
     "currentFile": "Current file: {name} ({size})",
+    "children": {
+      "add": "Add child document",
+      "createTitle": "Add child document",
+      "createdSuccess": "Child document added.",
+      "parentLabel": "Belongs to",
+      "expand": "Show child documents of “{title}”",
+      "collapse": "Hide child documents of “{title}”",
+      "empty": "No child documents yet.",
+      "deleteBlocked": "“{title}” still has child documents. Delete the child documents first."
+    },
     "status": {
       "RECONCILING": "Reconciling",
       "CLOSED": "Closed"

@@ -1,0 +1,636 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  CopilotChatConfigurationProvider,
+  CopilotKitProvider,
+  UseAgentUpdate,
+  useAgent,
+  useAgentContext,
+  useCopilotKit,
+  useRenderToolCall,
+  type InputContent,
+  type Message,
+  type ToolMessage,
+} from "@copilotkit/react-core/v2";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { Copy, Paperclip, SendHorizontal, Sparkles, Square } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { ApiRouters } from "@/shared/api/api-routes";
+import { useAuthStore } from "@/shared/auth/use-auth-store";
+import { AppButton, ErrorState, LoadMoreButton, Page, toast } from "@/shared/components";
+import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
+import { formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
+import {
+  AI_CHAT_IMAGE_ACCEPT,
+  AI_CHAT_IMAGE_MAX_COUNT,
+  AI_CHAT_IMAGE_MAX_MB,
+  pickAcceptedImages,
+} from "../utils/ai-chat-images.utils";
+import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "./AiChatImages";
+import { AiInlineBold, AiUserBubble } from "./AiChatPrimitives";
+import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
+import { AI_BACKEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
+import { AiChatThreadSkeleton } from "./skeletons/AiChatSkeleton";
+
+const BACKEND_STATUS_TOOL_SET = new Set<string>(Object.values(AI_BACKEND_TOOL_NAMES));
+
+const MESSAGE_MAX_LENGTH = 8000;
+const ASK_PARAM = "ask";
+const LOAD_OLDER_THRESHOLD_PX = 80;
+const RECENT_HISTORY_CONTEXT_TURNS = 6;
+const RECENT_HISTORY_TURN_MAX_CHARS = 500;
+
+interface LocalAttachment {
+  id: number;
+  file: File;
+  previewUrl: string;
+}
+
+const fileToBase64Payload = (file: File): Promise<{ base64: string; mimeType: string }> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        reject(new Error("Failed to read image file."));
+        return;
+      }
+      const commaIndex = reader.result.indexOf(",");
+      const base64 = commaIndex >= 0 ? reader.result.slice(commaIndex + 1) : reader.result;
+      resolve({
+        base64,
+        mimeType: file.type || "image/png",
+      });
+    };
+    reader.onerror = () => reject(new Error("Failed to read image file."));
+    reader.readAsDataURL(file);
+  });
+
+const extractUserMessageParts = (
+  message: Extract<Message, { role: "user" }>,
+): { text: string; imageDataUrls: string[] } => {
+  if (typeof message.content === "string") {
+    return { text: message.content, imageDataUrls: [] };
+  }
+  const texts: string[] = [];
+  const imageDataUrls: string[] = [];
+  for (const part of message.content) {
+    if (part.type === "text") {
+      texts.push(part.text);
+    } else if (part.type === "image") {
+      if (part.source.type === "data") {
+        const src = part.source.value.startsWith("data:")
+          ? part.source.value
+          : `data:${part.source.mimeType};base64,${part.source.value}`;
+        imageDataUrls.push(src);
+      } else if (part.source.type === "url") {
+        imageDataUrls.push(part.source.value);
+      }
+    }
+  }
+  return { text: texts.join("\n"), imageDataUrls };
+};
+
+const clipText = (text: string, maxChars: number): string =>
+  text.length <= maxChars ? text : `${text.slice(0, maxChars)}…`;
+
+/**
+ * Phiên chat AG-UI + SSE + GenUI (CopilotKit v2) cho màn 5.2 Tương Tác AI.
+ * Kết nối qua BFF `/api/ai/copilotkit` → BE `POST /api/ai/chat/stream`.
+ * Được kích hoạt khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`.
+ */
+export const AiAguiChatThread = ({ userId }: { userId: string }) => {
+  const threadId = `bod-sales-${userId}`;
+  const localAgentId = `bod-sales-thread-${userId}`;
+
+  return (
+    <CopilotKitProvider
+      runtimeUrl={ApiRouters.AI_CHAT.COPILOTKIT}
+      agentId={BOD_AI_AGENT_ID}
+      credentials="include"
+      enableInspector={false}
+    >
+      <CopilotChatConfigurationProvider agentId={localAgentId} threadId={threadId}>
+        <AiFrontendToolsRegistrar />
+        <AiAguiChatSurface userId={userId} localAgentId={localAgentId} threadId={threadId} />
+      </CopilotChatConfigurationProvider>
+    </CopilotKitProvider>
+  );
+};
+
+const AiAguiChatSurface = ({
+  userId,
+  localAgentId,
+  threadId,
+}: {
+  userId: string;
+  localAgentId: string;
+  threadId: string;
+}) => {
+  const t = useTranslations("documents");
+  const tAi = useTranslations("documents.ai");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const userRole = useAuthStore((s) => s.user?.roleName);
+
+  const history = useInfiniteQuery(aiChatQueries.history(userId));
+  const persistedThread = useMemo(() => toThread(history.data), [history.data]);
+  const historyPageCount = history.data?.pages.length ?? 0;
+
+  const { copilotkit } = useCopilotKit();
+  const { agent } = useAgent({
+    agentId: localAgentId,
+    runtimeAgentId: BOD_AI_AGENT_ID,
+    threadId,
+    updates: [UseAgentUpdate.OnMessagesChanged, UseAgentUpdate.OnRunStatusChanged],
+  });
+  const renderToolCall = useRenderToolCall();
+
+  // pnpm tách 2 bản peer `@ag-ui/client@1.0.5` theo zod@3 (@copilotkit/core) và zod@4 (@copilotkit/react-core).
+  // Hai bản cùng runtime class nhưng TS phân biệt nominal private `_threadId`.
+  type CoreRunAgent = Parameters<typeof copilotkit.runAgent>[0]["agent"];
+  const coreAgent = agent as unknown as CoreRunAgent;
+
+  // Cung cấp ngữ cảnh trang hiện tại cho BE (`input.Context` → chèn vào system prompt).
+  useAgentContext({
+    description: "Current BOD Dashboard route and signed-in user role",
+    value: {
+      route: pathname,
+      role: userRole ?? "BOD User",
+    },
+  });
+
+  // Cung cấp tóm tắt vài lượt hội thoại gần nhất trước khi reload để AI không bị mất mạch ngữ cảnh.
+  const recentHistoryContext = useMemo(
+    () =>
+      persistedThread.slice(-RECENT_HISTORY_CONTEXT_TURNS).map((turn) => ({
+        user: clipText(turn.message, RECENT_HISTORY_TURN_MAX_CHARS),
+        assistant: clipText(turn.reply, RECENT_HISTORY_TURN_MAX_CHARS),
+      })),
+    [persistedThread],
+  );
+
+  useAgentContext({
+    description:
+      "Recent persisted conversation turns from earlier sessions (reference only if relevant to the current question)",
+    value: recentHistoryContext,
+  });
+
+  const [input, setInput] = useState(() =>
+    (searchParams.get(ASK_PARAM) ?? "").slice(0, MESSAGE_MAX_LENGTH),
+  );
+  const [attachments, setAttachments] = useState<LocalAttachment[]>([]);
+  const [encodingImages, setEncodingImages] = useState(false);
+
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const nextAttachmentId = useRef(0);
+  const prependAnchorRef = useRef<number | null>(null);
+  const attachmentsRef = useRef<LocalAttachment[]>([]);
+
+  useEffect(() => {
+    attachmentsRef.current = attachments;
+  }, [attachments]);
+
+  useEffect(
+    () => () => {
+      for (const item of attachmentsRef.current) URL.revokeObjectURL(item.previewUrl);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!searchParams.has(ASK_PARAM)) return;
+    inputRef.current?.focus();
+    router.replace(pathname, { scroll: false });
+  }, [pathname, router, searchParams]);
+
+  const messages = agent.messages;
+  const isRunning = agent.isRunning;
+  const isBusy = isRunning || encodingImages;
+
+  const toolMessagesByCallId = useMemo(() => {
+    const map = new Map<string, ToolMessage>();
+    for (const msg of messages) {
+      if (msg.role === "tool") {
+        map.set(msg.toolCallId, msg);
+      }
+    }
+    return map;
+  }, [messages]);
+
+  const visibleMessages = useMemo(
+    () => messages.filter((msg) => msg.role === "user" || msg.role === "assistant"),
+    [messages],
+  );
+
+  // Giữ vị trí đọc khi nạp thêm trang lịch sử cũ ở phía trên.
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    const previousHeight = prependAnchorRef.current;
+    if (!el || previousHeight === null) return;
+    el.scrollTop += el.scrollHeight - previousHeight;
+    prependAnchorRef.current = null;
+  }, [historyPageCount]);
+
+  const lastLiveMessage = visibleMessages.at(-1);
+  const lastPersistedId = persistedThread.at(-1)?.id ?? 0;
+  const scrollSignal = `${lastPersistedId}:${visibleMessages.length}:${lastLiveMessage?.id ?? ""}:${
+    lastLiveMessage && "content" in lastLiveMessage && typeof lastLiveMessage.content === "string"
+      ? lastLiveMessage.content.length
+      : 0
+  }:${isRunning}`;
+
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (el && prependAnchorRef.current === null) el.scrollTop = el.scrollHeight;
+  }, [scrollSignal]);
+
+  const loadOlder = () => {
+    if (!history.hasNextPage || history.isFetchingNextPage) return;
+    prependAnchorRef.current = scrollRef.current?.scrollHeight ?? null;
+    void history.fetchNextPage();
+  };
+
+  const addImages = (files: File[]) => {
+    const { accepted, rejected } = pickAcceptedImages(attachments.length, files);
+    if (accepted.length > 0) {
+      setAttachments((current) => [
+        ...current,
+        ...accepted.map((file) => ({
+          id: nextAttachmentId.current++,
+          file,
+          previewUrl: URL.createObjectURL(file),
+        })),
+      ]);
+    }
+    const namesOf = (reason: "type" | "size") =>
+      rejected
+        .filter((item) => item.reason === reason)
+        .map((item) => item.name)
+        .join(", ");
+    if (rejected.some((item) => item.reason === "type")) {
+      toast.error(tAi("imageErrors.badType", { names: namesOf("type") }));
+    }
+    if (rejected.some((item) => item.reason === "size")) {
+      toast.error(
+        tAi("imageErrors.tooLarge", { names: namesOf("size"), max: AI_CHAT_IMAGE_MAX_MB }),
+      );
+    }
+    if (rejected.some((item) => item.reason === "count")) {
+      toast.error(tAi("imageErrors.tooMany", { max: AI_CHAT_IMAGE_MAX_COUNT }));
+    }
+  };
+
+  const removeImage = (id: number) => {
+    const target = attachments.find((item) => item.id === id);
+    if (target) URL.revokeObjectURL(target.previewUrl);
+    setAttachments((current) => current.filter((item) => item.id !== id));
+  };
+
+  const handleSend = async () => {
+    const trimmed = input.trim();
+    if (!trimmed || isBusy) return;
+
+    const sentAttachments = attachments;
+    let content: string | InputContent[] = trimmed;
+
+    if (sentAttachments.length > 0) {
+      setEncodingImages(true);
+      try {
+        const encoded = await Promise.all(
+          sentAttachments.map((item) => fileToBase64Payload(item.file)),
+        );
+        content = [
+          { type: "text", text: trimmed },
+          ...encoded.map((img) => ({
+            type: "image" as const,
+            source: {
+              type: "data" as const,
+              value: img.base64,
+              mimeType: img.mimeType,
+            },
+          })),
+        ];
+      } catch {
+        toast.error(tAi("errors.imageUnsupported"));
+        return;
+      } finally {
+        setEncodingImages(false);
+      }
+    }
+
+    setInput("");
+    for (const item of sentAttachments) URL.revokeObjectURL(item.previewUrl);
+    setAttachments([]);
+
+    agent.addMessage({
+      id: crypto.randomUUID(),
+      role: "user",
+      content,
+    });
+
+    try {
+      await copilotkit.runAgent({ agent: coreAgent });
+    } catch {
+      toast.error(tAi("errors.unavailable"));
+    } finally {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  };
+
+  const handleStop = () => {
+    if (!isRunning) return;
+    copilotkit.stopAgent({ agent: coreAgent });
+  };
+
+  const handleCopy = async (content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      toast.success(tAi("copiedAnswer"));
+    } catch {
+      toast.error(tAi("copyFailed"));
+    }
+  };
+
+  const renderBody = () => {
+    if (history.isLoading && visibleMessages.length === 0) {
+      return <AiChatThreadSkeleton />;
+    }
+    if (history.isError && persistedThread.length === 0 && visibleMessages.length === 0) {
+      return <ErrorState error={history.error} onRetry={() => void history.refetch()} />;
+    }
+    if (persistedThread.length === 0 && visibleMessages.length === 0 && !isRunning) {
+      return (
+        <div className="mx-auto flex h-full max-w-md flex-col items-center justify-center gap-3 py-6 text-center">
+          <Sparkles className="text-primary size-8" aria-hidden />
+          <h2 className="text-foreground text-2xl font-bold tracking-tight">
+            {tAi("welcomeTitle")}
+          </h2>
+          <p className="text-muted-foreground text-sm">{tAi("welcomeShort")}</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        <LoadMoreButton
+          hasMore={Boolean(history.hasNextPage)}
+          isLoading={history.isFetchingNextPage}
+          isError={history.isFetchNextPageError}
+          onLoadMore={loadOlder}
+        />
+
+        {persistedThread.map((exchange) => (
+          <div key={`history-${exchange.id}`} className="space-y-4">
+            <AiUserBubble text={exchange.message}>
+              {exchange.images && exchange.images.length > 0 && (
+                <AiChatImageStrip>
+                  {[...exchange.images]
+                    .sort((a, b) => a.sortOrder - b.sortOrder)
+                    .map((image, index) => (
+                      <AiChatStoredImage key={image.id} image={image} index={index} />
+                    ))}
+                </AiChatImageStrip>
+              )}
+            </AiUserBubble>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="text-primary size-4" aria-hidden />
+                  <span className="text-foreground text-sm font-bold">{tAi("assistantName")}</span>
+                  <span className="text-muted-foreground text-xs tabular-nums">
+                    {formatDisplayDateTime(exchange.createdAt)}
+                  </span>
+                </div>
+                <AppButton
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  leftIcon={<Copy className="size-3.5" />}
+                  onClick={() => void handleCopy(exchange.reply)}
+                >
+                  {tAi("copy")}
+                </AppButton>
+              </div>
+              <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+                <AiInlineBold text={exchange.reply} />
+              </p>
+            </div>
+          </div>
+        ))}
+
+        {visibleMessages.map((msg) => {
+          if (msg.role === "user") {
+            const { text, imageDataUrls } = extractUserMessageParts(msg);
+            if (!text && imageDataUrls.length === 0) return null;
+            return (
+              <AiUserBubble key={msg.id} text={text}>
+                {imageDataUrls.length > 0 && (
+                  <AiChatImageStrip>
+                    {imageDataUrls.map((src, index) => (
+                      <AiChatLocalImage
+                        key={`${msg.id}-img-${index}`}
+                        src={src}
+                        name={tAi("imageAlt", { index: index + 1 })}
+                      />
+                    ))}
+                  </AiChatImageStrip>
+                )}
+              </AiUserBubble>
+            );
+          }
+
+          if (msg.role === "assistant") {
+            const content = msg.content ?? "";
+            const toolCalls = msg.toolCalls ?? [];
+            const renderedTools = toolCalls
+              .map((toolCall) => ({
+                id: toolCall.id,
+                isBackendStatus: BACKEND_STATUS_TOOL_SET.has(toolCall.function.name),
+                node: renderToolCall({
+                  toolCall,
+                  toolMessage: toolMessagesByCallId.get(toolCall.id),
+                }),
+              }))
+              .filter((item) => item.node !== null);
+
+            const statusTools = renderedTools.filter((item) => item.isBackendStatus);
+            const genUiTools = renderedTools.filter((item) => !item.isBackendStatus);
+
+            if (!content && renderedTools.length === 0) return null;
+
+            return (
+              <div key={msg.id} className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="text-primary size-4" aria-hidden />
+                    <span className="text-foreground text-sm font-bold">
+                      {tAi("assistantName")}
+                    </span>
+                  </div>
+                  {content && (
+                    <AppButton
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      leftIcon={<Copy className="size-3.5" />}
+                      onClick={() => void handleCopy(content)}
+                    >
+                      {tAi("copy")}
+                    </AppButton>
+                  )}
+                </div>
+
+                {statusTools.length > 0 && (
+                  <div className="space-y-1">
+                    {statusTools.map((item) => (
+                      <div key={item.id}>{item.node}</div>
+                    ))}
+                  </div>
+                )}
+
+                {content && (
+                  <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+                    <AiInlineBold text={content} />
+                  </p>
+                )}
+
+                {genUiTools.length > 0 && (
+                  <div className="space-y-2">
+                    {genUiTools.map((item) => (
+                      <div key={item.id}>{item.node}</div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
+          return null;
+        })}
+
+        {isRunning && (
+          <div className="flex items-center gap-2.5 py-2 text-xs" role="status">
+            <span className="bg-primary size-2 animate-pulse rounded-full" />
+            <span className="text-muted-foreground">{tAi("streaming")}</span>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <Page title={t("aiTitle")} titleIcon={Sparkles}>
+      <div className="border-border bg-card flex h-[calc(100dvh-14.5rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs">
+        <div
+          ref={scrollRef}
+          onScroll={(event) => {
+            if (event.currentTarget.scrollTop < LOAD_OLDER_THRESHOLD_PX) loadOlder();
+          }}
+          className="flex-1 overflow-y-auto px-4 py-6 sm:px-8"
+        >
+          {renderBody()}
+        </div>
+
+        <div className="border-border bg-card/90 border-t px-4 py-3.5 sm:px-8">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleSend();
+            }}
+            className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 mx-auto max-w-3xl rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
+          >
+            {attachments.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1 pb-2.5">
+                {attachments.map((item) => (
+                  <AiChatLocalImage
+                    key={item.id}
+                    compact
+                    src={item.previewUrl}
+                    name={item.file.name}
+                    onRemove={() => removeImage(item.id)}
+                  />
+                ))}
+              </div>
+            )}
+            <div className="flex items-end gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                hidden
+                accept={AI_CHAT_IMAGE_ACCEPT}
+                onChange={(event) => {
+                  addImages(Array.from(event.target.files ?? []));
+                  event.target.value = "";
+                }}
+              />
+              <AppButton
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={tAi("attachImage")}
+                title={tAi("attachImage")}
+                disabled={isBusy || attachments.length >= AI_CHAT_IMAGE_MAX_COUNT}
+                onClick={() => fileInputRef.current?.click()}
+                leftIcon={<Paperclip className="size-4" />}
+              />
+              <textarea
+                ref={inputRef}
+                rows={1}
+                value={input}
+                maxLength={MESSAGE_MAX_LENGTH}
+                aria-label={tAi("inputPlaceholder")}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void handleSend();
+                  }
+                }}
+                placeholder={tAi("inputPlaceholder")}
+                className="text-foreground placeholder:text-muted-foreground max-h-32 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none"
+              />
+              {isRunning ? (
+                <AppButton
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleStop}
+                  leftIcon={<Square className="size-3.5 fill-current" />}
+                >
+                  {tAi("stop")}
+                </AppButton>
+              ) : (
+                <AppButton
+                  type="submit"
+                  size="sm"
+                  disabled={!input.trim() || isBusy}
+                  loading={encodingImages}
+                  leftIcon={<SendHorizontal className="size-4" />}
+                >
+                  {tAi("send")}
+                </AppButton>
+              )}
+            </div>
+          </form>
+          <p className="text-muted-foreground mx-auto mt-1.5 flex max-w-3xl justify-between gap-3 text-xs">
+            <span>
+              {attachments.length > 0
+                ? tAi("imageHint", { max: AI_CHAT_IMAGE_MAX_COUNT, mb: AI_CHAT_IMAGE_MAX_MB })
+                : tAi("composerHint")}
+            </span>
+            <span className="tabular-nums">
+              {input.length}/{MESSAGE_MAX_LENGTH}
+            </span>
+          </p>
+        </div>
+      </div>
+    </Page>
+  );
+};

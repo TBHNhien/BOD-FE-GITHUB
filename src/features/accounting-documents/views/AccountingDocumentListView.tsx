@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Eye, FileText, FolderTree, Plus } from "lucide-react";
+import { CalendarDays, FileText, FolderTree, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { handleApiResponse } from "@/shared/api/handle-api";
@@ -20,12 +20,12 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
+  toast,
   useConfirm,
 } from "@/shared/components";
-import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatFileSize } from "@/shared/utils/download.utils";
 import { AccountingCategoryFormDrawer } from "../components/AccountingCategoryFormDrawer";
 import { AccountingDocumentFormDrawer } from "../components/AccountingDocumentFormDrawer";
+import { AccountingDocumentTreeItem } from "../components/AccountingDocumentTreeItem";
 import {
   AccountingCategoryGridSkeleton,
   AccountingDocumentGridSkeleton,
@@ -45,7 +45,6 @@ import type {
   AccountingDocumentCategory,
   AccountingDocumentStatus,
 } from "../types/accounting-document.type";
-import { ACCOUNTING_STATUS_TONE } from "../utils/accounting-document.utils";
 import { FilePreviewSheet, type FilePreviewTarget } from "../components/FilePreviewSheet";
 
 const TABS = ["documents", "categories"] as const;
@@ -80,9 +79,13 @@ export const AccountingDocumentListView = () => {
     clearOnDefault: true,
   });
 
-  const [docDrawer, setDocDrawer] = useState<DrawerState<AccountingDocument>>({
+  // `parent` có giá trị = đang thêm tài liệu con cho hồ sơ đó.
+  const [docDrawer, setDocDrawer] = useState<
+    DrawerState<AccountingDocument> & { parent: AccountingDocument | null }
+  >({
     open: false,
     record: null,
+    parent: null,
   });
   const [catDrawer, setCatDrawer] = useState<DrawerState<AccountingDocumentCategory>>({
     open: false,
@@ -96,6 +99,8 @@ export const AccountingDocumentListView = () => {
     categoryId: params.categoryId ? Number(params.categoryId) : undefined,
     status: isStatus(params.status) ? params.status : undefined,
     search: params.q.trim() || undefined,
+    // Danh sách chỉ hiện hồ sơ gốc; tài liệu con tải khi mở từng cha.
+    rootOnly: true,
   };
   const docsQuery = useQuery({
     ...accountingDocumentQueries.list(listParams),
@@ -128,8 +133,13 @@ export const AccountingDocumentListView = () => {
       url: ApiRouters.ACCOUNTING_DOCUMENTS.FILE(doc.id),
     });
 
-  const removeDocument = (doc: AccountingDocument) =>
-    confirmDestructive({
+  const removeDocument = (doc: AccountingDocument) => {
+    // BE trả 409 khi cha còn con (không tự xoá cả nhánh) → báo trước, khỏi bắt người dùng xác nhận rồi mới lỗi.
+    if (doc.hasChildren) {
+      toast.error(t("children.deleteBlocked", { title: doc.title }));
+      return;
+    }
+    return confirmDestructive({
       title: t("deleteTitle", { title: doc.title }),
       description: t("deleteDescription"),
       onConfirm: async () => {
@@ -139,6 +149,7 @@ export const AccountingDocumentListView = () => {
         }
       },
     });
+  };
 
   const removeCategory = (cat: AccountingDocumentCategory) =>
     confirmDestructive({
@@ -155,7 +166,7 @@ export const AccountingDocumentListView = () => {
   const createDocButton = can("AccountingDocument.Create") && (
     <AppButton
       leftIcon={<Plus className="size-4" />}
-      onClick={() => setDocDrawer({ open: true, record: null })}
+      onClick={() => setDocDrawer({ open: true, record: null, parent: null })}
     >
       {t("createButton")}
     </AppButton>
@@ -257,53 +268,17 @@ export const AccountingDocumentListView = () => {
             />
           }
         >
-          <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* items-start: thẻ cha mở ra dài hơn thẻ bên cạnh thì không kéo giãn thẻ kia. */}
+          <ul className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             {docs.map((doc) => (
-              <li
+              <AccountingDocumentTreeItem
                 key={doc.id}
-                className="bg-card border-border flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
-              >
-                <div className="flex items-start gap-3">
-                  <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-foreground text-sm font-semibold wrap-break-word">
-                      {doc.title}
-                    </p>
-                    <p className="text-muted-foreground text-xs break-all">{doc.fileName}</p>
-                    <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                      <span className="text-foreground/85 font-medium">{doc.categoryName}</span>
-                      {Boolean(doc.periodLabel) && <span>{doc.periodLabel}</span>}
-                      <span>{formatFileSize(doc.fileSizeBytes)}</span>
-                      <span>{formatDisplayDate(doc.documentDate)}</span>
-                    </p>
-                  </div>
-                  {(can("AccountingDocument.Update") || can("AccountingDocument.Delete")) && (
-                    <RowActionsMenu
-                      onEdit={
-                        can("AccountingDocument.Update")
-                          ? () => setDocDrawer({ open: true, record: doc })
-                          : undefined
-                      }
-                      onDelete={
-                        can("AccountingDocument.Delete") ? () => removeDocument(doc) : undefined
-                      }
-                    />
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <StatusBadge tone={ACCOUNTING_STATUS_TONE[doc.status]} dot>
-                    {t(`status.${doc.status}`)}
-                  </StatusBadge>
-                  <AppButton
-                    variant="outline"
-                    size="sm"
-                    leftIcon={<Eye className="size-3.5" />}
-                    onClick={() => viewPdf(doc)}
-                  >
-                    {t("viewPdf")}
-                  </AppButton>
-                </div>
-              </li>
+                doc={doc}
+                onView={viewPdf}
+                onEdit={(record) => setDocDrawer({ open: true, record, parent: null })}
+                onDelete={removeDocument}
+                onAddChild={(parent) => setDocDrawer({ open: true, record: null, parent })}
+              />
             ))}
           </ul>
         </DataListView>
@@ -379,6 +354,7 @@ export const AccountingDocumentListView = () => {
         open={docDrawer.open}
         onOpenChange={(open) => setDocDrawer((s) => ({ ...s, open }))}
         record={docDrawer.record}
+        parent={docDrawer.parent}
         defaultYear={params.year}
       />
       <FilePreviewSheet target={preview} onClose={() => setPreview(null)} />

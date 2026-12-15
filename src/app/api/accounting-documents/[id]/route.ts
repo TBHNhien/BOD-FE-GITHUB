@@ -14,6 +14,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.DETAIL(id),
     method: "PUT",
     body: await request.formData(),
+    timeoutMs: 180_000,
     successMessage: "Đã cập nhật hồ sơ kế toán.",
   });
 }

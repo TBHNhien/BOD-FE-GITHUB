@@ -249,6 +249,8 @@ export const ApiRouters = {
     HISTORY: "/api/ai/chat/history",
     /** multipart: `message` + 1–5 file `image` (JPEG/PNG/WebP). */
     WITH_IMAGE: "/api/ai/chat/with-image",
+    /** CopilotKit Runtime BFF (AG-UI + SSE + GenUI Frontend Tools). */
+    COPILOTKIT: "/api/ai/copilotkit",
   },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
@@ -546,6 +548,8 @@ export const BackendApiPaths = {
     ROOT: "/api/ai/chat",
     HISTORY: "/api/ai/chat/history",
     WITH_IMAGE: "/api/ai/chat/with-image",
+    /** Endpoint AG-UI SSE trên `bod-api` (`POST /api/ai/chat/stream`). */
+    STREAM: "/api/ai/chat/stream",
     IMAGE: (exchangeId: string | number, imageId: string | number) =>
       `/api/ai/chat/${exchangeId}/images/${imageId}`,
   },

@@ -51,6 +51,8 @@ const buildSamplePdf = (fileName: string): File =>
 
 interface FormBodyProps {
   record: AccountingDocument | null;
+  /** Hồ sơ cha khi đang thêm tài liệu con (danh mục + năm lấy theo cha, danh mục khoá). */
+  parent: AccountingDocument | null;
   defaultYear: number;
   onClose: () => void;
   onPendingChange: (pending: boolean) => void;
@@ -58,6 +60,7 @@ interface FormBodyProps {
 
 const AccountingDocumentFormBody = ({
   record,
+  parent,
   defaultYear,
   onClose,
   onPendingChange,
@@ -71,25 +74,33 @@ const AccountingDocumentFormBody = ({
   // Danh mục đang dùng; khi sửa giữ được danh mục cũ dù đã tắt (BE cho phép giữ nguyên).
   const categoriesQuery = useQuery(accountingDocumentQueries.categories(true));
   const options = (categoriesQuery.data ?? []).map((c) => ({ value: String(c.id), label: c.name }));
-  if (record && !options.some((o) => o.value === String(record.categoryId))) {
-    options.push({ value: String(record.categoryId), label: record.categoryName });
+  const keptCategory = record ?? parent;
+  if (keptCategory && !options.some((o) => o.value === String(keptCategory.categoryId))) {
+    options.push({ value: String(keptCategory.categoryId), label: keptCategory.categoryName });
   }
 
   const form = useForm<AccountingDocumentFormValues>({
     resolver: zodResolver(accountingDocumentSchema(!isEdit)),
-    defaultValues: toAccountingDocumentFormValues(record, defaultYear),
+    defaultValues: parent
+      ? {
+          ...toAccountingDocumentFormValues(null, parent.year),
+          categoryId: String(parent.categoryId),
+        }
+      : toAccountingDocumentFormValues(record, defaultYear),
   });
 
   const { submitForm, isPending } = useFormAction({
     form,
     action: (values) => {
-      const payload = toAccountingDocumentFormData(values);
+      const payload = toAccountingDocumentFormData(values, parent?.id);
       return isEdit
         ? updateAccountingDocument(record.id, payload)
         : createAccountingDocument(payload);
     },
     fieldMapping: ACCOUNTING_DOCUMENT_FIELD_MAP,
-    successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
+    successMessage: isEdit
+      ? t("updatedSuccess")
+      : t(parent ? "children.createdSuccess" : "createdSuccess"),
     onSuccess: async () => {
       await refreshAccountingDocuments(queryClient);
       onClose();
@@ -118,10 +129,12 @@ const AccountingDocumentFormBody = ({
             onClick={() =>
               form.reset({
                 ...form.getValues(),
-                categoryId: options[0]?.value ?? "",
-                title: `Báo cáo tài chính Quý 4/${defaultYear}`,
-                periodLabel: `Q4/${defaultYear}`,
-                documentDate: `${defaultYear}-12-02`,
+                categoryId: parent ? String(parent.categoryId) : (options[0]?.value ?? ""),
+                title: parent
+                  ? `Báo cáo quý 1/${parent.year}`
+                  : `Báo cáo tài chính Quý 4/${defaultYear}`,
+                periodLabel: parent ? `Q1/${parent.year}` : `Q4/${defaultYear}`,
+                documentDate: `${parent?.year ?? defaultYear}-12-02`,
                 status: "RECONCILING",
                 file: buildSamplePdf(`BCTC_Quy_4_${defaultYear}_Mebisoft.pdf`),
               })
@@ -131,9 +144,16 @@ const AccountingDocumentFormBody = ({
           </AppButton>
         )}
 
+        {parent && (
+          <p className="text-muted-foreground bg-muted/50 rounded-xl px-3 py-2 text-xs">
+            {t("children.parentLabel")}:{" "}
+            <span className="text-foreground font-semibold wrap-break-word">{parent.title}</span>
+          </p>
+        )}
         <SelectField<AccountingDocumentFormValues>
           name="categoryId"
           label={t("fields.category")}
+          disabled={Boolean(parent)}
           options={options}
           placeholder={t("placeholders.category")}
           required
@@ -244,6 +264,8 @@ export interface AccountingDocumentFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   record: AccountingDocument | null;
+  /** Có giá trị = đang thêm tài liệu con (cấp 3) cho hồ sơ này. */
+  parent?: AccountingDocument | null;
   defaultYear: number;
 }
 
@@ -251,6 +273,7 @@ export const AccountingDocumentFormDrawer = ({
   open,
   onOpenChange,
   record,
+  parent = null,
   defaultYear,
 }: AccountingDocumentFormDrawerProps) => {
   const t = useTranslations("accountingDocuments");
@@ -262,7 +285,7 @@ export const AccountingDocumentFormDrawer = ({
     <FormDrawer
       open={open}
       onOpenChange={onOpenChange}
-      title={isEdit ? t("editTitle") : t("createTitle")}
+      title={isEdit ? t("editTitle") : t(parent ? "children.createTitle" : "createTitle")}
       icon={<FileText className="size-4" />}
       footer={
         <>
@@ -290,8 +313,9 @@ export const AccountingDocumentFormDrawer = ({
     >
       {open && (
         <AccountingDocumentFormBody
-          key={record?.id ?? "create"}
+          key={record?.id ?? (parent ? `child-${parent.id}` : "create")}
           record={record}
+          parent={parent}
           defaultYear={defaultYear}
           onClose={() => onOpenChange(false)}
           onPendingChange={setPending}
