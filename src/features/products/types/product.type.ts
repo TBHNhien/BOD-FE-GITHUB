@@ -38,6 +38,8 @@ export interface ProductListResult {
 }
 
 export interface ProductUpsertPayload {
+  /** Chỉ gửi khi cập nhật (tạo mới để BE tự sinh mã). */
+  code?: string;
   name: string;
   status: string;
   description: string | null;

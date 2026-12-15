@@ -1,10 +1,10 @@
 "use client";
 
-import { Network } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
-import { ErrorState, SectionCard, Skeleton, ZoomControls } from "@/shared/components";
+import { ErrorState, Skeleton, ZoomControls } from "@/shared/components";
 import { useFitZoom } from "@/shared/hooks/use-fit-zoom";
+import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
 
 interface HrOrgChartCardProps {
@@ -13,7 +13,6 @@ interface HrOrgChartCardProps {
   error?: unknown;
   onRetry?: () => void;
   mock?: boolean;
-  title?: string;
   className?: string;
 }
 
@@ -85,14 +84,16 @@ const RolePill = ({ label, tone }: { label: string; tone: "bod" | "exec" }) => (
   </span>
 );
 
-/** Sơ đồ tổ chức HR: cây đơn giản (không icon), quan hệ cha–con lấy từ BE, kèm số nhân sự từng đơn vị. */
+/**
+ * Sơ đồ tổ chức HR: cây đơn giản (không icon), quan hệ cha–con lấy từ BE, kèm số nhân sự từng đơn vị.
+ * Không có tiêu đề riêng: nhóm `OverviewGroup` bên ngoài đã ghi "Sơ Đồ Tổ Chức" (tránh lặp chữ); chỉ giữ cụm zoom.
+ */
 export const HrOrgChartCard = ({
   roots = [],
   isLoading = false,
   error,
   onRetry,
   mock = false,
-  title,
   className,
 }: HrOrgChartCardProps) => {
   const t = useTranslations("overview.hr");
@@ -107,13 +108,17 @@ export const HrOrgChartCard = ({
     useFitZoom({ fitKey: showTree ? roots : null });
 
   return (
-    <SectionCard
-      mock={mock}
-      titleIcon={Network}
-      title={title ?? t("orgChart.title")}
-      className={className}
-      headerRight={
-        showTree && (
+    <section
+      aria-label={t("orgChart.title")}
+      data-mock={mock || undefined}
+      className={cn(
+        "bg-card rounded-2xl border p-4 shadow-2xs",
+        mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
+        className,
+      )}
+    >
+      {showTree && (
+        <div className="mb-3 flex justify-end">
           <ZoomControls
             zoom={zoom}
             canZoomIn={canZoomIn}
@@ -127,9 +132,8 @@ export const HrOrgChartCard = ({
               fit: t("orgChart.zoom.fit"),
             }}
           />
-        )
-      }
-    >
+        </div>
+      )}
       {Boolean(error) && <ErrorState error={error} onRetry={onRetry} />}
       {!error && isLoading && <Skeleton className="h-56 w-full rounded-2xl" />}
       {!error && !isLoading && !bod && (
@@ -166,6 +170,6 @@ export const HrOrgChartCard = ({
           </div>
         </div>
       ) : null}
-    </SectionCard>
+    </section>
   );
 };

@@ -34,7 +34,11 @@ export const HrDashboardSkeleton = () => (
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>
-      <SectionCardSkeleton headerRight>
+      <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs">
+        {/* Không tiêu đề (trùng tên nhóm), chỉ cụm zoom bên phải. */}
+        <div className="mb-3 flex justify-end">
+          <Skeleton className="h-8 w-40 rounded-full" />
+        </div>
         {/* Cây tổ chức phụ thuộc dữ liệu: chỉ phác nút gốc, nút điều hành và một hàng thẻ đơn vị. */}
         <div className="flex min-h-56 flex-col items-center gap-4">
           <Skeleton className="h-8 w-40 rounded-xl" />
@@ -45,7 +49,7 @@ export const HrDashboardSkeleton = () => (
             <Skeleton className="h-20 rounded-xl" />
           </div>
         </div>
-      </SectionCardSkeleton>
+      </div>
     </OverviewGroupSkeleton>
   </SkeletonStatus>
 );

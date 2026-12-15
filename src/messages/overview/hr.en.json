@@ -77,7 +77,6 @@
   },
   "orgChart": {
     "title": "Org Chart",
-    "cardTitle": "Org Chart",
     "empty": "No organization chart data yet",
     "directHeadcount": "Direct: {count}",
     "zoom": {

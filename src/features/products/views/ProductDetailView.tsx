@@ -64,7 +64,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateProduct(id, toProductUpsertPayload(values)),
+    action: (values) => updateProduct(id, toProductUpsertPayload(values, { includeCode: true })),
     successMessage: tProducts("updatedSuccess"),
     onSuccess: async () => {
       form.reset(form.getValues());

@@ -262,7 +262,6 @@ export const HrView = () => {
           <OverviewGroup title={t("sections.orgChart")} icon={Network} tier="primary">
             <HrOrgChartCard
               roots={orgRoots}
-              title={t("orgChart.cardTitle")}
               isLoading={canReadOrg && orgTreeQuery.isPending}
               error={canReadOrg ? orgTreeQuery.error : undefined}
               onRetry={() => void orgTreeQuery.refetch()}

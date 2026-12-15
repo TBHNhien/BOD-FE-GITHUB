@@ -181,8 +181,9 @@ export const ProductFormFields = ({
             <InputField<ProductFormValues>
               name="code"
               label={tFields("code")}
-              helperText={tCommon("codeReadOnly")}
-              disabled
+              placeholder={tHints("codePlaceholder")}
+              helperText={tHints("codeHelper")}
+              required
             />
           ) : (
             <div className="space-y-1.5">

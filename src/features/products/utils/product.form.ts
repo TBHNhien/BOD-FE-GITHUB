@@ -28,7 +28,7 @@ export const toProductFormValues = (record: ProductRecord): ProductFormValues =>
 
 export const toProductUpsertPayload = (
   values: ProductFormValues,
-  options?: { includePartners?: boolean },
+  options?: { includePartners?: boolean; includeCode?: boolean },
 ): ProductUpsertPayload => {
   const pricingTrimmed = values.pricingModel.trim();
   const pricingModel =
@@ -41,7 +41,10 @@ export const toProductUpsertPayload = (
   const demoTrimmed = values.demoUrl.trim();
   const descTrimmed = values.description.trim();
 
+  const codeTrimmed = values.code.trim();
+
   return {
+    ...(options?.includeCode && codeTrimmed ? { code: codeTrimmed } : {}),
     name: values.name.trim(),
     status: values.status.trim(),
     pricingModel,

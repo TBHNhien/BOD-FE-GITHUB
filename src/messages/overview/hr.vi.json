@@ -77,7 +77,6 @@
   },
   "orgChart": {
     "title": "Sơ Đồ Tổ Chức",
-    "cardTitle": "Sơ Đồ Tổ Chức",
     "empty": "Chưa có dữ liệu sơ đồ tổ chức",
     "directHeadcount": "Trực tiếp: {count}",
     "zoom": {

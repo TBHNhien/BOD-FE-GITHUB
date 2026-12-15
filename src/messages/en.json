@@ -1156,6 +1156,7 @@
     },
     "hints": {
       "codePlaceholder": "e.g. PROD-001",
+      "codeHelper": "Up to 100 characters, must not duplicate another product code.",
       "namePlaceholder": "e.g. Mebisoft Project Management Cloud",
       "demoUrlPlaceholder": "https://demo.mebisoft.vn",
       "demoUrlHelper": "Leave empty if no demo URL is available (must start with http:// or https://).",
@@ -2433,7 +2434,8 @@
         "FINANCE_INCOMPLETE": "Contract value, received amount or cost is missing on one or more phases.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Phase allocations do not add up to the contract value yet.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase.",
-        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Contract & Phases tab to review them and enter the net-of-VAT received amount."
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Contract & Phases tab to review them and enter the net-of-VAT received amount.",
+        "MONTHLY_COST_AND_PAID_AMOUNT_UNAVAILABLE": "Monthly cost and paid amounts are not available yet (only phase receipts are entered), so monthly cost/paid columns may be empty."
       },
       "dxTitle": "Digital Transformation Detail"
     },

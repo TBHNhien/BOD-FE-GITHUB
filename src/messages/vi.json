@@ -1156,6 +1156,7 @@
     },
     "hints": {
       "codePlaceholder": "VD: PROD-001",
+      "codeHelper": "Tối đa 100 ký tự, không trùng mã sản phẩm khác.",
       "namePlaceholder": "VD: Phần mềm Quản lý Dự án Mebisoft",
       "demoUrlPlaceholder": "https://demo.mebisoft.vn",
       "demoUrlHelper": "Để trống nếu chưa có môi trường chạy thử (bắt buộc bắt đầu bằng http:// hoặc https://).",
@@ -2433,7 +2434,8 @@
         "FINANCE_INCOMPLETE": "Thiếu giá trị HĐ, thực thu hoặc chi phí ở một hoặc nhiều giai đoạn.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Tổng giá trị phân bổ các giai đoạn chưa khớp hoặc chưa đủ so với giá trị hợp đồng.",
         "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn.",
-        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Hợp đồng & Giai đoạn để rà soát và nhập Thực thu chưa VAT."
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Hợp đồng & Giai đoạn để rà soát và nhập Thực thu chưa VAT.",
+        "MONTHLY_COST_AND_PAID_AMOUNT_UNAVAILABLE": "Chi phí và số đã chi chưa có số liệu theo từng tháng (hiện chỉ nhập Thực thu theo giai đoạn), nên các cột chi phí/đã chi theo tháng có thể trống."
       },
       "dxTitle": "Chi Tiết Chuyển Đổi Số"
     },
