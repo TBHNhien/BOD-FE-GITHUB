@@ -32,6 +32,10 @@ const MILESTONE_TITLES = [
 export const buildRevenueTotalsAutofill = (): number[] =>
   Array.from({ length: 12 }, () => randomInt(30, 80) * 100_000_000);
 
+/** 12 tháng tổng cơ hội mẫu (đồng): 8–20 tỷ. */
+export const buildOpportunityTotalsAutofill = (): number[] =>
+  Array.from({ length: 12 }, () => randomInt(80, 200) * 100_000_000);
+
 export const buildFinanceAutofill = (): FinanceFormValues => ({
   revProject: String(randomInt(4, 15) * 100_000_000),
   revSaas: String(randomInt(9, 18) * 100_000_000),

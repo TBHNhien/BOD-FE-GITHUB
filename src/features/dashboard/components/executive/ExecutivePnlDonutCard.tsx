@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import { Scale } from "lucide-react";
+import { BriefcaseBusiness, Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
@@ -14,6 +14,8 @@ export interface PnlOverviewFigures {
   taxBillion: number;
   /** LN sau thuế = Doanh thu − Chi phí − Thuế; âm khi lỗ. */
   profitAfterTaxBillion: number;
+  /** Tổng cơ hội nhập tay của kỳ (không phải lát của vòng P&L); `null` = cả kỳ chưa nhập. */
+  opportunityBillion: number | null;
   mock: boolean;
 }
 
@@ -33,7 +35,14 @@ export const ExecutivePnlDonutCard = ({
 }) => {
   const t = useTranslations("overview.executive.pnlOverview");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
-  const { revenueBillion, costBillion, taxBillion, profitAfterTaxBillion, mock } = figures;
+  const {
+    revenueBillion,
+    costBillion,
+    taxBillion,
+    profitAfterTaxBillion,
+    opportunityBillion,
+    mock,
+  } = figures;
 
   const hasData = revenueBillion > 0 || costBillion > 0;
 
@@ -93,6 +102,15 @@ export const ExecutivePnlDonutCard = ({
               value: hasData ? formatBillionVnd(item.value) : "—",
             }))}
           />
+        </div>
+        <div className="border-border mt-4 flex items-center justify-between gap-3 border-t pt-3 text-xs">
+          <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+            <BriefcaseBusiness aria-hidden className="text-success size-4 shrink-0" />
+            {t("opportunity")}
+          </span>
+          <span className="text-foreground font-semibold tabular-nums">
+            {opportunityBillion !== null ? formatBillionVnd(opportunityBillion) : "—"}
+          </span>
         </div>
       </div>
     </SectionCard>

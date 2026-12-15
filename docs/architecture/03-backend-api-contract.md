@@ -447,7 +447,7 @@ _(Nếu `status == "completed"` và không truyền `progress`, BE tự động 
 - **Response:**
   - Trả trực tiếp luồng file nhị phân `.xlsx` (**không bọc `AppResponse`**), `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
   - Header `Content-Disposition: attachment; filename="DanhMucDuAn_Mebisoft.xlsx"` (đã mở `WithExposedHeaders("Content-Disposition")` trong cấu hình CORS như `recruitment-system/api`).
-  - Các cột chuẩn trên Sheet: `STT`, `Mã dự án`, `Tên dự án`, `Lĩnh vực`, `Giám đốc dự án (PM)`, `Kiến trúc`, `Nhân sự`, `Man-Months`, `Giá trị HĐ (tỷ VNĐ)`, `Dự toán chi phí (tỷ VNĐ)`, `Chi phí thực tế (tỷ VNĐ)`, `PnL Kế hoạch (tỷ VNĐ)`, `Tiến độ (%)`, `Trạng thái`, `Ngày khởi động`, `Ngày nghiệm thu`.
+  - Các cột chuẩn trên Sheet: `STT`, `Mã dự án`, `Tên dự án`, `Lĩnh vực`, `Giám đốc dự án (PM)`, `Kiến trúc`, `Nhân sự`, `Man-Months`, `Giá trị HĐ (tỷ VNĐ)`, `Dự toán chi phí (tỷ VNĐ)`, `Chi phí thực tế (tỷ VNĐ)`, `P&L Kế hoạch (tỷ VNĐ)`, `Tiến độ (%)`, `Trạng thái`, `Ngày khởi động`, `Ngày nghiệm thu`.
 
 ---
 

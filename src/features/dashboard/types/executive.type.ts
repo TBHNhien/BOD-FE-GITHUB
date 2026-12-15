@@ -137,6 +137,8 @@ interface EnteredFinanceFigures {
   revenueTotalVnd: number | null;
   /** Chi phí tổng do BE tự tính = Chi phí doanh nghiệp (không cộng giá vốn) từng tháng — nguồn chi phí của P&L. */
   costTotalVnd: number | null;
+  /** Tổng cơ hội nhập tay (FINANCE.opportunityTotal), cộng dồn các tháng trong kỳ; `null` = cả kỳ chưa nhập. */
+  opportunityTotalVnd: number | null;
 }
 
 /** Doanh thu, giá vốn, thuế, số tổng đã nhập cho kỳ này và kỳ trước (đồng). */

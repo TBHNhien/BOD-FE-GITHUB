@@ -170,7 +170,8 @@
     "revenue": "Doanh Thu",
     "cost": "Chi Phí",
     "tax": "Thuế",
-    "profitAfterTax": "Lợi Nhuận"
+    "profitAfterTax": "Lợi Nhuận",
+    "opportunity": "Tổng Cơ Hội"
   },
   "revenueSources": {
     "saas": "MebiOS",

@@ -73,7 +73,7 @@ export const formatProjectMoney = (
   return options.signed && value > 0 ? `+${formatted}` : formatted;
 };
 
-/** Tính xem trước PnL dự báo từ 3 ô nhập tiền: `revenue - actual - remaining`. Trả `null` nếu thiếu ước tính. */
+/** Tính xem trước P&L dự báo từ 3 ô nhập tiền: `revenue - actual - remaining`. Trả `null` nếu thiếu ước tính. */
 export const computeForecastPnlPreview = (
   contractRevenue: string,
   actualCostCumulative: string,

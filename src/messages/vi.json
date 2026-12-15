@@ -104,7 +104,7 @@
     "sectionOperations": "ĐIỀU HÀNH",
     "financeAccounting": "Tài Chính - Kế Toán",
     "overview": "Tổng quan",
-    "projects": "Quản lý dự án",
+    "projects": "Quản Lý Dự Án",
     "products": "MebiOS",
     "crm": "Đối Tác & Khách Hàng",
     "ai": "AI",
@@ -115,7 +115,7 @@
     "expandSidebar": "Mở rộng thanh bên",
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
-    "industries": "Danh mục lĩnh vực",
+    "industries": "Danh Mục Lĩnh Vực",
     "saasCategories": "Danh mục thẻ MebiOS",
     "settings": "Cấu Hình Hệ Thống",
     "roles": "Phân quyền",
@@ -136,7 +136,7 @@
     "subOverview": "Tổng Quan",
     "subDetail": "Chi Tiết",
     "settingsAccess": "Người Dùng & Phân Quyền",
-    "settingsCatalog": "Danh Mục & Từ Điển",
+    "settingsCatalog": "Quản Lý Dự Án",
     "settingsCrm": "Quản Lý CRM",
     "settingsAudit": "Nhật Ký & Bảo Mật",
     "companyExpenses": "Chi Phí Doanh Nghiệp",
@@ -288,7 +288,7 @@
       "subtitle": "Doanh thu, chi phí và lợi nhuận theo kỳ lọc",
       "revenue": "Doanh thu",
       "cost": "Chi phí",
-      "pnl": "PnL",
+      "pnl": "P&L",
       "vsLastPeriod": "{value} so với cùng kỳ",
       "percentOfRevenue": "{value} doanh thu"
     },
@@ -363,7 +363,7 @@
       "documents": "Hồ sơ & Tài liệu",
       "contract": "Hợp đồng",
       "phases": "Giai đoạn",
-      "finance": "Tài chính & PnL",
+      "finance": "Tài chính & P&L",
       "progress": "Lịch sử tiến độ",
       "overview": "Tổng quan hồ sơ",
       "addenda": "Phụ lục",
@@ -372,7 +372,7 @@
     },
     "financeSummary": {
       "revenue": "Doanh thu",
-      "pnl": "Lợi nhuận (PnL)",
+      "pnl": "Lợi nhuận (P&L)",
       "margin": "Biên lợi nhuận kế hoạch: {value}",
       "marginUnknown": "Chưa xác định",
       "revenueNote": "Giá trị hợp đồng",
@@ -382,7 +382,7 @@
       "timelineValue": "{months} tháng",
       "timelineRange": "{from} → {to}",
       "pnlForecast": "Dự báo khi hoàn thành: {value}",
-      "previewPnl": "PnL kế hoạch",
+      "previewPnl": "P&L kế hoạch",
       "previewCostUsed": "Đã chi",
       "costPerManMonth": "≈ {value} triệu / man-month",
       "effortNote": "{headcount} nhân sự, {manMonths} man-month",
@@ -393,8 +393,8 @@
       "actual": "Chi phí thực tế lũy kế",
       "estimatedRemainingCost": "Chi phí ước tính còn lại",
       "estimatedRemainingCostHint": "Để trống nếu chưa có ước tính. Nhập 0 nếu không còn chi phí phát sinh.",
-      "forecast": "PnL dự báo",
-      "forecastPreview": "PnL dự báo (ước tính)",
+      "forecast": "P&L dự báo",
+      "forecastPreview": "P&L dự báo (ước tính)",
       "breakEven": "0 đ · Hòa vốn",
       "notes": "Ghi chú",
       "save": "Ghi nhận bản chụp",
@@ -405,8 +405,8 @@
       "forecastHint": "Để trống nếu chưa có dự báo. Cho phép số âm.",
       "usage": "Tỷ lệ sử dụng dự toán",
       "usageUnknown": "Chưa xác định",
-      "plannedPnl": "PnL kế hoạch",
-      "forecastPnl": "PnL dự báo",
+      "plannedPnl": "P&L kế hoạch",
+      "forecastPnl": "P&L dự báo",
       "noForecast": "Chưa có dự báo",
       "currency": "Loại tiền",
       "writeCurrencyNote": "Số tiền ghi nhận theo VND. Hệ thống tự gán loại tiền cho bản chụp mới.",
@@ -618,7 +618,7 @@
       "groupGoal": "Mục Tiêu & Công Dụng",
       "groupPeople": "Nguồn Lực",
       "financeTitle": "Tài Chính Dự Án",
-      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
+      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (P&L).",
       "planTitle": "Lịch Trình Và Cấu Hình",
       "planDescription": "Ngày khởi động, kết thúc và nghiệm thu.",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
@@ -725,7 +725,7 @@
       "headcount": "{value} nhân sự",
       "manMonths": "{value} MM",
       "duration": "{value} tháng",
-      "pnl": "PnL {value}",
+      "pnl": "P&L {value}",
       "costShort": "Chi {value}%"
     },
     "health": {
@@ -733,11 +733,11 @@
       "costUsed": "Đã chi {value}% dự toán",
       "ariaLabel": "Tiến độ {progress}%, đã chi {cost}% dự toán",
       "legend": "Phần tô là tiến độ, vạch đứng là phần dự toán đã chi. Vạch vượt xa phần tô là dấu hiệu đội chi phí.",
-      "overrunWarning": "Chi phí đang đi trước tiến độ. Nếu giữ tốc độ chi này, PnL khi hoàn thành giảm từ {planned} xuống {forecast}.",
+      "overrunWarning": "Chi phí đang đi trước tiến độ. Nếu giữ tốc độ chi này, P&L khi hoàn thành giảm từ {planned} xuống {forecast}.",
       "status": "Tiến độ theo lịch",
       "schedule": "Trạng thái dự án",
       "costUnknown": "Chưa có số liệu chi phí",
-      "pnlForecast": "PnL dự báo",
+      "pnlForecast": "P&L dự báo",
       "deadlineRemaining": "Hạn nghiệm thu: còn {days} ngày",
       "deadlineToday": "Hạn nghiệm thu: đến hạn hôm nay",
       "deadlineOverdue": "Hạn nghiệm thu: quá hạn {days} ngày",
@@ -1840,7 +1840,7 @@
         "crmPartners": "Đối tác",
         "settingsOrg": "Tổ chức & Org Chart",
         "settingsAccess": "Người dùng & phân quyền",
-        "settingsCatalog": "Danh mục & từ điển",
+        "settingsCatalog": "Quản lý dự án & danh mục",
         "dataEntry": "Nhập số liệu",
         "settingsWorkflow": "Workflow & Phê duyệt",
         "settingsAudit": "Nhật ký & bảo mật",
@@ -2077,7 +2077,7 @@
         "overview": "Tổng quan",
         "product": "Sản phẩm",
         "customer": "Khách hàng",
-        "pnl": "PnL",
+        "pnl": "P&L",
         "contracts": "Hợp đồng",
         "usage": "Sử dụng & Chất lượng",
         "roadmap": "Phiên bản & Roadmap",
@@ -2115,7 +2115,7 @@
         "products": "Sản phẩm",
         "since": "Thời gian hợp tác"
       },
-      "pnlTitle": "PnL – Hiệu Quả Sản Phẩm",
+      "pnlTitle": "P&L – Hiệu Quả Sản Phẩm",
       "pnl": {
         "revenue": "Doanh thu",
         "totalCost": "Tổng chi phí",
@@ -2361,7 +2361,7 @@
         "phaseTag": "Giai đoạn ·"
       },
       "pnl": {
-        "title": "Hiệu Quả Tài Chính Dự Án (PnL)",
+        "title": "Hiệu Quả Tài Chính Dự Án (P&L)",
         "contract": "Giá trị hợp đồng",
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
@@ -2387,7 +2387,7 @@
           "operation": "Vận hành",
           "other": "Khác"
         },
-        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí."
+        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & P&L → Cơ Cấu Chi Phí."
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",
@@ -3478,7 +3478,7 @@
     "monthShort": "Tháng {month}",
     "totalMismatch": {
       "revenue": "Tổng doanh thu T{month} là {total}, các khoản thành phần cộng lại {parts}, chênh {diff}.",
-      "financeHint": "Số tổng nhập ở Danh mục & từ điển → Chi phí doanh nghiệp. Chỉ nhắc, vẫn lưu được."
+      "financeHint": "Số tổng nhập ở Nhập Số Liệu → Chi Phí Doanh Nghiệp. Chỉ nhắc, vẫn lưu được."
     }
   },
   "digitalTransformRevenue": {
@@ -3700,8 +3700,13 @@
           "rows": [
             [
               "Tổng Quan P&L – Doanh thu (tâm biểu đồ)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu → hàng Tổng doanh thu",
+              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu",
               "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
+            ],
+            [
+              "Tổng Quan P&L – dòng Tổng Cơ Hội (dưới biểu đồ)",
+              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng cơ hội",
+              "Cộng các tháng trong kỳ đang lọc (Tháng / Quý / Năm); cả kỳ chưa nhập tháng nào thì hiện “—”. Không phải lát của vòng P&L"
             ],
             [
               "P&L – lát Chi phí",
@@ -3720,12 +3725,12 @@
             ],
             [
               "Chi Phí (biểu đồ tròn)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp",
+              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp",
               "Mã nhóm quyết định lát: Nhân sự / Hạ tầng / Vận hành / Khác"
             ],
             [
               "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
-              "Doanh thu: thẻ Tổng Doanh Thu. Chi phí: Chi phí doanh nghiệp của tháng (lưới Chi phí năm)",
+              "Doanh thu: thẻ Tổng Doanh Thu Và Cơ Hội. Chi phí: Chi phí doanh nghiệp của tháng (lưới Chi phí năm)",
               "Số phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó. Chi phí do BE tự cộng từng tháng"
             ],
             [
@@ -3778,7 +3783,7 @@
           "rows": [
             [
               "Dự Án",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → tab Hợp đồng → Giá trị chưa thuế",
+              "Cấu Hình Hệ Thống → Quản Lý Dự Án → tab Hợp đồng → Giá trị chưa thuế",
               "Là giá trị hợp đồng, không phải doanh thu ghi nhận. Hiện 4 dự án lớn nhất, còn lại gộp Khác"
             ],
             [
@@ -3788,7 +3793,7 @@
             ],
             [
               "Chuyển Đổi Số Theo Tỉnh/Thành",
-              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Cấu Hình Hệ Thống → Danh mục & từ điển → Chuyển đổi số → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
+              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
               "Bấm một lát để xem dự án của tỉnh. Không còn nhập 12 tháng."
             ],
             [
@@ -3802,7 +3807,7 @@
       {
         "key": "m2Projects",
         "title": "Phân Hệ 2 · Dự Án",
-        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án (khách hàng thường) hoặc Chuyển đổi số (khách hàng chuyển đổi số). Nhóm do khách hàng chính của dự án quyết định.",
+        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án (tab Quản Lý Dự Án cho khách hàng thường hoặc Chuyển Đổi Số cho khách hàng chuyển đổi số). Nhóm do khách hàng chính của dự án quyết định.",
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
@@ -3849,7 +3854,7 @@
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan (Tiến độ dự án)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → mở dự án → thanh tiến độ ở đầu trang → Cập nhật tiến độ",
+              "Cấu Hình Hệ Thống → Quản Lý Dự Án → mở dự án → thanh tiến độ ở đầu trang → Cập nhật tiến độ",
               "Ghi % thực tế, % kế hoạch (có thể để trống), trạng thái tiến độ, tóm tắt, vướng mắc. Mỗi lần lưu là một báo cáo mới, không đổi trạng thái dự án"
             ],
             [
@@ -3863,7 +3868,7 @@
               "Một dự án của khách thiếu giá trị HĐ / doanh thu / AR thì ô tổng hiện “Chưa có dữ liệu”. Không cộng gộp khác loại tiền"
             ],
             [
-              "Chi Tiết → Hiệu Quả Tài Chính Dự Án (PnL), Thực Thu & Thực Chi",
+              "Chi Tiết → Hiệu Quả Tài Chính Dự Án (P&L), Thực Thu & Thực Chi",
               "Quản lý dự án → tab Hợp đồng & Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
               "Doanh thu và thực thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; giai đoạn thiếu ngày chỉ có trong tổng hiện tại. Thực chi chưa có nguồn nhập nên để trống"
             ],
@@ -3889,7 +3894,7 @@
           "rows": [
             [
               "Danh mục Sản phẩm MebiOS & Gói MebiOS theo sản phẩm (1–N)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm → mở Chi tiết sản phẩm → mục Gói MebiOS của sản phẩm",
+              "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → mở Chi tiết sản phẩm → mục Gói MebiOS của sản phẩm",
               "Tạo nhanh các gói phổ biến (Free, Basic, Plus, Pro, Enterprise) kèm giá niêm yết và chu kỳ thanh toán (Tháng / Quý / Năm). Không còn màn Danh mục thẻ MebiOS riêng"
             ],
             [
@@ -3915,7 +3920,7 @@
         "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước",
         "items": [
           "Cùng bố cục Phân hệ 2 · Dự Án, chỉ lấy các dự án có khách hàng chính là khách hàng chuyển đổi số; khác Dự Án ở chỗ không có Lĩnh vực (thay bằng Tỉnh/Thành).",
-          "Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chuyển đổi số: tạo dự án, hợp đồng, giai đoạn, tài chính như Quản lý dự án. Khách hàng chuyển đổi số (có tỉnh) tạo ở Đối Tác & Khách Hàng → Customer; một tỉnh có nhiều khách hàng.",
+          "Nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số: tạo dự án, hợp đồng, giai đoạn, tài chính như Quản Lý Dự Án. Khách hàng chuyển đổi số (có tỉnh) tạo ở Đối Tác & Khách Hàng → Customer; một tỉnh có nhiều khách hàng.",
           "Ô Cơ cấu doanh thu theo tỉnh lấy trực tiếp từ tổng doanh thu ghi nhận của các dự án Chuyển đổi số gom theo từng tỉnh (lọc đồng bộ theo năm / kỳ và đơn vị tiền tệ).",
           "Tổng quan lọc được theo Tỉnh/Thành và Sales. Bấm một dự án để mở Chi Tiết 360°."
         ]
@@ -3998,11 +4003,15 @@
           "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
           "rows": [
             [
-              "Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (1 hàng × 12 tháng)",
+              "Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu (12 tháng)",
               "1 → Điều Hành → Doanh Thu Và Chi Phí (cột Doanh thu) và Tổng Quan P&L (Doanh thu tâm biểu đồ)"
             ],
             [
-              "Danh mục & từ điển → Chi phí doanh nghiệp (lưới Chi phí năm theo nhóm)",
+              "Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng cơ hội (12 tháng)",
+              "1 → Điều Hành → Tổng Quan P&L (dòng Tổng Cơ Hội dưới biểu đồ)"
+            ],
+            [
+              "Nhập Số Liệu → Chi Phí Doanh Nghiệp (lưới Chi phí năm theo nhóm)",
               "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và P&L (lát Chi phí; LN sau thuế = Doanh thu − Chi phí − Thuế)"
             ],
             ["Nhập số liệu → Tài chính → Thuế TNDN thực nộp", "1 → Điều Hành → P&L (lát Thuế)"],
@@ -4029,7 +4038,7 @@
               "1 → Nhân Sự → Nhân Sự (Chi phí nhân sự bình quân)"
             ],
             [
-              "Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm → Gói MebiOS của sản phẩm",
+              "Quản Lý Dự Án → MebiOS → Chi tiết sản phẩm → Gói MebiOS của sản phẩm",
               "Dropdown chọn Gói MebiOS khi tạo thuê bao (Nhập số liệu → MebiOS, Customer → tab Sản phẩm MebiOS, Opty → Chốt thắng MebiOS) và Phân hệ 3 → Chi tiết sản phẩm"
             ],
             [
@@ -4094,10 +4103,11 @@
       {
         "key": "revenueCostTotalsExample",
         "title": "Ví Dụ: Tổng Doanh Thu và Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
-        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí / Giá vốn (COGS) không nhập tổng: BE tự cộng toàn bộ các nhóm trong lưới Chi phí năm theo từng tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
+        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội (nằm trên lưới chi phí theo nhóm). Chi phí / Giá vốn (COGS) không nhập tổng: BE tự cộng toàn bộ các nhóm trong lưới Chi phí năm theo từng tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
         "steps": [
-          "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu và lưới chi phí).",
+          "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu Và Cơ Hội và lưới chi phí).",
           "Gõ số TỔNG doanh thu toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu, không cộng dồn, rồi bấm “Lưu tổng” ngay trong thẻ.",
+          "Gõ tổng giá trị cơ hội kinh doanh của tháng vào hàng Tổng cơ hội (không bắt buộc, để trống nếu chưa có), lưu cùng nút “Lưu tổng”.",
           "Nhập chi phí từng nhóm (Nhân sự, Hạ tầng, Vận hành, Khác) ở lưới Chi phí năm bên dưới rồi bấm Lưu đầu trang."
         ],
         "table": {
@@ -4116,8 +4126,9 @@
         },
         "notes": [
           "Tổng Quan P&L lọc Tháng 10/2026: tâm 5 tỷ Doanh thu; một vòng gồm Chi phí 2 tỷ (40%), Thuế 0,6 tỷ (12%) và LN sau thuế 2,4 tỷ (48%).",
-          "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
-          "Lưu tab Tài chính không làm mất Tổng doanh thu; lưu thẻ Tổng Doanh Thu không làm mất số ở tab Tài chính."
+          "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu Và Cơ Hội và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
+          "Lưu tab Tài chính không làm mất Tổng doanh thu và Tổng cơ hội; lưu thẻ Tổng Doanh Thu Và Cơ Hội không làm mất số ở tab Tài chính.",
+          "Tổng cơ hội T10 = 12.000.000.000, T11 = 8.000.000.000: lọc Quý 4/2026 thì dòng Tổng Cơ Hội dưới P&L hiện 20,0 tỷ (cộng các tháng đã nhập). Xoá trắng ô rồi lưu là xoá số của tháng đó."
         ]
       },
       {
@@ -4147,9 +4158,9 @@
       {
         "key": "projectFinance",
         "title": "Ví Dụ: Ghi Tài Chính Dự Án (Màn Dự Án)",
-        "intro": "Hiện ở Phân hệ 2 → Dự Án (Tổng Quan Tài Chính Danh Mục, thẻ từng dự án, trang Chi Tiết). Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
+        "intro": "Hiện ở Phân hệ 2 → Dự Án (Tổng Quan Tài Chính Danh Mục, thẻ từng dự án, trang Chi Tiết). Nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án.",
         "steps": [
-          "Vào Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án, chọn dự án, mở tab Hợp đồng & Giai đoạn.",
+          "Vào Cấu Hình Hệ Thống → Quản Lý Dự Án, chọn dự án, mở tab Hợp đồng & Giai đoạn.",
           "Nếu dự án chưa có giai đoạn, thêm một giai đoạn tên “Tài chính chung” rồi lưu.",
           "Trên thẻ giai đoạn, bấm “Ghi tài chính”.",
           "Chọn Ngày báo cáo là ngày cuối tháng muốn ghi (ví dụ 31/10/2026). Không chọn được ngày tương lai.",
@@ -4188,15 +4199,15 @@
             ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
             [
               "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
-              "Doanh thu: vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu rồi bấm “Lưu tổng”. Chi phí: nhập ở lưới Chi phí năm."
+              "Doanh thu: vào Nhập Số Liệu → Chi Phí Doanh Nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu Và Cơ Hội rồi bấm “Lưu tổng”. Chi phí: nhập ở lưới Chi phí năm."
             ],
             [
               "Doanh thu ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
-              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp; LN gộp = Doanh thu − COGS."
+              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu Và Cơ Hội; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp; LN gộp = Doanh thu − COGS."
             ],
             [
               "Không chọn được Gói MebiOS khi thêm thuê bao",
-              "Cần chọn Sản phẩm trước, vì mỗi sản phẩm có danh sách gói riêng (1–N). Nếu sản phẩm chưa có gói, vào Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm để tạo gói trước."
+              "Cần chọn Sản phẩm trước, vì mỗi sản phẩm có danh sách gói riêng (1–N). Nếu sản phẩm chưa có gói, vào Quản Lý Dự Án → MebiOS → Chi tiết sản phẩm để tạo gói trước."
             ],
             [
               "Dự án cũ báo lỗi khi lưu vì có nhiều lĩnh vực",
@@ -4204,7 +4215,7 @@
             ],
             [
               "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",
-              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu hoặc tab Tài chính."
+              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu Và Cơ Hội hoặc tab Tài chính."
             ]
           ]
         }
@@ -4212,17 +4223,18 @@
     ]
   },
   "revenueCostTotals": {
-    "title": "Tổng Doanh Thu Năm {year}",
+    "title": "Tổng Doanh Thu Và Cơ Hội Năm {year}",
     "itemColumn": "Khoản mục",
     "monthHeader": "Tháng {month}",
     "total": "Tổng năm",
     "rows": {
-      "revenueTotal": "Tổng doanh thu"
+      "revenueTotal": "Tổng doanh thu",
+      "opportunityTotal": "Tổng cơ hội"
     },
     "save": "Lưu tổng ({count} tháng)",
     "saveIdle": "Lưu tổng",
     "discard": "Huỷ thay đổi",
-    "saved": "Đã lưu tổng doanh thu năm {year}.",
+    "saved": "Đã lưu tổng doanh thu và tổng cơ hội năm {year}.",
     "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Khác ở Nhập số liệu → Tài chính."
   },
   "accountingDocuments": {

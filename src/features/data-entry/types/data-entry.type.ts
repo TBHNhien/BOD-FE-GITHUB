@@ -66,9 +66,13 @@ export interface FinanceMonthData {
   notes: string | null;
 }
 
-/** Tổng doanh thu toàn công ty nhập tay theo tháng (FINANCE.revenueTotal) — không cộng từ thành phần. */
+/**
+ * Số tổng nhập tay theo tháng ở lưới tổng (tab Chi phí doanh nghiệp) — không cộng từ thành phần.
+ * `revenue` = FINANCE.revenueTotal; `opportunity` = FINANCE.opportunityTotal (Tổng cơ hội, Flow).
+ */
 export interface FinanceTotals {
   revenue: number | null;
+  opportunity: number | null;
 }
 
 /**
@@ -79,6 +83,8 @@ export interface RevenueCostMonth {
   /** 1–12 */
   month: number;
   revenueTotal: number | null;
+  /** Tổng cơ hội nhập tay (FINANCE.opportunityTotal); `null` = tháng chưa nhập. */
+  opportunityTotal: number | null;
   costTotal: number | null;
   revenueProject: number | null;
   costProject: number | null;
@@ -94,7 +100,7 @@ export interface RevenueCostYear {
 /** Lưu lưới tổng: chỉ các tháng đã sửa. */
 export interface RevenueCostTotalsPayload {
   year: number;
-  months: { month: number; revenueTotal: number | null }[];
+  months: { month: number; revenueTotal: number | null; opportunityTotal: number | null }[];
 }
 
 export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta {

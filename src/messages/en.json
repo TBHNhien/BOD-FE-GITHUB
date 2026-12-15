@@ -104,7 +104,7 @@
     "sectionOperations": "OPERATIONS",
     "financeAccounting": "Finance - Accounting",
     "overview": "Overview",
-    "projects": "Project management",
+    "projects": "Project Management",
     "products": "MebiOS",
     "crm": "Partners & Customers",
     "ai": "AI",
@@ -136,7 +136,7 @@
     "subOverview": "Overview",
     "subDetail": "Details",
     "settingsAccess": "Users & Permissions",
-    "settingsCatalog": "Catalogs & Dictionaries",
+    "settingsCatalog": "Project Management",
     "settingsCrm": "CRM Management",
     "settingsAudit": "Audit & Security",
     "companyExpenses": "Company Expenses",
@@ -288,7 +288,7 @@
       "subtitle": "Revenue, cost, and net profit for the selected period",
       "revenue": "Revenue",
       "cost": "Cost",
-      "pnl": "PnL",
+      "pnl": "P&L",
       "vsLastPeriod": "{value} vs prior period",
       "percentOfRevenue": "{value} of revenue"
     },
@@ -363,7 +363,7 @@
       "documents": "Files & Documents",
       "contract": "Contract",
       "phases": "Phases",
-      "finance": "Finance & PnL",
+      "finance": "Finance & P&L",
       "progress": "Progress History",
       "overview": "Dossier Overview",
       "addenda": "Addenda",
@@ -372,7 +372,7 @@
     },
     "financeSummary": {
       "revenue": "Revenue",
-      "pnl": "Profit (PnL)",
+      "pnl": "Profit (P&L)",
       "margin": "Planned margin: {value}",
       "marginUnknown": "Undetermined",
       "revenueNote": "Contract value",
@@ -382,7 +382,7 @@
       "timelineValue": "{months} months",
       "timelineRange": "{from} → {to}",
       "pnlForecast": "Forecast at completion: {value}",
-      "previewPnl": "Planned PnL",
+      "previewPnl": "Planned P&L",
       "previewCostUsed": "Spent",
       "costPerManMonth": "≈ {value} million / man-month",
       "effortNote": "{headcount} people, {manMonths} man-months",
@@ -393,8 +393,8 @@
       "actual": "Actual cumulative cost",
       "estimatedRemainingCost": "Estimated remaining cost",
       "estimatedRemainingCostHint": "Leave blank if not yet estimated. Enter 0 if no further cost is expected.",
-      "forecast": "Forecast PnL",
-      "forecastPreview": "Forecast PnL (preview)",
+      "forecast": "Forecast P&L",
+      "forecastPreview": "Forecast P&L (preview)",
       "breakEven": "0 ₫ · Break-even",
       "notes": "Notes",
       "save": "Record snapshot",
@@ -405,8 +405,8 @@
       "forecastHint": "Leave blank if there is no forecast. Negative values allowed.",
       "usage": "Budget usage",
       "usageUnknown": "Undetermined",
-      "plannedPnl": "Planned PnL",
-      "forecastPnl": "Forecast PnL",
+      "plannedPnl": "Planned P&L",
+      "forecastPnl": "Forecast P&L",
       "noForecast": "No forecast yet",
       "currency": "Currency",
       "writeCurrencyNote": "Amounts are recorded in VND. The system sets currency on each new snapshot.",
@@ -618,7 +618,7 @@
       "groupGoal": "Objective & Use Case",
       "groupPeople": "Resources",
       "financeTitle": "Project Finance",
-      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
+      "financeDescription": "Revenue, cost, delivery timeline and profit (P&L).",
       "planTitle": "Schedule And Settings",
       "planDescription": "Start, planned end and acceptance dates.",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
@@ -725,7 +725,7 @@
       "headcount": "{value} people",
       "manMonths": "{value} MM",
       "duration": "{value} months",
-      "pnl": "PnL {value}",
+      "pnl": "P&L {value}",
       "costShort": "Spent {value}%"
     },
     "health": {
@@ -733,11 +733,11 @@
       "costUsed": "{value}% of budget spent",
       "ariaLabel": "Progress {progress}%, {cost}% of budget spent",
       "legend": "The fill is progress; the vertical mark is budget spent. A mark far ahead of the fill signals a cost overrun.",
-      "overrunWarning": "Spending is ahead of progress. At this burn rate, PnL at completion falls from {planned} to {forecast}.",
+      "overrunWarning": "Spending is ahead of progress. At this burn rate, P&L at completion falls from {planned} to {forecast}.",
       "status": "Schedule status",
       "schedule": "Project status",
       "costUnknown": "No cost figures yet",
-      "pnlForecast": "Forecast PnL",
+      "pnlForecast": "Forecast P&L",
       "deadlineRemaining": "Acceptance due in {days} days",
       "deadlineToday": "Acceptance due today",
       "deadlineOverdue": "Acceptance overdue by {days} days",
@@ -1840,7 +1840,7 @@
         "crmPartners": "Partners",
         "settingsOrg": "Organization & Org Chart",
         "settingsAccess": "Users & permissions",
-        "settingsCatalog": "Catalogs & dictionaries",
+        "settingsCatalog": "Project management & catalogs",
         "dataEntry": "Data entry",
         "settingsWorkflow": "Workflow & approvals",
         "settingsAudit": "Logs & security",
@@ -2077,7 +2077,7 @@
         "overview": "Overview",
         "product": "Product",
         "customer": "Customers",
-        "pnl": "PnL",
+        "pnl": "P&L",
         "contracts": "Contracts",
         "usage": "Usage & Quality",
         "roadmap": "Version & Roadmap",
@@ -2115,7 +2115,7 @@
         "products": "Products",
         "since": "Customer since"
       },
-      "pnlTitle": "PnL – Product Performance",
+      "pnlTitle": "P&L – Product Performance",
       "pnl": {
         "revenue": "Revenue",
         "totalCost": "Total cost",
@@ -2387,7 +2387,7 @@
           "operation": "Operations",
           "other": "Other"
         },
-        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → Finance & PnL tab → Cost structure."
+        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → Finance & P&L tab → Cost structure."
       },
       "acceptance": {
         "title": "Acceptance & Payment",
@@ -3478,7 +3478,7 @@
     "monthShort": "{month, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}",
     "totalMismatch": {
       "revenue": "Total revenue for month {month} is {total}, the parts add up to {parts}, a gap of {diff}.",
-      "financeHint": "Totals are entered in Catalogs → Company expenses. A reminder only; you can still save."
+      "financeHint": "Totals are entered in Data Entry → Company Expenses. A reminder only; you can still save."
     }
   },
   "digitalTransformRevenue": {
@@ -3700,8 +3700,13 @@
           "rows": [
             [
               "P&L Overview – Revenue (chart center)",
-              "System Settings → Catalogs → Company expenses → Total Revenue card → Total revenue row",
+              "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row",
               "Enter the company-wide total directly; it is NOT summed from the Finance tab"
+            ],
+            [
+              "P&L Overview – Total Opportunities line (below the chart)",
+              "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total opportunities row",
+              "Sums the months of the selected period (Month / Quarter / Year); shows “—” when no month in the period is entered. Not a slice of the P&L ring"
             ],
             [
               "P&L Overview – Cost slice",
@@ -3720,12 +3725,12 @@
             ],
             [
               "Cost (donut chart)",
-              "System Settings → Catalogs → Company expenses",
+              "System Settings → Data Entry → Company Expenses",
               "Category code decides the slice: Personnel / Infrastructure / Operations / Other"
             ],
             [
               "Revenue And Cost (Accounting group)",
-              "Revenue: Total Revenue card. Cost: Company expenses of the month (year grid)",
+              "Revenue: Total Revenue And Opportunities card. Cost: Company expenses of the month (year grid)",
               "Monthly figures, not cumulative. Year filter shows 12 months, Month filter shows that month. Cost is added up per month by the backend"
             ],
             [
@@ -3778,7 +3783,7 @@
           "rows": [
             [
               "Projects",
-              "System Settings → Catalogs → Project management → Contract tab → Value before tax",
+              "System Settings → Project Management → Contract tab → Value before tax",
               "Contract value, not recognized revenue. Top 4 projects, the rest grouped as Other"
             ],
             [
@@ -3788,7 +3793,7 @@
             ],
             [
               "Digital Transformation By Province",
-              "Partners & Customers → turn on Digital transformation and pick a province, then System Settings → Catalogs → Digital transformation → create a project for that customer → Contract and Phases",
+              "Partners & Customers → turn on Digital transformation and pick a province, then System Settings → Project Management → Digital Transformation → create a project for that customer → Contract and Phases",
               "Open a slice to see that province's projects. The 12-month grid is gone."
             ],
             [
@@ -3802,7 +3807,7 @@
       {
         "key": "m2Projects",
         "title": "Module 2 · Projects",
-        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Catalogs → Project management (regular customers) or Digital transformation (digital transformation customers). The primary customer decides the group.",
+        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Project Management (Project Management tab for regular customers, or Digital Transformation tab for digital transformation customers). The primary customer decides the group.",
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
@@ -3854,7 +3859,7 @@
               "If one of the customer's projects lacks contract value / revenue / AR, the total shows “No data yet”. Currencies are never mixed"
             ],
             [
-              "Detail → Project Financial Performance (PnL), Cash In & Cash Out",
+              "Detail → Project Financial Performance (P&L), Cash In & Cash Out",
               "Project management → Contract & Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (cost structure); Remaining to collect = contract value − received",
               "Monthly revenue and cash-in use the month of the acceptance / receipt date; phases without a date count only in the current total. Cash-out has no input source yet, so it stays empty"
             ],
@@ -3870,7 +3875,7 @@
             ],
             [
               "Detail → Profile Overview (Project progress)",
-              "System Settings → Catalogs → Project management → open a project → progress bar at the top → Update progress",
+              "System Settings → Project Management → open a project → progress bar at the top → Update progress",
               "Records actual %, planned % (may be left empty), schedule status, summary and blockers. Each save is a new report and does not change the project status"
             ]
           ]
@@ -3885,7 +3890,7 @@
           "rows": [
             [
               "MebiOS Products & Product-owned Packages (1–N)",
-              "System Settings → Catalogs → Products → open Product Detail → Product MebiOS Packages section",
+              "System Settings → Project Management → MebiOS → open Product Detail → Product MebiOS Packages section",
               "Quick-create common tiers (Free, Basic, Plus, Pro, Enterprise) with list price and billing cycle (Monthly / Quarterly / Yearly). The standalone MebiOS tag catalog tab has been removed"
             ],
             [
@@ -3911,7 +3916,7 @@
         "title": "Module 4 · Government Digital Transformation",
         "items": [
           "Same layout as Module 2 · Projects, but only projects whose primary customer is a digital transformation customer; it differs from Projects only by having no Industry (replaced by Province).",
-          "Enter data in System Settings → Catalogs → Digital transformation: create projects, contracts, phases and finance as in Project management. Digital transformation customers (with a province) are created in Partners & Customers → Customer; a province can have many customers.",
+          "Enter data in System Settings → Project Management → Digital Transformation: create projects, contracts, phases and finance as in Project Management. Digital transformation customers (with a province) are created in Partners & Customers → Customer; a province can have many customers.",
           "The Revenue Breakdown By Province chart reads recognized revenue grouped by province directly from Digital Transformation projects (synced with the active period and currency filters).",
           "The overview filters by Province and Sales. Click a project to open the 360° Detail."
         ]
@@ -3994,11 +3999,15 @@
           "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
           "rows": [
             [
-              "Catalogs → Company expenses → Total Revenue card (1 row × 12 months)",
+              "Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row (12 months)",
               "1 → Executive → Revenue And Cost (Revenue column) and P&L Overview (center Revenue)"
             ],
             [
-              "Catalogs → Company expenses (year grid by cost group)",
+              "Data Entry → Company Expenses → Total Revenue And Opportunities card → Total opportunities row (12 months)",
+              "1 → Executive → P&L Overview (Total Opportunities line below the chart)"
+            ],
+            [
+              "Data Entry → Company Expenses (year grid by cost group)",
               "1 → Executive → Cost (donut chart), Revenue And Cost (Cost column), and P&L Overview (Cost slice; Net profit = Revenue − Cost − Tax)"
             ],
             [
@@ -4028,7 +4037,7 @@
               "1 → HR → Workforce (Average personnel cost)"
             ],
             [
-              "Catalogs → Products → Product Detail → Product MebiOS Packages",
+              "Project Management → MebiOS → Product Detail → Product MebiOS Packages",
               "MebiOS Package dropdown when creating subscriptions (Data entry → MebiOS, Customer → MebiOS Products tab, Opty → Close-Won MebiOS) and Module 3 → Product Detail"
             ],
             [
@@ -4093,10 +4102,11 @@
       {
         "key": "revenueCostTotalsExample",
         "title": "Example: Total Revenue and Cost (Revenue And Cost Chart, P&L Overview)",
-        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost / COGS has no total to type: the backend totals all groups in the Company expenses year grid per month. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
+        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue And Opportunities card (above the category grid). Cost / COGS has no total to type: the backend totals all groups in the Company expenses year grid per month. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
         "steps": [
-          "Pick the year in the page Year box (shared by the Total Revenue card and the expense grid).",
+          "Pick the year in the page Year box (shared by the Total Revenue And Opportunities card and the expense grid).",
           "Type the company-wide TOTAL revenue (all lines of business) for each month in the Total revenue row, not cumulative, then click “Save totals” inside the card.",
+          "Type the month's total business opportunity value in the Total opportunities row (optional, leave blank if unknown); it is saved by the same “Save totals” button.",
           "Enter category costs (Personnel, Infrastructure, Operations, Other) in the Company expenses year grid below and click Save at the top."
         ],
         "table": {
@@ -4115,8 +4125,9 @@
         },
         "notes": [
           "P&L Overview for 10/2026: center 5B Revenue; a single ring with Cost 2B (40%), Tax 0.6B (12%) and Net profit 2.4B (48%).",
-          "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
-          "Saving the Finance tab keeps Total revenue; saving the Total Revenue card keeps the Finance tab figures."
+          "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue And Opportunities card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
+          "Saving the Finance tab keeps Total revenue and Total opportunities; saving the Total Revenue And Opportunities card keeps the Finance tab figures.",
+          "Total opportunities 10/2026 = 12,000,000,000 and 11/2026 = 8,000,000,000: filtering Q4/2026 shows 20.0B on the Total Opportunities line below P&L (sum of entered months). Clearing a cell and saving removes that month's figure."
         ]
       },
       {
@@ -4146,9 +4157,9 @@
       {
         "key": "projectFinance",
         "title": "Example: Recording Project Finance (Projects Screen)",
-        "intro": "Shown in Module 2 → Projects (Portfolio Financials, project cards, Detail page). Entered in System Settings → Catalogs → Project management.",
+        "intro": "Shown in Module 2 → Projects (Portfolio Financials, project cards, Detail page). Entered in System Settings → Project Management.",
         "steps": [
-          "Open System Settings → Catalogs → Project management, pick a project, go to the Contract & Phases tab.",
+          "Open System Settings → Project Management, pick a project, go to the Contract & Phases tab.",
           "If the project has no phase, add one named “General finance” and save.",
           "On the phase card, click “Record finance”.",
           "Pick the Report date as the last day of the month (e.g. 31/10/2026). Future dates are not allowed.",
@@ -4187,15 +4198,15 @@
             ["Report date cannot be in the future", "Pick today or a past date."],
             [
               "Revenue And Cost chart is empty or missing months",
-              "Revenue: go to Catalogs → Company expenses, pick the year, fill the Total Revenue card and click “Save totals”. Cost: enter it in the Company expenses year grid."
+              "Revenue: go to Data Entry → Company Expenses, pick the year, fill the Total Revenue And Opportunities card and click “Save totals”. Cost: enter it in the Company expenses year grid."
             ],
             [
               "P&L Overview revenue differs from the Finance tab or Project management",
-              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; COGS totals all Company expenses; Gross profit = Revenue − COGS."
+              "By design: P&L revenue uses the manual Total revenue in the Total Revenue And Opportunities card; COGS totals all Company expenses; Gross profit = Revenue − COGS."
             ],
             [
               "Cannot pick a MebiOS package when adding a subscription",
-              "Select a Product first, because each product owns its own packages (1–N). If the product has no packages yet, open Catalogs → Products → Product Detail to create them."
+              "Select a Product first, because each product owns its own packages (1–N). If the product has no packages yet, open Project Management → MebiOS → Product Detail to create them."
             ],
             [
               "Legacy project fails validation for having multiple industries",
@@ -4203,7 +4214,7 @@
             ],
             [
               "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",
-              "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue card or the Finance tab."
+              "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue And Opportunities card or the Finance tab."
             ]
           ]
         }
@@ -4211,17 +4222,18 @@
     ]
   },
   "revenueCostTotals": {
-    "title": "Total Revenue {year}",
+    "title": "Total Revenue And Opportunities {year}",
     "itemColumn": "Item",
     "monthHeader": "Month {month}",
     "total": "Year total",
     "rows": {
-      "revenueTotal": "Total revenue"
+      "revenueTotal": "Total revenue",
+      "opportunityTotal": "Total opportunities"
     },
     "save": "Save totals ({count} months)",
     "saveIdle": "Save totals",
     "discard": "Discard changes",
-    "saved": "Saved total revenue for {year}.",
+    "saved": "Saved total revenue and total opportunities for {year}.",
     "mismatchHint": "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other in Data entry → Finance."
   },
   "accountingDocuments": {

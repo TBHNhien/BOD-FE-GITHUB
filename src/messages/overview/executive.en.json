@@ -170,7 +170,8 @@
     "revenue": "Revenue",
     "cost": "Cost",
     "tax": "Tax",
-    "profitAfterTax": "Profit"
+    "profitAfterTax": "Profit",
+    "opportunity": "Total Opportunities"
   },
   "revenueSources": {
     "saas": "MebiOS",

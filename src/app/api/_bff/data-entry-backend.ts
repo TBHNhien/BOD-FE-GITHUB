@@ -163,7 +163,10 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         },
         taxAmount: pick(finance, "taxAmount"),
         notes: finance.notes ?? null,
-        totals: { revenue: pick(finance, "revenueTotal") },
+        totals: {
+          revenue: pick(finance, "revenueTotal"),
+          opportunity: pick(finance, "opportunityTotal"),
+        },
         costTotal: pick(finance, "costTotal"),
         ...auditOf([finance]),
       };
@@ -384,6 +387,7 @@ export const financeSections = (
     values: {
       // Chỉ gửi khi có số: BE chưa có mã này sẽ từ chối cả khoá null; PUT thay cả section nên bỏ khoá = để trống.
       ...(data.totals.revenue !== null && { revenueTotal: data.totals.revenue }),
+      ...(data.totals.opportunity !== null && { opportunityTotal: data.totals.opportunity }),
       ...(data.revenue.training !== null && { revenueTraining: data.revenue.training }),
       revenueProject: data.revenue.project,
       revenueSaas: data.revenue.saas,

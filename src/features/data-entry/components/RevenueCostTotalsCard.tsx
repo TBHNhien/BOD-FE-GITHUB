@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { dashboardKeys } from "@/features/dashboard";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { ENV } from "@/shared/config/env";
 import { AppButton, ErrorState, NumericInput, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -14,10 +15,13 @@ import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { TotalsGridSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryKeys, dataEntryQueries } from "../queries/data-entry.queries";
 import { saveRevenueCostTotals } from "../services/data-entry.service";
-import { buildRevenueTotalsAutofill } from "../utils/data-entry.autofill";
+import {
+  buildOpportunityTotalsAutofill,
+  buildRevenueTotalsAutofill,
+} from "../utils/data-entry.autofill";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-const ROWS = ["revenueTotal"] as const;
+const ROWS = ["revenueTotal", "opportunityTotal"] as const;
 type RowKey = (typeof ROWS)[number];
 type CellKey = `${RowKey}-${number}`;
 
@@ -26,15 +30,17 @@ const STICKY = "sticky left-0 z-20 w-44 min-w-44 bg-card shadow-[4px_0_8px_-4px_
 const STICKY_HEAD =
   "sticky left-0 z-30 w-44 min-w-44 bg-muted shadow-[4px_0_8px_-4px_rgba(0,0,0,0.18)]";
 const ROW_COLOR: Record<RowKey, string> = {
-  revenueTotal: "var(--chart-1)",
+  revenueTotal: CHART_PALETTE[0],
+  opportunityTotal: CHART_PALETTE[4],
 };
 
 const toText = (value: number | null) => (value === null ? "" : String(value));
 const toNumber = (text: string) => (text.trim() === "" ? null : Number(text));
 
 /**
- * Lưới "Tổng doanh thu" toàn công ty, 12 tháng (số phát sinh trong tháng, nhập tay).
- * Nằm trong tab Chi phí doanh nghiệp; nguồn doanh thu của 1.1 Doanh Thu Và Chi Phí và Tổng Quan P&L.
+ * Lưới số tổng toàn công ty, 12 tháng (số phát sinh trong tháng, nhập tay): Tổng doanh thu và Tổng cơ hội.
+ * Nằm trong tab Chi phí doanh nghiệp; nguồn doanh thu của 1.1 Doanh Thu Và Chi Phí và Tổng Quan P&L,
+ * Tổng cơ hội hiện ở dòng riêng dưới Tổng Quan P&L.
  * Chi phí tổng không nhập ở đây: = giá vốn (tab Tài chính) + lưới Chi phí năm ngay bên dưới.
  */
 export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
@@ -66,6 +72,7 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
     const months = dirtyMonths.map((month) => ({
       month,
       revenueTotal: toNumber(valueOf("revenueTotal", month)),
+      opportunityTotal: toNumber(valueOf("opportunityTotal", month)),
     }));
     setSaving(true);
     try {
@@ -83,11 +90,12 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
 
   // Điền mẫu cả 12 tháng vào ô (chưa lưu) — chỉ hiện ở môi trường local.
   const onAutofill = () => {
+    const opportunities = buildOpportunityTotalsAutofill();
     setPatches(
       Object.fromEntries(
-        buildRevenueTotalsAutofill().map((revenue, i) => [
-          `revenueTotal-${i + 1}`,
-          String(revenue),
+        buildRevenueTotalsAutofill().flatMap((revenue, i) => [
+          [`revenueTotal-${i + 1}`, String(revenue)],
+          [`opportunityTotal-${i + 1}`, String(opportunities[i])],
         ]),
       ),
     );

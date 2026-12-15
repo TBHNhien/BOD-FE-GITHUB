@@ -1,13 +1,23 @@
-import { DonutRingSkeleton, LegendSkeleton, SectionCardSkeleton } from "@/shared/components";
+import {
+  DonutRingSkeleton,
+  LegendSkeleton,
+  SectionCardSkeleton,
+  Skeleton,
+} from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 
-/** Khớp `StructureDonutCard` / `ExecutivePnlDonutCard`: vòng + chú giải 6:6 từ `sm`, xếp dọc dưới `sm`. */
+/**
+ * Khớp `StructureDonutCard` / `ExecutivePnlDonutCard`: vòng + chú giải 6:6 từ `sm`, xếp dọc dưới `sm`.
+ * `footerRow`: dòng Tổng cơ hội dưới vòng của `ExecutivePnlDonutCard`.
+ */
 export const StructureDonutCardSkeleton = ({
   rows = 4,
   splitDivider = false,
+  footerRow = false,
 }: {
   rows?: number;
   splitDivider?: boolean;
+  footerRow?: boolean;
 }) => (
   <SectionCardSkeleton>
     <div className="@container">
@@ -25,6 +35,12 @@ export const StructureDonutCardSkeleton = ({
           <LegendSkeleton rows={rows} />
         </div>
       </div>
+      {footerRow && (
+        <div className="border-border mt-4 flex items-center justify-between gap-3 border-t pt-3">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="h-3 w-16" />
+        </div>
+      )}
     </div>
   </SectionCardSkeleton>
 );

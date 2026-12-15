@@ -30,6 +30,7 @@ export const toRevenueCostYear = (state: DataEntryState, year: number): RevenueC
     return {
       month: i + 1,
       revenueTotal: f?.totals.revenue ?? null,
+      opportunityTotal: f?.totals.opportunity ?? null,
       costTotal: f?.costTotal ?? null,
       revenueProject: f?.revenue.project ?? null,
       costProject: f?.costOfGoods.project ?? null,

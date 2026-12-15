@@ -69,11 +69,13 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     icon: "settings",
     screens: [
       { key: "settingsOrg", modules: ["OrgUnit"] },
-      { key: "settingsCatalog", modules: ["Industry", "CompanyExpenseCategory", "CompanyExpense"] },
+      { key: "settingsCatalog", modules: ["Industry"] },
       {
         key: "dataEntry",
         modules: [
           "MonthlyMetric",
+          "CompanyExpenseCategory",
+          "CompanyExpense",
           "PlannedExpense",
           "PaymentMilestone",
           "SaasSubscription",

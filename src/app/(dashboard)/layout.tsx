@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
+import { AiAssistantFab } from "@/app/_components/AiAssistantFab";
 import { AppSidebar } from "@/app/_components/AppSidebar";
 import { AppTopbar } from "@/app/_components/AppTopbar";
 import { AuthSyncWatcher } from "@/app/_components/AuthSyncWatcher";
@@ -29,6 +30,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <AppSidebar />
         <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 p-4">{children}</main>
       </div>
+      <AiAssistantFab />
     </div>
   );
 }

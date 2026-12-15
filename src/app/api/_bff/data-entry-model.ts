@@ -69,7 +69,7 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   costOfGoods: { project: null, saas: null, service: null, other: null },
   taxAmount: null,
   notes: null,
-  totals: { revenue: null },
+  totals: { revenue: null, opportunity: null },
   costTotal: null,
   createdAt: null,
   updatedAt: null,

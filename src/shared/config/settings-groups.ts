@@ -58,7 +58,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     key: "catalog",
     labelKey: "settingsCatalog",
     tabs: [
-      { href: PATHS.INDUSTRIES.ROOT, labelKey: "industries", policy: "Industry.ReadAll" },
       { href: PATHS.PROJECTS.ROOT, labelKey: "projects", policy: "Project.ReadAll" },
       {
         href: PATHS.DX_PROJECTS.ROOT,
@@ -66,11 +65,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "Project.ReadAll",
       },
       { href: PATHS.PRODUCTS.ROOT, labelKey: "products", policy: "Product.ReadAll" },
-      {
-        href: PATHS.COMPANY_EXPENSES.ROOT,
-        labelKey: "companyExpenses",
-        policy: "CompanyExpense.ReadAll",
-      },
+      { href: PATHS.INDUSTRIES.ROOT, labelKey: "industries", policy: "Industry.ReadAll" },
     ],
   },
   {
@@ -98,6 +93,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     // Menu chỉ gate được một quyền; BE vẫn chặn theo quyền riêng của từng tab.
     tabs: [
       { href: PATHS.DATA_ENTRY.ROOT, labelKey: "dataEntry", policy: "CompanyExpense.ReadAll" },
+      {
+        href: PATHS.COMPANY_EXPENSES.ROOT,
+        labelKey: "companyExpenses",
+        policy: "CompanyExpense.ReadAll",
+      },
       {
         href: PATHS.ACCOUNTING_DOCUMENTS.ROOT,
         labelKey: "accountingDocuments",

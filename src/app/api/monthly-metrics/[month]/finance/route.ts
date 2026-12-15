@@ -90,7 +90,10 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   if (access.kind === "error") return access.response;
 
   // Số tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp): tab này giữ nguyên số đang lưu, không nhận từ client.
-  const totals = access.state.financeByMonth[month]?.totals ?? { revenue: null };
+  const totals = access.state.financeByMonth[month]?.totals ?? {
+    revenue: null,
+    opportunity: null,
+  };
 
   const failure = await saveSections(
     request,

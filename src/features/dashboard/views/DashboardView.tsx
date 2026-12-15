@@ -179,6 +179,10 @@ export const DashboardView = () => {
       costBillion: cogsBillion,
       profitAfterTaxBillion: eat,
       taxBillion: Math.max(0, tax),
+      opportunityBillion:
+        extra.enteredFinance.opportunityTotalVnd !== null
+          ? extra.enteredFinance.opportunityTotalVnd / BILLION
+          : null,
       mock: false,
     };
 

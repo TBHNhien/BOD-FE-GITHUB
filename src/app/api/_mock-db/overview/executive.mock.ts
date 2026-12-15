@@ -23,6 +23,7 @@ export const EXECUTIVE_EXTRA_MOCK = {
     taxAmountVnd: null,
     revenueTotalVnd: null,
     costTotalVnd: null,
+    opportunityTotalVnd: null,
     previous: {
       revenueProjectAdjVnd: null,
       revenueSaasVnd: null,
@@ -33,6 +34,7 @@ export const EXECUTIVE_EXTRA_MOCK = {
       taxAmountVnd: null,
       revenueTotalVnd: null,
       costTotalVnd: null,
+      opportunityTotalVnd: null,
     },
   },
   saasSummary: {
