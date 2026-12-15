@@ -105,7 +105,7 @@
     "financeAccounting": "Tài Chính - Kế Toán",
     "overview": "Tổng quan",
     "projects": "Quản lý dự án",
-    "products": "SaaS",
+    "products": "MebiOS",
     "crm": "Đối Tác & Khách Hàng",
     "ai": "AI",
     "systemStable": "Hệ thống ổn định",
@@ -116,7 +116,7 @@
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
     "industries": "Danh mục lĩnh vực",
-    "saasCategories": "Danh mục thẻ SaaS",
+    "saasCategories": "Danh mục thẻ MebiOS",
     "settings": "Cấu Hình Hệ Thống",
     "roles": "Phân quyền",
     "users": "Tài khoản",
@@ -128,7 +128,7 @@
     "overviewHr": "Nhân Sự",
     "overviewGeneral": "Kinh Doanh",
     "overviewRisk": "Rủi ro & quyết định",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "projectBase": "Dự Án",
     "govDigitalTransform": "Chuyển Đổi Số Nhà Nước",
     "documents": "BOD Sales",
@@ -232,7 +232,7 @@
   },
   "auth": {
     "title": "Đăng Nhập Mebisoft OS",
-    "subtitle": "Hệ điều hành quản trị doanh nghiệp, sản phẩm SaaS và điều phối AI Agent",
+    "subtitle": "Hệ điều hành quản trị doanh nghiệp, sản phẩm MebiOS và điều phối AI Agent",
     "loginHeading": "Đăng nhập",
     "changePasswordHeading": "Đổi mật khẩu",
     "email": "Email công việc",
@@ -347,7 +347,7 @@
   },
   "projects": {
     "title": "Quản Lý Dự Án",
-    "subtitle": "Chuẩn hoá tài sản dự án trọng điểm làm tiền đề nhân rộng sản phẩm SaaS",
+    "subtitle": "Chuẩn hoá tài sản dự án trọng điểm làm tiền đề nhân rộng sản phẩm MebiOS",
     "createTitle": "Khởi Tạo Dự Án Mới",
     "createButton": "Tạo dự án",
     "createdSuccess": "Khởi tạo dự án thành công!",
@@ -523,7 +523,7 @@
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
       "step2": "Hoàn thành phiên bản MVP & Tích hợp MebiOS Agent",
-      "step3": "Nghiệm thu tổng thể & Đóng gói thành tài sản sản phẩm SaaS",
+      "step3": "Nghiệm thu tổng thể & Đóng gói thành tài sản sản phẩm MebiOS",
       "timelineLabel": "Mốc thời gian: {date}",
       "done": "Hoàn tất",
       "inProgress": "Đang triển khai"
@@ -604,7 +604,7 @@
     "architecture": {
       "modular_monolith": "Modular Monolith",
       "microservices": "Microservices",
-      "multi_tenant_saas": "SaaS đa tenant",
+      "multi_tenant_saas": "MebiOS đa tenant",
       "event_driven": "Event-driven / IoT",
       "data_platform": "Nền tảng dữ liệu",
       "ai_agent_platform": "Nền tảng AI Agent"
@@ -769,7 +769,7 @@
       "MANUAL": "Nhập tay"
     },
     "links": {
-      "subscriptions": "Thuê Bao SaaS",
+      "subscriptions": "Thuê Bao MebiOS",
       "legacyProducts": "Sản Phẩm Liên Kết Cũ",
       "unknownSubscription": "Chưa xác định thuê bao",
       "noSubscriptions": "Chưa gắn thuê bao",
@@ -779,7 +779,7 @@
       "noEndDate": "Chưa có ngày kết thúc",
       "period": "{start} → {end}",
       "saveSubscriptions": "Lưu thuê bao",
-      "savedSubscriptions": "Đã lưu thuê bao SaaS của dự án.",
+      "savedSubscriptions": "Đã lưu thuê bao MebiOS của dự án.",
       "subscriptionsUnsavedHint": "Đánh dấu các thuê bao cần gắn. Thay đổi chỉ được lưu khi bấm Lưu thuê bao. Mỗi thuê bao chỉ gắn được vào một dự án.",
       "subscriptionStatus": {
         "ACTIVE": "Đang hoạt động",
@@ -1099,7 +1099,7 @@
     }
   },
   "products": {
-    "title": "Danh Mục Sản Phẩm SaaS",
+    "title": "Danh Mục Sản Phẩm MebiOS",
     "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
     "createTitle": "Khởi Tạo Sản Phẩm Mới",
     "createButton": "Tạo sản phẩm",
@@ -1642,16 +1642,16 @@
     }
   },
   "saasCategories": {
-    "subtitle": "Gói dịch vụ SaaS gắn theo từng sản phẩm (Free, Basic, Pro, Plus, Enterprise...). Mã do hệ thống tạo và không đổi.",
+    "subtitle": "Gói dịch vụ MebiOS gắn theo từng sản phẩm (Free, Basic, Pro, Plus, Enterprise...). Mã do hệ thống tạo và không đổi.",
     "createButton": "Thêm gói",
-    "createTitle": "Thêm Gói SaaS",
+    "createTitle": "Thêm Gói MebiOS",
     "createDescription": "Gói đang bật sẽ xuất hiện khi chọn sản phẩm lúc nhập thuê bao.",
     "createForProductDescription": "Gắn gói mới trực tiếp cho sản phẩm {product}.",
-    "editTitle": "Chỉnh Sửa Gói SaaS",
+    "editTitle": "Chỉnh Sửa Gói MebiOS",
     "searchPlaceholder": "Tìm theo mã hoặc tên gói...",
-    "createdSuccess": "Đã thêm gói SaaS.",
-    "updatedSuccess": "Đã cập nhật gói SaaS.",
-    "deletedSuccess": "Đã xoá gói SaaS.",
+    "createdSuccess": "Đã thêm gói MebiOS.",
+    "updatedSuccess": "Đã cập nhật gói MebiOS.",
+    "deletedSuccess": "Đã xoá gói MebiOS.",
     "activatedSuccess": "Đã kích hoạt lại gói.",
     "deactivatedSuccess": "Đã ngừng sử dụng gói.",
     "deleteTitle": "Xoá gói “{name}”?",
@@ -1659,12 +1659,12 @@
     "sortLabel": "Thứ tự {order}",
     "freePlanLabel": "Miễn phí",
     "quickPresets": "Gợi ý tên gói nhanh",
-    "productSectionTitle": "Gói Dịch Vụ SaaS ({count})",
+    "productSectionTitle": "Gói Dịch Vụ MebiOS ({count})",
     "productEmptyTitle": "Chưa có gói dịch vụ nào",
-    "productEmptyDescription": "Thêm các gói (VD: Free, Basic, Pro, Plus, Enterprise) để chọn nhanh khi tạo thuê bao SaaS cho sản phẩm này.",
+    "productEmptyDescription": "Thêm các gói (VD: Free, Basic, Pro, Plus, Enterprise) để chọn nhanh khi tạo thuê bao MebiOS cho sản phẩm này.",
     "fields": {
       "code": "Mã gói",
-      "product": "Sản phẩm SaaS",
+      "product": "Sản phẩm MebiOS",
       "name": "Tên gói",
       "description": "Mô tả",
       "price": "Giá niêm yết",
@@ -1673,7 +1673,7 @@
       "isActive": "Đang sử dụng"
     },
     "placeholders": {
-      "product": "Chọn sản phẩm SaaS...",
+      "product": "Chọn sản phẩm MebiOS...",
       "name": "VD: Free, Basic, Pro, Enterprise...",
       "description": "Mô tả quyền lợi, giới hạn người dùng hoặc tính năng của gói.",
       "sortOrder": "0"
@@ -1798,7 +1798,7 @@
         "MonthlyMetric": "Số liệu nhập theo tháng",
         "PlannedExpense": "Dự chi",
         "PaymentMilestone": "Lịch thu tiền",
-        "SaasSubscription": "Thuê bao SaaS",
+        "SaasSubscription": "Thuê bao MebiOS",
         "OrgUnit": "Sơ đồ tổ chức",
         "Role": "Phân quyền",
         "User": "Tài khoản",
@@ -1829,7 +1829,7 @@
         "hr": "Nhân sự – dữ liệu HRM",
         "general": "Kinh doanh – doanh thu chuyển đổi số",
         "projects": "Dự án (Tổng quan · Chi tiết)",
-        "products": "Sản phẩm SaaS (Tổng quan · Chi tiết)",
+        "products": "Sản phẩm MebiOS (Tổng quan · Chi tiết)",
         "aiAgents": "AI Agent",
         "documents": "BOD Sales – Tổng quan",
         "documentsAi": "BOD Sales – Tương tác AI",
@@ -1944,8 +1944,8 @@
     }
   },
   "saas": {
-    "title": "SaaS Portfolio – Danh Mục Sản Phẩm",
-    "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục SaaS & MebiOS.",
+    "title": "MebiOS Portfolio – Danh Mục Sản Phẩm",
+    "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục MebiOS.",
     "periodLabel": "Kỳ báo cáo",
     "periodYear": "Năm {year}",
     "compareLabel": "So với",
@@ -1964,11 +1964,11 @@
     "sections": {
       "overview": "Tổng Quan",
       "pnl": "Hiệu Quả Tài Chính (P&L)",
-      "growthAndCustomers": "Cơ Cấu & Tăng Trưởng SaaS",
-      "productList": "Danh Sách Sản Phẩm SaaS"
+      "growthAndCustomers": "Cơ Cấu & Tăng Trưởng MebiOS",
+      "productList": "Danh Sách Sản Phẩm MebiOS"
     },
     "pnl": {
-      "summaryTitle": "Tổng Quan Tài Chính SaaS",
+      "summaryTitle": "Tổng Quan Tài Chính MebiOS",
       "chartTitle": "Doanh Thu – Chi Phí – Lợi Nhuận",
       "revenue": "Doanh Thu",
       "mrr": "MRR (Hàng Tháng)",
@@ -1976,8 +1976,8 @@
       "cost": "Chi Phí",
       "grossProfit": "Lợi Nhuận Gộp",
       "profit": "Lợi Nhuận",
-      "noData": "Chưa có số liệu doanh thu SaaS trong kỳ này.",
-      "noCostSource": "Chi phí & lợi nhuận theo mảng SaaS chưa có nguồn nhập ở BE; biểu đồ đang hiển thị doanh thu thực tế."
+      "noData": "Chưa có số liệu doanh thu MebiOS trong kỳ này.",
+      "noCostSource": "Chi phí & lợi nhuận theo mảng MebiOS chưa có nguồn nhập ở BE; biểu đồ đang hiển thị doanh thu thực tế."
     },
     "searchPlaceholder": "Tìm sản phẩm...",
     "status": {
@@ -1987,28 +1987,28 @@
       "developing": "Phát Triển"
     },
     "kpi": {
-      "label": "Chỉ số SaaS Portfolio",
-      "products": "Tổng số sản phẩm SaaS",
+      "label": "Chỉ số MebiOS Portfolio",
+      "products": "Tổng số sản phẩm MebiOS",
       "customers": "Tổng khách hàng đang sử dụng",
-      "revenue": "Doanh thu SaaS (lũy kế)",
+      "revenue": "Doanh thu MebiOS (lũy kế)",
       "mrr": "MRR (Hàng tháng)",
       "arr": "ARR (Hàng năm)",
-      "growth": "Tăng trưởng Doanh thu SaaS (so với cùng kỳ)",
+      "growth": "Tăng trưởng Doanh thu MebiOS (so với cùng kỳ)",
       "millionValue": "{value} triệu",
       "billionValue": "{value} tỷ"
     },
     "chart": {
-      "revenueTitle": "Tăng Trưởng Doanh Thu SaaS Theo Tháng",
-      "revenueSubtitle": "Cột: Doanh thu SaaS (tỷ đồng)",
-      "revenueSeries": "Doanh Thu SaaS",
+      "revenueTitle": "Tăng Trưởng Doanh Thu MebiOS Theo Tháng",
+      "revenueSubtitle": "Cột: Doanh thu MebiOS (tỷ đồng)",
+      "revenueSeries": "Doanh Thu MebiOS",
       "growthSeries": "Tăng Trưởng (%)",
-      "productMixTitle": "Cơ Cấu Doanh Thu SaaS",
+      "productMixTitle": "Cơ Cấu Doanh Thu MebiOS",
       "revenueLabel": "Doanh Thu",
       "customerMixTitle": "Cơ Cấu Khách Hàng",
       "customerLabel": "Khách Hàng"
     },
     "customerStatus": {
-      "title": "Tình Trạng Khách Hàng SaaS",
+      "title": "Tình Trạng Khách Hàng MebiOS",
       "centerLabel": "Đang Dùng",
       "chartCaption": "Số lượng khách hàng theo trạng thái",
       "totalUsing": "Tổng khách hàng đang sử dụng: {count}",
@@ -2045,15 +2045,15 @@
       "version": "Phiên bản hiện tại"
     },
     "list": {
-      "label": "Danh sách sản phẩm SaaS"
+      "label": "Danh sách sản phẩm MebiOS"
     },
     "empty": {
-      "title": "Chưa Có Sản Phẩm SaaS",
+      "title": "Chưa Có Sản Phẩm MebiOS",
       "description": "Không có sản phẩm nào khớp bộ lọc hiện tại."
     },
     "detail": {
-      "pageTitle": "SaaS Detail – Chi Tiết Sản Phẩm",
-      "backToPortfolio": "Danh mục SaaS",
+      "pageTitle": "MebiOS Detail – Chi Tiết Sản Phẩm",
+      "backToPortfolio": "Danh mục MebiOS",
       "productPicker": "Sản phẩm",
       "prev": "Sản phẩm trước",
       "next": "Sản phẩm sau",
@@ -2068,7 +2068,7 @@
       "kpiFinancialLabel": "Chỉ số tài chính sản phẩm",
       "kpiCustomerLabel": "Chỉ số khách hàng sản phẩm",
       "marginDelta": "+{value} điểm %",
-      "notFoundTitle": "Không Tìm Thấy Sản Phẩm SaaS",
+      "notFoundTitle": "Không Tìm Thấy Sản Phẩm MebiOS",
       "notFoundDescription": "Sản phẩm không tồn tại trong danh mục hiện tại.",
       "viewCustomer360": "Xem hồ sơ khách hàng",
       "openDoc": "Mở tài liệu",
@@ -2616,7 +2616,7 @@
       },
       "leadNeed": {
         "PROJECT": "Dự án",
-        "SAAS": "SaaS",
+        "SAAS": "MebiOS",
         "DIGITAL_TRANSFORMATION": "Chuyển đổi số",
         "OTHER": "Khác"
       },
@@ -2659,7 +2659,7 @@
         "pipelineValue": "Giá trị cơ hội dự kiến",
         "weightedPipeline": "Có trọng số: {value}",
         "wonValue": "Giá trị đã chốt thắng",
-        "wonCount": "{won} thắng · {lost} thua · {projects} dự án · {saas} SaaS"
+        "wonCount": "{won} thắng · {lost} thua · {projects} dự án · {saas} MebiOS"
       },
       "funnel": {
         "title": "Phễu Chuyển Đổi (Total)",
@@ -2848,21 +2848,21 @@
       "closeWonPartnerActivated": "Đã kích hoạt khách hàng \"{name}\" (ACTIVE).",
       "closeWonProjectCreated": "Đã chốt thắng và tạo dự án \"{name}\" (Chưa triển khai).",
       "closeWonProjectLinked": "Đã chốt thắng và gắn vào dự án có sẵn.",
-      "closeWonSaasCreated": "Đã chốt thắng và tạo thuê bao SaaS \"{name}\".",
+      "closeWonSaasCreated": "Đã chốt thắng và tạo thuê bao MebiOS \"{name}\".",
       "projectCreateNew": "Tạo dự án mới (PLANNED)",
-      "saasSection": "Thuê Bao SaaS Liên Kết",
+      "saasSection": "Thuê Bao MebiOS Liên Kết",
       "saasStatus": {
         "NEW": "Mới",
         "ACTIVE": "Đang hoạt động"
       },
       "placeholders": {
         "province": "Chọn tỉnh / thành",
-        "saasProduct": "Chọn sản phẩm SaaS",
+        "saasProduct": "Chọn sản phẩm MebiOS",
         "saasCategory": "Chọn gói dịch vụ (tuỳ chọn)",
         "billingCycle": "Theo gói / tự tính"
       },
       "validation": {
-        "saasProductRequired": "Vui lòng chọn sản phẩm SaaS khi chốt thắng cơ hội SaaS.",
+        "saasProductRequired": "Vui lòng chọn sản phẩm MebiOS khi chốt thắng cơ hội MebiOS.",
         "provinceRequired": "Vui lòng chọn tỉnh / thành để bật cờ Chuyển đổi số."
       },
       "hints": {
@@ -2894,9 +2894,9 @@
         "projectStartDate": "Ngày bắt đầu dự án",
         "managerUserId": "Quản lý dự án (PM)",
         "provinceId": "Tỉnh / Thành (CĐS)",
-        "saasProduct": "Sản phẩm SaaS",
-        "saasCategory": "Gói dịch vụ SaaS",
-        "saasSubscription": "Thuê bao SaaS",
+        "saasProduct": "Sản phẩm MebiOS",
+        "saasCategory": "Gói dịch vụ MebiOS",
+        "saasSubscription": "Thuê bao MebiOS",
         "billingCycle": "Chu kỳ thanh toán",
         "mrr": "MRR",
         "saasStartDate": "Ngày bắt đầu thuê bao",
@@ -2915,7 +2915,7 @@
     },
     "customers": {
       "title": "Danh Mục Khách Hàng",
-      "subtitle": "Theo dõi doanh thu, dự án triển khai, sản phẩm SaaS và cơ hội bán chéo của khách hàng.",
+      "subtitle": "Theo dõi doanh thu, dự án triển khai, sản phẩm MebiOS và cơ hội bán chéo của khách hàng.",
       "detailTitle": "Hồ Sơ Khách Hàng 360",
       "searchPlaceholder": "Tìm theo tên khách hàng, mã, mã số thuế, liên hệ...",
       "filterTitle": "Lọc Danh Mục Khách Hàng",
@@ -2957,33 +2957,33 @@
       "tabs": {
         "profile": "Hồ sơ",
         "projects": "Dự án ({count})",
-        "saas": "Sản phẩm SaaS ({count})",
+        "saas": "Sản phẩm MebiOS ({count})",
         "opportunities": "Cơ hội & Cross-sell ({count})",
         "leads": "Leads ({count})"
       },
       "profileSection": "Thông Tin Hồ Sơ Khách Hàng",
       "projectsSection": "Dự Án Triển Khai",
-      "saasSection": "Sản Phẩm SaaS Đang Sử Dụng",
+      "saasSection": "Sản Phẩm MebiOS Đang Sử Dụng",
       "opportunitiesSection": "Cơ Hội Kinh Doanh & Bán Chéo",
       "leadsSection": "Lịch Sử Khách Hàng Tiềm Năng",
       "emptyProjects": "Khách hàng này chưa có dự án liên kết.",
-      "emptySaas": "Khách hàng này chưa sử dụng sản phẩm SaaS nào.",
+      "emptySaas": "Khách hàng này chưa sử dụng sản phẩm MebiOS nào.",
       "emptyOpportunities": "Chưa có cơ hội kinh doanh nào cho khách hàng này.",
       "emptyLeads": "Chưa có bản ghi Lead nào gắn với khách hàng này.",
       "crossSellButton": "Tạo Cross-sell / Upsell",
       "crossSellTitle": "Tạo Cơ Hội Bán Chéo / Nâng Cấp",
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
       "saasAttach": {
-        "button": "Gắn gói SaaS",
-        "createTitle": "Gắn Gói SaaS Cho Khách Hàng",
-        "editTitle": "Cập Nhật Gói SaaS",
+        "button": "Gắn gói MebiOS",
+        "createTitle": "Gắn Gói MebiOS Cho Khách Hàng",
+        "editTitle": "Cập Nhật Gói MebiOS",
         "submit": "Xác nhận gắn gói",
-        "createSuccess": "Đã gắn gói SaaS cho khách hàng.",
-        "updateSuccess": "Đã cập nhật thuê bao SaaS.",
-        "deleteTitle": "Xoá gói SaaS “{product}”?",
-        "deleteDescription": "Thuê bao SaaS này sẽ bị xoá mềm khỏi danh sách của khách hàng và báo cáo MRR.",
-        "deleteSuccess": "Đã xoá thuê bao SaaS.",
-        "noAccess": "Tài khoản chưa có quyền xem danh sách thuê bao SaaS.",
+        "createSuccess": "Đã gắn gói MebiOS cho khách hàng.",
+        "updateSuccess": "Đã cập nhật thuê bao MebiOS.",
+        "deleteTitle": "Xoá gói MebiOS “{product}”?",
+        "deleteDescription": "Thuê bao MebiOS này sẽ bị xoá mềm khỏi danh sách của khách hàng và báo cáo MRR.",
+        "deleteSuccess": "Đã xoá thuê bao MebiOS.",
+        "noAccess": "Tài khoản chưa có quyền xem danh sách thuê bao MebiOS.",
         "monthUnit": "tháng"
       },
       "fields": {
@@ -2999,7 +2999,7 @@
         "onboardedDate": "Ngày trở thành khách hàng",
         "totalRevenue": "Tổng doanh thu",
         "projects": "Dự án",
-        "saas": "SaaS",
+        "saas": "MebiOS",
         "openOpportunities": "Cơ hội mở"
       },
       "codeRequired": "Vui lòng nhập mã khách hàng.",
@@ -3217,7 +3217,7 @@
       "plannedExpenses": "Dự chi",
       "paymentMilestones": "Thu tiền",
       "hr": "Nhân sự",
-      "saas": "SaaS"
+      "saas": "MebiOS"
     },
     "finance": {
       "revenueCard": "Doanh Thu Theo Nguồn",
@@ -3225,15 +3225,21 @@
       "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
       "fields": {
         "revProject": "Doanh thu dự án",
-        "revSaas": "SaaS",
+        "revSaas": "MebiOS",
         "revService": "Dịch vụ",
-        "revOther": "Nguồn khác",
+        "revTraining": "Doanh thu đào tạo",
+        "revOther": "Doanh thu khác",
         "cogsProject": "Giá vốn dự án",
-        "cogsSaas": "Giá vốn SaaS",
+        "cogsSaas": "Giá vốn MebiOS",
         "cogsService": "Giá vốn dịch vụ",
         "cogsOther": "Giá vốn khác",
-        "taxAmount": "Thuế TNDN thực nộp"
+        "taxAmount": "Thuế TNDN thực nộp",
+        "notes": "Ghi chú nguồn thu khác"
       },
+      "placeholders": {
+        "notes": "Bắt buộc khi có Doanh thu khác — VD: thanh lý tài sản, phí tư vấn ngắn hạn..."
+      },
+      "extraRevenueCard": "Doanh Thu Đào Tạo & Khác",
       "kpi": {
         "companyRevenueTotal": "Tổng doanh thu (toàn công ty)",
         "totalRevenue": "Cộng doanh thu theo nguồn",
@@ -3402,9 +3408,9 @@
       }
     },
     "saas": {
-      "subscriptionsCard": "Danh Sách Thuê Bao SaaS",
+      "subscriptionsCard": "Danh Sách Thuê Bao MebiOS",
       "costsCard": "Chi Phí Vận Hành Sản Phẩm Theo Tháng",
-      "costsSavedSuccess": "Đã lưu chi phí sản phẩm SaaS tháng {month}.",
+      "costsSavedSuccess": "Đã lưu chi phí sản phẩm MebiOS tháng {month}.",
       "allStatuses": "Mọi trạng thái",
       "tiers": {
         "STARTER": "Starter",
@@ -3420,7 +3426,7 @@
         "product": "Sản phẩm",
         "customerName": "Khách hàng",
         "planTier": "Gói dịch vụ",
-        "category": "Gói SaaS",
+        "category": "Gói MebiOS",
         "listPrice": "Giá niêm yết lúc ký",
         "mrr": "MRR / tháng",
         "startDate": "Ngày bắt đầu",
@@ -3456,11 +3462,11 @@
         "totalMonthlyCost": "Tổng chi phí tháng"
       },
       "deleteTitle": "Xoá thuê bao “{customer}”?",
-      "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách SaaS. Thao tác không thể hoàn tác.",
-      "createdSuccess": "Đã thêm thuê bao SaaS.",
-      "updatedSuccess": "Đã cập nhật thuê bao SaaS.",
-      "deletedSuccess": "Đã xoá thuê bao SaaS.",
-      "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
+      "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách MebiOS. Thao tác không thể hoàn tác.",
+      "createdSuccess": "Đã thêm thuê bao MebiOS.",
+      "updatedSuccess": "Đã cập nhật thuê bao MebiOS.",
+      "deletedSuccess": "Đã xoá thuê bao MebiOS.",
+      "emptyTitle": "Chưa Có Thuê Bao MebiOS Nào",
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại.",
       "uncategorized": "Chưa phân loại",
       "pickProductFirst": "Chọn sản phẩm trước...",
@@ -3679,8 +3685,8 @@
         "key": "principles",
         "title": "Nguyên Tắc Chung",
         "items": [
-          "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, SaaS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
-          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm & Gói SaaS, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
+          "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, MebiOS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
+          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm & Gói MebiOS, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
           "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
           "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
           "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
@@ -3708,9 +3714,9 @@
               "Bỏ trống Thuế thì tự tính 20% trên (Doanh thu − Chi phí); LN sau thuế = Doanh thu − Chi phí − Thuế. Di chuột vào từng lát để xem giá trị chi tiết; chi tiết từng nhóm chi phí xem ở biểu đồ Chi Phí bên cạnh"
             ],
             [
-              "Doanh Thu (biểu đồ tròn 3 mảng)",
-              "BE tự tổng hợp từ dữ liệu thật của 3 phân hệ trên thanh bên: Dự án (Phân hệ 2) · SaaS (Phân hệ 3) · Chuyển đổi số (Phân hệ 4)",
-              "Không còn nhập tay Doanh thu theo nguồn; BE tính sẵn doanh thu và tỷ trọng % khớp trực tiếp với từng phân hệ"
+              "Doanh Thu (biểu đồ tròn 5 mảng)",
+              "Dự án (Phân hệ 2) · MebiOS (Phân hệ 3) · Chuyển đổi số (Phân hệ 4): BE tự tổng hợp từ dữ liệu thật của từng phân hệ. Đào Tạo · Khác: Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng → tab Tài chính → thẻ Doanh Thu Đào Tạo & Khác → ô Doanh thu đào tạo / Doanh thu khác",
+              "BE cộng số các tháng trong kỳ đang lọc và tính sẵn tỷ trọng %. Có Doanh thu khác thì bắt buộc điền Ghi chú nguồn thu khác. VD: tháng 12/2026 nhập Doanh thu đào tạo 500.000.000, Doanh thu khác 200.000.000 (ghi chú “Thanh lý thiết bị”) → lát Đào Tạo 0,5 tỷ, lát Khác 0,2 tỷ"
             ],
             [
               "Chi Phí (biểu đồ tròn)",
@@ -3776,8 +3782,8 @@
               "Là giá trị hợp đồng, không phải doanh thu ghi nhận. Hiện 4 dự án lớn nhất, còn lại gộp Khác"
             ],
             [
-              "SaaS",
-              "Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS, hoặc Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm SaaS",
+              "MebiOS",
+              "Cấu Hình Hệ Thống → Nhập số liệu → MebiOS → Danh Sách Thuê Bao MebiOS, hoặc Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm MebiOS",
               "Chỉ tính thuê bao đang hoạt động, quy ra ARR = MRR × 12"
             ],
             [
@@ -3787,7 +3793,7 @@
             ],
             [
               "Phân Bổ Khách Hàng Theo Mảng (3 đường theo tháng)",
-              "Tự tổng hợp theo 3 mảng: Dự án (khách hàng không thuộc chuyển đổi số), SaaS (thuê bao đang hoạt động), Chuyển đổi số (khách hàng chuyển đổi số)",
+              "Tự tổng hợp theo 3 mảng: Dự án (khách hàng không thuộc chuyển đổi số), MebiOS (thuê bao đang hoạt động), Chuyển đổi số (khách hàng chuyển đổi số)",
               "Thể hiện 3 đường riêng biệt thay đổi theo từng tháng trong năm"
             ]
           ]
@@ -3838,8 +3844,8 @@
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
-              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Thuê Bao SaaS, tab Hợp đồng & Giai đoạn (Giá trị HĐ)",
-              "Ưu tiên thuê bao SaaS đã gắn (tên sản phẩm + gói); chưa có thì dùng sản phẩm liên kết cũ; cả hai đều trống thì hiện các giai đoạn"
+              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Thuê Bao MebiOS, tab Hợp đồng & Giai đoạn (Giá trị HĐ)",
+              "Ưu tiên thuê bao MebiOS đã gắn (tên sản phẩm + gói); chưa có thì dùng sản phẩm liên kết cũ; cả hai đều trống thì hiện các giai đoạn"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan (Tiến độ dự án)",
@@ -3876,29 +3882,29 @@
       },
       {
         "key": "m3Saas",
-        "title": "Phân Hệ 3 · SaaS",
-        "intro": "Mỗi sản phẩm SaaS sở hữu danh sách gói riêng (quan hệ 1–N, ví dụ CRM gồm Free / Basic / Pro; DAT gồm Plus / Enterprise). Doanh thu, MRR/ARR và tình trạng khách hàng ở Phân hệ 3 lấy trực tiếp từ các thuê bao SaaS.",
+        "title": "Phân Hệ 3 · MebiOS",
+        "intro": "Mỗi sản phẩm MebiOS sở hữu danh sách gói riêng (quan hệ 1–N, ví dụ CRM gồm Free / Basic / Pro; DAT gồm Plus / Enterprise). Doanh thu, MRR/ARR và tình trạng khách hàng ở Phân hệ 3 lấy trực tiếp từ các thuê bao MebiOS.",
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
-              "Danh mục Sản phẩm SaaS & Gói SaaS theo sản phẩm (1–N)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm → mở Chi tiết sản phẩm → mục Gói SaaS của sản phẩm",
-              "Tạo nhanh các gói phổ biến (Free, Basic, Plus, Pro, Enterprise) kèm giá niêm yết và chu kỳ thanh toán (Tháng / Quý / Năm). Không còn màn Danh mục thẻ SaaS riêng"
+              "Danh mục Sản phẩm MebiOS & Gói MebiOS theo sản phẩm (1–N)",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm → mở Chi tiết sản phẩm → mục Gói MebiOS của sản phẩm",
+              "Tạo nhanh các gói phổ biến (Free, Basic, Plus, Pro, Enterprise) kèm giá niêm yết và chu kỳ thanh toán (Tháng / Quý / Năm). Không còn màn Danh mục thẻ MebiOS riêng"
             ],
             [
-              "Thuê bao SaaS (Doanh thu, MRR / ARR, Tăng trưởng theo tháng)",
-              "Nhập ở Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Thêm thuê bao, hoặc gắn trực tiếp tại Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm SaaS",
-              "Nhập theo trình tự: Khách hàng → Sản phẩm (bắt buộc) → Gói SaaS. Dropdown Gói tự lọc đúng gói thuộc sản phẩm đã chọn và tự gợi ý MRR/tháng"
+              "Thuê bao MebiOS (Doanh thu, MRR / ARR, Tăng trưởng theo tháng)",
+              "Nhập ở Cấu Hình Hệ Thống → Nhập số liệu → MebiOS → Thêm thuê bao, hoặc gắn trực tiếp tại Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm MebiOS",
+              "Nhập theo trình tự: Khách hàng → Sản phẩm (bắt buộc) → Gói MebiOS. Dropdown Gói tự lọc đúng gói thuộc sản phẩm đã chọn và tự gợi ý MRR/tháng"
             ],
             [
               "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng (Mới / Cũ / Cần gia hạn / Ngừng dùng)",
-              "Tự tổng hợp từ API SaaS Portfolio theo các thuê bao SaaS đã nhập",
+              "Tự tổng hợp từ API MebiOS Portfolio theo các thuê bao MebiOS đã nhập",
               "Cần gia hạn tính các thuê bao sắp đến hạn; Ngừng dùng lấy từ thuê bao trạng thái Đã huỷ / Ngừng hoạt động"
             ],
             [
-              "Trang Chi Tiết Sản Phẩm SaaS",
-              "Tổng hợp từ thông tin Sản phẩm, danh sách Gói SaaS và các thuê bao gắn sản phẩm đó",
+              "Trang Chi Tiết Sản Phẩm MebiOS",
+              "Tổng hợp từ thông tin Sản phẩm, danh sách Gói MebiOS và các thuê bao gắn sản phẩm đó",
               "Xem doanh thu theo tháng, MRR/ARR, khách hàng đang dùng và phân bổ theo gói của riêng sản phẩm"
             ]
           ]
@@ -3945,7 +3951,7 @@
             [
               "Cơ hội kinh doanh (Opty), Phễu Chuyển Đổi Theo Tháng, Chốt Thắng theo mảng",
               "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → Tạo cơ hội; hoặc Lead → Chuyển sang Cơ hội. Kéo đổi giai đoạn và Chốt thắng chỉ ở Quản Lý CRM; Đối Tác & Khách Hàng → Opty chỉ xem thẻ và chi tiết. Sau khi đổi giai đoạn thành công, tổng Pipeline được tải lại từ BE. Từ Customer → chi tiết khách hàng → tab Lead/Opty, bấm bản ghi để mở chi tiết quản lý theo quyền.",
-              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / SaaS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao SaaS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động. Khối Phễu Chuyển Đổi Theo Tháng đếm số Lead, Opty và Opty chốt thắng phát sinh trong từng tháng (T1–T12) của năm hiện tại; chú giải bên phải là tổng theo bộ lọc đang chọn"
+              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / MebiOS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao MebiOS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động. Khối Phễu Chuyển Đổi Theo Tháng đếm số Lead, Opty và Opty chốt thắng phát sinh trong từng tháng (T1–T12) của năm hiện tại; chú giải bên phải là tổng theo bộ lọc đang chọn"
             ],
             [
               "Khách hàng hiện hữu, Danh Mục Khách Hàng & Bộ lọc Tỉnh/Thành",
@@ -3953,9 +3959,9 @@
               "Hỗ trợ lọc theo Trạng thái (Đang hoạt động / Bản nháp / Ngưng hoạt động), Tỉnh/Thành, Lĩnh vực và Người phụ trách"
             ],
             [
-              "Gắn & Quản lý Gói SaaS trên Chi Tiết Khách Hàng",
-              "Customer → mở chi tiết khách hàng → tab Sản phẩm SaaS → bấm “+ Gắn gói SaaS” (chọn Sản phẩm → Gói SaaS → MRR & thời hạn)",
-              "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm SaaS ở Danh Mục Khách Hàng, Nhập số liệu → SaaS và Phân hệ 3 tự đồng bộ"
+              "Gắn & Quản lý Gói MebiOS trên Chi Tiết Khách Hàng",
+              "Customer → mở chi tiết khách hàng → tab Sản phẩm MebiOS → bấm “+ Gắn gói MebiOS” (chọn Sản phẩm → Gói MebiOS → MRR & thời hạn)",
+              "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm MebiOS ở Danh Mục Khách Hàng, Nhập số liệu → MebiOS và Phân hệ 3 tự đồng bộ"
             ],
             [
               "Khách Hàng Tiềm Năng Ưu Tiên",
@@ -4001,6 +4007,10 @@
             ],
             ["Nhập số liệu → Tài chính → Thuế TNDN thực nộp", "1 → Điều Hành → P&L (lát Thuế)"],
             [
+              "Nhập số liệu → Tài chính → Doanh Thu Đào Tạo & Khác (Doanh thu đào tạo, Doanh thu khác, Ghi chú nguồn thu khác)",
+              "1 → Điều Hành → Doanh Thu (lát Đào Tạo, lát Khác)"
+            ],
+            [
               "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
               "1 → Điều Hành → Hồ Sơ Kế Toán"
             ],
@@ -4019,14 +4029,14 @@
               "1 → Nhân Sự → Nhân Sự (Chi phí nhân sự bình quân)"
             ],
             [
-              "Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm → Gói SaaS của sản phẩm",
-              "Dropdown chọn Gói SaaS khi tạo thuê bao (Nhập số liệu → SaaS, Customer → tab Sản phẩm SaaS, Opty → Chốt thắng SaaS) và Phân hệ 3 → Chi tiết sản phẩm"
+              "Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm → Gói MebiOS của sản phẩm",
+              "Dropdown chọn Gói MebiOS khi tạo thuê bao (Nhập số liệu → MebiOS, Customer → tab Sản phẩm MebiOS, Opty → Chốt thắng MebiOS) và Phân hệ 3 → Chi tiết sản phẩm"
             ],
             [
-              "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS (hoặc Customer → Chi tiết → tab Sản phẩm SaaS)",
-              "1 → Kinh Doanh → SaaS và Phân Bổ Khách Hàng; 3 → SaaS (tổng quan & chi tiết sản phẩm); 6 → Customer (số lượng sản phẩm SaaS & tab Sản phẩm SaaS)"
+              "Nhập số liệu → MebiOS → Danh Sách Thuê Bao MebiOS (hoặc Customer → Chi tiết → tab Sản phẩm MebiOS)",
+              "1 → Kinh Doanh → MebiOS và Phân Bổ Khách Hàng; 3 → MebiOS (tổng quan & chi tiết sản phẩm); 6 → Customer (số lượng sản phẩm MebiOS & tab Sản phẩm MebiOS)"
             ],
-            ["Nhập số liệu → SaaS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
+            ["Nhập số liệu → MebiOS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
             [
               "Khách hàng → Chuyển đổi số + tỉnh, rồi dự án của khách đó",
               "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Phân Bổ Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước (kể cả Cơ cấu doanh thu theo tỉnh)"
@@ -4069,11 +4079,16 @@
         "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Tài chính.",
         "table": {
           "columns": ["Ô nhập", "Giá trị"],
-          "rows": [["Thuế TNDN thực nộp", "50.000.000"]]
+          "rows": [
+            ["Thuế TNDN thực nộp", "50.000.000"],
+            ["Doanh thu đào tạo", "500.000.000"],
+            ["Doanh thu khác", "200.000.000"],
+            ["Ghi chú nguồn thu khác", "Thanh lý thiết bị cũ"]
+          ]
         },
         "notes": [
           "Hiện ở Phân hệ 1 → Điều Hành → P&L (lát Thuế; nếu bỏ trống hệ thống tự tính 20% trên Doanh thu − Chi phí).",
-          "Biểu đồ tròn Doanh Thu (3 mảng) được BE tổng hợp tự động từ Dự án, SaaS và Chuyển đổi số; Giá vốn (COGS) lấy tổng từ lưới Chi phí doanh nghiệp."
+          "Biểu đồ tròn Doanh Thu (5 mảng): Dự án, MebiOS và Chuyển đổi số do BE tổng hợp tự động; Đào Tạo và Khác lấy từ thẻ Doanh Thu Đào Tạo & Khác của tab này. Có Doanh thu khác thì bắt buộc ghi chú nguồn thu. Giá vốn (COGS) lấy tổng từ lưới Chi phí doanh nghiệp."
         ]
       },
       {
@@ -4180,7 +4195,7 @@
               "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp; LN gộp = Doanh thu − COGS."
             ],
             [
-              "Không chọn được Gói SaaS khi thêm thuê bao",
+              "Không chọn được Gói MebiOS khi thêm thuê bao",
               "Cần chọn Sản phẩm trước, vì mỗi sản phẩm có danh sách gói riêng (1–N). Nếu sản phẩm chưa có gói, vào Danh mục & từ điển → Sản phẩm → Chi tiết sản phẩm để tạo gói trước."
             ],
             [
@@ -4189,7 +4204,7 @@
             ],
             [
               "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",
-              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu hoặc tab Tài chính."
+              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu hoặc tab Tài chính."
             ]
           ]
         }
@@ -4208,7 +4223,7 @@
     "saveIdle": "Lưu tổng",
     "discard": "Huỷ thay đổi",
     "saved": "Đã lưu tổng doanh thu năm {year}.",
-    "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Khác ở Nhập số liệu → Tài chính."
+    "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Khác ở Nhập số liệu → Tài chính."
   },
   "accountingDocuments": {
     "tabs": {

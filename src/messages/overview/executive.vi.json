@@ -41,7 +41,7 @@
     "title": "Kinh Doanh Theo Lĩnh Vực",
     "projects": "Dự án triển khai",
     "projectsHint": "{count} dự án đang thực hiện",
-    "saas": "SaaS & MebiOS",
+    "saas": "MebiOS",
     "saasHint": "{products} sản phẩm | {customers} khách hàng",
     "customers": "Khách hàng",
     "customersHint": "{count} khách hàng đang hoạt động",
@@ -138,7 +138,7 @@
   "businessSummary": {
     "customerTitle": "Khách Hàng & Hiệu Quả Kinh Doanh",
     "totalCustomers": "Tổng khách hàng",
-    "renewalRate": "Tỷ lệ gia hạn SaaS",
+    "renewalRate": "Tỷ lệ gia hạn MebiOS",
     "recurringRevenue": "Doanh thu lặp lại",
     "leadConversion": "Chuyển đổi Lead → KH",
     "avgRevenue": "Doanh thu bình quân / KH",
@@ -173,9 +173,10 @@
     "profitAfterTax": "Lợi Nhuận"
   },
   "revenueSources": {
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "project": "Dự Án",
     "digitalTransformation": "CĐS",
+    "training": "Đào Tạo",
     "other": "Khác"
   },
   "costCategories": {

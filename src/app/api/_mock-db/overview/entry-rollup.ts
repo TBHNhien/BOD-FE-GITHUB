@@ -1171,7 +1171,7 @@ export const buildExecutiveFromEntry = (
     },
     {
       key: "saas",
-      label: "SaaS & MebiOS",
+      label: "MebiOS",
       valueBillion: saasVal !== null ? saasVal / BILLION : null,
       percent: toPct(saasVal),
     },

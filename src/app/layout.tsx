@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mebisoft OS — Quản trị Sản phẩm SaaS & Điều phối AI Agent",
+  title: "Mebisoft OS — Quản trị Sản phẩm MebiOS & Điều phối AI Agent",
   description:
-    "Hệ thống Báo cáo Điều hành BOD, Quản lý Dự án, Danh mục Sản phẩm SaaS và Điều phối AI Agent trên nền tảng MebiOS.",
+    "Hệ thống Báo cáo Điều hành BOD, Quản lý Dự án, Danh mục Sản phẩm MebiOS và Điều phối AI Agent trên nền tảng MebiOS.",
 };
 
 export default async function RootLayout({

@@ -56,7 +56,6 @@ export const DonutChart = ({
   hoverCenter = true,
 }: DonutChartProps) => {
   const [internalHovered, setInternalHovered] = useState<string | null>(null);
-  const [hoveredFromSvg, setHoveredFromSvg] = useState(false);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -73,8 +72,7 @@ export const DonutChart = ({
   const isControlled = controlledHovered !== undefined;
   const activeHover = isControlled ? controlledHovered : internalHovered;
 
-  const setHover = (label: string | null, fromSvg = false) => {
-    setHoveredFromSvg(label !== null && fromSvg);
+  const setHover = (label: string | null) => {
     if (!isControlled) setInternalHovered(label);
     onHoverChange?.(label);
   };
@@ -101,9 +99,9 @@ export const DonutChart = ({
     <div
       className={fluid ? "@container relative w-full" : "@container relative shrink-0"}
       style={fluid ? { maxWidth: size, aspectRatio: "1 / 1" } : { width: size, height: size }}
-      onMouseLeave={() => setHover(null, false)}
+      onMouseLeave={() => setHover(null)}
     >
-      {Boolean(hoveredArc) && hoveredFromSvg && (
+      {Boolean(hoveredArc) && (
         <div
           role="tooltip"
           className="border-border bg-popover text-popover-foreground pointer-events-none absolute -top-2 left-1/2 z-20 w-max -translate-x-1/2 -translate-y-full rounded-xl border px-3 py-1.5 text-xs whitespace-nowrap shadow-lg"
@@ -179,7 +177,7 @@ export const DonutChart = ({
               className={
                 onSegmentClick ? "cursor-pointer focus-visible:outline-none" : "cursor-pointer"
               }
-              onMouseEnter={() => setHover(seg.label, true)}
+              onMouseEnter={() => setHover(seg.label)}
               {...(onSegmentClick
                 ? {
                     role: "button",

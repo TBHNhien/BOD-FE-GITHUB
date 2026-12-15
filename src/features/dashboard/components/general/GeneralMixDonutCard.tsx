@@ -79,10 +79,6 @@ export const GeneralMixDonutCard = ({
               label: labelOf(i.code),
               color: COLORS[i.code],
               value: i.amountBillion !== null ? formatBillionVnd(i.amountBillion) : "—",
-              share:
-                i.amountBillion !== null
-                  ? `${total > 0 ? Math.round((i.amountBillion / total) * 100) : 0}%`
-                  : undefined,
             }))}
           />
         </div>

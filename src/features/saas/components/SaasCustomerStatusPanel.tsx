@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import type { SaasCustomerStatusDto } from "../types/saas.type";
 
 interface SaasCustomerStatusPanelProps {
@@ -55,8 +55,6 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
   ];
 
   const sliceTotal = rows.reduce((sum, item) => sum + item.value, 0);
-  const share = (value: number) =>
-    sliceTotal > 0 ? `${formatDecimal((value / sliceTotal) * 100)}%` : "0%";
 
   return (
     <SectionCard title={t("title")} titleIcon={Users} className={cn("h-full", className)}>
@@ -96,7 +94,6 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
               label: item.label,
               color: item.color,
               value: formatNumber(item.value),
-              share: share(item.value),
             }))}
           />
         </div>

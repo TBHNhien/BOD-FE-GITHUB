@@ -16,7 +16,7 @@ const PRODUCT_SAMPLE_NAMES = [
 ] as const;
 
 const PRODUCT_SAMPLE_DESCRIPTIONS = [
-  "Nền tảng SaaS đa tenant chuẩn hoá quy trình quản trị khách hàng và tự động hoá chăm sóc theo thời gian thực.",
+  "Nền tảng MebiOS đa tenant chuẩn hoá quy trình quản trị khách hàng và tự động hoá chăm sóc theo thời gian thực.",
   "Giải pháp đóng gói sẵn sàng triển khai nhanh cho doanh nghiệp vừa và lớn, tích hợp sẵn MebiOS AI Agent.",
   "Hệ thống quản trị vận hành tập trung giúp Ban điều hành theo dõi hiệu suất và tối ưu chi phí triển khai.",
 ] as const;

@@ -32,6 +32,7 @@ const buildResponse = (
         revenue: structuredClone(prev.revenue),
         costOfGoods: structuredClone(prev.costOfGoods),
         taxAmount: prev.taxAmount,
+        notes: prev.notes,
       }
     : null,
 });
@@ -58,15 +59,23 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const body = (await request.json().catch(() => ({}))) as Partial<FinanceMonthUpsertPayload>;
   const errors: MockFieldError[] = [];
 
-  const rev = body.revenue ?? { project: null, saas: null, service: null, other: null };
+  const rev = body.revenue ?? {
+    project: null,
+    saas: null,
+    service: null,
+    training: null,
+    other: null,
+  };
   const cogs = body.costOfGoods ?? { project: null, saas: null, service: null, other: null };
 
   const revenue = {
     project: normalizeNullableNonNegative(rev.project, "revProject", errors),
     saas: normalizeNullableNonNegative(rev.saas, "revSaas", errors),
     service: normalizeNullableNonNegative(rev.service, "revService", errors),
+    training: normalizeNullableNonNegative(rev.training, "revTraining", errors),
     other: normalizeNullableNonNegative(rev.other, "revOther", errors),
   };
+  const notes = typeof body.notes === "string" && body.notes.trim() ? body.notes.trim() : null;
   const costOfGoods = {
     project: normalizeNullableNonNegative(cogs.project, "cogsProject", errors),
     saas: normalizeNullableNonNegative(cogs.saas, "cogsSaas", errors),
@@ -86,7 +95,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const failure = await saveSections(
     request,
     month,
-    financeSections({ revenue, costOfGoods, taxAmount, totals }),
+    financeSections({ revenue, costOfGoods, taxAmount, notes, totals }),
   );
   if (failure) return failure;
 

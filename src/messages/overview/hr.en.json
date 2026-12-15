@@ -97,7 +97,7 @@
     "subtitle": "Capacity spent on each line of work",
     "aria": "Donut chart of headcount by activity",
     "project": "Projects (Project Base)",
-    "saas": "SaaS products",
+    "saas": "MebiOS products",
     "rnd": "R&D / AI Engine",
     "sales": "Sales & CS",
     "ops": "Internal operations"
@@ -211,7 +211,7 @@
   },
   "divisions": {
     "project": "Projects",
-    "saas": "SaaS Products",
+    "saas": "MebiOS Products",
     "backoffice": "HR – Accounting – Legal",
     "bod": "Executive board"
   },

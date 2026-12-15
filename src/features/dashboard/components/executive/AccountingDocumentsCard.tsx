@@ -58,8 +58,9 @@ export const AccountingDocumentsCard = ({
         )}
         {groups.length > 0 && (
           <div
+            // Giới hạn chiều cao ngang thẻ biểu đồ bên trái; nhiều hồ sơ thì cuộn trong thẻ, không kéo dài cả hàng.
             className={cn(
-              "space-y-4 transition-opacity duration-200",
+              "max-h-136 space-y-4 overflow-y-auto pr-2 transition-opacity duration-200",
               query.isPlaceholderData && "opacity-60",
             )}
           >

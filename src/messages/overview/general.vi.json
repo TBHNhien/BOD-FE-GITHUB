@@ -1,13 +1,13 @@
 {
   "title": "Kinh Doanh",
-  "subtitle": "Doanh thu, cơ cấu và hiệu quả kinh doanh theo dự án, sản phẩm SaaS và khách hàng",
+  "subtitle": "Doanh thu, cơ cấu và hiệu quả kinh doanh theo dự án, sản phẩm MebiOS và khách hàng",
   "kpi": {
     "totalRevenue": "Tổng doanh thu",
     "projectRevenue": "Doanh thu Dự án",
-    "saasRevenue": "Doanh thu SaaS",
+    "saasRevenue": "Doanh thu MebiOS",
     "customers": "Số khách hàng",
     "newContract": "Giá trị HĐ ký mới",
-    "recurring": "Tỷ lệ doanh thu lặp lại (SaaS, dịch vụ)",
+    "recurring": "Tỷ lệ doanh thu lặp lại (MebiOS, dịch vụ)",
     "vsPrevious": "so kỳ trước",
     "pointsUnit": "điểm %"
   },
@@ -16,7 +16,7 @@
     "unit": "Tỷ đồng",
     "unitCumulative": "Tỷ đồng (Lũy kế)",
     "project": "Dự án",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "other": "Dịch vụ khác",
     "cumulative": "Lũy kế"
   },
@@ -25,7 +25,7 @@
     "center": "Doanh thu",
     "aria": "Biểu đồ vòng cơ cấu doanh thu",
     "project": "Dự án",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "other": "Khác"
   },
   "contractMix": {
@@ -34,9 +34,9 @@
     "aria": "Biểu đồ vòng cơ cấu giá trị hợp đồng"
   },
   "link": {
-    "title": "Liên Kết Dự Án – SaaS – Khách Hàng",
+    "title": "Liên Kết Dự Án – MebiOS – Khách Hàng",
     "project": "Dự án",
-    "saas": "SaaS & MebiOS",
+    "saas": "MebiOS",
     "other": "Dịch vụ khác",
     "customers": "Khách hàng"
   },
@@ -52,7 +52,7 @@
     "title": "Hiệu Quả Kinh Doanh",
     "revenue": "Tăng trưởng doanh thu",
     "customers": "Tăng trưởng khách hàng",
-    "renewal": "Tỷ lệ gia hạn SaaS",
+    "renewal": "Tỷ lệ gia hạn MebiOS",
     "conversion": "Tỷ lệ chuyển đổi Lead → KH",
     "avg": "Doanh thu bình quân/khách hàng",
     "million": "{value} triệu"
@@ -98,8 +98,8 @@
   },
   "saasPillar": {
     "portfolioCard": {
-      "title": "Danh Mục Sản Phẩm SaaS",
-      "totalProducts": "Sản phẩm SaaS",
+      "title": "Danh Mục Sản Phẩm MebiOS",
+      "totalProducts": "Sản phẩm MebiOS",
       "revenueProductsHint": "{count} có doanh thu",
       "totalArr": "Tổng ARR",
       "growth": "Tăng trưởng",
@@ -108,7 +108,7 @@
       "linkedUnits": "{count} triển khai"
     },
     "customerGroupCard": {
-      "title": "Nhóm Khách Hàng SaaS",
+      "title": "Nhóm Khách Hàng MebiOS",
       "current": "Hiện tại",
       "new": "Mới",
       "renewed": "Gia hạn",
@@ -137,13 +137,13 @@
   },
   "pillars": {
     "projectTitle": "Dự Án",
-    "saasTitle": "SaaS",
+    "saasTitle": "MebiOS",
     "dxProvinceTitle": "CĐS Theo Tỉnh",
     "centerRevenue": "Doanh Thu",
     "otherProjects": "Khác",
     "otherProducts": "Khác",
     "projectShort": "Dự Án",
-    "saasShort": "SaaS",
+    "saasShort": "MebiOS",
     "dxShort": "CĐS"
   },
   "provinces": {

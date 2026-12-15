@@ -12,7 +12,7 @@ import {
   SectionCard,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 
 const DEFAULT_PALETTE = CHART_PALETTE;
 
@@ -73,9 +73,12 @@ export const HrDonutCard = ({
     label: row.label,
     color: colorOf(i),
     value: formatNumber(row.headcount),
-    share: `${formatDecimal((row.headcount / total) * 100)}%`,
   }));
-  const half = Math.ceil(legendItems.length / 2);
+  // Chỉ số phụ (Nghỉ việc, Lương TB) nằm chung lưới 2 cột với các lát; chia xen kẽ để đọc ngang theo hàng
+  // (Hiện hữu | Tuyển mới / Nghỉ việc | Lương TB), % đã có trên vòng nên chú giải chỉ ghi số.
+  const allItems = [...legendItems, ...(extraLegendItems ?? [])];
+  const leftItems = allItems.filter((_, i) => i % 2 === 0);
+  const rightItems = allItems.filter((_, i) => i % 2 === 1);
 
   return (
     // Canh trên (không centerBody) để vòng của các thẻ cùng hàng thẳng nhau dù thẻ có/không có chân.
@@ -126,21 +129,15 @@ export const HrDonutCard = ({
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
                 hoveredLabel={hoveredLabel}
                 onHoverChange={setHoveredLabel}
-                items={legendItems.slice(0, half)}
+                items={leftItems}
               />
               <DonutLegend
                 className="w-full grid-cols-[minmax(0,1fr)_auto]"
                 hoveredLabel={hoveredLabel}
                 onHoverChange={setHoveredLabel}
-                items={legendItems.slice(half)}
+                items={rightItems}
               />
             </div>
-            {extraLegendItems && extraLegendItems.length > 0 && (
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                items={extraLegendItems}
-              />
-            )}
           </div>
         </div>
       )}

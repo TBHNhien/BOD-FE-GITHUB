@@ -18,7 +18,7 @@ export const saasCategorySchema = z.object({
     .trim()
     .refine(
       (value) => value !== "" && value !== SAAS_PACKAGE_PRODUCT_NONE && /^\d+$/.test(value),
-      "Vui lòng chọn sản phẩm SaaS.",
+      "Vui lòng chọn sản phẩm MebiOS.",
     ),
   name: z
     .string()

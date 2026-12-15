@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, TrendingUp } from "lucide-react";
+import { FileText, GraduationCap, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
-import { ErrorState, KpiTile, SectionCard, useConfirm } from "@/shared/components";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { ErrorState, KpiTile, SectionCard, TextareaField, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
 import { FinanceTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_FINANCE_FORM,
+  FINANCE_FORM_FIELD_MAP,
   financeFormSchema,
   toFinanceFormValues,
   toFinanceUpsertPayload,
@@ -63,6 +64,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     form,
     action: (values) => saveFinanceMonth(month, toFinanceUpsertPayload(month, values)),
     successMessage: t("finance.savedSuccess", { month: formatShortMonthLabel(month) }),
+    fieldMapping: FINANCE_FORM_FIELD_MAP,
     onSuccess: (saved) => {
       form.reset(toFinanceFormValues(saved));
       void refreshFinanceMonth(queryClient, month);
@@ -99,6 +101,9 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
       },
     });
   }, [confirmDestructive, form, prevValues, prevMonthLabel, t, tCommon]);
+
+  const revOther = useWatch({ control: form.control, name: "revOther" });
+  const notesRequired = Number(revOther || 0) > 0;
 
   const isDirty = form.formState.isDirty;
   const lastSavedAt = record?.updatedAt ?? null;
@@ -177,11 +182,46 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           </div>
         </SectionCard>
 
+        <SectionCard
+          titleIcon={GraduationCap}
+          title={t("finance.extraRevenueCard")}
+          headerRight={
+            canWrite && (
+              <ClearCardButton
+                title={t("finance.extraRevenueCard")}
+                onClear={() => clearFields(["revTraining", "revOther", "notes"])}
+              />
+            )
+          }
+        >
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <DataEntryNumericField<FinanceFormValues>
+                name="revTraining"
+                label={t("finance.fields.revTraining")}
+              />
+              <DataEntryNumericField<FinanceFormValues>
+                name="revOther"
+                label={t("finance.fields.revOther")}
+              />
+            </div>
+            <TextareaField<FinanceFormValues>
+              name="notes"
+              label={t("finance.fields.notes")}
+              placeholder={t("finance.placeholders.notes")}
+              required={notesRequired}
+              rows={2}
+            />
+          </div>
+        </SectionCard>
+
         <AuditStampBar
           canWrite={canWrite}
           onAutofill={() => {
             const sample = buildFinanceAutofill();
-            form.setValue("taxAmount", sample.taxAmount, { shouldDirty: true });
+            for (const key of ["taxAmount", "revTraining", "revOther", "notes"] as const) {
+              form.setValue(key, sample[key], { shouldDirty: true });
+            }
           }}
         />
       </form>

@@ -19,7 +19,7 @@ const LEAD_TOPICS = [
   "Triển khai hệ thống CRM",
   "Giải pháp MebiHRM & Chấm công",
   "Chuyển đổi số quản trị vận hành",
-  "Gói SaaS tổng đài đa kênh",
+  "Gói MebiOS tổng đài đa kênh",
 ];
 
 export const buildRandomLeadForm = (): {

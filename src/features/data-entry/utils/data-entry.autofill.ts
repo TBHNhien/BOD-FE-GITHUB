@@ -36,12 +36,14 @@ export const buildFinanceAutofill = (): FinanceFormValues => ({
   revProject: String(randomInt(4, 15) * 100_000_000),
   revSaas: String(randomInt(9, 18) * 100_000_000),
   revService: String(randomInt(3, 9) * 100_000_000),
+  revTraining: String(randomInt(1, 5) * 100_000_000),
   revOther: String(randomInt(1, 3) * 50_000_000),
   cogsProject: String(randomInt(2, 6) * 100_000_000),
   cogsSaas: String(randomInt(2, 4) * 100_000_000),
   cogsService: String(randomInt(1, 3) * 100_000_000),
   cogsOther: "0",
   taxAmount: String(randomInt(1, 3) * 80_000_000),
+  notes: "Doanh thu khác: thanh lý thiết bị cũ và phí tư vấn ngắn hạn.",
 });
 
 export const buildAccountingAutofill = (): AccountingFormValues => {

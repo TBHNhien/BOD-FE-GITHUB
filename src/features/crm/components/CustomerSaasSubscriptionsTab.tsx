@@ -59,7 +59,7 @@ const subscriptionFormSchema = z.object({
     .trim()
     .refine(
       (value) => value !== "" && value !== NONE_VALUE && /^\d+$/.test(value),
-      "Vui lòng chọn sản phẩm SaaS.",
+      "Vui lòng chọn sản phẩm MebiOS.",
     ),
   saasCategoryId: z.string(),
   mrr: z
@@ -488,7 +488,7 @@ export const CustomerSaasSubscriptionsTab = ({
         {!canReadSubs ? (
           <p className="text-muted-foreground text-sm">{t("customers.saasAttach.noAccess")}</p>
         ) : subsQuery.isLoading ? (
-          <SkeletonStatus label="Đang tải gói SaaS của khách hàng...">
+          <SkeletonStatus label="Đang tải gói MebiOS của khách hàng...">
             <CrmLinkRowsSkeleton rows={3} />
           </SkeletonStatus>
         ) : subsQuery.error ? (

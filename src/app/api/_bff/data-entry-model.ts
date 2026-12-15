@@ -65,9 +65,10 @@ export const monthEndDate = (month: string): string => {
 
 export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   periodStart: `${month}-01`,
-  revenue: { project: null, saas: null, service: null, other: null },
+  revenue: { project: null, saas: null, service: null, training: null, other: null },
   costOfGoods: { project: null, saas: null, service: null, other: null },
   taxAmount: null,
+  notes: null,
   totals: { revenue: null },
   costTotal: null,
   createdAt: null,
@@ -79,6 +80,7 @@ export const toFinanceEntries = (data: FinanceMonthData): FinanceLedgerEntry[] =
   { entryType: "REVENUE", stream: "PROJECT", amount: data.revenue.project },
   { entryType: "REVENUE", stream: "SAAS", amount: data.revenue.saas },
   { entryType: "REVENUE", stream: "SERVICE", amount: data.revenue.service },
+  { entryType: "REVENUE", stream: "TRAINING", amount: data.revenue.training },
   { entryType: "REVENUE", stream: "OTHER", amount: data.revenue.other },
   { entryType: "COST_OF_GOODS", stream: "PROJECT", amount: data.costOfGoods.project },
   { entryType: "COST_OF_GOODS", stream: "SAAS", amount: data.costOfGoods.saas },

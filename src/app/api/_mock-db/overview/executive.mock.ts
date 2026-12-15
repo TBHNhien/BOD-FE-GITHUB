@@ -56,7 +56,7 @@ export const EXECUTIVE_EXTRA_MOCK = {
   },
   revenueStructure: [
     { key: "project", label: "Dự án triển khai", valueBillion: null, percent: null },
-    { key: "saas", label: "SaaS & MebiOS", valueBillion: null, percent: null },
+    { key: "saas", label: "MebiOS", valueBillion: null, percent: null },
     { key: "service", label: "Dịch vụ khác", valueBillion: null, percent: null },
   ],
   revenueStructureStatus: "none",

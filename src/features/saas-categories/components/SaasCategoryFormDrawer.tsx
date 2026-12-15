@@ -198,7 +198,7 @@ const SaasCategoryFormBody = ({
                 ...SAAS_CATEGORY_FORM_DEFAULTS,
                 productId: firstProductId,
                 name: preset.name,
-                description: `Gói ${preset.name} dành cho khách hàng SaaS.`,
+                description: `Gói ${preset.name} dành cho khách hàng MebiOS.`,
                 price: preset.price || String(randomInt(2, 15) * 1_000_000),
                 billingCycle: "MONTHLY",
                 sortOrder: String(Math.max(0, defaultSortOrder)),

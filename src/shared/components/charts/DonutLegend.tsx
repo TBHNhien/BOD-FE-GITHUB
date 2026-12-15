@@ -13,8 +13,6 @@ export interface DonutLegendItem {
   dividerBefore?: boolean;
   /** Giá trị chính, đã format (có thể tô màu riêng). */
   value: ReactNode;
-  /** Tỷ trọng, đã format kèm `%` — hiện mờ trong ngoặc sau giá trị. */
-  share?: string;
 }
 
 interface DonutLegendProps {
@@ -129,9 +127,6 @@ export const DonutLegend = ({
             )}
           >
             {item.value}
-            {item.share !== undefined && (
-              <span className="text-muted-foreground font-medium"> ({item.share})</span>
-            )}
           </span>
         </li>
       );

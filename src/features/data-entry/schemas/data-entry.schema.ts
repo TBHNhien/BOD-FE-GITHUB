@@ -1,3 +1,4 @@
+import type { Path } from "react-hook-form";
 import { z } from "zod";
 import {
   CLOSING_STATUSES,
@@ -43,17 +44,25 @@ const optionalNotesString = z.string().trim().max(2000, "Ghi chú tối đa 2.00
 
 /* ── 1. Tài chính ── */
 
-export const financeFormSchema = z.object({
-  revProject: optionalMoneyString,
-  revSaas: optionalMoneyString,
-  revService: optionalMoneyString,
-  revOther: optionalMoneyString,
-  cogsProject: optionalMoneyString,
-  cogsSaas: optionalMoneyString,
-  cogsService: optionalMoneyString,
-  cogsOther: optionalMoneyString,
-  taxAmount: optionalMoneyString,
-});
+export const financeFormSchema = z
+  .object({
+    revProject: optionalMoneyString,
+    revSaas: optionalMoneyString,
+    revService: optionalMoneyString,
+    revTraining: optionalMoneyString,
+    revOther: optionalMoneyString,
+    cogsProject: optionalMoneyString,
+    cogsSaas: optionalMoneyString,
+    cogsService: optionalMoneyString,
+    cogsOther: optionalMoneyString,
+    taxAmount: optionalMoneyString,
+    notes: optionalNotesString,
+  })
+  // BE bắt buộc giải trình khi có Doanh thu khác.
+  .refine((data) => !(Number(data.revOther || 0) > 0) || data.notes.length > 0, {
+    message: "Vui lòng ghi chú nguồn của Doanh thu khác.",
+    path: ["notes"],
+  });
 
 export type FinanceFormValues = z.infer<typeof financeFormSchema>;
 
@@ -61,24 +70,40 @@ export const EMPTY_FINANCE_FORM: FinanceFormValues = {
   revProject: "",
   revSaas: "",
   revService: "",
+  revTraining: "",
   revOther: "",
   cogsProject: "",
   cogsSaas: "",
   cogsService: "",
   cogsOther: "",
   taxAmount: "",
+  notes: "",
+};
+
+/** Lỗi BE của section FINANCE → ô trên form. */
+export const FINANCE_FORM_FIELD_MAP: Record<string, Path<FinanceFormValues>> = {
+  Notes: "notes",
+  notes: "notes",
+  revenueTraining: "revTraining",
+  "values.revenueTraining": "revTraining",
+  revenueOther: "revOther",
+  "values.revenueOther": "revOther",
+  taxAmount: "taxAmount",
+  "values.taxAmount": "taxAmount",
 };
 
 export const toFinanceFormValues = (record: FinanceMonthData): FinanceFormValues => ({
   revProject: nullableNumberToCanonical(record.revenue.project),
   revSaas: nullableNumberToCanonical(record.revenue.saas),
   revService: nullableNumberToCanonical(record.revenue.service),
+  revTraining: nullableNumberToCanonical(record.revenue.training),
   revOther: nullableNumberToCanonical(record.revenue.other),
   cogsProject: nullableNumberToCanonical(record.costOfGoods.project),
   cogsSaas: nullableNumberToCanonical(record.costOfGoods.saas),
   cogsService: nullableNumberToCanonical(record.costOfGoods.service),
   cogsOther: nullableNumberToCanonical(record.costOfGoods.other),
   taxAmount: nullableNumberToCanonical(record.taxAmount),
+  notes: record.notes ?? "",
 });
 
 export const toFinanceUpsertPayload = (
@@ -89,6 +114,7 @@ export const toFinanceUpsertPayload = (
     project: canonicalToNullableNumber(values.revProject),
     saas: canonicalToNullableNumber(values.revSaas),
     service: canonicalToNullableNumber(values.revService),
+    training: canonicalToNullableNumber(values.revTraining),
     other: canonicalToNullableNumber(values.revOther),
   };
   const costOfGoods = {
@@ -104,10 +130,12 @@ export const toFinanceUpsertPayload = (
     revenue,
     costOfGoods,
     taxAmount,
+    notes: values.notes.trim() || null,
     entries: [
       { entryType: "REVENUE", stream: "PROJECT", amount: revenue.project },
       { entryType: "REVENUE", stream: "SAAS", amount: revenue.saas },
       { entryType: "REVENUE", stream: "SERVICE", amount: revenue.service },
+      { entryType: "REVENUE", stream: "TRAINING", amount: revenue.training },
       { entryType: "REVENUE", stream: "OTHER", amount: revenue.other },
       { entryType: "COST_OF_GOODS", stream: "PROJECT", amount: costOfGoods.project },
       { entryType: "COST_OF_GOODS", stream: "SAAS", amount: costOfGoods.saas },
@@ -437,12 +465,12 @@ export const saasSubscriptionRowSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["saasCategoryId"],
-        message: "Chọn gói SaaS hoặc sản phẩm (thuê bao custom).",
+        message: "Chọn gói MebiOS hoặc sản phẩm (thuê bao custom).",
       });
       ctx.addIssue({
         code: "custom",
         path: ["productId"],
-        message: "Chọn gói SaaS hoặc sản phẩm (thuê bao custom).",
+        message: "Chọn gói MebiOS hoặc sản phẩm (thuê bao custom).",
       });
     }
 

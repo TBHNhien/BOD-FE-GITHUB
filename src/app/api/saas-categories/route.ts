@@ -31,6 +31,6 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.SAAS_CATEGORIES.ROOT,
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã thêm danh mục thẻ SaaS.",
+    successMessage: "Đã thêm danh mục thẻ MebiOS.",
   });
 }

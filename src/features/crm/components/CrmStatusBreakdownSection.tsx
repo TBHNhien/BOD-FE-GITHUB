@@ -11,7 +11,7 @@ import {
   DonutLegend,
   SectionCard,
 } from "@/shared/components";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { resolveStatusBreakdownColor } from "../constants/crm.constants";
 import type { CrmStatusBreakdownData, CrmStatusCountItem } from "../types/crm.type";
 import { CrmDonutSkeleton } from "./skeletons/CrmFunnelSkeleton";
@@ -24,9 +24,6 @@ interface CrmStatusBreakdownSectionProps {
   breakdownError?: unknown;
   onRetryBreakdown?: () => void;
 }
-
-const formatShare = (percentage: number): string =>
-  Number.isInteger(percentage) ? `${percentage}%` : `${formatDecimal(percentage)}%`;
 
 const StageDonutCard = ({
   title,
@@ -110,7 +107,6 @@ const StageDonutCard = ({
                 label: item.label,
                 color: colorFor(item.status),
                 value: formatNumber(item.count),
-                share: formatShare(item.percentage),
               }))}
             />
           </div>

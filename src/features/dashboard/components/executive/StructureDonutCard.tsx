@@ -88,7 +88,6 @@ export const StructureDonutCard = ({
                 label: item.label,
                 color: colors[i % colors.length],
                 value: item.valueBillion !== null ? formatBillionVnd(item.valueBillion) : "—",
-                share: item.valueBillion !== null ? `${item.percent ?? 0}%` : undefined,
               }))}
             />
           </div>

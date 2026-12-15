@@ -38,7 +38,7 @@ export interface DataEntryStatusResponse {
 /* ── 1. Tài chính — mục FINANCE ── */
 
 export type FinanceEntryType = "REVENUE" | "COST_OF_GOODS" | "TAX";
-export type FinanceStream = "PROJECT" | "SAAS" | "SERVICE" | "OTHER";
+export type FinanceStream = "PROJECT" | "SAAS" | "SERVICE" | "TRAINING" | "OTHER";
 
 export interface FinanceLedgerEntry {
   entryType: FinanceEntryType;
@@ -53,10 +53,17 @@ export interface FinanceStreamAmounts {
   other: number | null;
 }
 
+/** Doanh thu có thêm mảng Đào tạo (FINANCE.revenueTraining); giá vốn không có mảng này. */
+export interface FinanceRevenueAmounts extends FinanceStreamAmounts {
+  training: number | null;
+}
+
 export interface FinanceMonthData {
-  revenue: FinanceStreamAmounts;
+  revenue: FinanceRevenueAmounts;
   costOfGoods: FinanceStreamAmounts;
   taxAmount: number | null;
+  /** Ghi chú của section FINANCE — BE bắt buộc khi `revenue.other > 0` (giải trình nguồn thu khác). */
+  notes: string | null;
 }
 
 /** Tổng doanh thu toàn công ty nhập tay theo tháng (FINANCE.revenueTotal) — không cộng từ thành phần. */
@@ -75,7 +82,7 @@ export interface RevenueCostMonth {
   costTotal: number | null;
   revenueProject: number | null;
   costProject: number | null;
-  /** Dự án + SaaS + Dịch vụ + Khác ở tab Tài chính; `null` khi chưa nhập khoản nào. */
+  /** Dự án + SaaS + Dịch vụ + Đào tạo + Khác ở tab Tài chính; `null` khi chưa nhập khoản nào. */
   revenueParts: number | null;
 }
 

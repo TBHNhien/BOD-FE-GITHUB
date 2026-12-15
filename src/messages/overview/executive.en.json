@@ -41,7 +41,7 @@
     "title": "Business By Segment",
     "projects": "Delivery projects",
     "projectsHint": "{count} projects in progress",
-    "saas": "SaaS & MebiOS",
+    "saas": "MebiOS",
     "saasHint": "{products} products | {customers} customers",
     "customers": "Customers",
     "customersHint": "{count} active customers",
@@ -138,7 +138,7 @@
   "businessSummary": {
     "customerTitle": "Customers & Commercial Efficiency",
     "totalCustomers": "Total customers",
-    "renewalRate": "SaaS renewal rate",
+    "renewalRate": "MebiOS renewal rate",
     "recurringRevenue": "Recurring revenue",
     "leadConversion": "Lead → Customer conversion",
     "avgRevenue": "Avg revenue / customer",
@@ -173,9 +173,10 @@
     "profitAfterTax": "Profit"
   },
   "revenueSources": {
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "project": "Projects",
     "digitalTransformation": "Digital Transformation",
+    "training": "Training",
     "other": "Other"
   },
   "costCategories": {

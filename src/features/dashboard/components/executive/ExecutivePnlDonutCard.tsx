@@ -36,8 +36,6 @@ export const ExecutivePnlDonutCard = ({
   const { revenueBillion, costBillion, taxBillion, profitAfterTaxBillion, mock } = figures;
 
   const hasData = revenueBillion > 0 || costBillion > 0;
-  const share = (value: number) =>
-    revenueBillion > 0 ? `${Math.round((value / revenueBillion) * 100)}%` : undefined;
 
   const items = [
     { key: "cost", label: t("cost"), value: costBillion, color: CHART_PALETTE[1] },
@@ -93,7 +91,6 @@ export const ExecutivePnlDonutCard = ({
               label: item.label,
               color: item.color,
               value: hasData ? formatBillionVnd(item.value) : "—",
-              share: hasData ? share(item.value) : undefined,
             }))}
           />
         </div>

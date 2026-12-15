@@ -223,7 +223,6 @@ export const HrView = () => {
                   {
                     key: "leavers",
                     label: t("headcountFlow.leavers"),
-                    dividerBefore: true,
                     icon: <UserMinus className="text-destructive size-3" />,
                     value: (
                       <span className={leaversNow > 0 ? "text-destructive" : undefined}>

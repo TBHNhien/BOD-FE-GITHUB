@@ -49,7 +49,7 @@ interface UnitRenderContext {
 }
 
 const UnitCard = ({ node, ctx }: { node: OrgChartNode; ctx: UnitRenderContext }) => (
-  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-3 py-2.5 text-center">
+  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-1 flex-col items-center gap-1 rounded-xl border px-3 py-2.5 text-center">
     <Users className="text-success size-5 shrink-0" />
     <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
       {resolveOrgNodeLabel(node, ctx.locale)}
@@ -138,25 +138,34 @@ const OrgChildrenRow = ({
   }
 
   const hasSiblings = nodes.length > 1;
+  // Lưới 2 hàng: hàng 1 = mũi tên + thẻ, hàng 2 = nhánh con. Mỗi cột dùng `subgrid` nên các thẻ cùng
+  // hàng luôn cao bằng nhau (theo thẻ cao nhất), còn nhánh con của từng thẻ vẫn thả xuống riêng.
   return (
-    <div className="mx-auto flex min-w-max flex-nowrap items-start justify-center px-2">
+    <div className="mx-auto grid min-w-max auto-cols-max grid-flow-col grid-rows-[auto_auto] justify-center px-2">
       {nodes.map((node, index) => (
-        <div key={node.id} className="relative flex flex-col items-center px-2">
+        <div
+          key={node.id}
+          className="relative row-span-2 grid grid-rows-subgrid justify-items-center px-2"
+        >
           {hasSiblings && index > 0 && (
             <span aria-hidden className="border-success/60 absolute top-0 left-0 w-1/2 border-t" />
           )}
           {hasSiblings && index < nodes.length - 1 && (
             <span aria-hidden className="border-success/60 absolute top-0 right-0 w-1/2 border-t" />
           )}
-          <DownLink stem="h-2.5" />
-          <div className="w-48 shrink-0">
-            <UnitCard node={node} ctx={ctx} />
+          <div className="flex flex-col items-center">
+            <DownLink stem="h-2.5" />
+            <div className="flex w-48 flex-1 shrink-0 flex-col">
+              <UnitCard node={node} ctx={ctx} />
+            </div>
           </div>
-          {node.children.length > 0 && (
+          {node.children.length > 0 ? (
             <div className="flex flex-col items-center">
               <span className="bg-success/60 h-4 w-px" aria-hidden />
               <OrgChildrenRow nodes={node.children} ctx={ctx} />
             </div>
+          ) : (
+            <span aria-hidden />
           )}
         </div>
       ))}

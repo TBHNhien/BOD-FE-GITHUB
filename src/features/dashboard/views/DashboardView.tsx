@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART_PALETTE } from "@/shared/config/chart-palette";
+import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { ChartPie, Landmark, ReceiptText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -28,6 +28,7 @@ import {
 } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
+import type { ExecutiveRevenueSegmentKey } from "../types/dashboard.type";
 import type { RevenueStructureItem } from "../types/executive.type";
 import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.utils";
 import { deriveExecutiveFinance } from "../utils/profitability.utils";
@@ -37,13 +38,20 @@ const BILLION = 1_000_000_000;
 // shortcut: Dòng tiền tạm ẩn (CHRO 05/12/2026) vì BE chưa có số thực thu/thực chi; bật lại khi BE trả dòng tiền thật.
 const SHOW_CASHFLOW_SECTION: boolean = false;
 
-const REVENUE_3_COLORS = CHART_PALETTE;
+/** Mỗi mảng doanh thu một màu cố định (gắn theo key, không theo thứ tự BE trả về). */
+const REVENUE_SEGMENTS = {
+  PROJECT: { labelKey: "revenueSources.project", color: CHART_PALETTE[0] },
+  SAAS: { labelKey: "revenueSources.saas", color: CHART_PALETTE[1] },
+  DIGITAL_TRANSFORMATION: {
+    labelKey: "revenueSources.digitalTransformation",
+    color: CHART_PALETTE[2],
+  },
+  TRAINING: { labelKey: "revenueSources.training", color: CHART_PALETTE[3] },
+  OTHER: { labelKey: "revenueSources.other", color: CHART_OTHER_COLOR },
+} as const satisfies Record<ExecutiveRevenueSegmentKey, { labelKey: string; color: string }>;
 
-const REVENUE_SEGMENT_LABEL_KEY = {
-  PROJECT: "revenueSources.project",
-  SAAS: "revenueSources.saas",
-  DIGITAL_TRANSFORMATION: "revenueSources.digitalTransformation",
-} as const;
+const isRevenueSegmentKey = (key: string): key is ExecutiveRevenueSegmentKey =>
+  Object.hasOwn(REVENUE_SEGMENTS, key);
 
 type CostGroup = "personnel" | "infrastructure" | "operations" | "other";
 
@@ -128,6 +136,7 @@ export const DashboardView = () => {
   // ── Section 1: 3 Biểu đồ tròn Tài chính ──
   let pnlFigures: PnlOverviewFigures | null = null;
   let revenueItems: RevenueStructureItem[] = [];
+  let revenueColors: string[] = [];
   let costItems: RevenueStructureItem[] = [];
 
   if (overview && extra) {
@@ -173,15 +182,17 @@ export const DashboardView = () => {
       mock: false,
     };
 
-    // Biểu đồ 2: Doanh thu thực tế theo 3 mảng trên sidebar từ BE (Dự án · SaaS · Chuyển đổi số).
+    // Biểu đồ 2: Doanh thu thực tế theo 5 mảng từ BE (Dự án · SaaS · CĐS · Đào tạo · Khác); key lạ thì bỏ qua.
     const segmentData = overview.revenueBySegment;
     if (segmentData && segmentData.totalRevenue > 0) {
-      revenueItems = segmentData.items.map((item) => ({
+      const known = segmentData.items.filter((item) => isRevenueSegmentKey(item.key));
+      revenueItems = known.map((item) => ({
         key: item.key,
-        label: t(REVENUE_SEGMENT_LABEL_KEY[item.key]),
+        label: t(REVENUE_SEGMENTS[item.key].labelKey),
         valueBillion: item.revenue / BILLION,
         percent: Math.round(item.percentage),
       }));
+      revenueColors = known.map((item) => REVENUE_SEGMENTS[item.key].color);
     }
     // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
@@ -244,7 +255,7 @@ export const DashboardView = () => {
                 title={t("revenueStructure.title")}
                 centerLabel={t("revenueStructure.center")}
                 items={revenueItems}
-                colors={REVENUE_3_COLORS}
+                colors={revenueColors}
               />
               <StructureDonutCard
                 titleIcon={ReceiptText}

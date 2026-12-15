@@ -152,6 +152,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           project: pick(finance, "revenueProject"),
           saas: pick(finance, "revenueSaas"),
           service: pick(finance, "revenueService"),
+          training: pick(finance, "revenueTraining"),
           other: pick(finance, "revenueOther"),
         },
         costOfGoods: {
@@ -161,6 +162,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           other: pick(finance, "cogsOther"),
         },
         taxAmount: pick(finance, "taxAmount"),
+        notes: finance.notes ?? null,
         totals: { revenue: pick(finance, "revenueTotal") },
         costTotal: pick(finance, "costTotal"),
         ...auditOf([finance]),
@@ -374,7 +376,6 @@ export const openDashboardEntries = async (
 
 /* ── Ghi theo tháng ── */
 
-/** PUT thay CẢ section FINANCE → `totals` bắt buộc để lưu tab Tài chính không xoá số tổng (và ngược lại). */
 export const financeSections = (
   data: FinanceMonthData & { totals: FinanceTotals },
 ): SectionWrite[] => [
@@ -383,6 +384,7 @@ export const financeSections = (
     values: {
       // Chỉ gửi khi có số: BE chưa có mã này sẽ từ chối cả khoá null; PUT thay cả section nên bỏ khoá = để trống.
       ...(data.totals.revenue !== null && { revenueTotal: data.totals.revenue }),
+      ...(data.revenue.training !== null && { revenueTraining: data.revenue.training }),
       revenueProject: data.revenue.project,
       revenueSaas: data.revenue.saas,
       revenueService: data.revenue.service,
@@ -393,7 +395,7 @@ export const financeSections = (
       cogsOther: data.costOfGoods.other,
       taxAmount: data.taxAmount,
     },
-    notes: null,
+    notes: data.notes,
   },
 ];
 

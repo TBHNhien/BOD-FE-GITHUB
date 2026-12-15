@@ -21,7 +21,7 @@ const DonutWithLegendSkeleton = ({ legendRows }: { legendRows: number }) => (
  * Product 360° · Customer 360° · P&L · Dòng tiền & chứng từ.
  */
 export const SaasDetailSkeleton = () => (
-  <SkeletonStatus label="Đang tải chi tiết sản phẩm SaaS..." className="space-y-7">
+  <SkeletonStatus label="Đang tải chi tiết sản phẩm MebiOS..." className="space-y-7">
     {/* Section 1: thông tin sản phẩm | cơ cấu gói cước + phân loại theo ngành */}
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">

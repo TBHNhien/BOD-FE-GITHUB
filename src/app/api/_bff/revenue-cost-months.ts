@@ -34,7 +34,13 @@ export const toRevenueCostYear = (state: DataEntryState, year: number): RevenueC
       revenueProject: f?.revenue.project ?? null,
       costProject: f?.costOfGoods.project ?? null,
       revenueParts: f
-        ? sumKnown([f.revenue.project, f.revenue.saas, f.revenue.service, f.revenue.other])
+        ? sumKnown([
+            f.revenue.project,
+            f.revenue.saas,
+            f.revenue.service,
+            f.revenue.training,
+            f.revenue.other,
+          ])
         : null,
     };
   }),

@@ -1,13 +1,13 @@
 {
   "title": "Business",
-  "subtitle": "Revenue, structure and business performance by projects, SaaS products and customers",
+  "subtitle": "Revenue, structure and business performance by projects, MebiOS products and customers",
   "kpi": {
     "totalRevenue": "Total revenue",
     "projectRevenue": "Project revenue",
-    "saasRevenue": "SaaS revenue",
+    "saasRevenue": "MebiOS revenue",
     "customers": "Customers",
     "newContract": "New contract value",
-    "recurring": "Recurring revenue share (SaaS, services)",
+    "recurring": "Recurring revenue share (MebiOS, services)",
     "vsPrevious": "vs previous period",
     "pointsUnit": "pts"
   },
@@ -16,7 +16,7 @@
     "unit": "Billion VND",
     "unitCumulative": "Billion VND (cumulative)",
     "project": "Projects",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "other": "Other services",
     "cumulative": "Cumulative"
   },
@@ -25,7 +25,7 @@
     "center": "Revenue",
     "aria": "Donut chart of revenue structure",
     "project": "Projects",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "other": "Other services"
   },
   "contractMix": {
@@ -34,9 +34,9 @@
     "aria": "Donut chart of contract value structure"
   },
   "link": {
-    "title": "Projects – SaaS – Customers Link",
+    "title": "Projects – MebiOS – Customers Link",
     "project": "Projects",
-    "saas": "SaaS & MebiOS",
+    "saas": "MebiOS",
     "other": "Other services",
     "customers": "Customers"
   },
@@ -52,7 +52,7 @@
     "title": "Business Performance",
     "revenue": "Revenue growth",
     "customers": "Customer growth",
-    "renewal": "SaaS renewal rate",
+    "renewal": "MebiOS renewal rate",
     "conversion": "Lead → customer conversion",
     "avg": "Average revenue per customer",
     "million": "{value} million"
@@ -98,8 +98,8 @@
   },
   "saasPillar": {
     "portfolioCard": {
-      "title": "SaaS Product Portfolio",
-      "totalProducts": "SaaS products",
+      "title": "MebiOS Product Portfolio",
+      "totalProducts": "MebiOS products",
       "revenueProductsHint": "{count} revenue-generating",
       "totalArr": "Total ARR",
       "growth": "Growth",
@@ -108,7 +108,7 @@
       "linkedUnits": "{count} deployments"
     },
     "customerGroupCard": {
-      "title": "SaaS Customer Groups",
+      "title": "MebiOS Customer Groups",
       "current": "Current",
       "new": "New",
       "renewed": "Renewed",
@@ -137,13 +137,13 @@
   },
   "pillars": {
     "projectTitle": "Projects",
-    "saasTitle": "SaaS",
+    "saasTitle": "MebiOS",
     "dxProvinceTitle": "Digital Transformation By Province",
     "centerRevenue": "Revenue",
     "otherProjects": "Other",
     "otherProducts": "Other",
     "projectShort": "Projects",
-    "saasShort": "SaaS",
+    "saasShort": "MebiOS",
     "dxShort": "Digital Transformation"
   },
   "provinces": {
@@ -154,7 +154,7 @@
   },
   "customerDistribution": {
     "title": "By Business Pillar",
-    "subtitle": "Compare active customer reach across Projects, SaaS, and Digital Transformation",
+    "subtitle": "Compare active customer reach across Projects, MebiOS, and Digital Transformation",
     "totalLabel": "Total Customers",
     "customerUnit": "{count} Customers",
     "provinceUnit": "{count} Provinces"

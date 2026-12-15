@@ -105,7 +105,7 @@
     "financeAccounting": "Finance - Accounting",
     "overview": "Overview",
     "projects": "Project management",
-    "products": "SaaS",
+    "products": "MebiOS",
     "crm": "Partners & Customers",
     "ai": "AI",
     "systemStable": "System Operational",
@@ -116,7 +116,7 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
-    "saasCategories": "SaaS plan categories",
+    "saasCategories": "MebiOS plan categories",
     "settings": "System Settings",
     "roles": "Permissions",
     "users": "Accounts",
@@ -128,7 +128,7 @@
     "overviewHr": "Human Resources",
     "overviewGeneral": "Business",
     "overviewRisk": "Risks & decisions",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "projectBase": "Projects",
     "govDigitalTransform": "Gov Digital Transformation",
     "documents": "BOD Sales",
@@ -232,7 +232,7 @@
   },
   "auth": {
     "title": "Sign In To Mebisoft OS",
-    "subtitle": "Enterprise SaaS portfolio & autonomous AI Agent orchestration platform",
+    "subtitle": "Enterprise MebiOS portfolio & autonomous AI Agent orchestration platform",
     "loginHeading": "Sign In",
     "changePasswordHeading": "Change Password",
     "email": "Work email",
@@ -347,7 +347,7 @@
   },
   "projects": {
     "title": "Project Portfolio",
-    "subtitle": "Standardize project deliveries into reusable SaaS product assets",
+    "subtitle": "Standardize project deliveries into reusable MebiOS product assets",
     "createTitle": "Create New Project",
     "createButton": "New project",
     "createdSuccess": "Project created successfully!",
@@ -523,7 +523,7 @@
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
       "step2": "MVP Delivery & MebiOS Agent Integration",
-      "step3": "Final Acceptance & SaaS Product Asset Packaging",
+      "step3": "Final Acceptance & MebiOS Product Asset Packaging",
       "timelineLabel": "Target date: {date}",
       "done": "Completed",
       "inProgress": "In progress"
@@ -604,7 +604,7 @@
     "architecture": {
       "modular_monolith": "Modular Monolith",
       "microservices": "Microservices",
-      "multi_tenant_saas": "Multi-tenant SaaS",
+      "multi_tenant_saas": "Multi-tenant MebiOS",
       "event_driven": "Event-driven / IoT",
       "data_platform": "Data platform",
       "ai_agent_platform": "AI Agent platform"
@@ -769,7 +769,7 @@
       "MANUAL": "Manual entry"
     },
     "links": {
-      "subscriptions": "SaaS Subscriptions",
+      "subscriptions": "MebiOS Subscriptions",
       "legacyProducts": "Legacy Linked Products",
       "unknownSubscription": "Subscription not identified",
       "noSubscriptions": "No subscriptions linked",
@@ -779,7 +779,7 @@
       "noEndDate": "No end date",
       "period": "{start} → {end}",
       "saveSubscriptions": "Save subscriptions",
-      "savedSubscriptions": "Project SaaS subscriptions saved.",
+      "savedSubscriptions": "Project MebiOS subscriptions saved.",
       "subscriptionsUnsavedHint": "Tick the subscriptions to link. Changes are only stored when you click Save subscriptions. Each subscription can belong to one project only.",
       "subscriptionStatus": {
         "ACTIVE": "Active",
@@ -1099,7 +1099,7 @@
     }
   },
   "products": {
-    "title": "SaaS Product Portfolio",
+    "title": "MebiOS Product Portfolio",
     "subtitle": "Manage software products, pricing models, product owners, and live demo environments",
     "createTitle": "Create New Product",
     "createButton": "New product",
@@ -1642,16 +1642,16 @@
     }
   },
   "saasCategories": {
-    "subtitle": "SaaS plans attached to each product (Free, Basic, Pro, Plus, Enterprise...). The code is generated and never changes.",
+    "subtitle": "MebiOS plans attached to each product (Free, Basic, Pro, Plus, Enterprise...). The code is generated and never changes.",
     "createButton": "Add plan",
-    "createTitle": "Add SaaS Plan",
+    "createTitle": "Add MebiOS Plan",
     "createDescription": "Active plans appear when picking that product on a subscription.",
     "createForProductDescription": "Attach a new plan directly to {product}.",
-    "editTitle": "Edit SaaS Plan",
+    "editTitle": "Edit MebiOS Plan",
     "searchPlaceholder": "Search by plan code or name...",
-    "createdSuccess": "SaaS plan added.",
-    "updatedSuccess": "SaaS plan updated.",
-    "deletedSuccess": "SaaS plan deleted.",
+    "createdSuccess": "MebiOS plan added.",
+    "updatedSuccess": "MebiOS plan updated.",
+    "deletedSuccess": "MebiOS plan deleted.",
     "activatedSuccess": "Plan reactivated.",
     "deactivatedSuccess": "Plan deactivated.",
     "deleteTitle": "Delete plan “{name}”?",
@@ -1659,12 +1659,12 @@
     "sortLabel": "Order {order}",
     "freePlanLabel": "Free",
     "quickPresets": "Quick tier presets",
-    "productSectionTitle": "SaaS Plans ({count})",
+    "productSectionTitle": "MebiOS Plans ({count})",
     "productEmptyTitle": "No plans yet",
-    "productEmptyDescription": "Add plans (e.g. Free, Basic, Pro, Plus, Enterprise) to select them when recording SaaS subscriptions for this product.",
+    "productEmptyDescription": "Add plans (e.g. Free, Basic, Pro, Plus, Enterprise) to select them when recording MebiOS subscriptions for this product.",
     "fields": {
       "code": "Plan code",
-      "product": "SaaS product",
+      "product": "MebiOS product",
       "name": "Plan name",
       "description": "Description",
       "price": "List price",
@@ -1673,7 +1673,7 @@
       "isActive": "Active"
     },
     "placeholders": {
-      "product": "Select a SaaS product...",
+      "product": "Select a MebiOS product...",
       "name": "e.g. Free, Basic, Pro, Enterprise...",
       "description": "Plan perks, user limits, or included features.",
       "sortOrder": "0"
@@ -1798,7 +1798,7 @@
         "MonthlyMetric": "Monthly figures",
         "PlannedExpense": "Planned expenses",
         "PaymentMilestone": "Payment milestones",
-        "SaasSubscription": "SaaS subscriptions",
+        "SaasSubscription": "MebiOS subscriptions",
         "OrgUnit": "Org chart",
         "Role": "Permissions",
         "User": "Accounts",
@@ -1829,7 +1829,7 @@
         "hr": "HR – HRM data",
         "general": "Business – digital transformation revenue",
         "projects": "Projects (Overview · Detail)",
-        "products": "SaaS products (Overview · Detail)",
+        "products": "MebiOS products (Overview · Detail)",
         "aiAgents": "AI Agent",
         "documents": "BOD Sales – Overview",
         "documentsAi": "BOD Sales – AI chat",
@@ -1944,8 +1944,8 @@
     }
   },
   "saas": {
-    "title": "SaaS Portfolio – Product Catalog",
-    "subtitle": "Revenue, customers, and commercial status across the SaaS & MebiOS portfolio.",
+    "title": "MebiOS Portfolio – Product Catalog",
+    "subtitle": "Revenue, customers, and commercial status across the MebiOS portfolio.",
     "periodLabel": "Period",
     "periodYear": "Year {year}",
     "compareLabel": "Compare to",
@@ -1964,11 +1964,11 @@
     "sections": {
       "overview": "Overview",
       "pnl": "Financial Performance (P&L)",
-      "growthAndCustomers": "Mix & SaaS Growth",
-      "productList": "SaaS Product List"
+      "growthAndCustomers": "Mix & MebiOS Growth",
+      "productList": "MebiOS Product List"
     },
     "pnl": {
-      "summaryTitle": "SaaS Financial Overview",
+      "summaryTitle": "MebiOS Financial Overview",
       "chartTitle": "Revenue – Cost – Profit",
       "revenue": "Revenue",
       "mrr": "MRR (Monthly)",
@@ -1976,8 +1976,8 @@
       "cost": "Cost",
       "grossProfit": "Gross Profit",
       "profit": "Profit",
-      "noData": "No SaaS revenue figures for this period yet.",
-      "noCostSource": "SaaS cost & profit have no backend source yet; the chart displays actual revenue."
+      "noData": "No MebiOS revenue figures for this period yet.",
+      "noCostSource": "MebiOS cost & profit have no backend source yet; the chart displays actual revenue."
     },
     "searchPlaceholder": "Search products...",
     "status": {
@@ -1987,28 +1987,28 @@
       "developing": "In Development"
     },
     "kpi": {
-      "label": "SaaS Portfolio KPIs",
-      "products": "Total SaaS products",
+      "label": "MebiOS Portfolio KPIs",
+      "products": "Total MebiOS products",
       "customers": "Total customers in use",
-      "revenue": "SaaS revenue (YTD)",
+      "revenue": "MebiOS revenue (YTD)",
       "mrr": "MRR (Monthly)",
       "arr": "ARR (Annual)",
-      "growth": "SaaS revenue growth (YoY)",
+      "growth": "MebiOS revenue growth (YoY)",
       "millionValue": "{value}M",
       "billionValue": "{value}B"
     },
     "chart": {
-      "revenueTitle": "Monthly SaaS Revenue Growth",
-      "revenueSubtitle": "Bars: SaaS revenue (VND billion)",
-      "revenueSeries": "SaaS Revenue",
+      "revenueTitle": "Monthly MebiOS Revenue Growth",
+      "revenueSubtitle": "Bars: MebiOS revenue (VND billion)",
+      "revenueSeries": "MebiOS Revenue",
       "growthSeries": "Growth (%)",
-      "productMixTitle": "SaaS Revenue Breakdown",
+      "productMixTitle": "MebiOS Revenue Breakdown",
       "revenueLabel": "Revenue",
       "customerMixTitle": "Customer Breakdown",
       "customerLabel": "Customers"
     },
     "customerStatus": {
-      "title": "SaaS Customer Status",
+      "title": "MebiOS Customer Status",
       "centerLabel": "Active",
       "chartCaption": "Customer count by status",
       "totalUsing": "Total customers in use: {count}",
@@ -2045,15 +2045,15 @@
       "version": "Current version"
     },
     "list": {
-      "label": "SaaS product list"
+      "label": "MebiOS product list"
     },
     "empty": {
-      "title": "No SaaS Products",
+      "title": "No MebiOS Products",
       "description": "No products match the current filters."
     },
     "detail": {
-      "pageTitle": "SaaS Detail – Product Details",
-      "backToPortfolio": "SaaS Portfolio",
+      "pageTitle": "MebiOS Detail – Product Details",
+      "backToPortfolio": "MebiOS Portfolio",
       "productPicker": "Product",
       "prev": "Previous product",
       "next": "Next product",
@@ -2068,7 +2068,7 @@
       "kpiFinancialLabel": "Product financial indicators",
       "kpiCustomerLabel": "Product customer indicators",
       "marginDelta": "+{value} pts",
-      "notFoundTitle": "SaaS Product Not Found",
+      "notFoundTitle": "MebiOS Product Not Found",
       "notFoundDescription": "The product does not exist in the current catalog.",
       "viewCustomer360": "View customer profile",
       "openDoc": "Open document",
@@ -2616,7 +2616,7 @@
       },
       "leadNeed": {
         "PROJECT": "Project",
-        "SAAS": "SaaS",
+        "SAAS": "MebiOS",
         "DIGITAL_TRANSFORMATION": "Digital transformation",
         "OTHER": "Other"
       },
@@ -2659,7 +2659,7 @@
         "pipelineValue": "Expected opportunity value",
         "weightedPipeline": "Weighted: {value}",
         "wonValue": "Closed won value",
-        "wonCount": "{won} won · {lost} lost · {projects} projects · {saas} SaaS"
+        "wonCount": "{won} won · {lost} lost · {projects} projects · {saas} MebiOS"
       },
       "funnel": {
         "title": "Conversion Funnel (Total)",
@@ -2848,21 +2848,21 @@
       "closeWonPartnerActivated": "Customer \"{name}\" activated (ACTIVE).",
       "closeWonProjectCreated": "Closed won and created project \"{name}\" (Planned).",
       "closeWonProjectLinked": "Closed won and linked to an existing project.",
-      "closeWonSaasCreated": "Closed won and created SaaS subscription \"{name}\".",
+      "closeWonSaasCreated": "Closed won and created MebiOS subscription \"{name}\".",
       "projectCreateNew": "Create new project (PLANNED)",
-      "saasSection": "Linked SaaS Subscription",
+      "saasSection": "Linked MebiOS Subscription",
       "saasStatus": {
         "NEW": "New",
         "ACTIVE": "Active"
       },
       "placeholders": {
         "province": "Select province",
-        "saasProduct": "Select SaaS product",
+        "saasProduct": "Select MebiOS product",
         "saasCategory": "Select plan (optional)",
         "billingCycle": "From plan / auto"
       },
       "validation": {
-        "saasProductRequired": "Select a SaaS product when closing a SaaS opportunity.",
+        "saasProductRequired": "Select a MebiOS product when closing a MebiOS opportunity.",
         "provinceRequired": "Select a province to enable Digital Transformation on the partner."
       },
       "hints": {
@@ -2894,9 +2894,9 @@
         "projectStartDate": "Project start date",
         "managerUserId": "Project manager",
         "provinceId": "Province (Digital Transform)",
-        "saasProduct": "SaaS product",
-        "saasCategory": "SaaS plan",
-        "saasSubscription": "SaaS subscription",
+        "saasProduct": "MebiOS product",
+        "saasCategory": "MebiOS plan",
+        "saasSubscription": "MebiOS subscription",
         "billingCycle": "Billing cycle",
         "mrr": "MRR",
         "saasStartDate": "Subscription start date",
@@ -2915,7 +2915,7 @@
     },
     "customers": {
       "title": "Customer Portfolio",
-      "subtitle": "Track customer revenue, active projects, SaaS adoption and cross-sell opportunities.",
+      "subtitle": "Track customer revenue, active projects, MebiOS adoption and cross-sell opportunities.",
       "detailTitle": "Customer 360 Profile",
       "searchPlaceholder": "Search by customer name, code, tax code, contact...",
       "filterTitle": "Filter Customers",
@@ -2957,33 +2957,33 @@
       "tabs": {
         "profile": "Profile",
         "projects": "Projects ({count})",
-        "saas": "SaaS Products ({count})",
+        "saas": "MebiOS Products ({count})",
         "opportunities": "Opportunities & Cross-sell ({count})",
         "leads": "Leads ({count})"
       },
       "profileSection": "Customer Profile",
       "projectsSection": "Implementation Projects",
-      "saasSection": "Active SaaS Products",
+      "saasSection": "Active MebiOS Products",
       "opportunitiesSection": "Opportunities & Cross-sell",
       "leadsSection": "Lead History",
       "emptyProjects": "No linked projects for this customer.",
-      "emptySaas": "No SaaS products linked to this customer.",
+      "emptySaas": "No MebiOS products linked to this customer.",
       "emptyOpportunities": "No opportunities recorded for this customer.",
       "emptyLeads": "No leads linked to this customer.",
       "crossSellButton": "Create Cross-sell / Upsell",
       "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
       "saasAttach": {
-        "button": "Attach SaaS plan",
-        "createTitle": "Attach SaaS Plan To Customer",
-        "editTitle": "Edit SaaS Subscription",
+        "button": "Attach MebiOS plan",
+        "createTitle": "Attach MebiOS Plan To Customer",
+        "editTitle": "Edit MebiOS Subscription",
         "submit": "Attach plan",
-        "createSuccess": "SaaS plan attached to customer.",
-        "updateSuccess": "SaaS subscription updated.",
-        "deleteTitle": "Delete SaaS plan “{product}”?",
-        "deleteDescription": "This SaaS subscription will be soft-deleted from the customer and MRR reports.",
-        "deleteSuccess": "SaaS subscription deleted.",
-        "noAccess": "Your account does not have permission to view SaaS subscriptions.",
+        "createSuccess": "MebiOS plan attached to customer.",
+        "updateSuccess": "MebiOS subscription updated.",
+        "deleteTitle": "Delete MebiOS plan “{product}”?",
+        "deleteDescription": "This MebiOS subscription will be soft-deleted from the customer and MRR reports.",
+        "deleteSuccess": "MebiOS subscription deleted.",
+        "noAccess": "Your account does not have permission to view MebiOS subscriptions.",
         "monthUnit": "month"
       },
       "fields": {
@@ -2999,7 +2999,7 @@
         "onboardedDate": "Onboarded date",
         "totalRevenue": "Total revenue",
         "projects": "Projects",
-        "saas": "SaaS",
+        "saas": "MebiOS",
         "openOpportunities": "Open deals"
       },
       "codeRequired": "Please enter a customer code.",
@@ -3217,7 +3217,7 @@
       "plannedExpenses": "Planned expenses",
       "paymentMilestones": "Collections",
       "hr": "HR",
-      "saas": "SaaS"
+      "saas": "MebiOS"
     },
     "finance": {
       "revenueCard": "Revenue By Stream",
@@ -3225,15 +3225,21 @@
       "savedSuccess": "Saved finance data for {month}.",
       "fields": {
         "revProject": "Project revenue",
-        "revSaas": "SaaS",
+        "revSaas": "MebiOS",
         "revService": "Services",
+        "revTraining": "Training revenue",
         "revOther": "Other revenue",
         "cogsProject": "Project COGS",
-        "cogsSaas": "SaaS COGS",
+        "cogsSaas": "MebiOS COGS",
         "cogsService": "Service COGS",
         "cogsOther": "Other COGS",
-        "taxAmount": "Actual CIT paid"
+        "taxAmount": "Actual CIT paid",
+        "notes": "Other revenue note"
       },
+      "placeholders": {
+        "notes": "Required when there is other revenue — e.g. asset disposal, short-term consulting fees..."
+      },
+      "extraRevenueCard": "Training & Other Revenue",
       "kpi": {
         "companyRevenueTotal": "Company total revenue",
         "totalRevenue": "Revenue streams sum",
@@ -3402,9 +3408,9 @@
       }
     },
     "saas": {
-      "subscriptionsCard": "SaaS Subscriptions",
+      "subscriptionsCard": "MebiOS Subscriptions",
       "costsCard": "Monthly Product Operating Costs",
-      "costsSavedSuccess": "Saved SaaS product costs for {month}.",
+      "costsSavedSuccess": "Saved MebiOS product costs for {month}.",
       "allStatuses": "All statuses",
       "tiers": {
         "STARTER": "Starter",
@@ -3420,7 +3426,7 @@
         "product": "Product",
         "customerName": "Customer",
         "planTier": "Plan tier",
-        "category": "SaaS plan",
+        "category": "MebiOS plan",
         "listPrice": "List price at signing",
         "mrr": "Monthly MRR",
         "startDate": "Start date",
@@ -3460,7 +3466,7 @@
       "createdSuccess": "Subscription added.",
       "updatedSuccess": "Subscription updated.",
       "deletedSuccess": "Subscription deleted.",
-      "emptyTitle": "No SaaS Subscriptions",
+      "emptyTitle": "No MebiOS Subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share.",
       "uncategorized": "Uncategorized",
       "pickProductFirst": "Pick a product first...",
@@ -3679,8 +3685,8 @@
         "key": "principles",
         "title": "General Rules",
         "items": [
-          "The first 6 sidebar modules (Finance - Accounting, Projects, SaaS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
-          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products & SaaS packages, Organization & Org Chart, digital-transformation customers.",
+          "The first 6 sidebar modules (Finance - Accounting, Projects, MebiOS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
+          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products & MebiOS packages, Organization & Org Chart, digital-transformation customers.",
           "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
           "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
           "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
@@ -3708,9 +3714,9 @@
               "When Tax is left empty, it defaults to 20% of (Revenue − Cost); Net profit = Revenue − Cost − Tax. Hover a slice for exact values; the per-group cost breakdown is in the Cost chart next to it"
             ],
             [
-              "Revenue (3-line donut chart)",
-              "Automatically aggregated by the backend from the 3 live sidebar modules: Projects (Module 2) · SaaS (Module 3) · Digital Transformation (Module 4)",
-              "No manual revenue-by-source entry needed; backend returns revenue and percentages matching each module directly"
+              "Revenue (5-segment donut chart)",
+              "Projects (Module 2) · MebiOS (Module 3) · Digital Transformation (Module 4): aggregated by the backend from each module's live data. Training · Other: System Settings → Data entry → pick a month → Finance tab → Training & Other Revenue card → Training revenue / Other revenue fields",
+              "The backend sums the months in the selected period and returns percentages. Other revenue requires the Other revenue note. E.g. 12/2026: Training revenue 500,000,000, Other revenue 200,000,000 (note “Old equipment disposal”) → Training slice 0.5 bn, Other slice 0.2 bn"
             ],
             [
               "Cost (donut chart)",
@@ -3776,8 +3782,8 @@
               "Contract value, not recognized revenue. Top 4 projects, the rest grouped as Other"
             ],
             [
-              "SaaS",
-              "System Settings → Data entry → SaaS → SaaS subscriptions, or Partners & Customers → Customer → Detail → SaaS Products tab",
+              "MebiOS",
+              "System Settings → Data entry → MebiOS → MebiOS subscriptions, or Partners & Customers → Customer → Detail → MebiOS Products tab",
               "Active subscriptions only, shown as ARR = MRR × 12"
             ],
             [
@@ -3787,7 +3793,7 @@
             ],
             [
               "Customer Distribution By Business Line (3 monthly lines)",
-              "Aggregated across 3 lines: Projects (non-DT customers), SaaS (active subscriptions), Digital transformation (DT customers)",
+              "Aggregated across 3 lines: Projects (non-DT customers), MebiOS (active subscriptions), Digital transformation (DT customers)",
               "Displays 3 separate trend lines changing month by month across the year"
             ]
           ]
@@ -3834,8 +3840,8 @@
             ],
             [
               "Detail → Project Profile, Workstream / Products",
-              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), SaaS subscriptions, Contract & Phases tab (contract value)",
-              "Linked SaaS subscriptions come first (product + plan); otherwise legacy linked products; when both are empty, phases are shown"
+              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), MebiOS subscriptions, Contract & Phases tab (contract value)",
+              "Linked MebiOS subscriptions come first (product + plan); otherwise legacy linked products; when both are empty, phases are shown"
             ],
             [
               "Detail → Project Team Structure",
@@ -3872,29 +3878,29 @@
       },
       {
         "key": "m3Saas",
-        "title": "Module 3 · SaaS",
-        "intro": "Each SaaS product owns its own packages (1–N relation, e.g. CRM has Free / Basic / Pro; DAT has Plus / Enterprise). Revenue, MRR/ARR and customer status in Module 3 are computed directly from SaaS subscriptions.",
+        "title": "Module 3 · MebiOS",
+        "intro": "Each MebiOS product owns its own packages (1–N relation, e.g. CRM has Free / Basic / Pro; DAT has Plus / Enterprise). Revenue, MRR/ARR and customer status in Module 3 are computed directly from MebiOS subscriptions.",
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
-              "SaaS Products & Product-owned Packages (1–N)",
-              "System Settings → Catalogs → Products → open Product Detail → Product SaaS Packages section",
-              "Quick-create common tiers (Free, Basic, Plus, Pro, Enterprise) with list price and billing cycle (Monthly / Quarterly / Yearly). The standalone SaaS tag catalog tab has been removed"
+              "MebiOS Products & Product-owned Packages (1–N)",
+              "System Settings → Catalogs → Products → open Product Detail → Product MebiOS Packages section",
+              "Quick-create common tiers (Free, Basic, Plus, Pro, Enterprise) with list price and billing cycle (Monthly / Quarterly / Yearly). The standalone MebiOS tag catalog tab has been removed"
             ],
             [
-              "SaaS Subscriptions (Revenue, MRR / ARR, Monthly Growth)",
-              "System Settings → Data entry → SaaS → Add subscription, or directly in Partners & Customers → Customer → Detail → SaaS Products tab",
-              "Flow: Customer → Product (required) → SaaS Package. The Package dropdown filters to the selected product's packages and auto-suggests monthly MRR"
+              "MebiOS Subscriptions (Revenue, MRR / ARR, Monthly Growth)",
+              "System Settings → Data entry → MebiOS → Add subscription, or directly in Partners & Customers → Customer → Detail → MebiOS Products tab",
+              "Flow: Customer → Product (required) → MebiOS Package. The Package dropdown filters to the selected product's packages and auto-suggests monthly MRR"
             ],
             [
               "Active Customers, Customer Structure, Customer Status (New / Returning / Renewal due / Churned)",
-              "Aggregated from the SaaS Portfolio API based on entered SaaS subscriptions",
+              "Aggregated from the MebiOS Portfolio API based on entered MebiOS subscriptions",
               "Renewal due tracks subscriptions approaching end date; Churned reflects Canceled / Inactive subscriptions"
             ],
             [
-              "SaaS Product Detail page",
-              "Aggregated from Product metadata, its SaaS Packages and linked subscriptions",
+              "MebiOS Product Detail page",
+              "Aggregated from Product metadata, its MebiOS Packages and linked subscriptions",
               "Shows monthly revenue, MRR/ARR, active customers and package breakdown for that product"
             ]
           ]
@@ -3941,7 +3947,7 @@
             [
               "Opportunities (Opty), Conversion Funnel By Month, Line-specific Close-Won",
               "System Settings → CRM Management → Opty → Create opportunity, or Lead → Convert to opportunity. Stage changes and Close won are available only in CRM Management; Partners & Customers → Opty shows read-only cards and details. After a successful stage change, Pipeline totals are refreshed from BE. From Customer → customer details → Lead/Opty tab, select a record to open its management details according to permissions.",
-              "Close-Won branches automatically by Need type (Project / Digital transformation / SaaS) to create or link a Project, DT customer or SaaS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
+              "Close-Won branches automatically by Need type (Project / Digital transformation / MebiOS) to create or link a Project, DT customer or MebiOS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
             ],
             [
               "Existing customers, Customer Portfolio & Province Filter",
@@ -3949,9 +3955,9 @@
               "Filterable by Status (Active / Draft / Inactive), Province, Industry and Owner"
             ],
             [
-              "Attach & Manage SaaS Packages on Customer 360",
-              "Customer → open Customer Detail → SaaS Products tab → click “+ Attach SaaS package” (pick Product → SaaS Package → MRR & dates)",
-              "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → SaaS and Module 3"
+              "Attach & Manage MebiOS Packages on Customer 360",
+              "Customer → open Customer Detail → MebiOS Products tab → click “+ Attach MebiOS package” (pick Product → MebiOS Package → MRR & dates)",
+              "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → MebiOS and Module 3"
             ],
             [
               "Priority Leads",
@@ -4000,6 +4006,10 @@
               "1 → Executive → P&L Overview (outer-ring Tax slice)"
             ],
             [
+              "Data entry → Finance → Training & Other Revenue (Training revenue, Other revenue, Other revenue note)",
+              "1 → Executive → Revenue (Training slice, Other slice)"
+            ],
+            [
               "Data entry → Accounting documents → Add document / Categories",
               "1 → Executive → Accounting Documents"
             ],
@@ -4018,14 +4028,14 @@
               "1 → HR → Workforce (Average personnel cost)"
             ],
             [
-              "Catalogs → Products → Product Detail → Product SaaS Packages",
-              "SaaS Package dropdown when creating subscriptions (Data entry → SaaS, Customer → SaaS Products tab, Opty → Close-Won SaaS) and Module 3 → Product Detail"
+              "Catalogs → Products → Product Detail → Product MebiOS Packages",
+              "MebiOS Package dropdown when creating subscriptions (Data entry → MebiOS, Customer → MebiOS Products tab, Opty → Close-Won MebiOS) and Module 3 → Product Detail"
             ],
             [
-              "Data entry → SaaS → SaaS subscriptions (or Customer → Detail → SaaS Products tab)",
-              "1 → Business → SaaS and Customer Distribution; 3 → SaaS (portfolio & product detail); 6 → Customer (SaaS product count & SaaS Products tab)"
+              "Data entry → MebiOS → MebiOS subscriptions (or Customer → Detail → MebiOS Products tab)",
+              "1 → Business → MebiOS and Customer Distribution; 3 → MebiOS (portfolio & product detail); 6 → Customer (MebiOS product count & MebiOS Products tab)"
             ],
-            ["Data entry → SaaS → Product operating cost", "Not shown on any BOD screen yet"],
+            ["Data entry → MebiOS → Product operating cost", "Not shown on any BOD screen yet"],
             [
               "Customer → Digital transformation + province, then that customer's projects",
               "1 → Business → Digital Transformation By Province and Customer Distribution; 4 → Government Digital Transformation (including Revenue Breakdown By Province)"
@@ -4068,11 +4078,16 @@
         "intro": "System Settings → Data entry → pick 11/2026 → Finance tab.",
         "table": {
           "columns": ["Field", "Value"],
-          "rows": [["Corporate income tax paid", "50,000,000"]]
+          "rows": [
+            ["Corporate income tax paid", "50,000,000"],
+            ["Training revenue", "500,000,000"],
+            ["Other revenue", "200,000,000"],
+            ["Other revenue note", "Old equipment disposal"]
+          ]
         },
         "notes": [
           "Shows in Module 1 → Executive → P&L Overview (outer-ring Tax slice; left empty defaults to 20% of Gross profit).",
-          "The 3-line Revenue donut is aggregated automatically by the backend from Projects, SaaS, and Digital Transformation; COGS comes from the Company expenses year grid."
+          "The 5-segment Revenue donut: Projects, MebiOS and Digital Transformation are aggregated by the backend; Training and Other come from this tab's Training & Other Revenue card. Other revenue requires a note. COGS comes from the Company expenses year grid."
         ]
       },
       {
@@ -4179,7 +4194,7 @@
               "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; COGS totals all Company expenses; Gross profit = Revenue − COGS."
             ],
             [
-              "Cannot pick a SaaS package when adding a subscription",
+              "Cannot pick a MebiOS package when adding a subscription",
               "Select a Product first, because each product owns its own packages (1–N). If the product has no packages yet, open Catalogs → Products → Product Detail to create them."
             ],
             [
@@ -4188,7 +4203,7 @@
             ],
             [
               "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",
-              "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue card or the Finance tab."
+              "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue card or the Finance tab."
             ]
           ]
         }
@@ -4207,7 +4222,7 @@
     "saveIdle": "Save totals",
     "discard": "Discard changes",
     "saved": "Saved total revenue for {year}.",
-    "mismatchHint": "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other in Data entry → Finance."
+    "mismatchHint": "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other in Data entry → Finance."
   },
   "accountingDocuments": {
     "tabs": {

@@ -97,7 +97,7 @@
     "subtitle": "Nguồn lực theo mảng việc",
     "aria": "Biểu đồ vòng phân bổ nhân sự theo hoạt động",
     "project": "Dự án",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "rnd": "R&D / AI",
     "sales": "KD & CSKH",
     "ops": "Vận hành"
@@ -211,7 +211,7 @@
   },
   "divisions": {
     "project": "Dự Án",
-    "saas": "SaaS",
+    "saas": "MebiOS",
     "backoffice": "HCNS · KT · Pháp Chế",
     "bod": "BOD"
   },
