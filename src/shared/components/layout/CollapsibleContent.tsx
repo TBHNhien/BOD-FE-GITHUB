@@ -44,14 +44,16 @@ export const CollapsibleContent = ({
         setSettledOpen(open);
       }}
       className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-macos)]",
+        // `minmax(0,1fr)` + `min-w-0`: nội dung rộng (sơ đồ tổ chức `min-w-max`) cuộn trong thẻ của nó,
+        // không nới cột grid làm thẻ lấn ra ngoài khung section và cả trang cuộn ngang.
+        "grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-macos)]",
         open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0",
         className,
       )}
     >
       <div
         className={cn(
-          "min-h-0",
+          "min-h-0 min-w-0",
           allowOverflow ? "overflow-visible" : "overflow-hidden",
           innerClassName,
         )}

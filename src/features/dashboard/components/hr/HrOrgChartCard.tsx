@@ -3,7 +3,8 @@
 import { Network } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
-import { ErrorState, SectionCard, Skeleton } from "@/shared/components";
+import { ErrorState, SectionCard, Skeleton, ZoomControls } from "@/shared/components";
+import { useFitZoom } from "@/shared/hooks/use-fit-zoom";
 import { formatNumber } from "@/shared/utils/format.utils";
 
 interface HrOrgChartCardProps {
@@ -99,6 +100,11 @@ export const HrOrgChartCard = ({
 
   const bod = roots.find((node) => node.level === 0) ?? roots[0];
   const levelOne = bod?.children ?? [];
+  const showTree = !error && !isLoading && Boolean(bod);
+
+  // Vừa khung lại khi cây hiện ra hoặc dữ liệu cây đổi; khung đổi kích thước thì hook tự theo dõi.
+  const { viewportRef, contentRef, zoom, zoomIn, zoomOut, zoomFit, canZoomIn, canZoomOut } =
+    useFitZoom({ fitKey: showTree ? roots : null });
 
   return (
     <SectionCard
@@ -106,6 +112,23 @@ export const HrOrgChartCard = ({
       titleIcon={Network}
       title={title ?? t("orgChart.title")}
       className={className}
+      headerRight={
+        showTree && (
+          <ZoomControls
+            zoom={zoom}
+            canZoomIn={canZoomIn}
+            canZoomOut={canZoomOut}
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onFit={zoomFit}
+            labels={{
+              in: t("orgChart.zoom.in"),
+              out: t("orgChart.zoom.out"),
+              fit: t("orgChart.zoom.fit"),
+            }}
+          />
+        )
+      }
     >
       {Boolean(error) && <ErrorState error={error} onRetry={onRetry} />}
       {!error && isLoading && <Skeleton className="h-56 w-full rounded-2xl" />}
@@ -113,8 +136,8 @@ export const HrOrgChartCard = ({
         <p className="text-muted-foreground py-6 text-center text-sm">{t("orgChart.empty")}</p>
       )}
       {!error && !isLoading && bod ? (
-        <div className="max-h-[70vh] overflow-auto">
-          <div className="flex min-w-max flex-col items-center">
+        <div ref={viewportRef} className="max-h-[70vh] overflow-auto">
+          <div ref={contentRef} className="flex min-w-max flex-col items-center" style={{ zoom }}>
             <RolePill tone="bod" label={resolveOrgNodeLabel(bod, locale)} />
             {levelOne.length === 0 ? (
               <p className="text-muted-foreground py-4 text-center text-sm">

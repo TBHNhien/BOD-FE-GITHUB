@@ -1,29 +1,13 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import {
-  ChevronDown,
-  Network,
-  Pencil,
-  RotateCcw,
-  UserCog,
-  UserRound,
-  Users,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+import { ChevronDown, Network, Pencil, UserCog, UserRound, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { AppButton, SectionCard } from "@/shared/components";
+import { AppButton, SectionCard, ZoomControls } from "@/shared/components";
+import { useFitZoom } from "@/shared/hooks/use-fit-zoom";
 import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
 import type { OrgChartNode } from "../types/org-chart.type";
 import { resolveOrgNodeLabel } from "../utils/org-chart.tree";
-
-const ZOOM_MIN = 0.4;
-const ZOOM_MAX = 1.5;
-const ZOOM_STEP = 0.1;
-const ZOOM_DEFAULT = 1;
-const FIT_PADDING_PX = 8;
 
 const DownLink = ({ stem = "h-3" }: { stem?: string }) => (
   <span className="flex flex-col items-center" aria-hidden>
@@ -173,9 +157,6 @@ const OrgChildrenRow = ({
   );
 };
 
-const clampZoom = (value: number) =>
-  Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(value * 100) / 100));
-
 /** Cây sơ đồ đa tầng — auto-fit bề ngang khung; ± chỉnh tay; nút xoay = vừa khung lại. */
 export const OrgChartTreeCard = ({
   roots,
@@ -185,11 +166,6 @@ export const OrgChartTreeCard = ({
 }: OrgChartTreeCardProps) => {
   const t = useTranslations("orgChart");
   const locale = useLocale();
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(ZOOM_DEFAULT);
-  const [autoFit, setAutoFit] = useState(true);
-
   const bod = roots.find((node) => node.level === 0) ?? roots[0];
   const levelOne = bod?.children ?? [];
 
@@ -202,90 +178,19 @@ export const OrgChartTreeCard = ({
     headcountLabel: t("actions.editHeadcount"),
   };
 
-  const fitToViewport = useCallback(() => {
-    const viewport = viewportRef.current;
-    const content = contentRef.current;
-    if (!viewport || !content) return;
-
-    // Đo kích thước tự nhiên ở 100% để tránh lệch khi đang zoom.
-    const previousZoom = content.style.zoom;
-    content.style.zoom = "1";
-    const naturalWidth = content.scrollWidth;
-    content.style.zoom = previousZoom;
-
-    if (naturalWidth <= 0) return;
-
-    const available = Math.max(viewport.clientWidth - FIT_PADDING_PX, 1);
-    setZoom(clampZoom(Math.min(ZOOM_DEFAULT, available / naturalWidth)));
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!autoFit) return;
-    fitToViewport();
-  }, [autoFit, fitToViewport, roots, bod?.id, levelOne.length]);
-
-  useLayoutEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(() => {
-      if (autoFit) fitToViewport();
-    });
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, [autoFit, fitToViewport]);
-
-  const zoomOut = () => {
-    setAutoFit(false);
-    setZoom((prev) => clampZoom(prev - ZOOM_STEP));
-  };
-  const zoomIn = () => {
-    setAutoFit(false);
-    setZoom((prev) => clampZoom(prev + ZOOM_STEP));
-  };
-  const zoomFit = () => {
-    setAutoFit(true);
-    fitToViewport();
-  };
+  const { viewportRef, contentRef, zoom, zoomIn, zoomOut, zoomFit, canZoomIn, canZoomOut } =
+    useFitZoom({ fitKey: roots });
 
   const zoomControls = (
-    <div className="flex items-center gap-1.5">
-      <AppButton
-        type="button"
-        variant="outline"
-        size="sm"
-        className="size-8 p-0"
-        aria-label={t("zoom.out")}
-        disabled={zoom <= ZOOM_MIN}
-        onClick={zoomOut}
-      >
-        <ZoomOut className="size-3.5" />
-      </AppButton>
-      <span className="text-muted-foreground min-w-12 text-center text-xs font-semibold tabular-nums">
-        {Math.round(zoom * 100)}%
-      </span>
-      <AppButton
-        type="button"
-        variant="outline"
-        size="sm"
-        className="size-8 p-0"
-        aria-label={t("zoom.in")}
-        disabled={zoom >= ZOOM_MAX}
-        onClick={zoomIn}
-      >
-        <ZoomIn className="size-3.5" />
-      </AppButton>
-      <AppButton
-        type="button"
-        variant="outline"
-        size="sm"
-        className="size-8 p-0"
-        aria-label={t("zoom.fit")}
-        onClick={zoomFit}
-      >
-        <RotateCcw className="size-3.5" />
-      </AppButton>
-    </div>
+    <ZoomControls
+      zoom={zoom}
+      canZoomIn={canZoomIn}
+      canZoomOut={canZoomOut}
+      onZoomIn={zoomIn}
+      onZoomOut={zoomOut}
+      onFit={zoomFit}
+      labels={{ in: t("zoom.in"), out: t("zoom.out"), fit: t("zoom.fit") }}
+    />
   );
 
   if (!bod) {

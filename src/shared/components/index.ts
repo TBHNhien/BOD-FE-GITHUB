@@ -134,6 +134,7 @@ export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";
 export { ProgressBar, type ProgressTone } from "./charts/ProgressBar";
 export { SectionCard } from "./data-display/SectionCard";
+export { ZoomControls, type ZoomControlsProps } from "./data-display/ZoomControls";
 export {
   EntityLogo,
   getCustomerLogoUrl,
