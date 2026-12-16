@@ -176,7 +176,7 @@ export const CrmFunnelView = () => {
         </AppButton>
       }
     >
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         {funnelQuery.isLoading && <CrmFunnelSkeleton />}
 
         {Boolean(funnelQuery.error) && (
@@ -191,11 +191,12 @@ export const CrmFunnelView = () => {
                 "opacity-65",
             )}
           >
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
               <SectionCard
                 title={t("overview.funnel.title")}
                 titleIcon={TrendingUp}
-                className="h-full lg:col-span-2"
+                stretch
+                className="xl:col-span-5"
                 headerRight={
                   <AppTooltip content={t("overview.funnel.note")} side="left">
                     <button
@@ -223,7 +224,8 @@ export const CrmFunnelView = () => {
               <SectionCard
                 title={t("overview.trend.title")}
                 titleIcon={Layers}
-                className="h-full lg:col-span-3"
+                stretch
+                className="xl:col-span-7"
               >
                 {trendLoading && <CrmTrendChartSkeleton />}
                 {!trendLoading && Boolean(trendError) && (
@@ -291,9 +293,12 @@ export const CrmFunnelView = () => {
                 )}
 
                 {priorityLeads.length > 0 && (
-                  <ul className="divide-border divide-y">
+                  <ul className="divide-border min-w-0 divide-y">
                     {priorityLeads.map((lead, index) => (
-                      <li key={lead.id} className="py-2 first:pt-0 last:pb-0">
+                      <li
+                        key={lead.id}
+                        className="min-w-0 overflow-hidden py-2 first:pt-0 last:pb-0"
+                      >
                         <button
                           type="button"
                           onClick={() => {
@@ -301,29 +306,29 @@ export const CrmFunnelView = () => {
                               router.push(PATHS.CRM.LEAD_DETAIL(lead.id));
                             }
                           }}
-                          className="focus-visible:ring-ring hover:bg-muted/40 flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                          className="focus-visible:ring-ring hover:bg-muted/40 flex w-full min-w-0 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
-                          <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
                             <span
                               aria-hidden
                               className="text-muted-foreground w-4 shrink-0 text-center text-sm font-bold tabular-nums"
                             >
                               {index + 1}
                             </span>
-                            <div className="min-w-0 space-y-0.5">
+                            <div className="min-w-0 flex-1 space-y-0.5">
                               <TruncatedText
                                 text={lead.name || lead.companyName}
                                 lines={1}
                                 className="text-foreground text-sm font-semibold"
                               />
-                              <p className="text-muted-foreground text-xs">
+                              <p className="text-muted-foreground truncate text-xs">
                                 {[lead.name ? lead.companyName : null, lead.industryName]
                                   .filter(Boolean)
                                   .join(" · ") || "—"}
                               </p>
                             </div>
                           </div>
-                          <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
+                          <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]} className="shrink-0">
                             {t(`enums.priority.${lead.priority}`)}
                           </StatusBadge>
                         </button>

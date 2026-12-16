@@ -110,7 +110,6 @@ export interface AccountingFundsSnapshot {
   bankPercent: number | null;
   cashBillion: number | null;
   cashPercent: number | null;
-  runwayMonths: number | null;
 }
 
 export interface AccountingSnapshot {

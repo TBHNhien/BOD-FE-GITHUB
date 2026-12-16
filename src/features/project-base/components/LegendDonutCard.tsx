@@ -33,10 +33,15 @@ interface LegendDonutCardProps {
   mock?: boolean;
 }
 
+/** Tách `"1,2 tỷ (30%)"` → giá trị + phần trăm để `DonutLegend` tô `(xx%)` màu nhạt đúng chuẩn. */
+const splitShare = (text: string) => {
+  const match = /^(.*) \(([^()]*%)\)$/.exec(text);
+  return match ? { value: match[1], share: match[2] } : { value: text, share: undefined };
+};
+
 /**
- * Vòng + chú giải bên phải theo chuẩn lưới 12 cột BOD (10/12/2026):
- * - ≤ 10 dòng chú giải: chia cứng `6:6` (vòng trái, 1 cột chú giải phải).
- * - > 10 dòng chú giải: tự chẻ chú giải làm 2 cột (`6:3:3`).
+ * Cùng bố cục thẻ Doanh Thu (`StructureDonutCard legendLayout="below-split"`): vòng ở trên (`w-40`),
+ * đường nét liền, chú giải `DonutLegend columns={2}` bên dưới; mỗi mục `giá trị (xx%)` cùng dòng.
  */
 export const LegendDonutCard = ({
   title,
@@ -51,7 +56,7 @@ export const LegendDonutCard = ({
   const colored = rows.map((row, i) => ({
     ...row,
     color: row.color ?? PB_PALETTE[i % PB_PALETTE.length],
-    tooltipValue: row.text.split(" (")[0],
+    tooltipValue: splitShare(row.text).value,
   }));
 
   const sliceTotal = colored
@@ -59,38 +64,31 @@ export const LegendDonutCard = ({
     .reduce((sum, row) => sum + Math.max(0, row.value), 0);
   const legendItems = colored
     .filter((row) => !row.hideInLegend)
-    .map((row) => ({
-      key: row.key ?? row.label,
-      label: row.label,
-      color: row.legendOnly ? undefined : row.color,
-      value: row.text,
-      share:
-        !row.legendOnly && !row.text.includes("%") && row.value >= 0
-          ? calculateDonutShare(row.value, sliceTotal)
-          : undefined,
-    }));
-
-  const useTwoColLegend = legendItems.length > 10;
+    .map((row) => {
+      const { value, share } = splitShare(row.text);
+      return {
+        key: row.key ?? row.label,
+        label: row.label,
+        color: row.legendOnly ? undefined : row.color,
+        value,
+        share:
+          share ??
+          (!row.legendOnly && row.value >= 0
+            ? calculateDonutShare(row.value, sliceTotal)
+            : undefined),
+      };
+    });
 
   return (
-    <SectionCard mock={mock} title={title} titleIcon={titleIcon} className={className}>
+    <SectionCard
+      mock={mock}
+      title={title}
+      titleIcon={titleIcon}
+      className={cn("h-full", className)}
+    >
       <div className="@container">
-        <div
-          className={cn(
-            "grid grid-cols-1 items-center justify-items-center gap-4",
-            useTwoColLegend
-              ? "@min-[28rem]:grid-cols-12 @min-[28rem]:justify-items-stretch @min-[28rem]:gap-4"
-              : "sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4",
-          )}
-        >
-          <div
-            className={cn(
-              "mx-auto w-36 max-w-40",
-              useTwoColLegend
-                ? "@min-[28rem]:col-span-6 @min-[28rem]:w-full"
-                : "sm:@min-[18rem]:w-full",
-            )}
-          >
+        <div className="grid grid-cols-1 items-center justify-items-center gap-4">
+          <div className="mx-auto w-40 shrink-0">
             <DonutChart
               fluid
               size={160}
@@ -103,9 +101,9 @@ export const LegendDonutCard = ({
               center={center}
             />
           </div>
-          <div className={cn("w-full min-w-0", useTwoColLegend && "@min-[28rem]:col-span-6")}>
+          <div className="border-border w-full border-t pt-3">
             <DonutLegend
-              className="w-full grid-cols-[minmax(0,1fr)_auto]"
+              columns={2}
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
               items={legendItems}

@@ -1,6 +1,5 @@
 "use client";
 
-import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -9,18 +8,19 @@ import {
   CalendarDays,
   ChartColumnIncreasing,
   ChartPie,
-  CheckCircle2,
-  Clock,
+  ChevronRight,
+  CircleDot,
   Coins,
+  Download,
   Eye,
-  FileSpreadsheet,
   FileText,
   Folder,
+  FolderOpen,
   Layers,
+  ListChecks,
   Mail,
   MapPin,
   Phone,
-  Receipt,
   Target,
   UserRound,
   Users,
@@ -30,27 +30,22 @@ import {
 import { useTranslations } from "next-intl";
 import {
   downloadDocumentFile,
-  type ProjectCostCategory,
   type ProjectOverview,
-  type ProjectPaymentStatus,
   type ProjectResourceRole,
+  type ProjectCostCategory,
+  isKnownProjectDocumentKind,
   useProjectScope,
 } from "@/features/projects";
-import {
-  AppButton,
-  ComboChart,
-  ProgressBar,
-  SectionCard,
-  StatusBadge,
-  toast,
-  type StatusTone,
-} from "@/shared/components";
+import { AppButton, SectionCard, StatusBadge, toast, type StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { LegendDonutCard } from "./LegendDonutCard";
+import { ProjectCumulativeChart } from "./ProjectCumulativeChart";
 
 const BILLION = 1_000_000_000;
+type ProjectDocumentItem = ProjectOverview["documents"][number];
+const NO_VALUE = "—";
 type Money = number | string | null | undefined;
 
 /** Số BE → number; để trống = null (KHÔNG quy về 0). */
@@ -60,11 +55,16 @@ const num = (value: Money): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
-/** VND hiện theo tỷ như các màn khác; tiền tệ khác hiện đủ số kèm mã. */
-const money = (value: Money, currency: string, empty: string): string => {
+/** VND quy về đơn vị Tỷ (tối đa 3 số lẻ — biên bản BOD 16/12); tiền tệ khác hiện đủ số kèm mã. */
+const money = (value: Money, currency: string): string => {
   const n = num(value);
-  if (n === null) return empty;
+  if (n === null) return NO_VALUE;
   return currency === "VND" ? formatBillionVnd(n / BILLION) : `${formatNumber(n)} ${currency}`;
+};
+
+const toBillion = (value: Money): number | null => {
+  const n = num(value);
+  return n === null ? null : n / BILLION;
 };
 
 const ratio = (part: Money, total: Money): number | null => {
@@ -103,33 +103,112 @@ const COST_KEY: Record<
   OTHER: "other",
 };
 
-/** Số tháng của năm đã có số (tháng tương lai BE trả null) — biểu đồ chỉ vẽ tới tháng chốt. */
+/** Tháng của năm đã có số (tháng tương lai BE trả null) — biểu đồ chỉ vẽ tới tháng chốt. */
 const shownMonths = (overview: ProjectOverview) => {
   const [asOfYear, asOfMonth] = overview.asOfDate.split("-").map(Number);
   return overview.monthlyFinance.filter((m) => m.year < asOfYear || m.month <= asOfMonth);
 };
 
-const Mini = ({ icon: Icon, value, label }: { icon: LucideIcon; value: string; label: string }) => (
+const ValueTile = ({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+}) => (
   <div className="bg-muted/50 flex items-center gap-2.5 rounded-xl px-3 py-2.5">
     <Icon aria-hidden className="text-primary size-4 shrink-0" />
     <div className="min-w-0">
-      <p className="text-foreground text-sm leading-tight font-bold tabular-nums sm:text-base">
-        {value}
-      </p>
       <p className="text-muted-foreground text-xs leading-snug">{label}</p>
+      <p className="text-foreground text-base leading-tight font-bold tabular-nums">{value}</p>
     </div>
   </div>
 );
 
 const Center = ({ value, label }: { value: string; label: string }) => (
   <>
-    <span className="text-foreground text-base font-extrabold tabular-nums">{value}</span>
+    <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+      {value}
+    </span>
     <span className="text-muted-foreground text-xs">{label}</span>
   </>
 );
 
 const EmptyNote = ({ text }: { text: string }) => (
   <p className="text-muted-foreground py-6 text-center text-sm leading-relaxed">{text}</p>
+);
+
+/**
+ * Một mốc trong chuỗi mũi tên (Tiến Trình / Giai Đoạn Dự Án): đã xong = xanh nét liền,
+ * chưa xong = xám nét đứt (biên bản BOD 16/12).
+ */
+const StepCard = ({
+  title,
+  lines,
+  done,
+}: {
+  title: string;
+  lines: readonly string[];
+  done: boolean;
+}) => (
+  <div
+    className={cn(
+      "flex h-full min-w-0 flex-1 flex-col justify-center rounded-xl border px-3 py-2.5 text-center",
+      done
+        ? "border-success/70 bg-success-soft/40 border-solid"
+        : "border-muted-foreground/40 border-dashed",
+    )}
+  >
+    <p
+      className={cn(
+        "text-sm leading-snug font-semibold wrap-break-word",
+        done ? "text-success" : "text-muted-foreground",
+      )}
+    >
+      {title}
+    </p>
+    {lines.map((line, i) => (
+      <p
+        key={`${i}-${line}`}
+        className="text-muted-foreground mt-0.5 text-xs leading-snug tabular-nums"
+      >
+        {line}
+      </p>
+    ))}
+  </div>
+);
+
+/** Chuỗi mốc nối mũi tên: hàng ngang khi thẻ đủ rộng, xếp dọc trên thẻ hẹp (điện thoại). */
+const StepChain = ({
+  steps,
+  ariaLabel,
+}: {
+  steps: readonly { key: string; title: string; lines: readonly string[]; done: boolean }[];
+  ariaLabel: string;
+}) => (
+  <div className="@container">
+    <ol
+      aria-label={ariaLabel}
+      className="flex flex-col items-stretch gap-1.5 @min-[34rem]:flex-row"
+    >
+      {steps.map((step, i) => (
+        <li
+          key={step.key}
+          className="flex min-w-0 flex-col items-center gap-1.5 @min-[34rem]:flex-1 @min-[34rem]:flex-row"
+        >
+          <StepCard title={step.title} lines={step.lines} done={step.done} />
+          {i < steps.length - 1 && (
+            <ChevronRight
+              aria-hidden
+              className="text-muted-foreground size-4 shrink-0 rotate-90 @min-[34rem]:rotate-0"
+            />
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
 );
 
 const projectTone = (overview: ProjectOverview): StatusTone => {
@@ -159,119 +238,102 @@ export const ProjectWarnings = ({ overview }: { overview: ProjectOverview }) => 
   );
 };
 
+const PROGRESS_STEPS = ["kickoff", "finalRequirement", "develop", "uat", "golive"] as const;
+
 /**
- * Section 1 — Project 360°: hồ sơ dự án (`project`, `contract`, `salesAccounts`),
- * cơ cấu nhân sự 6 vai trò (`resourceBreakdown`), sản phẩm triển khai (`products`, rỗng thì `phases`).
+ * Project 360°: 9 trường thông tin (biên bản BOD 16/12) · hàng dưới 6–6: Cơ cấu nhân sự | Tiến Trình 5 mốc.
+ * Tiến Trình: BE chưa trả ngày Dự kiến / Thực tế của 5 mốc → mọi mốc đang hiện "—" và trạng thái chưa xong.
  */
-export const Project360Section = ({ overview }: { overview: ProjectOverview }) => {
+export const Project360Section = ({
+  overview,
+  industryName,
+}: {
+  overview: ProjectOverview;
+  industryName: string | null;
+}) => {
   const t = useTranslations("projectBase.detail");
   const tStatus = useTranslations("projects.status");
-  const tArch = useTranslations("projects.architecture");
   const { project, contract, resourceBreakdown: team } = overview;
-  const noData = t("noData");
 
   const start = project.actualStartDate ?? project.startDate;
   const end = project.actualEndDate ?? project.plannedEndDate;
-  const days =
-    start && end
-      ? Math.max(1, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86_400_000))
-      : null;
-  const progress = num(project.progressPercent);
   const sales = overview.salesAccounts.map((s) => s.name).filter(Boolean);
-  // Mã hình thức chưa có nhãn (VD IMPLEMENTATION_CUSTOM) thì hiện nguyên mã.
-  const arch = project.architectureType as Parameters<typeof tArch>[0] | null;
-  let archLabel = "—";
-  if (arch) archLabel = tArch.has(arch) ? tArch(arch) : arch;
 
   const fields: { icon: LucideIcon; label: string; value: string }[] = [
-    { icon: FileText, label: t("p360.code"), value: project.code },
     { icon: Folder, label: t("p360.name"), value: project.name },
-    { icon: Building2, label: t("p360.client"), value: overview.customer?.name ?? "—" },
-    { icon: UserRound, label: t("p360.pm"), value: project.managerName ?? "—" },
-    { icon: Users, label: t("p360.sales"), value: sales.length > 0 ? sales.join(", ") : "—" },
-    { icon: Target, label: t("p360.goal"), value: project.objective || project.description || "—" },
+    { icon: Layers, label: t("p360.industry"), value: industryName ?? NO_VALUE },
+    { icon: Building2, label: t("p360.client"), value: overview.customer?.name ?? NO_VALUE },
+    { icon: Users, label: t("p360.sales"), value: sales.length > 0 ? sales.join(", ") : NO_VALUE },
+    {
+      icon: UserRound,
+      label: t("p360.representative"),
+      value: overview.customer?.contactName ?? NO_VALUE,
+    },
     {
       icon: Coins,
       label: t("p360.value"),
-      value: contract ? money(contract.contractValue, contract.currency, noData) : noData,
+      value: contract ? money(contract.contractValue, contract.currency) : NO_VALUE,
     },
-    { icon: Layers, label: t("p360.form"), value: archLabel },
     {
       icon: CalendarDays,
       label: t("p360.period"),
-      value:
-        days === null
-          ? t("p360.periodNoDays", { start: formatDisplayDate(start), end: formatDisplayDate(end) })
-          : t("p360.periodValue", {
-              start: formatDisplayDate(start),
-              end: formatDisplayDate(end),
-              days,
-            }),
+      value: t("p360.periodNoDays", {
+        start: formatDisplayDate(start),
+        end: formatDisplayDate(end),
+      }),
+    },
+    {
+      icon: Target,
+      label: t("p360.goal"),
+      value: project.objective || project.description || NO_VALUE,
     },
   ];
 
-  // Thuê bao SaaS là nguồn mới; liên kết sản phẩm cũ chỉ dùng khi dự án chưa gắn thuê bao nào.
-  const subscriptions = (overview.saasSubscriptions ?? []).map((s) => ({
-    key: `sub-${s.id}`,
-    name: s.productName,
-    scope: s.saasCategoryName ?? s.planTier ?? "",
-    kind: "product" as const,
+  const steps = PROGRESS_STEPS.map((key) => ({
+    key,
+    title: t(`progress.steps.${key}`),
+    lines: [`${t("progress.planned")}: ${NO_VALUE}`, `${t("progress.actual")}: ${NO_VALUE}`],
+    done: false,
   }));
-  const products =
-    subscriptions.length > 0
-      ? subscriptions
-      : overview.products.map((p) => ({
-          key: `prod-${p.productId}`,
-          name: p.name,
-          scope: [p.code, p.description].filter(Boolean).join(" · "),
-          kind: "product" as const,
-        }));
-  const phases = overview.phases.map(({ phase }) => ({
-    key: `phase-${phase.id}`,
-    name: phase.name,
-    scope: phase.code,
-    kind: "phase" as const,
-  }));
-  const workstreams = products.length > 0 ? products : phases;
 
   return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-      <SectionCard className="xl:col-span-5" title={t("p360.cardTitle")} titleIcon={Folder}>
-        <dl className="divide-border divide-y text-sm">
-          {fields.map((f) => (
-            <div
-              key={f.label}
-              className="flex flex-col gap-1 py-2.5 first:pt-0 sm:flex-row sm:items-start sm:gap-3"
-            >
-              <dt className="text-muted-foreground flex shrink-0 items-center gap-2 sm:w-36">
-                <f.icon aria-hidden className="text-primary size-4 shrink-0" />
-                {f.label}
+    <div className="space-y-5">
+      <SectionCard title={t("p360.cardTitle")} titleIcon={Folder}>
+        <div className="@container">
+          <dl className="grid grid-cols-1 gap-x-6 @min-[40rem]:grid-cols-2">
+            {fields.map((f) => (
+              <div
+                key={f.label}
+                className="border-border flex flex-col gap-1 border-b py-2.5 @min-[24rem]:flex-row @min-[24rem]:items-start @min-[24rem]:gap-3"
+              >
+                <dt className="text-muted-foreground flex shrink-0 items-center gap-2 text-sm @min-[24rem]:w-44">
+                  <f.icon aria-hidden className="text-primary size-4 shrink-0" />
+                  {f.label}
+                </dt>
+                <dd className="text-foreground min-w-0 flex-1 text-sm leading-snug font-medium wrap-anywhere">
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+            <div className="border-border flex flex-col gap-1 border-b py-2.5 @min-[24rem]:flex-row @min-[24rem]:items-center @min-[24rem]:gap-3">
+              <dt className="text-muted-foreground flex shrink-0 items-center gap-2 text-sm @min-[24rem]:w-44">
+                <CircleDot aria-hidden className="text-primary size-4 shrink-0" />
+                {t("p360.status")}
               </dt>
-              <dd className="text-foreground min-w-0 flex-1 leading-snug font-medium wrap-anywhere">
-                {f.value}
+              <dd className="min-w-0 flex-1">
+                <StatusBadge tone={projectTone(overview)} dot>
+                  {tStatus(project.status)}
+                </StatusBadge>
               </dd>
             </div>
-          ))}
-          <div className="flex flex-col gap-1.5 py-2.5 last:pb-0 sm:flex-row sm:items-center sm:gap-3">
-            <dt className="text-muted-foreground flex shrink-0 items-center gap-2 sm:w-36">
-              <Clock aria-hidden className="text-primary size-4 shrink-0" />
-              {t("p360.status")}
-            </dt>
-            <dd className="min-w-0 flex-1 space-y-1.5">
-              <StatusBadge tone={projectTone(overview)} dot>
-                {tStatus(project.status)}
-                {progress !== null && ` (${formatDecimal(progress)}%)`}
-              </StatusBadge>
-              {progress !== null && <ProgressBar value={progress} ariaLabel={t("p360.status")} />}
-            </dd>
-          </div>
-        </dl>
+          </dl>
+        </div>
       </SectionCard>
 
-      <div className="space-y-5 xl:col-span-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {team.isComplete && (team.total ?? 0) > 0 ? (
           <LegendDonutCard
-            title={t("team.title", { count: team.total ?? 0 })}
+            title={t("team.titleNoCount")}
             titleIcon={Users}
             ariaLabel={t("team.aria")}
             rows={team.items.map((r) => ({
@@ -287,33 +349,13 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
           </SectionCard>
         )}
 
-        <SectionCard title={t("workstream.title")} titleIcon={Boxes}>
-          <div className="@container">
-            {workstreams[0]?.kind === "phase" && (
-              <p className="text-muted-foreground mb-3 text-xs">{t("workstream.fromPhases")}</p>
-            )}
-            {workstreams.length === 0 ? (
-              <EmptyNote text={t("workstream.empty")} />
-            ) : (
-              <ul className="grid grid-cols-1 gap-3 @min-[22rem]:grid-cols-2 @min-[36rem]:grid-cols-3">
-                {workstreams.map((w) => (
-                  <li key={w.key} className="bg-muted/50 rounded-xl px-3 py-2.5">
-                    <p className="text-foreground text-sm font-semibold">
-                      {w.kind === "phase" && (
-                        <span className="text-muted-foreground mr-1.5 text-xs font-medium">
-                          {t("workstream.phaseTag")}
-                        </span>
-                      )}
-                      {w.name}
-                    </p>
-                    {Boolean(w.scope) && (
-                      <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{w.scope}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+        <SectionCard
+          centerBody
+          className="lg:col-span-2"
+          title={t("progress.title")}
+          titleIcon={ListChecks}
+        >
+          <StepChain steps={steps} ariaLabel={t("progress.aria")} />
         </SectionCard>
       </div>
     </div>
@@ -321,8 +363,8 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
 };
 
 /**
- * Section 2 — Customer 360°: hồ sơ khách hàng (`customer`), quan hệ hợp tác & danh mục dự án
- * của khách (`customerPortfolio`, cùng loại tiền với dự án đang xem — không cộng khác tiền tệ).
+ * Customer 360°: Thông tin khách hàng · 4 tổng theo khách hàng · Dự án của khách hàng (donut).
+ * Tổng Chi Phí / Tổng Lợi Nhuận theo khách hàng: BE `customerPortfolio` chưa trả → hiện "—".
  */
 export const CustomerSection = ({
   overview,
@@ -334,11 +376,10 @@ export const CustomerSection = ({
   const t = useTranslations("projectBase.detail");
   const { isDx } = useProjectScope();
   const c = overview.customer;
-  const noData = t("noData");
 
   if (!c) {
     return (
-      <SectionCard title={t("customer.title", { name: "—" })} titleIcon={Building2}>
+      <SectionCard title={t("customer.title")} titleIcon={Building2}>
         <EmptyNote text={t("customer.none")} />
       </SectionCard>
     );
@@ -357,27 +398,24 @@ export const CustomerSection = ({
   const rows: { icon: LucideIcon; label: string; value: string }[] = [
     // Chuyển đổi số không có lĩnh vực: thay bằng Tỉnh/Thành của khách hàng.
     isDx
-      ? { icon: MapPin, label: t("customer.province"), value: c.provinceName ?? "—" }
-      : { icon: Layers, label: t("customer.segment"), value: industryName ?? "—" },
-    { icon: MapPin, label: t("customer.address"), value: c.address ?? "—" },
-    { icon: UserRound, label: t("customer.representative"), value: c.contactName ?? "—" },
-    { icon: Phone, label: "", value: c.phone ?? "—" },
-    { icon: Mail, label: "", value: c.email ?? "—" },
+      ? { icon: MapPin, label: t("customer.province"), value: c.provinceName ?? NO_VALUE }
+      : { icon: Layers, label: t("customer.segment"), value: industryName ?? NO_VALUE },
+    { icon: MapPin, label: t("customer.address"), value: c.address ?? NO_VALUE },
+    { icon: UserRound, label: t("customer.representative"), value: c.contactName ?? NO_VALUE },
+    { icon: Phone, label: "", value: c.phone ?? NO_VALUE },
+    { icon: Mail, label: "", value: c.email ?? NO_VALUE },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-12">
-      <SectionCard
-        className="lg:col-span-2 xl:col-span-4 2xl:col-span-5"
-        title={t("customer.title", { name: c.name })}
-        titleIcon={Building2}
-      >
-        <div className="@container">
-          <div className="flex flex-col gap-4 @min-[24rem]:flex-row">
-            <span className="border-border bg-muted/60 text-foreground flex size-16 shrink-0 items-center justify-center rounded-2xl border text-xl font-extrabold @min-[24rem]:size-20 @min-[24rem]:text-2xl">
-              {initials(c.name)}
-            </span>
-            <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+      <SectionCard title={t("customer.title")} titleIcon={Building2}>
+        <div className="flex items-start gap-4">
+          <span className="border-border bg-muted/60 text-foreground flex size-14 shrink-0 items-center justify-center rounded-2xl border text-lg font-extrabold">
+            {initials(c.name)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-foreground text-sm font-bold wrap-break-word">{c.name}</p>
+            <ul className="mt-2 space-y-1.5 text-sm">
               {rows.map((row, i) => (
                 <li key={`${row.label}-${i}`} className="flex items-start gap-2">
                   <row.icon aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
@@ -394,57 +432,42 @@ export const CustomerSection = ({
         </div>
       </SectionCard>
 
-      <SectionCard
-        className="lg:col-span-1 xl:col-span-4 2xl:col-span-3"
-        title={t("relation.title")}
-        titleIcon={Layers}
-      >
+      <SectionCard title={t("relation.title")} titleIcon={Layers}>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <Mini
+          <ValueTile
             icon={Boxes}
-            value={String(group?.projectCount ?? portfolio.projectCount)}
-            label={t("relation.projects")}
-          />
-          <Mini
-            icon={Coins}
-            value={money(group?.contractValue, groupCurrency, noData)}
             label={t("relation.totalValue")}
+            value={money(group?.contractValue, groupCurrency)}
           />
-          <Mini
+          <ValueTile
             icon={ChartColumnIncreasing}
-            value={money(group?.revenue, groupCurrency, noData)}
-            label={t("relation.recognizedRevenue")}
+            label={t("relation.totalCollected")}
+            value={money(group?.revenue, groupCurrency)}
           />
-          <Mini
-            icon={Wallet}
-            value={money(group?.accountsReceivable, groupCurrency, noData)}
-            label={t("relation.receivable")}
-          />
+          <ValueTile icon={Coins} label={t("relation.totalCost")} value={NO_VALUE} />
+          <ValueTile icon={Wallet} label={t("relation.totalProfit")} value={NO_VALUE} />
         </div>
       </SectionCard>
 
       {total !== null && total > 0 && slices.length > 0 ? (
         <LegendDonutCard
-          className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
-          title={t("clientPortfolio.title", { name: c.name })}
+          className="lg:col-span-2 xl:col-span-1"
+          title={t("clientPortfolio.title")}
           titleIcon={ChartPie}
           ariaLabel={t("clientPortfolio.aria")}
           rows={slices.map((p) => ({
             label: p.name,
             value: num(p.contractValue) ?? 0,
-            text: `${money(p.contractValue, groupCurrency, noData)} (${ratio(p.contractValue, total) ?? 0}%)`,
+            text: `${money(p.contractValue, groupCurrency)} (${ratio(p.contractValue, total) ?? 0}%)`,
           }))}
           center={
-            <Center
-              value={money(total, groupCurrency, noData)}
-              label={t("clientPortfolio.center")}
-            />
+            <Center value={money(total, groupCurrency)} label={t("clientPortfolio.center")} />
           }
         />
       ) : (
         <SectionCard
-          className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
-          title={t("clientPortfolio.title", { name: c.name })}
+          className="lg:col-span-2 xl:col-span-1"
+          title={t("clientPortfolio.title")}
           titleIcon={ChartPie}
         >
           <EmptyNote text={t("clientPortfolio.noData")} />
@@ -455,199 +478,101 @@ export const CustomerSection = ({
 };
 
 /**
- * Section 3 — P&L: 5 chỉ số (`finance`), biểu đồ lũy kế theo tháng (`monthlyFinance`),
- * cơ cấu chi phí 6 nhóm (`costBreakdown`, chỉ vẽ khi BE cho `canRenderDonut`).
+ * Finance 360°: Tổng Quan (4 số `finance`) · Hiệu Quả (cột chồng lũy kế `monthlyFinance`) ·
+ * Cơ Cấu Chi Phí (`costBreakdown`, chỉ vẽ khi BE cho `canRenderDonut`).
  */
 export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
   const { finance, costBreakdown: cb } = overview;
-  const noData = t("noData");
   const cur = finance.currency;
 
-  const withShare = (value: Money) => {
-    const share = ratio(value, finance.contractRevenue);
-    const text = money(value, cur, noData);
-    return share === null || num(value) === null ? text : `${text} (${share}%)`;
-  };
-  const margin = num(finance.profitMarginPercent);
-
-  const rows: { icon: LucideIcon; label: string; value: string; strong?: boolean }[] = [
-    { icon: Layers, label: t("pnl.contract"), value: money(finance.contractRevenue, cur, noData) },
-    {
-      icon: ChartColumnIncreasing,
-      label: t("pnl.revenue"),
-      value: withShare(finance.recognizedRevenueCumulative),
-    },
-    { icon: Coins, label: t("pnl.cost"), value: withShare(finance.actualCostCumulative) },
-    { icon: Target, label: t("pnl.grossProfit"), value: money(finance.actualPnL, cur, noData) },
-    {
-      icon: Receipt,
-      label: t("pnl.margin"),
-      value: margin === null ? noData : `${formatDecimal(margin)}%`,
-      strong: true,
-    },
-  ];
-
   const months = shownMonths(overview);
-  const toBn = (v: Money): number | null => {
-    const value = num(v);
-    if (value === null) return null;
-    return Math.round((value / BILLION) * 100) / 100;
-  };
-  const hasSeries = months.some((m) => num(m.revenue) !== null || num(m.cost) !== null);
+  const points = months.map((m) => ({
+    label: `T${m.month}`,
+    cost: toBillion(m.cost),
+    collected: toBillion(m.revenue),
+  }));
+  const hasSeries = points.some((p) => p.cost !== null || p.collected !== null);
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <SectionCard
-        className="lg:col-span-7"
-        title={t("pnl.title")}
+        className="lg:col-span-4 xl:col-span-3"
+        title={t("finance.overviewTitle")}
+        titleIcon={Coins}
+      >
+        <div className="space-y-2">
+          <ValueTile
+            icon={Layers}
+            label={t("finance.value")}
+            value={money(finance.contractRevenue, cur)}
+          />
+          <ValueTile
+            icon={ChartColumnIncreasing}
+            label={t("finance.collected")}
+            value={money(finance.recognizedRevenueCumulative, cur)}
+          />
+          <ValueTile
+            icon={Coins}
+            label={t("finance.cost")}
+            value={money(finance.actualCostCumulative, cur)}
+          />
+          <ValueTile
+            icon={Target}
+            label={t("finance.profit")}
+            value={money(finance.actualPnL, cur)}
+          />
+        </div>
+      </SectionCard>
+
+      <SectionCard
+        className="lg:col-span-8 xl:col-span-5"
+        title={t("finance.efficiencyTitle")}
         titleIcon={ChartColumnIncreasing}
       >
-        <div className="@container">
-          <div className="flex flex-col gap-5 @min-[42rem]:flex-row">
-            <dl className="w-full shrink-0 space-y-2 @min-[42rem]:w-[17.5rem]">
-              {rows.map((r) => (
-                <div
-                  key={r.label}
-                  className="bg-muted/50 flex items-center gap-2.5 rounded-xl px-3 py-2"
-                >
-                  <r.icon aria-hidden className="text-primary size-4 shrink-0" />
-                  <dt className="text-muted-foreground min-w-0 flex-1 text-xs leading-snug">
-                    {r.label}
-                  </dt>
-                  <dd
-                    className={cn(
-                      "text-foreground shrink-0 text-sm font-bold tabular-nums",
-                      r.strong && margin !== null && "text-success text-base",
-                    )}
-                  >
-                    {r.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="min-w-0 flex-1">
-              <p className="text-foreground mb-1 text-center text-xs font-semibold">
-                {t("pnl.chartTitle")}
-              </p>
-              {hasSeries ? (
-                <>
-                  <ComboChart
-                    xAxis="month"
-                    yAxis="billionVnd"
-                    ariaLabel={t("pnl.aria")}
-                    labels={months.map((m) => `T${m.month}`)}
-                    height={210}
-                    bars={[
-                      {
-                        label: t("pnl.revenueLegend"),
-                        color: CHART_PALETTE[0],
-                        values: months.map((m) => toBn(m.revenue)),
-                      },
-                      {
-                        label: t("pnl.costLegend"),
-                        color: CHART_PALETTE[1],
-                        values: months.map((m) => toBn(m.cost)),
-                      },
-                    ]}
-                    lines={[
-                      {
-                        label: t("pnl.profitLegend"),
-                        color: CHART_PALETTE[2],
-                        values: months.map((m) => toBn(m.profit)),
-                      },
-                    ]}
-                  />
-                  <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-[11px] whitespace-nowrap">
-                    {(
-                      [
-                        ["revenueLegend", CHART_PALETTE[0]],
-                        ["costLegend", CHART_PALETTE[1]],
-                        ["profitLegend", CHART_PALETTE[2]],
-                      ] as const
-                    ).map(([key, color]) => (
-                      <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
-                        <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-                        {t(`pnl.${key}`)}
-                      </span>
-                    ))}
-                  </div>
-                  {(overview.unassignedPhaseCount ?? 0) > 0 && (
-                    <p className="text-muted-foreground mt-2 text-center text-xs">
-                      {t("pnl.unassigned", { count: overview.unassignedPhaseCount ?? 0 })}
-                    </p>
-                  )}
-                </>
-              ) : (
-                <EmptyNote text={t("pnl.noData")} />
-              )}
-            </div>
-          </div>
-        </div>
+        {hasSeries && cur === "VND" ? (
+          <ProjectCumulativeChart
+            points={points}
+            projectValue={toBillion(finance.contractRevenue)}
+            ariaLabel={t("finance.aria")}
+            legend={{
+              cost: t("finance.costLegend"),
+              profit: t("finance.profitLegend"),
+              collected: t("finance.collectedLegend"),
+              value: t("finance.valueLine"),
+            }}
+          />
+        ) : (
+          <EmptyNote text={t("finance.noData")} />
+        )}
       </SectionCard>
 
       {cb.canRenderDonut ? (
         <LegendDonutCard
-          className="lg:col-span-5"
-          title={`${t("costs.title")} (${money(cb.totalBreakdown, cb.currency, noData)})`}
+          className="lg:col-span-12 xl:col-span-4"
+          title={t("costs.title")}
           titleIcon={ChartPie}
           ariaLabel={t("costs.aria")}
           rows={cb.items.map((c) => ({
             label: t(`costs.groups.${COST_KEY[c.category]}`),
             value: num(c.amount) ?? 0,
-            text: `${formatDecimal(num(c.percentage) ?? 0)}%`,
+            text: `${money(c.amount, cb.currency)} (${formatDecimal(num(c.percentage) ?? 0)}%)`,
           }))}
           center={
-            <Center
-              value={money(cb.totalBreakdown, cb.currency, noData)}
-              label={t("costs.center")}
-            />
+            <Center value={money(cb.totalBreakdown, cb.currency)} label={t("costs.center")} />
           }
         />
       ) : (
-        <SectionCard className="lg:col-span-5" title={t("costs.title")} titleIcon={ChartPie}>
+        <SectionCard
+          className="lg:col-span-12 xl:col-span-4"
+          title={t("costs.title")}
+          titleIcon={ChartPie}
+        >
           <EmptyNote text={t("costs.incomplete")} />
         </SectionCard>
       )}
     </div>
   );
-};
-
-const PHASE_STYLE: Record<"accepted" | "inProgress" | "pending", { dot: string; line: string }> = {
-  accepted: { dot: "bg-success text-white", line: "bg-success" },
-  inProgress: { dot: "bg-warning text-white", line: "bg-border" },
-  pending: { dot: "bg-card border-border border-2", line: "bg-border" },
-};
-
-const PAYMENT_TONE: Record<ProjectPaymentStatus, StatusTone> = {
-  NOT_RECEIVED: "warning",
-  PARTIAL: "info",
-  COLLECTED: "success",
-};
-
-const PHASE_TONE: Record<ProjectOverview["phases"][number]["phase"]["status"], StatusTone> = {
-  NOT_ACCEPTED: "neutral",
-  UAT: "warning",
-  PENDING_ACCEPTANCE: "warning",
-  PARTIALLY_ACCEPTED: "info",
-  ACCEPTED: "success",
-  PLANNED: "neutral",
-  IN_PROGRESS: "warning",
-  ON_HOLD: "neutral",
-  CANCELLED: "danger",
-};
-
-const phaseState = (status: string) => {
-  if (status === "ACCEPTED") return "accepted" as const;
-  if (
-    status === "IN_PROGRESS" ||
-    status === "UAT" ||
-    status === "PENDING_ACCEPTANCE" ||
-    status === "PARTIALLY_ACCEPTED"
-  ) {
-    return "inProgress" as const;
-  }
-  return "pending" as const;
 };
 
 /** Mở PDF ở tab mới — mở tab trước khi tải để trình duyệt không chặn popup. */
@@ -665,168 +590,159 @@ const openPdf = async (projectId: number, fileId: number) => {
   }
 };
 
+const saveFile = async (projectId: number, fileId: number, fileName: string) => {
+  const blob = await downloadDocumentFile(projectId, fileId);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+};
+
+/** Một nhóm hồ sơ: Tên · Ngày Cập Nhật · Xem File · Tải File (giống Hồ Sơ Kế Toán). */
+const DocGroup = ({
+  title,
+  docs,
+  busyId,
+  onView,
+  onDownload,
+}: {
+  title: string;
+  docs: readonly ProjectDocumentItem[];
+  busyId: number | null;
+  onView: (doc: ProjectDocumentItem) => void;
+  onDownload: (doc: ProjectDocumentItem) => void;
+}) => {
+  const t = useTranslations("projectBase.detail.contract");
+  return (
+    <div className="min-w-0">
+      <p className="text-foreground flex items-center gap-2 text-sm font-semibold">
+        <FolderOpen aria-hidden className="text-primary size-4 shrink-0" />
+        {title}
+      </p>
+      {docs.length === 0 ? (
+        <p className="text-muted-foreground py-4 text-sm">{t("groupEmpty")}</p>
+      ) : (
+        <ul className="divide-border mt-1 divide-y divide-dashed">
+          {docs.map((doc) => {
+            const busy = busyId === doc.file.fileAttachmentId;
+            return (
+              <li key={doc.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+                <div className="flex min-w-0 flex-1 basis-48 items-start gap-2">
+                  <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+                  <div className="min-w-0">
+                    {/* Tên hồ sơ luôn xuống dòng đủ chữ, không cắt "...". */}
+                    <p className="text-foreground text-sm font-medium wrap-break-word">
+                      {doc.displayName}
+                    </p>
+                    <p className="text-muted-foreground mt-0.5 text-xs">
+                      {isKnownProjectDocumentKind(doc.type) ? t(`kind.${doc.type}`) : doc.type} ·{" "}
+                      {t("updated")}: {formatDisplayDate(doc.documentDate)}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={busy}
+                    onClick={() => onView(doc)}
+                    leftIcon={<Eye className="size-3.5" />}
+                  >
+                    {t("viewFile")}
+                  </AppButton>
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={busy}
+                    onClick={() => onDownload(doc)}
+                    leftIcon={<Download className="size-3.5" />}
+                  >
+                    {t("downloadFile")}
+                  </AppButton>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+};
+
 /**
- * Section 4 — chứng từ PDF (`documents`), nghiệm thu & thanh toán (`phases`).
- * shortcut: biểu đồ thu/chi theo tháng đã gỡ (FE không còn nhập monthlyCash); BE dọn MONTHLY_CASH sau.
+ * Contract 360: Hồ Sơ (SOW | Tài Liệu Hợp Đồng) · Giai Đoạn Dự Án (các đợt nghiệm thu / thanh toán).
+ * Đợt đã nghiệm thu = xanh nét liền; còn lại = xám nét đứt.
  */
-export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview }) => {
+export const ProjectContractSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
-  const tPhase = useTranslations("projects.phaseStatus");
-  const tPayment = useTranslations("projects.phasePaymentStatus");
-  const tDocStatus = useTranslations("projects.dossier.status");
-  // BE trả chữ tự do hoặc mã (SIGNED…); mã đã có nhãn thì dịch, còn lại hiện nguyên văn.
-  const docStatusLabel = (raw: string) => {
-    const key = raw as Parameters<typeof tDocStatus>[0];
-    return tDocStatus.has(key) ? tDocStatus(key) : raw;
-  };
-  const [openingId, setOpeningId] = useState<number | null>(null);
-  const { finance } = overview;
-  const noData = t("noData");
-  const cur = finance.currency;
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const cur = overview.finance.currency;
 
   const docs = [...overview.documents].sort((a, b) =>
     (b.documentDate ?? "").localeCompare(a.documentDate ?? ""),
   );
+  const sowDocs = docs.filter((d) => d.type === "SOW");
+  const contractDocs = docs.filter((d) => d.type !== "SOW");
 
-  const onView = async (fileId: number) => {
-    setOpeningId(fileId);
+  const run = async (doc: ProjectDocumentItem, action: () => Promise<void>) => {
+    setBusyId(doc.file.fileAttachmentId);
     try {
-      await openPdf(overview.projectId, fileId);
+      await action();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("docs.openFailed"));
     } finally {
-      setOpeningId(null);
+      setBusyId(null);
     }
   };
+  const onView = (doc: ProjectDocumentItem) =>
+    void run(doc, () => openPdf(overview.projectId, doc.file.fileAttachmentId));
+  const onDownload = (doc: ProjectDocumentItem) =>
+    void run(doc, () => saveFile(overview.projectId, doc.file.fileAttachmentId, doc.file.fileName));
+
+  const phases = [...overview.phases].sort((a, b) => a.phase.sequence - b.phase.sequence);
+  const phaseSteps = phases.map((row, i) => {
+    const { phase } = row;
+    const date = phase.acceptedDate ?? phase.expectedAcceptanceDate ?? phase.plannedEndDate ?? null;
+    return {
+      key: String(phase.id),
+      title: t("contract.round", { index: i + 1 }),
+      lines: [phase.name, money(phase.contractValue, cur), formatDisplayDate(date)],
+      done: phase.status === "ACCEPTED",
+    };
+  });
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-5">
-        <SectionCard title={t("docs.title")} titleIcon={FileSpreadsheet}>
-          {docs.length === 0 ? (
-            <EmptyNote text={t("docs.empty")} />
-          ) : (
-            <ul className="divide-border divide-y">
-              {docs.map((doc) => (
-                <li
-                  key={doc.id}
-                  className="flex flex-wrap items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
-                >
-                  {/* Tên chứng từ và tên file luôn xuống dòng đủ chữ, không cắt "..." (họp BOD 04/12). */}
-                  <div className="flex min-w-0 flex-1 basis-56 items-start gap-2.5">
-                    <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-foreground text-sm font-medium wrap-break-word">
-                        {doc.displayName}
-                      </p>
-                      <p className="text-muted-foreground mt-0.5 text-xs break-all">
-                        {doc.file.fileName}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {Boolean(doc.documentStatus) && (
-                      <StatusBadge tone="info" dot>
-                        {docStatusLabel(doc.documentStatus!)}
-                      </StatusBadge>
-                    )}
-                    <AppButton
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled={openingId === doc.file.fileAttachmentId}
-                      onClick={() => void onView(doc.file.fileAttachmentId)}
-                      leftIcon={<Eye className="size-3.5" />}
-                    >
-                      {t("docs.viewPdf")}
-                    </AppButton>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </SectionCard>
-      </div>
+      <SectionCard title={t("contract.docsTitle")} titleIcon={FileText}>
+        <div className="@container">
+          <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-8">
+            <DocGroup
+              title={t("contract.sow")}
+              docs={sowDocs}
+              busyId={busyId}
+              onView={onView}
+              onDownload={onDownload}
+            />
+            <DocGroup
+              title={t("contract.contractDocs")}
+              docs={contractDocs}
+              busyId={busyId}
+              onView={onView}
+              onDownload={onDownload}
+            />
+          </div>
+        </div>
+      </SectionCard>
 
-      <SectionCard title={t("acceptance.title")} titleIcon={CheckCircle2}>
-        {overview.phases.length === 0 ? (
-          <EmptyNote text={t("acceptance.empty")} />
+      <SectionCard title={t("contract.phasesTitle")} titleIcon={ListChecks}>
+        {phaseSteps.length === 0 ? (
+          <EmptyNote text={t("contract.phasesEmpty")} />
         ) : (
-          <ol className="grid grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
-            {overview.phases.map((row, i) => {
-              const { phase } = row;
-              const state = phaseState(phase.status);
-              const share = num(row.contractSharePercent);
-              const hasRightConnector = i < overview.phases.length - 1 && (i + 1) % 4 !== 0;
-              const date =
-                phase.acceptedDate ??
-                phase.expectedAcceptanceDate ??
-                phase.plannedEndDate ??
-                phase.actualEndDate ??
-                null;
-              return (
-                <li key={phase.id} className="flex min-w-0 flex-col">
-                  <div className="relative mb-2 hidden justify-center lg:flex">
-                    {hasRightConnector && (
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "absolute top-1/2 left-1/2 h-0.5 w-[calc(100%+1rem)] -translate-y-1/2",
-                          PHASE_STYLE[state].line,
-                        )}
-                      />
-                    )}
-                    <span
-                      className={cn(
-                        "relative z-10 flex size-6 items-center justify-center rounded-full",
-                        PHASE_STYLE[state].dot,
-                      )}
-                    >
-                      {state === "accepted" && <CheckCircle2 aria-hidden className="size-4" />}
-                      {state === "inProgress" && <Clock aria-hidden className="size-4" />}
-                    </span>
-                  </div>
-                  <div className="bg-muted/50 flex flex-1 flex-col justify-between rounded-xl px-3 py-3 text-center">
-                    <div>
-                      <p className="text-foreground text-sm font-bold">{phase.code}</p>
-                      <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
-                        {phase.name}
-                      </p>
-                    </div>
-                    <div className="mt-2">
-                      <p className="text-foreground text-sm font-bold tabular-nums">
-                        {money(phase.contractValue, cur, noData)}
-                      </p>
-                      <p className="text-muted-foreground text-xs tabular-nums">
-                        ({share === null ? "" : `${formatDecimal(share)}% · `}
-                        {formatDisplayDate(date)})
-                      </p>
-                      {/* Công nợ RIÊNG của Phase (BE `phaseReceivableAmount`), không phải AR dự án hay AR khách hàng. */}
-                      <p className="text-muted-foreground mt-1 text-xs tabular-nums">
-                        {t("acceptance.receivable", {
-                          amount: money(phase.phaseReceivableAmount, cur, noData),
-                        })}
-                      </p>
-                      <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-                        <StatusBadge tone={PHASE_TONE[phase.status]}>
-                          {tPhase(phase.status)}
-                        </StatusBadge>
-                        {/* Trạng thái thanh toán người dùng chọn; chưa chọn thì không hiện badge. */}
-                        {phase.paymentStatus != null && (
-                          <StatusBadge tone={PAYMENT_TONE[phase.paymentStatus]}>
-                            {tPayment(phase.paymentStatus)}
-                          </StatusBadge>
-                        )}
-                        {row.isOverdue && (
-                          <StatusBadge tone="danger">{t("acceptance.overdue")}</StatusBadge>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <StepChain steps={phaseSteps} ariaLabel={t("contract.phasesTitle")} />
         )}
       </SectionCard>
     </div>

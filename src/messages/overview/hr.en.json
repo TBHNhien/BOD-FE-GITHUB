@@ -79,6 +79,8 @@
     "title": "Org Chart",
     "empty": "No organization chart data yet",
     "directHeadcount": "Direct: {count}",
+    "collapseBranch": "Collapse branch",
+    "expandBranch": "Expand branch",
     "zoom": {
       "in": "Zoom in",
       "out": "Zoom out",

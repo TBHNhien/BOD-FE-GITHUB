@@ -666,6 +666,9 @@
       "emptyTitle": "No Documents Yet",
       "emptyDescription": "Upload the contract, addenda, SoW or acceptance records into one list.",
       "fileRequired": "Choose a document file.",
+      "fileInvalidType": "Only PDF or Word files (.pdf, .doc, .docx) are accepted.",
+      "fileTooLarge": "Files can be at most 20 MB.",
+      "fileHint": "PDF or Word (.pdf, .doc, .docx), up to 20 MB.",
       "chooseFile": "Choose file",
       "created": "Document added.",
       "updated": "Document updated.",
@@ -690,7 +693,10 @@
         "CONTRACT": "Contract",
         "ADDENDUM": "Addendum",
         "SOW": "SoW",
-        "ACCEPTANCE": "Acceptance record"
+        "ACCEPTANCE": "Acceptance record",
+        "LIQUIDATION": "Liquidation record",
+        "INVOICE": "Invoice",
+        "PAYMENT_REQUEST": "Payment request"
       },
       "statuses": {
         "UNSIGNED": "Unsigned",
@@ -2194,7 +2200,7 @@
       "sections": {
         "overview": "Overview",
         "pnl": "Financial Performance",
-        "list": "Project Directory"
+        "list": "Project List"
       },
       "filters": {
         "time": "Period",
@@ -2248,8 +2254,8 @@
         "title": "Project List",
         "tabAll": "All",
         "empty": "No projects in this status.",
-        "contract": "Contract",
-        "revenue": "Revenue",
+        "contract": "Value",
+        "revenue": "Collected",
         "cost": "Cost",
         "profit": "Profit",
         "noCustomer": "No Customer Linked",
@@ -2289,7 +2295,7 @@
       }
     },
     "detail": {
-      "title": "Project Detail 360",
+      "title": "Project Detail",
       "subtitle": "360° project profile: customer, team, finance, acceptance and documents.",
       "backToPortfolio": "Project Portfolio",
       "pick": "Project",
@@ -2300,7 +2306,9 @@
         "project360": "Project 360°",
         "customer360": "Customer 360°",
         "pnl": "P&L",
-        "cashflow": "Cash Flow"
+        "cashflow": "Cash Flow",
+        "finance360": "Finance 360°",
+        "contract360": "Contract 360"
       },
       "head": {
         "client": "Client: {value}",
@@ -2309,7 +2317,7 @@
         "pm": "PM: {value}"
       },
       "customer": {
-        "title": "Customer 360 – {name}",
+        "title": "Customer Information",
         "segment": "Sector",
         "address": "Headquarters",
         "representative": "Representative",
@@ -2317,33 +2325,38 @@
         "province": "Province"
       },
       "relation": {
-        "title": "Partnership With Mebisoft",
+        "title": "Customer Totals",
         "projects": "Projects",
-        "totalValue": "Total contract value",
+        "totalValue": "Total Value",
         "recognizedRevenue": "Recognized revenue",
-        "receivable": "Receivables (AR)"
+        "receivable": "Receivables (AR)",
+        "totalCollected": "Total Collected",
+        "totalCost": "Total Cost",
+        "totalProfit": "Total Profit"
       },
       "clientPortfolio": {
-        "title": "{name} Project Portfolio",
-        "center": "Total value",
+        "title": "Customer Projects",
+        "center": "Total Value",
         "aria": "Projects by contract value",
         "noData": "Not enough contract values to draw the chart."
       },
       "p360": {
         "title": "Project 360 – {name}",
-        "cardTitle": "Project Profile",
+        "cardTitle": "Project Information",
         "code": "Project code",
-        "name": "Project name",
-        "client": "Client",
+        "name": "Project Name",
+        "client": "Customer Name",
         "pm": "Project manager",
-        "goal": "Objective",
-        "value": "Contract value",
+        "goal": "Project Goal",
+        "value": "Value",
         "form": "Engagement",
         "period": "Timeline",
         "status": "Status",
         "periodValue": "{start} – {end} ({days} days)",
-        "sales": "Sales owner",
-        "periodNoDays": "{start} – {end}"
+        "sales": "Sales Owner",
+        "periodNoDays": "{start} – {end}",
+        "industry": "Industry",
+        "representative": "Customer Representative"
       },
       "team": {
         "title": "Project Team ({count} People)",
@@ -2442,7 +2455,55 @@
         "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Contract & Phases tab to review them and enter the net-of-VAT received amount.",
         "MONTHLY_COST_AND_PAID_AMOUNT_UNAVAILABLE": "Monthly cost and paid amounts are not available yet (only phase receipts are entered), so monthly cost/paid columns may be empty."
       },
-      "dxTitle": "Digital Transformation Detail"
+      "dxTitle": "Digital Transformation Detail",
+      "progress": {
+        "title": "Progress",
+        "planned": "Planned",
+        "actual": "Actual",
+        "aria": "Five project milestones",
+        "steps": {
+          "kickoff": "KickOff",
+          "finalRequirement": "Final Requirement",
+          "develop": "Develop",
+          "uat": "UAT",
+          "golive": "GoLive"
+        }
+      },
+      "finance": {
+        "overviewTitle": "Overview",
+        "value": "Value",
+        "collected": "Collected",
+        "cost": "Cost",
+        "profit": "Profit",
+        "efficiencyTitle": "Efficiency",
+        "aria": "Cumulative cost, estimated profit and collected amount by month",
+        "costLegend": "Cost",
+        "profitLegend": "Estimated Profit",
+        "collectedLegend": "Collected",
+        "valueLine": "Project Value",
+        "noData": "No cumulative cost figures this year."
+      },
+      "contract": {
+        "docsTitle": "Documents",
+        "sow": "SOW",
+        "contractDocs": "Contract Documents",
+        "updated": "Updated",
+        "viewFile": "View File",
+        "downloadFile": "Download File",
+        "groupEmpty": "No documents yet.",
+        "phasesTitle": "Project Phases",
+        "round": "Round {index}",
+        "phasesEmpty": "No acceptance / payment phases yet.",
+        "kind": {
+          "CONTRACT": "Contract",
+          "ADDENDUM": "Contract Addendum",
+          "SOW": "SOW",
+          "ACCEPTANCE": "Acceptance Record",
+          "LIQUIDATION": "Liquidation Record",
+          "INVOICE": "Invoice",
+          "PAYMENT_REQUEST": "Payment Request"
+        }
+      }
     },
     "provinceFilter": "Province"
   },
@@ -3277,12 +3338,8 @@
         "closingStatus": "Closing status",
         "bankBalance": "Bank balance",
         "cashOnHand": "Cash on hand",
-        "operatingReserveMonths": "Operating reserve months"
+        "fundLoan": "Fund lent out"
       },
-      "placeholders": {
-        "reserveMonths": "e.g. 4.5"
-      },
-      "unitMonths": "months",
       "kpi": {
         "totalAssets": "Total assets",
         "totalLiabilities": "Total liabilities",
@@ -3725,548 +3782,6 @@
         "imageUnsupported": "An image is corrupted or in an unsupported format. Check the selected images and send again."
       }
     }
-  },
-  "userGuide": {
-    "sections": [
-      {
-        "key": "principles",
-        "title": "General Rules",
-        "items": [
-          "The first 6 sidebar modules (Finance - Accounting, Projects, MebiOS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
-          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products & MebiOS packages, Organization & Org Chart, digital-transformation customers.",
-          "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
-          "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
-          "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
-        ]
-      },
-      {
-        "key": "m1Executive",
-        "title": "Module 1 · Finance - Accounting → Executive",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            [
-              "P&L Overview – Revenue (chart center)",
-              "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row",
-              "Enter the company-wide total directly; it is NOT summed from the Finance tab"
-            ],
-            [
-              "P&L Overview – Total Opportunities line (below the chart)",
-              "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total opportunities row",
-              "Sums the months of the selected period (Month / Quarter / Year); shows “—” when no month in the period is entered. Not a slice of the P&L ring"
-            ],
-            [
-              "P&L Overview – Cost slice",
-              "No total to type: Cost sums all cost groups in the Company expenses year grid",
-              "Single-ring chart with Revenue in the center: Cost + Tax + Net profit = 100% of Revenue"
-            ],
-            [
-              "P&L Overview – Tax & Net profit slices",
-              "Tax is entered in Data entry → Finance → Corporate income tax paid",
-              "When Tax is left empty, it defaults to 20% of (Revenue − Cost); Net profit = Revenue − Cost − Tax. Hover a slice for exact values; the per-group cost breakdown is in the Cost chart next to it"
-            ],
-            [
-              "Revenue (5-segment donut chart)",
-              "Projects (Module 2) · MebiOS (Module 3) · Digital Transformation (Module 4): aggregated by the backend from each module's live data. Training · Other: System Settings → Data entry → pick a month → Finance tab → Training & Other Revenue card → Training revenue / Other revenue fields",
-              "The backend sums the months in the selected period and returns percentages. Other revenue requires the Other revenue note. E.g. 12/2026: Training revenue 500,000,000, Other revenue 200,000,000 (note “Old equipment disposal”) → Training slice 0.5 bn, Other slice 0.2 bn"
-            ],
-            [
-              "Cost (donut chart)",
-              "System Settings → Data Entry → Company Expenses",
-              "Category code decides the slice: Personnel / Infrastructure / Operations / Other"
-            ],
-            [
-              "Revenue And Cost (Accounting group)",
-              "Revenue: Total Revenue And Opportunities card. Cost: Company expenses of the month (year grid)",
-              "Monthly figures, not cumulative. Year filter shows 12 months, Month filter shows that month. Cost is added up per month by the backend"
-            ],
-            [
-              "Accounting Documents",
-              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF/Word/Excel/image attachment). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026. A document can hold child documents (e.g. “Tax report 2026” → “Tax report Q1/2026”): click the arrow on the document card to expand it, then “Add child document”; a document that still has children cannot be deleted until its children are removed",
-              "Follows the Year filter on the Executive screen, grouped by category; a category with no document that year is hidden. Add new document types in the Categories tab, no code change needed"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m1Hr",
-        "title": "Module 1 · Finance - Accounting → HR",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            [
-              "Workforce (donut centre = Headcount; ring split into Existing / New hires; Leavers shown separately below the ring)",
-              "System Settings → Data entry → HR → Reference headcount, Existing headcount, Hires, Leavers",
-              "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0. The Existing slice uses the Existing headcount field; months without it use Headcount − New hires"
-            ],
-            [
-              "Average personnel cost (Workforce footer)",
-              "System Settings → Data entry → HR → Average salary field",
-              "Month filter displays that month's Average salary directly; Year filter computes the 12-month average"
-            ],
-            [
-              "Departments",
-              "System Settings → Data entry → HR → Headcount By Department (Month End); or Organization & Org Chart → Org chart → Quick edit headcount",
-              "Uses the latest month in the period with department headcounts entered; otherwise the Org chart headcount, then HRM departments. The latest month entered also updates the Org chart automatically"
-            ],
-            [
-              "Tenure",
-              "System Settings → Data entry → HR → 2 tenure fields (> 6 months, > 1 year)",
-              "The chart shows only 2 buckets: > 6 months (6 – < 12 months) and > 1 year; buckets under 6 months are not drawn. If headcount is entered but tenure is not, the card is empty"
-            ],
-            [
-              "Org Chart",
-              "System Settings → Organization & Org Chart → Add unit / Quick edit headcount",
-              ""
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m1General",
-        "title": "Module 1 · Finance - Accounting → Business",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            [
-              "Projects",
-              "System Settings → Project Management → Contract tab → Value before tax",
-              "Contract value, not recognized revenue. Top 4 projects, the rest grouped as Other"
-            ],
-            [
-              "MebiOS",
-              "System Settings → Data entry → MebiOS → MebiOS subscriptions, or Partners & Customers → Customer → Detail → MebiOS Products tab",
-              "Active subscriptions only, shown as ARR = MRR × 12"
-            ],
-            [
-              "Digital Transformation By Province",
-              "Partners & Customers → turn on Digital transformation and pick a province, then System Settings → Project Management → Digital Transformation → create a project for that customer → Contract and Phases",
-              "Open a slice to see that province's projects. The 12-month grid is gone."
-            ],
-            [
-              "Customer Distribution By Business Line (3 monthly lines)",
-              "Aggregated across 3 lines: Projects (non-DT customers), MebiOS (active subscriptions), Digital transformation (DT customers)",
-              "Displays 3 separate trend lines changing month by month across the year"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m2Projects",
-        "title": "Module 2 · Projects",
-        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Project Management (Project Management tab for regular customers, or Digital Transformation tab for digital transformation customers). The primary customer decides the group.",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            ["Overview → Status", "Project management → project status", ""],
-            [
-              "Overview → Industry (donut chart)",
-              "Project management → General & Finance → Project industry (single select)",
-              "Each project selects at most 1 primary industry so the donut chart totals 100%; untagged projects go to Unclassified"
-            ],
-            ["Overview → Customers", "Project management → General & Finance → customer", ""],
-            [
-              "Overview → Portfolio Financials",
-              "Project management → Contract & Contract & Phases tab (contract and phase contract value, received excl. VAT, acceptance / receipt date) + General & Finance tab (cost structure)",
-              "Projects without figures are skipped; the card shows “N projects have no finance yet”. Phases still on old figures are flagged separately"
-            ],
-            [
-              "Overview → Portfolio Financial Overview, Revenue – Cost – Profit",
-              "Project management → Contract & Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (4-group cost structure); contract value in the Contract section of the same tab",
-              "KPIs and chart share one backend source, not the Data entry figures. Monthly revenue uses the month of the acceptance / receipt date; a month without figures stays empty, never drawn as 0. With several currencies the KPIs split per currency and no combined chart is drawn"
-            ],
-            [
-              "Detail → Acceptance & Payment → Phase receivable",
-              "Project management → Contract & Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
-              "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Adding phases is allowed even after project acceptance"
-            ],
-            [
-              "Detail → Acceptance & Payment → phase payment status badge",
-              "Project management → Contract & Phases tab → Payment status field (Not paid / Partially paid / Fully paid (no receivable) / Not selected)",
-              "Shows exactly the saved choice, separate from the acceptance status; nothing is shown when Not selected. Received and receivable amounts still come from the money fields and do not change with this choice"
-            ],
-            [
-              "Project management → Contract & Phases tab → Copy from contract button",
-              "Main contract at the top of the tab (name, value excl. tax, effective / signed date, expiry date)",
-              "Pre-fills the phase name, contract value and actual start / end dates; empty contract fields are left as is. Shown only when the project has a contract; nothing is saved until you click Save phase"
-            ],
-            [
-              "Detail → Project Profile, Workstream / Products",
-              "Project management → General & Finance (PM, Sales, objective, architecture, timeline), MebiOS subscriptions, Contract & Phases tab (contract value)",
-              "Linked MebiOS subscriptions come first (product + plan); otherwise legacy linked products; when both are empty, phases are shown"
-            ],
-            [
-              "Detail → Project Team Structure",
-              "Project management → General & Finance → Resources (6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO)",
-              "The chart shows only when all 6 roles are entered"
-            ],
-            [
-              "Detail → Customer 360, Relationship With Mebisoft, Customer Project Portfolio",
-              "Project management → General & Finance → Customer; customer profile in Partners & Customers; contract value, revenue and AR come from the customer's projects in the selected year",
-              "If one of the customer's projects lacks contract value / revenue / AR, the total shows “No data yet”. Currencies are never mixed"
-            ],
-            [
-              "Detail → Project Financial Performance (P&L), Cash In & Cash Out",
-              "Project management → Contract & Phases tab (received excl. VAT, acceptance / receipt date) and General & Finance tab (cost structure); Remaining to collect = contract value − received",
-              "Monthly revenue and cash-in use the month of the acceptance / receipt date; phases without a date count only in the current total. Cash-out has no input source yet, so it stays empty"
-            ],
-            [
-              "Detail → Cost Structure",
-              "Project management → General & Finance tab → Cost structure (4 groups: Personnel, Infrastructure & Cloud, Operations, Other)",
-              "The 4 groups sum to the project's total cost; phase costs are not added"
-            ],
-            [
-              "Detail → Legal & PDF Documents",
-              "Project management → Documents tab (Contract, Addendum, SoW, Acceptance) with the file",
-              "“Preview PDF” opens the original file"
-            ],
-            [
-              "Detail → Profile Overview (Project progress)",
-              "System Settings → Project Management → open a project → progress bar at the top → Update progress",
-              "Records actual %, planned % (may be left empty), schedule status, summary and blockers. Each save is a new report and does not change the project status"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m3Saas",
-        "title": "Module 3 · MebiOS",
-        "intro": "Each MebiOS product owns its own packages (1–N relation, e.g. CRM has Free / Basic / Pro; DAT has Plus / Enterprise). Revenue, MRR/ARR and customer status in Module 3 are computed directly from MebiOS subscriptions.",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            [
-              "MebiOS Products & Product-owned Packages (1–N)",
-              "System Settings → Project Management → MebiOS → open Product Detail → Product MebiOS Packages section",
-              "Quick-create common tiers (Free, Basic, Plus, Pro, Enterprise) with list price and billing cycle (Monthly / Quarterly / Yearly). The standalone MebiOS tag catalog tab has been removed"
-            ],
-            [
-              "MebiOS Subscriptions (Revenue, MRR / ARR, Monthly Growth)",
-              "System Settings → Data entry → MebiOS → Add subscription, or directly in Partners & Customers → Customer → Detail → MebiOS Products tab",
-              "Flow: Customer → Product (required) → MebiOS Package. The Package dropdown filters to the selected product's packages and auto-suggests monthly MRR"
-            ],
-            [
-              "Active Customers, Customer Structure, Customer Status (New / Returning / Renewal due / Churned)",
-              "Aggregated from the MebiOS Portfolio API based on entered MebiOS subscriptions",
-              "Renewal due tracks subscriptions approaching end date; Churned reflects Canceled / Inactive subscriptions"
-            ],
-            [
-              "MebiOS Product Detail page",
-              "Aggregated from Product metadata, its MebiOS Packages and linked subscriptions",
-              "Shows monthly revenue, MRR/ARR, active customers and package breakdown for that product"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m4GovDx",
-        "title": "Module 4 · Government Digital Transformation",
-        "items": [
-          "Same layout as Module 2 · Projects, but only projects whose primary customer is a digital transformation customer; it differs from Projects only by having no Industry (replaced by Province).",
-          "Enter data in System Settings → Project Management → Digital Transformation: create projects, contracts, phases and finance as in Project Management. Digital transformation customers (with a province) are created in Partners & Customers → Customer; a province can have many customers.",
-          "The Revenue Breakdown By Province chart reads recognized revenue grouped by province directly from Digital Transformation projects (synced with the active period and currency filters).",
-          "The overview filters by Province and Sales. Click a project to open the 360° Detail."
-        ]
-      },
-      {
-        "key": "m5Docs",
-        "title": "Module 5 · BOD Sales (Documents)",
-        "items": [
-          "Overview - Documents: requires Document → View list (BOD Sales module → BOD Sales – Overview). Pick a folder in the tree on the left to see its documents, including sub-folders; the number beside each folder counts the documents your account may see. Click a document title to preview it (PDF, images). Word, Excel and PowerPoint files from SharePoint open directly in SharePoint (requires the company Microsoft 365 sign-in); manually uploaded Office files are downloaded. Ask AI on a document card opens the AI assistant with a question pre-filled from the document title (edit it, then press Send; the assistant does not read the file itself yet). The SharePoint link on the card opens the original in SharePoint; the Open folder in SharePoint button above the list opens the whole selected folder. Use the File type box to filter by format. Nothing is entered here: documents come from SharePoint or are uploaded in Document Management, and an account with Document → Sync can press Sync SharePoint to refresh them.",
-          "Document Management (System Settings → Data Entry → Document Management, requires Document → View list): the Documents tab uploads files (up to 20 MB; PDF, Word, Excel, PowerPoint, images, TXT, MD), edits details, changes the access level, toggles AI reading and deletes; SharePoint documents can only have their details edited, not their file. The Folders tab adds / edits / deletes folders and sets their access level (documents inside inherit the stricter level of the parent folder); a folder can only be deleted once it has no sub-folders and no documents. The Sync history tab records each SharePoint sync. You cannot assign an access level higher than your own.",
-          "AI Interaction — BOD Sales: chat with the AI assistant; requires the Ai.Chat permission (System Settings → Users & permissions → Permissions → open a role → Assign permissions → BOD Sales module → BOD Sales – AI chat → tick Chat). No data entry: answers are generated by the AI service. Use the paperclip to attach up to 5 images (JPEG, PNG, WebP, 5 MB each) to a question; images are kept in the history and only the sending account can view them.",
-          "Each account has its own saved chat thread; reloading the page keeps the history. Scroll to the top of the thread or press Load more to see older exchanges.",
-          "A question can be up to 8,000 characters. When the AI service fails, is rate limited or times out, the question stays in the input box so you can press Send again."
-        ]
-      },
-      {
-        "key": "m6Crm",
-        "title": "Module 6 · Partners & Customers",
-        "intro": "Partners & Customers keeps Overview and the read-only Lead | Opty | Won submenu. Click a card to view details. Create, edit, delete, convert, close won/lost and stage changes are available only in System Settings → CRM Management.",
-        "table": {
-          "columns": ["Block on screen", "Where to enter", "Notes"],
-          "rows": [
-            [
-              "Potential customers (Leads) & Draft Customers (DRAFT)",
-              "System Settings → CRM Management → Lead → Create lead: lead information and customer information",
-              "If no existing customer is selected, the system auto-creates a Draft customer (DRAFT). Draft customers are excluded from official customer charts until converted / closed won"
-            ],
-            [
-              "Won",
-              "System Settings → CRM Management → Opty → opportunity details → Close won; view results in Partners & Customers → Won",
-              "Click the Closed won tier in the Overview conversion funnel to open Won (requires CrmOpportunity.ReadAll). Won always filters CLOSED_WON, including search, filters and pagination. Example: close the CRM deployment opportunity in CRM Management, then open Partners & Customers → Won and click its card for read-only details (requires CrmOpportunity.Read)."
-            ],
-            [
-              "Opportunities (Opty), Conversion Funnel By Month, Line-specific Close-Won",
-              "System Settings → CRM Management → Opty → Create opportunity, or Lead → Convert to opportunity. Stage changes and Close won are available only in CRM Management; Partners & Customers → Opty shows read-only cards and details. After a successful stage change, Pipeline totals are refreshed from BE. From Customer → customer details → Lead/Opty tab, select a record to open its management details according to permissions.",
-              "Close-Won branches automatically by Need type (Project / Digital transformation / MebiOS) to create or link a Project, DT customer or MebiOS subscription, and activates Draft customers to ACTIVE. The Conversion Funnel By Month block counts Leads, Optys and closed-won Optys arising in each month (T1–T12) of the current year; the legend on the right shows totals for the selected filter"
-            ],
-            [
-              "Existing customers, Customer Portfolio & Province Filter",
-              "Customer → Add customer, or Opty → Close won",
-              "Filterable by Status (Active / Draft / Inactive), Province, Industry and Owner"
-            ],
-            [
-              "Attach & Manage MebiOS Packages on Customer 360",
-              "Customer → open Customer Detail → MebiOS Products tab → click “+ Attach MebiOS package” (pick Product → MebiOS Package → MRR & dates)",
-              "Supports creating, editing and deleting subscriptions directly on the customer profile; counts sync automatically across Customer Portfolio, Data entry → MebiOS and Module 3"
-            ],
-            [
-              "Priority Leads",
-              "Lead → Priority = High",
-              "Shows up to 5 high-priority leads, sorted by the backend by expected value in descending order."
-            ],
-            [
-              "Lead Structure",
-              "Lead → Create lead, then set Status",
-              "New, Contacted, Qualified, Converted, Disqualified"
-            ],
-            [
-              "Conversion Funnel (Total)",
-              "Partners & Customers → Lead → Create lead; Lead → Convert to opportunity or Opty → Create opportunity; open opportunity details → Close won / Close lost",
-              "The three tiers show Leads, Opportunities and Closed won for the Overview filters. Lost opportunities are shown in the Closed Lost category in Opty Structure. Example: one lost opportunity makes that category show 1"
-            ],
-            [
-              "Opty Structure",
-              "Partners & Customers → Opty → Create opportunity; open details to change stage or Close won / Close lost",
-              "Total, counts and percentages come directly from the status-breakdown API with the Overview filters; all stages returned by the backend are displayed. Chart-specific labels: Needs Discovery, Opportunity Assessment, Proposal, Negotiation, Closed Won, Closed Lost. Example: move an opportunity to Negotiation, then check Negotiation in Opty Structure"
-            ],
-            [
-              "Customer Structure",
-              "Customer → Add customer, or Opty → Close won",
-              "Counts official customers only (Active / Inactive), excluding Draft (DRAFT)"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "reverse",
-        "title": "Reverse Lookup: Where You Enter → Where It Shows",
-        "table": {
-          "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
-          "rows": [
-            [
-              "Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row (12 months)",
-              "1 → Executive → Revenue And Cost (Revenue column) and P&L Overview (center Revenue)"
-            ],
-            [
-              "Data Entry → Company Expenses → Total Revenue And Opportunities card → Total opportunities row (12 months)",
-              "1 → Executive → P&L Overview (Total Opportunities line below the chart)"
-            ],
-            [
-              "Data Entry → Company Expenses (year grid by cost group)",
-              "1 → Executive → Cost (donut chart), Revenue And Cost (Cost column), and P&L Overview (Cost slice; Net profit = Revenue − Cost − Tax)"
-            ],
-            [
-              "Data entry → Finance → Corporate income tax paid",
-              "1 → Executive → P&L Overview (outer-ring Tax slice)"
-            ],
-            [
-              "Data entry → Finance → Training & Other Revenue (Training revenue, Other revenue, Other revenue note)",
-              "1 → Executive → Revenue (Training slice, Other slice)"
-            ],
-            [
-              "Data entry → Accounting documents → Add document / Categories",
-              "1 → Executive → Accounting Documents"
-            ],
-            [
-              "Data entry → Accounting → Balance sheet, Cash fund",
-              "Not shown on any BOD screen yet"
-            ],
-            [
-              "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
-              "Not shown on any BOD screen yet"
-            ],
-            ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → Workforce"],
-            ["Data entry → HR → 2 tenure fields (> 6 months, > 1 year)", "1 → HR → Tenure"],
-            [
-              "Data entry → HR → Average salary field",
-              "1 → HR → Workforce (Average personnel cost)"
-            ],
-            [
-              "Project Management → MebiOS → Product Detail → Product MebiOS Packages",
-              "MebiOS Package dropdown when creating subscriptions (Data entry → MebiOS, Customer → MebiOS Products tab, Opty → Close-Won MebiOS) and Module 3 → Product Detail"
-            ],
-            [
-              "Data entry → MebiOS → MebiOS subscriptions (or Customer → Detail → MebiOS Products tab)",
-              "1 → Business → MebiOS and Customer Distribution; 3 → MebiOS (portfolio & product detail); 6 → Customer (MebiOS product count & MebiOS Products tab)"
-            ],
-            ["Data entry → MebiOS → Product operating cost", "Not shown on any BOD screen yet"],
-            [
-              "Customer → Digital transformation + province, then that customer's projects",
-              "1 → Business → Digital Transformation By Province and Customer Distribution; 4 → Government Digital Transformation (including Revenue Breakdown By Province)"
-            ],
-            [
-              "Project management → Contract → Value before tax",
-              "1 → Business → Projects; 2 → Projects → Portfolio Financials"
-            ],
-            [
-              "Project management → Phases → Received (excl. VAT), acceptance / receipt date; General & Finance → Cost structure",
-              "2 → Projects → Portfolio Financials, Featured Projects and the Detail page"
-            ],
-            [
-              "Project management → Phases → Received (excl. VAT)",
-              "2 → Projects → Detail → Cash In & Receivables"
-            ],
-            ["Organization & Org Chart → Headcount", "1 → HR → Departments, Org Chart"],
-            [
-              "Data entry → HR → Existing headcount, Headcount By Department",
-              "1 → HR → Workforce, Departments, Org Chart"
-            ],
-            [
-              "Lead → Status / Need type",
-              "6 → Overview → Lead Structure (and auto-creates a Draft customer when no existing customer is chosen)"
-            ],
-            [
-              "Opty → Create opportunity / Stage / Close won / Close lost",
-              "6 → Overview → Opty Structure (counts and percentages by stage from status-breakdown)"
-            ],
-            [
-              "Customer → Status (Active / Inactive)",
-              "6 → Overview → Customer Structure (excludes DRAFT)"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "financeExample",
-        "title": "Example: Finance Tab, November 2026",
-        "intro": "System Settings → Data entry → pick 11/2026 → Finance tab.",
-        "table": {
-          "columns": ["Field", "Value"],
-          "rows": [
-            ["Corporate income tax paid", "50,000,000"],
-            ["Training revenue", "500,000,000"],
-            ["Other revenue", "200,000,000"],
-            ["Other revenue note", "Old equipment disposal"]
-          ]
-        },
-        "notes": [
-          "Shows in Module 1 → Executive → P&L Overview (outer-ring Tax slice; left empty defaults to 20% of Gross profit).",
-          "The 5-segment Revenue donut: Projects, MebiOS and Digital Transformation are aggregated by the backend; Training and Other come from this tab's Training & Other Revenue card. Other revenue requires a note. COGS comes from the Company expenses year grid."
-        ]
-      },
-      {
-        "key": "revenueCostTotalsExample",
-        "title": "Example: Total Revenue and Cost (Revenue And Cost Chart, P&L Overview)",
-        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue And Opportunities card (above the category grid). Cost / COGS has no total to type: the backend totals all groups in the Company expenses year grid per month. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
-        "steps": [
-          "Pick the year in the page Year box (shared by the Total Revenue And Opportunities card and the expense grid).",
-          "Type the company-wide TOTAL revenue (all lines of business) for each month in the Total revenue row, not cumulative, then click “Save totals” inside the card.",
-          "Type the month's total business opportunity value in the Total opportunities row (optional, leave blank if unknown); it is saved by the same “Save totals” button.",
-          "Enter category costs (Personnel, Infrastructure, Operations, Other) in the Company expenses year grid below and click Save at the top."
-        ],
-        "table": {
-          "columns": [
-            "Month",
-            "Total revenue",
-            "Total company expenses / COGS (backend totals)",
-            "Gross profit (Revenue − COGS)",
-            "Corporate tax (Finance tab or 20%)"
-          ],
-          "rows": [
-            ["10/2026", "5,000,000,000", "2,000,000,000", "3,000,000,000", "600,000,000"],
-            ["11/2026", "4,500,000,000", "1,900,000,000", "2,600,000,000", "520,000,000"],
-            ["12/2026", "6,000,000,000", "2,500,000,000", "3,500,000,000", "700,000,000"]
-          ]
-        },
-        "notes": [
-          "P&L Overview for 10/2026: center 5B Revenue; a single ring with Cost 2B (40%), Tax 0.6B (12%) and Net profit 2.4B (48%).",
-          "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue And Opportunities card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
-          "Saving the Finance tab keeps Total revenue and Total opportunities; saving the Total Revenue And Opportunities card keeps the Finance tab figures.",
-          "Total opportunities 10/2026 = 12,000,000,000 and 11/2026 = 8,000,000,000: filtering Q4/2026 shows 20.0B on the Total Opportunities line below P&L (sum of entered months). Clearing a cell and saving removes that month's figure."
-        ]
-      },
-      {
-        "key": "hrExample",
-        "title": "Example: HR Tab, November 2026",
-        "intro": "System Settings → Data entry → pick 11/2026 → HR tab.",
-        "table": {
-          "columns": ["Field", "Value"],
-          "rows": [
-            ["Reference headcount", "46"],
-            ["Existing headcount", "43"],
-            ["Hires / Leavers in the month", "3 / 1"],
-            ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
-            ["Executive board · Manager · Staff", "3 · 7 · 36"],
-            ["Average salary", "20,400,000"],
-            ["Bonus & allowances", "110,400,000"],
-            ["Social insurance & welfare", "143,405,000"],
-            ["Training & recruiting", "18,500,000"]
-          ]
-        },
-        "notes": [
-          "Shown in Module 1 → HR (month 11/2026): Workforce (centre 46 = Existing 43 + New hires 3; Leavers: 1 line below the ring), Tenure.",
-          "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
-          "Average personnel cost in the Workforce footer reads the Average salary field directly (20.4 million/person/month); when filtered by Year it shows the 12-month average."
-        ]
-      },
-      {
-        "key": "projectFinance",
-        "title": "Example: Recording Project Finance (Projects Screen)",
-        "intro": "Shown in Module 2 → Projects (Portfolio Financials, project cards, Detail page). Entered in System Settings → Project Management.",
-        "steps": [
-          "Open System Settings → Project Management, pick a project, go to the Contract & Phases tab.",
-          "If the project has no phase, add one named “General finance” and save.",
-          "On the phase card, click “Record finance”.",
-          "Pick the Report date as the last day of the month (e.g. 31/10/2026). Future dates are not allowed.",
-          "Enter Recognized revenue cumulative and Actual cost cumulative up to that date, then click “Record snapshot”.",
-          "Repeat for each month, from the oldest to the newest."
-        ],
-        "table": {
-          "columns": ["Report date", "Recognized revenue cumulative", "Actual cost cumulative"],
-          "rows": [
-            ["31/10/2026", "300,000,000", "186,000,000"],
-            ["30/11/2026", "480,000,000", "298,000,000"],
-            ["Today (December)", "630,000,000", "390,000,000"]
-          ]
-        },
-        "notes": [
-          "In Module 2 → Projects, projects without finance are skipped from totals and the finance card shows “N projects have no finance yet”.",
-          "A project counts in a month once its start date is on or before that month. A new project starting in earlier months needs a snapshot for each of them.",
-          "Cumulative figures only grow, so later bars are taller. One snapshot per month is enough.",
-          "Other fields (budget, remaining cost, expected payment) are optional and not shown on BOD screens yet."
-        ]
-      },
-      {
-        "key": "errors",
-        "title": "Common Errors",
-        "table": {
-          "columns": ["Message / symptom", "What to do"],
-          "rows": [
-            [
-              "Asked for a correction reason when saving project finance",
-              "The new cumulative figure is lower than before. Write the reason in Notes and save again."
-            ],
-            [
-              "Data was changed by someone else",
-              "Someone just edited the same project. Reload and enter again."
-            ],
-            ["Report date cannot be in the future", "Pick today or a past date."],
-            [
-              "Revenue And Cost chart is empty or missing months",
-              "Revenue: go to Data Entry → Company Expenses, pick the year, fill the Total Revenue And Opportunities card and click “Save totals”. Cost: enter it in the Company expenses year grid."
-            ],
-            [
-              "P&L Overview revenue differs from the Finance tab or Project management",
-              "By design: P&L revenue uses the manual Total revenue in the Total Revenue And Opportunities card; COGS totals all Company expenses; Gross profit = Revenue − COGS."
-            ],
-            [
-              "Cannot pick a MebiOS package when adding a subscription",
-              "Select a Product first, because each product owns its own packages (1–N). If the product has no packages yet, open Project Management → MebiOS → Product Detail to create them."
-            ],
-            [
-              "Legacy project fails validation for having multiple industries",
-              "Each project now allows at most 1 primary industry so the Industry donut chart totals 100%. Pick 1 industry and save."
-            ],
-            [
-              "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",
-              "A reminder only; you can still save. Revenue parts = Project + MebiOS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue And Opportunities card or the Finance tab."
-            ]
-          ]
-        }
-      }
-    ]
   },
   "revenueCostTotals": {
     "title": "Total Revenue And Opportunities {year}",

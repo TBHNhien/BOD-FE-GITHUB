@@ -12,7 +12,24 @@ import type {
 
 export type UpdateOrigin = "MANUAL" | "ACCEPTANCE" | "ADDENDUM" | "SYSTEM";
 
-export type ProjectDocumentKind = "CONTRACT" | "ADDENDUM" | "SOW" | "ACCEPTANCE";
+/** Mã loại hồ sơ FE đã có nhãn (FE_PROJECT_DOCUMENT_TYPES_CONTRACT.md). Danh sách thật lấy từ lookup `documentTypes`. */
+export const KNOWN_PROJECT_DOCUMENT_KINDS = [
+  "CONTRACT",
+  "ADDENDUM",
+  "SOW",
+  "ACCEPTANCE",
+  "LIQUIDATION",
+  "INVOICE",
+  "PAYMENT_REQUEST",
+] as const;
+
+export type KnownProjectDocumentKind = (typeof KNOWN_PROJECT_DOCUMENT_KINDS)[number];
+
+/** BE có thể trả thêm mã mới chưa có nhãn — vẫn nhận để hiển thị nguyên mã. */
+export type ProjectDocumentKind = KnownProjectDocumentKind | (string & {});
+
+export const isKnownProjectDocumentKind = (code: string): code is KnownProjectDocumentKind =>
+  (KNOWN_PROJECT_DOCUMENT_KINDS as readonly string[]).includes(code);
 
 export interface ProjectDocumentFile {
   fileAttachmentId: number;

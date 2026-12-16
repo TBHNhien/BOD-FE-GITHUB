@@ -6,7 +6,7 @@ import {
   Skeleton,
 } from "@/shared/components";
 
-/** Khớp `LegendDonutCard` / `SaasCustomerStatusPanel`: vòng + chú giải 6:6, xếp dọc khi card hẹp. */
+/** Khớp `LegendDonutCard` (cùng bố cục thẻ Doanh Thu): vòng ở trên, nét liền, chú giải 2 cột bên dưới. */
 export const LegendDonutCardSkeleton = ({
   className,
   legendRows = 4,
@@ -15,10 +15,12 @@ export const LegendDonutCardSkeleton = ({
   legendRows?: number;
 }) => (
   <SectionCardSkeleton className={className}>
-    <div className="@container">
-      <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">
-        <DonutRingSkeleton className="mx-auto w-36 max-w-40 sm:@min-[18rem]:w-full" />
-        <LegendSkeleton rows={legendRows} />
+    <div className="grid grid-cols-1 items-center justify-items-center gap-4">
+      <div className="mx-auto w-40 shrink-0">
+        <DonutRingSkeleton className="w-full" />
+      </div>
+      <div className="border-border w-full border-t pt-3">
+        <LegendSkeleton rows={legendRows} columns={2} />
       </div>
     </div>
   </SectionCardSkeleton>

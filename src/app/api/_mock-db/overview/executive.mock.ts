@@ -105,7 +105,6 @@ export const EXECUTIVE_EXTRA_MOCK = {
       bankPercent: null,
       cashBillion: null,
       cashPercent: null,
-      runwayMonths: null,
     },
   },
   yearlyTrend: {

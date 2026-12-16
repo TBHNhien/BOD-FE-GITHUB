@@ -574,6 +574,8 @@ export interface ProjectLookups {
   projectContractStatuses?: ProjectContractStatus[];
   projectPhaseStatuses?: ProjectPhaseStatus[];
   salesAccounts?: ProjectManagerOption[];
+  /** Mã loại hồ sơ (`CONTRACT`, `INVOICE`…) — dropdown Loại tài liệu. */
+  documentTypes?: string[];
 }
 
 export interface ProjectFilterDraft {

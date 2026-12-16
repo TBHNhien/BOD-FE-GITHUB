@@ -70,38 +70,41 @@ const StageDonutCard = ({
           )}
         </div>
       ) : !hasData ? (
-        <p className="text-muted-foreground text-xs">{t("overview.statusBreakdown.empty")}</p>
+        <p className="text-muted-foreground py-6 text-center text-xs">
+          {t("overview.statusBreakdown.empty")}
+        </p>
       ) : (
-        <div className="@container">
-          <div className="flex flex-col items-center justify-center gap-4 sm:@min-[18rem]:flex-row sm:@min-[18rem]:gap-6">
-            <div className="w-2/5 max-w-40 min-w-28 shrink">
-              <DonutChart
-                fluid
-                size={160}
-                thickness={32}
-                showPercent
-                ariaLabel={title}
-                hoveredLabel={hoveredLabel}
-                onHoverChange={setHoveredLabel}
-                segments={items
-                  .filter((item) => item.count > 0)
-                  .map((item) => ({
-                    label: item.label,
-                    value: item.count,
-                    color: colorFor(item.status),
-                    tooltipValue: formatNumber(item.count),
-                  }))}
-                center={
-                  <>
-                    <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                      <AnimatedNumber value={total} format={(n) => formatNumber(Math.round(n))} />
-                    </span>
-                    <span className="text-muted-foreground text-xs">{centerLabel}</span>
-                  </>
-                }
-              />
-            </div>
+        <div className="flex flex-col items-center gap-4">
+          <div className="mx-auto w-40 shrink-0">
+            <DonutChart
+              fluid
+              size={160}
+              thickness={32}
+              showPercent
+              ariaLabel={title}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
+              segments={items
+                .filter((item) => item.count > 0)
+                .map((item) => ({
+                  label: item.label,
+                  value: item.count,
+                  color: colorFor(item.status),
+                  tooltipValue: formatNumber(item.count),
+                }))}
+              center={
+                <>
+                  <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                    <AnimatedNumber value={total} format={(n) => formatNumber(Math.round(n))} />
+                  </span>
+                  <span className="text-muted-foreground text-xs">{centerLabel}</span>
+                </>
+              }
+            />
+          </div>
+          <div className="border-border w-full border-t pt-3">
             <DonutLegend
+              columns={2}
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
               items={items.map((item) => ({
@@ -144,7 +147,7 @@ export const CrmStatusBreakdownSection = ({
   return (
     <section
       aria-label={t("overview.statusBreakdown.title")}
-      className="grid grid-cols-1 gap-4 xl:grid-cols-3"
+      className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
     >
       <StageDonutCard
         title={t("overview.statusBreakdown.leads")}

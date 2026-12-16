@@ -31,7 +31,6 @@ import {
 } from "../utils/data-entry.utils";
 
 const NON_NEGATIVE_MONEY_REGEX = /^\d{1,17}(\.\d{1,2})?$/;
-const NON_NEGATIVE_DECIMAL_REGEX = /^\d{1,10}(\.\d{1,2})?$/;
 const NON_NEGATIVE_INT_REGEX = /^\d{1,7}$/;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -164,13 +163,7 @@ export const accountingFormSchema = z.object({
   closingStatus: z.enum(CLOSING_STATUSES),
   bankBalance: optionalMoneyString,
   cashOnHand: optionalMoneyString,
-  operatingReserveMonths: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === "" || NON_NEGATIVE_DECIMAL_REGEX.test(v),
-      "Số tháng dự phòng phải là số không âm.",
-    ),
+  fundLoan: optionalMoneyString,
 });
 
 export type AccountingFormValues = z.infer<typeof accountingFormSchema>;
@@ -184,7 +177,7 @@ export const EMPTY_ACCOUNTING_FORM: AccountingFormValues = {
   closingStatus: "OPEN",
   bankBalance: "",
   cashOnHand: "",
-  operatingReserveMonths: "",
+  fundLoan: "",
 };
 
 export const toAccountingFormValues = (record: AccountingMonthRecord): AccountingFormValues => ({
@@ -196,7 +189,7 @@ export const toAccountingFormValues = (record: AccountingMonthRecord): Accountin
   closingStatus: record.balanceSheet.closingStatus,
   bankBalance: nullableNumberToCanonical(record.cashFund.bankBalance),
   cashOnHand: nullableNumberToCanonical(record.cashFund.cashOnHand),
-  operatingReserveMonths: nullableNumberToCanonical(record.cashFund.operatingReserveMonths),
+  fundLoan: nullableNumberToCanonical(record.cashFund.fundLoan),
 });
 
 export const toAccountingUpsertPayload = (
@@ -216,7 +209,7 @@ export const toAccountingUpsertPayload = (
   cashFund: {
     bankBalance: canonicalToNullableNumber(values.bankBalance),
     cashOnHand: canonicalToNullableNumber(values.cashOnHand),
-    operatingReserveMonths: canonicalToNullableNumber(values.operatingReserveMonths),
+    fundLoan: canonicalToNullableNumber(values.fundLoan),
   },
 });
 

@@ -115,9 +115,7 @@
       "bank": "Bank deposits",
       "cash": "Cash on hand",
       "bankAria": "Bank deposits share of total funds",
-      "cashAria": "Cash on hand share of total funds",
-      "runway": "Operating runway",
-      "runwayMonths": "{value} months of OPEX"
+      "cashAria": "Cash on hand share of total funds"
     }
   },
   "hrSummary": {

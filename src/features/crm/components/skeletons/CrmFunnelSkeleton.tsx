@@ -10,14 +10,14 @@ import { times } from "./CrmSkeletonParts";
 
 // Cùng số với TIER_INSETS của CrmConversionFunnel (file đó là client module nên không import hằng số sang đây được).
 const TIER_INSETS = [
-  [0, 7],
-  [9, 16],
-  [18, 25],
+  [0, 6],
+  [7, 13],
+  [14, 20],
 ] as const;
 
 const FunnelShape = () => (
   <div className="space-y-5">
-    <div className="mx-auto w-full max-w-xl space-y-1.5">
+    <div className="mx-auto w-full max-w-xl space-y-2">
       {TIER_INSETS.map(([top, bottom]) => (
         <Skeleton
           key={top}
@@ -28,10 +28,10 @@ const FunnelShape = () => (
         />
       ))}
     </div>
-    <div className="border-border/70 grid grid-cols-3 gap-x-4 border-t pt-4">
+    <div className="border-border grid grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-3">
       {times(3).map((idx) => (
         <div key={idx} className="flex min-w-0 flex-col items-center gap-1">
-          <Skeleton className="h-4 w-16 max-w-full" />
+          <Skeleton className="h-4 w-20 max-w-full" />
           <Skeleton className="h-7 w-12" />
         </div>
       ))}
@@ -40,34 +40,29 @@ const FunnelShape = () => (
 );
 
 const TrendShape = () => (
-  <div className="@container">
-    <div className="grid grid-cols-1 items-center gap-5 @min-[36rem]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <ChartSkeleton bars={12} className="mx-auto aspect-[680/440] w-full max-w-2xl" />
-      <div className="divide-border divide-y">
-        {times(3).map((idx) => (
-          <div
-            key={idx}
-            className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-          >
-            <div className="flex items-center gap-2">
-              <Skeleton className="size-2.5 shrink-0 rounded-xs" />
-              <Skeleton className="h-4 w-20" />
-            </div>
-            <Skeleton className="h-4 w-16" />
+  <div className="flex flex-col gap-4">
+    <ChartSkeleton bars={12} className="mx-auto aspect-[640/290] w-full max-w-2xl" />
+    <div className="border-border grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-3">
+      {times(3).map((idx) => (
+        <div key={idx} className="flex items-center justify-between gap-2 py-1">
+          <div className="flex items-center gap-1.5">
+            <Skeleton className="size-2.5 shrink-0 rounded-xs" />
+            <Skeleton className="h-3 w-16" />
           </div>
-        ))}
-      </div>
+          <Skeleton className="h-3 w-14" />
+        </div>
+      ))}
     </div>
   </div>
 );
 
 const DonutShape = () => (
-  <div className="@container">
-    <div className="flex flex-col items-center justify-center gap-4 sm:@min-[18rem]:flex-row sm:@min-[18rem]:gap-6">
-      <div className="w-2/5 max-w-40 min-w-28 shrink">
-        <DonutRingSkeleton className="w-full" />
-      </div>
-      <LegendSkeleton rows={4} className="w-auto" />
+  <div className="flex flex-col items-center gap-4">
+    <div className="mx-auto w-40 shrink-0">
+      <DonutRingSkeleton className="w-full" />
+    </div>
+    <div className="border-border w-full border-t pt-3">
+      <LegendSkeleton rows={4} columns={2} />
     </div>
   </div>
 );
@@ -115,16 +110,16 @@ export const CrmPriorityLeadsSkeleton = () => (
 /** 6.1 Tổng Quan CRM: phễu (2/5) + xu hướng (3/5) → 3 donut trạng thái → danh sách tiềm năng ưu tiên. */
 export const CrmFunnelSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan khách hàng..." className="space-y-6">
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
-      <SectionCardSkeleton className="h-full lg:col-span-2">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      <SectionCardSkeleton className="h-full xl:col-span-5">
         <FunnelShape />
       </SectionCardSkeleton>
-      <SectionCardSkeleton className="h-full lg:col-span-3">
+      <SectionCardSkeleton className="h-full xl:col-span-7">
         <TrendShape />
       </SectionCardSkeleton>
     </div>
 
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
       {times(3).map((idx) => (
         <SectionCardSkeleton key={idx} className="h-full">
           <DonutShape />

@@ -8,9 +8,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Coins,
+  FileSignature,
   FolderKanban,
   Layers,
-  Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -36,7 +36,7 @@ import {
 import {
   CustomerSection,
   Project360Section,
-  ProjectCashflowSection,
+  ProjectContractSection,
   ProjectFinanceSection,
   ProjectWarnings,
 } from "../components/ProjectDetailSections";
@@ -50,7 +50,8 @@ const monthEnd = (year: number, month: number) =>
 
 /**
  * 2.2 Chi tiết dự án (Project 360°) — dữ liệu thật từ BE `GET /api/projects/{id}/overview?year&asOfDate`
- * (contract FE_PROJECT_DETAIL_360_CONTRACT 07/12/2026). 4 section: Project 360° · Customer 360° · P&L · Dòng tiền.
+ * (contract FE_PROJECT_DETAIL_360_CONTRACT 07/12/2026). 4 khối theo biên bản BOD 16/12:
+ * Project 360° · Customer 360° · Finance 360° · Contract 360. Không hiện mã dự án, không gắn phần MebiOS.
  * Đường dẫn mặc định ở sidebar (không phải id số) mở dự án đầu tiên trong danh sách.
  */
 export const ProjectDetailView = ({ id }: { id: string }) => {
@@ -103,9 +104,12 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   });
   const industryName =
     lookupsQuery.data?.industries.find((ind) => ind.id === industryId)?.name ?? null;
+  // Lĩnh vực của DỰ ÁN lấy từ danh sách dự án; chưa có thì dùng lĩnh vực của khách hàng.
+  const projectIndustryName =
+    projects.find((p) => String(p.id) === projectId)?.industries[0]?.name ?? industryName;
 
   const switcherOptions = useMemo(
-    () => projects.map((p) => ({ value: String(p.id), label: `${p.code} – ${p.name}` })),
+    () => projects.map((p) => ({ value: String(p.id), label: p.name })),
     [projects],
   );
   const activeIndex = switcherOptions.findIndex((opt) => opt.value === projectId);
@@ -124,7 +128,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       title={isDx ? t("dxTitle") : t("title")}
       breadcrumb={[
         { label: t("backToPortfolio"), href: basePaths.PORTFOLIO },
-        { label: overview?.project.code ?? id },
+        { label: overview?.project.name ?? t("pick") },
       ]}
       actions={
         <div className="flex flex-wrap items-center gap-2">
@@ -193,24 +197,20 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         <div className="space-y-7">
           <ProjectWarnings overview={overview!} />
 
-          {/* Section 1: Project 360° */}
           <OverviewGroup title={t("sections.project360")} icon={FolderKanban} tier="primary">
-            <Project360Section overview={overview!} />
+            <Project360Section overview={overview!} industryName={projectIndustryName} />
           </OverviewGroup>
 
-          {/* Section 2: Customer 360° */}
           <OverviewGroup title={t("sections.customer360")} icon={Building2} tier="primary">
             <CustomerSection overview={overview!} industryName={industryName} />
           </OverviewGroup>
 
-          {/* Section 3: P&L */}
-          <OverviewGroup title={t("sections.pnl")} icon={Coins} tier="primary">
+          <OverviewGroup title={t("sections.finance360")} icon={Coins} tier="primary">
             <ProjectFinanceSection overview={overview!} />
           </OverviewGroup>
 
-          {/* Section 4: Dòng tiền + chứng từ + Nghiệm thu & thanh toán (biểu đồ tháng đã gỡ). */}
-          <OverviewGroup title={t("sections.cashflow")} icon={Wallet} tier="primary">
-            <ProjectCashflowSection overview={overview!} />
+          <OverviewGroup title={t("sections.contract360")} icon={FileSignature} tier="primary">
+            <ProjectContractSection overview={overview!} />
           </OverviewGroup>
         </div>
       )}

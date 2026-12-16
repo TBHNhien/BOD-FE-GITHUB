@@ -1,6 +1,10 @@
 "use client";
 
-import { CHART_OTHER_COLOR, PNL_SEMANTIC_COLORS } from "@/shared/config/chart-palette";
+import {
+  CHART_OTHER_COLOR,
+  CHART_PALETTE,
+  PNL_SEMANTIC_COLORS,
+} from "@/shared/config/chart-palette";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -227,13 +231,13 @@ export const ProjectPortfolioView = () => {
     {
       label: t("status.completed"),
       value: summary.completedProjects,
-      color: "var(--chart-1)",
+      color: "var(--success)",
       text: countText(summary.completedProjects),
     },
     {
       label: t("status.inProgress"),
       value: onTrackInProgress,
-      color: "var(--chart-4)",
+      color: CHART_PALETTE[4],
       text: countText(onTrackInProgress),
     },
     {
@@ -519,7 +523,7 @@ export const ProjectPortfolioView = () => {
 
   const totalCenter = (
     <>
-      <span className="text-foreground text-lg font-extrabold tabular-nums">
+      <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
         <AnimatedNumber value={summary.totalProjects} format={(n) => String(Math.round(n))} />
       </span>
       <span className="text-muted-foreground text-xs">{t("portfolio.kpi.total")}</span>

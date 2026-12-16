@@ -25,9 +25,9 @@ export interface CrmConversionFunnelProps {
  * Mỗi tầng: [lề trên %, lề dưới %] cắt bằng clip-path thành hình thang.
  */
 const TIER_INSETS = [
-  [0, 7],
-  [9, 16],
-  [18, 25],
+  [0, 6],
+  [7, 13],
+  [14, 20],
 ] as const;
 
 const TIER_TONE = [
@@ -73,26 +73,26 @@ export const CrmConversionFunnel = ({
   ];
 
   return (
-    <div className="space-y-5">
-      <ol className="mx-auto w-full max-w-xl space-y-1.5">
+    <div className="@container flex h-full min-w-0 flex-col justify-between gap-5">
+      <ol className="mx-auto w-full max-w-xl min-w-0 space-y-2 overflow-hidden">
         {tiers.map((tier, index) => {
           const [top, bottom] = TIER_INSETS[index]!;
           const share = toPercentOfTop(tier.count, leadCount);
           const content = (
             <>
-              <span className="text-sm font-semibold">
+              <span className="text-xs font-semibold sm:text-sm">
                 {tier.label}:{" "}
-                <span className="text-lg font-extrabold tabular-nums">
+                <span className="text-base font-extrabold tabular-nums sm:text-lg">
                   <AnimatedNumber value={tier.count} format={(n) => formatNumber(Math.round(n))} />
                 </span>
               </span>
-              <span className="text-xs font-semibold tabular-nums opacity-85">
+              <span className="text-xs font-semibold tabular-nums opacity-90">
                 {formatRate(share)}
               </span>
             </>
           );
           const shapeClass = cn(
-            "flex h-16 flex-col items-center justify-center gap-0.5 px-4 text-center whitespace-nowrap",
+            "flex h-16 flex-col items-center justify-center gap-0.5 px-3 text-center whitespace-nowrap sm:px-6",
             TIER_TONE[index],
           );
           const clipPath = `polygon(${top}% 0, ${100 - top}% 0, ${100 - bottom}% 100%, ${bottom}% 100%)`;
@@ -120,11 +120,18 @@ export const CrmConversionFunnel = ({
         })}
       </ol>
 
-      <dl className="border-border/70 grid grid-cols-3 gap-x-4 gap-y-1 border-t pt-4 text-center">
-        {steps.map((step) => (
-          <div key={step.key} className="row-span-2 grid min-w-0 grid-rows-subgrid">
-            <dt className="text-muted-foreground text-xs font-medium">{step.label}</dt>
-            <dd className="text-foreground text-lg font-bold tabular-nums">
+      <dl className="border-border grid grid-cols-1 gap-3 border-t pt-4 text-center @min-[18rem]:grid-cols-3 @min-[18rem]:gap-0">
+        {steps.map((step, idx) => (
+          <div
+            key={step.key}
+            className={cn(
+              "flex min-w-0 flex-col items-center justify-between gap-1 px-2",
+              idx > 0 &&
+                "border-border/75 border-t border-dashed pt-2.5 @min-[18rem]:border-t-0 @min-[18rem]:border-l @min-[18rem]:pt-0",
+            )}
+          >
+            <dt className="text-muted-foreground text-xs leading-snug font-medium">{step.label}</dt>
+            <dd className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
               {formatRate(step.rate)}
             </dd>
           </div>

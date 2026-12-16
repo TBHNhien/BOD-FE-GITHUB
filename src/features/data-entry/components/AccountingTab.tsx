@@ -148,7 +148,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
       prev.balanceSheet.equity,
       prev.cashFund.bankBalance,
       prev.cashFund.cashOnHand,
-      prev.cashFund.operatingReserveMonths,
+      prev.cashFund.fundLoan,
     ].some((v) => v !== null);
   }, [prev]);
 
@@ -162,7 +162,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
           equity: nullableNumberToCanonical(prev.balanceSheet.equity),
           bankBalance: nullableNumberToCanonical(prev.cashFund.bankBalance),
           cashOnHand: nullableNumberToCanonical(prev.cashFund.cashOnHand),
-          operatingReserveMonths: nullableNumberToCanonical(prev.cashFund.operatingReserveMonths),
+          fundLoan: nullableNumberToCanonical(prev.cashFund.fundLoan),
         }
       : null;
 
@@ -339,9 +339,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
               canWrite && (
                 <ClearCardButton
                   title={t("accounting.cashFundCard")}
-                  onClear={() =>
-                    clearFields(["bankBalance", "cashOnHand", "operatingReserveMonths"])
-                  }
+                  onClear={() => clearFields(["bankBalance", "cashOnHand", "fundLoan"])}
                 />
               )
             }
@@ -357,13 +355,8 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                   label={t("accounting.fields.cashOnHand")}
                 />
                 <DataEntryNumericField<AccountingFormValues>
-                  name="operatingReserveMonths"
-                  label={t("accounting.fields.operatingReserveMonths")}
-                  mode="number"
-                  unit={t("accounting.unitMonths")}
-                  maxFractionDigits={1}
-                  maxIntegerDigits={3}
-                  placeholder={t("accounting.placeholders.reserveMonths")}
+                  name="fundLoan"
+                  label={t("accounting.fields.fundLoan")}
                 />
               </div>
             </div>

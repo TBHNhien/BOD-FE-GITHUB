@@ -15,6 +15,7 @@ import type {
 import {
   badMonthResponse,
   normalizeNullableNonNegative,
+  normalizeNullableNumber,
   okResponse,
   validationErrorResponse,
   type MockFieldError,
@@ -25,6 +26,8 @@ interface RouteContext {
 }
 
 const VALID_CLOSING: readonly ClosingStatus[] = ["OPEN", "CLOSING", "CLOSED"];
+/** Khớp `MaxMoney` của BE MonthlyMetricCatalog. */
+const MAX_MONEY = 999_999_999_999_999.99;
 
 const buildResponse = (
   stored: StoredAccountingMonth,
@@ -84,18 +87,15 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       "longTermLiabilities",
       errors,
     ),
-    equity: normalizeNullableNonNegative(bs?.equity, "equity", errors),
+    // Vốn chủ có thể âm (lỗ lũy kế) — BE MonthlyMetricCatalog cho phép ±MaxMoney.
+    equity: normalizeNullableNumber(bs?.equity, "equity", -MAX_MONEY, MAX_MONEY, errors),
     closingStatus,
   };
 
   const cashFund = {
     bankBalance: normalizeNullableNonNegative(cf?.bankBalance, "bankBalance", errors),
     cashOnHand: normalizeNullableNonNegative(cf?.cashOnHand, "cashOnHand", errors),
-    operatingReserveMonths: normalizeNullableNonNegative(
-      cf?.operatingReserveMonths,
-      "operatingReserveMonths",
-      errors,
-    ),
+    fundLoan: normalizeNullableNonNegative(cf?.fundLoan, "fundLoan", errors),
   };
 
   if (errors.length > 0) return validationErrorResponse(errors);

@@ -79,6 +79,8 @@
     "title": "Sơ Đồ Tổ Chức",
     "empty": "Chưa có dữ liệu sơ đồ tổ chức",
     "directHeadcount": "Trực tiếp: {count}",
+    "collapseBranch": "Thu gọn nhánh đơn vị",
+    "expandBranch": "Mở rộng nhánh đơn vị",
     "zoom": {
       "in": "Phóng to",
       "out": "Thu nhỏ",

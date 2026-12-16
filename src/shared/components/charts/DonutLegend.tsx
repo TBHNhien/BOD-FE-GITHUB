@@ -159,7 +159,13 @@ const DonutLegendColumn = ({
   </ul>
 );
 
-/** Chú giải chuẩn toàn hệ thống (họp BOD 16/12): chia 2 cột ngăn bởi vạch đứt dọc và vạch đứt ngang giữa từng dòng. */
+/**
+ * Chú giải chuẩn toàn hệ thống (họp BOD 16/12):
+ * - Dùng Container Query (`@min-[25rem]` = 400px bề rộng thực của thẻ):
+ *   + Thẻ đủ rộng (≥ 400px: màn rộng, sidebar thu gọn, hoặc lưới 2 thẻ): chia 2 cột 6–6 ngăn bởi vạch đứt dọc.
+ *   + Thẻ hẹp (< 400px: Mobile, iPad, hoặc lưới 3 thẻ 1280–1440px khi mở sidebar): gom về 1 cột full-width
+ *     để nhãn + số + (%) luôn hiện đầy đủ, không bao giờ bị ép chữ hay mất nhãn.
+ */
 export const DonutLegend = ({
   items = [],
   columnGroups,
@@ -175,20 +181,25 @@ export const DonutLegend = ({
   if (columnGroups) {
     const [leftItems, rightItems] = columnGroups;
     return (
-      <div className="grid w-full min-w-0 grid-cols-2">
-        <DonutLegendColumn
-          {...sharedProps}
-          items={leftItems}
-          className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-3 sm:pr-4")}
-        />
-        <DonutLegendColumn
-          {...sharedProps}
-          items={rightItems}
-          className={cn(
-            className,
-            "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-3 sm:pl-4",
-          )}
-        />
+      <div className="@container w-full min-w-0">
+        <div className="grid w-full min-w-0 grid-cols-1 @min-[25rem]:grid-cols-2">
+          <DonutLegendColumn
+            {...sharedProps}
+            items={leftItems}
+            className={cn(
+              className,
+              "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] @min-[25rem]:pr-4",
+            )}
+          />
+          <DonutLegendColumn
+            {...sharedProps}
+            items={rightItems}
+            className={cn(
+              className,
+              "border-border/75 mt-2 w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-t border-dashed pt-2 @min-[25rem]:mt-0 @min-[25rem]:border-t-0 @min-[25rem]:border-l @min-[25rem]:pt-0 @min-[25rem]:pl-4",
+            )}
+          />
+        </div>
       </div>
     );
   }
@@ -198,20 +209,32 @@ export const DonutLegend = ({
   }
 
   return (
-    <div className="grid w-full min-w-0 grid-cols-2">
+    <div className="@container w-full min-w-0">
+      {/* Thẻ hẹp (< 400px): 1 cột liền mạch đúng thứ tự ưu tiên để đủ bề rộng cho toàn bộ chữ. */}
       <DonutLegendColumn
         {...sharedProps}
-        items={items.filter((_, i) => i % 2 === 0)}
-        className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-3 sm:pr-4")}
-      />
-      <DonutLegendColumn
-        {...sharedProps}
-        items={items.filter((_, i) => i % 2 === 1)}
+        items={items}
         className={cn(
           className,
-          "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-3 sm:pl-4",
+          "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] @min-[25rem]:hidden",
         )}
       />
+      {/* Thẻ đủ rộng (≥ 400px): chia 2 cột 6–6 có vạch đứt dọc ở giữa. */}
+      <div className="hidden w-full min-w-0 @min-[25rem]:grid @min-[25rem]:grid-cols-2">
+        <DonutLegendColumn
+          {...sharedProps}
+          items={items.filter((_, i) => i % 2 === 0)}
+          className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-4")}
+        />
+        <DonutLegendColumn
+          {...sharedProps}
+          items={items.filter((_, i) => i % 2 === 1)}
+          className={cn(
+            className,
+            "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-4",
+          )}
+        />
+      </div>
     </div>
   );
 };

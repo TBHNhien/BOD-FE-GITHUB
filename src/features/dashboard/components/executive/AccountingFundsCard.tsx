@@ -4,7 +4,7 @@ import { ArrowDownRight, ArrowUpRight, Banknote, Landmark, Wallet } from "lucide
 import { useTranslations } from "next-intl";
 import { ProgressBar, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatSignedPercent } from "@/shared/utils/format.utils";
 import type { AccountingFundsSnapshot } from "../../types/executive.type";
 
 interface AccountingFundsCardProps {
@@ -91,15 +91,6 @@ export const AccountingFundsCard = ({ data, className }: AccountingFundsCardProp
           </div>
           <ProgressBar value={data.cashPercent ?? 0} tone="info" ariaLabel={t("cashAria")} />
         </div>
-      </div>
-
-      <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
-        <span className="text-muted-foreground">{t("runway")}</span>
-        <span className="text-foreground font-semibold tabular-nums">
-          {data.runwayMonths !== null
-            ? t("runwayMonths", { value: formatDecimal(data.runwayMonths) })
-            : "—"}
-        </span>
       </div>
     </SectionCard>
   );

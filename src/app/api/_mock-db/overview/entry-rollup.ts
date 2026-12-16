@@ -536,9 +536,7 @@ const hasFundData = (rec: StoredAccountingMonth): boolean =>
   rec.cashFund.bankBalance !== null || rec.cashFund.cashOnHand !== null;
 
 const isFundComplete = (rec: StoredAccountingMonth): boolean =>
-  rec.cashFund.bankBalance !== null &&
-  rec.cashFund.cashOnHand !== null &&
-  rec.cashFund.operatingReserveMonths !== null;
+  rec.cashFund.bankBalance !== null && rec.cashFund.cashOnHand !== null;
 
 const mapClosingStatus = (
   status: StoredAccountingMonth["balanceSheet"]["closingStatus"],
@@ -628,7 +626,6 @@ export const rollupAccounting = (
       bankPercent: null,
       cashBillion: null,
       cashPercent: null,
-      runwayMonths: null,
     };
   } else {
     const cf = curFundPick.record.cashFund;
@@ -657,7 +654,6 @@ export const rollupAccounting = (
       bankPercent,
       cashBillion: cf.cashOnHand !== null ? cf.cashOnHand / BILLION : null,
       cashPercent,
-      runwayMonths: cf.operatingReserveMonths,
     };
   }
 

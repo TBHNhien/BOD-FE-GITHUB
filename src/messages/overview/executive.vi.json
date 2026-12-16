@@ -115,9 +115,7 @@
       "bank": "Tiền gửi ngân hàng",
       "cash": "Tiền mặt tại quỹ",
       "bankAria": "Tỷ trọng tiền gửi ngân hàng trong tổng quỹ",
-      "cashAria": "Tỷ trọng tiền mặt trong tổng quỹ",
-      "runway": "Dự phòng vận hành",
-      "runwayMonths": "{value} tháng chi phí"
+      "cashAria": "Tỷ trọng tiền mặt trong tổng quỹ"
     }
   },
   "hrSummary": {

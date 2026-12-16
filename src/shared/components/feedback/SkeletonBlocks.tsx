@@ -166,12 +166,18 @@ export const LegendSkeleton = ({
 }) => {
   if (columns === 1) return <LegendSkeletonColumn rows={rows} className={className} />;
   return (
-    <div className="grid w-full min-w-0 grid-cols-2">
-      <LegendSkeletonColumn rows={Math.ceil(rows / 2)} className={cn(className, "min-w-0 pr-4")} />
-      <LegendSkeletonColumn
-        rows={Math.floor(rows / 2)}
-        className={cn(className, "border-border min-w-0 border-l border-dashed pl-4")}
-      />
+    <div className="@container w-full min-w-0">
+      <LegendSkeletonColumn rows={rows} className={cn(className, "@min-[25rem]:hidden")} />
+      <div className="hidden w-full min-w-0 @min-[25rem]:grid @min-[25rem]:grid-cols-2">
+        <LegendSkeletonColumn
+          rows={Math.ceil(rows / 2)}
+          className={cn(className, "min-w-0 pr-4")}
+        />
+        <LegendSkeletonColumn
+          rows={Math.floor(rows / 2)}
+          className={cn(className, "border-border min-w-0 border-l border-dashed pl-4")}
+        />
+      </div>
     </div>
   );
 };

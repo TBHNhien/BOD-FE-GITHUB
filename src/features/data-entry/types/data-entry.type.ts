@@ -133,7 +133,7 @@ export interface BalanceSheetData {
 export interface CashFundData {
   bankBalance: number | null;
   cashOnHand: number | null;
-  operatingReserveMonths: number | null;
+  fundLoan: number | null;
 }
 
 export interface AccountingMonthData {

@@ -666,6 +666,9 @@
       "emptyTitle": "Chưa Có Tài Liệu",
       "emptyDescription": "Tải hợp đồng, phụ lục, SoW hoặc biên bản nghiệm thu vào danh sách chung.",
       "fileRequired": "Vui lòng chọn file tài liệu.",
+      "fileInvalidType": "Chỉ nhận file PDF hoặc Word (.pdf, .doc, .docx).",
+      "fileTooLarge": "File tối đa 20 MB.",
+      "fileHint": "PDF hoặc Word (.pdf, .doc, .docx), tối đa 20 MB.",
       "chooseFile": "Chọn file",
       "created": "Đã thêm tài liệu.",
       "updated": "Đã cập nhật tài liệu.",
@@ -690,7 +693,10 @@
         "CONTRACT": "Hợp đồng",
         "ADDENDUM": "Phụ lục",
         "SOW": "SoW",
-        "ACCEPTANCE": "Biên bản nghiệm thu"
+        "ACCEPTANCE": "Biên bản nghiệm thu",
+        "LIQUIDATION": "Biên bản thanh lý",
+        "INVOICE": "Hóa đơn",
+        "PAYMENT_REQUEST": "Đề nghị thanh toán"
       },
       "statuses": {
         "UNSIGNED": "Chưa ký",
@@ -2194,7 +2200,7 @@
       "sections": {
         "overview": "Tổng Quan",
         "pnl": "Hiệu Quả Tài Chính",
-        "list": "Danh Sách Dự Án Triển Khai"
+        "list": "Danh Sách Dự Án"
       },
       "filters": {
         "time": "Thời Gian",
@@ -2248,8 +2254,8 @@
         "title": "Danh Sách Dự Án",
         "tabAll": "Tất Cả",
         "empty": "Không có dự án nào ở trạng thái này.",
-        "contract": "Giá Trị HĐ",
-        "revenue": "Doanh Thu",
+        "contract": "Giá Trị",
+        "revenue": "Đã Thu",
         "cost": "Chi Phí",
         "profit": "Lợi Nhuận",
         "noCustomer": "Chưa Gắn Khách Hàng",
@@ -2289,7 +2295,7 @@
       }
     },
     "detail": {
-      "title": "Chi Tiết Dự Án 360",
+      "title": "Chi Tiết Dự Án",
       "subtitle": "Hồ sơ 360° của một dự án: khách hàng, nhân sự, tài chính, nghiệm thu và tài liệu.",
       "backToPortfolio": "Danh mục dự án",
       "pick": "Dự án",
@@ -2300,7 +2306,9 @@
         "project360": "Project 360°",
         "customer360": "Customer 360°",
         "pnl": "P&L",
-        "cashflow": "Dòng Tiền"
+        "cashflow": "Dòng Tiền",
+        "finance360": "Finance 360°",
+        "contract360": "Contract 360"
       },
       "head": {
         "client": "Khách hàng: {value}",
@@ -2309,7 +2317,7 @@
         "pm": "PM: {value}"
       },
       "customer": {
-        "title": "Customer 360 – {name}",
+        "title": "Thông Tin Khách Hàng",
         "segment": "Lĩnh vực",
         "address": "Trụ sở",
         "representative": "Đại diện",
@@ -2317,33 +2325,38 @@
         "province": "Tỉnh/Thành"
       },
       "relation": {
-        "title": "Quan Hệ Hợp Tác Với Mebisoft",
+        "title": "Tổng Theo Khách Hàng",
         "projects": "Dự án",
-        "totalValue": "Tổng giá trị HĐ",
+        "totalValue": "Tổng Giá Trị",
         "recognizedRevenue": "Doanh thu đã ghi nhận",
-        "receivable": "Công nợ (AR)"
+        "receivable": "Công nợ (AR)",
+        "totalCollected": "Tổng Đã Thu",
+        "totalCost": "Tổng Chi Phí",
+        "totalProfit": "Tổng Lợi Nhuận"
       },
       "clientPortfolio": {
-        "title": "Danh Mục Dự Án Của {name}",
-        "center": "Tổng giá trị",
+        "title": "Dự Án Của Khách Hàng",
+        "center": "Tổng Giá Trị",
         "aria": "Danh mục dự án theo giá trị hợp đồng",
         "noData": "Chưa đủ giá trị hợp đồng để vẽ biểu đồ."
       },
       "p360": {
         "title": "Project 360 – {name}",
-        "cardTitle": "Hồ Sơ Tổng Quan Dự Án",
+        "cardTitle": "Thông Tin Dự Án",
         "code": "Mã dự án",
-        "name": "Tên dự án",
-        "client": "Khách hàng",
+        "name": "Tên Dự Án",
+        "client": "Tên Khách Hàng",
         "pm": "PM phụ trách",
-        "goal": "Mục tiêu",
-        "value": "Giá trị hợp đồng",
+        "goal": "Mục Tiêu Dự Án",
+        "value": "Giá Trị",
         "form": "Hình thức",
-        "period": "Thời gian",
-        "status": "Trạng thái",
+        "period": "Thời Gian",
+        "status": "Trạng Thái",
         "periodValue": "{start} – {end} ({days} ngày)",
-        "sales": "Sales phụ trách",
-        "periodNoDays": "{start} – {end}"
+        "sales": "Sale Phụ Trách",
+        "periodNoDays": "{start} – {end}",
+        "industry": "Lĩnh Vực",
+        "representative": "Đại Diện Khách Hàng"
       },
       "team": {
         "title": "Cơ Cấu Nhân Sự Dự Án ({count} Nhân Sự)",
@@ -2442,7 +2455,55 @@
         "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Hợp đồng & Giai đoạn để rà soát và nhập Thực thu chưa VAT.",
         "MONTHLY_COST_AND_PAID_AMOUNT_UNAVAILABLE": "Chi phí và số đã chi chưa có số liệu theo từng tháng (hiện chỉ nhập Thực thu theo giai đoạn), nên các cột chi phí/đã chi theo tháng có thể trống."
       },
-      "dxTitle": "Chi Tiết Chuyển Đổi Số"
+      "dxTitle": "Chi Tiết Chuyển Đổi Số",
+      "progress": {
+        "title": "Tiến Trình",
+        "planned": "Dự Kiến",
+        "actual": "Thực Tế",
+        "aria": "Tiến trình 5 mốc của dự án",
+        "steps": {
+          "kickoff": "KickOff",
+          "finalRequirement": "Final Requirement",
+          "develop": "Develop",
+          "uat": "UAT",
+          "golive": "GoLive"
+        }
+      },
+      "finance": {
+        "overviewTitle": "Tổng Quan",
+        "value": "Giá Trị",
+        "collected": "Đã Thu",
+        "cost": "Chi Phí",
+        "profit": "Lợi Nhuận",
+        "efficiencyTitle": "Hiệu Quả",
+        "aria": "Chi phí, lợi nhuận ước tính và đã thu lũy kế theo tháng",
+        "costLegend": "Chi Phí",
+        "profitLegend": "Lợi Nhuận Ước Tính",
+        "collectedLegend": "Đã Thu",
+        "valueLine": "Giá Trị Dự Án",
+        "noData": "Chưa có số chi phí lũy kế trong năm này."
+      },
+      "contract": {
+        "docsTitle": "Hồ Sơ",
+        "sow": "SOW",
+        "contractDocs": "Tài Liệu Hợp Đồng",
+        "updated": "Ngày Cập Nhật",
+        "viewFile": "Xem File",
+        "downloadFile": "Tải File",
+        "groupEmpty": "Chưa có hồ sơ.",
+        "phasesTitle": "Giai Đoạn Dự Án",
+        "round": "Đợt {index}",
+        "phasesEmpty": "Dự án chưa có giai đoạn nghiệm thu / thanh toán.",
+        "kind": {
+          "CONTRACT": "Hợp Đồng",
+          "ADDENDUM": "Phụ Lục Hợp Đồng",
+          "SOW": "SOW",
+          "ACCEPTANCE": "Biên Bản Nghiệm Thu",
+          "LIQUIDATION": "Biên Bản Thanh Lý",
+          "INVOICE": "Hóa Đơn",
+          "PAYMENT_REQUEST": "Đề Nghị Thanh Toán"
+        }
+      }
     },
     "provinceFilter": "Tỉnh/Thành"
   },
@@ -3277,12 +3338,8 @@
         "closingStatus": "Trạng thái chốt kỳ",
         "bankBalance": "Tiền gửi ngân hàng",
         "cashOnHand": "Tiền mặt tại quỹ",
-        "operatingReserveMonths": "Số tháng dự phòng"
+        "fundLoan": "Cho mượn quỹ"
       },
-      "placeholders": {
-        "reserveMonths": "VD: 4,5"
-      },
-      "unitMonths": "tháng",
       "kpi": {
         "totalAssets": "Tổng tài sản",
         "totalLiabilities": "Tổng nợ phải trả",
@@ -3725,549 +3782,6 @@
         "imageUnsupported": "Có ảnh bị hỏng hoặc định dạng không được hỗ trợ. Hãy kiểm tra các ảnh đã chọn rồi gửi lại."
       }
     }
-  },
-  "userGuide": {
-    "sections": [
-      {
-        "key": "principles",
-        "title": "Nguyên Tắc Chung",
-        "items": [
-          "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, MebiOS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
-          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm & Gói MebiOS, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
-          "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
-          "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
-          "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
-        ]
-      },
-      {
-        "key": "m1Executive",
-        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Điều Hành",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            [
-              "Tổng Quan P&L – Doanh thu (tâm biểu đồ)",
-              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu",
-              "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
-            ],
-            [
-              "Tổng Quan P&L – dòng Tổng Cơ Hội (dưới biểu đồ)",
-              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng cơ hội",
-              "Cộng các tháng trong kỳ đang lọc (Tháng / Quý / Năm); cả kỳ chưa nhập tháng nào thì hiện “—”. Không phải lát của vòng P&L"
-            ],
-            [
-              "P&L – lát Chi phí",
-              "Không nhập tổng: Chi phí lấy tổng toàn bộ các nhóm ở lưới Chi phí năm (Chi phí doanh nghiệp)",
-              "Biểu đồ một vòng, tâm là Doanh thu: Chi phí + Thuế + LN sau thuế = 100% Doanh thu"
-            ],
-            [
-              "P&L – lát Thuế & LN sau thuế",
-              "Thuế nhập ở Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
-              "Bỏ trống Thuế thì tự tính 20% trên (Doanh thu − Chi phí); LN sau thuế = Doanh thu − Chi phí − Thuế. Di chuột vào từng lát để xem giá trị chi tiết; chi tiết từng nhóm chi phí xem ở biểu đồ Chi Phí bên cạnh"
-            ],
-            [
-              "Doanh Thu (biểu đồ tròn 5 mảng)",
-              "Dự án (Phân hệ 2) · MebiOS (Phân hệ 3) · Chuyển đổi số (Phân hệ 4): BE tự tổng hợp từ dữ liệu thật của từng phân hệ. Đào Tạo · Khác: Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng → tab Tài chính → thẻ Doanh Thu Đào Tạo & Khác → ô Doanh thu đào tạo / Doanh thu khác",
-              "BE cộng số các tháng trong kỳ đang lọc và tính sẵn tỷ trọng %. Có Doanh thu khác thì bắt buộc điền Ghi chú nguồn thu khác. VD: tháng 12/2026 nhập Doanh thu đào tạo 500.000.000, Doanh thu khác 200.000.000 (ghi chú “Thanh lý thiết bị”) → lát Đào Tạo 0,5 tỷ, lát Khác 0,2 tỷ"
-            ],
-            [
-              "Chi Phí (biểu đồ tròn)",
-              "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp",
-              "Mã nhóm quyết định lát: Nhân sự / Hạ tầng / Vận hành / Khác"
-            ],
-            [
-              "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
-              "Doanh thu: thẻ Tổng Doanh Thu Và Cơ Hội. Chi phí: Chi phí doanh nghiệp của tháng (lưới Chi phí năm)",
-              "Số phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó. Chi phí do BE tự cộng từng tháng"
-            ],
-            [
-              "Hồ Sơ Kế Toán",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file đính kèm PDF/Word/Excel/ảnh). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026. Mỗi hồ sơ có thể chứa tài liệu con (VD “Báo cáo thuế năm 2026” → “Báo cáo thuế quý 1/2026”): bấm mũi tên ở thẻ hồ sơ để mở, rồi bấm “Thêm tài liệu con”; hồ sơ còn tài liệu con thì phải xoá con trước khi xoá cha",
-              "Hiện theo Năm đang lọc ở Điều Hành, gom theo danh mục; danh mục chưa có hồ sơ trong năm thì không hiện. Thêm loại hồ sơ mới ở tab Danh mục, không cần sửa code"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m1Hr",
-        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Nhân Sự",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            [
-              "Nhân Sự (tâm vòng = Quân số; vòng chia Hiện hữu / Tuyển mới; Nghỉ việc ghi riêng dưới vòng)",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Nhân sự hiện hữu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
-              "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0. Phần Hiện hữu lấy đúng ô Nhân sự hiện hữu; tháng chưa nhập ô này thì lấy Quân số − Tuyển mới"
-            ],
-            [
-              "Chi phí nhân sự bình quân (chân thẻ Nhân Sự)",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → ô Lương trung bình",
-              "Lọc theo Tháng hiển thị đúng số Lương trung bình của tháng đó; lọc theo Năm tính trung bình cộng 12 tháng"
-            ],
-            [
-              "Phòng Ban",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân Số Theo Phòng Ban (Cuối Tháng); hoặc Tổ chức & Org Chart → Sơ đồ tổ chức → Sửa nhanh nhân sự (Số nhân sự)",
-              "Lấy tháng mới nhất trong kỳ có nhập quân số phòng ban; kỳ chưa nhập thì lấy Số nhân sự trên Sơ đồ tổ chức, Org chưa có số thì lấy phòng ban từ HRM. Số nhập của tháng mới nhất tự cập nhật sang Sơ đồ tổ chức"
-            ],
-            [
-              "Thâm Niên",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
-              "Biểu đồ chỉ hiện 2 mốc: > 6 tháng (6 – < 12 tháng) và > 1 năm; mốc dưới 6 tháng không vẽ. Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
-            ],
-            [
-              "Sơ Đồ Tổ Chức",
-              "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Thêm đơn vị / Sửa nhanh nhân sự",
-              ""
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m1General",
-        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Kinh Doanh",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            [
-              "Dự Án",
-              "Cấu Hình Hệ Thống → Quản Lý Dự Án → tab Hợp đồng → Giá trị chưa thuế",
-              "Là giá trị hợp đồng, không phải doanh thu ghi nhận. Hiện 4 dự án lớn nhất, còn lại gộp Khác"
-            ],
-            [
-              "MebiOS",
-              "Cấu Hình Hệ Thống → Nhập số liệu → MebiOS → Danh Sách Thuê Bao MebiOS, hoặc Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm MebiOS",
-              "Chỉ tính thuê bao đang hoạt động, quy ra ARR = MRR × 12"
-            ],
-            [
-              "Chuyển Đổi Số Theo Tỉnh/Thành",
-              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
-              "Bấm một lát để xem dự án của tỉnh. Không còn nhập 12 tháng."
-            ],
-            [
-              "Phân Bổ Khách Hàng Theo Mảng (3 đường theo tháng)",
-              "Tự tổng hợp theo 3 mảng: Dự án (khách hàng không thuộc chuyển đổi số), MebiOS (thuê bao đang hoạt động), Chuyển đổi số (khách hàng chuyển đổi số)",
-              "Thể hiện 3 đường riêng biệt thay đổi theo từng tháng trong năm"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m2Projects",
-        "title": "Phân Hệ 2 · Dự Án",
-        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án (tab Quản Lý Dự Án cho khách hàng thường hoặc Chuyển Đổi Số cho khách hàng chuyển đổi số). Nhóm do khách hàng chính của dự án quyết định.",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            ["Tổng Quan → Tình Trạng", "Quản lý dự án → trạng thái dự án", ""],
-            [
-              "Tổng Quan → Lĩnh Vực (biểu đồ tròn)",
-              "Quản lý dự án → Thông tin chung & Tài chính → Lĩnh vực dự án (chọn 1 lĩnh vực)",
-              "Mỗi dự án chỉ gắn tối đa 1 lĩnh vực để tổng biểu đồ tròn đúng 100%; chưa gắn lĩnh vực vào nhóm Chưa phân loại"
-            ],
-            [
-              "Tổng Quan → Khách Hàng",
-              "Quản lý dự án → Thông tin chung & Tài chính → khách hàng",
-              ""
-            ],
-            [
-              "Tổng Quan → Tổng Quan Tài Chính Danh Mục",
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Giá trị HĐ hợp đồng và giai đoạn, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Thông tin chung & Tài chính (Cơ cấu chi phí)",
-              "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ. Giai đoạn còn số cũ được báo riêng"
-            ],
-            [
-              "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí 4 nhóm); Giá trị HĐ ở phần Hợp đồng cùng tab",
-              "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Doanh thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; tháng chưa có số để trống, không vẽ thành 0. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
-            ],
-            [
-              "Chi Tiết → Nghiệm Thu & Thanh Toán → Công nợ giai đoạn",
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn và Thực thu (chưa VAT)",
-              "BE tính Giá trị HĐ giai đoạn − Thực thu; âm khi thu vượt HĐ, không ép về 0. Thiếu một trong hai thì hiện —. Cho phép thêm giai đoạn kể cả khi dự án đã nghiệm thu"
-            ],
-            [
-              "Chi Tiết → Nghiệm Thu & Thanh Toán → nhãn trạng thái thanh toán của giai đoạn",
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn → ô Trạng thái thanh toán (Chưa thanh toán / Thanh toán một phần / Đã thanh toán đủ (Hết công nợ) / Chưa chọn)",
-              "Hiện đúng lựa chọn đã lưu, tách riêng khỏi Trạng thái nghiệm thu; Chưa chọn thì không hiện nhãn. Số Thực thu và Công nợ vẫn lấy từ các ô tiền, không tự đổi theo lựa chọn này"
-            ],
-            [
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn → nút Sao chép từ hợp đồng",
-              "Hợp đồng chính ở đầu tab (Tên, Giá trị chưa thuế, Ngày hiệu lực / Ngày ký, Ngày hết hạn)",
-              "Điền sẵn Tên giai đoạn, Giá trị HĐ, Ngày bắt đầu và Ngày kết thúc thực tế; ô hợp đồng trống thì giữ nguyên. Chỉ hiện khi dự án đã có hợp đồng; phải bấm Lưu giai đoạn mới ghi"
-            ],
-            [
-              "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
-              "Quản lý dự án → Thông tin chung & Tài chính (PM, Sales, mục tiêu, hình thức, thời gian), Thuê Bao MebiOS, tab Hợp đồng & Giai đoạn (Giá trị HĐ)",
-              "Ưu tiên thuê bao MebiOS đã gắn (tên sản phẩm + gói); chưa có thì dùng sản phẩm liên kết cũ; cả hai đều trống thì hiện các giai đoạn"
-            ],
-            [
-              "Chi Tiết → Hồ Sơ Tổng Quan (Tiến độ dự án)",
-              "Cấu Hình Hệ Thống → Quản Lý Dự Án → mở dự án → thanh tiến độ ở đầu trang → Cập nhật tiến độ",
-              "Ghi % thực tế, % kế hoạch (có thể để trống), trạng thái tiến độ, tóm tắt, vướng mắc. Mỗi lần lưu là một báo cáo mới, không đổi trạng thái dự án"
-            ],
-            [
-              "Chi Tiết → Cơ Cấu Nhân Sự Dự Án",
-              "Quản lý dự án → Thông tin chung & Tài chính → Nhân lực (6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & Vận hành, PMO)",
-              "Chỉ vẽ biểu đồ khi nhập đủ cả 6 vai trò"
-            ],
-            [
-              "Chi Tiết → Customer 360, Quan Hệ Hợp Tác Với Mebisoft, Danh Mục Dự Án Của Khách",
-              "Quản lý dự án → Thông tin chung & Tài chính → Khách hàng; hồ sơ khách ở Đối Tác & Khách Hàng; giá trị HĐ, doanh thu, công nợ (AR) lấy từ các dự án cùng khách trong năm đang lọc",
-              "Một dự án của khách thiếu giá trị HĐ / doanh thu / AR thì ô tổng hiện “Chưa có dữ liệu”. Không cộng gộp khác loại tiền"
-            ],
-            [
-              "Chi Tiết → Hiệu Quả Tài Chính Dự Án (P&L), Thực Thu & Thực Chi",
-              "Quản lý dự án → tab Hợp đồng & Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Thông tin chung & Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
-              "Doanh thu và thực thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; giai đoạn thiếu ngày chỉ có trong tổng hiện tại. Thực chi chưa có nguồn nhập nên để trống"
-            ],
-            [
-              "Chi Tiết → Cơ Cấu Chi Phí",
-              "Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí (4 nhóm: Nhân sự, Hạ tầng & Cloud, Vận hành, Khác)",
-              "Tổng 4 nhóm là tổng chi phí của dự án, không cộng thêm chi phí giai đoạn"
-            ],
-            [
-              "Chi Tiết → Hồ Sơ Pháp Lý & Chứng Từ PDF",
-              "Quản lý dự án → tab Hồ sơ & Tài liệu (Hợp đồng, Phụ lục, SoW, Nghiệm thu) kèm file",
-              "Bấm “Xem PDF” mở file gốc"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m3Saas",
-        "title": "Phân Hệ 3 · MebiOS",
-        "intro": "Mỗi sản phẩm MebiOS sở hữu danh sách gói riêng (quan hệ 1–N, ví dụ CRM gồm Free / Basic / Pro; DAT gồm Plus / Enterprise). Doanh thu, MRR/ARR và tình trạng khách hàng ở Phân hệ 3 lấy trực tiếp từ các thuê bao MebiOS.",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            [
-              "Danh mục Sản phẩm MebiOS & Gói MebiOS theo sản phẩm (1–N)",
-              "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → mở Chi tiết sản phẩm → mục Gói MebiOS của sản phẩm",
-              "Tạo nhanh các gói phổ biến (Free, Basic, Plus, Pro, Enterprise) kèm giá niêm yết và chu kỳ thanh toán (Tháng / Quý / Năm). Không còn màn Danh mục thẻ MebiOS riêng"
-            ],
-            [
-              "Thuê bao MebiOS (Doanh thu, MRR / ARR, Tăng trưởng theo tháng)",
-              "Nhập ở Cấu Hình Hệ Thống → Nhập số liệu → MebiOS → Thêm thuê bao, hoặc gắn trực tiếp tại Đối Tác & Khách Hàng → Customer → Chi tiết → tab Sản phẩm MebiOS",
-              "Nhập theo trình tự: Khách hàng → Sản phẩm (bắt buộc) → Gói MebiOS. Dropdown Gói tự lọc đúng gói thuộc sản phẩm đã chọn và tự gợi ý MRR/tháng"
-            ],
-            [
-              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng (Mới / Cũ / Cần gia hạn / Ngừng dùng)",
-              "Tự tổng hợp từ API MebiOS Portfolio theo các thuê bao MebiOS đã nhập",
-              "Cần gia hạn tính các thuê bao sắp đến hạn; Ngừng dùng lấy từ thuê bao trạng thái Đã huỷ / Ngừng hoạt động"
-            ],
-            [
-              "Trang Chi Tiết Sản Phẩm MebiOS",
-              "Tổng hợp từ thông tin Sản phẩm, danh sách Gói MebiOS và các thuê bao gắn sản phẩm đó",
-              "Xem doanh thu theo tháng, MRR/ARR, khách hàng đang dùng và phân bổ theo gói của riêng sản phẩm"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "m4GovDx",
-        "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước",
-        "items": [
-          "Cùng bố cục Phân hệ 2 · Dự Án, chỉ lấy các dự án có khách hàng chính là khách hàng chuyển đổi số; khác Dự Án ở chỗ không có Lĩnh vực (thay bằng Tỉnh/Thành).",
-          "Nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số: tạo dự án, hợp đồng, giai đoạn, tài chính như Quản Lý Dự Án. Khách hàng chuyển đổi số (có tỉnh) tạo ở Đối Tác & Khách Hàng → Customer; một tỉnh có nhiều khách hàng.",
-          "Ô Cơ cấu doanh thu theo tỉnh lấy trực tiếp từ tổng doanh thu ghi nhận của các dự án Chuyển đổi số gom theo từng tỉnh (lọc đồng bộ theo năm / kỳ và đơn vị tiền tệ).",
-          "Tổng quan lọc được theo Tỉnh/Thành và Sales. Bấm một dự án để mở Chi Tiết 360°."
-        ]
-      },
-      {
-        "key": "m5Docs",
-        "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
-        "items": [
-          "Tổng Quan - Tài Liệu: cần quyền Document → Xem DS (phân hệ BOD Sales → BOD Sales – Tổng quan). Chọn thư mục ở cây bên trái để xem tài liệu của thư mục đó và các thư mục con; số bên phải mỗi thư mục là số tài liệu tài khoản được phép thấy. Bấm tên tài liệu để xem trước (PDF, ảnh). File Word, Excel, PowerPoint lấy từ SharePoint mở thẳng trên SharePoint (cần đăng nhập Microsoft 365 công ty); file Office upload tay thì được tải về. Bấm Hỏi AI ở thẻ tài liệu để sang trợ lý AI với câu hỏi điền sẵn theo tên tài liệu (sửa lại rồi bấm Gửi; trợ lý chưa đọc trực tiếp nội dung file). Link SharePoint ở góc thẻ mở bản gốc trên SharePoint; nút Mở thư mục trên SharePoint ở đầu cột phải mở cả thư mục đang chọn. Lọc nhanh theo định dạng file ở ô Định dạng. Không nhập tay trên màn này: tài liệu lấy từ SharePoint hoặc upload ở màn Quản Lý Tài Liệu, tài khoản có quyền Document → Đồng bộ bấm nút Đồng bộ SharePoint để cập nhật.",
-          "Quản Lý Tài Liệu (Cấu Hình Hệ Thống → Nhập số liệu → Quản Lý Tài Liệu, cần quyền Document → Xem DS): tab Tài liệu để upload file (tối đa 20 MB; PDF, Word, Excel, PowerPoint, ảnh, TXT, MD), sửa thông tin, đổi cấp bảo mật, bật / tắt cho AI đọc và xoá; tài liệu từ SharePoint chỉ sửa được thông tin, không thay file. Tab Thư mục để thêm / sửa / xoá thư mục và chọn cấp bảo mật (tài liệu bên trong kế thừa cấp cao hơn của thư mục cha); chỉ xoá được thư mục không còn thư mục con và tài liệu. Tab Lịch sử đồng bộ ghi kết quả từng lần đồng bộ SharePoint. Không được gán cấp bảo mật cao hơn cấp của chính tài khoản.",
-          "Tương Tác AI — BOD Sales: trò chuyện với trợ lý AI, cần quyền Ai.Chat (Cấu Hình Hệ Thống → Người dùng & phân quyền → Phân quyền → mở vai trò → Gắn Quyền → phân hệ BOD Sales → BOD Sales – Tương tác AI → tick Chat). Không có ô nhập số liệu: câu trả lời do dịch vụ AI sinh ra. Bấm biểu tượng kẹp giấy để đính kèm tối đa 5 ảnh (JPEG, PNG, WebP, mỗi ảnh ≤ 5 MB) cùng câu hỏi; ảnh được lưu trong lịch sử và chỉ tài khoản đã gửi mới xem được.",
-          "Mỗi tài khoản có một luồng trò chuyện riêng, được lưu lại; tải lại trang vẫn thấy lịch sử. Cuộn lên đầu khung hoặc bấm Xem thêm để xem các lượt cũ hơn.",
-          "Câu hỏi tối đa 8.000 ký tự. Khi dịch vụ AI lỗi, quá tải hoặc trả lời quá lâu, câu hỏi vẫn được giữ trong ô nhập để bấm Gửi lại."
-        ]
-      },
-      {
-        "key": "m6Crm",
-        "title": "Phân Hệ 6 · Đối Tác & Khách Hàng",
-        "intro": "Đối Tác & Khách Hàng giữ Tổng Quan và menu con Lead | Opty | Won chỉ xem. Bấm thẻ để mở chi tiết chỉ đọc; không có Tạo, Sửa, Xoá, Chuyển sang Cơ hội, Chốt thắng/thua hoặc kéo đổi giai đoạn. Nhập liệu ở Cấu Hình Hệ Thống → Quản Lý CRM.",
-        "table": {
-          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
-          "rows": [
-            [
-              "Khách hàng tiềm năng (Lead) & Khách hàng Nháp (DRAFT)",
-              "Cấu Hình Hệ Thống → Quản Lý CRM → Lead → Tạo tiềm năng mới: Thông Tin Tiềm Năng (Tên tiềm năng, Loại nhu cầu, Nguồn, Độ ưu tiên) và Thông Tin Khách Hàng",
-              "Nếu không chọn khách hàng cũ, hệ thống tự tạo Khách hàng Nháp (DRAFT). Khách hàng Nháp được lưu sẵn để theo dõi nhưng KHÔNG tính vào biểu đồ khách hàng chính thức cho đến khi chuyển đổi / chốt thắng"
-            ],
-            [
-              "Won",
-              "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → mở chi tiết cơ hội → Chốt thắng; xem ở Đối Tác & Khách Hàng → Won",
-              "Bấm tầng Chốt thắng trong Phễu Chuyển Đổi ở Tổng Quan để mở Won (cần quyền CrmOpportunity.ReadAll). Won chỉ lấy cơ hội CLOSED_WON, kể cả khi tìm kiếm, lọc và phân trang. Ví dụ: chốt thắng cơ hội Triển khai CRM ở Quản Lý CRM, rồi mở Đối Tác & Khách Hàng → Won → bấm thẻ để xem chi tiết chỉ đọc (cần quyền CrmOpportunity.Read)."
-            ],
-            [
-              "Cơ hội kinh doanh (Opty), Phễu Chuyển Đổi Theo Tháng, Chốt Thắng theo mảng",
-              "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → Tạo cơ hội; hoặc Lead → Chuyển sang Cơ hội. Kéo đổi giai đoạn và Chốt thắng chỉ ở Quản Lý CRM; Đối Tác & Khách Hàng → Opty chỉ xem thẻ và chi tiết. Sau khi đổi giai đoạn thành công, tổng Pipeline được tải lại từ BE. Từ Customer → chi tiết khách hàng → tab Lead/Opty, bấm bản ghi để mở chi tiết quản lý theo quyền.",
-              "Khi Chốt thắng, hệ thống tự rẽ nhánh theo Loại nhu cầu (Dự án / Chuyển đổi số / MebiOS) để tạo hoặc gắn Dự án, Khách hàng CĐS hoặc Thuê bao MebiOS, đồng thời kích hoạt khách hàng Nháp sang Đang hoạt động. Khối Phễu Chuyển Đổi Theo Tháng đếm số Lead, Opty và Opty chốt thắng phát sinh trong từng tháng (T1–T12) của năm hiện tại; chú giải bên phải là tổng theo bộ lọc đang chọn"
-            ],
-            [
-              "Khách hàng hiện hữu, Danh Mục Khách Hàng & Bộ lọc Tỉnh/Thành",
-              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng",
-              "Hỗ trợ lọc theo Trạng thái (Đang hoạt động / Bản nháp / Ngưng hoạt động), Tỉnh/Thành, Lĩnh vực và Người phụ trách"
-            ],
-            [
-              "Gắn & Quản lý Gói MebiOS trên Chi Tiết Khách Hàng",
-              "Customer → mở chi tiết khách hàng → tab Sản phẩm MebiOS → bấm “+ Gắn gói MebiOS” (chọn Sản phẩm → Gói MebiOS → MRR & thời hạn)",
-              "Có thể thêm, sửa, xoá thuê bao ngay tại hồ sơ khách hàng; số đếm sản phẩm MebiOS ở Danh Mục Khách Hàng, Nhập số liệu → MebiOS và Phân hệ 3 tự đồng bộ"
-            ],
-            [
-              "Khách Hàng Tiềm Năng Ưu Tiên",
-              "Lead → Độ ưu tiên = Cao",
-              "Hiển thị tối đa 5 Lead ưu tiên cao, được BE sắp xếp theo giá trị dự kiến giảm dần."
-            ],
-            [
-              "Cơ Cấu Lead",
-              "Lead → Tạo tiềm năng mới, rồi chọn Trạng thái",
-              "Mới tiếp nhận, Đã liên hệ, Đủ điều kiện, Đã chuyển đổi, Không phù hợp"
-            ],
-            [
-              "Phễu Chuyển Đổi (Total)",
-              "Đối Tác & Khách Hàng → Lead → Tạo tiềm năng mới; Lead → Chuyển sang Cơ hội hoặc Opty → Tạo cơ hội; mở chi tiết Opty → Chốt thắng / Đóng thất bại",
-              "Ba tầng hiển thị Tiềm năng, Cơ hội và Chốt thắng theo bộ lọc Tổng Quan. Xem số cơ hội không thành công tại nhóm Không thành công trong Cơ Cấu Opty. Ví dụ: có 1 cơ hội đóng thất bại thì nhóm Không thành công trong Cơ Cấu Opty hiển thị 1"
-            ],
-            [
-              "Cơ Cấu Opty",
-              "Đối Tác & Khách Hàng → Opty → Tạo cơ hội; mở chi tiết để đổi giai đoạn hoặc Chốt thắng / Đóng thất bại",
-              "Tổng số, số lượng và tỷ lệ lấy trực tiếp từ API status-breakdown theo bộ lọc Tổng Quan; hiển thị các giai đoạn BE trả về. Nhãn riêng trên biểu đồ: Xác định nhu cầu, Đánh giá cơ hội, Đề xuất giải pháp, Đàm phán, Chốt thắng, Không thành công. Ví dụ: đổi một cơ hội sang Đàm phán, rồi xem nhóm Đàm phán trong Cơ Cấu Opty"
-            ],
-            [
-              "Cơ Cấu Customer",
-              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng",
-              "Chỉ tính khách hàng chính thức (Đang hoạt động / Ngưng hoạt động), không tính Bản nháp (DRAFT)"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "reverse",
-        "title": "Tra Ngược: Nhập Ở Đâu Thì Hiện Ở Đâu",
-        "table": {
-          "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
-          "rows": [
-            [
-              "Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu (12 tháng)",
-              "1 → Điều Hành → Doanh Thu Và Chi Phí (cột Doanh thu) và Tổng Quan P&L (Doanh thu tâm biểu đồ)"
-            ],
-            [
-              "Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng cơ hội (12 tháng)",
-              "1 → Điều Hành → Tổng Quan P&L (dòng Tổng Cơ Hội dưới biểu đồ)"
-            ],
-            [
-              "Nhập Số Liệu → Chi Phí Doanh Nghiệp (lưới Chi phí năm theo nhóm)",
-              "1 → Điều Hành → Chi Phí (biểu đồ tròn), Doanh Thu Và Chi Phí (cột Chi phí), và P&L (lát Chi phí; LN sau thuế = Doanh thu − Chi phí − Thuế)"
-            ],
-            ["Nhập số liệu → Tài chính → Thuế TNDN thực nộp", "1 → Điều Hành → P&L (lát Thuế)"],
-            [
-              "Nhập số liệu → Tài chính → Doanh Thu Đào Tạo & Khác (Doanh thu đào tạo, Doanh thu khác, Ghi chú nguồn thu khác)",
-              "1 → Điều Hành → Doanh Thu (lát Đào Tạo, lát Khác)"
-            ],
-            [
-              "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
-              "1 → Điều Hành → Hồ Sơ Kế Toán"
-            ],
-            ["Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Quỹ Tiền", "Chưa hiện ở màn BOD nào"],
-            [
-              "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
-              "Chưa hiện ở màn BOD nào"
-            ],
-            ["Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc", "1 → Nhân Sự → Nhân Sự"],
-            [
-              "Nhập số liệu → Nhân sự → 2 ô thâm niên (> 6 tháng, > 1 năm)",
-              "1 → Nhân Sự → Thâm Niên"
-            ],
-            [
-              "Nhập số liệu → Nhân sự → ô Lương trung bình",
-              "1 → Nhân Sự → Nhân Sự (Chi phí nhân sự bình quân)"
-            ],
-            [
-              "Quản Lý Dự Án → MebiOS → Chi tiết sản phẩm → Gói MebiOS của sản phẩm",
-              "Dropdown chọn Gói MebiOS khi tạo thuê bao (Nhập số liệu → MebiOS, Customer → tab Sản phẩm MebiOS, Opty → Chốt thắng MebiOS) và Phân hệ 3 → Chi tiết sản phẩm"
-            ],
-            [
-              "Nhập số liệu → MebiOS → Danh Sách Thuê Bao MebiOS (hoặc Customer → Chi tiết → tab Sản phẩm MebiOS)",
-              "1 → Kinh Doanh → MebiOS và Phân Bổ Khách Hàng; 3 → MebiOS (tổng quan & chi tiết sản phẩm); 6 → Customer (số lượng sản phẩm MebiOS & tab Sản phẩm MebiOS)"
-            ],
-            ["Nhập số liệu → MebiOS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
-            [
-              "Khách hàng → Chuyển đổi số + tỉnh, rồi dự án của khách đó",
-              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Phân Bổ Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước (kể cả Cơ cấu doanh thu theo tỉnh)"
-            ],
-            [
-              "Quản lý dự án → Hợp đồng → Giá trị chưa thuế",
-              "1 → Kinh Doanh → Dự Án; 2 → Dự Án → Tổng Quan Tài Chính Danh Mục"
-            ],
-            [
-              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền; Thông tin chung & Tài chính → Cơ cấu chi phí",
-              "2 → Dự Án → Tổng Quan Tài Chính Danh Mục, Danh Mục Dự Án Nổi Bật và trang Chi Tiết"
-            ],
-            [
-              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT)",
-              "2 → Dự Án → Chi Tiết → Thực Thu & Công Nợ"
-            ],
-            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Phòng Ban, Sơ Đồ Tổ Chức"],
-            [
-              "Nhập số liệu → Nhân sự → Nhân sự hiện hữu, Quân Số Theo Phòng Ban",
-              "1 → Nhân Sự → Nhân Sự, Phòng Ban, Sơ Đồ Tổ Chức"
-            ],
-            [
-              "Lead → Trạng thái / Loại nhu cầu",
-              "6 → Tổng Quan → Cơ Cấu Lead (và tự sinh Khách hàng Nháp DRAFT nếu chưa chọn KH cũ)"
-            ],
-            [
-              "Opty → Tạo cơ hội / Giai đoạn / Chốt thắng / Đóng thất bại",
-              "6 → Tổng Quan → Cơ Cấu Opty (số lượng và tỷ lệ theo giai đoạn từ status-breakdown)"
-            ],
-            [
-              "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",
-              "6 → Tổng Quan → Cơ Cấu Customer (không đếm DRAFT)"
-            ]
-          ]
-        }
-      },
-      {
-        "key": "financeExample",
-        "title": "Ví Dụ: Tab Tài Chính Tháng 11/2026",
-        "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Tài chính.",
-        "table": {
-          "columns": ["Ô nhập", "Giá trị"],
-          "rows": [
-            ["Thuế TNDN thực nộp", "50.000.000"],
-            ["Doanh thu đào tạo", "500.000.000"],
-            ["Doanh thu khác", "200.000.000"],
-            ["Ghi chú nguồn thu khác", "Thanh lý thiết bị cũ"]
-          ]
-        },
-        "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → P&L (lát Thuế; nếu bỏ trống hệ thống tự tính 20% trên Doanh thu − Chi phí).",
-          "Biểu đồ tròn Doanh Thu (5 mảng): Dự án, MebiOS và Chuyển đổi số do BE tổng hợp tự động; Đào Tạo và Khác lấy từ thẻ Doanh Thu Đào Tạo & Khác của tab này. Có Doanh thu khác thì bắt buộc ghi chú nguồn thu. Giá vốn (COGS) lấy tổng từ lưới Chi phí doanh nghiệp."
-        ]
-      },
-      {
-        "key": "revenueCostTotalsExample",
-        "title": "Ví Dụ: Tổng Doanh Thu và Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
-        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội (nằm trên lưới chi phí theo nhóm). Chi phí / Giá vốn (COGS) không nhập tổng: BE tự cộng toàn bộ các nhóm trong lưới Chi phí năm theo từng tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
-        "steps": [
-          "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu Và Cơ Hội và lưới chi phí).",
-          "Gõ số TỔNG doanh thu toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu, không cộng dồn, rồi bấm “Lưu tổng” ngay trong thẻ.",
-          "Gõ tổng giá trị cơ hội kinh doanh của tháng vào hàng Tổng cơ hội (không bắt buộc, để trống nếu chưa có), lưu cùng nút “Lưu tổng”.",
-          "Nhập chi phí từng nhóm (Nhân sự, Hạ tầng, Vận hành, Khác) ở lưới Chi phí năm bên dưới rồi bấm Lưu đầu trang."
-        ],
-        "table": {
-          "columns": [
-            "Tháng",
-            "Tổng doanh thu",
-            "Tổng chi phí doanh nghiệp / COGS (BE tự cộng)",
-            "LN gộp (Doanh thu − COGS)",
-            "Thuế TNDN (tab Tài chính hoặc 20%)"
-          ],
-          "rows": [
-            ["Tháng 10/2026", "5.000.000.000", "2.000.000.000", "3.000.000.000", "600.000.000"],
-            ["Tháng 11/2026", "4.500.000.000", "1.900.000.000", "2.600.000.000", "520.000.000"],
-            ["Tháng 12/2026", "6.000.000.000", "2.500.000.000", "3.500.000.000", "700.000.000"]
-          ]
-        },
-        "notes": [
-          "Tổng Quan P&L lọc Tháng 10/2026: tâm 5 tỷ Doanh thu; một vòng gồm Chi phí 2 tỷ (40%), Thuế 0,6 tỷ (12%) và LN sau thuế 2,4 tỷ (48%).",
-          "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu Và Cơ Hội và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
-          "Lưu tab Tài chính không làm mất Tổng doanh thu và Tổng cơ hội; lưu thẻ Tổng Doanh Thu Và Cơ Hội không làm mất số ở tab Tài chính.",
-          "Tổng cơ hội T10 = 12.000.000.000, T11 = 8.000.000.000: lọc Quý 4/2026 thì dòng Tổng Cơ Hội dưới P&L hiện 20,0 tỷ (cộng các tháng đã nhập). Xoá trắng ô rồi lưu là xoá số của tháng đó."
-        ]
-      },
-      {
-        "key": "hrExample",
-        "title": "Ví Dụ: Tab Nhân Sự Tháng 11/2026",
-        "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Nhân sự.",
-        "table": {
-          "columns": ["Ô nhập", "Giá trị"],
-          "rows": [
-            ["Quân số tham chiếu (người)", "46"],
-            ["Nhân sự hiện hữu (người)", "43"],
-            ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
-            ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
-            ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
-            ["Lương trung bình", "20.400.000"],
-            ["Thưởng & phụ cấp", "110.400.000"],
-            ["BHXH & phúc lợi", "143.405.000"],
-            ["Đào tạo & tuyển dụng", "18.500.000"]
-          ]
-        },
-        "notes": [
-          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Nhân Sự (tâm vòng 46 = Hiện hữu 43 + Tuyển mới 3; dòng Nghỉ việc: 1 dưới vòng), Thâm Niên.",
-          "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
-          "Chi phí nhân sự bình quân ở chân thẻ Nhân Sự lấy trực tiếp từ ô Lương trung bình (20,4 triệu/người/tháng); khi lọc theo Năm sẽ lấy trung bình cộng 12 tháng."
-        ]
-      },
-      {
-        "key": "projectFinance",
-        "title": "Ví Dụ: Ghi Tài Chính Dự Án (Màn Dự Án)",
-        "intro": "Hiện ở Phân hệ 2 → Dự Án (Tổng Quan Tài Chính Danh Mục, thẻ từng dự án, trang Chi Tiết). Nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án.",
-        "steps": [
-          "Vào Cấu Hình Hệ Thống → Quản Lý Dự Án, chọn dự án, mở tab Hợp đồng & Giai đoạn.",
-          "Nếu dự án chưa có giai đoạn, thêm một giai đoạn tên “Tài chính chung” rồi lưu.",
-          "Trên thẻ giai đoạn, bấm “Ghi tài chính”.",
-          "Chọn Ngày báo cáo là ngày cuối tháng muốn ghi (ví dụ 31/10/2026). Không chọn được ngày tương lai.",
-          "Nhập Doanh thu ghi nhận lũy kế và Chi phí thực tế lũy kế tính đến ngày đó, rồi bấm “Ghi nhận bản chụp”.",
-          "Lặp lại cho từng tháng, đi từ tháng cũ đến tháng mới."
-        ],
-        "table": {
-          "columns": ["Ngày báo cáo", "Doanh thu ghi nhận lũy kế", "Chi phí thực tế lũy kế"],
-          "rows": [
-            ["31/10/2026", "300.000.000", "186.000.000"],
-            ["30/11/2026", "480.000.000", "298.000.000"],
-            ["Hôm nay (tháng 12)", "630.000.000", "390.000.000"]
-          ]
-        },
-        "notes": [
-          "Ở Phân hệ 2 → Dự Án, dự án chưa ghi tài chính được bỏ qua khi cộng tổng và thẻ tài chính hiện “N dự án chưa nhập tài chính” để biết số chưa đủ.",
-          "Dự án được tính vào một tháng khi ngày bắt đầu dự án nằm trước hoặc trong tháng đó. Tạo dự án mới có ngày bắt đầu ở các tháng trước thì phải ghi bản chụp cho từng tháng đó.",
-          "Số lũy kế chỉ tăng dần (tháng 11 ≥ tháng 10), nên cột tháng sau luôn cao hơn tháng trước. Mỗi tháng chỉ cần một bản chụp.",
-          "Các ô khác (dự toán, chi phí còn lại, dự kiến thu) không bắt buộc và hiện chưa lên màn BOD nào."
-        ]
-      },
-      {
-        "key": "errors",
-        "title": "Lỗi Thường Gặp",
-        "table": {
-          "columns": ["Thông báo / hiện tượng", "Cách xử lý"],
-          "rows": [
-            [
-              "Yêu cầu ghi lý do điều chỉnh khi lưu tài chính dự án",
-              "Số lũy kế mới nhỏ hơn lần trước. Ghi lý do vào ô Ghi chú rồi lưu lại."
-            ],
-            [
-              "Dữ liệu đã bị người khác thay đổi",
-              "Có người vừa sửa cùng dự án. Tải lại trang rồi nhập lại."
-            ],
-            ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
-            [
-              "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
-              "Doanh thu: vào Nhập Số Liệu → Chi Phí Doanh Nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu Và Cơ Hội rồi bấm “Lưu tổng”. Chi phí: nhập ở lưới Chi phí năm."
-            ],
-            [
-              "Doanh thu ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
-              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu Và Cơ Hội; Giá vốn (COGS) lấy tổng toàn bộ Chi phí doanh nghiệp; LN gộp = Doanh thu − COGS."
-            ],
-            [
-              "Không chọn được Gói MebiOS khi thêm thuê bao",
-              "Cần chọn Sản phẩm trước, vì mỗi sản phẩm có danh sách gói riêng (1–N). Nếu sản phẩm chưa có gói, vào Quản Lý Dự Án → MebiOS → Chi tiết sản phẩm để tạo gói trước."
-            ],
-            [
-              "Dự án cũ báo lỗi khi lưu vì có nhiều lĩnh vực",
-              "Mỗi dự án hiện chỉ được chọn tối đa 1 lĩnh vực chính để biểu đồ tròn Lĩnh Vực cộng đúng 100%. Chọn lại 1 lĩnh vực rồi lưu."
-            ],
-            [
-              "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",
-              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + MebiOS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu Và Cơ Hội hoặc tab Tài chính."
-            ]
-          ]
-        }
-      }
-    ]
   },
   "revenueCostTotals": {
     "title": "Tổng Doanh Thu Và Cơ Hội Năm {year}",

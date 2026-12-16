@@ -21,7 +21,7 @@ import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/p
 import {
   EntityLogo,
   ProgressBar,
-  resolveProjectDisplayLogoUrl,
+  getCustomerLogoUrl,
   StatusBadge,
   TruncatedText,
   type StatusTone,
@@ -29,7 +29,7 @@ import {
 import { useProjectScope } from "@/features/projects";
 import { cn } from "@/shared/utils/cn";
 import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
-import { formatProjectMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
+import { formatPortfolioMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
 
 const LIFECYCLE_TONE: Record<ProjectLifecycleStatus, StatusTone> = {
   PLANNED: "neutral",
@@ -65,12 +65,12 @@ const formatDateRange = (
   start: string | null,
   plannedEnd: string | null,
   actualEnd: string | null,
-): string => {
+): string[] => {
   const end = actualEnd ?? plannedEnd;
-  if (!start && !end) return "—";
-  if (!start) return end ?? "—";
-  if (!end) return start;
-  return `${start} – ${end}`;
+  if (!start && !end) return ["—"];
+  if (!start) return [end ?? "—"];
+  if (!end) return [start];
+  return [start, end];
 };
 
 export const PortfolioProjectCard = ({
@@ -98,12 +98,12 @@ export const PortfolioProjectCard = ({
       value: project.contractValue,
       label: t("portfolio.list.contract"),
     },
+    { icon: Coins, value: project.totalCost, label: t("portfolio.list.cost") },
     {
       icon: ChartColumnIncreasing,
       value: project.recognizedRevenue,
       label: t("portfolio.list.revenue"),
     },
-    { icon: Coins, value: project.totalCost, label: t("portfolio.list.cost") },
     { icon: Target, value: project.profit, label: t("portfolio.list.profit") },
   ];
 
@@ -114,60 +114,67 @@ export const PortfolioProjectCard = ({
     >
       <div className="flex flex-1 flex-col @min-[48rem]:grid @min-[48rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[48rem]:items-center @min-[48rem]:gap-6">
         <div className="flex min-w-0 flex-col">
-          <div className="flex items-start gap-3">
-            <EntityLogo
-              src={resolveProjectDisplayLogoUrl({
-                projectId: project.id,
-                logoFileId: project.logoFileId,
-                customerPartnerId: project.customerPartnerId,
-                customerLogoFileId: project.customerLogoFileId,
-              })}
-              alt={project.name}
-              fallbackIcon={Layers}
-              size="md"
-              className="mt-0.5 shrink-0"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <p className="text-foreground font-mono text-xs font-bold tabular-nums">
-                  {project.code}
-                </p>
-                <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
-                  <StatusIcon aria-hidden className="size-3" />
-                  {tProjects(`status.${project.status}`)}
-                </StatusBadge>
-              </div>
+          {/* Bố cục 4 góc (BOD 16/12/2026): logo | trạng thái — tên + thời gian | lĩnh vực. */}
+          <div className="grid grid-cols-2">
+            <div className="border-border flex items-center border-b pr-3 pb-2.5">
+              <EntityLogo
+                src={getCustomerLogoUrl(project.customerPartnerId, project.customerLogoFileId)}
+                alt={project.customerName ?? project.name}
+                fallbackIcon={Building2}
+                size="md"
+                className="shrink-0"
+              />
+            </div>
+            <div className="border-border flex min-w-0 items-center justify-center border-b pb-2.5 pl-3">
+              <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
+                <StatusIcon aria-hidden className="size-3" />
+                {tProjects(`status.${project.status}`)}
+              </StatusBadge>
+            </div>
+
+            <div className="border-border min-w-0 border-r pt-2.5 pr-3">
               <TruncatedText
                 text={project.name}
                 lines={1}
-                className="text-foreground mt-0.5 text-sm font-bold"
+                className="text-foreground text-sm font-bold"
               />
-              <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
-                {!hideCustomerMeta && (
-                  <span className="inline-flex min-w-0 items-center gap-1">
-                    <Building2 aria-hidden className="size-3.5 shrink-0" />
-                    <TruncatedText
-                      text={project.customerName ?? t("portfolio.list.noCustomer")}
-                      lines={1}
-                    />
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1 tabular-nums">
-                  <CalendarDays aria-hidden className="size-3.5 shrink-0" />
-                  {formatDateRange(
-                    project.startDate,
-                    project.plannedEndDate,
-                    project.actualEndDate,
-                  )}
-                </span>
-                {!isDx && (
-                  <span className="inline-flex min-w-0 items-center gap-1">
-                    <Layers aria-hidden className="size-3.5 shrink-0" />
-                    <TruncatedText text={industryLabel} lines={1} />
-                  </span>
-                )}
-              </div>
             </div>
+            <div className="text-muted-foreground flex min-w-0 items-center justify-center gap-1 pt-2.5 pl-3 text-xs">
+              {!isDx && (
+                <>
+                  <Layers aria-hidden className="size-3.5 shrink-0" />
+                  <TruncatedText text={industryLabel} lines={1} />
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Thời gian nằm 1 hàng ngang hết bề rộng thẻ, giống hàng tiến độ bên dưới. */}
+          <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
+            <span className="inline-flex items-start gap-1 tabular-nums">
+              <CalendarDays aria-hidden className="mt-px size-3.5 shrink-0" />
+              <span className="flex flex-wrap gap-x-1">
+                {formatDateRange(
+                  project.startDate,
+                  project.plannedEndDate,
+                  project.actualEndDate,
+                ).map((part, index, parts) => (
+                  <span key={`${index}-${part}`} className="whitespace-nowrap">
+                    {part}
+                    {index < parts.length - 1 && " –"}
+                  </span>
+                ))}
+              </span>
+            </span>
+            {!hideCustomerMeta && (
+              <span className="inline-flex min-w-0 items-center gap-1">
+                <Building2 aria-hidden className="size-3.5 shrink-0" />
+                <TruncatedText
+                  text={project.customerName ?? t("portfolio.list.noCustomer")}
+                  lines={1}
+                />
+              </span>
+            )}
           </div>
 
           <div className="mt-3 flex items-center gap-2.5">
@@ -196,23 +203,24 @@ export const PortfolioProjectCard = ({
                   <span className="truncate">{metric.label}</span>
                 </dt>
                 <dd className="text-foreground mt-0.5 text-xs font-bold tabular-nums">
-                  {formatProjectMoney(metric.value, project.currency)}
+                  {formatPortfolioMoney(metric.value, project.currency)}
                 </dd>
               </div>
             ))}
           </dl>
-          <p
-            className={cn(
-              "mt-2.5 inline-flex items-center gap-1 text-xs font-semibold",
-              SCHEDULE_TONE[project.scheduleStatus] === "danger" && "text-destructive",
-              SCHEDULE_TONE[project.scheduleStatus] === "warning" && "text-warning",
-              SCHEDULE_TONE[project.scheduleStatus] === "success" && "text-success",
-              SCHEDULE_TONE[project.scheduleStatus] === "neutral" && "text-muted-foreground",
-            )}
-          >
-            <ScheduleIcon aria-hidden className="size-3.5" />
-            {tProjects(`schedule.${project.scheduleStatus}`)}
-          </p>
+          {project.scheduleStatus !== "NOT_ASSESSED" && (
+            <p
+              className={cn(
+                "mt-2.5 inline-flex items-center gap-1 text-xs font-semibold",
+                SCHEDULE_TONE[project.scheduleStatus] === "danger" && "text-destructive",
+                SCHEDULE_TONE[project.scheduleStatus] === "warning" && "text-warning",
+                SCHEDULE_TONE[project.scheduleStatus] === "success" && "text-success",
+              )}
+            >
+              <ScheduleIcon aria-hidden className="size-3.5" />
+              {tProjects(`schedule.${project.scheduleStatus}`)}
+            </p>
+          )}
         </div>
       </div>
     </Link>

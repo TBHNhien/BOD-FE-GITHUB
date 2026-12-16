@@ -1,0 +1,1450 @@
+{
+  "labels": {
+    "input": "You enter",
+    "calc": "System calculates",
+    "show": "Screen shows",
+    "exampleInput": "Example input:",
+    "sampleNote": "Illustration drawn from example numbers, not real data.",
+    "illustrationAria": "Illustration of the {title} block",
+    "viewAt": "The board views it at:",
+    "unusedTitle": "Entered But Not Displayed",
+    "unusedIntro": "The fields below can still be entered and saved, but no board screen reads them yet. They can be removed if not needed.",
+    "unusedField": "Field",
+    "unusedWhere": "Where it is entered",
+    "unusedNote": "Note",
+    "searchPlaceholder": "Quick search in the guide: chart name, field, formula…",
+    "searchResults": "{count} results for “{query}”",
+    "searchEmpty": "Nothing matches “{query}”. Try a shorter keyword such as “revenue”, “MRR” or “tenure”.",
+    "searchOpenTab": "Open this tab",
+    "searchUnusedTab": "Module"
+  },
+  "principles": {
+    "title": "Read Before Entering Data",
+    "items": [
+      "The first 6 modules on the sidebar are view-only board screens. All data is entered under System Settings (last menu).",
+      "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
+      "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently.",
+      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. Charts convert to billions or millions.",
+      "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
+    ]
+  },
+  "tabs": [
+    {
+      "key": "m1",
+      "label": "1. Finance - Accounting",
+      "intro": "Module 1 has 3 screens: Executive, Human Resources and Business. Most figures are entered at System Settings → Data Entry.",
+      "screens": [
+        {
+          "key": "executive",
+          "title": "1.1 Executive",
+          "path": "Finance - Accounting → Executive",
+          "intro": "This screen filters by Month or Year. Important: the Revenue figure in the centre of the P&L chart is typed by hand. It is NOT the total of the Revenue chart next to it, so the two can differ.",
+          "blocks": [
+            {
+              "key": "revenue",
+              "title": "Revenue (5-slice donut)",
+              "chart": "donut",
+              "input": [
+                "System Settings → Project Management → open a project → Contract & Phases tab → Collected (excl. VAT)",
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → MRR / month",
+                "System Settings → Data Entry → Finance tab → Training revenue / Other revenue"
+              ],
+              "formula": "Revenue = Projects + MebiOS + Digital transformation + Training + Other",
+              "calc": [
+                "Projects and Digital transformation: sum of Collected (excl. VAT) for phases whose acceptance / payment date falls in the filtered period.",
+                "A project whose main customer is a digital-transformation customer (with a province) counts under Digital transformation; all others under Projects.",
+                "MebiOS: for each month in the period, sum the MRR of subscriptions running in that month.",
+                "Training and Other: sum of the two hand-typed fields for the months in the period.",
+                "Each slice % = slice divided by the total of the 5 slices."
+              ],
+              "example": {
+                "inputs": [
+                  ["Collected on project phases", "8.200.000.000"],
+                  ["Subscription MRR × months", "2.800.000.000"],
+                  ["Collected on DX projects", "8.000.000.000"],
+                  ["Training revenue", "300.000.000"],
+                  ["Other revenue", "1.100.000.000"]
+                ],
+                "outputs": [
+                  ["Projects", "8.2 bn", 8.2],
+                  ["MebiOS", "2.8 bn", 2.8],
+                  ["DX", "8 bn", 8],
+                  ["Training", "0.3 bn", 0.3],
+                  ["Other", "1.1 bn", 1.1]
+                ],
+                "result": "The centre shows the total, 20.4 bn."
+              },
+              "notes": [
+                "If one phase of a project has no Collected figure, the whole project is skipped.",
+                "If projects use more than one currency, this chart is empty.",
+                "Other revenue requires a note on its source."
+              ]
+            },
+            {
+              "key": "cost",
+              "title": "Cost (donut)",
+              "chart": "donut",
+              "input": ["System Settings → Data Entry → Company Expenses → yearly expense grid"],
+              "formula": "Each slice = total amount of that expense group in the period",
+              "calc": [
+                "The system sums every expense in the period and groups it into 5 slices by group code: Personnel, Infrastructure, Operations, Commission, Other.",
+                "Expense groups you create yourself are merged into Other.",
+                "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
+                "Slice % = slice divided by total cost."
+              ],
+              "example": {
+                "inputs": [
+                  ["Personnel", "6.800.000.000"],
+                  ["Infrastructure", "2.000.000.000"],
+                  ["Operations", "3.900.000.000"],
+                  ["Other", "400.000.000"]
+                ],
+                "outputs": [
+                  ["Personnel", "6.8 bn", 6.8],
+                  ["Operations", "3.9 bn", 3.9],
+                  ["Infrastructure", "2 bn", 2],
+                  ["Other", "0.4 bn", 0.4]
+                ],
+                "result": "The centre shows the total, 13.1 bn."
+              },
+              "notes": ["Accounts without permission to view Company Expenses see an empty card."]
+            },
+            {
+              "key": "pnl",
+              "title": "P&L Overview",
+              "chart": "donut",
+              "input": [
+                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue / Total opportunities rows",
+                "System Settings → Data Entry → Company Expenses → yearly expense grid",
+                "System Settings → Data Entry → Finance tab → Corporate income tax paid"
+              ],
+              "formula": "Net profit = Revenue − Cost − Tax",
+              "calc": [
+                "Revenue (centre) = sum of the Total revenue row for the months in the period. It is typed by hand.",
+                "Cost = total company expenses in the period (same figure as the Cost chart).",
+                "Tax = sum of Corporate income tax paid. If no month in the period has it, the system uses 20% of (Revenue − Cost).",
+                "Each slice % = slice divided by Revenue.",
+                "The Total Opportunities line below = sum of the Total opportunities row for the months in the period."
+              ],
+              "example": {
+                "inputs": [
+                  ["Total revenue Oct", "5.000.000.000"],
+                  ["Cost Oct (expense grid)", "2.000.000.000"],
+                  ["Corporate income tax paid", "(empty)"]
+                ],
+                "outputs": [
+                  ["Cost", "2 bn", 2],
+                  ["Tax", "0.6 bn", 0.6],
+                  ["Net profit", "2.4 bn", 2.4]
+                ],
+                "result": "Centre 5 bn. Tax defaults to 20% × (5 − 2) = 0.6 bn."
+              },
+              "notes": [
+                "If Tax is entered for only some months of a year, only those months are summed; no 20% is added for the rest.",
+                "A negative profit is drawn as 0 but the legend still shows the negative number."
+              ]
+            },
+            {
+              "key": "revenueCost",
+              "title": "Revenue & Cost (monthly bars)",
+              "chart": "bars",
+              "input": [
+                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row",
+                "System Settings → Data Entry → Company Expenses → yearly expense grid (monthly entries)"
+              ],
+              "formula": "Two bars per month: typed Revenue and that month's Cost",
+              "calc": [
+                "Revenue bar = exactly the Total revenue typed for that month, not cumulative.",
+                "Cost bar = total of expenses entered per month for that month. Expenses entered per year are not included.",
+                "Year filter shows 12 months. Month filter shows that month only.",
+                "A month with no entry is drawn as 0."
+              ],
+              "example": {
+                "inputs": [
+                  ["Total revenue Oct / Nov / Dec", "5 bn / 4.5 bn / 6 bn"],
+                  ["Cost Oct / Nov / Dec", "2 bn / 1.9 bn / 2.5 bn"]
+                ],
+                "outputs": [
+                  ["Oct rev", "5", 5],
+                  ["Oct cost", "2", 2],
+                  ["Nov rev", "4.5", 4.5],
+                  ["Nov cost", "1.9", 1.9],
+                  ["Dec rev", "6", 6],
+                  ["Dec cost", "2.5", 2.5]
+                ],
+                "result": "Unit: billion dong."
+              },
+              "notes": [
+                "So the 12 Cost bars can add up to less than the Cost in the P&L chart when some expenses are entered per year."
+              ]
+            },
+            {
+              "key": "accountingDocs",
+              "title": "Accounting Documents",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → Accounting Documents → Add document",
+                "Parent document card → arrow → Add child document"
+              ],
+              "formula": "Shows every document whose Display year = the filtered year",
+              "calc": [
+                "No calculation. The system lists all documents of the filtered year, grouped by Category.",
+                "Categories follow their display order; documents inside are newest Document date first.",
+                "The Month filter does not affect this list."
+              ],
+              "example": {
+                "inputs": [
+                  ["Category", "Financial statements"],
+                  ["Document name", "Financial statements Q4/2026"],
+                  ["Display year", "2026"]
+                ],
+                "outputs": [
+                  ["Financial statements", "1 document", 1],
+                  ["Tax", "2 documents", 2]
+                ],
+                "result": "Press View PDF to open the file."
+              },
+              "notes": ["A category with no document in the year is hidden."]
+            }
+          ]
+        },
+        {
+          "key": "hr",
+          "title": "1.2 Human Resources",
+          "path": "Finance - Accounting → Human Resources",
+          "intro": "With nothing entered, this screen reads the HRM system. Entering a single field on the HR tab switches the whole screen to typed figures.",
+          "blocks": [
+            {
+              "key": "headcount",
+              "title": "Headcount (donut)",
+              "chart": "donut",
+              "input": [
+                "System Settings → Data Entry → HR tab → Reference headcount, Existing staff, Hires, Leavers, Average salary"
+              ],
+              "formula": "Headcount (centre) = Existing + Hires",
+              "calc": [
+                "Centre = Reference headcount of the latest month that has an entry.",
+                "Existing slice = Existing staff. If that field is empty for the month, it uses Headcount − Hires.",
+                "Hires and Leavers = sum over the months in the period.",
+                "Leavers are not part of the ring; they appear in the legend.",
+                "Average salary: Month filter uses that month's field; Year filter uses the sum of the months divided by 12."
+              ],
+              "example": {
+                "inputs": [
+                  ["Reference headcount", "46"],
+                  ["Existing staff", "43"],
+                  ["Hires / Leavers", "3 / 1"],
+                  ["Average salary", "20.400.000"]
+                ],
+                "outputs": [
+                  ["Existing", "43", 43],
+                  ["Hires", "3", 3]
+                ],
+                "result": "Centre 46. The legend adds Leavers: 1 and Average salary: 20.4 m."
+              },
+              "notes": [
+                "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality."
+              ]
+            },
+            {
+              "key": "departments",
+              "title": "Departments",
+              "chart": "donut",
+              "input": [
+                "System Settings → Data Entry → HR tab → Headcount By Department (Month End)",
+                "System Settings → Organization & Org Chart → Quick edit headcount"
+              ],
+              "formula": "Each slice = number of people in one department",
+              "calc": [
+                "Priority 1: figures from Headcount By Department of the latest month entered.",
+                "Priority 2 (nothing entered in the period): headcount on the Org Chart.",
+                "Priority 3 (no Org figures): departments from the HRM system.",
+                "Departments with 0 people are not drawn. % = department divided by total."
+              ],
+              "example": {
+                "inputs": [
+                  ["Projects dept", "20"],
+                  ["MebiOS dept", "12"],
+                  ["Back office", "10"],
+                  ["BOD", "4"]
+                ],
+                "outputs": [
+                  ["Projects", "20", 20],
+                  ["MebiOS", "12", 12],
+                  ["Back office", "10", 10],
+                  ["BOD", "4", 4]
+                ]
+              },
+              "notes": ["Figures of the latest month are copied to the Org Chart automatically."]
+            },
+            {
+              "key": "tenure",
+              "title": "Tenure",
+              "chart": "donut",
+              "input": ["System Settings → Data Entry → HR tab → tenure fields"],
+              "formula": "Each slice = number of people in one tenure bracket",
+              "calc": [
+                "Uses the latest month that has tenure entered.",
+                "The chart draws 2 brackets only: > 6 months (6 to under 12 months) and > 1 year."
+              ],
+              "example": {
+                "inputs": [
+                  ["> 6 months", "8"],
+                  ["> 1 year", "26"]
+                ],
+                "outputs": [
+                  ["> 1 year", "26", 26],
+                  ["> 6 months", "8", 8]
+                ]
+              },
+              "notes": [
+                "If headcount is entered but tenure is not, this card is empty; it does not fall back to HRM."
+              ]
+            },
+            {
+              "key": "orgChart",
+              "title": "Org Chart",
+              "chart": "list",
+              "input": [
+                "System Settings → Organization & Org Chart → Add unit / Quick edit headcount"
+              ],
+              "formula": "Draws the unit tree and the headcount entered",
+              "calc": [
+                "No calculation. Each box is one unit with its own headcount.",
+                "The chart ignores the Month / Year filter."
+              ],
+              "example": {
+                "inputs": [
+                  ["Unit", "Projects dept"],
+                  ["Headcount", "20"]
+                ],
+                "outputs": [
+                  ["BOD", "4", 4],
+                  ["Projects dept", "20", 20],
+                  ["MebiOS dept", "12", 12]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "general",
+          "title": "1.3 Business",
+          "path": "Finance - Accounting → Business",
+          "blocks": [
+            {
+              "key": "projects",
+              "title": "Projects",
+              "chart": "donut",
+              "input": [
+                "System Settings → Project Management → open a project → Contract & Phases tab → Value before tax"
+              ],
+              "formula": "Each slice = contract value of one project",
+              "calc": [
+                "Uses contract value (before tax), not collected revenue.",
+                "Shows the 4 projects with the largest contract value; the rest are merged into Other.",
+                "Digital-transformation projects are included."
+              ],
+              "example": {
+                "inputs": [
+                  ["Project A", "6.000.000.000"],
+                  ["Project B", "4.000.000.000"],
+                  ["Project C", "2.500.000.000"],
+                  ["Project D", "1.500.000.000"],
+                  ["3 small projects", "1.000.000.000"]
+                ],
+                "outputs": [
+                  ["Project A", "6 bn", 6],
+                  ["Project B", "4 bn", 4],
+                  ["Project C", "2.5 bn", 2.5],
+                  ["Project D", "1.5 bn", 1.5],
+                  ["Other", "1 bn", 1]
+                ]
+              }
+            },
+            {
+              "key": "saas",
+              "title": "MebiOS",
+              "chart": "donut",
+              "input": [
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Product, MRR / month, Status"
+              ],
+              "formula": "Product ARR = total MRR of running subscriptions × 12",
+              "calc": [
+                "Only subscriptions with status New, Active or Renewed that are still valid at period end count.",
+                "Year filter shows ARR (MRR × 12). Month filter shows MRR.",
+                "Shows the 4 largest products; the rest are merged into Other."
+              ],
+              "example": {
+                "inputs": [
+                  ["CRM: 10 subscriptions × 5 m", "MRR 50 m"],
+                  ["DAT: 4 subscriptions × 10 m", "MRR 40 m"]
+                ],
+                "outputs": [
+                  ["CRM", "600 m", 600],
+                  ["DAT", "480 m", 480]
+                ],
+                "result": "Year filter: CRM 50 × 12 = 600 m."
+              }
+            },
+            {
+              "key": "dxProvince",
+              "title": "Digital Transformation By Province",
+              "chart": "donut",
+              "input": [
+                "System Settings → CRM Management → Customer → turn on Digital transformation and choose Province",
+                "System Settings → Project Management → Digital Transformation → that customer's project → Collected (excl. VAT)"
+              ],
+              "formula": "Each slice = total Collected of projects whose customer is in that province",
+              "calc": [
+                "Groups digital-transformation projects by the main customer's province.",
+                "Revenue is cumulative from project start to period end, not limited to the filtered period.",
+                "Click a slice to see that province's projects."
+              ],
+              "example": {
+                "inputs": [
+                  ["Customer in Dong Nai (2 projects)", "5.000.000.000"],
+                  ["Customer in Binh Duong", "3.000.000.000"]
+                ],
+                "outputs": [
+                  ["Dong Nai", "5 bn", 5],
+                  ["Binh Duong", "3 bn", 3]
+                ]
+              }
+            },
+            {
+              "key": "customerSegments",
+              "title": "Customers By Segment (3 monthly lines)",
+              "chart": "line",
+              "input": [
+                "System Settings → Project Management → main customer and Start date of the project",
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List"
+              ],
+              "formula": "Each month counts the customers of 3 segments",
+              "calc": [
+                "Projects: customers (not digital transformation) with a project started by month end. Cumulative, only goes up.",
+                "MebiOS: customers with a subscription running in that month.",
+                "Digital transformation: number of provinces with projects, cumulative.",
+                "Always shows 12 months of the filtered year. Cancelled projects and Draft customers are not counted."
+              ],
+              "example": {
+                "inputs": [
+                  ["New project starting in March for a new customer", "+1 customer from March"]
+                ],
+                "outputs": [
+                  ["Jan", "8", 8],
+                  ["Feb", "8", 8],
+                  ["Mar", "9", 9],
+                  ["Apr", "9", 9],
+                  ["May", "11", 11]
+                ],
+                "result": "Example of the Projects line rising over the months."
+              }
+            }
+          ]
+        }
+      ],
+      "unused": [
+        [
+          "Current assets, Non-current assets, Current liabilities, Long-term liabilities, Equity, Closing status",
+          "Data Entry → Accounting tab → Balance Sheet",
+          "Only used for the imbalance warning on the form itself."
+        ],
+        [
+          "Bank balance, Cash on hand, Fund lent out",
+          "Data Entry → Accounting tab → Cash & Bank Fund",
+          "A Funds card exists but is not placed on any screen."
+        ],
+        [
+          "The whole Planned expenses tab (Title, Group, Due date, Amount, Notes)",
+          "Data Entry → Planned expenses tab",
+          "The Cash flow section on Executive is switched off."
+        ],
+        [
+          "The whole Collections tab (Project, Milestone, Due date, Expected amount, Status, Collected date, Collected amount)",
+          "Data Entry → Collections tab",
+          "The Cash flow section on Executive is switched off."
+        ],
+        [
+          "Level fields (Executives, Managers, Staff…)",
+          "Data Entry → HR tab",
+          "The HR screen draws no level chart."
+        ],
+        [
+          "Bonus & allowance, Insurance & welfare, Training & recruiting",
+          "Data Entry → HR tab",
+          "Only Average salary is displayed."
+        ],
+        [
+          "Note on other revenue source",
+          "Data Entry → Finance tab",
+          "Required with Other revenue, but not shown on any board screen."
+        ],
+        ["Note on each expense", "Data Entry → Company Expenses", "Charts use the amount only."],
+        [
+          "Period label, Status of an accounting document",
+          "Data Entry → Accounting Documents",
+          "The Executive list reads by Display year."
+        ]
+      ]
+    },
+    {
+      "key": "m2",
+      "label": "2. Projects",
+      "intro": "The Projects menu is view-only. All figures are entered at System Settings → Project Management. This screen only takes projects whose main customer is NOT a digital-transformation customer.",
+      "screens": [
+        {
+          "key": "overview",
+          "title": "2.1 Portfolio Overview",
+          "path": "Projects → Overview",
+          "intro": "Note: totals are cumulative from project start to the end of the filtered period, for projects active in that period. Filtering Year 2026 does not mean revenue of 2026 alone.",
+          "blocks": [
+            {
+              "key": "status",
+              "title": "Status",
+              "chart": "donut",
+              "input": [
+                "System Settings → Project Management → open a project → project status",
+                "System Settings → Project Management → open a project → Update progress → schedule status"
+              ],
+              "formula": "Counts projects in 4 groups",
+              "calc": [
+                "Completed = projects with status Accepted.",
+                "Delayed = projects whose latest progress report is Delayed.",
+                "In progress = projects In progress, minus the Delayed ones.",
+                "Other = Planned, On hold or Cancelled projects.",
+                "% = projects in the group divided by all projects."
+              ],
+              "example": {
+                "inputs": [["10 projects", "5 in progress, 2 delayed, 2 done, 1 on hold"]],
+                "outputs": [
+                  ["In progress", "5", 5],
+                  ["Delayed", "2", 2],
+                  ["Completed", "2", 2],
+                  ["Other", "1", 1]
+                ]
+              }
+            },
+            {
+              "key": "industry",
+              "title": "Industry",
+              "chart": "donut",
+              "input": [
+                "System Settings → Project Management → open a project → General info & Finance → Project industry"
+              ],
+              "formula": "Each slice = number of projects in one industry",
+              "calc": [
+                "Counts projects by the chosen industry.",
+                "Projects with no industry go to Unclassified.",
+                "Choose 1 industry per project so the total is exactly 100%."
+              ],
+              "example": {
+                "inputs": [["10 projects", "5 Manufacturing, 3 Retail, 2 not chosen"]],
+                "outputs": [
+                  ["Manufacturing", "5", 5],
+                  ["Retail", "3", 3],
+                  ["Unclassified", "2", 2]
+                ]
+              }
+            },
+            {
+              "key": "customers",
+              "title": "Customers",
+              "chart": "list",
+              "input": [
+                "System Settings → Project Management → open a project → General info & Finance → Customer"
+              ],
+              "formula": "Counts projects by main customer",
+              "calc": [
+                "Each row is one customer with its number of projects.",
+                "Shows up to 18 customers, the rest merged into Other. Projects without a customer go to No customer."
+              ],
+              "example": {
+                "inputs": [["Main customer", "Company A"]],
+                "outputs": [
+                  ["Company A", "3 projects", 3],
+                  ["Company B", "2 projects", 2],
+                  ["No customer", "1 project", 1]
+                ]
+              }
+            },
+            {
+              "key": "finance",
+              "title": "Portfolio Finance Overview",
+              "chart": "list",
+              "input": [
+                "Project Management → open a project → Contract & Phases tab → Value excl. tax",
+                "Project Management → open a project → Contract & Phases tab → Edit phase → Received (excl. VAT)",
+                "Project Management → open a project → General & Finance → Cost Structure (4 groups)"
+              ],
+              "formula": "Profit = Total Collected − Total Cost",
+              "calc": [
+                "4 rows in order: Total Value, Total Cost, Total Collected, Profit.",
+                "Total Value = sum of the projects' value excl. tax.",
+                "Total Collected = sum of Received (excl. VAT) of every phase.",
+                "Total Cost = sum of the 4 Cost Structure groups (Personnel, Infrastructure & Cloud, Operations, Other).",
+                "Amounts show in billions, up to 3 decimals (200 million → 0.2 billion).",
+                "Projects missing a figure are skipped for that figure. The card shows no warning line, so review projects that are not entered yet.",
+                "With several currencies each one is shown separately, never mixed."
+              ],
+              "example": {
+                "inputs": [
+                  ["Value excl. tax (2 projects)", "10.000.000.000"],
+                  ["Received of all phases", "6.000.000.000"],
+                  ["Cost structure", "4.000.000.000"]
+                ],
+                "outputs": [
+                  ["Total Value", "10 billion", 10],
+                  ["Total Cost", "4 billion", 4],
+                  ["Total Collected", "6 billion", 6],
+                  ["Profit", "2 billion", 2]
+                ]
+              },
+              "notes": [
+                "If one phase has no Received amount, the whole project's Collected counts as missing."
+              ]
+            },
+            {
+              "key": "monthly",
+              "title": "Revenue – Cost – Profit (monthly)",
+              "chart": "bars",
+              "input": [
+                "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date"
+              ],
+              "formula": "Monthly revenue = Collected of phases whose payment date falls in that month",
+              "calc": [
+                "The Acceptance / payment date decides which month the money lands in.",
+                "A phase without that date falls back to: actual end, actual start, planned dates, project start.",
+                "Future months are empty, not drawn as 0.",
+                "Only the Revenue bar is available. Monthly Cost and Profit have no input source yet and stay empty."
+              ],
+              "example": {
+                "inputs": [
+                  ["Phase 1: paid 15 Oct", "300.000.000"],
+                  ["Phase 2: paid 20 Nov", "180.000.000"],
+                  ["Phase 3: paid 05 Dec", "150.000.000"]
+                ],
+                "outputs": [
+                  ["Oct", "300", 300],
+                  ["Nov", "180", 180],
+                  ["Dec", "150", 150]
+                ],
+                "result": "Unit: million dong."
+              }
+            },
+            {
+              "key": "projectList",
+              "title": "Project List",
+              "chart": "list",
+              "input": [
+                "System Settings → Project Management → Create project",
+                "System Settings → Project Management → open a project → progress bar at the top → Update progress"
+              ],
+              "formula": "Card Profit = project Collected − Cost",
+              "calc": [
+                "Grouped by Quarter (I, II, III, IV) → Customer → 3-column grid of project cards.",
+                "Card: customer logo and status on top; project name, timeline and industry below; progress bar; 4 figures Value, Cost, Collected, Profit. No project code.",
+                "The progress bar uses the actual % of the latest progress report; assessed projects also show On track / At risk / Delayed.",
+                "Filter tabs with 0 projects are disabled.",
+                "Click a card to open the Project Detail page."
+              ],
+              "example": {
+                "inputs": [
+                  ["ERP project for Company A", "contract 6 bn, collected 3 bn, cost 2 bn"]
+                ],
+                "outputs": [
+                  ["Value", "6 billion", 6],
+                  ["Cost", "2 billion", 2],
+                  ["Collected", "3 billion", 3],
+                  ["Profit", "1 billion", 1]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "detail",
+          "title": "2.2 Project Detail",
+          "path": "Projects → Overview → click a project",
+          "blocks": [
+            {
+              "key": "project360",
+              "title": "Project 360° — Project Information",
+              "chart": "list",
+              "input": [
+                "Project Management → open a project → General & Finance (name, industry, customer, Sales, objective, timeline, status)",
+                "Project Management → open a project → Contract & Phases tab → Value excl. tax",
+                "Partners & Customers → customer → Contact person (Customer Representative)"
+              ],
+              "formula": "Shows the 9 entered fields, no calculation",
+              "calc": [
+                "9 fields: Project Name, Industry, Customer Name, Status, Sales Owner, Customer Representative, Value, Timeline, Project Goal.",
+                "Without a project industry the customer's industry is used. Customer Representative is the customer's contact person (no per-project field yet)."
+              ],
+              "example": {
+                "inputs": [["Value excl. tax", "6.000.000.000"]],
+                "outputs": [
+                  ["Project Name", "ERP A", 1],
+                  ["Value", "6 billion", 6]
+                ]
+              }
+            },
+            {
+              "key": "staffing",
+              "title": "Project 360° — Project Staffing Structure",
+              "chart": "donut",
+              "input": [
+                "Project Management → open a project → General & Finance → Resources (6 roles)"
+              ],
+              "formula": "Each slice = headcount of one role",
+              "calc": [
+                "6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO.",
+                "The chart shows only when all 6 fields are entered (enter 0 for none)."
+              ],
+              "example": {
+                "inputs": [["DEV / BA / QA / Impl / Support / PMO", "5 / 2 / 2 / 1 / 1 / 1"]],
+                "outputs": [
+                  ["DEV", "5", 5],
+                  ["BA", "2", 2],
+                  ["QA", "2", 2],
+                  ["Impl", "1", 1],
+                  ["Support", "1", 1],
+                  ["PMO", "1", 1]
+                ]
+              }
+            },
+            {
+              "key": "progressSteps",
+              "title": "Project 360° — Progress",
+              "chart": "list",
+              "input": ["No input field yet — sample data"],
+              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive",
+              "calc": [
+                "Each milestone shows Planned and Actual dates. Done: green solid; not done: grey dashed.",
+                "The backend does not return the milestone dates yet, so every milestone shows — in grey dashed style."
+              ]
+            },
+            {
+              "key": "customer360",
+              "title": "Customer 360°",
+              "chart": "donut",
+              "input": [
+                "Project Management → General & Finance → Customer",
+                "Project Management → Contract & Phases tab of each project of the same customer"
+              ],
+              "formula": "Customer total = sum over all the customer's projects in the year",
+              "calc": [
+                "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
+                "Total Value and Total Collected add up the customer's projects. Total Cost and Total Profit are not returned yet and show —.",
+                "If any of the customer's projects lacks a figure, the total shows —. Currencies are never mixed."
+              ],
+              "example": {
+                "inputs": [["Company A has 2 projects", "contracts 6 bn and 4 bn"]],
+                "outputs": [
+                  ["ERP A", "6 billion (60%)", 6],
+                  ["CRM A", "4 billion (40%)", 4]
+                ]
+              }
+            },
+            {
+              "key": "finance360",
+              "title": "Finance 360° — Overview & Efficiency",
+              "chart": "bars",
+              "input": [
+                "Project Management → Contract & Phases tab → Value excl. tax, Received (excl. VAT), acceptance / receipt date",
+                "Project Management → General & Finance → Cost Structure"
+              ],
+              "formula": "Estimated Profit = Value − cumulative Cost",
+              "calc": [
+                "Overview: 4 figures Value, Collected, Cost, Profit.",
+                "Efficiency: one cumulative stacked column per month — Cost (orange) + Estimated Profit (dark green), the top equals the project value (dashed line). A Collected column (light green) stands beside it.",
+                "When cumulative cost exceeds the project value (loss) the whole column is orange and rises above the value line.",
+                "Monthly Collected uses the month of the acceptance / receipt date."
+              ],
+              "example": {
+                "inputs": [
+                  ["Project value", "10.000.000.000"],
+                  ["Cumulative cost in June", "4.000.000.000"]
+                ],
+                "outputs": [
+                  ["Cost", "4 billion", 4],
+                  ["Estimated Profit", "6 billion", 6]
+                ],
+                "result": "The June column is 10 billion tall: 4 bn orange + 6 bn dark green."
+              }
+            },
+            {
+              "key": "costStructure",
+              "title": "Finance 360° — Cost Structure",
+              "chart": "donut",
+              "input": [
+                "Project Management → open a project → General & Finance → Cost Structure (Personnel, Infrastructure & Cloud, Operations, Other)"
+              ],
+              "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
+              "calc": [
+                "Uses the latest entry of the 4 groups.",
+                "The chart shows only when all 4 groups are entered and the total is above 0."
+              ],
+              "example": {
+                "inputs": [["Personnel / Infra / Operations / Other", "1.2 / 0.4 / 0.3 / 0.1 bn"]],
+                "outputs": [
+                  ["Personnel", "1.2 billion", 1.2],
+                  ["Infrastructure & Cloud", "0.4 billion", 0.4],
+                  ["Operations", "0.3 billion", 0.3],
+                  ["Other", "0.1 billion", 0.1]
+                ]
+              }
+            },
+            {
+              "key": "contractDocs",
+              "title": "Contract 360 — Documents",
+              "chart": "list",
+              "input": [
+                "Project Management → open a project → Documents tab → add a document: pick the document type and a PDF or Word file (.pdf, .doc, .docx), up to 20 MB"
+              ],
+              "formula": "Two groups: SOW · Contract Documents",
+              "calc": [
+                "SOW goes to SOW; every other type (Contract, Addendum, Acceptance record, Liquidation record, Invoice, Payment request) goes to Contract Documents.",
+                "The document type list comes from the system; a new type without a label shows its raw code.",
+                "Each document shows its name, updated date, View File and Download File. Not affected by the period filter."
+              ],
+              "example": {
+                "inputs": [["Type / Name", "Contract / Contract 01-2026"]],
+                "outputs": [
+                  ["SOW", "Scope of work", 1],
+                  ["Contract Documents", "Contract 01-2026", 1]
+                ]
+              }
+            },
+            {
+              "key": "phases",
+              "title": "Contract 360 — Project Phases",
+              "chart": "list",
+              "input": [
+                "Project Management → Contract & Phases tab → Edit phase → Phase contract value (excl. VAT), acceptance status, acceptance date"
+              ],
+              "formula": "Round 1 → Round 2 → … in phase order",
+              "calc": [
+                "Each round shows the phase name, amount and acceptance date.",
+                "Acceptance status Accepted shows green solid; others grey dashed."
+              ],
+              "example": {
+                "inputs": [["Phase 1 / Phase 2", "500.000.000 / 300.000.000"]],
+                "outputs": [
+                  ["Round 1", "0.5 billion", 0.5],
+                  ["Round 2", "0.3 billion", 0.3]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "unused": [
+        [
+          "Technology, Business value, Expected acceptance date",
+          "Project Management → General info & Finance",
+          "Not shown on the 360 detail page."
+        ],
+        [
+          "Contract: Description, Notes, Payment terms, Signatories, Signed / effective / expiry dates",
+          "Project Management → Contract & Phases tab",
+          "Only Value before tax is used in calculations."
+        ],
+        [
+          "Appendix, SoW, Acceptance: free-text fields (Changes, Scope, Deliverables, Criteria, Overall result…)",
+          "Project Management → Documents tab",
+          "Board screens show the document name and file only."
+        ],
+        [
+          "Progress: Planned %, Summary, Blockers",
+          "Project Management → Update progress",
+          "Board screens show the actual % and schedule status only."
+        ],
+        ["Documents: Caption, File role, Phase", "Project Management → Documents tab", ""],
+        [
+          "“Reason” fields (status adjustment, reopen, correction)",
+          "Project Management",
+          "Kept for history lookup only."
+        ],
+        [
+          "PM, architecture type, project MebiOS subscriptions, phase payment status",
+          "Project Management → General & Finance, Contract & Phases tab",
+          "Not shown on the Project Detail page (BOD minutes 16/12)."
+        ]
+      ]
+    },
+    {
+      "key": "m3",
+      "label": "3. MebiOS",
+      "intro": "Every figure in the MebiOS module is calculated from the subscription list. A subscription is one customer using one product at one MRR (money collected per month).",
+      "screens": [
+        {
+          "key": "portfolio",
+          "title": "3.1 MebiOS Overview",
+          "path": "MebiOS → Overview",
+          "intro": "A subscription is “running” when its status is New, Active or Renewed, its Start date has passed and its End date has not. Cancelled or Inactive subscriptions are not counted.",
+          "blocks": [
+            {
+              "key": "mrrArr",
+              "title": "MebiOS Finance Overview (MRR, ARR, Revenue)",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Add subscription → MRR / month",
+                "System Settings → CRM Management → Customer → open a customer → MebiOS products tab → Attach MebiOS plan"
+              ],
+              "formula": "MRR = total MRR of running subscriptions · ARR = MRR × 12",
+              "calc": [
+                "MRR: sum of MRR / month of subscriptions running at period end.",
+                "ARR = MRR × 12.",
+                "Revenue: Month filter takes that month; Year filter adds the months.",
+                "If MRR is left empty and a priced plan is chosen, the plan price is converted to monthly: quarterly ÷ 3, yearly ÷ 12."
+              ],
+              "example": {
+                "inputs": [
+                  ["10 CRM subscriptions", "5.000.000 / month each"],
+                  ["4 DAT subscriptions", "10.000.000 / month each"]
+                ],
+                "outputs": [
+                  ["MRR", "90 m", 90],
+                  ["ARR", "1.08 bn", 1080]
+                ],
+                "result": "MRR = 10 × 5 + 4 × 10 = 90 m. ARR = 90 × 12."
+              }
+            },
+            {
+              "key": "monthlyRevenue",
+              "title": "Monthly Revenue (Jan–Dec)",
+              "chart": "bars",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Subscription List → MRR / month, Start date, End date"
+              ],
+              "formula": "Monthly revenue = total MRR of subscriptions running in that month",
+              "calc": [
+                "A subscription running even 1 day in a month counts its full MRR for that month.",
+                "A cancelled subscription still counts for months before its End date.",
+                "Future months are empty.",
+                "Cost and Profit bars are always empty because there is no cost source."
+              ],
+              "example": {
+                "inputs": [
+                  ["Subscription A (from 01 Oct)", "50.000.000 / month"],
+                  ["Subscription B (from 15 Nov)", "40.000.000 / month"]
+                ],
+                "outputs": [
+                  ["Oct", "50", 50],
+                  ["Nov", "90", 90],
+                  ["Dec", "90", 90]
+                ],
+                "result": "Unit: million dong. Subscription B starts mid-November yet counts the full 40 m."
+              }
+            },
+            {
+              "key": "customerStatus",
+              "title": "Customer Status",
+              "chart": "donut",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Subscription List → Customer, Status, Start date, End date"
+              ],
+              "formula": "Counts customers in 4 groups",
+              "calc": [
+                "Active: customers with at least one running subscription. This is also Total customers.",
+                "New: active customers whose first subscription started in the filtered period.",
+                "Renewal due: active customers with a subscription ending within the next 90 days.",
+                "Churned: customers with no running subscription left (cancelled or expired).",
+                "A customer with several subscriptions is counted once."
+              ],
+              "example": {
+                "inputs": [
+                  ["20 customers with subscriptions", "16 active (3 new, 2 expiring), 4 churned"]
+                ],
+                "outputs": [
+                  ["Active", "16", 16],
+                  ["New", "3", 3],
+                  ["Renewal due", "2", 2],
+                  ["Churned", "4", 4]
+                ]
+              },
+              "notes": [
+                "New and Renewal due are already inside Active. The 4 slices therefore overlap and the ring percentages are not true shares. Read the counts instead."
+              ]
+            },
+            {
+              "key": "productMix",
+              "title": "Revenue Mix & Customer Mix By Product",
+              "chart": "donut",
+              "input": [
+                "System Settings → Project Management → MebiOS → create Products and Plans",
+                "Data Entry → MebiOS → MebiOS Subscription List → Product"
+              ],
+              "formula": "Product share = product figure ÷ total of all products",
+              "calc": [
+                "Revenue mix: split by each product's revenue.",
+                "Customer mix: split by customers using each product.",
+                "Shows up to 18 products, the rest merged into Other."
+              ],
+              "example": {
+                "inputs": [["Revenue CRM / DAT / HRM", "600 / 480 / 120 m"]],
+                "outputs": [
+                  ["CRM", "600 m", 600],
+                  ["DAT", "480 m", 480],
+                  ["HRM", "120 m", 120]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "productDetail",
+          "title": "3.2 Product Detail",
+          "path": "MebiOS → Overview → click a product",
+          "blocks": [
+            {
+              "key": "planMix",
+              "title": "Distribution By Plan",
+              "chart": "donut",
+              "input": [
+                "Project Management → MebiOS → Product detail → Plans of the product",
+                "Data Entry → MebiOS → MebiOS Subscription List → MebiOS plan"
+              ],
+              "formula": "Each slice = running subscriptions of one plan",
+              "calc": [
+                "Counts the product's running subscriptions per plan.",
+                "Subscriptions without a plan go to Unclassified.",
+                "MRR, ARR, monthly revenue and customers on this page are calculated like the Overview, for this product only."
+              ],
+              "example": {
+                "inputs": [["CRM subscriptions", "6 Basic, 3 Pro, 1 Enterprise"]],
+                "outputs": [
+                  ["Basic", "6", 6],
+                  ["Pro", "3", 3],
+                  ["Enterprise", "1", 1]
+                ]
+              },
+              "notes": [
+                "Cost, Profit, Margin and Cash flow on this page are always empty because there is no input source."
+              ]
+            }
+          ]
+        }
+      ],
+      "unused": [
+        [
+          "Product Operating Costs: Infrastructure & Cloud, Customer support, R&D, Other",
+          "Data Entry → MebiOS",
+          "No screen reads them. This is why Cost / Profit in module 3 are always empty."
+        ],
+        [
+          "Renewal date of a subscription",
+          "Data Entry → MebiOS → MebiOS Subscription List",
+          "Renewal due is based on End date, not this field."
+        ],
+        ["Product: Owner, Demo URL", "Project Management → MebiOS → Product detail", ""],
+        [
+          "Plan: Description, Order",
+          "Project Management → MebiOS → Plans of the product",
+          "Plan price and cycle only suggest the MRR when creating a subscription."
+        ]
+      ]
+    },
+    {
+      "key": "m4",
+      "label": "4. Gov Digital Transformation",
+      "intro": "Module 4 uses the same calculations as module 2 · Projects. The difference: it takes projects whose main customer is a digital-transformation customer, and replaces Industry with Province. For Status, Finance Overview, monthly Revenue, Project List and the 360 detail page, see tab 2. Projects.",
+      "screens": [
+        {
+          "key": "govOverview",
+          "title": "4.1 Digital Transformation Overview",
+          "path": "Gov Digital Transformation → Overview",
+          "blocks": [
+            {
+              "key": "classify",
+              "title": "Which projects count as Digital Transformation",
+              "chart": "list",
+              "input": [
+                "System Settings → CRM Management → Customer → Add customer → turn on Digital transformation → choose Province",
+                "System Settings → Project Management → Digital Transformation → Create project → choose that customer"
+              ],
+              "formula": "Main customer has Digital transformation on → project belongs to module 4",
+              "calc": [
+                "The system looks at the project's main customer, not the project name or type.",
+                "Turning on Digital transformation requires a Province. One province can have many customers.",
+                "Projects with a regular customer (or none) stay in module 2 · Projects."
+              ],
+              "example": {
+                "inputs": [
+                  ["Customer", "Dong Nai Dept. of Information"],
+                  ["Digital transformation", "On"],
+                  ["Province", "Dong Nai"]
+                ],
+                "outputs": [
+                  ["Projects of Dong Nai Dept.", "Module 4", 1],
+                  ["Projects of Company A", "Module 2", 1]
+                ]
+              }
+            },
+            {
+              "key": "revenueByProvince",
+              "title": "Revenue By Province",
+              "chart": "donut",
+              "input": [
+                "Project Management → Digital Transformation → open a project → Contract & Phases tab → Collected (excl. VAT)"
+              ],
+              "formula": "Province revenue = total Collected of projects whose customer is in that province",
+              "calc": [
+                "Groups cumulative project revenue by the main customer's province.",
+                "% = province revenue divided by total revenue.",
+                "Provinces with no revenue are not drawn. Up to 18 provinces, the rest merged into Other."
+              ],
+              "example": {
+                "inputs": [
+                  ["2 projects in Dong Nai", "5.000.000.000"],
+                  ["1 project in Binh Duong", "3.000.000.000"],
+                  ["1 project in Tay Ninh", "2.000.000.000"]
+                ],
+                "outputs": [
+                  ["Dong Nai", "5 bn", 5],
+                  ["Binh Duong", "3 bn", 3],
+                  ["Tay Ninh", "2 bn", 2]
+                ]
+              }
+            },
+            {
+              "key": "projectsByProvince",
+              "title": "Projects By Province",
+              "chart": "donut",
+              "input": [
+                "Project Management → Digital Transformation → Create project → choose a customer (with a province)"
+              ],
+              "formula": "Each slice = projects whose customer is in that province",
+              "calc": [
+                "Counts projects by the main customer's province.",
+                "% = projects of the province divided by all projects."
+              ],
+              "example": {
+                "inputs": [["4 projects", "2 Dong Nai, 1 Binh Duong, 1 Tay Ninh"]],
+                "outputs": [
+                  ["Dong Nai", "2", 2],
+                  ["Binh Duong", "1", 1],
+                  ["Tay Ninh", "1", 1]
+                ]
+              },
+              "notes": ["This screen can be filtered by Province and by Sales owner."]
+            }
+          ]
+        }
+      ],
+      "unused": [
+        [
+          "Same as tab 2. Projects",
+          "Project Management → Digital Transformation",
+          "The project form is shared, so the undisplayed fields are the same."
+        ]
+      ]
+    },
+    {
+      "key": "m5",
+      "label": "5. BOD Sales (Documents)",
+      "intro": "Module 5 has no figures to enter and no formulas. Its content is documents from SharePoint or manual upload, and an AI assistant that answers from those documents.",
+      "screens": [
+        {
+          "key": "docs",
+          "title": "5.1 Overview - Documents",
+          "path": "BOD Sales → Overview",
+          "blocks": [
+            {
+              "key": "folderTree",
+              "title": "Folder Tree & Document List",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → Document Management → Documents tab → Upload",
+                "BOD Sales → Overview → Sync SharePoint button"
+              ],
+              "formula": "Number beside a folder = documents you may see in that folder and all its subfolders",
+              "calc": [
+                "SharePoint documents update only when someone presses Sync SharePoint; there is no schedule.",
+                "Files deleted on SharePoint disappear after the next sync.",
+                "Each account sees only documents at or below its own security level.",
+                "A subfolder inherits the stricter level of its parent."
+              ],
+              "example": {
+                "inputs": [
+                  ["Folder Company profile", "3 documents"],
+                  ["Subfolder Certificates", "2 documents"]
+                ],
+                "outputs": [
+                  ["Company profile", "5", 5],
+                  ["  Certificates", "2", 2]
+                ],
+                "result": "The parent shows 5 because it includes the subfolder."
+              }
+            }
+          ]
+        },
+        {
+          "key": "ai",
+          "title": "5.2 AI Interaction",
+          "path": "BOD Sales → AI Interaction",
+          "blocks": [
+            {
+              "key": "aiChat",
+              "title": "AI Assistant",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → Document Management → Documents tab → turn on “AI may read”"
+              ],
+              "formula": "The AI reads only documents with “AI may read” on that you are allowed to see",
+              "calc": [
+                "There are no data fields. Answers are generated by the AI service.",
+                "Documents newly synced from SharePoint have “AI may read” on by default.",
+                "Each account has its own saved conversation.",
+                "Up to 5 images, 5 MB each. Questions up to 8,000 characters."
+              ],
+              "example": {
+                "inputs": [["Document “Price list 2026”", "AI may read: On"]],
+                "outputs": [
+                  ["Price list 2026", "AI can read", 1],
+                  ["Confidential contract", "AI cannot read", 1]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "m6",
+      "label": "6. Partners & Customers",
+      "intro": "The Partners & Customers menu is view-only. Leads, Opties and Customers are entered at System Settings → CRM Management. The Overview can be filtered by From date, To date, Owner and Industry.",
+      "screens": [
+        {
+          "key": "crmOverview",
+          "title": "6.1 Overview",
+          "path": "Partners & Customers → Overview",
+          "intro": "Note: the date filter applies to the CREATED date of Leads and Opties, and to the Onboard date of Customers.",
+          "blocks": [
+            {
+              "key": "funnel",
+              "title": "Conversion Funnel (Total)",
+              "chart": "funnel",
+              "input": [
+                "System Settings → CRM Management → Lead → Create lead",
+                "System Settings → CRM Management → Lead → Convert to Opty (or Opty → Create opty)",
+                "System Settings → CRM Management → Opty → open detail → Close won"
+              ],
+              "formula": "Win rate = won Opties ÷ all Opties × 100",
+              "calc": [
+                "Leads = Leads created in the filtered date range.",
+                "Opties = Opties created in that range, at any stage.",
+                "Won = Opties currently at stage Closed won.",
+                "Lead → Opty = converted Leads divided by all Leads."
+              ],
+              "example": {
+                "inputs": [
+                  ["Leads created", "40"],
+                  ["Opties created", "20"],
+                  ["Opties won", "5"]
+                ],
+                "outputs": [
+                  ["Leads", "40", 40],
+                  ["Opties", "20", 20],
+                  ["Won", "5", 5]
+                ],
+                "result": "Win rate = 5 ÷ 20 = 25%."
+              }
+            },
+            {
+              "key": "monthlyFunnel",
+              "title": "Monthly Conversion Funnel (Jan–Dec)",
+              "chart": "bars",
+              "input": [
+                "System Settings → CRM Management → Lead / Opty (the created date is recorded automatically)"
+              ],
+              "formula": "Each month counts Leads, Opties and won Opties CREATED in that month",
+              "calc": [
+                "Always shows the 12 months of the current year, ignoring From / To date.",
+                "The Owner and Industry filters still apply.",
+                "The Won bar is placed by the month the opty was CREATED, not the month it was won."
+              ],
+              "example": {
+                "inputs": [["Opty created in March, won in June", "1 opty"]],
+                "outputs": [
+                  ["Mar Lead", "12", 12],
+                  ["Mar Opty", "6", 6],
+                  ["Mar Won", "1", 1],
+                  ["Jun Won", "0", 0]
+                ],
+                "result": "The opty won in June still appears in March's Won bar."
+              },
+              "notes": [
+                "Because bars follow the created month, Won figures of past months can still grow later when old opties are won."
+              ]
+            },
+            {
+              "key": "leadMix",
+              "title": "Lead Mix",
+              "chart": "donut",
+              "input": ["System Settings → CRM Management → Lead → Status"],
+              "formula": "Each slice = Leads in one status",
+              "calc": [
+                "5 statuses: New, Contacted, Qualified, Converted, Disqualified.",
+                "% = Leads in the status divided by all Leads."
+              ],
+              "example": {
+                "inputs": [
+                  ["40 Leads", "15 new, 10 contacted, 5 qualified, 8 converted, 2 disqualified"]
+                ],
+                "outputs": [
+                  ["New", "15", 15],
+                  ["Contacted", "10", 10],
+                  ["Converted", "8", 8],
+                  ["Qualified", "5", 5],
+                  ["Disqualified", "2", 2]
+                ]
+              }
+            },
+            {
+              "key": "optyMix",
+              "title": "Opty Mix",
+              "chart": "donut",
+              "input": [
+                "System Settings → CRM Management → Opty → drag to change stage, Close won or Close lost"
+              ],
+              "formula": "Each slice = Opties at one stage",
+              "calc": [
+                "6 stages: Discovery, Evaluation, Proposal, Negotiation, Closed won, Closed lost.",
+                "% = Opties at the stage divided by all Opties."
+              ],
+              "example": {
+                "inputs": [
+                  ["20 Opties", "6 discovery, 4 evaluation, 3 proposal, 2 negotiation, 5 won"]
+                ],
+                "outputs": [
+                  ["Discovery", "6", 6],
+                  ["Closed won", "5", 5],
+                  ["Evaluation", "4", 4],
+                  ["Proposal", "3", 3],
+                  ["Negotiation", "2", 2]
+                ]
+              }
+            },
+            {
+              "key": "customerMix",
+              "title": "Customer Mix",
+              "chart": "donut",
+              "input": [
+                "System Settings → CRM Management → Customer → Add customer",
+                "System Settings → CRM Management → Opty → Close won"
+              ],
+              "formula": "Counts official customers by status",
+              "calc": [
+                "Only Active and Inactive customers are counted.",
+                "Draft customers (created automatically with a Lead) are not counted until a close won.",
+                "The date filter applies to the customer's Onboard date."
+              ],
+              "example": {
+                "inputs": [["30 customers", "22 active, 3 inactive, 5 draft"]],
+                "outputs": [
+                  ["Active", "22", 22],
+                  ["Inactive", "3", 3]
+                ],
+                "result": "The total shows 25, excluding the 5 drafts."
+              }
+            },
+            {
+              "key": "priorityLeads",
+              "title": "Priority Leads",
+              "chart": "list",
+              "input": [
+                "System Settings → CRM Management → Lead → Priority = High",
+                "System Settings → CRM Management → Opties of that Lead → Expected value"
+              ],
+              "formula": "The 5 High-priority Leads with the largest total expected value",
+              "calc": [
+                "Only Leads with Priority = High.",
+                "Sorted by the total Expected value of the Lead's Opties, largest first.",
+                "This list ignores the Overview filters."
+              ],
+              "example": {
+                "inputs": [
+                  ["Lead Company A (High)", "Opties 2 bn + 1 bn"],
+                  ["Lead Company B (High)", "Opty 1.5 bn"]
+                ],
+                "outputs": [
+                  ["Company A", "3 bn", 3],
+                  ["Company B", "1.5 bn", 1.5]
+                ]
+              }
+            },
+            {
+              "key": "closeWon",
+              "title": "What The System Does On Close Won",
+              "chart": "list",
+              "input": ["System Settings → CRM Management → Opty → open detail → Close won"],
+              "formula": "The opty's demand type decides which module receives the new data",
+              "calc": [
+                "Demand type Project or Digital transformation: creates (or links) a project in status Planned.",
+                "Demand type MebiOS: creates (or links) a subscription. A Product is required.",
+                "A Draft customer becomes Active, with Onboard date = close date.",
+                "The opty moves to stage Closed won, and Expected value = the closing value."
+              ],
+              "example": {
+                "inputs": [
+                  ["Demand type", "MebiOS"],
+                  ["Product / MRR", "CRM / 5.000.000"]
+                ],
+                "outputs": [
+                  ["Module 3 · MebiOS", "+1 subscription", 1],
+                  ["Customer Mix", "+1 Active", 1],
+                  ["Won", "+1 opty", 1]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "unused": [
+        [
+          "Customer notes",
+          "CRM Management → Customer",
+          "Not shown on the board-side customer detail."
+        ]
+      ]
+    }
+  ],
+  "errors": {
+    "title": "Common Issues",
+    "table": {
+      "columns": ["Message / symptom", "What to do"],
+      "rows": [
+        [
+          "Revenue & Cost chart is empty or missing months",
+          "Revenue: go to Data Entry → Company Expenses, pick the right year, fill the Total Revenue And Opportunities card and press “Save totals”. Cost: enter it in the yearly expense grid."
+        ],
+        [
+          "Revenue in P&L Overview differs from the Revenue chart total",
+          "By design. P&L uses the hand-typed Total revenue; the Revenue chart adds up projects, MebiOS subscriptions and the Training / Other fields."
+        ],
+        [
+          "A project is not added to revenue or to the Portfolio Finance Overview",
+          "Open the project → Contract & Phases tab, enter Collected (excl. VAT) for EVERY phase (enter 0 if nothing collected) and complete the Cost Structure."
+        ],
+        [
+          "Project revenue lands in the wrong month",
+          "Check the phase's Acceptance / payment date. That date decides the month of the revenue."
+        ],
+        [
+          "Tenure card is empty although HRM has data",
+          "Once headcount is entered on the HR tab, tenure must also be entered there."
+        ],
+        [
+          "Cannot choose a MebiOS plan when adding a subscription",
+          "Choose the Product first. If the product has no plan, go to Project Management → MebiOS → Product detail to create one."
+        ],
+        [
+          "Data was changed by someone else",
+          "Someone just edited the same record. Reload the page and enter again."
+        ]
+      ]
+    }
+  }
+}

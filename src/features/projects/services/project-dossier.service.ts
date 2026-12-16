@@ -494,13 +494,15 @@ export const detachAcceptanceFile = (
 
 /**
  */
+/** `operationId`: gửi lại cùng lượt (cùng file) thì truyền lại cùng UUID để BE không tạo file trùng. */
 export const uploadDocumentFiles = (
   id: Id,
   files: readonly File[],
   expectedProjectRevision: number,
+  operationId: string = crypto.randomUUID(),
 ) => {
   const formData = new FormData();
-  formData.append("OperationId", crypto.randomUUID());
+  formData.append("OperationId", operationId);
   formData.append("ExpectedProjectRevision", String(expectedProjectRevision));
   for (const file of files) {
     formData.append("Files", file, file.name);

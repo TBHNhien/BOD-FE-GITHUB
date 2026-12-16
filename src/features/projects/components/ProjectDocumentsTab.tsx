@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { handleApiResponse } from "@/shared/api/handle-api";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   DatePickerField,
@@ -33,13 +34,19 @@ import {
   updateProjectDocument,
   uploadDocumentFiles,
 } from "../services/project-dossier.service";
-import type { ProjectDocumentItem } from "../types/project-dossier.type";
+import {
+  KNOWN_PROJECT_DOCUMENT_KINDS,
+  isKnownProjectDocumentKind,
+  type ProjectDocumentItem,
+} from "../types/project-dossier.type";
 
-const DOCUMENT_TYPES = ["CONTRACT", "ADDENDUM", "SOW", "ACCEPTANCE"] as const;
 const NONE = "none";
+/** FE_PROJECT_DOCUMENT_TYPES_CONTRACT.md: PDF / Word, tối đa 20 MiB mỗi file. */
+const ACCEPTED_EXTENSIONS = [".pdf", ".doc", ".docx"] as const;
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 const documentSchema = z.object({
-  type: z.enum(DOCUMENT_TYPES),
+  type: z.string().min(1),
   displayName: z.string().trim().max(200, "Tên tài liệu tối đa 200 ký tự."),
   documentStatus: z.string(),
   documentDate: z.string(),
@@ -88,6 +95,12 @@ export const ProjectDocumentsTab = ({
 }) => {
   const t = useTranslations("projects.documents");
   const tCommon = useTranslations("common");
+  const { can } = usePermissions();
+  // Lookup cần Project.ReadAll — thiếu quyền thì dùng danh sách mã FE đã biết.
+  const lookupsQuery = useQuery({
+    ...projectQueries.lookups(),
+    enabled: can("Project.ReadAll"),
+  });
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
   const documentsQuery = useQuery(projectQueries.documents(projectId));
@@ -97,6 +110,8 @@ export const ProjectDocumentsTab = ({
   const [file, setFile] = useState<File | null>(null);
   const [downloadingId, setDownloadingId] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Một lượt lưu = một OperationId; bấm lưu lại sau lỗi với cùng file thì dùng lại.
+  const operationIdRef = useRef<string | null>(null);
   const open = editor !== undefined;
   const isEdit = editor != null;
 
@@ -119,16 +134,24 @@ export const ProjectDocumentsTab = ({
       let revision = documentsQuery.data?.projectRevision ?? projectRevision;
       let fileAttachmentId = editor?.file.fileAttachmentId ?? null;
       if (file) {
-        const uploaded = await uploadDocumentFiles(projectId, [file], revision);
+        operationIdRef.current ??= crypto.randomUUID();
+        const uploaded = await uploadDocumentFiles(
+          projectId,
+          [file],
+          revision,
+          operationIdRef.current,
+        );
         if (!uploaded.result || !uploaded.data?.files[0]) return uploaded;
         fileAttachmentId = uploaded.data.files[0].fileAttachmentId;
         revision = uploaded.data.projectRevision ?? revision;
       }
+      const isAcceptance = values.type === "ACCEPTANCE";
+      const phaseId = isAcceptance && values.phaseId !== NONE ? Number(values.phaseId) : null;
       const payload = {
         type: values.type,
         fileAttachmentId,
-        phaseId:
-          values.type === "ACCEPTANCE" && values.phaseId !== NONE ? Number(values.phaseId) : null,
+        // Tạo: chỉ gửi phaseId cho Biên bản nghiệm thu. Sửa: gửi null để gỡ liên kết khi đổi loại.
+        ...(isEdit || isAcceptance ? { phaseId } : {}),
         displayName: values.displayName.trim() || null,
         documentStatus: values.documentStatus === NONE ? null : values.documentStatus,
         documentDate: values.documentDate.trim() || null,
@@ -140,19 +163,40 @@ export const ProjectDocumentsTab = ({
     },
     successMessage: isEdit ? t("updated") : t("created"),
     onSuccess: async () => {
+      operationIdRef.current = null;
       setEditor(undefined);
       setFile(null);
       await refresh();
     },
   });
 
+  const pickFile = (picked: File | null) => {
+    operationIdRef.current = null;
+    if (!picked) {
+      setFile(null);
+      return;
+    }
+    const name = picked.name.toLowerCase();
+    if (!ACCEPTED_EXTENSIONS.some((ext) => name.endsWith(ext))) {
+      toast.error(t("fileInvalidType"));
+      return;
+    }
+    if (picked.size > MAX_FILE_BYTES) {
+      toast.error(t("fileTooLarge"));
+      return;
+    }
+    setFile(picked);
+  };
+
   const openCreate = () => {
+    operationIdRef.current = null;
     form.reset(EMPTY_FORM);
     setFile(null);
     setEditor(null);
   };
 
   const openEdit = (item: ProjectDocumentItem) => {
+    operationIdRef.current = null;
     form.reset({
       type: item.type,
       displayName: item.displayName ?? "",
@@ -196,9 +240,22 @@ export const ProjectDocumentsTab = ({
     );
   }
 
-  const items = (documentsQuery.data?.items ?? []).filter(
-    (item) => !typeFilter || item.type === typeFilter,
-  );
+  const allItems = documentsQuery.data?.items ?? [];
+  const items = allItems.filter((item) => !typeFilter || item.type === typeFilter);
+  const typeLabel = (code: string) =>
+    isKnownProjectDocumentKind(code) ? t(`types.${code}`) : code;
+  const baseTypes = lookupsQuery.data?.documentTypes?.length
+    ? lookupsQuery.data.documentTypes
+    : KNOWN_PROJECT_DOCUMENT_KINDS;
+  // Giữ cả mã đang dùng trong hồ sơ (VD BE bỏ khỏi lookup) để lọc / sửa không mất giá trị.
+  const typeCodes = [
+    ...new Set<string>([
+      ...baseTypes,
+      ...allItems.map((item) => item.type),
+      ...(editor ? [editor.type] : []),
+    ]),
+  ];
+  const typeOptions = typeCodes.map((code) => ({ value: code, label: typeLabel(code) }));
   const phases = (phasesQuery.data ?? []).filter((phase) => !phase.isGeneralFinance);
 
   return (
@@ -209,7 +266,7 @@ export const ProjectDocumentsTab = ({
           value={typeFilter}
           onChange={setTypeFilter}
           allLabel={t("allTypes")}
-          options={DOCUMENT_TYPES.map((type) => ({ value: type, label: t(`types.${type}`) }))}
+          options={typeOptions}
           className="w-full sm:w-56"
         />
         {canUpdate && (
@@ -239,7 +296,7 @@ export const ProjectDocumentsTab = ({
                 </StatusBadge>
               </div>
               <p className="text-muted-foreground text-xs">
-                {t(`types.${item.type}`)}
+                {typeLabel(item.type)}
                 {" · "}
                 {formatDisplayDate(item.documentDate) || t("noDate")}
               </p>
@@ -313,7 +370,7 @@ export const ProjectDocumentsTab = ({
               name="type"
               label={t("fields.type")}
               required
-              options={DOCUMENT_TYPES.map((type) => ({ value: type, label: t(`types.${type}`) }))}
+              options={typeOptions}
             />
             <div className="space-y-1.5">
               <p className="text-foreground text-sm font-medium">
@@ -323,6 +380,7 @@ export const ProjectDocumentsTab = ({
               <AppButton type="button" variant="outline" onClick={() => inputRef.current?.click()}>
                 {t("chooseFile")}
               </AppButton>
+              <p className="text-muted-foreground text-xs">{t("fileHint")}</p>
               {Boolean(file?.name || editor?.file.fileName) && (
                 <p className="text-foreground text-xs wrap-break-word">
                   {file?.name || editor?.file.fileName}
@@ -331,8 +389,12 @@ export const ProjectDocumentsTab = ({
               <input
                 ref={inputRef}
                 type="file"
+                accept={ACCEPTED_EXTENSIONS.join(",")}
                 className="sr-only"
-                onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                onChange={(event) => {
+                  pickFile(event.target.files?.[0] ?? null);
+                  event.target.value = "";
+                }}
               />
             </div>
             <InputField<DocumentFormValues> name="displayName" label={t("fields.displayName")} />

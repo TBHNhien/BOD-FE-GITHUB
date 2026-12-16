@@ -11,8 +11,8 @@ export const FEATURED_TAB_VALUES = [
 export type FeaturedTabUi = (typeof FEATURED_TAB_VALUES)[number];
 
 export const SCHEDULE_COLOR: Record<ProjectScheduleStatus, string> = {
-  ON_TRACK: "var(--chart-1)",
-  AT_RISK: "var(--chart-2)",
+  ON_TRACK: "var(--success)",
+  AT_RISK: "var(--warning)",
   DELAYED: "var(--destructive)",
   NOT_ASSESSED: "var(--muted-foreground)",
 };

@@ -51,7 +51,7 @@ export const SectionCard = ({
     <section
       data-mock={mock || undefined}
       className={cn(
-        "ds-reveal-card bg-card rounded-2xl border p-4 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_20px_-8px_rgba(23,37,30,0.08)]",
+        "ds-reveal-card bg-card min-w-0 rounded-2xl border p-4 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_20px_-8px_rgba(23,37,30,0.08)]",
         (stretch || centerBody) && "flex h-full flex-col",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         className,
@@ -87,7 +87,7 @@ export const SectionCard = ({
       </div>
       <div
         className={cn(
-          "mt-4",
+          "mt-4 min-w-0",
           // `justify-start` + `flex-1` children: card cao theo ô lưới, nội dung tự giãn đều (không để khoảng trống đáy).
           stretch && "flex min-h-0 flex-1 flex-col justify-start",
           centerBody && "flex min-h-0 flex-1 flex-col justify-center",

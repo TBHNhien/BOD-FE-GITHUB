@@ -103,7 +103,7 @@ export const buildEmptyAccounting = (month: string): StoredAccountingMonth => ({
   cashFund: {
     bankBalance: null,
     cashOnHand: null,
-    operatingReserveMonths: null,
+    fundLoan: null,
   },
   createdAt: null,
   updatedAt: null,
@@ -187,7 +187,7 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
         acc.balanceSheet.equity,
         acc.cashFund.bankBalance,
         acc.cashFund.cashOnHand,
-        acc.cashFund.operatingReserveMonths,
+        acc.cashFund.fundLoan,
       ])
     : "empty";
 

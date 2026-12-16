@@ -1,18 +1,11 @@
 "use client";
 
-import {
-  ChartColumnIncreasing,
-  Coins,
-  Layers,
-  Percent,
-  TriangleAlert,
-  type LucideIcon,
-} from "lucide-react";
+import { ChartColumnIncreasing, Coins, Layers, Percent, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import type { ProjectDashboardFinancialGroup } from "../types/project-dashboard.type";
 import {
-  formatProjectMoney,
+  formatPortfolioMoney,
   formatProjectPercent,
   NO_VALUE,
 } from "../utils/project-dashboard.utils";
@@ -40,8 +33,8 @@ const FinanceRow = ({
 );
 
 /**
- * 4 số P&L danh mục lấy nguyên từ `GET /api/projects/dashboard` (`financialOverview`): FE không tính lại tổng
- * hay biên. Số chưa có hiện "—", số 0 BE trả hiện 0; kèm các cảnh báo độ đầy đủ BE trả về.
+ * 4 số Hiệu Quả Tài Chính danh mục lấy nguyên từ `GET /api/projects/dashboard` (`financialOverview`): FE không
+ * tính lại tổng hay biên. Thứ tự theo biên bản BOD 16/12: Tổng Giá Trị → Tổng Chi Phí → Tổng Đã Thu → Lợi Nhuận.
  */
 export const PortfolioFinanceGroup = ({
   group,
@@ -52,9 +45,7 @@ export const PortfolioFinanceGroup = ({
   showCurrency: boolean;
 }) => {
   const t = useTranslations("projectBase.portfolio.financeCard");
-  const money = (value: number | null) => formatProjectMoney(value, group.currency);
-  const marginCounted = group.marginProjectCount;
-  const marginTotal = group.marginProjectCount + group.missingMarginProjectCount;
+  const money = (value: number | null) => formatPortfolioMoney(value, group.currency);
   const profitText =
     group.grossProfit === null && group.grossMarginPercent === null
       ? NO_VALUE
@@ -73,45 +64,18 @@ export const PortfolioFinanceGroup = ({
         </p>
       )}
       <FinanceRow icon={Layers} label={t("contract")} value={money(group.totalContractValue)} />
+      <FinanceRow icon={Coins} label={t("cost")} value={money(group.totalCost)} />
       <FinanceRow
         icon={ChartColumnIncreasing}
         label={t("revenue")}
         value={money(group.totalRecognizedRevenue)}
       />
-      <FinanceRow icon={Coins} label={t("cost")} value={money(group.totalCost)} />
       <FinanceRow
         icon={Percent}
         label={t("grossProfit")}
         value={profitText}
         note={t("grossProfitNote")}
       />
-
-      <div className="text-muted-foreground space-y-1 pt-1 text-xs">
-        {group.missingFinancialDataCount > 0 && (
-          <p className="flex items-center gap-1.5">
-            <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-            {t("missingFinance", { count: group.missingFinancialDataCount })}
-          </p>
-        )}
-        {group.missingMarginProjectCount > 0 && (
-          <p className="flex items-center gap-1.5">
-            <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-            {t("marginCoverage", { counted: marginCounted, total: marginTotal })}
-          </p>
-        )}
-        {(group.legacyFinancePhaseCount ?? 0) > 0 && (
-          <p className="flex items-center gap-1.5">
-            <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-            {t("legacyPhases", { count: group.legacyFinancePhaseCount ?? 0 })}
-          </p>
-        )}
-        {group.unassignedPhaseCount > 0 && (
-          <p className="flex items-center gap-1.5">
-            <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-            {t("unassignedPhases", { count: group.unassignedPhaseCount })}
-          </p>
-        )}
-      </div>
     </div>
   );
 };

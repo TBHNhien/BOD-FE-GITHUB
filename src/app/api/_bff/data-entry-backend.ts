@@ -188,7 +188,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         cashFund: {
           bankBalance: pick(fund, "bankBalance"),
           cashOnHand: pick(fund, "cashOnHand"),
-          operatingReserveMonths: pick(fund, "operatingReserveMonths"),
+          fundLoan: pick(fund, "fundLoan"),
         },
         ...auditOf([balance, fund]),
       };
@@ -430,7 +430,7 @@ export const accountingSections = ({
       values: {
         bankBalance: cashFund.bankBalance,
         cashOnHand: cashFund.cashOnHand,
-        operatingReserveMonths: cashFund.operatingReserveMonths,
+        fundLoan: cashFund.fundLoan,
       },
       notes: null,
     },
