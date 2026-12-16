@@ -11,7 +11,7 @@ export const MobileTopbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-border bg-card/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur-sm lg:hidden">
+    <div className="border-border bg-card/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur-md lg:hidden">
       <div className="flex items-center">
         <BrandMark width={116} />
       </div>

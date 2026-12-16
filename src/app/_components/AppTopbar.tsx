@@ -88,7 +88,7 @@ export const AppTopbar = () => {
   const initials = user?.initials ?? "MB";
 
   return (
-    <div className="border-border bg-card/95 sticky top-0 z-40 hidden h-16 items-center gap-4 border-b px-5 backdrop-blur-sm lg:flex">
+    <div className="border-border bg-card/95 sticky top-0 z-40 hidden h-16 items-center gap-4 border-b px-5 backdrop-blur-md lg:flex">
       {/* Cụm trái rộng đúng bằng cột sidebar (+ lề nội dung) để ô tìm kiếm bắt đầu thẳng hàng với vùng nội dung. */}
       <div
         className="flex shrink-0 items-center gap-3"

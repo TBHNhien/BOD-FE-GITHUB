@@ -365,6 +365,55 @@
   animation: ds-click-dot 340ms var(--ease-macos) forwards;
 }
 
+/* Thanh dính: nền mờ kiểu kính + dải mờ dần 12px bên dưới (không viền). Phần tử phải có `position`. */
+@utility sticky-fade {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 0.75rem;
+    background: linear-gradient(to bottom, var(--sticky-fade-color, var(--card)), transparent);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+/* Đầu thẻ đang dính: che viền thẻ ló ra ngoài hai góc bo phía trên bằng màu nền trang. */
+.ds-stuck-head[data-stuck]::before {
+  --corner: calc(var(--radius) * 1.8);
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: var(--corner);
+  background:
+    radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--corner) - 0.5px),
+        var(--background) var(--corner)
+      )
+      left top / var(--corner) var(--corner) no-repeat,
+    radial-gradient(
+        circle at 0 100%,
+        transparent calc(var(--corner) - 0.5px),
+        var(--background) var(--corner)
+      )
+      right top / var(--corner) var(--corner) no-repeat;
+  pointer-events: none;
+}
+
+/* Dải mờ dưới đầu thẻ đang dính: cùng tông nền trang, nhạt để viền dọc bên dưới vẫn lộ nhẹ. */
+.ds-stuck-head[data-stuck] {
+  --sticky-fade-color: var(--background);
+}
+
+.ds-stuck-head[data-stuck]::after {
+  opacity: 0.55;
+}
+
 .ds-page-enter {
   animation: ds-page-enter 260ms var(--ease-macos) backwards;
 }

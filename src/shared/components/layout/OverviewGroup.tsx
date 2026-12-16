@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { AppButton } from "../data-display/AppButton";
 import { CollapsibleContent } from "./CollapsibleContent";
+import { watchStuck } from "./watch-stuck";
 
 interface ToggleButtonProps {
   expanded: boolean;
@@ -51,7 +52,7 @@ export interface OverviewGroupProps {
 /**
  * Section chuẩn cho các màn BOD Dashboard: một khung card lớn bọc trọn các biểu đồ con
  * (Section Wrapper Rule — họp BOD 04/12/2026, để vuốt trên điện thoại không lẫn chart giữa các phân khu).
- * Thanh tiêu đề dính dưới thanh tiêu đề trang khi cuộn (<640px: top-14, md:top-28, lg:top-30),
+ * Thanh tiêu đề dính dưới thanh tiêu đề trang khi cuộn (<640px: top-14; từ sm: topbar + `--page-bar-h`),
  * cho phép thu gọn/mở rộng mượt (`grid-template-rows`) mà vẫn giữ biểu đồ trong DOM.
  */
 export const OverviewGroup = ({
@@ -77,9 +78,12 @@ export const OverviewGroup = ({
       )}
     >
       <div
+        ref={watchStuck}
         className={cn(
-          "bg-card/95 sticky top-14 z-10 -mx-3 flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl px-3 py-2.5 backdrop-blur-sm transition-[border-color,border-radius] duration-500 sm:static sm:-mx-4 sm:px-4 md:sticky md:top-28 lg:top-30",
-          expanded ? "border-border border-b" : "rounded-b-2xl border-b border-transparent",
+          "bg-card data-stuck:bg-background/85 ds-stuck-head data-stuck:data-end:bg-card sticky top-14 z-10 -mx-3 flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl px-3 py-2.5 transition-[border-color,box-shadow] duration-300 data-stuck:-mx-[13px] data-stuck:border-x data-stuck:border-t data-stuck:border-b-transparent data-stuck:shadow-[0_8px_16px_-10px_rgba(23,37,30,0.14)] data-stuck:backdrop-blur-md data-stuck:data-end:shadow-none data-stuck:data-end:after:hidden sm:top-[calc(3.5rem+var(--page-bar-h,0px))] sm:-mx-4 sm:px-4 sm:data-stuck:-mx-[17px] lg:top-[calc(4rem+var(--page-bar-h,0px))]",
+          expanded
+            ? "sticky-fade border-border border-b"
+            : "rounded-b-2xl border-b border-transparent",
         )}
       >
         <h2

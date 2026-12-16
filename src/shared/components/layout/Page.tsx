@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
+import { PageHeader } from "./PageHeader";
 import { RevealTitle } from "./RevealTitle";
 
 export interface BreadcrumbItem {
@@ -21,7 +22,7 @@ export interface PageProps {
 }
 
 export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, children }: PageProps) => (
-  <div className="min-w-0 space-y-6">
+  <div className="group/page min-w-0 space-y-6">
     {Boolean(breadcrumb && breadcrumb.length > 0) && (
       <nav
         aria-label="Breadcrumb"
@@ -47,11 +48,11 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
 
     {/* Sticky Page Action Bar: có actions thì tiêu đề + trạng thái + nút dính ngay dưới topbar khi cuộn (từ sm;
         dưới sm nút xếp dọc full-width nên không dính để khỏi che nửa màn hình). */}
-    <header
+    <PageHeader
       className={cn(
         "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between",
         Boolean(actions) &&
-          "bg-background/90 z-20 sm:sticky sm:top-14 sm:-mx-4 sm:px-4 sm:py-2 sm:backdrop-blur-sm lg:top-16",
+          "bg-background/95 sm:sticky-fade z-20 [--sticky-fade-color:var(--background)] group-has-data-stuck/page:after:hidden sm:sticky sm:top-14 sm:-mx-4 sm:px-4 sm:py-2 sm:backdrop-blur-md lg:top-16",
       )}
     >
       <div className="flex min-w-60 flex-1 items-start gap-3">
@@ -73,7 +74,7 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
           {actions}
         </div>
       )}
-    </header>
+    </PageHeader>
 
     <div className="ds-page-enter min-w-0">{children}</div>
   </div>

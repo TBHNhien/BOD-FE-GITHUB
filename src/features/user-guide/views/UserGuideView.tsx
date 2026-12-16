@@ -114,7 +114,7 @@ export const UserGuideView = () => {
         </SectionCard>
 
         {/* Dính ngay dưới topbar (56px mobile / 64px desktop) để cuộn tới đâu cũng tìm được; trang này không có Page Action Bar. */}
-        <div className="bg-background/90 sticky top-14 z-10 -mx-4 px-4 py-2 backdrop-blur-sm lg:top-16">
+        <div className="bg-background/95 sticky-fade sticky top-14 z-10 -mx-4 px-4 py-2 backdrop-blur-md [--sticky-fade-color:var(--background)] lg:top-16">
           <AppSearchInput
             value={query}
             onDebouncedValueChange={(next) => void setQuery(next)}
