@@ -32,7 +32,7 @@ import {
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import type { SaasCustomerGroup, SaasProductStatus } from "../saas.mock";
 import type {
   SaasCustomerCardDto,
@@ -44,6 +44,9 @@ import { mapSaasProductStatus } from "./SaasProductCard";
 import { SaasProductIcon } from "./SaasProductIcon";
 
 const BILLION = 1_000_000_000;
+
+const formatMoney = (amount: number | null | undefined): string =>
+  formatBillionVnd((amount ?? 0) / BILLION);
 
 const CHART_COLORS = CHART_PALETTE;
 
@@ -102,13 +105,14 @@ const sumNullableValues = (values: readonly (number | null | undefined)[]): numb
 export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverviewResponse }) => {
   const t = useTranslations("saas");
   const { product, kpi, packageMix, industryMix } = overview;
+  const [hoveredPackage, setHoveredPackage] = useState<string | null>(null);
+  const [hoveredIndustry, setHoveredIndustry] = useState<string | null>(null);
 
   const statusKey = mapSaasProductStatus(product.status);
   const packageSegments = toSegments(packageMix);
   const industrySegments = toSegments(industryMix);
 
   const infoRows = [
-    { label: t("detail.fields.code"), value: product.code || "—" },
     { label: t("detail.fields.group"), value: product.group || "—" },
     { label: t("detail.fields.pricingModel"), value: product.pricingModel || "—" },
   ];
@@ -158,7 +162,7 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                   {t("detail.kpi.mrr")}
                 </p>
                 <p className="text-foreground mt-1 text-base font-bold tabular-nums">
-                  {formatVndCurrency(kpi.mrr ?? 0)}
+                  {formatMoney(kpi.mrr ?? 0)}
                 </p>
               </div>
               <div className="bg-muted/50 rounded-xl px-3 py-2.5">
@@ -167,7 +171,7 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                   {t("detail.kpi.arr")}
                 </p>
                 <p className="text-foreground mt-1 text-base font-bold tabular-nums">
-                  {formatVndCurrency(kpi.arr ?? 0)}
+                  {formatMoney(kpi.arr ?? 0)}
                 </p>
               </div>
             </div>
@@ -182,6 +186,8 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                   <DonutChart
                     fluid
                     segments={packageSegments}
+                    hoveredLabel={hoveredPackage}
+                    onHoverChange={setHoveredPackage}
                     size={160}
                     thickness={30}
                     showPercent
@@ -189,7 +195,7 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                     center={
                       <>
                         <span className="text-foreground text-base font-extrabold tabular-nums">
-                          {formatVndCurrency(kpi.revenue ?? 0)}
+                          {formatMoney(kpi.revenue ?? 0)}
                         </span>
                         <span className="text-muted-foreground text-xs">
                           {t("detail.revenueLabel")}
@@ -200,7 +206,11 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                 </div>
                 <div className="min-w-0">
                   {packageSegments.length > 0 ? (
-                    <SaasDonutLegend segments={packageSegments} />
+                    <SaasDonutLegend
+                      segments={packageSegments}
+                      hoveredLabel={hoveredPackage}
+                      onHoverChange={setHoveredPackage}
+                    />
                   ) : (
                     <p className="text-muted-foreground text-xs">{t("noData")}</p>
                   )}
@@ -216,6 +226,8 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                   <DonutChart
                     fluid
                     segments={industrySegments}
+                    hoveredLabel={hoveredIndustry}
+                    onHoverChange={setHoveredIndustry}
                     size={160}
                     thickness={30}
                     showPercent
@@ -234,7 +246,11 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                 </div>
                 <div className="min-w-0">
                   {industrySegments.length > 0 ? (
-                    <SaasDonutLegend segments={industrySegments} />
+                    <SaasDonutLegend
+                      segments={industrySegments}
+                      hoveredLabel={hoveredIndustry}
+                      onHoverChange={setHoveredIndustry}
+                    />
                   ) : (
                     <p className="text-muted-foreground text-xs">{t("noData")}</p>
                   )}
@@ -368,7 +384,7 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
                       <div className="bg-card rounded-lg px-2.5 py-2">
                         <dt className="text-muted-foreground">MRR</dt>
                         <dd className="text-foreground mt-0.5 font-bold tabular-nums">
-                          {formatVndCurrency(cust.mrr ?? 0)}
+                          {formatMoney(cust.mrr ?? 0)}
                         </dd>
                       </div>
                       <div className="bg-card col-span-2 rounded-lg px-2.5 py-2 sm:col-span-1">
@@ -376,7 +392,7 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
                           {t("detail.customer360Fields.revenue")}
                         </dt>
                         <dd className="text-foreground mt-0.5 font-bold tabular-nums">
-                          {formatVndCurrency(cust.revenue ?? 0)}
+                          {formatMoney(cust.revenue ?? 0)}
                         </dd>
                       </div>
                     </dl>
@@ -437,13 +453,13 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
                   id: "mrr",
                   icon: Wallet,
                   label: "MRR",
-                  value: formatVndCurrency(selectedCustomer!.mrr ?? 0),
+                  value: formatMoney(selectedCustomer!.mrr ?? 0),
                 },
                 {
                   id: "revenue",
                   icon: Coins,
                   label: t("detail.customer360Fields.revenue"),
-                  value: formatVndCurrency(selectedCustomer!.revenue ?? 0),
+                  value: formatMoney(selectedCustomer!.revenue ?? 0),
                 },
                 {
                   id: "products",
@@ -494,7 +510,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
       color: CHART_PALETTE[1],
       displayValue:
         pnl.directCost !== null
-          ? `${formatVndCurrency(pnl.directCost)}${pnl.directCostPercent !== null ? ` (${formatDecimal(pnl.directCostPercent)}%)` : ""}`
+          ? `${formatMoney(pnl.directCost)}${pnl.directCostPercent !== null ? ` (${formatDecimal(pnl.directCostPercent)}%)` : ""}`
           : "—",
     },
     {
@@ -503,7 +519,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
       color: CHART_PALETTE[2],
       displayValue:
         pnl.opex !== null
-          ? `${formatVndCurrency(pnl.opex)}${pnl.opexPercent !== null ? ` (${formatDecimal(pnl.opexPercent)}%)` : ""}`
+          ? `${formatMoney(pnl.opex)}${pnl.opexPercent !== null ? ` (${formatDecimal(pnl.opexPercent)}%)` : ""}`
           : "—",
     },
     {
@@ -512,7 +528,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
       color: CHART_PALETTE[0],
       displayValue:
         pnl.profit !== null
-          ? `${formatVndCurrency(pnl.profit)}${pnl.marginPercent !== null ? ` (${formatDecimal(pnl.marginPercent)}%)` : ""}`
+          ? `${formatMoney(pnl.profit)}${pnl.marginPercent !== null ? ` (${formatDecimal(pnl.marginPercent)}%)` : ""}`
           : "—",
     },
   ];
@@ -542,7 +558,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
                 center={
                   <>
                     <span className="text-foreground text-base font-extrabold tabular-nums">
-                      {formatVndCurrency(pnl.revenue ?? 0)}
+                      {formatMoney(pnl.revenue ?? 0)}
                     </span>
                     <span className="text-muted-foreground text-xs">{t("detail.pnl.revenue")}</span>
                   </>
@@ -642,19 +658,19 @@ export const SaasCashflowSection = ({ overview }: { overview: SaasProductOvervie
           <div className="bg-muted/50 rounded-xl px-3 py-2.5">
             <p className="text-muted-foreground text-xs">{t("detail.cashflow.actualIn")}</p>
             <p className="text-success mt-0.5 text-base font-bold tabular-nums">
-              {actualCashInVnd !== null ? formatVndCurrency(actualCashInVnd) : "—"}
+              {actualCashInVnd !== null ? formatMoney(actualCashInVnd) : "—"}
             </p>
           </div>
           <div className="bg-muted/50 rounded-xl px-3 py-2.5">
             <p className="text-muted-foreground text-xs">{t("detail.cashflow.actualOut")}</p>
             <p className="text-foreground mt-0.5 text-base font-bold tabular-nums">
-              {actualCashOutVnd !== null ? formatVndCurrency(actualCashOutVnd) : "—"}
+              {actualCashOutVnd !== null ? formatMoney(actualCashOutVnd) : "—"}
             </p>
           </div>
           <div className="bg-muted/50 rounded-xl px-3 py-2.5">
             <p className="text-muted-foreground text-xs">{t("detail.contracts.activeValue")}</p>
             <p className="text-primary mt-0.5 text-base font-bold tabular-nums">
-              {contracts.activeValue !== null ? formatVndCurrency(contracts.activeValue) : "—"}
+              {contracts.activeValue !== null ? formatMoney(contracts.activeValue) : "—"}
             </p>
           </div>
         </div>

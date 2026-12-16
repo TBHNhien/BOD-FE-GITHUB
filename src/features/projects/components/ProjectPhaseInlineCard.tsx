@@ -199,6 +199,7 @@ export const ProjectPhaseInlineCard = ({
         queryClient.invalidateQueries({ queryKey: projectKeys.financialDetails(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.overview(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
+        queryClient.invalidateQueries({ queryKey: ["project-base"] }),
       ]);
     },
   });
@@ -317,10 +318,10 @@ export const ProjectPhaseInlineCard = ({
 
           {/* 1. Cơ bản */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-            <div className="md:col-span-12 xl:col-span-6">
+            <div className="md:col-span-12 xl:col-span-4">
               <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
             </div>
-            <div className="md:col-span-6 xl:col-span-3">
+            <div className="md:col-span-6 xl:col-span-4">
               <SelectField<PhaseFormValues>
                 name="status"
                 label={t("fields.acceptanceStatus")}
@@ -329,7 +330,7 @@ export const ProjectPhaseInlineCard = ({
                 required
               />
             </div>
-            <div className="md:col-span-6 xl:col-span-3">
+            <div className="md:col-span-6 xl:col-span-4">
               <SelectField<PhaseFormValues>
                 name="paymentStatus"
                 label={t("fields.paymentStatus")}

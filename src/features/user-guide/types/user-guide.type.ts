@@ -31,6 +31,8 @@ export interface GuideScreen {
   /** BOD mở màn này ở đâu. */
   path: string;
   intro?: string;
+  /** Các bước thao tác trên màn, hiện trước các khối. */
+  steps?: string[];
   blocks: GuideBlock[];
 }
 

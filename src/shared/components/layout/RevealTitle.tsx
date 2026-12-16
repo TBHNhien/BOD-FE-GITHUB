@@ -55,7 +55,7 @@ export const RevealTitle = ({ text }: RevealTitleProps) => {
           return (
             <span key={`w-${tokenIdx}`} className="inline-flex whitespace-nowrap">
               {token.chars.map(({ char, delayMs }, charIdx) => (
-                <span key={`c-${charIdx}`} className="-my-1.5 inline-block overflow-hidden py-1.5">
+                <span key={`c-${charIdx}`} className="-my-1.5 inline-block overflow-y-clip py-1.5">
                   <span
                     className="ds-char-rise"
                     style={{ "--char-delay": `${delayMs}ms` } as CSSProperties}

@@ -41,7 +41,7 @@ const ProjectCardSkeleton = () => (
   </div>
 );
 
-/** Khay gom theo Khách hàng / Tỉnh: 3 thẻ dự án, lưới giống nhóm 3 dự án của màn thật. */
+/** Khay gom theo Khách hàng: 3 thẻ dự án, lưới giống nhóm 3 dự án của màn thật. */
 const SubGroupSkeleton = () => (
   <div className="border-border/75 bg-muted/45 space-y-3 rounded-2xl border p-3.5">
     <div className="flex items-center justify-between gap-3 px-1.5 py-1">

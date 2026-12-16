@@ -213,10 +213,23 @@ export const ChartSkeleton = ({
   </div>
 );
 
-/** Khớp `FilterToolbar`: ô tìm kiếm + các ô lọc inline (ẩn dưới `md`, thay bằng nút lọc). */
-export const FilterToolbarSkeleton = ({ filters = 1 }: { filters?: number }) => (
-  <div className="border-border bg-card flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-    <Skeleton className="h-9 w-full rounded-full sm:w-60" />
+/** Khớp `FilterToolbar`: ô tìm kiếm + các ô lọc inline (ẩn dưới `lg`, thay bằng nút lọc). */
+export const FilterToolbarSkeleton = ({
+  filters = 1,
+  embedded = false,
+}: {
+  filters?: number;
+  embedded?: boolean;
+}) => (
+  <div
+    className={cn(
+      "flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3",
+      !embedded && "border-border bg-card rounded-2xl border p-3",
+    )}
+  >
+    <Skeleton
+      className={cn("h-9 w-full rounded-full sm:min-w-0 sm:flex-1", embedded && "sm:max-w-sm")}
+    />
     {Array.from({ length: filters }).map((_, idx) => (
       <Skeleton key={idx} className="hidden h-9 w-44 rounded-full lg:block" />
     ))}

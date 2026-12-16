@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import {
   AlertTriangle,
   Boxes,
@@ -189,23 +189,22 @@ const StepChain = ({
   ariaLabel: string;
 }) => (
   <div className="@container">
+    {/* Xếp dọc: mọi ô rộng bằng ô dài nhất. Hàng ngang: các ô chia đều bề rộng và cao bằng nhau. */}
     <ol
       aria-label={ariaLabel}
-      className="flex flex-col items-stretch gap-1.5 @min-[34rem]:flex-row"
+      className="mx-auto flex w-fit max-w-full min-w-44 flex-col items-stretch gap-1.5 @min-[34rem]:w-full @min-[34rem]:flex-row"
     >
       {steps.map((step, i) => (
-        <li
-          key={step.key}
-          className="flex min-w-0 flex-col items-center gap-1.5 @min-[34rem]:flex-1 @min-[34rem]:flex-row"
-        >
-          <StepCard title={step.title} lines={step.lines} done={step.done} />
+        <Fragment key={step.key}>
+          <li className="flex min-w-0 flex-col @min-[34rem]:flex-1">
+            <StepCard title={step.title} lines={step.lines} done={step.done} />
+          </li>
           {i < steps.length - 1 && (
-            <ChevronRight
-              aria-hidden
-              className="text-muted-foreground size-4 shrink-0 rotate-90 @min-[34rem]:rotate-0"
-            />
+            <li aria-hidden className="flex shrink-0 items-center justify-center">
+              <ChevronRight className="text-muted-foreground size-4 rotate-90 @min-[34rem]:rotate-0" />
+            </li>
           )}
-        </li>
+        </Fragment>
       ))}
     </ol>
   </div>

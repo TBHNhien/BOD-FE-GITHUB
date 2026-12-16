@@ -7,6 +7,7 @@
     "sampleNote": "Hình minh hoạ theo số ví dụ, không phải số thật.",
     "illustrationAria": "Hình minh hoạ khối {title}",
     "viewAt": "BOD xem ở:",
+    "steps": "Cách Xem Từng Bước",
     "unusedTitle": "Có Nhập Nhưng Chưa Hiển Thị",
     "unusedIntro": "Các ô dưới đây vẫn nhập và lưu được, nhưng hiện chưa có màn BOD nào đọc số này. Có thể bỏ bớt nếu không cần.",
     "unusedField": "Ô nhập",
@@ -896,30 +897,14 @@
           "blocks": [
             {
               "key": "mrrArr",
-              "title": "Tổng Quan Tài Chính MebiOS (MRR, ARR, Doanh thu)",
+              "title": "Tổng Quan Tài Chính (Tổng Giá Trị · Tổng Đã Thu · Tổng Chi Phí · Lợi Nhuận)",
               "chart": "list",
-              "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → Thêm thuê bao → MRR / tháng",
-                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → mở khách hàng → tab Sản phẩm MebiOS → Gắn gói MebiOS"
-              ],
-              "formula": "MRR = tổng MRR các thuê bao đang chạy · ARR = MRR × 12",
+              "input": ["Chưa có nguồn nhập/API được nối cho 4 chỉ số tổng hợp này."],
+              "formula": "Chưa có số liệu tổng hợp được xác nhận.",
               "calc": [
-                "MRR: cộng ô MRR / tháng của các thuê bao đang chạy ở cuối kỳ.",
-                "ARR = MRR × 12.",
-                "Doanh thu: lọc Tháng lấy doanh thu tháng đó, lọc Năm cộng các tháng.",
-                "Để trống MRR và chọn Gói có giá thì hệ thống tự quy giá gói về tháng: gói Quý chia 3, gói Năm chia 12."
-              ],
-              "example": {
-                "inputs": [
-                  ["10 thuê bao CRM", "5.000.000 / tháng mỗi thuê bao"],
-                  ["4 thuê bao DAT", "10.000.000 / tháng mỗi thuê bao"]
-                ],
-                "outputs": [
-                  ["MRR", "90 triệu", 90],
-                  ["ARR", "1,08 tỷ", 1080]
-                ],
-                "result": "MRR = 10 × 5 + 4 × 10 = 90 triệu. ARR = 90 × 12."
-              }
+                "Hiện dấu — để báo thiếu dữ liệu, không phải số 0 hoặc số mẫu.",
+                "Biểu đồ doanh thu bên cạnh vẫn lấy từ API MebiOS Portfolio; không dùng doanh thu hoặc MRR thay cho Tổng Giá Trị/Tổng Đã Thu."
+              ]
             },
             {
               "key": "monthlyRevenue",
@@ -1058,13 +1043,23 @@
     },
     {
       "key": "m4",
-      "label": "4. Chuyển Đổi Số Nhà Nước",
-      "intro": "Phân hệ 4 dùng chung cách tính với phân hệ 2 · Dự Án, chỉ khác là lấy các dự án có khách hàng chính là khách hàng chuyển đổi số, và thay Lĩnh vực bằng Tỉnh/Thành. Các khối Tình Trạng, Tổng Quan Tài Chính, Doanh Thu theo tháng, Danh Sách Dự Án và trang Chi Tiết: xem tab 2. Dự Án.",
+      "label": "4. Chuyển Đổi Số",
+      "intro": "Màn Chuyển Đổi Số chỉ để xem. Số liệu nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số. Chỉ gồm các dự án có khách hàng chính là khách hàng chuyển đổi số, và được nhìn theo Tỉnh/Thành.",
       "screens": [
         {
           "key": "govOverview",
           "title": "4.1 Tổng Quan Chuyển Đổi Số",
-          "path": "Chuyển Đổi Số Nhà Nước → Tổng Quan",
+          "path": "Chuyển Đổi Số → Tổng Quan",
+          "intro": "Màn có 3 phần: Tổng Quan (3 biểu đồ tròn) → Hiệu Quả Tài Chính → Danh Sách Dự Án. Tiền là số lũy kế từ đầu dự án đến cuối kỳ đang lọc (hoặc đến hôm nay), tính trên những dự án có hoạt động trong kỳ. Lọc Năm 2026 không có nghĩa là chỉ doanh thu của riêng năm 2026; chỉ biểu đồ theo tháng mới tách từng tháng.",
+          "steps": [
+            "Mở Chuyển Đổi Số → Tổng Quan. Nhìn tên kỳ ở đầu trang (VD Năm 2026) để biết đang xem số của kỳ nào.",
+            "Đổi kỳ: bấm vào tên kỳ → chọn Tháng hoặc Năm → chọn kỳ. Hai mũi tên cạnh tên kỳ để lùi hoặc tiến một kỳ.",
+            "Xem riêng một tỉnh hoặc một người bán hàng: chọn ở ô Tỉnh/Thành hoặc Sales đầu trang, cả trang đổi theo. Chọn lại Tất cả để bỏ lọc.",
+            "Phần Tổng Quan: rê chuột hoặc chạm vào một lát biểu đồ tròn, giữa vòng hiện giá trị của riêng phần đó.",
+            "Phần Hiệu Quả Tài Chính: thẻ Tổng Quan Tài Chính Danh Mục cho số tổng; biểu đồ bên cạnh (điện thoại: bên dưới) cho từng tháng, chạm vào một tháng để xem số.",
+            "Danh Sách Dự Án: bấm tab Tất Cả, Đang Triển Khai, Hoàn Thành hoặc Chậm Tiến Độ; bấm tiêu đề quý hoặc tên khách hàng để thu gọn / mở.",
+            "Bấm vào một thẻ dự án để mở trang Chi Tiết."
+          ],
           "blocks": [
             {
               "key": "classify",
@@ -1072,13 +1067,13 @@
               "chart": "list",
               "input": [
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm khách hàng → bật Chuyển đổi số → chọn Tỉnh/Thành phố",
-                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn khách hàng đó"
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn Khách hàng chuyển đổi số"
               ],
               "formula": "Khách hàng chính có bật Chuyển đổi số → dự án thuộc phân hệ 4",
               "calc": [
                 "Hệ thống nhìn vào khách hàng chính của dự án, không nhìn vào tên hay loại dự án.",
-                "Bật Chuyển đổi số thì bắt buộc chọn Tỉnh/Thành phố. Một tỉnh có thể có nhiều khách hàng.",
-                "Dự án có khách hàng thường (hoặc chưa có khách) nằm ở phân hệ 2 · Dự Án."
+                "Khách hàng chuyển đổi số bắt buộc có Tỉnh/Thành phố. Một tỉnh có thể có nhiều khách hàng.",
+                "Dự án có khách hàng thường hoặc chưa có khách nằm ở phân hệ 2 · Dự Án."
               ],
               "example": {
                 "inputs": [
@@ -1093,17 +1088,37 @@
               }
             },
             {
+              "key": "industryRevenue",
+              "title": "Doanh Thu Theo Lĩnh Vực",
+              "chart": "donut",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)"
+              ],
+              "formula": "Doanh thu lĩnh vực = tổng Đã Thu các dự án thuộc lĩnh vực đó",
+              "calc": [
+                "Form dự án Chuyển Đổi Số hiện không có ô Lĩnh vực, nên dự án tạo ở đây vào nhóm Chưa Phân Loại.",
+                "Chỉ dự án đã được gắn lĩnh vực từ trước mới hiện thành lát riêng.",
+                "Giữa vòng là Tổng Doanh Thu. Tỷ lệ % = doanh thu lĩnh vực chia tổng doanh thu."
+              ],
+              "example": {
+                "inputs": [["Tổng Đã Thu của 4 dự án (chưa gắn lĩnh vực)", "10.000.000.000"]],
+                "outputs": [["Chưa Phân Loại", "10 tỷ (100%)", 10]]
+              }
+            },
+            {
               "key": "revenueByProvince",
               "title": "Doanh Thu Theo Tỉnh",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Hợp đồng & Giai đoạn → Thực thu (chưa VAT)"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Tỉnh/Thành phố"
               ],
-              "formula": "Doanh thu tỉnh = tổng Thực thu các dự án của khách hàng thuộc tỉnh đó",
+              "formula": "Doanh thu tỉnh = tổng Đã Thu các dự án của khách hàng thuộc tỉnh đó",
               "calc": [
                 "Gom doanh thu lũy kế của các dự án theo tỉnh của khách hàng chính.",
-                "Tỷ lệ % = doanh thu tỉnh chia tổng doanh thu.",
-                "Tỉnh chưa có doanh thu không vẽ. Hiện tối đa 18 tỉnh, còn lại gộp Khác."
+                "Dự án có một giai đoạn chưa nhập Thực thu thì cả dự án không được cộng (chưa thu thì nhập 0).",
+                "Tỷ lệ % = doanh thu tỉnh chia tổng doanh thu. Tỉnh chưa có doanh thu không vẽ.",
+                "Hiện tối đa 18 tỉnh, còn lại gộp Khác."
               ],
               "example": {
                 "inputs": [
@@ -1112,9 +1127,9 @@
                   ["1 dự án ở Tây Ninh", "2.000.000.000"]
                 ],
                 "outputs": [
-                  ["Đồng Nai", "5 tỷ", 5],
-                  ["Bình Dương", "3 tỷ", 3],
-                  ["Tây Ninh", "2 tỷ", 2]
+                  ["Đồng Nai", "5 tỷ (50%)", 5],
+                  ["Bình Dương", "3 tỷ (30%)", 3],
+                  ["Tây Ninh", "2 tỷ (20%)", 2]
                 ]
               }
             },
@@ -1122,30 +1137,321 @@
               "key": "projectsByProvince",
               "title": "Số Lượng Dự Án Theo Tỉnh",
               "chart": "donut",
-              "input": ["Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn khách hàng (đã có tỉnh)"],
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn khách hàng (đã có tỉnh)"
+              ],
               "formula": "Mỗi lát = số dự án của khách hàng thuộc tỉnh đó",
               "calc": [
-                "Đếm dự án theo tỉnh của khách hàng chính.",
-                "Tỷ lệ % = số dự án của tỉnh chia tổng số dự án."
+                "Đếm mọi dự án trong kỳ, kể cả dự án chưa nhập tiền. Giữa vòng là Tổng Dự Án.",
+                "Tỷ lệ % = số dự án của tỉnh chia tổng số dự án. Hiện tối đa 18 tỉnh, còn lại gộp Khác."
               ],
               "example": {
                 "inputs": [["4 dự án", "2 Đồng Nai, 1 Bình Dương, 1 Tây Ninh"]],
                 "outputs": [
-                  ["Đồng Nai", "2", 2],
-                  ["Bình Dương", "1", 1],
-                  ["Tây Ninh", "1", 1]
+                  ["Đồng Nai", "2 (50%)", 2],
+                  ["Bình Dương", "1 (25%)", 1],
+                  ["Tây Ninh", "1 (25%)", 1]
                 ]
-              },
-              "notes": ["Màn này lọc được theo Tỉnh/Thành và theo Sales phụ trách."]
+              }
+            },
+            {
+              "key": "finance",
+              "title": "Tổng Quan Tài Chính Danh Mục",
+              "chart": "list",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+              ],
+              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
+              "calc": [
+                "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Lợi Nhuận.",
+                "Tổng Giá Trị = cộng Giá trị chưa thuế của các hợp đồng.",
+                "Tổng Đã Thu = cộng Thực thu (chưa VAT) các giai đoạn. Tổng Chi Phí = cộng Cơ Cấu Chi Phí của các dự án.",
+                "% cạnh Lợi Nhuận là biên lợi nhuận, chỉ tính trên các dự án có đủ cả Đã Thu và Chi Phí.",
+                "Dự án thiếu số nào thì bị bỏ qua khi cộng số đó. Thẻ không cảnh báo, nên cần tự rà dự án chưa nhập."
+              ],
+              "example": {
+                "inputs": [
+                  ["Giá trị chưa thuế (2 dự án)", "10.000.000.000"],
+                  ["Thực thu các giai đoạn", "6.000.000.000"],
+                  ["Cơ cấu chi phí", "4.000.000.000"]
+                ],
+                "outputs": [
+                  ["Tổng Giá Trị", "10 tỷ", 10],
+                  ["Tổng Chi Phí", "4 tỷ", 4],
+                  ["Tổng Đã Thu", "6 tỷ", 6],
+                  ["Lợi Nhuận", "2 tỷ (33,3%)", 2]
+                ]
+              }
+            },
+            {
+              "key": "monthly",
+              "title": "Doanh Thu – Chi Phí – Lợi Nhuận (theo tháng)",
+              "chart": "bars",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền"
+              ],
+              "formula": "Doanh thu tháng = Thực thu của các giai đoạn có ngày nhận tiền trong tháng đó",
+              "calc": [
+                "Ngày nghiệm thu / nhận tiền quyết định tiền rơi vào tháng nào. Giai đoạn để trống ngày này không lên tháng nào.",
+                "Tháng chưa tới để trống, không vẽ thành 0.",
+                "Hiện chỉ có cột Doanh thu. Chi phí và Lợi nhuận theo tháng chưa có nguồn nhập nên để trống."
+              ],
+              "example": {
+                "inputs": [
+                  ["Giai đoạn 1: nhận tiền 15/10", "300.000.000"],
+                  ["Giai đoạn 2: nhận tiền 20/11", "180.000.000"]
+                ],
+                "outputs": [
+                  ["T10", "300", 300],
+                  ["T11", "180", 180]
+                ],
+                "result": "Đơn vị trong ví dụ: triệu đồng."
+              }
+            },
+            {
+              "key": "projectList",
+              "title": "Danh Sách Dự Án",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → thanh tiến độ ở đầu trang → Cập nhật tiến độ"
+              ],
+              "formula": "Lợi Nhuận trên thẻ = Đã Thu − Chi Phí của dự án",
+              "calc": [
+                "Nhóm theo Quý (I–IV, theo ngày bắt đầu) → khách hàng → thẻ dự án.",
+                "Thẻ có: logo khách hàng, trạng thái, tên dự án, lĩnh vực, thời gian, thanh tiến độ và 4 số Giá Trị, Chi Phí, Đã Thu, Lợi Nhuận.",
+                "Thanh tiến độ lấy % thực tế của báo cáo tiến độ mới nhất.",
+                "Đang Triển Khai và Hoàn Thành (đã nghiệm thu) theo trạng thái dự án; Chậm Tiến Độ theo báo cáo tiến độ. Tab có 0 dự án bị khoá.",
+                "Mỗi trang 9 dự án, danh sách lấy tối đa 100 dự án giá trị lớn nhất."
+              ],
+              "example": {
+                "inputs": [["Dự án Cổng dịch vụ công", "HĐ 6 tỷ, đã thu 3 tỷ, chi 2 tỷ"]],
+                "outputs": [
+                  ["Giá Trị", "6 tỷ", 6],
+                  ["Chi Phí", "2 tỷ", 2],
+                  ["Đã Thu", "3 tỷ", 3],
+                  ["Lợi Nhuận", "1 tỷ", 1]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "govDetail",
+          "title": "4.2 Chi Tiết Chuyển Đổi Số",
+          "path": "Chuyển Đổi Số → Tổng Quan → bấm một dự án",
+          "steps": [
+            "Bấm thẻ dự án ở màn Tổng Quan, hoặc vào Chuyển Đổi Số → Chi Tiết (mở dự án đầu danh sách).",
+            "Đổi dự án: chọn ở ô Dự án hoặc bấm hai mũi tên Dự án trước / kế tiếp.",
+            "Chọn Tháng để xem số chốt đến cuối tháng đó, chọn Năm để xem cả năm.",
+            "Kéo từ trên xuống: Project 360° → Customer 360° → Finance 360° → Contract 360. Nếu đầu trang có khung cảnh báo vàng, đó là các số còn thiếu.",
+            "Cần mở chứng từ thì bấm Xem File; cần lưu về máy thì bấm Tải File.",
+            "Quay lại danh sách: bấm Danh mục dự án ở trên tiêu đề."
+          ],
+          "blocks": [
+            {
+              "key": "project360",
+              "title": "Project 360° — Thông Tin Dự Án",
+              "chart": "list",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Khách hàng chuyển đổi số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế"
+              ],
+              "formula": "Hiện đúng thông tin đã nhập, không tính toán",
+              "calc": [
+                "9 mục: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Sale Phụ Trách, Đại Diện Khách Hàng, Giá Trị, Thời Gian, Mục Tiêu Dự Án, Trạng Thái.",
+                "Lĩnh Vực hiện — vì form Chuyển Đổi Số không có ô này.",
+                "Thời Gian ưu tiên ngày thực tế, chưa có thì lấy ngày kế hoạch. Mục Tiêu để trống thì lấy Mô tả."
+              ],
+              "example": {
+                "inputs": [["Giá trị chưa thuế", "6.000.000.000"]],
+                "outputs": [
+                  ["Tên Dự Án", "Cổng dịch vụ công", 1],
+                  ["Giá Trị", "6 tỷ", 6]
+                ]
+              }
+            },
+            {
+              "key": "staffing",
+              "title": "Project 360° — Cơ Cấu Nhân Sự Dự Án",
+              "chart": "donut",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự (Số lượng của 6 vai trò)"
+              ],
+              "formula": "Mỗi lát = số người của một vai trò",
+              "calc": [
+                "6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO.",
+                "Chỉ vẽ khi nhập đủ cả 6 ô (không có người thì nhập 0)."
+              ],
+              "example": {
+                "inputs": [
+                  ["DEV / BA / QA", "5 / 2 / 2"],
+                  ["Triển khai / Hỗ trợ / PMO", "1 / 1 / 1"]
+                ],
+                "outputs": [
+                  ["DEV", "5", 5],
+                  ["BA", "2", 2],
+                  ["QA", "2", 2],
+                  ["Triển khai", "1", 1],
+                  ["Hỗ trợ", "1", 1],
+                  ["PMO", "1", 1]
+                ]
+              }
+            },
+            {
+              "key": "progressSteps",
+              "title": "Project 360° — Tiến Trình",
+              "chart": "list",
+              "input": ["Chưa có ô nhập"],
+              "formula": "KickOff → Final Requirement → Develop → UAT → GoLive",
+              "calc": [
+                "5 mốc, mỗi mốc có ngày Dự Kiến và Thực Tế.",
+                "Hệ thống chưa lưu ngày của 5 mốc nên mọi mốc đang hiện — và viền xám nét đứt."
+              ]
+            },
+            {
+              "key": "customer360",
+              "title": "Customer 360°",
+              "chart": "donut",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer (Tỉnh/Thành phố, người liên hệ, điện thoại, email)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn (của từng dự án cùng khách)"
+              ],
+              "formula": "Tổng của khách = cộng số của mọi dự án cùng khách",
+              "calc": [
+                "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
+                "Thông Tin Khách Hàng hiện Tỉnh/Thành thay cho Lĩnh vực.",
+                "Tổng Chi Phí và Tổng Lợi Nhuận theo khách chưa có số nên hiện —.",
+                "Một dự án của khách thiếu số thì ô tổng hiện —."
+              ],
+              "example": {
+                "inputs": [["Sở có 2 dự án", "HĐ 6 tỷ và 4 tỷ"]],
+                "outputs": [
+                  ["Cổng dịch vụ công", "6 tỷ (60%)", 6],
+                  ["Kho dữ liệu", "4 tỷ (40%)", 4]
+                ]
+              }
+            },
+            {
+              "key": "finance360",
+              "title": "Finance 360° — Tổng Quan & Hiệu Quả",
+              "chart": "bars",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+              ],
+              "formula": "Lợi Nhuận = Đã Thu − Chi Phí",
+              "calc": [
+                "Tổng Quan: 4 số Giá Trị, Đã Thu, Chi Phí, Lợi Nhuận.",
+                "Hiệu Quả: cột theo tháng, gồm Chi Phí (cam) + Lợi Nhuận Ước Tính = Giá trị − Chi phí (xanh đậm); cột Đã Thu (xanh nhạt) đứng cạnh.",
+                "Lợi Nhuận Ước Tính trên biểu đồ khác với Lợi Nhuận ở Tổng Quan: một bên tính trên giá trị hợp đồng, một bên trên tiền đã thu.",
+                "Chi phí vượt giá trị dự án (lỗ) thì cả cột màu cam và cao hơn vạch Giá Trị Dự Án."
+              ],
+              "example": {
+                "inputs": [["Giá trị / Đã thu / Chi phí", "10 tỷ / 6 tỷ / 4 tỷ"]],
+                "outputs": [
+                  ["Lợi Nhuận (Tổng Quan)", "2 tỷ", 2],
+                  ["Lợi Nhuận Ước Tính (biểu đồ)", "6 tỷ", 6]
+                ]
+              }
+            },
+            {
+              "key": "costStructure",
+              "title": "Finance 360° — Cơ Cấu Chi Phí",
+              "chart": "donut",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng, Chi phí mỗi thành viên",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu"
+              ],
+              "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
+              "calc": [
+                "Ô Nhân sự không gõ tay: tự tính = Số lượng × Chi phí mỗi thành viên của các vai trò.",
+                "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
+                "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó."
+              ],
+              "example": {
+                "inputs": [
+                  ["Nhân sự / Hạ tầng / Vận hành / Khác", "1,2 tỷ / 0,4 tỷ / 0,3 tỷ / 0,1 tỷ"]
+                ],
+                "outputs": [
+                  ["Nhân sự", "1,2 tỷ", 1.2],
+                  ["Hạ tầng & Cloud", "0,4 tỷ", 0.4],
+                  ["Vận hành", "0,3 tỷ", 0.3],
+                  ["Chi phí khác", "0,1 tỷ", 0.1]
+                ]
+              }
+            },
+            {
+              "key": "contractDocs",
+              "title": "Contract 360 — Hồ Sơ",
+              "chart": "list",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hồ sơ & Tài liệu → thêm tài liệu: chọn Loại tài liệu và file PDF hoặc Word, tối đa 20 MB"
+              ],
+              "formula": "Chia 2 nhóm: SOW · Tài Liệu Hợp Đồng",
+              "calc": [
+                "Loại SOW vào nhóm SOW; mọi loại khác (Hợp đồng, Phụ lục, Biên bản, Hóa đơn…) vào Tài Liệu Hợp Đồng.",
+                "Mỗi hồ sơ hiện tên, ngày cập nhật, nút Xem File và Tải File. Không phụ thuộc bộ lọc kỳ."
+              ],
+              "example": {
+                "inputs": [["Loại / Tên", "Hợp đồng / HĐ số 01-2026"]],
+                "outputs": [
+                  ["SOW", "Phạm vi công việc", 1],
+                  ["Tài Liệu Hợp Đồng", "HĐ số 01-2026", 1]
+                ]
+              }
+            },
+            {
+              "key": "phases",
+              "title": "Contract 360 — Giai Đoạn Dự Án",
+              "chart": "list",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn (chưa VAT), Trạng thái nghiệm thu, Ngày nghiệm thu / nhận tiền"
+              ],
+              "formula": "Đợt 1 → Đợt 2 → … theo thứ tự giai đoạn",
+              "calc": [
+                "Mỗi đợt hiện tên giai đoạn, số tiền và ngày.",
+                "Đã nghiệm thu thì xanh nét liền; còn lại xám nét đứt."
+              ],
+              "example": {
+                "inputs": [["Giai đoạn 1 / Giai đoạn 2", "500.000.000 / 300.000.000"]],
+                "outputs": [
+                  ["Đợt 1", "0,5 tỷ", 0.5],
+                  ["Đợt 2", "0,3 tỷ", 0.3]
+                ]
+              }
             }
           ]
         }
       ],
       "unused": [
         [
-          "Giống tab 2. Dự Án",
-          "Quản Lý Dự Án → Chuyển Đổi Số",
-          "Form dự án dùng chung nên các ô không hiển thị cũng giống nhau."
+          "Công nghệ, Giá trị mang lại, Ngày nghiệm thu dự kiến",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Thông tin chung & Tài chính",
+          "Trang Chi Tiết không hiện."
+        ],
+        [
+          "Hợp đồng: Mô tả, Ghi chú, Điều khoản thanh toán, Ngày ký / hiệu lực / hết hạn",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn",
+          "Chỉ Giá trị chưa thuế được dùng để tính."
+        ],
+        [
+          "Phụ lục, SoW, Nghiệm thu: các ô mô tả dạng chữ",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hồ sơ & Tài liệu",
+          "Màn BOD chỉ hiện tên tài liệu và file."
+        ],
+        [
+          "Tiến độ: % kế hoạch, Tóm tắt, Vướng mắc",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Cập nhật tiến độ",
+          "Màn BOD chỉ hiện % thực tế và trạng thái tiến độ."
+        ],
+        [
+          "Giám đốc dự án, Trạng thái thanh toán giai đoạn",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Thông tin chung & Tài chính, Hợp đồng & Giai đoạn",
+          "Trang Chi Tiết không hiện."
         ]
       ]
     },

@@ -7,6 +7,7 @@
     "sampleNote": "Illustration drawn from example numbers, not real data.",
     "illustrationAria": "Illustration of the {title} block",
     "viewAt": "The board views it at:",
+    "steps": "Step By Step",
     "unusedTitle": "Entered But Not Displayed",
     "unusedIntro": "The fields below can still be entered and saved, but no board screen reads them yet. They can be removed if not needed.",
     "unusedField": "Field",
@@ -888,30 +889,14 @@
           "blocks": [
             {
               "key": "mrrArr",
-              "title": "MebiOS Finance Overview (MRR, ARR, Revenue)",
+              "title": "Financial Overview (Total Value · Total Collected · Total Cost · Profit)",
               "chart": "list",
-              "input": [
-                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Add subscription → MRR / month",
-                "System Settings → CRM Management → Customer → open a customer → MebiOS products tab → Attach MebiOS plan"
-              ],
-              "formula": "MRR = total MRR of running subscriptions · ARR = MRR × 12",
+              "input": ["No input/API source is connected for these four summary metrics yet."],
+              "formula": "No confirmed aggregate figures yet.",
               "calc": [
-                "MRR: sum of MRR / month of subscriptions running at period end.",
-                "ARR = MRR × 12.",
-                "Revenue: Month filter takes that month; Year filter adds the months.",
-                "If MRR is left empty and a priced plan is chosen, the plan price is converted to monthly: quarterly ÷ 3, yearly ÷ 12."
-              ],
-              "example": {
-                "inputs": [
-                  ["10 CRM subscriptions", "5.000.000 / month each"],
-                  ["4 DAT subscriptions", "10.000.000 / month each"]
-                ],
-                "outputs": [
-                  ["MRR", "90 m", 90],
-                  ["ARR", "1.08 bn", 1080]
-                ],
-                "result": "MRR = 10 × 5 + 4 × 10 = 90 m. ARR = 90 × 12."
-              }
+                "Displays — for missing data, not zero or sample figures.",
+                "The adjacent revenue chart still reads the MebiOS Portfolio API; revenue and MRR do not substitute for Total Value or Total Collected."
+              ]
             },
             {
               "key": "monthlyRevenue",
@@ -1051,12 +1036,22 @@
     {
       "key": "m4",
       "label": "4. Gov Digital Transformation",
-      "intro": "Module 4 uses the same calculations as module 2 · Projects. The difference: it takes projects whose main customer is a digital-transformation customer, and replaces Industry with Province. For Status, Finance Overview, monthly Revenue, Project List and the 360 detail page, see tab 2. Projects.",
+      "intro": "The Gov Digital Transformation screens are view only. Data is entered in System Settings → Project Management → Digital Transformation. They hold only projects whose main customer is a digital transformation customer, viewed by Province.",
       "screens": [
         {
           "key": "govOverview",
           "title": "4.1 Digital Transformation Overview",
           "path": "Gov Digital Transformation → Overview",
+          "intro": "The screen has 3 parts: Overview (3 donut charts) → Project Financial Performance → Project List. Money is cumulative from the start of each project to the end of the filtered period (or today), over the projects active in that period. Filtering year 2026 does not mean revenue of 2026 alone; only the monthly chart splits it by month.",
+          "steps": [
+            "Open Gov Digital Transformation → Overview. Check the period name at the top (e.g. year 2026) to know which period the figures are for.",
+            "Change the period: click the period name → choose Month or Year → pick it. The two arrows beside it step back or forward one period.",
+            "To see one province or one salesperson: use the Province or Sales box at the top; the whole page follows. Choose All to clear.",
+            "Overview part: hover or tap a donut slice and the centre shows that slice's value.",
+            "Project Financial Performance part: the Portfolio Financial Overview card gives the totals; the chart beside it (below on phones) shows each month, tap a month to read its figures.",
+            "Project List: tap All, In Progress, Completed or Delayed; tap a quarter heading or a customer name to collapse or open it.",
+            "Tap a project card to open its detail page."
+          ],
           "blocks": [
             {
               "key": "classify",
@@ -1064,13 +1059,13 @@
               "chart": "list",
               "input": [
                 "System Settings → CRM Management → Customer → Add customer → turn on Digital transformation → choose Province",
-                "System Settings → Project Management → Digital Transformation → Create project → choose that customer"
+                "System Settings → Project Management → Digital Transformation → Create project → choose the Digital transformation customer"
               ],
               "formula": "Main customer has Digital transformation on → project belongs to module 4",
               "calc": [
                 "The system looks at the project's main customer, not the project name or type.",
-                "Turning on Digital transformation requires a Province. One province can have many customers.",
-                "Projects with a regular customer (or none) stay in module 2 · Projects."
+                "A digital transformation customer must have a Province. One province can have many customers.",
+                "Projects with a regular customer or none stay in module 2 · Projects."
               ],
               "example": {
                 "inputs": [
@@ -1085,17 +1080,37 @@
               }
             },
             {
+              "key": "industryRevenue",
+              "title": "Revenue By Industry",
+              "chart": "donut",
+              "input": [
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)"
+              ],
+              "formula": "Industry revenue = total collected of the projects in that industry",
+              "calc": [
+                "The Digital Transformation project form has no Industry field, so projects created there fall into Unassigned.",
+                "Only projects that already carry an industry show as their own slice.",
+                "The centre is Total Revenue. % = industry revenue divided by total revenue."
+              ],
+              "example": {
+                "inputs": [["Collected across 4 projects (no industry)", "10.000.000.000"]],
+                "outputs": [["Unassigned", "10 bn (100%)", 10]]
+              }
+            },
+            {
               "key": "revenueByProvince",
               "title": "Revenue By Province",
               "chart": "donut",
               "input": [
-                "Project Management → Digital Transformation → open a project → Contract & Phases tab → Collected (excl. VAT)"
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)",
+                "System Settings → CRM Management → Customer → Province"
               ],
-              "formula": "Province revenue = total Collected of projects whose customer is in that province",
+              "formula": "Province revenue = total collected of projects whose customer is in that province",
               "calc": [
-                "Groups cumulative project revenue by the main customer's province.",
-                "% = province revenue divided by total revenue.",
-                "Provinces with no revenue are not drawn. Up to 18 provinces, the rest merged into Other."
+                "Cumulative project revenue is grouped by the main customer's province.",
+                "A project with any phase lacking Received is not added at all (enter 0 if nothing was collected).",
+                "% = province revenue divided by total revenue. Provinces with no revenue are not drawn.",
+                "Up to 18 provinces are shown, the rest merge into Other."
               ],
               "example": {
                 "inputs": [
@@ -1104,9 +1119,9 @@
                   ["1 project in Tay Ninh", "2.000.000.000"]
                 ],
                 "outputs": [
-                  ["Dong Nai", "5 bn", 5],
-                  ["Binh Duong", "3 bn", 3],
-                  ["Tay Ninh", "2 bn", 2]
+                  ["Dong Nai", "5 bn (50%)", 5],
+                  ["Binh Duong", "3 bn (30%)", 3],
+                  ["Tay Ninh", "2 bn (20%)", 2]
                 ]
               }
             },
@@ -1115,31 +1130,322 @@
               "title": "Projects By Province",
               "chart": "donut",
               "input": [
-                "Project Management → Digital Transformation → Create project → choose a customer (with a province)"
+                "System Settings → Project Management → Digital Transformation → Create project → choose a customer (with province)"
               ],
-              "formula": "Each slice = projects whose customer is in that province",
+              "formula": "Each slice = number of projects whose customer is in that province",
               "calc": [
-                "Counts projects by the main customer's province.",
-                "% = projects of the province divided by all projects."
+                "Every project in the period is counted, even with no money entered. The centre is Total Projects.",
+                "% = province projects divided by all projects. Up to 18 provinces, the rest merge into Other."
               ],
               "example": {
                 "inputs": [["4 projects", "2 Dong Nai, 1 Binh Duong, 1 Tay Ninh"]],
                 "outputs": [
-                  ["Dong Nai", "2", 2],
-                  ["Binh Duong", "1", 1],
-                  ["Tay Ninh", "1", 1]
+                  ["Dong Nai", "2 (50%)", 2],
+                  ["Binh Duong", "1 (25%)", 1],
+                  ["Tay Ninh", "1 (25%)", 1]
                 ]
-              },
-              "notes": ["This screen can be filtered by Province and by Sales owner."]
+              }
+            },
+            {
+              "key": "finance",
+              "title": "Portfolio Financial Overview",
+              "chart": "list",
+              "input": [
+                "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)",
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure"
+              ],
+              "formula": "Profit = Total Collected − Total Cost",
+              "calc": [
+                "4 rows in order: Total Value, Total Cost, Total Collected, Profit.",
+                "Total Value = sum of the contracts' Value before tax.",
+                "Total Collected = sum of phases' Received (excl. VAT). Total Cost = sum of the projects' Cost Structure.",
+                "The % beside Profit is the margin, over projects that have both Collected and Cost.",
+                "A project missing a figure is skipped for that total. The card gives no warning, so check for unfilled projects."
+              ],
+              "example": {
+                "inputs": [
+                  ["Value before tax (2 projects)", "10.000.000.000"],
+                  ["Received across phases", "6.000.000.000"],
+                  ["Cost structure", "4.000.000.000"]
+                ],
+                "outputs": [
+                  ["Total Value", "10 bn", 10],
+                  ["Total Cost", "4 bn", 4],
+                  ["Total Collected", "6 bn", 6],
+                  ["Profit", "2 bn (33.3%)", 2]
+                ]
+              }
+            },
+            {
+              "key": "monthly",
+              "title": "Revenue – Cost – Profit (monthly)",
+              "chart": "bars",
+              "input": [
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date"
+              ],
+              "formula": "Monthly revenue = Received of phases whose receipt date falls in that month",
+              "calc": [
+                "Acceptance / receipt date decides the month. A phase with no date appears in no month.",
+                "Future months stay empty, not drawn as 0.",
+                "Only the Revenue bar has data. Monthly Cost and Profit have no input source yet and stay empty."
+              ],
+              "example": {
+                "inputs": [
+                  ["Phase 1: received 15/10", "300.000.000"],
+                  ["Phase 2: received 20/11", "180.000.000"]
+                ],
+                "outputs": [
+                  ["T10", "300", 300],
+                  ["T11", "180", 180]
+                ],
+                "result": "Example unit: million VND."
+              }
+            },
+            {
+              "key": "projectList",
+              "title": "Project List",
+              "chart": "list",
+              "input": [
+                "System Settings → Project Management → Digital Transformation → Create project",
+                "Project Management → Digital Transformation → open project → progress bar at the top → Update progress"
+              ],
+              "formula": "Profit on a card = the project's Collected − Cost",
+              "calc": [
+                "Grouped by Quarter (I–IV, by start date) → customer → project cards.",
+                "A card shows: customer logo, status, project name, industry, timeline, progress bar and Value, Cost, Collected, Profit.",
+                "The progress bar uses the actual % of the latest progress report.",
+                "In Progress and Completed (accepted) follow the project status; Delayed follows the progress report. A tab with 0 projects is disabled.",
+                "9 projects per page; the list holds at most the 100 highest-value projects."
+              ],
+              "example": {
+                "inputs": [
+                  ["Public service portal project", "Contract 6 bn, collected 3 bn, cost 2 bn"]
+                ],
+                "outputs": [
+                  ["Value", "6 bn", 6],
+                  ["Cost", "2 bn", 2],
+                  ["Collected", "3 bn", 3],
+                  ["Profit", "1 bn", 1]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "govDetail",
+          "title": "4.2 Digital Transformation Detail",
+          "path": "Gov Digital Transformation → Overview → tap a project",
+          "steps": [
+            "Tap a project card on the Overview, or open Gov Digital Transformation → Details (opens the first project).",
+            "Switch project: use the Project box or the Previous / Next arrows.",
+            "Choose Month for figures as of the end of that month, or Year for the whole year.",
+            "Scroll down: Project 360° → Customer 360° → Finance 360° → Contract 360. A yellow box at the top lists the figures still missing.",
+            "Use View File to open a document, Download File to save it.",
+            "Back to the list: tap Project Portfolio above the title."
+          ],
+          "blocks": [
+            {
+              "key": "project360",
+              "title": "Project 360° — Project Information",
+              "chart": "list",
+              "input": [
+                "Project Management → Digital Transformation → open project → General Info & Finance (Project name, Digital transformation customer, Customer representative, Sales, Objective, Timeline, Status)",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax"
+              ],
+              "formula": "Shows what was entered, no calculation",
+              "calc": [
+                "9 items: Project Name, Industry, Customer Name, Sales Owner, Customer Representative, Value, Timeline, Project Goal, Status.",
+                "Industry shows — because the Digital Transformation form has no such field.",
+                "Timeline prefers actual dates, else planned ones. An empty Goal falls back to Description."
+              ],
+              "example": {
+                "inputs": [["Value before tax", "6.000.000.000"]],
+                "outputs": [
+                  ["Project Name", "Public service portal", 1],
+                  ["Value", "6 bn", 6]
+                ]
+              }
+            },
+            {
+              "key": "staffing",
+              "title": "Project 360° — Project Team Structure",
+              "chart": "donut",
+              "input": [
+                "Project Management → Digital Transformation → open project → General Info & Finance → Staffing (Headcount of the 6 roles)"
+              ],
+              "formula": "Each slice = headcount of one role",
+              "calc": [
+                "6 roles: DEV, BA, QA, Implementation, Support & ops, PMO.",
+                "Drawn only when all 6 boxes are filled (enter 0 for none)."
+              ],
+              "example": {
+                "inputs": [
+                  ["DEV / BA / QA", "5 / 2 / 2"],
+                  ["Implementation / Support / PMO", "1 / 1 / 1"]
+                ],
+                "outputs": [
+                  ["DEV", "5", 5],
+                  ["BA", "2", 2],
+                  ["QA", "2", 2],
+                  ["Implementation", "1", 1],
+                  ["Support", "1", 1],
+                  ["PMO", "1", 1]
+                ]
+              }
+            },
+            {
+              "key": "progressSteps",
+              "title": "Project 360° — Progress",
+              "chart": "list",
+              "input": ["No input field yet"],
+              "formula": "KickOff → Final Requirement → Develop → UAT → GoLive",
+              "calc": [
+                "5 milestones, each with a Planned and an Actual date.",
+                "The system does not store these dates yet, so every milestone shows — with a grey dashed border."
+              ]
+            },
+            {
+              "key": "customer360",
+              "title": "Customer 360°",
+              "chart": "donut",
+              "input": [
+                "System Settings → CRM Management → Customer (Province, contact, phone, email)",
+                "Project Management → Digital Transformation → open project → Contract & Phases (of every project of the same customer)"
+              ],
+              "formula": "Customer total = sum over all projects of the same customer",
+              "calc": [
+                "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
+                "Customer Information shows Province instead of Sector.",
+                "Total Cost and Total Profit per customer have no data yet and show —.",
+                "If one of the customer's projects lacks a figure, the total shows —."
+              ],
+              "example": {
+                "inputs": [["The department has 2 projects", "Contracts 6 bn and 4 bn"]],
+                "outputs": [
+                  ["Service portal", "6 bn (60%)", 6],
+                  ["Data warehouse", "4 bn (40%)", 4]
+                ]
+              }
+            },
+            {
+              "key": "finance360",
+              "title": "Finance 360° — Overview & Efficiency",
+              "chart": "bars",
+              "input": [
+                "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT), Acceptance / receipt date",
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure"
+              ],
+              "formula": "Profit = Collected − Cost",
+              "calc": [
+                "Overview: Value, Collected, Cost, Profit.",
+                "Efficiency: monthly columns of Cost (orange) + Estimated Profit = Value − Cost (dark green), with Collected (light green) beside.",
+                "The chart's Estimated Profit differs from the Overview Profit: one is based on contract value, the other on money collected.",
+                "If cost exceeds the project value (loss), the whole column is orange and rises above the Project Value line."
+              ],
+              "example": {
+                "inputs": [["Value / Collected / Cost", "10 bn / 6 bn / 4 bn"]],
+                "outputs": [
+                  ["Profit (Overview)", "2 bn", 2],
+                  ["Estimated Profit (chart)", "6 bn", 6]
+                ]
+              }
+            },
+            {
+              "key": "costStructure",
+              "title": "Finance 360° — Cost Structure",
+              "chart": "donut",
+              "input": [
+                "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount, Cost per member",
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (Infrastructure & cloud, Operations, Other) → Save"
+              ],
+              "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
+              "calc": [
+                "Personnel is not typed: it is Headcount × Cost per member summed over the roles.",
+                "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
+                "When viewing a past period, only a cost entry saved by the end of that period counts."
+              ],
+              "example": {
+                "inputs": [
+                  ["Personnel / Infra / Operations / Other", "1.2 bn / 0.4 bn / 0.3 bn / 0.1 bn"]
+                ],
+                "outputs": [
+                  ["Personnel", "1.2 bn", 1.2],
+                  ["Infrastructure & cloud", "0.4 bn", 0.4],
+                  ["Operations", "0.3 bn", 0.3],
+                  ["Other", "0.1 bn", 0.1]
+                ]
+              }
+            },
+            {
+              "key": "contractDocs",
+              "title": "Contract 360 — Documents",
+              "chart": "list",
+              "input": [
+                "Project Management → Digital Transformation → open project → Files & Documents → add a document: choose the type and a PDF or Word file, up to 20 MB"
+              ],
+              "formula": "Two groups: SOW · Contract Documents",
+              "calc": [
+                "SOW goes to the SOW group; every other type (contract, addendum, records, invoice…) goes to Contract Documents.",
+                "Each document shows name, updated date, View File and Download File. The period filter does not affect it."
+              ],
+              "example": {
+                "inputs": [["Type / Name", "Contract / Contract No. 01-2026"]],
+                "outputs": [
+                  ["SOW", "Scope of work", 1],
+                  ["Contract Documents", "Contract No. 01-2026", 1]
+                ]
+              }
+            },
+            {
+              "key": "phases",
+              "title": "Contract 360 — Project Phases",
+              "chart": "list",
+              "input": [
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Phase contract value (excl. VAT), Acceptance status, Acceptance / receipt date"
+              ],
+              "formula": "Round 1 → Round 2 → … in phase order",
+              "calc": [
+                "Each round shows the phase name, amount and date.",
+                "Accepted rounds are solid green; the rest are grey dashed."
+              ],
+              "example": {
+                "inputs": [["Phase 1 / Phase 2", "500.000.000 / 300.000.000"]],
+                "outputs": [
+                  ["Round 1", "0.5 bn", 0.5],
+                  ["Round 2", "0.3 bn", 0.3]
+                ]
+              }
             }
           ]
         }
       ],
       "unused": [
         [
-          "Same as tab 2. Projects",
-          "Project Management → Digital Transformation",
-          "The project form is shared, so the undisplayed fields are the same."
+          "Technology, Business value, Expected acceptance date",
+          "System Settings → Project Management → Digital Transformation → General Info & Finance",
+          "Not shown on the detail page."
+        ],
+        [
+          "Contract: Description, Notes, Payment terms, Signed / effective / expiry dates",
+          "System Settings → Project Management → Digital Transformation → Contract & Phases",
+          "Only Value before tax is used in calculations."
+        ],
+        [
+          "Appendix, SoW, Acceptance: free-text fields",
+          "System Settings → Project Management → Digital Transformation → Files & Documents",
+          "Board screens show the document name and file only."
+        ],
+        [
+          "Progress: Planned %, Summary, Blockers",
+          "System Settings → Project Management → Digital Transformation → Update progress",
+          "Board screens show the actual % and schedule status only."
+        ],
+        [
+          "Project manager, Phase payment status",
+          "System Settings → Project Management → Digital Transformation → General Info & Finance, Contract & Phases",
+          "Not shown on the detail page."
         ]
       ]
     },

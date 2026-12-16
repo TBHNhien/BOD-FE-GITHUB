@@ -1,13 +1,15 @@
-import { ArrowDownRight, ArrowUpRight, BarChart3, Layers, Users, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Layers, Users, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { StatusBadge, TruncatedText } from "@/shared/components";
+import { StatusBadge } from "@/shared/components";
 import type { StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatNumber, formatSignedPercent, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 import type { SaasProductStatus } from "../saas.mock";
 import type { SaasPortfolioProductDto } from "../types/saas.type";
 import { SaasProductIcon } from "./SaasProductIcon";
+
+const BILLION = 1_000_000_000;
 
 export const mapSaasProductStatus = (raw: string): SaasProductStatus => {
   const upper = raw.toUpperCase();
@@ -109,7 +111,7 @@ interface SaasProductCardProps {
 }
 
 /**
- * Card SP theo mock Designer: header → mô tả → khối sparkline MoM → list metric dọc (nhãn | giá trị).
+ * Card SP theo mock Designer: header → khối sparkline MoM → list metric dọc (nhãn | giá trị).
  */
 export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const t = useTranslations("saas.card");
@@ -119,7 +121,6 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const customers = product.customers ?? 0;
   const revenue = product.revenue ?? 0;
   const mrr = product.mrr ?? 0;
-  const arr = product.arr ?? 0;
 
   const sparklineValues = (product.monthlyRevenue ?? []).filter(
     (v): v is number => v !== null && Number.isFinite(v),
@@ -137,20 +138,14 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
     {
       key: "revenue",
       label: t("revenue"),
-      value: formatVndCurrency(revenue),
+      value: formatBillionVnd(revenue / BILLION),
       icon: Layers,
     },
     {
       key: "mrr",
       label: breakLabelNote(t("mrr")),
-      value: formatVndCurrency(mrr),
+      value: formatBillionVnd(mrr / BILLION),
       icon: Wallet,
-    },
-    {
-      key: "arr",
-      label: breakLabelNote(t("arr")),
-      value: formatVndCurrency(arr),
-      icon: BarChart3,
     },
   ] as const;
 
@@ -167,18 +162,9 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
             productName={product.name}
             className="size-5"
           />
-          <div className="min-w-0 space-y-0.5">
-            <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-              {product.name}
-            </h3>
-            {Boolean(product.description) && (
-              <TruncatedText
-                text={product.description ?? ""}
-                lines={2}
-                className="text-muted-foreground text-xs leading-relaxed"
-              />
-            )}
-          </div>
+          <h3 className="text-foreground min-w-0 text-base leading-snug font-bold tracking-tight">
+            {product.name}
+          </h3>
         </div>
         <StatusBadge tone={STATUS_TONE[statusKey]} className="shrink-0 whitespace-nowrap">
           {tStatus(statusKey)}
@@ -210,7 +196,9 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
               ))}
             {formatSignedPercent(momGrowth, "—")}
           </p>
-          <p className="text-muted-foreground text-xs leading-snug">{t("vsLastMonth")}</p>
+          <p className="text-muted-foreground text-right text-xs leading-snug whitespace-pre-line">
+            {t("vsLastMonth")}
+          </p>
         </div>
       </div>
 

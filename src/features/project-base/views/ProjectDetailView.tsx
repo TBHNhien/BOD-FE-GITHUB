@@ -128,9 +128,12 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         { label: overview?.project.name ?? t("pick") },
       ]}
       actions={
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          data-actions-row
+          className="flex w-full max-w-full min-w-0 flex-wrap items-center gap-2 lg:w-auto"
+        >
           {switcherOptions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex max-w-full min-w-0 items-center gap-1.5">
               <FilterPillSelect
                 icon={Layers}
                 label={t("pick")}
@@ -138,7 +141,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 options={switcherOptions}
                 onChange={(next) => router.push(basePaths.DETAIL(next))}
               />
-              <div className="inline-flex items-center gap-1.5">
+              <div className="inline-flex shrink-0 items-center gap-1.5">
                 <AppButton
                   variant="outline"
                   size="icon"

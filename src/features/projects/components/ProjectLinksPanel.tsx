@@ -14,7 +14,7 @@ import {
 interface ProjectLinksPanelProps {
   project: ProjectDetail;
   canUpdate: boolean;
-  onBindProductSubmit?: (submit: (() => void) | null) => void;
+  onBindProductSubmit?: (submit: (() => Promise<boolean>) | null) => void;
 }
 
 export const ProjectLinksPanel = ({

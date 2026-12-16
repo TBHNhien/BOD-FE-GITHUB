@@ -90,7 +90,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     () =>
       portfolioProducts.map((item) => ({
         value: String(item.id),
-        label: `${item.code} – ${item.name}`,
+        label: item.name,
       })),
     [portfolioProducts],
   );
@@ -112,16 +112,19 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
   return (
     <Page
-      title={t("detail.pageTitle")}
+      title={overview?.product.name ?? switcherOptions[activeIndex]?.label ?? t("detail.pageTitle")}
       titleIcon={Layers}
       breadcrumb={[
         { label: t("detail.backToPortfolio"), href: PATHS.SAAS.ROOT },
         { label: overview?.product.name ?? id },
       ]}
       actions={
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          data-actions-row
+          className="flex w-full max-w-full min-w-0 flex-wrap items-center gap-2 lg:w-auto"
+        >
           {switcherOptions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex max-w-full min-w-0 items-center gap-1.5">
               <FilterPillSelect
                 icon={Layers}
                 label={t("detail.productPicker")}
@@ -133,7 +136,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                   }
                 }}
               />
-              <div className="inline-flex items-center gap-1.5">
+              <div className="inline-flex shrink-0 items-center gap-1.5">
                 <AppButton
                   variant="outline"
                   size="icon"

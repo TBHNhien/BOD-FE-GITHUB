@@ -46,7 +46,7 @@ interface ProjectSaasSubscriptionsEditorProps {
   expectedProjectRevision: number;
   assigned: readonly ProjectSaasSubscription[];
   onClose: () => void;
-  onBindSubmit?: (submit: (() => void) | null) => void;
+  onBindSubmit?: (submit: (() => Promise<boolean>) | null) => void;
 }
 
 /**
@@ -108,13 +108,14 @@ export const ProjectSaasSubscriptionsEditor = ({
         ]);
         onClose();
       }
+      return ok;
     } finally {
       setPending(false);
     }
   };
 
   useEffect(() => {
-    onBindSubmit?.(() => void save());
+    onBindSubmit?.(save);
     return () => onBindSubmit?.(null);
   });
 

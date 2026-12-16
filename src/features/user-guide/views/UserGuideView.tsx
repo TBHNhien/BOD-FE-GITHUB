@@ -12,6 +12,7 @@ import {
   MonitorCheck,
   TriangleAlert,
   type LucideIcon,
+  ListOrdered,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, useQueryState } from "nuqs";
@@ -210,6 +211,15 @@ export const UserGuideView = () => {
                           <p className="text-foreground text-sm leading-relaxed">{screen.intro}</p>
                         )}
                       </div>
+                      {screen.steps && screen.steps.length > 0 && (
+                        <SectionCard titleIcon={ListOrdered} title={t("labels.steps")}>
+                          <ol className="text-foreground list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
+                            {screen.steps.map((step) => (
+                              <li key={step}>{step}</li>
+                            ))}
+                          </ol>
+                        </SectionCard>
+                      )}
                       {screen.blocks.map((block) => (
                         <GuideBlockCard key={block.key} block={block} />
                       ))}

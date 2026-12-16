@@ -368,7 +368,10 @@
       "overview": "Dossier Overview",
       "addenda": "Addenda",
       "sows": "Scope (SOW)",
-      "acceptances": "Acceptance"
+      "acceptances": "Acceptance",
+      "infoShort": "General",
+      "deliveryShort": "Contract",
+      "documentsShort": "Documents"
     },
     "financeSummary": {
       "revenue": "Revenue",
@@ -1957,7 +1960,7 @@
     }
   },
   "saas": {
-    "title": "MebiOS Portfolio – Product Catalog",
+    "title": "MebiOS",
     "subtitle": "Revenue, customers, and commercial status across the MebiOS portfolio.",
     "periodLabel": "Period",
     "periodYear": "Year {year}",
@@ -1976,12 +1979,16 @@
     },
     "sections": {
       "overview": "Overview",
-      "pnl": "Financial Performance (P&L)",
+      "pnl": "Financial Performance",
       "growthAndCustomers": "Mix & MebiOS Growth",
-      "productList": "MebiOS Product List"
+      "productList": "Product List"
     },
     "pnl": {
-      "summaryTitle": "MebiOS Financial Overview",
+      "summaryTitle": "Financial Overview",
+      "contractValue": "Total Value",
+      "collectedAmount": "Total Collected",
+      "totalCost": "Total Cost",
+      "noFinancialSource": "Data sources for these four summary metrics are not connected yet; the adjacent chart displays revenue from the API.",
       "chartTitle": "Revenue – Cost – Profit",
       "revenue": "Revenue",
       "mrr": "MRR (Monthly)",
@@ -2015,13 +2022,13 @@
       "revenueSubtitle": "Bars: MebiOS revenue (VND billion)",
       "revenueSeries": "MebiOS Revenue",
       "growthSeries": "Growth (%)",
-      "productMixTitle": "MebiOS Revenue Breakdown",
+      "productMixTitle": "Revenue Breakdown",
       "revenueLabel": "Revenue",
       "customerMixTitle": "Customer Breakdown",
       "customerLabel": "Customers"
     },
     "customerStatus": {
-      "title": "MebiOS Customer Status",
+      "title": "Customer Status",
       "centerLabel": "Active",
       "chartCaption": "Customer count by status",
       "totalUsing": "Total customers in use: {count}",
@@ -2038,12 +2045,12 @@
       }
     },
     "card": {
-      "customers": "Customers in use",
-      "revenue": "Cumulative revenue",
-      "mrr": "MRR (Month)",
+      "customers": "Active customers",
+      "revenue": "Total value",
+      "mrr": "Monthly recurring (MRR)",
       "arr": "ARR (Year)",
-      "vsLastMonth": "vs last month",
-      "shareAria": "Revenue share of {name}",
+      "vsLastMonth": "Revenue\nvs last month",
+      "shareAria": "Monthly revenue trend of {name}",
       "billion": "{value}B",
       "million": "{value}M"
     },
@@ -2073,7 +2080,7 @@
       "sections": {
         "product360": "Product 360°",
         "customer360": "Customer 360°",
-        "pnl": "P&L",
+        "pnl": "Financial Performance",
         "cashflow": "Cash Flow"
       },
       "heroLabel": "Product overview",
@@ -2090,7 +2097,7 @@
         "overview": "Overview",
         "product": "Product",
         "customer": "Customers",
-        "pnl": "P&L",
+        "pnl": "Financial Performance",
         "contracts": "Contracts",
         "usage": "Usage & Quality",
         "roadmap": "Version & Roadmap",
@@ -2128,7 +2135,7 @@
         "products": "Products",
         "since": "Customer since"
       },
-      "pnlTitle": "P&L – Product Performance",
+      "pnlTitle": "Financial Performance",
       "pnl": {
         "revenue": "Revenue",
         "totalCost": "Total cost",
@@ -2201,7 +2208,7 @@
       "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
       "sections": {
         "overview": "Overview",
-        "pnl": "Financial Performance",
+        "pnl": "Project Financial Performance",
         "list": "Project List"
       },
       "filters": {
@@ -2307,7 +2314,7 @@
       "sections": {
         "project360": "Project 360°",
         "customer360": "Customer 360°",
-        "pnl": "P&L",
+        "pnl": "Project Financial Performance",
         "cashflow": "Cash Flow",
         "finance360": "Finance 360°",
         "contract360": "Contract 360"
@@ -2382,7 +2389,7 @@
         "phaseTag": "Phase ·"
       },
       "pnl": {
-        "title": "Project Financial Performance (P&L)",
+        "title": "Project Financial Performance",
         "contract": "Contract value",
         "revenue": "Recognized revenue",
         "cost": "Total cost",
@@ -2408,7 +2415,7 @@
           "operation": "Operations",
           "other": "Other"
         },
-        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → Finance & P&L tab → Cost structure."
+        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → General Info & Finance tab → Cost structure."
       },
       "acceptance": {
         "title": "Acceptance & Payment",

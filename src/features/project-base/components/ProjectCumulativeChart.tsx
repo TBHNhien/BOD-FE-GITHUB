@@ -64,7 +64,7 @@ export const ProjectCumulativeChart = ({
   const valueY = projectValue !== null && projectValue > 0 ? toY(projectValue) : null;
 
   return (
-    <div>
+    <div className="@container">
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
@@ -183,22 +183,23 @@ export const ProjectCumulativeChart = ({
         <line x1={PAD.left} x2={WIDTH - PAD.right} y1={baseY} y2={baseY} stroke="var(--border)" />
       </svg>
 
-      <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-between gap-x-3 overflow-x-auto text-[11px] whitespace-nowrap">
-        <span className="inline-flex shrink-0 items-center gap-1.5">
+      {/* Thẻ đủ rộng: một hàng. Thẻ hẹp (một hàng sẽ phải cuộn ngang): 2×2. */}
+      <div className="text-muted-foreground mx-auto mt-2 grid w-fit max-w-full grid-cols-2 gap-x-6 gap-y-1.5 text-[11px] @min-[23rem]:flex @min-[23rem]:w-full @min-[23rem]:justify-between @min-[23rem]:gap-x-3 @min-[23rem]:whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5">
           <span
             className="size-2.5 rounded-xs"
             style={{ backgroundColor: CUMULATIVE_COLORS.cost }}
           />
           {legend.cost}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5">
+        <span className="inline-flex items-center gap-1.5">
           <span
             className="size-2.5 rounded-xs"
             style={{ backgroundColor: CUMULATIVE_COLORS.profit }}
           />
           {legend.profit}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5">
+        <span className="inline-flex items-center gap-1.5">
           <span
             className="size-2.5 rounded-xs border"
             style={{
@@ -208,7 +209,7 @@ export const ProjectCumulativeChart = ({
           />
           {legend.collected}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5">
+        <span className="inline-flex items-center gap-1.5">
           <span aria-hidden className="border-foreground/55 w-3.5 border-t-2 border-dashed" />
           {legend.value}
         </span>

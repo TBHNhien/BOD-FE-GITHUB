@@ -57,7 +57,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
   const [isSaving, setIsSaving] = useState(false);
-  const productLinksSubmitRef = useRef<(() => void) | null>(null);
+  const productLinksSubmitRef = useRef<(() => Promise<boolean>) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -99,7 +99,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const { submitForm, submitFormAsync } = useFormAction({
     form,
     action: async (values) => {
-      const current = query.data!;
+      // Đọc từ cache: vừa lưu liên kết xong thì revision đã tăng, `query.data` của lần render này còn cũ.
+      const current = queryClient.getQueryData(projectQueries.detail(id).queryKey) ?? query.data!;
       let revision = current.projectRevision ?? 0;
       let snapshot = current;
       if (values.status !== current.status) {
@@ -129,25 +130,30 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
       form.reset({ ...form.getValues(), statusChangeReason: "" });
-      await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: projectKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["project-base"] }),
+      ]);
     },
   });
 
   /** Nút Lưu đầu trang lưu hồ sơ dự án; hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn. */
   const handleSave = async () => {
-    if (productLinksSubmitRef.current) {
-      productLinksSubmitRef.current();
-      return;
-    }
+    const saveLinks = productLinksSubmitRef.current;
     setIsSaving(true);
     try {
+      if (saveLinks) {
+        // Đang mở bộ chọn gói SaaS: lưu gói trước, rồi lưu hồ sơ nếu có ô đã sửa.
+        const linked = await saveLinks();
+        if (!linked || Object.keys(form.formState.dirtyFields).length === 0) return;
+      }
       await submitFormAsync();
     } finally {
       setIsSaving(false);
     }
   };
 
-  const bindProductLinksSubmit = useCallback((submit: (() => void) | null) => {
+  const bindProductLinksSubmit = useCallback((submit: (() => Promise<boolean>) | null) => {
     productLinksSubmitRef.current = submit;
   }, []);
 
@@ -208,10 +214,20 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             value={activeTab}
             onValueChange={(val) => void setActiveTab(val as (typeof DETAIL_TABS)[number])}
           >
-            <TabsList>
-              <TabsTrigger value="info">{tTabs("info")}</TabsTrigger>
-              <TabsTrigger value="delivery">{tTabs("delivery")}</TabsTrigger>
-              <TabsTrigger value="documents">{tTabs("documents")}</TabsTrigger>
+            {/* Điện thoại: ba cột bằng nhau với tên ngắn, không xuống dòng. */}
+            <TabsList className="max-sm:grid max-sm:w-full max-sm:grid-cols-3">
+              <TabsTrigger value="info">
+                <span className="sm:hidden">{tTabs("infoShort")}</span>
+                <span className="max-sm:hidden">{tTabs("info")}</span>
+              </TabsTrigger>
+              <TabsTrigger value="delivery">
+                <span className="sm:hidden">{tTabs("deliveryShort")}</span>
+                <span className="max-sm:hidden">{tTabs("delivery")}</span>
+              </TabsTrigger>
+              <TabsTrigger value="documents">
+                <span className="sm:hidden">{tTabs("documentsShort")}</span>
+                <span className="max-sm:hidden">{tTabs("documents")}</span>
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="info" className="mt-4 space-y-4">

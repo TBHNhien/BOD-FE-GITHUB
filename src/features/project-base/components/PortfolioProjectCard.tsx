@@ -83,7 +83,7 @@ export const PortfolioProjectCard = ({
 }) => {
   const tProjects = useTranslations("projects");
   const t = useTranslations("projectBase");
-  const { isDx, basePaths } = useProjectScope();
+  const { basePaths } = useProjectScope();
   const StatusIcon = LIFECYCLE_ICON[project.status];
   const ScheduleIcon = SCHEDULE_ICON[project.scheduleStatus];
   const delayed = project.scheduleStatus === "DELAYED";
@@ -110,7 +110,7 @@ export const PortfolioProjectCard = ({
   return (
     <Link
       href={basePaths.DETAIL(project.id)}
-      className="border-border/90 bg-card hover:border-primary/45 focus-visible:ring-ring/50 @container flex h-full flex-col rounded-xl border p-4 shadow-2xs transition-[transform,border-color,box-shadow] duration-250 ease-[var(--ease-macos)] outline-none hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(23,37,30,0.10),0_2px_6px_-2px_rgba(12,130,83,0.08)] focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]"
+      className="border-border/90 bg-card hover:border-primary/45 focus-visible:ring-ring/50 @container flex h-full flex-col rounded-xl border p-3 shadow-2xs transition-[transform,border-color,box-shadow] duration-250 ease-[var(--ease-macos)] outline-none hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(23,37,30,0.10),0_2px_6px_-2px_rgba(12,130,83,0.08)] focus-visible:ring-2 active:translate-y-0 active:scale-[0.985] sm:p-4"
     >
       <div className="flex flex-1 flex-col @min-[48rem]:grid @min-[48rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[48rem]:items-center @min-[48rem]:gap-6">
         <div className="flex min-w-0 flex-col">
@@ -125,27 +125,22 @@ export const PortfolioProjectCard = ({
                 className="shrink-0"
               />
             </div>
-            <div className="border-border flex min-w-0 items-center justify-center border-b pb-2.5 pl-3">
+            <div className="border-border flex min-w-0 items-center justify-center border-b pb-2.5 pl-3 whitespace-nowrap @max-[18rem]:pl-1">
               <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
-                <StatusIcon aria-hidden className="size-3" />
+                <StatusIcon aria-hidden className="size-3 @max-[18rem]:hidden" />
                 {tProjects(`status.${project.status}`)}
               </StatusBadge>
             </div>
 
             <div className="border-border min-w-0 border-r pt-2.5 pr-3">
-              <TruncatedText
-                text={project.name}
-                lines={1}
-                className="text-foreground text-sm font-bold"
-              />
+              {/* Tên dự án là tiêu đề thẻ: không cắt "…", xuống dòng đủ chữ (luật Never truncate titles). */}
+              <p className="text-foreground text-sm leading-snug font-bold wrap-break-word">
+                {project.name}
+              </p>
             </div>
-            <div className="text-muted-foreground flex min-w-0 items-center justify-center gap-1 pt-2.5 pl-3 text-xs">
-              {!isDx && (
-                <>
-                  <Layers aria-hidden className="size-3.5 shrink-0" />
-                  <TruncatedText text={industryLabel} lines={1} />
-                </>
-              )}
+            <div className="text-muted-foreground flex min-w-0 items-start justify-center gap-1 pt-2.5 pl-3 text-xs">
+              <Layers aria-hidden className="mt-px size-3.5 shrink-0" />
+              <span className="min-w-0 leading-snug wrap-break-word">{industryLabel}</span>
             </div>
           </div>
 

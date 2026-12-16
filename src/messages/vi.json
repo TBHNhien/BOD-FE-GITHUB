@@ -130,7 +130,7 @@
     "overviewRisk": "Rủi ro & quyết định",
     "saas": "MebiOS",
     "projectBase": "Dự Án",
-    "govDigitalTransform": "Chuyển Đổi Số Nhà Nước",
+    "govDigitalTransform": "Chuyển Đổi Số",
     "documents": "BOD Sales",
     "documentsAi": "Tương Tác AI",
     "subOverview": "Tổng Quan",
@@ -368,7 +368,10 @@
       "overview": "Tổng quan hồ sơ",
       "addenda": "Phụ lục",
       "sows": "Phạm vi (SOW)",
-      "acceptances": "Nghiệm thu"
+      "acceptances": "Nghiệm thu",
+      "infoShort": "Thông tin",
+      "deliveryShort": "Hợp đồng",
+      "documentsShort": "Hồ sơ"
     },
     "financeSummary": {
       "revenue": "Doanh thu",
@@ -1106,7 +1109,7 @@
     },
     "dx": {
       "title": "Chuyển đổi số",
-      "subtitle": "Dự án Chuyển Đổi Số Nhà Nước: cùng form, hợp đồng, giai đoạn và tài chính như Quản lý dự án. Khách hàng chính phải là khách hàng chuyển đổi số.",
+      "subtitle": "Dự án Chuyển Đổi Số: cùng form, hợp đồng, giai đoạn và tài chính như Quản lý dự án. Khách hàng chính phải là khách hàng chuyển đổi số.",
       "customerRequired": "Chọn khách hàng chuyển đổi số cho dự án."
     }
   },
@@ -1957,7 +1960,7 @@
     }
   },
   "saas": {
-    "title": "MebiOS Portfolio – Danh Mục Sản Phẩm",
+    "title": "MebiOS",
     "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục MebiOS.",
     "periodLabel": "Kỳ báo cáo",
     "periodYear": "Năm {year}",
@@ -1976,12 +1979,16 @@
     },
     "sections": {
       "overview": "Tổng Quan",
-      "pnl": "Hiệu Quả Tài Chính (P&L)",
+      "pnl": "Hiệu Quả Tài Chính",
       "growthAndCustomers": "Cơ Cấu & Tăng Trưởng MebiOS",
-      "productList": "Danh Sách Sản Phẩm MebiOS"
+      "productList": "Danh Sách Sản Phẩm"
     },
     "pnl": {
-      "summaryTitle": "Tổng Quan Tài Chính MebiOS",
+      "summaryTitle": "Tổng Quan Tài Chính",
+      "contractValue": "Tổng Giá Trị",
+      "collectedAmount": "Tổng Đã Thu",
+      "totalCost": "Tổng Chi Phí",
+      "noFinancialSource": "Chưa có nguồn dữ liệu cho 4 chỉ số tổng hợp; biểu đồ bên cạnh hiển thị doanh thu từ API.",
       "chartTitle": "Doanh Thu – Chi Phí – Lợi Nhuận",
       "revenue": "Doanh Thu",
       "mrr": "MRR (Hàng Tháng)",
@@ -2015,13 +2022,13 @@
       "revenueSubtitle": "Cột: Doanh thu MebiOS (tỷ đồng)",
       "revenueSeries": "Doanh Thu MebiOS",
       "growthSeries": "Tăng Trưởng (%)",
-      "productMixTitle": "Cơ Cấu Doanh Thu MebiOS",
+      "productMixTitle": "Cơ Cấu Doanh Thu",
       "revenueLabel": "Doanh Thu",
       "customerMixTitle": "Cơ Cấu Khách Hàng",
       "customerLabel": "Khách Hàng"
     },
     "customerStatus": {
-      "title": "Tình Trạng Khách Hàng MebiOS",
+      "title": "Tình Trạng Khách Hàng",
       "centerLabel": "Đang Dùng",
       "chartCaption": "Số lượng khách hàng theo trạng thái",
       "totalUsing": "Tổng khách hàng đang sử dụng: {count}",
@@ -2038,12 +2045,12 @@
       }
     },
     "card": {
-      "customers": "Khách hàng sử dụng",
-      "revenue": "Doanh thu lũy kế",
-      "mrr": "MRR (Tháng)",
+      "customers": "Khách đang dùng",
+      "revenue": "Tổng giá trị",
+      "mrr": "Thuê bao/tháng (MRR)",
       "arr": "ARR (Năm)",
-      "vsLastMonth": "So với tháng trước",
-      "shareAria": "Tỷ trọng doanh thu của {name}",
+      "vsLastMonth": "Doanh thu\nso với tháng trước",
+      "shareAria": "Xu hướng doanh thu theo tháng của {name}",
       "billion": "{value} tỷ",
       "million": "{value} triệu"
     },
@@ -2073,7 +2080,7 @@
       "sections": {
         "product360": "Product 360°",
         "customer360": "Customer 360°",
-        "pnl": "P&L",
+        "pnl": "Hiệu Quả Tài Chính",
         "cashflow": "Dòng Tiền"
       },
       "heroLabel": "Thông tin tổng quan sản phẩm",
@@ -2090,7 +2097,7 @@
         "overview": "Tổng quan",
         "product": "Sản phẩm",
         "customer": "Khách hàng",
-        "pnl": "P&L",
+        "pnl": "Hiệu Quả Tài Chính",
         "contracts": "Hợp đồng",
         "usage": "Sử dụng & Chất lượng",
         "roadmap": "Phiên bản & Roadmap",
@@ -2128,7 +2135,7 @@
         "products": "Sản phẩm",
         "since": "Thời gian hợp tác"
       },
-      "pnlTitle": "P&L – Hiệu Quả Sản Phẩm",
+      "pnlTitle": "Hiệu Quả Tài Chính",
       "pnl": {
         "revenue": "Doanh thu",
         "totalCost": "Tổng chi phí",
@@ -2280,7 +2287,7 @@
         "others": "Khác ({count})",
         "none": "Chưa Có KH"
       },
-      "dxTitle": "Chuyển Đổi Số Nhà Nước",
+      "dxTitle": "Chuyển Đổi Số",
       "provinceRevenueCard": {
         "title": "Doanh Thu Theo Tỉnh",
         "aria": "Doanh Thu Theo Tỉnh",
@@ -2307,7 +2314,7 @@
       "sections": {
         "project360": "Project 360°",
         "customer360": "Customer 360°",
-        "pnl": "P&L",
+        "pnl": "Hiệu Quả Tài Chính",
         "cashflow": "Dòng Tiền",
         "finance360": "Finance 360°",
         "contract360": "Contract 360"
@@ -2382,7 +2389,7 @@
         "phaseTag": "Giai đoạn ·"
       },
       "pnl": {
-        "title": "Hiệu Quả Tài Chính Dự Án (P&L)",
+        "title": "Hiệu Quả Tài Chính",
         "contract": "Giá trị hợp đồng",
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
@@ -2408,7 +2415,7 @@
           "operation": "Vận hành",
           "other": "Khác"
         },
-        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & P&L → Cơ Cấu Chi Phí."
+        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí."
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",

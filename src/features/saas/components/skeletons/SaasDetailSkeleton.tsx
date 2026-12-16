@@ -28,7 +28,7 @@ export const SaasDetailSkeleton = () => (
         <SectionCardSkeleton className="xl:col-span-5" bodyClassName="space-y-4">
           <Skeleton className="h-16 rounded-xl" />
           <div className="divide-border divide-y">
-            {Array.from({ length: 3 }).map((_, idx) => (
+            {Array.from({ length: 2 }).map((_, idx) => (
               <div
                 key={idx}
                 className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3"

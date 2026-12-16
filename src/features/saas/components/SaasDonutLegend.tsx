@@ -9,8 +9,20 @@ export interface SaasDonutLegendItem extends DonutSegment {
 }
 
 /** Chú giải donut SaaS — dùng `DonutLegend` chung (Donut Legend Rule). */
-export const SaasDonutLegend = ({ segments }: { segments: readonly SaasDonutLegendItem[] }) => (
+interface SaasDonutLegendProps {
+  segments: readonly SaasDonutLegendItem[];
+  hoveredLabel?: string | null;
+  onHoverChange?: (label: string | null) => void;
+}
+
+export const SaasDonutLegend = ({
+  segments,
+  hoveredLabel,
+  onHoverChange,
+}: SaasDonutLegendProps) => (
   <DonutLegend
+    hoveredLabel={hoveredLabel}
+    onHoverChange={onHoverChange}
     items={segments.map((segment) => ({
       key: segment.label,
       label: segment.label,

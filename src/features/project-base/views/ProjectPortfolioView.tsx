@@ -100,9 +100,13 @@ const filterParsers = {
   province: parseAsString.withDefault(""),
 };
 
+/** Bật `true` để mục Chuyển đổi số gom danh sách theo Tỉnh/Thành thay vì Khách hàng (đang tắt theo BOD). */
+const DX_GROUP_BY_PROVINCE: boolean = false;
+
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
   const { isDx, isDigitalTransformation } = useProjectScope();
+  const groupByProvince = isDx && DX_GROUP_BY_PROVINCE;
   const [listPage, setListPage] = useState(1);
   const [collapsedQuarters, setCollapsedQuarters] = useState<Record<string, boolean>>({});
   const [collapsedSubGroups, setCollapsedSubGroups] = useState<Record<string, boolean>>({});
@@ -292,7 +296,7 @@ export const ProjectPortfolioView = () => {
       : []),
   ];
 
-  // Gom nhóm cấp 1 theo 4 Quý (dựa theo ngày bắt đầu), cấp 2 sort theo Khách Hàng (hoặc Tỉnh ở CĐS) + Trạng Thái,
+  // Gom nhóm cấp 1 theo 4 Quý (dựa theo ngày bắt đầu), cấp 2 sort theo Khách Hàng (hoặc Tỉnh khi bật `DX_GROUP_BY_PROVINCE`) + Trạng Thái,
   // rồi phân trang theo lưới 3:9 (3 cột × 9 dự án/trang).
   const provinceByCustomer = new Map(
     (lookups.data?.customers ?? []).map((customer) => [customer.id, customer.provinceName ?? null]),
@@ -303,7 +307,7 @@ export const ProjectPortfolioView = () => {
     const qb = quarterOfStartDate(b.startDate) ?? 99;
     if (qa !== qb) return qa - qb;
 
-    if (isDx) {
+    if (groupByProvince) {
       const pa =
         (a.customerPartnerId !== null ? provinceByCustomer.get(a.customerPartnerId) : null) ?? "";
       const pb =
@@ -359,7 +363,7 @@ export const ProjectPortfolioView = () => {
         >();
 
         for (const project of items) {
-          if (isDx) {
+          if (groupByProvince) {
             const rawProvince =
               project.customerPartnerId !== null
                 ? (provinceByCustomer.get(project.customerPartnerId) ?? null)
@@ -381,12 +385,9 @@ export const ProjectPortfolioView = () => {
             }
           } else {
             const rawCustomer = project.customerName?.trim() || null;
-            const subId =
-              project.customerPartnerId !== null
-                ? `partner-${project.customerPartnerId}`
-                : rawCustomer
-                  ? `name-${rawCustomer.toLowerCase()}`
-                  : "__no_customer__";
+            let subId = "__no_customer__";
+            if (project.customerPartnerId !== null) subId = `partner-${project.customerPartnerId}`;
+            else if (rawCustomer) subId = `name-${rawCustomer.toLowerCase()}`;
             const subKey = `${quarterKey}::${subId}`;
             const existing = subMap.get(subKey);
             if (existing) {
@@ -481,7 +482,8 @@ export const ProjectPortfolioView = () => {
 
   const dxIndustryRevenueRows = rawDxIndustryRevenueList.map((item) => ({
     key: item.industryId !== null ? String(item.industryId) : item.code,
-    label: item.name,
+    // BE trả nhóm chưa gắn lĩnh vực với tên tiếng Anh "Uncategorized".
+    label: item.industryId === null ? t("portfolio.list.noIndustry") : item.name,
     value: item.revenue ?? 0,
     ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
     text:
@@ -768,7 +770,7 @@ export const ProjectPortfolioView = () => {
               title={t("portfolio.list.title")}
               titleIcon={FolderKanban}
               headerRight={
-                <div className="max-w-full overflow-x-auto">
+                <div className="max-w-full min-w-0 overflow-x-auto">
                   <Tabs
                     value={params.featuredTab}
                     onValueChange={(value) => setFeaturedTab(value as FeaturedTabUi)}
@@ -848,12 +850,12 @@ export const ProjectPortfolioView = () => {
                           >
                             {group.subGroups.map((subGroup) => {
                               const isSubCollapsed = Boolean(collapsedSubGroups[subGroup.key]);
-                              const subLogoUrl = !isDx
-                                ? getCustomerLogoUrl(
+                              const subLogoUrl = groupByProvince
+                                ? null
+                                : getCustomerLogoUrl(
                                     subGroup.customerPartnerId,
                                     subGroup.customerLogoFileId,
-                                  )
-                                : null;
+                                  );
                               const subCountLabel = t("portfolio.list.projectCount", {
                                 count: subGroup.items.length,
                               });
@@ -863,7 +865,7 @@ export const ProjectPortfolioView = () => {
                                   key={subGroup.key}
                                   className={cn(
                                     "border-border/75 rounded-2xl border transition-[background-color,padding] duration-300 ease-[var(--ease-macos)]",
-                                    isSubCollapsed ? "bg-muted/35 p-2" : "bg-muted/45 p-3.5",
+                                    isSubCollapsed ? "bg-muted/35 p-2" : "bg-muted/45 p-2 sm:p-3.5",
                                   )}
                                 >
                                   <button
@@ -916,7 +918,7 @@ export const ProjectPortfolioView = () => {
                                         <PortfolioProjectCard
                                           key={project.id}
                                           project={project}
-                                          hideCustomerMeta={!isDx}
+                                          hideCustomerMeta={!groupByProvince}
                                         />
                                       ))}
                                     </div>

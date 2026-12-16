@@ -103,6 +103,8 @@ export const ProjectContractTab = ({
         queryClient.invalidateQueries({ queryKey: projectKeys.finances(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.financeLatest(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.overview(projectId) }),
+        queryClient.invalidateQueries({ queryKey: ["project-base"] }),
       ]);
     },
   });

@@ -70,7 +70,7 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
       </div>
 
       {Boolean(actions) && (
-        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>a]:w-full sm:[&>a]:w-auto [&>button]:w-full sm:[&>button]:w-auto">
+        <div className="flex w-full max-w-full min-w-0 flex-col gap-2.5 max-lg:has-data-actions-row:w-full sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>a]:w-full sm:[&>a]:w-auto [&>button]:w-full sm:[&>button]:w-auto">
           {actions}
         </div>
       )}

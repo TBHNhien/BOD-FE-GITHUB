@@ -175,7 +175,7 @@ export const AppTopbar = () => {
                   {initials}
                 </span>
               )}
-              <span className="max-w-44 min-w-0 leading-tight">
+              <span className="hidden max-w-44 min-w-0 leading-tight xl:block">
                 {user ? (
                   <>
                     <TruncatedText

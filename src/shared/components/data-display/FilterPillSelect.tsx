@@ -34,17 +34,20 @@ export const FilterPillSelect = ({
   <Select value={value} onValueChange={(next) => onChange?.(next)}>
     <SelectTrigger
       className={cn(
-        "bg-card w-fit gap-2 rounded-full px-3.5 text-xs shadow-2xs",
+        // Luôn một hàng: tên dài cắt "…" trong bề ngang màn hình (BOD), mở danh sách để đọc đủ.
+        "bg-card w-fit max-w-[calc(100vw-2rem)] min-w-0 gap-2 rounded-full px-3.5 text-xs shadow-2xs",
         compact ? "h-9" : "h-10",
       )}
     >
       {Icon && <Icon className="text-primary size-4 shrink-0" />}
-      {Boolean(label) && <span className="text-muted-foreground font-medium">{label}:</span>}
-      <span className="text-foreground font-semibold">
+      {Boolean(label) && (
+        <span className="text-muted-foreground shrink-0 font-medium">{label}:</span>
+      )}
+      <span className="text-foreground min-w-0 truncate font-semibold">
         <SelectValue />
       </span>
     </SelectTrigger>
-    <SelectContent position="popper">
+    <SelectContent position="popper" className="max-w-[calc(100vw-2rem)]">
       {options.map((option) => (
         <SelectItem key={option.value} value={option.value} className="text-xs">
           {option.label}

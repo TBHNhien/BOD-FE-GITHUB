@@ -5,11 +5,10 @@ import {
   CHART_PALETTE,
   PNL_SEMANTIC_COLORS,
 } from "@/shared/config/chart-palette";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
-  BarChart3,
   Building2,
   ChartColumnIncreasing,
   Cloud,
@@ -18,7 +17,6 @@ import {
   Percent,
   PieChart,
   Users,
-  Wallet,
 } from "lucide-react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
@@ -31,11 +29,13 @@ import {
 } from "@/features/dashboard";
 import { LegendDonutCard, type LegendRow } from "@/features/project-base";
 import {
-  AppSearchInput,
   ComboChart,
   EmptyState,
   ErrorState,
+  FilterDrawer,
   FilterPillSelect,
+  FilterSelect,
+  FilterToolbar,
   OverviewGroup,
   Page,
   SectionCard,
@@ -45,7 +45,8 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDonutShare } from "@/shared/utils/donut.utils";
+import { formatBillionVnd, formatNumber } from "@/shared/utils/format.utils";
 import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
 import { SaasPortfolioSkeleton } from "../components/skeletons/SaasPortfolioSkeleton";
@@ -91,7 +92,8 @@ const buildDonutRows = (
       label: item.label,
       value: item.value,
       color: CHART_PALETTE[index % CHART_PALETTE.length],
-      text: `${formatVal(item.value)} (${formatDecimal(item.sharePercent)}%)`,
+      text: formatVal(item.value),
+      share: formatDonutShare(item.sharePercent),
     })),
     ...(hasRest
       ? [
@@ -99,9 +101,8 @@ const buildDonutRows = (
             label: otherLabel,
             value: rest.reduce((s, e) => s + e.value, 0),
             color: CHART_OTHER_COLOR,
-            text: `${formatVal(rest.reduce((s, e) => s + e.value, 0))} (${formatDecimal(
-              rest.reduce((s, e) => s + e.sharePercent, 0),
-            )}%)`,
+            text: formatVal(rest.reduce((s, e) => s + e.value, 0)),
+            share: formatDonutShare(rest.reduce((s, e) => s + e.sharePercent, 0)),
           },
         ]
       : []),
@@ -150,6 +151,11 @@ export const SaasPortfolioView = () => {
     "q",
     parseAsString.withDefault("").withOptions({ history: "replace", clearOnDefault: true }),
   );
+
+  const [isFilterOpen, setFilterOpen] = useState(false);
+  const [draftGroup, setDraftGroup] = useState(group);
+  const [draftTier, setDraftTier] = useState<CustomerTier>(tier);
+  const activeFilterCount = Number(group !== "all") + Number(tier !== "all");
 
   const activeMonth = clampMonth(periodParams.month ?? getBusinessTodayParts().month);
 
@@ -214,7 +220,7 @@ export const SaasPortfolioView = () => {
           sharePercent: p.revenueSharePercent ?? 0,
         })),
         t("other"),
-        (v) => formatVndCurrency(v),
+        (v) => formatBillionVnd(v / BILLION),
       ),
     [allProducts, t],
   );
@@ -259,28 +265,23 @@ export const SaasPortfolioView = () => {
 
   const pnlRows = [
     {
+      icon: Layers,
+      label: t("pnl.contractValue"),
+      value: "—",
+    },
+    {
       icon: ChartColumnIncreasing,
-      label: t("pnl.revenue"),
-      value: formatVndCurrency(summary?.totalRevenue ?? 0),
-    },
-    {
-      icon: Wallet,
-      label: t("pnl.mrr"),
-      value: formatVndCurrency(summary?.mrr ?? 0),
-    },
-    {
-      icon: BarChart3,
-      label: t("pnl.arr"),
-      value: formatVndCurrency(summary?.arr ?? 0),
+      label: t("pnl.collectedAmount"),
+      value: "—",
     },
     {
       icon: Coins,
-      label: t("pnl.cost"),
+      label: t("pnl.totalCost"),
       value: "—",
     },
     {
       icon: Percent,
-      label: t("pnl.grossProfit"),
+      label: t("pnl.profit"),
       value: "—",
     },
   ];
@@ -322,6 +323,7 @@ export const SaasPortfolioView = () => {
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <LegendDonutCard
+                legendLayout="below-split"
                 title={t("chart.productMixTitle")}
                 titleIcon={PieChart}
                 ariaLabel={t("chart.productMixTitle")}
@@ -329,7 +331,7 @@ export const SaasPortfolioView = () => {
                 center={
                   <>
                     <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                      {formatVndCurrency(summary?.totalRevenue ?? 0)}
+                      {formatBillionVnd((summary?.totalRevenue ?? 0) / BILLION)}
                     </span>
                     <span className="text-muted-foreground text-xs">{t("chart.revenueLabel")}</span>
                   </>
@@ -337,6 +339,7 @@ export const SaasPortfolioView = () => {
               />
 
               <LegendDonutCard
+                legendLayout="below-split"
                 title={t("chart.customerMixTitle")}
                 titleIcon={Users}
                 ariaLabel={t("chart.customerMixTitle")}
@@ -383,7 +386,7 @@ export const SaasPortfolioView = () => {
                       </div>
                     </div>
                   ))}
-                  <p className="text-muted-foreground pt-1 text-xs">{t("pnl.noCostSource")}</p>
+                  <p className="text-muted-foreground pt-1 text-xs">{t("pnl.noFinancialSource")}</p>
                 </div>
               </SectionCard>
 
@@ -447,50 +450,82 @@ export const SaasPortfolioView = () => {
           {/* Tầng 3: Danh Sách Sản Phẩm SaaS */}
           <OverviewGroup title={t("sections.productList")} icon={Layers} tier="primary">
             <div className="space-y-4">
-              <div className="border-border bg-card flex flex-wrap items-start justify-between gap-x-4 gap-y-2.5 rounded-2xl border p-3">
-                {/* Cột trái: tab + search cùng chiều ngang (w-fit theo TabsList). */}
-                <div className="flex w-fit max-w-full flex-col gap-2.5">
-                  <div className="max-w-full overflow-x-auto">
-                    <Tabs value={status} onValueChange={handleStatusChange}>
-                      <TabsList className="w-max">
-                        {STATUS_FILTERS.map((value) => (
-                          <TabsTrigger key={value} value={value} className="px-3 whitespace-nowrap">
-                            {t(`status.${value}`)}
-                          </TabsTrigger>
-                        ))}
-                      </TabsList>
-                    </Tabs>
-                  </div>
-                  <AppSearchInput
-                    value={q}
-                    placeholder={t("searchPlaceholder")}
-                    onDebouncedValueChange={(value) => void setQ(value || null)}
-                    className="w-full min-w-0 sm:w-full"
-                  />
-                </div>
-
-                <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-                  <FilterPillSelect
-                    compact
-                    icon={Building2}
-                    label={t("groupFilter")}
-                    value={group}
-                    onChange={(value) => void setGroup(value === "all" ? null : value)}
-                    options={groupOptions}
-                  />
-                  <FilterPillSelect
-                    compact
-                    icon={Users}
-                    label={t("tierFilter")}
-                    value={tier}
-                    onChange={handleTierChange}
-                    options={CUSTOMER_TIERS.map((value) => ({
-                      value,
-                      label: t(`tier.${value}`),
-                    }))}
-                  />
-                </div>
+              <div className="max-w-full overflow-x-auto">
+                <Tabs value={status} onValueChange={handleStatusChange}>
+                  <TabsList className="w-max">
+                    {STATUS_FILTERS.map((value) => (
+                      <TabsTrigger key={value} value={value} className="px-3 whitespace-nowrap">
+                        {t(`status.${value}`)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
               </div>
+              <FilterToolbar
+                embedded
+                searchValue={q}
+                searchPlaceholder={t("searchPlaceholder")}
+                onSearchChange={(value) => void setQ(value || null)}
+                activeFilterCount={activeFilterCount}
+                onOpenFilter={() => {
+                  setDraftGroup(group);
+                  setDraftTier(tier);
+                  setFilterOpen(true);
+                }}
+                inlineFilters={
+                  <>
+                    <FilterPillSelect
+                      compact
+                      icon={Building2}
+                      label={t("groupFilter")}
+                      value={group}
+                      onChange={(value) => void setGroup(value === "all" ? null : value)}
+                      options={groupOptions}
+                    />
+                    <FilterPillSelect
+                      compact
+                      icon={Users}
+                      label={t("tierFilter")}
+                      value={tier}
+                      onChange={handleTierChange}
+                      options={CUSTOMER_TIERS.map((value) => ({
+                        value,
+                        label: t(`tier.${value}`),
+                      }))}
+                    />
+                  </>
+                }
+              />
+              <FilterDrawer
+                open={isFilterOpen}
+                onOpenChange={setFilterOpen}
+                hasActiveDraft={draftGroup !== "all" || draftTier !== "all"}
+                onClear={() => {
+                  setDraftGroup("all");
+                  setDraftTier("all");
+                }}
+                onApply={() => {
+                  void setGroup(draftGroup === "all" ? null : draftGroup);
+                  void setTier(draftTier);
+                }}
+              >
+                <FilterSelect
+                  label={t("groupFilter")}
+                  value={draftGroup}
+                  onChange={setDraftGroup}
+                  options={groupOptions}
+                  showAllOption={false}
+                />
+                <FilterSelect
+                  label={t("tierFilter")}
+                  value={draftTier}
+                  onChange={(value) => {
+                    if (isCustomerTier(value)) setDraftTier(value);
+                  }}
+                  options={CUSTOMER_TIERS.map((value) => ({ value, label: t(`tier.${value}`) }))}
+                  showAllOption={false}
+                />
+              </FilterDrawer>
 
               {filteredProducts.length === 0 ? (
                 <EmptyState title={t("empty.title")} description={t("empty.description")} />

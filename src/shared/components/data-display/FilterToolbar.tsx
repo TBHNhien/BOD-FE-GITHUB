@@ -3,11 +3,14 @@
 import type { ReactNode } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { cn } from "@/shared/utils/cn";
 import { useIsBelowDesktop } from "@/shared/hooks/use-is-below-desktop";
 import { AppButton } from "./AppButton";
 import { AppSearchInput } from "./AppSearchInput";
 
 export interface FilterToolbarProps {
+  /** Nằm trong section đã có khung: bỏ viền/padding phụ và giới hạn search. */
+  embedded?: boolean;
   start?: ReactNode;
   searchValue?: string;
   onSearchChange?: (nextValue: string) => void;
@@ -21,6 +24,7 @@ export interface FilterToolbarProps {
 }
 
 export const FilterToolbar = ({
+  embedded = false,
   start,
   searchValue = "",
   onSearchChange,
@@ -39,7 +43,12 @@ export const FilterToolbar = ({
   const hasSecondaryControls = showFilterButton || Boolean(actions);
 
   return (
-    <div className="border-border bg-card flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    <div
+      className={cn(
+        "flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3",
+        !embedded && "border-border bg-card rounded-2xl border p-3",
+      )}
+    >
       <div className="flex flex-col gap-2.5 sm:flex-1 sm:flex-row sm:flex-wrap sm:items-center">
         {Boolean(start) && <div className="flex items-center gap-2">{start}</div>}
 
@@ -48,6 +57,7 @@ export const FilterToolbar = ({
             value={searchValue}
             onDebouncedValueChange={onSearchChange ?? (() => undefined)}
             placeholder={searchPlaceholder}
+            className={cn("sm:min-w-0 sm:flex-1", embedded && "sm:max-w-sm")}
           />
         )}
 

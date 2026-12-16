@@ -72,7 +72,8 @@ export const SectionCard = ({
             {title}
           </h2>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* `max-w-full min-w-0`: nội dung phải (VD thanh tab dài) tự cuộn ngang trong thẻ, không đẩy tràn trang trên mobile. */}
+        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">
           {headerRight}
           {Boolean(viewAllHref) && (
             <Link
