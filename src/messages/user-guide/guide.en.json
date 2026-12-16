@@ -672,14 +672,15 @@
               "title": "Project 360° — Project Information",
               "chart": "list",
               "input": [
-                "Project Management → open a project → General & Finance (name, industry, customer, Sales, objective, timeline, status)",
-                "Project Management → open a project → Contract & Phases tab → Value excl. tax",
-                "Partners & Customers → customer → Contact person (Customer Representative)"
+                "Project Management → open a project → General & Finance (name, industry, primary customer, customer representative, Sales, objective, timeline, status)",
+                "Project Management → open a project → Contract & Phases tab → Value excl. tax"
               ],
               "formula": "Shows the 9 entered fields, no calculation",
               "calc": [
                 "9 fields: Project Name, Industry, Customer Name, Status, Sales Owner, Customer Representative, Value, Timeline, Project Goal.",
-                "Without a project industry the customer's industry is used. Customer Representative is the customer's contact person (no per-project field yet)."
+                "Industry is the project's industry. A project without an industry, or a legacy project with several industries, shows —.",
+                "Customer Representative comes from the project's Customer representative field (up to 200 characters); empty shows —.",
+                "Editing a project without touching Industry / Representative keeps the stored values (including legacy multi-industry projects)."
               ],
               "example": {
                 "inputs": [["Value excl. tax", "6.000.000.000"]],
@@ -735,6 +736,7 @@
               "formula": "Customer total = sum over all the customer's projects in the year",
               "calc": [
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
+                "Customer Information: sector, head office, Contact Person, phone and email come from Partners & Customers (Contact Person differs from the Customer Representative entered per project).",
                 "Total Value and Total Collected add up the customer's projects. Total Cost and Total Profit are not returned yet and show —.",
                 "If any of the customer's projects lacks a figure, the total shows —. Currencies are never mixed."
               ],

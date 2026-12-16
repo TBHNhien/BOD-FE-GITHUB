@@ -234,6 +234,13 @@ export const ProjectGeneralSection = ({
         />
       </div>
 
+      <InputField<ProjectFormValues>
+        name="customerRepresentativeName"
+        label={tFields("customerRepresentative")}
+        placeholder={tHints("customerRepresentativePlaceholder")}
+        maxLength={200}
+      />
+
       <MultiSelectField<ProjectFormValues>
         name="salesUserIds"
         label={tFields("sales")}

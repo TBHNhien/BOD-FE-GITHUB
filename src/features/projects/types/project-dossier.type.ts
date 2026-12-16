@@ -234,7 +234,10 @@ export interface ProjectOverview {
     plannedEndDate: string | null;
     actualStartDate: string | null;
     actualEndDate: string | null;
-    managerName: string | null;
+    /** Lĩnh vực DỰ ÁN; `null` khi dự án có 0 hoặc > 1 lĩnh vực (FE_PROJECT_360_MAPPING.md). */
+    industry: { id: number; code: string; name: string } | null;
+    /** Người đại diện khách hàng của dự án (nhập ở form dự án). */
+    customerRepresentativeName: string | null;
   };
   contract: {
     contractValue: Money;

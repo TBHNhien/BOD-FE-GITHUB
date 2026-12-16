@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, UserPlus } from "lucide-react";
+import { ArrowUpDown, Plus, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -14,6 +14,7 @@ import {
   EmptyState,
   ErrorState,
   FilterDrawer,
+  FilterPillSelect,
   FilterSelect,
   FilterToolbar,
   Page,
@@ -41,6 +42,25 @@ import {
 } from "../components/skeletons/CrmLeadListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
+const LEAD_SORT_VALUES = [
+  "createdAt:desc",
+  "createdAt:asc",
+  "updatedAt:desc",
+  "expectedValue:desc",
+] as const;
+
+type LeadSortValue = (typeof LEAD_SORT_VALUES)[number];
+
+const parseLeadSort = (
+  value: LeadSortValue,
+): { sortBy: "createdAt" | "updatedAt" | "expectedValue"; sortDir: "asc" | "desc" } => {
+  const [sortBy, sortDir] = value.split(":") as [
+    "createdAt" | "updatedAt" | "expectedValue",
+    "asc" | "desc",
+  ];
+  return { sortBy, sortDir };
+};
+
 const LIST_PARSERS = {
   q: parseAsString.withDefault(""),
   priority: parseAsStringLiteral(["", ...CRM_LEAD_PRIORITIES] as const).withDefault(""),
@@ -49,6 +69,7 @@ const LIST_PARSERS = {
   needDescription: parseAsStringLiteral(["", ...CRM_LEAD_NEED_TYPES] as const).withDefault(""),
   industryId: parseAsInteger,
   ownerUserId: parseAsInteger,
+  sort: parseAsStringLiteral(LEAD_SORT_VALUES).withDefault("createdAt:desc"),
   page: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(10),
 };
@@ -86,6 +107,8 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
     owners: filterOpen || Boolean(params.ownerUserId),
   });
 
+  const { sortBy, sortDir } = parseLeadSort(params.sort);
+
   const leadsQuery = useQuery(
     crmQueries.leads({
       q: params.q.trim() || undefined,
@@ -97,8 +120,8 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
       ownerUserId: params.ownerUserId ?? undefined,
       page: params.page,
       pageSize: params.pageSize,
-      sortBy: "expectedValue",
-      sortDir: "desc",
+      sortBy,
+      sortDir,
     }),
   );
 
@@ -205,6 +228,21 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
         searchPlaceholder={t("leads.searchPlaceholder")}
         activeFilterCount={activeFilterCount}
         onOpenFilter={openFilterDrawer}
+        actions={
+          <FilterPillSelect
+            compact
+            icon={ArrowUpDown}
+            label={t("leads.sort.label")}
+            value={params.sort}
+            onChange={(next) => void setParams({ sort: next as LeadSortValue, page: 1 })}
+            options={[
+              { value: "createdAt:desc", label: t("leads.sort.createdNewest") },
+              { value: "createdAt:asc", label: t("leads.sort.createdOldest") },
+              { value: "updatedAt:desc", label: t("leads.sort.updatedNewest") },
+              { value: "expectedValue:desc", label: t("leads.sort.valueHighest") },
+            ]}
+          />
+        }
       />
 
       {leadsQuery.isLoading && <CrmLeadCardsSkeleton />}

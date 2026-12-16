@@ -96,6 +96,8 @@ export interface ProjectListItem {
   managerUserId: number | null;
   managerName: string | null;
   industries: ProjectIndustry[];
+  /** Người đại diện khách hàng của dự án; BE có thể chưa trả ở endpoint này. */
+  customerRepresentativeName?: string | null;
   architectureType: string | null;
   technologyStack: string;
   headcount: number;
@@ -142,6 +144,8 @@ export interface ProjectProfileWriteFields {
   managerUserId: number | null;
   /** Bỏ field = giữ nguyên lĩnh vực; `[]` là xoá. Mục Chuyển đổi số không hiện ô này nên không gửi. */
   industryIds?: number[];
+  /** Bỏ field = giữ nguyên; `null` = xoá; tối đa 200 ký tự. */
+  customerRepresentativeName?: string | null;
   architectureType: string | null;
   technologyStack: string | null;
   objective: string | null;

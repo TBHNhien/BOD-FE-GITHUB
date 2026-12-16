@@ -244,13 +244,7 @@ const PROGRESS_STEPS = ["kickoff", "finalRequirement", "develop", "uat", "golive
  * Project 360°: 9 trường thông tin (biên bản BOD 16/12) · hàng dưới 6–6: Cơ cấu nhân sự | Tiến Trình 5 mốc.
  * Tiến Trình: BE chưa trả ngày Dự kiến / Thực tế của 5 mốc → mọi mốc đang hiện "—" và trạng thái chưa xong.
  */
-export const Project360Section = ({
-  overview,
-  industryName,
-}: {
-  overview: ProjectOverview;
-  industryName: string | null;
-}) => {
+export const Project360Section = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
   const tStatus = useTranslations("projects.status");
   const { project, contract, resourceBreakdown: team } = overview;
@@ -261,13 +255,14 @@ export const Project360Section = ({
 
   const fields: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Folder, label: t("p360.name"), value: project.name },
-    { icon: Layers, label: t("p360.industry"), value: industryName ?? NO_VALUE },
+    // BE trả `industry = null` khi dự án có 0 hoặc nhiều lĩnh vực → "—" (không lấy lĩnh vực khách hàng thế vào).
+    { icon: Layers, label: t("p360.industry"), value: project.industry?.name ?? NO_VALUE },
     { icon: Building2, label: t("p360.client"), value: overview.customer?.name ?? NO_VALUE },
     { icon: Users, label: t("p360.sales"), value: sales.length > 0 ? sales.join(", ") : NO_VALUE },
     {
       icon: UserRound,
       label: t("p360.representative"),
-      value: overview.customer?.contactName ?? NO_VALUE,
+      value: project.customerRepresentativeName ?? NO_VALUE,
     },
     {
       icon: Coins,

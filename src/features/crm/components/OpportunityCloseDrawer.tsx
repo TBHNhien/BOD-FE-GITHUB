@@ -437,6 +437,7 @@ export const OpportunityCloseDrawer = ({
                   <SelectField
                     name="projectId"
                     label={t("opportunities.fields.project")}
+                    searchable
                     options={[
                       { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
                       ...projects.map((item) => ({
@@ -469,6 +470,7 @@ export const OpportunityCloseDrawer = ({
                       <SelectField
                         name="managerUserId"
                         label={t("opportunities.fields.managerUserId")}
+                        searchable
                         options={[
                           { value: NONE_VALUE, label: t("common.noneOption") },
                           ...owners.map((item) => ({
@@ -484,6 +486,7 @@ export const OpportunityCloseDrawer = ({
                   <SelectField
                     name="provinceId"
                     label={t("opportunities.fields.provinceId")}
+                    searchable
                     required
                     options={[
                       { value: NONE_VALUE, label: t("opportunities.placeholders.province") },

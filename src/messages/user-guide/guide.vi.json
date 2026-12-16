@@ -674,14 +674,15 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực, Khách hàng, Sales, Mục tiêu, Thời gian, Trạng thái)",
-                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế",
-                "Đối Tác & Khách Hàng → khách hàng → Người liên hệ (Đại Diện Khách Hàng)"
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách hàng chính, Đại diện khách hàng, Sales, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế"
               ],
               "formula": "Hiện đúng 9 trường đã nhập, không tính toán",
               "calc": [
                 "9 trường: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Trạng Thái, Sale Phụ Trách, Đại Diện Khách Hàng, Giá Trị, Thời Gian, Mục Tiêu Dự Án.",
-                "Dự án chưa gắn lĩnh vực thì lấy lĩnh vực của khách hàng. Đại Diện Khách Hàng hiện là người liên hệ của khách hàng (chưa có ô riêng cho từng dự án)."
+                "Lĩnh Vực là lĩnh vực của dự án. Dự án chưa gắn lĩnh vực, hoặc dự án cũ đang gắn nhiều lĩnh vực, thì hiện —.",
+                "Đại Diện Khách Hàng lấy từ ô Đại diện khách hàng của dự án (tối đa 200 ký tự); để trống thì hiện —.",
+                "Sửa dự án mà không đổi ô Lĩnh vực / Đại diện thì hệ thống giữ nguyên giá trị cũ (kể cả dự án cũ nhiều lĩnh vực)."
               ],
               "example": {
                 "inputs": [["Giá trị chưa thuế", "6.000.000.000"]],
@@ -737,6 +738,7 @@
               "formula": "Tổng của khách = cộng số của mọi dự án cùng khách trong năm",
               "calc": [
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
+                "Thông Tin Khách Hàng: Lĩnh vực, Trụ sở, Người Liên Hệ, điện thoại, email lấy từ Đối Tác & Khách Hàng (Người Liên Hệ khác với Đại Diện Khách Hàng nhập ở từng dự án).",
                 "Tổng Giá Trị và Tổng Đã Thu cộng từ các dự án cùng khách. Tổng Chi Phí và Tổng Lợi Nhuận BE chưa trả nên hiện —.",
                 "Chỉ cần một dự án của khách thiếu số, ô tổng sẽ hiện —. Không cộng gộp khác loại tiền."
               ],

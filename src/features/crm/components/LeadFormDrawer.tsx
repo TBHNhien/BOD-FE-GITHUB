@@ -470,6 +470,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                 <SelectField
                   name="partnerId"
                   label={t("leads.fields.partner")}
+                  searchable
                   options={partnerOptions}
                 />
                 {selectedCustomer ? (
@@ -489,6 +490,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                 <SelectField
                   name="provinceId"
                   label={t("customers.fields.province")}
+                  searchable
                   options={[
                     { value: NONE_VALUE, label: t("common.noneOption") },
                     ...provinces.map((province) => ({
@@ -528,6 +530,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   <SelectField
                     name="industryId"
                     label={t("leads.fields.industry")}
+                    searchable
                     options={[
                       { value: NONE_VALUE, label: t("common.noneOption") },
                       ...industries.map((item) => ({ value: String(item.id), label: item.label })),
@@ -538,6 +541,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   <SelectField
                     name="ownerUserId"
                     label={t("leads.fields.owner")}
+                    searchable
                     options={[
                       { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                       ...owners.map((item) => ({ value: String(item.id), label: item.label })),

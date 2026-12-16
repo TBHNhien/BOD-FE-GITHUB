@@ -386,6 +386,7 @@ export const CustomerFormDrawer = ({
             <SelectField
               name="provinceId"
               label={t("customers.fields.province")}
+              searchable
               required
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
@@ -423,6 +424,7 @@ export const CustomerFormDrawer = ({
             <SelectField
               name="industryId"
               label={t("leads.fields.industry")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
                 ...industries.map((item) => ({
@@ -436,6 +438,7 @@ export const CustomerFormDrawer = ({
             <SelectField
               name="ownerUserId"
               label={t("leads.fields.owner")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                 ...owners.map((item) => ({ value: String(item.id), label: item.label })),

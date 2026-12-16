@@ -224,6 +224,7 @@ export const LeadConvertToCustomerDrawer = ({
               <SelectField
                 name="partnerId"
                 label={t("leads.fields.partner")}
+                searchable
                 options={[
                   { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
                   ...activeCustomers.map((item) => ({
@@ -243,6 +244,7 @@ export const LeadConvertToCustomerDrawer = ({
             <SelectField
               name="projectId"
               label={t("leads.fields.project")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
                 ...projects.map((item) => ({
@@ -256,6 +258,7 @@ export const LeadConvertToCustomerDrawer = ({
             <SelectField
               name="ownerUserId"
               label={t("leads.fields.owner")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                 ...owners.map((item) => ({ value: String(item.id), label: item.label })),

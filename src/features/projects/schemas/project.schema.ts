@@ -109,12 +109,12 @@ export const projectSchema = z
     description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
     customerPartnerId: z.string(),
     managerUserId: z.string(),
-    industryId: z
+    // Dự án cũ nhiều lĩnh vực vẫn lưu được: không đổi ô này thì không gửi `industryIds` (BE giữ nguyên).
+    industryId: z.string(),
+    customerRepresentativeName: z
       .string()
-      .refine(
-        (value) => value !== LEGACY_MULTI_INDUSTRY,
-        "Mỗi dự án chỉ được gắn tối đa một lĩnh vực.",
-      ),
+      .trim()
+      .max(200, "Tên đại diện khách hàng tối đa 200 ký tự."),
     salesUserIds: z.array(z.number().int().positive()),
     resources: z.object({
       dev: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
@@ -190,6 +190,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   customerPartnerId: "none",
   managerUserId: "none",
   industryId: "none",
+  customerRepresentativeName: "",
   salesUserIds: [],
   resources: { ...EMPTY_PROJECT_RESOURCES },
   resourceCosts: { dev: 0, ba: 0, qa: 0, implementation: 0, supportOps: 0, pmo: 0 },
@@ -216,6 +217,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   Description: "description",
   CustomerPartnerId: "customerPartnerId",
   ManagerUserId: "managerUserId",
+  CustomerRepresentativeName: "customerRepresentativeName",
   IndustryIds: "industryId",
   SalesUserIds: "salesUserIds",
   Resources: "resources",
@@ -269,30 +271,50 @@ export interface ProjectWriteOptions {
   includeIndustries?: boolean;
 }
 
-const profileFieldsOf = (values: ProjectFormValues, options: ProjectWriteOptions = {}) => ({
-  name: values.name,
-  description: emptyToNull(values.description),
-  managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
-  ...(options.includeIndustries === false
-    ? {}
-    : {
-        industryIds:
-          values.industryId === "none" ||
-          values.industryId === LEGACY_MULTI_INDUSTRY ||
-          !values.industryId
-            ? []
-            : [Number(values.industryId)],
-      }),
-  architectureType:
-    values.architectureType === "none" ? null : emptyToNull(values.architectureType),
-  technologyStack: values.technologyStack.trim(),
-  objective: values.objective.trim(),
-  businessValue: values.businessValue.trim(),
-  startDate: emptyToNull(values.startDate),
-  plannedEndDate: emptyToNull(values.plannedEndDate),
-  plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
-  actualEndDate: emptyToNull(values.actualEndDate),
-});
+const industryFormValueOf = (industries: readonly { id: number }[]) => {
+  if (industries.length === 0) return "none";
+  if (industries.length === 1) return String(industries[0].id);
+  return LEGACY_MULTI_INDUSTRY;
+};
+
+/**
+ * FE_PROJECT_360_MAPPING.md — sửa (có `current`): chỉ gửi `industryIds` / `customerRepresentativeName`
+ * khi người dùng đổi so với bản đang lưu, để không xoá nhầm (VD dự án cũ nhiều lĩnh vực → không gửi `[]`).
+ * Tạo mới (không có `current`): gửi đủ.
+ */
+const profileFieldsOf = (
+  values: ProjectFormValues,
+  options: ProjectWriteOptions = {},
+  current?: ProjectDetail,
+) => {
+  const industryChanged = !current || values.industryId !== industryFormValueOf(current.industries);
+  const representative = values.customerRepresentativeName.trim();
+  const representativeChanged =
+    !current || representative !== (current.customerRepresentativeName ?? "").trim();
+  return {
+    name: values.name,
+    description: emptyToNull(values.description),
+    managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
+    ...(options.includeIndustries === false ||
+    !industryChanged ||
+    values.industryId === LEGACY_MULTI_INDUSTRY
+      ? {}
+      : {
+          industryIds:
+            values.industryId === "none" || !values.industryId ? [] : [Number(values.industryId)],
+        }),
+    ...(representativeChanged ? { customerRepresentativeName: representative || null } : {}),
+    architectureType:
+      values.architectureType === "none" ? null : emptyToNull(values.architectureType),
+    technologyStack: values.technologyStack.trim(),
+    objective: values.objective.trim(),
+    businessValue: values.businessValue.trim(),
+    startDate: emptyToNull(values.startDate),
+    plannedEndDate: emptyToNull(values.plannedEndDate),
+    plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
+    actualEndDate: emptyToNull(values.actualEndDate),
+  };
+};
 
 export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues => ({
   code: record.code,
@@ -300,12 +322,8 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   description: record.description ?? "",
   customerPartnerId: record.customerPartnerId ? String(record.customerPartnerId) : "none",
   managerUserId: record.managerUserId ? String(record.managerUserId) : "none",
-  industryId:
-    record.industries.length === 0
-      ? "none"
-      : record.industries.length === 1
-        ? String(record.industries[0].id)
-        : LEGACY_MULTI_INDUSTRY,
+  industryId: industryFormValueOf(record.industries),
+  customerRepresentativeName: record.customerRepresentativeName ?? "",
   architectureType: record.architectureType || "none",
   technologyStack: record.technologyStack ?? "",
   objective: record.objective ?? "",
@@ -354,11 +372,11 @@ export const toProjectCreate = (
 /** PUT luôn gửi customerPartnerId (kể cả đổi / gỡ khách hàng chính). */
 export const toProjectUpdate = (
   values: ProjectFormValues,
-  _current: ProjectDetail,
+  current: ProjectDetail,
   expectedProjectRevision: number,
   options?: ProjectWriteOptions,
 ): ProjectUpdatePayload => ({
-  ...profileFieldsOf(values, options),
+  ...profileFieldsOf(values, options, current),
   code: values.code.trim(),
   expectedProjectRevision,
   customerPartnerId:

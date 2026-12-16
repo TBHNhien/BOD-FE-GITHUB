@@ -201,6 +201,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
               <SelectField
                 name="partnerId"
                 label={t("leads.fields.partner")}
+                searchable
                 options={[
                   { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
                   ...activeCustomers.map((item) => ({
@@ -220,6 +221,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
             <SelectField
               name="ownerUserId"
               label={t("leads.fields.owner")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                 ...owners.map((item) => ({ value: String(item.id), label: item.label })),

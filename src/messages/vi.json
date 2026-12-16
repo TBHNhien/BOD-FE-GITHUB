@@ -568,6 +568,7 @@
       "lifecycleStatus": "Trạng thái dự án",
       "statusChangeReason": "Lý do điều chỉnh trạng thái",
       "customer": "Khách hàng chính",
+      "customerRepresentative": "Đại diện khách hàng",
       "dxCustomer": "Khách hàng chuyển đổi số"
     },
     "status": {
@@ -720,7 +721,8 @@
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "noIndustry": "Chưa chọn lĩnh vực",
       "noArchitecture": "Chưa chọn kiến trúc",
-      "multiIndustryWarning": "Dự án đang gắn nhiều lĩnh vực ({names}). Vui lòng chọn lại một lĩnh vực trước khi lưu.",
+      "multiIndustryWarning": "Dự án đang gắn nhiều lĩnh vực ({names}). Muốn đổi thì chọn lại một lĩnh vực; giữ nguyên thì lưu không làm mất lĩnh vực hiện có.",
+      "customerRepresentativePlaceholder": "VD: Nguyễn Văn An",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
       "statusChangeReasonPlaceholder": "VD: Mở lại để bổ sung giai đoạn và ghi tài chính tháng thiếu.",
@@ -2320,7 +2322,7 @@
         "title": "Thông Tin Khách Hàng",
         "segment": "Lĩnh vực",
         "address": "Trụ sở",
-        "representative": "Đại diện",
+        "representative": "Người Liên Hệ",
         "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung.",
         "province": "Tỉnh/Thành"
       },
@@ -2793,6 +2795,13 @@
       "createDescription": "Chọn khách hàng cũ hoặc để trống để hệ thống tự tạo khách hàng nháp (DRAFT).",
       "editTitle": "Cập Nhật Khách Hàng Tiềm Năng",
       "filterTitle": "Lọc Khách Hàng Tiềm Năng",
+      "sort": {
+        "label": "Sắp xếp",
+        "createdNewest": "Mới tạo nhất",
+        "createdOldest": "Cũ nhất",
+        "updatedNewest": "Cập nhật gần nhất",
+        "valueHighest": "Giá trị dự kiến cao nhất"
+      },
       "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
       "emptyDescription": "Không tìm thấy Lead nào khớp với điều kiện lọc hiện tại.",
       "backToList": "Quay lại danh sách Lead",

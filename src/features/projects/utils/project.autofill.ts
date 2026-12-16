@@ -28,6 +28,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     customerPartnerId: "none",
     managerUserId: "none",
     industryId: "none",
+    customerRepresentativeName: "Nguyễn Văn An",
     salesUserIds: [],
     resources: PROJECT_RESOURCE_ROLES.reduce(
       (resources, role) => ({ ...resources, [role]: randomInt(0, 4) }),

@@ -568,6 +568,7 @@
       "lifecycleStatus": "Project status",
       "statusChangeReason": "Status change reason",
       "customer": "Primary customer",
+      "customerRepresentative": "Customer representative",
       "dxCustomer": "Digital transformation customer"
     },
     "status": {
@@ -720,7 +721,8 @@
       "noIndustries": "No industry catalog yet.",
       "noIndustry": "No industry selected",
       "noArchitecture": "No architecture selected",
-      "multiIndustryWarning": "This project currently has multiple industries ({names}). Please select a single industry before saving.",
+      "multiIndustryWarning": "This project currently has multiple industries ({names}). Pick one to change it; saving without changing keeps the current industries.",
+      "customerRepresentativePlaceholder": "E.g. Nguyen Van An",
       "industriesLoadError": "Could not load the industry catalog.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
       "statusChangeReasonPlaceholder": "e.g. Reopen to add a phase and backfill finance snapshots.",
@@ -2320,7 +2322,7 @@
         "title": "Customer Information",
         "segment": "Sector",
         "address": "Headquarters",
-        "representative": "Representative",
+        "representative": "Contact Person",
         "none": "This project has no customer yet. Link one in Project management → General info.",
         "province": "Province"
       },
@@ -2793,6 +2795,13 @@
       "createDescription": "Pick an existing customer or leave blank to auto-create a draft customer (DRAFT).",
       "editTitle": "Edit Lead",
       "filterTitle": "Filter Leads",
+      "sort": {
+        "label": "Sort",
+        "createdNewest": "Newest Created",
+        "createdOldest": "Oldest Created",
+        "updatedNewest": "Recently Updated",
+        "valueHighest": "Highest Expected Value"
+      },
       "emptyTitle": "No Leads Found",
       "emptyDescription": "No leads match the current filters.",
       "backToList": "Back to leads",

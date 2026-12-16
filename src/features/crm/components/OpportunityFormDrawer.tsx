@@ -286,6 +286,7 @@ export const OpportunityFormDrawer = ({
             <SelectField
               name="partnerId"
               label={t("leads.fields.partner")}
+              searchable
               required
               options={[
                 { value: NONE_VALUE, label: t("leads.placeholders.partner") },
@@ -316,6 +317,7 @@ export const OpportunityFormDrawer = ({
             <SelectField
               name="ownerUserId"
               label={t("leads.fields.owner")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                 ...owners.map((item) => ({ value: String(item.id), label: item.label })),

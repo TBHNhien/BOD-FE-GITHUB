@@ -179,6 +179,7 @@ export const CrossSellDrawer = ({
             <SelectField
               name="ownerUserId"
               label={t("leads.fields.owner")}
+              searchable
               options={[
                 { value: NONE_VALUE, label: t("common.selfDefaultOption") },
                 ...owners.map((item) => ({ value: String(item.id), label: item.label })),

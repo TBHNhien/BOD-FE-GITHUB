@@ -104,9 +104,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   });
   const industryName =
     lookupsQuery.data?.industries.find((ind) => ind.id === industryId)?.name ?? null;
-  // Lĩnh vực của DỰ ÁN lấy từ danh sách dự án; chưa có thì dùng lĩnh vực của khách hàng.
-  const projectIndustryName =
-    projects.find((p) => String(p.id) === projectId)?.industries[0]?.name ?? industryName;
 
   const switcherOptions = useMemo(
     () => projects.map((p) => ({ value: String(p.id), label: p.name })),
@@ -198,7 +195,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           <ProjectWarnings overview={overview!} />
 
           <OverviewGroup title={t("sections.project360")} icon={FolderKanban} tier="primary">
-            <Project360Section overview={overview!} industryName={projectIndustryName} />
+            <Project360Section overview={overview!} />
           </OverviewGroup>
 
           <OverviewGroup title={t("sections.customer360")} icon={Building2} tier="primary">
