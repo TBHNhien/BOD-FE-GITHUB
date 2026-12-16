@@ -20,9 +20,9 @@ export interface CustomerPillarItem {
   color: string;
 }
 
-const W = 680;
-const H = 270;
-const PAD = { left: 46, right: 20, top: 34, bottom: 38 } as const;
+const W = 640;
+const H = 276;
+const PAD = { left: 46, right: 20, top: 44, bottom: 52 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
@@ -33,23 +33,61 @@ const SERIES_ACCESSOR: Record<CustomerSegmentCode, (p: CustomerSegmentMonthlyPoi
   DIGITAL_TRANSFORMATION: (p) => p.digitalTransformationCount,
 };
 
+interface PlotCoord {
+  x: number;
+  y: number;
+  val: number;
+  monthIdx: number;
+}
+
 /**
- * Biểu đồ 3 đường phân bổ Khách hàng theo 3 mảng chính (Dự án · SaaS · Chuyển đổi số)
- * biến động theo 12 tháng (T1–T12) trên màn 1.3 Kinh doanh:
- * - Đường vẽ lướt từ trái sang phải kèm vùng gradient dịu bên dưới.
- * - Vạch gióng dọc (crosshair) + tooltip bám mượt theo từng tháng.
- * - Highlight 2 chiều giữa chú giải bên phải và đường tương ứng.
+ * Tách chuỗi 12 tháng thành các đoạn liên tục có giá trị > 0 (họp BOD 16/12):
+ * các tháng bằng 0 không vẽ chấm và không nối đuôi/kéo đường rơi về 0 giữa các tháng trống.
+ */
+const buildPositiveRuns = (
+  months: readonly CustomerSegmentMonthlyPoint[],
+  getValue: (point: CustomerSegmentMonthlyPoint) => number,
+  xAt: (idx: number) => number,
+  yAt: (ratio: number) => number,
+  ceiling: number,
+): PlotCoord[][] => {
+  const runs: PlotCoord[][] = [];
+  let current: PlotCoord[] = [];
+
+  for (let i = 0; i < months.length; i++) {
+    const val = getValue(months[i]!);
+    if (val > 0) {
+      current.push({
+        x: xAt(i),
+        y: yAt(val / ceiling),
+        val,
+        monthIdx: i,
+      });
+    } else if (current.length > 0) {
+      runs.push(current);
+      current = [];
+    }
+  }
+  if (current.length > 0) runs.push(current);
+  return runs;
+};
+
+/**
+ * Biểu đồ 3 đường phân bổ Khách hàng theo 3 mảng chính (Dự án · MebiOS · Chuyển đổi số)
+ * biến động theo 12 tháng (T1–T12) trên màn 1.3 Kinh doanh (nửa trái hàng dưới).
  */
 export const BusinessCustomerBarCard = ({
   items,
   monthlyTrend = [],
   total,
   mock = false,
+  className,
 }: {
   items: readonly CustomerPillarItem[];
   monthlyTrend?: readonly CustomerSegmentMonthlyPoint[];
   total: number;
   mock?: boolean;
+  className?: string;
 }) => {
   const t = useTranslations("overview.general.customerDistribution");
   const tAxis = useTranslations("common.chartAxis");
@@ -101,6 +139,7 @@ export const BusinessCustomerBarCard = ({
       mock={mock}
       titleIcon={UsersRound}
       title={t("title")}
+      className={cn("h-full", className)}
       headerRight={
         <span className="text-xs tabular-nums">
           <span className="text-muted-foreground">{t("totalLabel")}: </span>
@@ -110,8 +149,8 @@ export const BusinessCustomerBarCard = ({
         </span>
       }
     >
-      <div className="grid grid-cols-1 items-center gap-6 pt-1.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="relative">
+      <div className="flex flex-col gap-4 pt-1">
+        <div className="relative mx-auto w-full max-w-2xl">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
@@ -201,22 +240,12 @@ export const BusinessCustomerBarCard = ({
               </>
             )}
 
-            {/* 3 đường cho 3 mảng: Dự án · SaaS · Chuyển đổi số. */}
+            {/* 3 đường cho 3 mảng: chỉ vẽ các đoạn liên tục > 0, ngắt sạch tại tháng bằng 0. */}
             {items.map((series, seriesIdx) => {
               const getValue = SERIES_ACCESSOR[series.key];
-              // Các tháng đầu chưa có khách của mảng này (=0) thì không vẽ, đường bắt đầu từ tháng đầu tiên có số.
-              const firstIdx = months.findIndex((m) => getValue(m) > 0);
-              if (firstIdx < 0) return null;
-              const coords = months.slice(firstIdx).map((m, k) => ({
-                x: xAt(firstIdx + k),
-                y: yAt(getValue(m) / ceiling),
-                val: getValue(m),
-                monthIdx: firstIdx + k,
-              }));
-              const polyline = coords.map((p) => `${p.x},${p.y}`).join(" ");
-              const areaD = buildAreaPath(coords, baseY);
-              const dashLen = Math.ceil(polylineLength(coords)) + 2;
-              const delayMs = seriesIdx * 220;
+              const runs = buildPositiveRuns(months, getValue, xAt, yAt, ceiling);
+              if (runs.length === 0) return null;
+              const delayMs = seriesIdx * 180;
               const isSeriesHovered = hoveredSeries === series.key;
               const isSeriesDimmed = hoveredSeries !== null && !isSeriesHovered;
 
@@ -228,67 +257,77 @@ export const BusinessCustomerBarCard = ({
                     transition: "opacity 180ms ease-out",
                   }}
                 >
-                  {areaD !== "" && (
-                    <path
-                      d={areaD}
-                      fill={`url(#${chartId}-area-${series.key})`}
-                      opacity={revealed ? 1 : 0}
-                      pointerEvents="none"
-                      style={{
-                        transition: revealed
-                          ? `opacity 1400ms var(--ease-macos) ${delayMs + 450}ms`
-                          : "none",
-                      }}
-                    />
-                  )}
-                  {coords.length > 1 && (
-                    <polyline
-                      points={polyline}
-                      fill="none"
-                      stroke={series.color}
-                      strokeWidth={isSeriesHovered ? 3.5 : 2.5}
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
-                      strokeDasharray={dashLen}
-                      strokeDashoffset={revealed ? 0 : dashLen}
-                      style={{
-                        transition: revealed
-                          ? `stroke-dashoffset 1900ms var(--ease-macos) ${delayMs}ms, stroke-width 180ms var(--ease-macos) 0ms, filter 180ms ease-out 0ms`
-                          : "none",
-                        filter: isSeriesHovered
-                          ? `drop-shadow(0 0 6px color-mix(in srgb, ${series.color} 45%, transparent))`
-                          : undefined,
-                      }}
-                    />
-                  )}
-                  {coords.map((p, dotIdx) => {
-                    const isHovered = hoveredIdx === p.monthIdx;
+                  {runs.map((coords, runIdx) => {
+                    const polyline = coords.map((p) => `${p.x},${p.y}`).join(" ");
+                    const areaD = coords.length > 1 ? buildAreaPath(coords, baseY) : "";
+                    const dashLen = Math.ceil(polylineLength(coords)) + 2;
+
                     return (
-                      <circle
-                        key={`${series.key}-${months[p.monthIdx].month}`}
-                        cx={p.x}
-                        cy={p.y}
-                        r={isHovered ? 5.75 : isSeriesHovered ? 4.5 : 3.75}
-                        fill="var(--card)"
-                        stroke={series.color}
-                        strokeWidth={isHovered || isSeriesHovered ? 2.75 : 2.25}
-                        opacity={revealed ? 1 : 0}
-                        style={{
-                          transition: revealed
-                            ? `opacity 550ms var(--ease-macos) ${delayMs + 500 + Math.min(dotIdx * 70, 750)}ms, r 180ms var(--ease-macos) 0ms, stroke-width 180ms var(--ease-macos) 0ms, filter 180ms ease-out 0ms`
-                            : "none",
-                          filter: isHovered
-                            ? `drop-shadow(0 0 5px color-mix(in srgb, ${series.color} 55%, transparent))`
-                            : undefined,
-                        }}
-                      />
+                      <g key={`${series.key}-run-${runIdx}`}>
+                        {areaD !== "" && (
+                          <path
+                            d={areaD}
+                            fill={`url(#${chartId}-area-${series.key})`}
+                            opacity={revealed ? 1 : 0}
+                            pointerEvents="none"
+                            style={{
+                              transition: revealed
+                                ? `opacity 1200ms var(--ease-macos) ${delayMs + 350}ms`
+                                : "none",
+                            }}
+                          />
+                        )}
+                        {coords.length > 1 && (
+                          <polyline
+                            points={polyline}
+                            fill="none"
+                            stroke={series.color}
+                            strokeWidth={isSeriesHovered ? 3.5 : 2.5}
+                            strokeLinejoin="round"
+                            strokeLinecap="round"
+                            strokeDasharray={dashLen}
+                            strokeDashoffset={revealed ? 0 : dashLen}
+                            style={{
+                              transition: revealed
+                                ? `stroke-dashoffset 1600ms var(--ease-macos) ${delayMs}ms, stroke-width 180ms var(--ease-macos) 0ms, filter 180ms ease-out 0ms`
+                                : "none",
+                              filter: isSeriesHovered
+                                ? `drop-shadow(0 0 6px color-mix(in srgb, ${series.color} 45%, transparent))`
+                                : undefined,
+                            }}
+                          />
+                        )}
+                        {coords.map((p, dotIdx) => {
+                          const isHovered = hoveredIdx === p.monthIdx;
+                          return (
+                            <circle
+                              key={`${series.key}-${months[p.monthIdx]!.month}`}
+                              cx={p.x}
+                              cy={p.y}
+                              r={isHovered ? 5.5 : isSeriesHovered ? 4.5 : 3.75}
+                              fill="var(--card)"
+                              stroke={series.color}
+                              strokeWidth={isHovered || isSeriesHovered ? 2.75 : 2.25}
+                              opacity={revealed ? 1 : 0}
+                              style={{
+                                transition: revealed
+                                  ? `opacity 500ms var(--ease-macos) ${delayMs + 400 + Math.min(dotIdx * 60, 650)}ms, r 180ms var(--ease-macos) 0ms, stroke-width 180ms var(--ease-macos) 0ms, filter 180ms ease-out 0ms`
+                                  : "none",
+                                filter: isHovered
+                                  ? `drop-shadow(0 0 5px color-mix(in srgb, ${series.color} 55%, transparent))`
+                                  : undefined,
+                              }}
+                            />
+                          );
+                        })}
+                      </g>
                     );
                   })}
                 </g>
               );
             })}
 
-            {/* Nhãn trục X (T1–T12) + vùng bắt hover cho từng tháng. */}
+            {/* Nhãn trục X (T1–T12) + tiêu đề trục X + vùng bắt hover cho từng tháng. */}
             {months.map((m, i) => {
               const x = xAt(i);
               const isHovered = hoveredIdx === i;
@@ -296,7 +335,7 @@ export const BusinessCustomerBarCard = ({
                 <g key={m.month}>
                   <text
                     x={x}
-                    y={H - 12}
+                    y={baseY + 20}
                     textAnchor="middle"
                     className={cn(
                       "text-xs tabular-nums transition-colors duration-150",
@@ -325,6 +364,15 @@ export const BusinessCustomerBarCard = ({
                 </g>
               );
             })}
+
+            <text
+              x={PAD.left + PLOT_W / 2}
+              y={H - 8}
+              textAnchor="middle"
+              className="fill-muted-foreground text-xs font-medium"
+            >
+              {tAxis("month")}
+            </text>
           </svg>
 
           {/* Tooltip bám mượt hiển thị chi tiết 3 mảng của tháng đang hover. */}
@@ -369,48 +417,55 @@ export const BusinessCustomerBarCard = ({
           )}
         </div>
 
-        <ul className="divide-border divide-y text-xs" onMouseLeave={() => setHoveredSeries(null)}>
-          {items.map((item) => {
-            const isRowHovered = hoveredSeries === item.key;
-            const isRowDimmed = hoveredSeries !== null && !isRowHovered;
-            return (
-              <li
-                key={item.key}
-                onMouseEnter={() => setHoveredSeries(item.key)}
-                className={cn(
-                  "-mx-2.5 flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-3 transition-all duration-150 first:pt-2 last:pb-2",
-                  isRowHovered && "bg-muted/60",
-                  isRowDimmed && "opacity-45",
-                )}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "size-2.5 shrink-0 rounded-xs transition-transform duration-150",
-                      isRowHovered && "scale-125",
-                    )}
-                    style={{ backgroundColor: item.color }}
-                    aria-hidden
-                  />
-                  <span className="text-foreground">{item.label}</span>
-                </span>
-                <span className="text-right tabular-nums">
-                  <strong className="text-foreground font-semibold">
-                    <AnimatedNumber
-                      value={item.count}
-                      format={(val) =>
-                        t(item.unit === "PROVINCE" ? "provinceUnit" : "customerUnit", {
-                          count: formatNumber(Math.round(val)),
-                        })
-                      }
+        <div className="border-border border-t pt-3">
+          <ul
+            className="divide-border/75 divide-y divide-dashed text-[11px]"
+            onMouseLeave={() => setHoveredSeries(null)}
+          >
+            {items.map((item) => {
+              const isRowHovered = hoveredSeries === item.key;
+              const isRowDimmed = hoveredSeries !== null && !isRowHovered;
+              return (
+                <li
+                  key={item.key}
+                  onMouseEnter={() => setHoveredSeries(item.key)}
+                  className={cn(
+                    "-mx-2 flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 transition-all duration-150 first:pt-1 last:pb-1",
+                    isRowHovered && "bg-muted/50",
+                    isRowDimmed && "opacity-45",
+                  )}
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <span
+                      className={cn(
+                        "size-2.5 shrink-0 rounded-xs transition-transform duration-150",
+                        isRowHovered && "scale-125",
+                      )}
+                      style={{ backgroundColor: item.color }}
+                      aria-hidden
                     />
-                  </strong>{" "}
-                  <span className="text-muted-foreground">({formatDecimal(item.percent)}%)</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="text-foreground leading-snug wrap-break-word">
+                      {item.label}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right whitespace-nowrap tabular-nums">
+                    <strong className="text-foreground font-semibold">
+                      <AnimatedNumber
+                        value={item.count}
+                        format={(val) =>
+                          t(item.unit === "PROVINCE" ? "provinceUnit" : "customerUnit", {
+                            count: formatNumber(Math.round(val)),
+                          })
+                        }
+                      />
+                    </strong>{" "}
+                    <span className="text-muted-foreground">({formatDecimal(item.percent)}%)</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </SectionCard>
   );

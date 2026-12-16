@@ -317,6 +317,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                     key={key}
                     name={key}
                     label={t(`accounting.fields.${key}`)}
+                    allowNegative={key === "equity"}
                   />
                 ))}
                 <SelectField<AccountingFormValues>

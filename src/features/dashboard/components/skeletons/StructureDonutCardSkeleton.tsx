@@ -7,29 +7,31 @@ import {
 import { cn } from "@/shared/utils/cn";
 
 /**
- * Khớp `StructureDonutCard` / `ExecutivePnlDonutCard`: vòng + chú giải 6:6 từ `sm`, xếp dọc dưới `sm`.
- * `legendLayout="below-split"`: vòng ở trên, chú giải 2 cột bên dưới (màn 1.3 Kinh Doanh).
- * `footerRow`: dòng Tổng cơ hội dưới vòng của `ExecutivePnlDonutCard`.
+ * Khớp `StructureDonutCard` / `ExecutivePnlDonutCard`:
+ * `below-split` (mặc định — chuẩn BOD 16/12): vòng ở trên, đường nét liền, chú giải 2 cột bên dưới.
+ * `side`: vòng + chú giải 6:6 từ `sm`.
  */
 export const StructureDonutCardSkeleton = ({
   rows = 4,
   splitDivider = false,
   footerRow = false,
-  legendLayout = "side",
+  legendLayout = "below-split",
 }: {
   rows?: number;
   splitDivider?: boolean;
   footerRow?: boolean;
   legendLayout?: "side" | "below-split";
 }) => (
-  <SectionCardSkeleton>
+  <SectionCardSkeleton className="h-full">
     <div className="@container">
       {legendLayout === "below-split" ? (
         <div className="grid grid-cols-1 items-center justify-items-center gap-4">
-          <div className="mx-auto w-36 max-w-40">
+          <div className="mx-auto w-40 shrink-0">
             <DonutRingSkeleton className="w-full" />
           </div>
-          <LegendSkeleton rows={rows} columns={2} />
+          <div className="border-border w-full border-t pt-3">
+            <LegendSkeleton rows={rows} columns={2} />
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">

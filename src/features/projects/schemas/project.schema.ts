@@ -29,6 +29,7 @@ import {
   type ProjectProgressWritePayload,
   type ProjectResourceBreakdown,
   type ProjectResources,
+  type ProjectResourcesPayload,
   type ProjectUpdatePayload,
 } from "../types/project.type";
 
@@ -73,6 +74,24 @@ export const toProjectResourcesForm = (resources: ProjectDetail["resources"]): P
   return next;
 };
 
+const costAmount = z.number("Nhập số tiền.").min(0, "Số tiền không được âm.");
+
+/** Map chi phí mỗi thành viên từ `resources.items[].unitCost` của GET detail → object form (chưa nhập = 0). */
+export const toProjectResourceCostsForm = (
+  resources: ProjectDetail["resources"],
+): Record<(typeof PROJECT_RESOURCE_ROLES)[number], number> => {
+  const next = { dev: 0, ba: 0, qa: 0, implementation: 0, supportOps: 0, pmo: 0 };
+  if (!resources || !isResourceBreakdown(resources)) return next;
+  for (const item of resources.items) {
+    const key = BE_RESOURCE_ROLE_TO_FORM[item.role];
+    const unitCost = item.unitCost;
+    if (key && typeof unitCost === "number" && Number.isFinite(unitCost)) {
+      next[key] = Math.max(0, unitCost);
+    }
+  }
+  return next;
+};
+
 export const LEGACY_MULTI_INDUSTRY = "__multi__";
 
 export const projectSchema = z
@@ -110,6 +129,15 @@ export const projectSchema = z
         .int("Số nhân sự phải là số nguyên.")
         .min(0, "Số nhân sự không được âm."),
       pmo: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
+    }),
+    /** Chi phí cho mỗi thành viên của từng vị trí, số tiền VND (0 = chưa nhập, gửi BE là null). */
+    resourceCosts: z.object({
+      dev: costAmount,
+      ba: costAmount,
+      qa: costAmount,
+      implementation: costAmount,
+      supportOps: costAmount,
+      pmo: costAmount,
     }),
     architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
     technologyStack: z.string().trim().max(1000, "Công nghệ tối đa 1000 ký tự."),
@@ -164,6 +192,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   industryId: "none",
   salesUserIds: [],
   resources: { ...EMPTY_PROJECT_RESOURCES },
+  resourceCosts: { dev: 0, ba: 0, qa: 0, implementation: 0, supportOps: 0, pmo: 0 },
   architectureType: "none",
   technologyStack: "",
   objective: "",
@@ -215,12 +244,24 @@ const emptyToNull = (value: string): string | null => {
   return trimmed.length > 0 ? trimmed : null;
 };
 
-const resourcesOf = (values: ProjectFormValues): ProjectResources => {
+const costOrNull = (value: number | undefined): number | null =>
+  typeof value === "number" && value > 0 ? value : null;
+
+const resourcesOf = (values: ProjectFormValues): ProjectResourcesPayload => {
   const resources = { ...EMPTY_PROJECT_RESOURCES };
   for (const role of PROJECT_RESOURCE_ROLES) {
     resources[role] = values.resources[role] ?? 0;
   }
-  return resources;
+  const costs = values.resourceCosts;
+  return {
+    ...resources,
+    devCost: costOrNull(costs.dev),
+    baCost: costOrNull(costs.ba),
+    qaCost: costOrNull(costs.qa),
+    implementationCost: costOrNull(costs.implementation),
+    supportOpsCost: costOrNull(costs.supportOps),
+    pmoCost: costOrNull(costs.pmo),
+  };
 };
 
 /** `includeIndustries = false` (mục Chuyển đổi số ẩn ô lĩnh vực): bỏ field để BE giữ nguyên, không gửi `[]` làm xoá. */
@@ -284,6 +325,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   statusChangeReason: "",
   salesUserIds: record.salesUserIds ?? [],
   resources: toProjectResourcesForm(record.resources),
+  resourceCosts: toProjectResourceCostsForm(record.resources),
 });
 
 export const toProjectCreate = (
@@ -292,6 +334,10 @@ export const toProjectCreate = (
 ): ProjectCreatePayload => ({
   code: values.code.trim(),
   ...profileFieldsOf(values, options),
+  // Form tạo mới không có ô Kỹ thuật / Mục tiêu / Giá trị: chưa nhập thì gửi null (không phải "").
+  technologyStack: emptyToNull(values.technologyStack),
+  objective: emptyToNull(values.objective),
+  businessValue: emptyToNull(values.businessValue),
   customerPartnerId:
     values.customerPartnerId === "none" || !values.customerPartnerId.trim()
       ? null

@@ -3,7 +3,6 @@
 import type { ProjectDetail } from "../types/project.type";
 import { ProjectGeneralSection } from "./form/ProjectGeneralSection";
 import { ProjectPlanSection } from "./form/ProjectPlanSection";
-import { ProjectProfileSection } from "./form/ProjectProfileSection";
 import { ProjectStaffingSection } from "./form/ProjectStaffingSection";
 
 interface ProjectFormFieldsProps {
@@ -26,7 +25,6 @@ export const ProjectFormFields = ({
       onPendingLogoChange={onPendingLogoChange}
     />
     <ProjectStaffingSection />
-    <ProjectProfileSection />
     <ProjectPlanSection />
   </div>
 );

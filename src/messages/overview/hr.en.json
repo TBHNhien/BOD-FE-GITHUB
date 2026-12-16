@@ -133,10 +133,10 @@
     "title": "Tenure",
     "subtitle": "By Length Of Service",
     "aria": "Donut chart of headcount by tenure",
-    "under3m": "Under 3M",
-    "from3to6m": "Under 6M",
-    "from6to12m": "Under 1Y",
-    "over1y": "Over 1Y"
+    "under3m": "Under 3 Months",
+    "from3to6m": "Under 6 Months",
+    "from6to12m": "Under 1 Year",
+    "over1y": "Over 1 Year"
   },
   "openings": {
     "title": "Open Positions (Top 5)",
@@ -205,14 +205,14 @@
   },
   "sections": {
     "info": "Workforce Metrics & Averages",
-    "structure": "Structure & Classification",
+    "structure": "Overview",
     "orgChart": "Organization Chart"
   },
   "divisions": {
     "project": "Projects",
     "saas": "MebiOS Products",
-    "backoffice": "HR – Accounting – Legal",
-    "bod": "Executive board"
+    "backoffice": "Accounting, HR and Admin",
+    "bod": "Board of Directors"
   },
   "headcountFlow": {
     "title": "Workforce",
@@ -220,7 +220,7 @@
     "existing": "Existing",
     "hires": "New Hires",
     "leavers": "Leavers",
-    "avgCostLabel": "Avg Salary",
+    "avgCostLabel": "Average Salary",
     "avgCostUnit": "/ Person / Month"
   }
 }

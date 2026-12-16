@@ -21,16 +21,20 @@ const FinanceRow = ({
   icon: Icon,
   label,
   value,
+  note,
 }: {
   icon: LucideIcon;
   label: string;
   value: string;
+  /** Ghi chú nhỏ dưới số tiền (VD: công thức tính). */
+  note?: string;
 }) => (
   <div className="bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5">
     <Icon aria-hidden className="text-primary size-4 shrink-0" />
     <div className="min-w-0">
       <p className="text-muted-foreground text-xs leading-snug">{label}</p>
       <p className="text-foreground text-base font-bold tabular-nums">{value}</p>
+      {Boolean(note) && <p className="text-muted-foreground text-xs leading-snug">{note}</p>}
     </div>
   </div>
 );
@@ -75,7 +79,12 @@ export const PortfolioFinanceGroup = ({
         value={money(group.totalRecognizedRevenue)}
       />
       <FinanceRow icon={Coins} label={t("cost")} value={money(group.totalCost)} />
-      <FinanceRow icon={Percent} label={t("grossProfit")} value={profitText} />
+      <FinanceRow
+        icon={Percent}
+        label={t("grossProfit")}
+        value={profitText}
+        note={t("grossProfitNote")}
+      />
 
       <div className="text-muted-foreground space-y-1 pt-1 text-xs">
         {group.missingFinancialDataCount > 0 && (

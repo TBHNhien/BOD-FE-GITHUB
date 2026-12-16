@@ -82,6 +82,11 @@ const quarterOfStartDate = (startDate: string | null): number | null => {
   return Math.floor((month - 1) / 3) + 1;
 };
 
+const ROMAN_QUARTERS = ["I", "II", "III", "IV"] as const;
+
+/** Quý 1–4 → I–IV cho nhãn nhóm quý. */
+const toRomanQuarter = (quarter: number): string => ROMAN_QUARTERS[quarter - 1] ?? String(quarter);
+
 /** Luật lưới 3:9: mỗi thẻ dự án chiếm cố định 1/3 bề rộng trên màn rộng (`xl:grid-cols-3`), 2 cột trên `md`, 1 cột trên mobile. */
 const SUBGROUP_GRID_CLASS = "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3";
 
@@ -182,6 +187,19 @@ export const ProjectPortfolioView = () => {
     setListPage(1);
     void setParams({ featuredTab: tab });
   };
+
+  const featured = data?.featuredProjects;
+  // Tab có 0 dự án bị khoá (trừ tab đang chọn, để không kẹt người dùng ở tab rỗng).
+  const featuredTabs: { value: FeaturedTabUi; label: string; count: number }[] = [
+    { value: "ALL", label: t("portfolio.list.tabAll"), count: featured?.allCount ?? 0 },
+    {
+      value: "IN_PROGRESS",
+      label: t("status.inProgress"),
+      count: featured?.inProgressCount ?? 0,
+    },
+    { value: "COMPLETED", label: t("status.completed"), count: featured?.completedCount ?? 0 },
+    { value: "DELAYED", label: t("status.delayed"), count: featured?.delayedCount ?? 0 },
+  ];
 
   const summary = data?.summary ?? {
     totalProjects: 0,
@@ -752,18 +770,15 @@ export const ProjectPortfolioView = () => {
                     onValueChange={(value) => setFeaturedTab(value as FeaturedTabUi)}
                   >
                     <TabsList className="flex-nowrap whitespace-nowrap">
-                      <TabsTrigger value="ALL">
-                        {t("portfolio.list.tabAll")} ({data!.featuredProjects.allCount})
-                      </TabsTrigger>
-                      <TabsTrigger value="IN_PROGRESS">
-                        {t("status.inProgress")} ({data!.featuredProjects.inProgressCount})
-                      </TabsTrigger>
-                      <TabsTrigger value="COMPLETED">
-                        {t("status.completed")} ({data!.featuredProjects.completedCount})
-                      </TabsTrigger>
-                      <TabsTrigger value="DELAYED">
-                        {t("status.delayed")} ({data!.featuredProjects.delayedCount})
-                      </TabsTrigger>
+                      {featuredTabs.map((tab) => (
+                        <TabsTrigger
+                          key={tab.value}
+                          value={tab.value}
+                          disabled={tab.count === 0 && params.featuredTab !== tab.value}
+                        >
+                          {tab.label} ({tab.count})
+                        </TabsTrigger>
+                      ))}
                     </TabsList>
                   </Tabs>
                 </div>
@@ -780,7 +795,9 @@ export const ProjectPortfolioView = () => {
                       const isCollapsed = Boolean(collapsedQuarters[group.key]);
                       const quarterLabel =
                         group.quarter !== null
-                          ? t("portfolio.list.quarterLabel", { quarter: group.quarter })
+                          ? t("portfolio.list.quarterLabel", {
+                              quarter: toRomanQuarter(group.quarter),
+                            })
                           : t("portfolio.list.noStartDateLabel");
                       const quarterCountLabel = t("portfolio.list.projectCount", {
                         count: group.items.length,

@@ -9,7 +9,7 @@ import { StructureDonutCardSkeleton } from "./StructureDonutCardSkeleton";
 
 const PILLAR_ROWS = [0, 1, 2] as const;
 
-/** Thân màn 1.3 Kinh Doanh: Doanh thu 3 mảng (3 donut) + Phân bổ khách hàng (biểu đồ đường | 3 dòng mảng). */
+/** Thân màn 1.3 Kinh Doanh: Doanh thu 3 mảng (3 donut) + 2 biểu đồ đường Khách hàng & Account Subsystem. */
 export const GeneralDashboardSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan kinh doanh..." className="space-y-7">
     <OverviewGroupSkeleton>
@@ -21,26 +21,29 @@ export const GeneralDashboardSkeleton = () => (
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>
-      <SectionCardSkeleton headerRight>
-        <div className="grid grid-cols-1 items-center gap-6 pt-1.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          {/* Tỷ lệ đúng bằng viewBox 680×270 của biểu đồ thật để cao bằng nhau ở mọi bề rộng. */}
-          <ChartSkeleton bars={12} className="aspect-[680/270] w-full" />
-          <div className="divide-border divide-y">
-            {PILLAR_ROWS.map((row) => (
-              <div
-                key={row}
-                className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="flex items-center gap-2">
-                  <Skeleton className="size-2.5 shrink-0 rounded-xs" />
-                  <Skeleton className="h-3 w-24" />
-                </div>
-                <Skeleton className="h-3 w-28" />
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        {[0, 1].map((cardIdx) => (
+          <SectionCardSkeleton key={cardIdx} headerRight className="h-full">
+            <div className="flex flex-col gap-4 pt-1">
+              <ChartSkeleton bars={12} className="mx-auto aspect-[640/276] w-full max-w-2xl" />
+              <div className="border-border divide-border/75 divide-y divide-dashed border-t pt-3">
+                {PILLAR_ROWS.map((row) => (
+                  <div
+                    key={row}
+                    className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="size-2.5 shrink-0 rounded-xs" />
+                      <Skeleton className="h-3 w-28" />
+                    </div>
+                    <Skeleton className="h-3 w-24" />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </SectionCardSkeleton>
+            </div>
+          </SectionCardSkeleton>
+        ))}
+      </div>
     </OverviewGroupSkeleton>
   </SkeletonStatus>
 );

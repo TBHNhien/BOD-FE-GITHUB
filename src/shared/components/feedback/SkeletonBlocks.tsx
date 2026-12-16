@@ -137,11 +137,14 @@ export const SectionCardSkeleton = ({
   </div>
 );
 
-/** Chú giải kiểu `DonutLegend`: chấm màu + tên bên trái, số bên phải. */
+/** Chú giải kiểu `DonutLegend`: chấm màu + tên bên trái, số bên phải, vạch đứt ngang giữa từng dòng. */
 const LegendSkeletonColumn = ({ rows = 4, className }: { rows?: number; className?: string }) => (
-  <div className={cn("w-full space-y-2.5", className)}>
+  <div className={cn("divide-border/75 w-full divide-y divide-dashed", className)}>
     {Array.from({ length: rows }).map((_, idx) => (
-      <div key={idx} className="flex items-center justify-between gap-3">
+      <div
+        key={idx}
+        className="flex items-center justify-between gap-3 py-1.5 first:pt-0 last:pb-0"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <Skeleton className="size-2.5 shrink-0 rounded-xs" />
           <Skeleton className="h-3 w-20" />

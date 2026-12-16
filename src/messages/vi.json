@@ -626,6 +626,10 @@
     "staffing": {
       "title": "Cơ Cấu Nhân Sự",
       "total": "Tổng {count} người",
+      "headcount": "Số lượng",
+      "costPerMember": "Chi phí mỗi thành viên",
+      "subtotal": "Tạm tính: {value}",
+      "totalCost": "Chi phí nhân sự tạm tính {value}",
       "roles": {
         "dev": "DEV",
         "ba": "BA",
@@ -2189,7 +2193,7 @@
       "subtitle": "Toàn cảnh danh mục dự án: cơ cấu, tiến độ, tài chính và tình trạng từng dự án.",
       "sections": {
         "overview": "Tổng Quan",
-        "pnl": "Hiệu Quả Tài Chính (P&L)",
+        "pnl": "Hiệu Quả Tài Chính",
         "list": "Danh Sách Dự Án Triển Khai"
       },
       "filters": {
@@ -2212,10 +2216,11 @@
       },
       "financeCard": {
         "title": "Tổng Quan Tài Chính Danh Mục",
-        "contract": "Giá Trị HĐ",
-        "revenue": "Doanh Thu Ghi Nhận",
+        "contract": "Tổng Giá Trị",
+        "revenue": "Tổng Đã Thu",
         "cost": "Tổng Chi Phí",
-        "grossProfit": "Lợi Nhuận Gộp",
+        "grossProfit": "Lợi Nhuận",
+        "grossProfitNote": "(Tổng Đã Thu − Tổng Chi Phí)",
         "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
         "noData": "Chưa có dữ liệu",
         "currencyGroup": "Tiền tệ {currency}",

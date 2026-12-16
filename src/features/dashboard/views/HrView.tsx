@@ -27,8 +27,45 @@ import { hrQueries } from "../queries/hr.queries";
 import type { HrDepartment, HrKpi } from "../types/hr.type";
 
 const TENURE_COLORS = CHART_PALETTE;
-/** Hiện hữu · Tuyển mới (xanh) · Nghỉ việc (đỏ). */
+/** Hiện hữu · Tuyển mới (xanh). */
 const FLOW_COLORS = ["var(--chart-4)", "var(--success)"] as const;
+/** Thứ tự ưu tiên các mốc thâm niên (họp BOD 16/12: cột trái = Năm, cột phải = Tháng). */
+const TENURE_ORDER: readonly string[] = ["over1y", "from6to12m", "from3to6m", "under3m"];
+const TENURE_MONTH_CODES: readonly string[] = ["from3to6m", "under3m"];
+
+/** Thứ tự ưu tiên phòng ban theo họp BOD 16/12: Ban Điều Hành → Quản Lý Dự Án → Kế Toán HCNS → các khối còn lại. */
+const departmentPriorityOf = (label: string): number => {
+  const normalized = label.toLowerCase();
+  if (
+    normalized.includes("ban điều hành") ||
+    normalized.includes("bđh") ||
+    normalized.includes("bod") ||
+    normalized.includes("board")
+  ) {
+    return 0;
+  }
+  if (
+    normalized.includes("quản lý dự án") ||
+    normalized.includes("qlda") ||
+    normalized.includes("project management")
+  ) {
+    return 1;
+  }
+  if (
+    normalized.includes("kế toán") ||
+    normalized.includes("hành chính") ||
+    normalized.includes("nhân sự") ||
+    normalized.includes("kt-ns") ||
+    normalized.includes("hcns") ||
+    normalized.includes("accounting")
+  ) {
+    return 2;
+  }
+  if (normalized.includes("dự án") || normalized.includes("project")) return 3;
+  if (normalized.includes("mebios") || normalized.includes("saas")) return 4;
+  if (normalized.includes("chuyển đổi số") || normalized.includes("cđs")) return 5;
+  return 10;
+};
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
 const buildDivisionRows = (
@@ -142,12 +179,17 @@ export const HrView = () => {
     bod: t("divisions.bod"),
   });
 
-  // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
-  // Chỉ có 2 mốc "> 6 tháng" (6 – < 12 tháng) và "> 1 năm".
-  const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
-    ...row,
-    label: tTenure(row.code),
-  }));
+  // Thâm niên: BE hr-overview trả → sắp theo thứ tự chuẩn (Năm bên trái, Tháng bên phải).
+  const tenureRows: HrDonutRow[] = [...(data?.tenures ?? [])]
+    .sort((a, b) => {
+      const idxA = TENURE_ORDER.indexOf(a.code);
+      const idxB = TENURE_ORDER.indexOf(b.code);
+      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+    })
+    .map((row) => ({
+      ...row,
+      label: tTenure(row.code),
+    }));
 
   // Section 3: Org Chart thật; chưa có đơn vị nào thì thẻ hiện "chưa có dữ liệu".
   const orgRoots = orgTreeQuery.data ?? [];
@@ -174,8 +216,12 @@ export const HrView = () => {
     }))
     .filter((row) => row.headcount > 0);
   const fallbackStructureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;
-  const structureRows =
+  const rawStructureRows =
     enteredDepartmentRows.length > 0 ? enteredDepartmentRows : fallbackStructureRows;
+  const structureRows = [...rawStructureRows].sort((a, b) => {
+    const priorityDiff = departmentPriorityOf(a.label) - departmentPriorityOf(b.label);
+    return priorityDiff !== 0 ? priorityDiff : b.headcount - a.headcount;
+  });
 
   return (
     <Page
@@ -240,7 +286,6 @@ export const HrView = () => {
               />
               <HrDonutCard
                 titleIcon={ChartPie}
-                sortDesc
                 title={t("structure.title")}
                 subtitle={t("structure.subtitle")}
                 centerLabel={t("structure.center")}
@@ -254,6 +299,7 @@ export const HrView = () => {
                 centerLabel={t("structure.center")}
                 ariaLabel={t("tenures.aria")}
                 rows={tenureRows}
+                rightColumnCodes={TENURE_MONTH_CODES}
                 palette={TENURE_COLORS}
               />
             </div>

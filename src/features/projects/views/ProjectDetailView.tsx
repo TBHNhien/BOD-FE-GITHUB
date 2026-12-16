@@ -7,7 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Eye, Save } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -29,7 +29,7 @@ import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectDetailSkeleton } from "../components/skeletons/ProjectDetailSkeleton";
-import { isClosedLifecycleStatus } from "../constants/project.constants";
+import { PROJECT_RESOURCE_ROLES, isClosedLifecycleStatus } from "../constants/project.constants";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
@@ -81,6 +81,20 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       form.reset(toProjectFormValues(query.data), { keepDirtyValues: true });
     }
   }, [form, query.data]);
+
+  const [watchedResources, watchedResourceCosts] = useWatch({
+    control: form.control,
+    name: ["resources", "resourceCosts"],
+  });
+  const isResourceCostEdited =
+    Object.keys(form.formState.dirtyFields.resourceCosts ?? {}).length > 0;
+  // Tính trên FE: Nhân sự = Σ (số lượng × chi phí mỗi thành viên) theo vị trí; chỉ áp khi người dùng đã sửa chi phí.
+  const personnelCost = isResourceCostEdited
+    ? PROJECT_RESOURCE_ROLES.reduce(
+        (sum, role) => sum + (watchedResources?.[role] ?? 0) * (watchedResourceCosts?.[role] ?? 0),
+        0,
+      )
+    : null;
 
   const { submitForm, submitFormAsync } = useFormAction({
     form,
@@ -220,6 +234,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}
                 canUpdate={canUpdate}
+                personnelCost={personnelCost}
               />
             </TabsContent>
 

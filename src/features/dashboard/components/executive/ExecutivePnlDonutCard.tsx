@@ -4,9 +4,16 @@ import { calculateDonutShare } from "@/shared/utils/donut.utils";
 
 import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import { BriefcaseBusiness, Scale } from "lucide-react";
+import { BriefcaseBusiness, CircleDollarSign, Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AnimatedNumber, DonutChart, DonutLegend, SectionCard } from "@/shared/components";
+import {
+  AnimatedNumber,
+  DonutChart,
+  DonutLegend,
+  SectionCard,
+  type DonutLegendItem,
+} from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
 
 export interface PnlOverviewFigures {
@@ -59,11 +66,39 @@ export const ExecutivePnlDonutCard = ({
     },
   ];
 
+  const sliceLegendItems: DonutLegendItem[] = items.map((item) => ({
+    key: item.key,
+    label: item.label,
+    color: item.color,
+    value: hasData ? formatBillionVnd(item.value) : "—",
+    share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
+  }));
+
+  const summaryLegendItems: DonutLegendItem[] = [
+    {
+      key: "revenue",
+      label: t("revenue"),
+      icon: <CircleDollarSign aria-hidden className="text-success size-3" />,
+      value: hasData ? formatBillionVnd(revenueBillion) : "—",
+    },
+    {
+      key: "opportunity",
+      label: t("opportunity"),
+      icon: <BriefcaseBusiness aria-hidden className="text-primary size-3" />,
+      value: opportunityBillion !== null ? formatBillionVnd(opportunityBillion) : "—",
+    },
+  ];
+
   return (
-    <SectionCard mock={mock} titleIcon={Scale} title={t("title")} className={className}>
+    <SectionCard
+      mock={mock}
+      titleIcon={Scale}
+      title={t("title")}
+      className={cn("h-full", className)}
+    >
       <div className="@container">
-        <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">
-          <div className="mx-auto w-36 max-w-40 sm:@min-[18rem]:w-full">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-4">
+          <div className="mx-auto w-40 shrink-0">
             <DonutChart
               fluid
               size={160}
@@ -93,27 +128,13 @@ export const ExecutivePnlDonutCard = ({
               }
             />
           </div>
-          <DonutLegend
-            className="w-full grid-cols-[minmax(0,1fr)_auto]"
-            hoveredLabel={hoveredLabel}
-            onHoverChange={setHoveredLabel}
-            items={items.map((item) => ({
-              key: item.key,
-              label: item.label,
-              color: item.color,
-              value: hasData ? formatBillionVnd(item.value) : "—",
-              share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
-            }))}
-          />
-        </div>
-        <div className="border-border mt-4 flex items-center justify-between gap-3 border-t pt-3 text-xs">
-          <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
-            <BriefcaseBusiness aria-hidden className="text-success size-4 shrink-0" />
-            {t("opportunity")}
-          </span>
-          <span className="text-foreground font-semibold tabular-nums">
-            {opportunityBillion !== null ? formatBillionVnd(opportunityBillion) : "—"}
-          </span>
+          <div className="border-border w-full border-t pt-3">
+            <DonutLegend
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
+              columnGroups={[sliceLegendItems, summaryLegendItems]}
+            />
+          </div>
         </div>
       </div>
     </SectionCard>

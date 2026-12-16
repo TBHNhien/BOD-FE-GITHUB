@@ -30,13 +30,14 @@ interface StructureDonutCardProps {
   /** Click legend (VD: drill-down Tỉnh). */
   onItemClick?: (key: string) => void;
   /**
-   * `side` (mặc định): vòng | chú giải 6:6. `below-split`: vòng ở trên, chú giải bên dưới chia 2 cột
-   * ngăn bởi vạch đứt, đọc theo hàng (1 | 2, 3 | 4…) — ngoại lệ BOD cho màn 1.3 Kinh Doanh để tên hiện đủ.
+   * `below-split` (mặc định — chuẩn họp BOD 16/12): vòng ở trên, đường nét liền phân cách,
+   * chú giải bên dưới chia 2 cột ngăn bởi vạch đứt dọc và vạch đứt ngang giữa các dòng.
+   * `side`: giữ tương thích nếu có màn cũ muốn đặt vòng bên trái.
    */
   legendLayout?: "side" | "below-split";
 }
 
-/** Cơ cấu doanh thu / chi phí theo hạng mục. Chia cột cứng 6:6 để thẳng hàng trên cả mobile lẫn desktop. */
+/** Cơ cấu doanh thu / chi phí theo hạng mục — chuẩn Card Biểu Đồ Tròn 2 cột (họp BOD 16/12). */
 export const StructureDonutCard = ({
   title,
   centerLabel,
@@ -47,7 +48,7 @@ export const StructureDonutCard = ({
   mock = false,
   splitDivider = false,
   onItemClick,
-  legendLayout = "side",
+  legendLayout = "below-split",
 }: StructureDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
@@ -67,7 +68,12 @@ export const StructureDonutCard = ({
   };
 
   return (
-    <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
+    <SectionCard
+      mock={mock}
+      titleIcon={titleIcon}
+      title={title}
+      className={cn("h-full", className)}
+    >
       <div className="@container">
         <div
           className={cn(
@@ -76,7 +82,7 @@ export const StructureDonutCard = ({
               "sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4",
           )}
         >
-          <div className={cn("mx-auto w-36 max-w-40", !isBelowSplit && "sm:@min-[18rem]:w-full")}>
+          <div className={cn("mx-auto w-40 shrink-0", !isBelowSplit && "sm:@min-[18rem]:w-full")}>
             <DonutChart
               fluid
               size={160}
@@ -105,7 +111,9 @@ export const StructureDonutCard = ({
             />
           </div>
           {isBelowSplit ? (
-            <DonutLegend columns={2} items={legendItems} {...legendProps} />
+            <div className="border-border w-full border-t pt-3">
+              <DonutLegend columns={2} items={legendItems} {...legendProps} />
+            </div>
           ) : (
             <div
               className={cn(

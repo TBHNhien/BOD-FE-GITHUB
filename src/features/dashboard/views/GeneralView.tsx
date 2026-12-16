@@ -20,6 +20,7 @@ import {
   BusinessCustomerBarCard,
   type CustomerPillarItem,
 } from "../components/general/BusinessCustomerBarCard";
+import { MebiOsSubsystemAccountLineCard } from "../components/general/MebiOsSubsystemAccountLineCard";
 import { GeneralDashboardSkeleton } from "../components/skeletons/GeneralDashboardSkeleton";
 import {
   MONTH_YEAR_PERIOD_VALUES,
@@ -46,7 +47,7 @@ const toShareItems = (
   return raw.map((item) => ({
     key: item.key,
     label: item.label,
-    valueBillion: Math.round(item.valueBillion * 100) / 100,
+    valueBillion: Math.round(item.valueBillion * 1000) / 1000,
     percent: total > 0 ? Math.round((item.valueBillion / total) * 100) : 0,
   }));
 };
@@ -210,7 +211,7 @@ export const GeneralView = () => {
       items: provinces.map((p) => ({
         key: String(p.provinceId),
         label: p.provinceName,
-        valueBillion: Math.round((p.revenue / BILLION) * 100) / 100,
+        valueBillion: Math.round((p.revenue / BILLION) * 1000) / 1000,
         percent: p.percentage,
       })),
     };
@@ -305,20 +306,33 @@ export const GeneralView = () => {
             icon={UsersRound}
             tier="primary"
           >
-            {segmentsQuery.isLoading && <Skeleton className="h-72 w-full rounded-2xl" />}
-            {segmentsQuery.isError && (
-              <ErrorState
-                error={segmentsQuery.error}
-                onRetry={() => void segmentsQuery.refetch()}
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+              {segmentsQuery.isLoading && <Skeleton className="h-80 w-full rounded-2xl" />}
+              {segmentsQuery.isError && (
+                <ErrorState
+                  error={segmentsQuery.error}
+                  onRetry={() => void segmentsQuery.refetch()}
+                />
+              )}
+              {segmentsQuery.isSuccess && (
+                <BusinessCustomerBarCard
+                  items={customerPillars}
+                  monthlyTrend={segmentsQuery.data.monthlyTrend ?? []}
+                  total={segmentsQuery.data.totalCount}
+                />
+              )}
+
+              {/* Chờ BE bổ sung API trả số lượng account theo từng subsystem MebiOS theo tháng (họp BOD 16/12). */}
+              <MebiOsSubsystemAccountLineCard
+                series={(portfolio?.saasProducts ?? []).map((product) => ({
+                  key: String(product.id),
+                  label: product.name,
+                  monthlyCounts: [],
+                  currentCount: 0,
+                }))}
+                totalAccounts={0}
               />
-            )}
-            {segmentsQuery.isSuccess && (
-              <BusinessCustomerBarCard
-                items={customerPillars}
-                monthlyTrend={segmentsQuery.data.monthlyTrend ?? []}
-                total={segmentsQuery.data.totalCount}
-              />
-            )}
+            </div>
           </OverviewGroup>
         </div>
       )}

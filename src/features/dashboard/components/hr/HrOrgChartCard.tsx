@@ -1,5 +1,6 @@
 "use client";
 
+import { UsersRound } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
 import { ErrorState, Skeleton, ZoomControls } from "@/shared/components";
@@ -16,24 +17,25 @@ interface HrOrgChartCardProps {
   className?: string;
 }
 
-const Stem = ({ className = "h-4" }: { className?: string }) => (
-  <span aria-hidden className={`bg-success/60 w-px ${className}`} />
+const Stem = ({ className = "h-5" }: { className?: string }) => (
+  <span aria-hidden className={cn("bg-primary/45 w-px", className)} />
 );
 
 const DeptCard = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
-  <div className="border-success/50 bg-muted/50 flex h-full w-full flex-col items-center gap-1 rounded-xl border px-3 py-2.5 text-center">
-    <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
+  <div className="bg-card border-border border-t-primary/75 hover:border-primary/55 flex h-full w-full flex-col items-center gap-2 rounded-2xl border border-t-2 px-4 py-3 text-center shadow-2xs transition-all duration-200 hover:shadow-sm">
+    <span className="text-foreground w-full text-xs leading-snug font-semibold">
       {resolveOrgNodeLabel(node, locale)}
     </span>
-    <span className="text-foreground mt-auto text-xl font-bold tracking-tight tabular-nums">
-      {formatNumber(node.headcount)}
+    <span className="border-border/75 text-foreground mt-auto inline-flex items-center justify-center gap-1.5 border-t border-dashed pt-2 text-lg font-extrabold tracking-tight tabular-nums">
+      <UsersRound aria-hidden className="text-primary size-4 shrink-0" />
+      <span>{formatNumber(node.headcount)}</span>
     </span>
   </div>
 );
 
 /**
  * Một hàng đơn vị cùng cấp. Lưới 2 hàng (thẻ / nhánh con) với `subgrid` để các thẻ cùng hàng cao bằng nhau,
- * còn nhánh con của từng thẻ vẫn thả xuống riêng. Đường nối chỉ là nét thẳng, không mũi tên/icon.
+ * còn nhánh con của từng thẻ vẫn thả xuống riêng. Đường nối nét mảnh đồng nhất màu thương hiệu.
  */
 const OrgTreeRow = ({ nodes, locale }: { nodes: readonly OrgChartNode[]; locale: string }) => {
   if (nodes.length === 0) return null;
@@ -44,23 +46,23 @@ const OrgTreeRow = ({ nodes, locale }: { nodes: readonly OrgChartNode[]; locale:
       {nodes.map((node, index) => (
         <div
           key={node.id}
-          className="relative row-span-2 grid grid-rows-subgrid justify-items-center px-2"
+          className="relative row-span-2 grid grid-rows-subgrid justify-items-center px-2.5"
         >
           {hasSiblings && index > 0 && (
-            <span aria-hidden className="border-success/60 absolute top-0 left-0 w-1/2 border-t" />
+            <span aria-hidden className="border-primary/45 absolute top-0 left-0 w-1/2 border-t" />
           )}
           {hasSiblings && index < nodes.length - 1 && (
-            <span aria-hidden className="border-success/60 absolute top-0 right-0 w-1/2 border-t" />
+            <span aria-hidden className="border-primary/45 absolute top-0 right-0 w-1/2 border-t" />
           )}
           <div className="flex flex-col items-center">
-            <Stem className="h-4" />
-            <div className="flex w-56 flex-1 flex-col">
+            <Stem className="h-5" />
+            <div className="flex w-52 flex-1 flex-col">
               <DeptCard node={node} locale={locale} />
             </div>
           </div>
           {node.children.length > 0 ? (
             <div className="flex flex-col items-center">
-              <Stem />
+              <Stem className="h-5" />
               <OrgTreeRow nodes={node.children} locale={locale} />
             </div>
           ) : (
@@ -76,8 +78,8 @@ const RolePill = ({ label, tone }: { label: string; tone: "bod" | "exec" }) => (
   <span
     className={
       tone === "bod"
-        ? "border-warning/90 bg-warning-soft text-foreground inline-flex rounded-xl border px-6 py-1.5 text-sm font-bold"
-        : "border-success/50 bg-success-soft text-foreground inline-flex rounded-xl border px-5 py-1.5 text-sm font-semibold"
+        ? "border-warning/80 bg-warning-soft text-foreground inline-flex items-center rounded-2xl border px-7 py-2 text-sm font-bold tracking-tight shadow-2xs"
+        : "border-primary/45 bg-primary-soft text-foreground inline-flex items-center rounded-2xl border px-6 py-2 text-sm font-semibold tracking-tight shadow-2xs"
     }
   >
     {label}
@@ -140,7 +142,10 @@ export const HrOrgChartCard = ({
         <p className="text-muted-foreground py-6 text-center text-sm">{t("orgChart.empty")}</p>
       )}
       {!error && !isLoading && bod ? (
-        <div ref={viewportRef} className="max-h-[70vh] overflow-auto">
+        <div
+          ref={viewportRef}
+          className="bg-muted/25 border-border/60 max-h-[70vh] overflow-auto rounded-xl border px-4 py-6"
+        >
           <div ref={contentRef} className="flex min-w-max flex-col items-center" style={{ zoom }}>
             <RolePill tone="bod" label={resolveOrgNodeLabel(bod, locale)} />
             {levelOne.length === 0 ? (
@@ -155,11 +160,11 @@ export const HrOrgChartCard = ({
                     {exec.children.length > 0 ? (
                       <>
                         <RolePill tone="exec" label={resolveOrgNodeLabel(exec, locale)} />
-                        <Stem className="h-3" />
+                        <Stem className="h-4" />
                         <OrgTreeRow nodes={exec.children} locale={locale} />
                       </>
                     ) : (
-                      <div className="w-56">
+                      <div className="w-52">
                         <DeptCard node={exec} locale={locale} />
                       </div>
                     )}

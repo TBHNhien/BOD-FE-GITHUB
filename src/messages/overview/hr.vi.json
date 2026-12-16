@@ -133,10 +133,10 @@
     "title": "Thâm Niên",
     "subtitle": "Theo Thời Gian Gắn Bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
-    "under3m": "Dưới 3T",
-    "from3to6m": "Dưới 6T",
-    "from6to12m": "Dưới 1Y",
-    "over1y": "Trên 1Y"
+    "under3m": "Dưới 3 Tháng",
+    "from3to6m": "Dưới 6 Tháng",
+    "from6to12m": "Dưới 1 Năm",
+    "over1y": "Trên 1 Năm"
   },
   "openings": {
     "title": "Vị Trí Đang Tuyển (Top 5)",
@@ -205,14 +205,14 @@
   },
   "sections": {
     "info": "Nhân Sự",
-    "structure": "Phân Loại",
+    "structure": "Tổng Quan",
     "orgChart": "Sơ Đồ Tổ Chức"
   },
   "divisions": {
     "project": "Dự Án",
     "saas": "MebiOS",
-    "backoffice": "HCNS · KT · Pháp Chế",
-    "bod": "BOD"
+    "backoffice": "Kế Toán Hành Chính Nhân Sự",
+    "bod": "Ban Điều Hành"
   },
   "headcountFlow": {
     "title": "Nhân Sự",
@@ -220,7 +220,7 @@
     "existing": "Hiện Hữu",
     "hires": "Tuyển Mới",
     "leavers": "Nghỉ Việc",
-    "avgCostLabel": "Lương TB",
+    "avgCostLabel": "Lương Trung Bình",
     "avgCostUnit": "/ Người / Tháng"
   }
 }

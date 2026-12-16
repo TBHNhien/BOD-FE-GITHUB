@@ -138,7 +138,7 @@
   "pillars": {
     "projectTitle": "Dự Án",
     "saasTitle": "MebiOS",
-    "dxProvinceTitle": "CĐS Theo Tỉnh",
+    "dxProvinceTitle": "Chuyển Đổi Số",
     "centerRevenue": "Doanh Thu",
     "otherProjects": "Khác",
     "otherProducts": "Khác",
@@ -153,10 +153,17 @@
     "canTho": "Cần Thơ"
   },
   "customerDistribution": {
-    "title": "Theo Mảng Kinh Doanh",
+    "title": "Số Lượng Khách Hàng Theo Mảng Kinh Doanh",
     "subtitle": "Quy mô khách hàng đang phục vụ theo từng mảng",
-    "totalLabel": "Tổng KH",
-    "customerUnit": "{count} KH",
+    "totalLabel": "Tổng Khách Hàng",
+    "customerUnit": "{count} Khách Hàng",
     "provinceUnit": "{count} Tỉnh"
+  },
+  "subsystemAccounts": {
+    "title": "Số Lượng Account Theo Subsystem",
+    "totalLabel": "Tổng Account",
+    "accountUnit": "{count} Account",
+    "empty": "Chưa có dữ liệu số lượng account theo subsystem theo tháng từ hệ thống.",
+    "emptyLegend": "Chưa có danh sách subsystem MebiOS."
   }
 }

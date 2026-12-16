@@ -37,8 +37,13 @@ interface HrDonutCardProps {
   palette?: readonly string[];
   mock?: boolean;
   className?: string;
-  /** Dòng tổng hợp bổ sung vào cùng bảng chú thích (không tô lát vòng, VD Nghỉ Việc · Lương TB). */
+  /** Dòng tổng hợp bổ sung vào cột phải của bảng chú thích (không tô lát vòng, VD Nghỉ Việc · Lương Trung Bình). */
   extraLegendItems?: readonly DonutLegendItem[];
+  /**
+   * Danh sách `row.code` đặt sang cột phải để tách 2 nhóm ngữ nghĩa (VD Thâm niên: trái = Năm, phải = Tháng).
+   * Bỏ trống = rải đều 2 cột trái → phải, trên → dưới (hoặc tách lát / `extraLegendItems` nếu có).
+   */
+  rightColumnCodes?: readonly string[];
   /** Dòng chốt dưới biểu đồ (VD "Bình quân nhân sự: …"). */
   footer?: ReactNode;
   /** Số ở tâm vòng khi khác tổng các phần (VD Quân số nhập tay); mặc định = tổng các phần. */
@@ -46,9 +51,8 @@ interface HrDonutCardProps {
 }
 
 /**
- * BỐ CỤC RIÊNG có chủ đích (BOD 1.2 Nhân Sự), KHÁC các donut dùng chung (`StructureDonutCard`, `LegendDonutCard`…):
- * vòng luôn ở trên, chú giải `số (xx,x%)` bên dưới chia đôi 6-6 trên cả desktop và mobile. Đừng đồng bộ về bố cục chung.
- * Xem AGENTS.md "Donut Layout Exceptions Rule".
+ * Thẻ Biểu Đồ Tròn màn 1.2 Nhân Sự — đồng bộ chuẩn họp BOD 16/12:
+ * vòng cố định ở trên, đường nét liền phân cách, chú giải 2 cột bên dưới (vạch đứt dọc & ngang).
  */
 export const HrDonutCard = ({
   title,
@@ -62,6 +66,7 @@ export const HrDonutCard = ({
   mock = false,
   className,
   extraLegendItems,
+  rightColumnCodes,
   footer,
   centerValue,
 }: HrDonutCardProps) => {
@@ -77,9 +82,18 @@ export const HrDonutCard = ({
     value: formatNumber(row.headcount),
     share: calculateDonutShare(row.headcount, total),
   }));
-  // Chỉ số phụ (Nghỉ việc, Lương TB) nằm chung lưới 2 cột với các lát; chia xen kẽ để đọc ngang theo hàng
-  // (Hiện hữu | Tuyển mới / Nghỉ việc | Lương TB); chỉ các lát donut có tỷ lệ %.
-  const allItems = [...legendItems, ...(extraLegendItems ?? [])];
+
+  const rightCodeSet = rightColumnCodes ? new Set(rightColumnCodes) : null;
+  const columnGroups:
+    readonly [readonly DonutLegendItem[], readonly DonutLegendItem[]] | undefined =
+    extraLegendItems && extraLegendItems.length > 0
+      ? [legendItems, extraLegendItems]
+      : rightCodeSet
+        ? [
+            legendItems.filter((item) => !rightCodeSet.has(item.key)),
+            legendItems.filter((item) => rightCodeSet.has(item.key)),
+          ]
+        : undefined;
 
   return (
     // Canh trên (không centerBody) để vòng của các thẻ cùng hàng thẳng nhau dù thẻ có/không có chân.
@@ -125,12 +139,15 @@ export const HrDonutCard = ({
                 }
               />
             </div>
-            <DonutLegend
-              columns={2}
-              hoveredLabel={hoveredLabel}
-              onHoverChange={setHoveredLabel}
-              items={allItems}
-            />
+            <div className="border-border w-full border-t pt-3">
+              <DonutLegend
+                columns={2}
+                columnGroups={columnGroups}
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
+                items={columnGroups ? undefined : legendItems}
+              />
+            </div>
           </div>
         </div>
       )}

@@ -7,13 +7,15 @@ import {
   SkeletonStatus,
 } from "@/shared/components";
 
-/** Khớp `HrDonutCard` (bố cục riêng): vòng `w-40` ở trên, chú giải (cả chỉ số phụ) chia 2 cột bên dưới. */
+/** Khớp `HrDonutCard`: vòng `w-40` ở trên, đường nét liền phân cách, chú giải chia 2 cột bên dưới. */
 const HrDonutCardSkeleton = ({ rowsPerColumn }: { rowsPerColumn: number }) => (
   <SectionCardSkeleton className="h-full">
     <div className="@container">
       <div className="flex flex-col items-center gap-4">
         <DonutRingSkeleton />
-        <LegendSkeleton rows={rowsPerColumn * 2} columns={2} />
+        <div className="border-border w-full border-t pt-3">
+          <LegendSkeleton rows={rowsPerColumn * 2} columns={2} />
+        </div>
       </div>
     </div>
   </SectionCardSkeleton>

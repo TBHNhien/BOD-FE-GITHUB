@@ -1,13 +1,9 @@
 import dayjs from "dayjs";
 import { URL_DATE_FORMAT } from "@/shared/utils/date.utils";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import {
-  PROJECT_ARCHITECTURE_LIST,
-  PROJECT_RESOURCE_ROLES,
-  TECH_STACK_PRESETS,
-} from "../constants/project.constants";
+import { PROJECT_RESOURCE_ROLES } from "../constants/project.constants";
 import { EMPTY_PROJECT_RESOURCES } from "../types/project.type";
-import type { ProjectFormValues } from "../schemas/project.schema";
+import { PROJECT_FORM_DEFAULTS, type ProjectFormValues } from "../schemas/project.schema";
 
 const PROJECT_THEMES = [
   "MebiChain Supply Hub",
@@ -37,12 +33,14 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
       (resources, role) => ({ ...resources, [role]: randomInt(0, 4) }),
       { ...EMPTY_PROJECT_RESOURCES },
     ),
-    architectureType: getRandomItem(PROJECT_ARCHITECTURE_LIST),
-    technologyStack: getRandomItem(TECH_STACK_PRESETS),
-    objective:
-      "Chuẩn hoá quy trình nghiệp vụ cốt lõi của khách hàng và rút ngắn thời gian vận hành hằng ngày.",
-    businessValue:
-      "Ban điều hành theo dõi số liệu theo thời gian thực; nhân viên thao tác trên một nền tảng thống nhất.",
+    resourceCosts: PROJECT_RESOURCE_ROLES.reduce(
+      (costs, role) => ({ ...costs, [role]: randomInt(10, 40) * 1_000_000 }),
+      { ...PROJECT_FORM_DEFAULTS.resourceCosts },
+    ),
+    architectureType: PROJECT_FORM_DEFAULTS.architectureType,
+    technologyStack: PROJECT_FORM_DEFAULTS.technologyStack,
+    objective: PROJECT_FORM_DEFAULTS.objective,
+    businessValue: PROJECT_FORM_DEFAULTS.businessValue,
     headcount,
     estimatedManMonths: headcount * durationMonths,
     startDate: start.format(URL_DATE_FORMAT),

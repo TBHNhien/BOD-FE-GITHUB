@@ -35,7 +35,7 @@
   },
   "costStructure": {
     "title": "Cost",
-    "center": "Cost"
+    "center": "Total Cost"
   },
   "business": {
     "title": "Business By Segment",
@@ -166,12 +166,12 @@
     "low": "Low"
   },
   "pnlOverview": {
-    "title": "P&L",
+    "title": "Financial Performance",
     "revenue": "Revenue",
     "cost": "Cost",
     "tax": "Tax",
     "profitAfterTax": "Profit",
-    "opportunity": "Total Opportunities"
+    "opportunity": "Opportunity Value"
   },
   "revenueSources": {
     "saas": "MebiOS",
@@ -182,19 +182,22 @@
   },
   "costCategories": {
     "personnel": "Personnel",
-    "infrastructure": "Infrastructure",
     "operations": "Operations",
+    "infrastructure": "Infrastructure",
+    "commission": "Commission",
     "other": "Other"
   },
   "accountingSection": {
     "documentsTitle": "Accounting Documents",
-    "viewPdf": "Preview PDF",
-    "updatedDateLabel": "Updated",
+    "viewPdf": "View File",
+    "downloadFile": "Download File",
+    "downloadError": "Unable to download file. Please try again.",
+    "updatedDateLabel": "Updated Date",
     "docStatus": {
       "RECONCILING": "Reconciling",
       "CLOSED": "Closed"
     },
-    "revenueCostTitle": "Revenue & Cost",
+    "revenueCostTitle": "Revenue and Cost",
     "revenue": "Revenue",
     "cost": "Cost",
     "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",

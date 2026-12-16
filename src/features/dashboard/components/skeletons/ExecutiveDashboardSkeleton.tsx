@@ -15,9 +15,9 @@ export const ExecutiveDashboardSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan điều hành..." className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <StructureDonutCardSkeleton rows={3} />
         <StructureDonutCardSkeleton rows={4} />
-        <StructureDonutCardSkeleton rows={3} footerRow />
+        <StructureDonutCardSkeleton rows={4} />
+        <StructureDonutCardSkeleton rows={5} />
       </div>
     </OverviewGroupSkeleton>
 
@@ -44,16 +44,15 @@ export const ExecutiveDashboardSkeleton = () => (
                       key={row}
                       className="flex flex-wrap items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                     >
-                      <div className="flex min-w-0 flex-1 basis-56 items-start gap-2.5">
+                      <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
                         <Skeleton className="mt-0.5 size-4 shrink-0 rounded-sm" />
                         <div className="min-w-0 flex-1 space-y-1.5">
                           <Skeleton className="h-4 w-3/4" />
                           <Skeleton className="h-3 w-1/2" />
-                          <Skeleton className="h-3 w-2/3" />
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <Skeleton className="h-6 w-20 rounded-full" />
+                        <Skeleton className="h-8 w-24 rounded-full" />
                         <Skeleton className="h-8 w-24 rounded-full" />
                       </div>
                     </div>

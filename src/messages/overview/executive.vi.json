@@ -35,7 +35,7 @@
   },
   "costStructure": {
     "title": "Chi Phí",
-    "center": "Chi Phí"
+    "center": "Tổng Chi Phí"
   },
   "business": {
     "title": "Kinh Doanh Theo Lĩnh Vực",
@@ -166,12 +166,12 @@
     "low": "Thấp"
   },
   "pnlOverview": {
-    "title": "P&L",
+    "title": "Hiệu Quả Tài Chính",
     "revenue": "Doanh Thu",
     "cost": "Chi Phí",
     "tax": "Thuế",
     "profitAfterTax": "Lợi Nhuận",
-    "opportunity": "Tổng Cơ Hội"
+    "opportunity": "Giá Trị Cơ Hội"
   },
   "revenueSources": {
     "saas": "MebiOS",
@@ -182,19 +182,22 @@
   },
   "costCategories": {
     "personnel": "Nhân Sự",
-    "infrastructure": "Hạ Tầng",
     "operations": "Vận Hành",
+    "infrastructure": "Hạ Tầng",
+    "commission": "Hoa Hồng",
     "other": "Khác"
   },
   "accountingSection": {
     "documentsTitle": "Hồ Sơ Kế Toán",
-    "viewPdf": "Xem PDF",
-    "updatedDateLabel": "Cập Nhật",
+    "viewPdf": "Xem File",
+    "downloadFile": "Tải File",
+    "downloadError": "Không thể tải file, vui lòng thử lại.",
+    "updatedDateLabel": "Ngày Cập Nhật",
     "docStatus": {
       "RECONCILING": "Đang Đối Soát",
       "CLOSED": "Đã Chốt Sổ"
     },
-    "revenueCostTitle": "Doanh Thu & Chi Phí",
+    "revenueCostTitle": "Doanh Thu và Chi Phí",
     "revenue": "Doanh Thu",
     "cost": "Chi Phí",
     "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",

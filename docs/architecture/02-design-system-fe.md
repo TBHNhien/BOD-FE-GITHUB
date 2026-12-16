@@ -212,6 +212,8 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 3. **Thanh Tab (`TabsList` / `TabsTrigger`)**: nằm trong thanh nền trắng có viền mảnh (`bg-card border-border rounded-xl border p-1 shadow-2xs`); tab đang chọn là viên thuốc capsule tô màu cam thương hiệu (`bg-brand text-brand-foreground rounded-full font-semibold`) kèm icon; tab chưa chọn là chữ + icon màu `text-muted-foreground`, không nền.
 4. **Tiêu đề Card & Icon (`SectionCard` / `titleIcon`)**: tiêu đề card là chữ thường trên nền card (`text-sm font-semibold text-foreground`) kèm `titleIcon` trơn (`size-4`) từ `lucide-react` — không nền pill xanh/cam, không viền capsule, không tô màu header (`headerTint`).
 5. **Thẻ KPI nền phẳng (`Flat KPI Card`)**: mọi thẻ KPI (`KpiTile`, `HrKpiStrip`, `SaasKpiCard`, `CrmKpiCard`) dùng nền trắng phẳng `bg-card` + viền `border-border` (không đổ gradient từ đáy lên); hàng trên gồm icon nhỏ trơn + nhãn `text-xs`, dưới là giá trị đậm `text-2xl font-bold` và delta đậm. Khối mock vẫn giữ viền đứt vàng local-only (`data-mock`).
+6. **Tab lọc rỗng bị khoá (BOD chốt 16/12/2026)**: tab lọc có đếm số (VD `Hoàn Thành (0)`, `Chậm Tiến Độ (0)`) mà số bằng `0` thì truyền `disabled` cho `TabsTrigger` — mờ `opacity-50`, không bấm được. Tab **đang chọn** không bao giờ bị khoá (kể cả khi đổi kỳ làm số về 0) để người dùng không kẹt. Không thêm icon ổ khoá / con trỏ cấm: BOD xem chủ yếu trên điện thoại nên không có hover. Số đếm lấy nguyên từ BE.
+7. **Nhóm theo Quý dùng số La Mã (BOD chốt 16/12/2026)**: tiêu đề nhóm quý trong danh sách (VD Danh Sách Dự Án) ghi `Quý I`, `Quý II`, `Quý III`, `Quý IV` (tiếng Anh `Quarter I`…). Bộ chọn kỳ (`Quý 1 / 2026`) giữ số thường.
 
 ---
 

@@ -138,7 +138,7 @@
   "pillars": {
     "projectTitle": "Projects",
     "saasTitle": "MebiOS",
-    "dxProvinceTitle": "Digital Transformation By Province",
+    "dxProvinceTitle": "Digital Transformation",
     "centerRevenue": "Revenue",
     "otherProjects": "Other",
     "otherProducts": "Other",
@@ -153,10 +153,17 @@
     "canTho": "Can Tho"
   },
   "customerDistribution": {
-    "title": "By Business Pillar",
+    "title": "Customers By Business Pillar",
     "subtitle": "Compare active customer reach across Projects, MebiOS, and Digital Transformation",
     "totalLabel": "Total Customers",
     "customerUnit": "{count} Customers",
     "provinceUnit": "{count} Provinces"
+  },
+  "subsystemAccounts": {
+    "title": "Accounts By Subsystem",
+    "totalLabel": "Total Accounts",
+    "accountUnit": "{count} Accounts",
+    "empty": "No monthly account data by subsystem from the system yet.",
+    "emptyLegend": "No MebiOS subsystems available yet."
   }
 }

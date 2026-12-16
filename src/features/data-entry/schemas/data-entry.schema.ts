@@ -40,6 +40,13 @@ const optionalMoneyString = z
   .trim()
   .refine((v) => v === "" || NON_NEGATIVE_MONEY_REGEX.test(v), "Số tiền phải từ 0 trở lên.");
 
+// Vốn chủ sở hữu có thể âm khi lỗ lũy kế vượt vốn góp (BE MonthlyMetricCatalog cho phép -MaxMoney).
+const SIGNED_MONEY_REGEX = /^-?\d{1,17}(\.\d{1,2})?$/;
+const optionalSignedMoneyString = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || SIGNED_MONEY_REGEX.test(v), "Số tiền không hợp lệ.");
+
 const optionalNotesString = z.string().trim().max(2000, "Ghi chú tối đa 2.000 ký tự.");
 
 /* ── 1. Tài chính ── */
@@ -153,7 +160,7 @@ export const accountingFormSchema = z.object({
   nonCurrentAssets: optionalMoneyString,
   currentLiabilities: optionalMoneyString,
   longTermLiabilities: optionalMoneyString,
-  equity: optionalMoneyString,
+  equity: optionalSignedMoneyString,
   closingStatus: z.enum(CLOSING_STATUSES),
   bankBalance: optionalMoneyString,
   cashOnHand: optionalMoneyString,

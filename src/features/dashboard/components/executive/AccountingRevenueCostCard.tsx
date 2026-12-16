@@ -36,7 +36,7 @@ export const AccountingRevenueCostCard = ({
   const points = (query.data?.months ?? []).filter(
     (m) => singleMonth === undefined || m.month === singleMonth,
   );
-  const toBillion = (vnd: number | null) => Math.round(((vnd ?? 0) / BILLION) * 100) / 100;
+  const toBillion = (vnd: number | null) => Math.round(((vnd ?? 0) / BILLION) * 1000) / 1000;
 
   return (
     <SectionCard

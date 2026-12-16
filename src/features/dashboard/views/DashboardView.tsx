@@ -53,26 +53,37 @@ const REVENUE_SEGMENTS = {
 const isRevenueSegmentKey = (key: string): key is ExecutiveRevenueSegmentKey =>
   Object.hasOwn(REVENUE_SEGMENTS, key);
 
-type CostGroup = "personnel" | "infrastructure" | "operations" | "other";
+type CostGroup = "personnel" | "operations" | "infrastructure" | "commission" | "other";
 
-/** 4 nhóm chi phí chốt trong họp BOD 04/12/2026 (đồng bộ báo cáo kế toán tháng). */
-const COST_GROUPS: readonly { key: CostGroup; color: string }[] = [
+/** 4 nhóm chi phí chuẩn họp BOD 16/12/2026: Nhân Sự · Vận Hành · Hạ Tầng · Hoa Hồng (giữ Khác nếu BE có phát sinh). */
+const PRIMARY_COST_GROUPS: readonly { key: Exclude<CostGroup, "other">; color: string }[] = [
   { key: "personnel", color: CHART_PALETTE[0] },
-  { key: "infrastructure", color: CHART_PALETTE[1] },
-  { key: "operations", color: CHART_PALETTE[2] },
-  { key: "other", color: "var(--muted-foreground)" },
+  { key: "operations", color: CHART_PALETTE[1] },
+  { key: "infrastructure", color: CHART_PALETTE[2] },
+  { key: "commission", color: CHART_PALETTE[3] },
 ];
+
+const COST_GROUP_COLOR: Record<CostGroup, string> = {
+  personnel: CHART_PALETTE[0],
+  operations: CHART_PALETTE[1],
+  infrastructure: CHART_PALETTE[2],
+  commission: CHART_PALETTE[3],
+  other: CHART_OTHER_COLOR,
+};
 
 /** Danh mục chi phí → nhóm lớn; danh mục tự tạo không thuộc nhóm nào thì vào "Khác". */
 const costGroupOf = (categoryCode: string): CostGroup => {
   switch (categoryCode.toUpperCase()) {
     case "PERSONNEL":
       return "personnel";
+    case "OPERATIONS":
+      return "operations";
     case "INFRASTRUCTURE_CLOUD":
     case "EQUIPMENT_IOT":
       return "infrastructure";
-    case "OPERATIONS":
-      return "operations";
+    case "COMMISSION":
+    case "HOA_HONG":
+      return "commission";
     default:
       return "other";
   }
@@ -138,11 +149,12 @@ export const DashboardView = () => {
   let revenueItems: RevenueStructureItem[] = [];
   let revenueColors: string[] = [];
   let costItems: RevenueStructureItem[] = [];
+  let costColors: string[] = PRIMARY_COST_GROUPS.map((g) => g.color);
 
   if (overview && extra) {
     const effectiveFinance = deriveExecutiveFinance(extra, realOpexVnd);
 
-    // Gom chi phí doanh nghiệp (company-expenses) thành 4 nhóm để dùng chung cho cả P&L (COGS / OPEX) và Cơ cấu chi phí.
+    // Gom chi phí doanh nghiệp (company-expenses) thành các nhóm lớn cho Hiệu Quả Tài Chính và Cơ cấu chi phí.
     const costTotals = new Map<CostGroup, number>();
     if (hasRealCost && realCost) {
       for (const c of realCost.byCategory) {
@@ -152,18 +164,19 @@ export const DashboardView = () => {
     }
 
     const personnelBillion = (costTotals.get("personnel") ?? 0) / BILLION;
-    const infraBillion = (costTotals.get("infrastructure") ?? 0) / BILLION;
     const operationsBillion = (costTotals.get("operations") ?? 0) / BILLION;
+    const infraBillion = (costTotals.get("infrastructure") ?? 0) / BILLION;
+    const commissionBillion = (costTotals.get("commission") ?? 0) / BILLION;
     const otherCostBillion = (costTotals.get("other") ?? 0) / BILLION;
 
     const realRevBillion = effectiveFinance.revenueVnd / BILLION;
     const realCostBillion = effectiveFinance.costVnd / BILLION;
     const hasRealPnl = realRevBillion > 0 || realCostBillion > 0;
 
-    // COGS = toàn bộ chi phí doanh nghiệp (Nhân sự + Hạ tầng & TB + Vận hành + Khác);
-    // LN gộp = Doanh thu − COGS = Thuế + LN sau thuế.
+    // Tổng chi phí doanh nghiệp = Nhân sự + Vận hành + Hạ tầng + Hoa hồng + Khác;
+    // LN gộp = Doanh thu − Chi phí = Thuế + Lợi nhuận.
     const cogsBillion = hasRealCost
-      ? personnelBillion + infraBillion + operationsBillion + otherCostBillion
+      ? personnelBillion + operationsBillion + infraBillion + commissionBillion + otherCostBillion
       : realCostBillion;
     const grossProfitBillion = hasRealPnl ? realRevBillion - cogsBillion : null;
     const ebt = grossProfitBillion ?? 0;
@@ -186,7 +199,7 @@ export const DashboardView = () => {
       mock: false,
     };
 
-    // Biểu đồ 2: Doanh thu thực tế theo 5 mảng từ BE (Dự án · SaaS · CĐS · Đào tạo · Khác); key lạ thì bỏ qua.
+    // Biểu đồ 1: Doanh thu thực tế theo mảng từ BE (Dự án · MebiOS · Chuyển đổi số · Đào tạo · Khác); key lạ thì bỏ qua.
     const segmentData = overview.revenueBySegment;
     if (segmentData && segmentData.totalRevenue > 0) {
       const known = segmentData.items.filter((item) => isRevenueSegmentKey(item.key));
@@ -200,10 +213,15 @@ export const DashboardView = () => {
     }
     // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
-    // Biểu đồ 3: Cơ cấu chi phí gom đúng 4 nhóm (Nhân sự, Hạ tầng Cloud, Vận hành, Khác) từ chi phí thật.
+    // Biểu đồ 2: Cơ cấu chi phí theo 4 nhóm chuẩn họp BOD 16/12 (Nhân Sự · Vận Hành · Hạ Tầng · Hoa Hồng);
+    // nếu BE có phát sinh danh mục ngoài 4 nhóm thì tự cộng thêm dòng "Khác" để không làm hụt tổng chi phí.
     if (hasRealCost && realCost) {
       const totalVnd = [...costTotals.values()].reduce((sum, v) => sum + v, 0);
-      costItems = COST_GROUPS.map(({ key }) => {
+      const activeGroups: CostGroup[] = [
+        ...PRIMARY_COST_GROUPS.map((g) => g.key),
+        ...((costTotals.get("other") ?? 0) > 0 ? (["other"] as const) : []),
+      ];
+      costItems = activeGroups.map((key) => {
         const vnd = costTotals.get(key) ?? 0;
         return {
           key,
@@ -212,6 +230,7 @@ export const DashboardView = () => {
           percent: totalVnd > 0 ? Math.round((vnd / totalVnd) * 100) : 0,
         };
       });
+      costColors = activeGroups.map((key) => COST_GROUP_COLOR[key]);
     }
     // Chưa có khoản chi nào trong kỳ (hoặc không có quyền xem chi phí) → thẻ rỗng, không bù số mẫu.
   }
@@ -266,7 +285,7 @@ export const DashboardView = () => {
                 title={t("costStructure.title")}
                 centerLabel={t("costStructure.center")}
                 items={costItems}
-                colors={COST_GROUPS.map((g) => g.color)}
+                colors={costColors}
               />
               <ExecutivePnlDonutCard figures={pnlFigures!} />
             </div>

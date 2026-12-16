@@ -143,9 +143,9 @@ export interface ProjectProfileWriteFields {
   /** Bỏ field = giữ nguyên lĩnh vực; `[]` là xoá. Mục Chuyển đổi số không hiện ô này nên không gửi. */
   industryIds?: number[];
   architectureType: string | null;
-  technologyStack: string;
-  objective: string;
-  businessValue: string;
+  technologyStack: string | null;
+  objective: string | null;
+  businessValue: string | null;
   startDate: string | null;
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
@@ -170,17 +170,36 @@ export const EMPTY_PROJECT_RESOURCES: ProjectResources = {
   pmo: 0,
 };
 
+/** Chi phí mỗi thành viên theo vị trí khi ghi: bỏ key = giữ nguyên, `null` = xoá, số >= 0 = đặt giá trị. */
+export interface ProjectResourceCostsPayload {
+  devCost: number | null;
+  baCost: number | null;
+  qaCost: number | null;
+  implementationCost: number | null;
+  supportOpsCost: number | null;
+  pmoCost: number | null;
+}
+
+export type ProjectResourcesPayload = ProjectResources & ProjectResourceCostsPayload;
+
 /** Shape BE `GET /projects/{id}` — `resources.items[].role` viết HOA (DEV, BA…). */
 export interface ProjectResourceBreakdownItem {
   role: string;
   count: number | null;
   percentage?: number | null;
+  /** Chi phí mỗi thành viên của vị trí (`null` = chưa nhập). */
+  unitCost?: number | null;
+  /** BE tính: `count × unitCost` (`null` nếu thiếu một trong hai). */
+  totalCost?: number | null;
 }
 
 export interface ProjectResourceBreakdown {
   total: number | null;
   knownTotal?: number | null;
   isComplete?: boolean;
+  currency?: string;
+  /** BE tính: tổng `totalCost` của các vị trí đủ số lượng và chi phí (`null` nếu chưa có vị trí nào đủ). */
+  totalEstimatedCost?: number | null;
   items: readonly ProjectResourceBreakdownItem[];
 }
 
@@ -227,7 +246,7 @@ export interface ProjectCreatePayload extends ProjectProfileWriteFields {
   customerPartnerId: number | null;
   configuration: ProjectConfiguration;
   salesUserIds: number[];
-  resources: ProjectResources;
+  resources: ProjectResourcesPayload;
 }
 
 export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
@@ -237,7 +256,7 @@ export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
   customerPartnerId: number | null;
   configuration?: ProjectConfiguration;
   salesUserIds: number[];
-  resources: ProjectResources;
+  resources: ProjectResourcesPayload;
 }
 
 export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;

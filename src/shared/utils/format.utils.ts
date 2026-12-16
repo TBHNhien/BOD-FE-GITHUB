@@ -8,6 +8,11 @@ const viMoneyFormatter = new Intl.NumberFormat("vi-VN", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
+// Đơn vị Tỷ chuẩn họp BOD 16/12: tối đa 3 chữ số thập phân (biểu diễn tới hàng triệu: 0,24 · 0,245 · 0,012).
+const viBillionFormatter = new Intl.NumberFormat("vi-VN", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 3,
+});
 const viCurrencyFormatter = new Intl.NumberFormat("vi-VN", {
   style: "currency",
   currency: "VND",
@@ -40,14 +45,9 @@ export const formatSignedPercent = (
   return `${sign}${viDecimalFormatter.format(Math.abs(value))}%`;
 };
 
-/** Dưới 1 tỷ (chỉ khi đơn vị là "tỷ") đọc bằng triệu cho dễ hiểu: 0,23 → "230 triệu" (chỉ đạo BOD 15/12). */
-const formatBillionMagnitude = (absBillion: number, unitLabel: string): string => {
-  const million = absBillion * 1000;
-  if (unitLabel === "tỷ" && million > 0 && million < 999.95) {
-    return `${viMoneyFormatter.format(million)} triệu`;
-  }
-  return `${viMoneyFormatter.format(absBillion)} ${unitLabel}`;
-};
+/** Quy đổi thống nhất về đơn vị Tỷ, tối đa 3 chữ số thập phân tới hàng triệu (chỉ đạo BOD 16/12): 240 triệu → "0,24 tỷ", 245 triệu → "0,245 tỷ", 12 triệu → "0,012 tỷ". */
+const formatBillionMagnitude = (absBillion: number, unitLabel: string): string =>
+  `${viBillionFormatter.format(absBillion)} ${unitLabel}`;
 
 export const formatSignedBillionVnd = (
   valueInBillion: number | null | undefined,

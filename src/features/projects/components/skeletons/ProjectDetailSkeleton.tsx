@@ -22,7 +22,7 @@ const Fields = ({ count, tall = false }: { count: number; tall?: boolean }) =>
     </div>
   ));
 
-/** Bốn thẻ của `ProjectFormFields`: Thông tin chung → Nhân sự → Hồ sơ → Kế hoạch (cùng lớp lưới với form thật). */
+/** Ba thẻ của `ProjectFormFields`: Thông tin chung → Nhân sự → Lịch trình (cùng lớp lưới với form thật). */
 const ProjectFormBody = () => (
   <div className="space-y-4">
     <FormSectionSkeleton>
@@ -43,17 +43,12 @@ const ProjectFormBody = () => (
     </FormSectionSkeleton>
 
     <FormSectionSkeleton>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Fields count={3} />
-      </div>
-    </FormSectionSkeleton>
-
-    <FormSectionSkeleton>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Fields count={3} />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Fields count={2} />
+      <div className="space-y-4">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div key={index} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Fields count={2} />
+          </div>
+        ))}
       </div>
     </FormSectionSkeleton>
 

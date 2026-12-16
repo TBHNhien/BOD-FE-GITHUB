@@ -18,8 +18,15 @@ export interface DonutLegendItem {
 }
 
 interface DonutLegendProps {
-  items: readonly DonutLegendItem[];
+  items?: readonly DonutLegendItem[];
+  /**
+   * Chia 2 cột cố định theo nhóm ngữ nghĩa (VD trái = lát vòng, phải = chỉ số phụ / năm vs tháng).
+   * Khi truyền `columnGroups`, tự động hiển thị 2 cột bất kể `columns`.
+   */
+  columnGroups?: readonly [readonly DonutLegendItem[], readonly DonutLegendItem[]];
   columns?: 1 | 2;
+  /** Kẻ đường nét đứt ngang ngăn giữa các dòng bên trong mỗi cột (chuẩn họp BOD 16/12). */
+  rowDividers?: boolean;
   /** Bấm một dòng (VD drill-down tỉnh). */
   onItemClick?: (key: string) => void;
   /** Nhãn lát đang được rê chuột (đồng bộ 2 chiều với `DonutChart`). */
@@ -29,30 +36,42 @@ interface DonutLegendProps {
   className?: string;
 }
 
+interface DonutLegendColumnProps {
+  items: readonly DonutLegendItem[];
+  rowDividers: boolean;
+  onItemClick?: (key: string) => void;
+  hoveredLabel?: string | null;
+  onHoverChange?: (label: string | null) => void;
+  className?: string;
+}
+
 /**
- * Chú giải chuẩn của mọi biểu đồ tròn (Donut Legend Rule): lưới 2 cột vừa nội dung —
- * cột số đứng ngay sau nhãn dài nhất và thẳng cột, không bị đẩy ra mép card.
- * Hỗ trợ highlight 2 chiều khi đồng bộ `hoveredLabel` / `onHoverChange` với `DonutChart`.
+ * Chú giải chuẩn của mọi biểu đồ tròn (họp BOD 16/12):
+ * - Không cắt nhãn bằng `…` ở dòng 1 — cho phép xuống tối đa 2 dòng, căn giữa số theo chiều dọc.
+ * - Đường nét đứt mảnh ngăn giữa các dòng bên trong, không kẻ khung vuông kín.
+ * - Hỗ trợ highlight 2 chiều khi đồng bộ `hoveredLabel` / `onHoverChange` với `DonutChart`.
  */
 const DonutLegendColumn = ({
   items,
+  rowDividers,
   onItemClick,
   hoveredLabel,
   onHoverChange,
   className,
-}: DonutLegendProps) => (
+}: DonutLegendColumnProps) => (
   <ul
     className={cn(
-      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-3 gap-y-2 text-[11px]",
+      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] content-start items-center gap-x-2.5 gap-y-1.5 text-[11px]",
       className,
     )}
     onMouseLeave={onHoverChange ? () => onHoverChange(null) : undefined}
   >
-    {items.map((item) => {
+    {items.map((item, idx) => {
       const isSlice = Boolean(item.color);
       const interactiveHover = Boolean(onHoverChange) && isSlice;
       const isHovered = isSlice && hoveredLabel === item.label;
       const isDimmed = Boolean(hoveredLabel) && isSlice && !isHovered;
+      const showDivider = Boolean(item.dividerBefore) || (rowDividers && idx > 0);
 
       const hoverHandlers = interactiveHover
         ? {
@@ -80,9 +99,9 @@ const DonutLegendColumn = ({
           )}
           <TruncatedText
             text={item.label}
-            lines={1}
+            lines={2}
             className={cn(
-              "text-foreground transition-colors duration-150",
+              "text-foreground leading-snug wrap-break-word transition-colors duration-150",
               isHovered && "font-semibold",
             )}
           />
@@ -91,10 +110,10 @@ const DonutLegendColumn = ({
 
       return (
         <li key={item.key} className="contents">
-          {item.dividerBefore && (
+          {showDivider && (
             <span
               aria-hidden
-              className="border-border/80 col-span-2 my-0.5 border-t border-dashed"
+              className="border-border/75 col-span-2 my-0.5 border-t border-dashed"
             />
           )}
           {onItemClick ? (
@@ -113,7 +132,7 @@ const DonutLegendColumn = ({
             <span
               {...hoverHandlers}
               className={cn(
-                "inline-flex min-w-0 items-center gap-1.5 transition-opacity duration-150",
+                "inline-flex min-w-0 items-center gap-1.5 py-0.5 transition-opacity duration-150",
                 interactiveHover && "cursor-pointer",
                 isDimmed && "opacity-40",
               )}
@@ -140,27 +159,57 @@ const DonutLegendColumn = ({
   </ul>
 );
 
-/** Same row-wise split and dashed divider as Kinh Doanh > Doanh Thu. */
+/** Chú giải chuẩn toàn hệ thống (họp BOD 16/12): chia 2 cột ngăn bởi vạch đứt dọc và vạch đứt ngang giữa từng dòng. */
 export const DonutLegend = ({
-  items,
-  columns = items.length >= 6 ? 2 : 1,
+  items = [],
+  columnGroups,
+  columns = columnGroups ? 2 : items.length >= 6 ? 2 : 1,
+  rowDividers = true,
   className,
-  ...props
+  onItemClick,
+  hoveredLabel,
+  onHoverChange,
 }: DonutLegendProps) => {
-  if (columns === 1) return <DonutLegendColumn items={items} className={className} {...props} />;
+  const sharedProps = { rowDividers, onItemClick, hoveredLabel, onHoverChange };
+
+  if (columnGroups) {
+    const [leftItems, rightItems] = columnGroups;
+    return (
+      <div className="grid w-full min-w-0 grid-cols-2">
+        <DonutLegendColumn
+          {...sharedProps}
+          items={leftItems}
+          className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-3 sm:pr-4")}
+        />
+        <DonutLegendColumn
+          {...sharedProps}
+          items={rightItems}
+          className={cn(
+            className,
+            "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-3 sm:pl-4",
+          )}
+        />
+      </div>
+    );
+  }
+
+  if (columns === 1) {
+    return <DonutLegendColumn {...sharedProps} items={items} className={className} />;
+  }
+
   return (
     <div className="grid w-full min-w-0 grid-cols-2">
       <DonutLegendColumn
-        {...props}
+        {...sharedProps}
         items={items.filter((_, i) => i % 2 === 0)}
-        className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-4")}
+        className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-3 sm:pr-4")}
       />
       <DonutLegendColumn
-        {...props}
+        {...sharedProps}
         items={items.filter((_, i) => i % 2 === 1)}
         className={cn(
           className,
-          "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-4",
+          "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-3 sm:pl-4",
         )}
       />
     </div>

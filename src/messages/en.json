@@ -626,6 +626,10 @@
     "staffing": {
       "title": "Staffing",
       "total": "Total {count} people",
+      "headcount": "Headcount",
+      "costPerMember": "Cost per member",
+      "subtotal": "Estimate: {value}",
+      "totalCost": "Estimated staffing cost {value}",
       "roles": {
         "dev": "DEV",
         "ba": "BA",
@@ -2189,7 +2193,7 @@
       "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
       "sections": {
         "overview": "Overview",
-        "pnl": "Financial Performance (P&L)",
+        "pnl": "Financial Performance",
         "list": "Project Directory"
       },
       "filters": {
@@ -2212,10 +2216,11 @@
       },
       "financeCard": {
         "title": "Portfolio Financial Overview",
-        "contract": "Contract Value",
-        "revenue": "Recognized Revenue",
+        "contract": "Total Value",
+        "revenue": "Total Collected",
         "cost": "Total Cost",
-        "grossProfit": "Gross Profit",
+        "grossProfit": "Profit",
+        "grossProfitNote": "(Total Collected − Total Cost)",
         "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
         "noData": "No data",
         "currencyGroup": "Currency {currency}",
