@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDonutShare } from "@/shared/utils/donut.utils";
+
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChartColumnIncreasing, ChartPie, LayoutGrid, Save, Tags } from "lucide-react";
@@ -12,6 +14,7 @@ import {
   AppButton,
   ComboChart,
   DonutChart,
+  DonutLegend,
   FilterSelect,
   SectionCard,
   SettingsSectionPage,
@@ -19,7 +22,6 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  TruncatedText,
   toast,
 } from "@/shared/components";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
@@ -267,28 +269,16 @@ export const CompanyExpenseListView = ({
                         </>
                       }
                     />
-                    <ul className="w-full space-y-2 text-xs">
-                      {byCategory.map((c) => (
-                        <li key={c.categoryId} className="flex items-center justify-between gap-2">
-                          <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                            <span
-                              className="size-2.5 shrink-0 rounded-xs"
-                              style={{
-                                background: resolveExpenseCategoryColor(
-                                  c.categoryId,
-                                  c.categoryCode,
-                                ),
-                              }}
-                            />
-                            <TruncatedText text={c.categoryName} />
-                          </span>
-                          <span className="text-foreground font-semibold tabular-nums">
-                            {formatVndCurrency(toAmountNumber(c.totals.totalAmount))}
-                            {c.sharePercent !== null && ` (${c.sharePercent}%)`}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <DonutLegend
+                      className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                      items={byCategory.map((c) => ({
+                        key: String(c.categoryId),
+                        label: c.categoryName,
+                        color: resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
+                        value: formatVndCurrency(toAmountNumber(c.totals.totalAmount)),
+                        share: formatDonutShare(c.sharePercent),
+                      }))}
+                    />
                   </div>
                 )}
             </SectionCard>

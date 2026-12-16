@@ -138,7 +138,7 @@ export const SectionCardSkeleton = ({
 );
 
 /** Chú giải kiểu `DonutLegend`: chấm màu + tên bên trái, số bên phải. */
-export const LegendSkeleton = ({ rows = 4, className }: { rows?: number; className?: string }) => (
+const LegendSkeletonColumn = ({ rows = 4, className }: { rows?: number; className?: string }) => (
   <div className={cn("w-full space-y-2.5", className)}>
     {Array.from({ length: rows }).map((_, idx) => (
       <div key={idx} className="flex items-center justify-between gap-3">
@@ -151,6 +151,27 @@ export const LegendSkeleton = ({ rows = 4, className }: { rows?: number; classNa
     ))}
   </div>
 );
+
+export const LegendSkeleton = ({
+  rows = 4,
+  columns = rows >= 6 ? 2 : 1,
+  className,
+}: {
+  rows?: number;
+  columns?: 1 | 2;
+  className?: string;
+}) => {
+  if (columns === 1) return <LegendSkeletonColumn rows={rows} className={className} />;
+  return (
+    <div className="grid w-full min-w-0 grid-cols-2">
+      <LegendSkeletonColumn rows={Math.ceil(rows / 2)} className={cn(className, "min-w-0 pr-4")} />
+      <LegendSkeletonColumn
+        rows={Math.floor(rows / 2)}
+        className={cn(className, "border-border min-w-0 border-l border-dashed pl-4")}
+      />
+    </div>
+  );
+};
 
 /** Vòng donut: vành tròn rỗng tâm (không phải đĩa đặc) để giống biểu đồ thật. */
 export const DonutRingSkeleton = ({ className }: { className?: string }) => (

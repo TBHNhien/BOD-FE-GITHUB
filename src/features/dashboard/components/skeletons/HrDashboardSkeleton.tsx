@@ -13,10 +13,7 @@ const HrDonutCardSkeleton = ({ rowsPerColumn }: { rowsPerColumn: number }) => (
     <div className="@container">
       <div className="flex flex-col items-center gap-4">
         <DonutRingSkeleton />
-        <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[17rem]:grid-cols-2">
-          <LegendSkeleton rows={rowsPerColumn} />
-          <LegendSkeleton rows={rowsPerColumn} />
-        </div>
+        <LegendSkeleton rows={rowsPerColumn * 2} columns={2} />
       </div>
     </div>
   </SectionCardSkeleton>

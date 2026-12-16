@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { BriefcaseBusiness, Scale } from "lucide-react";
@@ -100,6 +102,7 @@ export const ExecutivePnlDonutCard = ({
               label: item.label,
               color: item.color,
               value: hasData ? formatBillionVnd(item.value) : "—",
+              share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
             }))}
           />
         </div>

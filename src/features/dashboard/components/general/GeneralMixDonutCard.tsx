@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { LucideIcon } from "lucide-react";
@@ -37,6 +39,7 @@ export const GeneralMixDonutCard = ({
 }: GeneralMixDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const total = items.reduce((sum, i) => sum + (i.amountBillion ?? 0), 0);
+  const hasCompleteValues = items.every((item) => item.amountBillion !== null);
   const hasAnyValue = items.some((i) => i.amountBillion !== null && i.amountBillion > 0);
 
   return (
@@ -79,6 +82,7 @@ export const GeneralMixDonutCard = ({
               label: labelOf(i.code),
               color: COLORS[i.code],
               value: i.amountBillion !== null ? formatBillionVnd(i.amountBillion) : "—",
+              share: hasCompleteValues ? calculateDonutShare(i.amountBillion, total) : undefined,
             }))}
           />
         </div>

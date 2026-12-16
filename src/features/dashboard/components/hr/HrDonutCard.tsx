@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState, type ReactNode } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { UsersRound, type LucideIcon } from "lucide-react";
@@ -45,7 +47,7 @@ interface HrDonutCardProps {
 
 /**
  * BỐ CỤC RIÊNG có chủ đích (BOD 1.2 Nhân Sự), KHÁC các donut dùng chung (`StructureDonutCard`, `LegendDonutCard`…):
- * vòng luôn ở trên, chú giải `số (xx,x%)` bên dưới chia đôi 6-6 (1 cột khi card hẹp). Đừng đồng bộ về bố cục chung.
+ * vòng luôn ở trên, chú giải `số (xx,x%)` bên dưới chia đôi 6-6 trên cả desktop và mobile. Đừng đồng bộ về bố cục chung.
  * Xem AGENTS.md "Donut Layout Exceptions Rule".
  */
 export const HrDonutCard = ({
@@ -73,12 +75,11 @@ export const HrDonutCard = ({
     label: row.label,
     color: colorOf(i),
     value: formatNumber(row.headcount),
+    share: calculateDonutShare(row.headcount, total),
   }));
   // Chỉ số phụ (Nghỉ việc, Lương TB) nằm chung lưới 2 cột với các lát; chia xen kẽ để đọc ngang theo hàng
-  // (Hiện hữu | Tuyển mới / Nghỉ việc | Lương TB), % đã có trên vòng nên chú giải chỉ ghi số.
+  // (Hiện hữu | Tuyển mới / Nghỉ việc | Lương TB); chỉ các lát donut có tỷ lệ %.
   const allItems = [...legendItems, ...(extraLegendItems ?? [])];
-  const leftItems = allItems.filter((_, i) => i % 2 === 0);
-  const rightItems = allItems.filter((_, i) => i % 2 === 1);
 
   return (
     // Canh trên (không centerBody) để vòng của các thẻ cùng hàng thẳng nhau dù thẻ có/không có chân.
@@ -124,20 +125,12 @@ export const HrDonutCard = ({
                 }
               />
             </div>
-            <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[17rem]:grid-cols-2">
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                hoveredLabel={hoveredLabel}
-                onHoverChange={setHoveredLabel}
-                items={leftItems}
-              />
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                hoveredLabel={hoveredLabel}
-                onHoverChange={setHoveredLabel}
-                items={rightItems}
-              />
-            </div>
+            <DonutLegend
+              columns={2}
+              hoveredLabel={hoveredLabel}
+              onHoverChange={setHoveredLabel}
+              items={allItems}
+            />
           </div>
         </div>
       )}

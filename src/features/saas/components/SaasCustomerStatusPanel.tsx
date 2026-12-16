@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import { Users } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -32,28 +34,33 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
       key: "active",
       label: t("short.active"),
       value: active,
+      rawValue: status?.active,
       color: CHART_PALETTE[0], // xanh lá
     },
     {
       key: "new",
       label: t("short.new"),
       value: newCount,
+      rawValue: status?.newCustomers,
       color: CHART_PALETTE[4], // xanh dương
     },
     {
       key: "renewal",
       label: t("short.renewal"),
       value: renewalCount,
+      rawValue: status?.renewalDue,
       color: CHART_PALETTE[2], // vàng
     },
     {
       key: "churned",
       label: t("short.churned"),
       value: churnCount,
+      rawValue: status?.churned,
       color: CHART_PALETTE[3], // đỏ gạch
     },
   ];
 
+  const hasCompleteValues = rows.every((item) => typeof item.rawValue === "number");
   const sliceTotal = rows.reduce((sum, item) => sum + item.value, 0);
 
   return (
@@ -94,6 +101,7 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
               label: item.label,
               color: item.color,
               value: formatNumber(item.value),
+              share: hasCompleteValues ? calculateDonutShare(item.rawValue, sliceTotal) : undefined,
             }))}
           />
         </div>

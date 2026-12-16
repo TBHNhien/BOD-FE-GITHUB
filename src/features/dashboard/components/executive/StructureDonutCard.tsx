@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -34,38 +36,6 @@ interface StructureDonutCardProps {
   legendLayout?: "side" | "below-split";
 }
 
-interface SplitLegendProps {
-  items: readonly DonutLegendItem[];
-  hoveredLabel: string | null;
-  onHoverChange: (label: string | null) => void;
-  onItemClick?: (key: string) => void;
-}
-
-const SPLIT_COLUMN_CLASS = "w-full grid-cols-[minmax(0,1fr)_auto]";
-
-/** Chú giải dưới vòng: card hẹp 1 cột theo thứ tự; từ 17rem chia 2 cột đọc theo hàng (chẵn trái, lẻ phải). */
-const SplitLegend = ({ items, ...legendProps }: SplitLegendProps) => (
-  <div className="w-full min-w-0">
-    <DonutLegend
-      className={cn(SPLIT_COLUMN_CLASS, "@min-[17rem]:hidden")}
-      items={items}
-      {...legendProps}
-    />
-    <div className="hidden grid-cols-2 @min-[17rem]:grid">
-      <DonutLegend
-        className={cn(SPLIT_COLUMN_CLASS, "pr-4")}
-        items={items.filter((_, i) => i % 2 === 0)}
-        {...legendProps}
-      />
-      <DonutLegend
-        className={cn(SPLIT_COLUMN_CLASS, "border-border border-l border-dashed pl-4")}
-        items={items.filter((_, i) => i % 2 === 1)}
-        {...legendProps}
-      />
-    </div>
-  </div>
-);
-
 /** Cơ cấu doanh thu / chi phí theo hạng mục. Chia cột cứng 6:6 để thẳng hàng trên cả mobile lẫn desktop. */
 export const StructureDonutCard = ({
   title,
@@ -88,6 +58,7 @@ export const StructureDonutCard = ({
     label: item.label,
     color: colors[i % colors.length],
     value: item.valueBillion !== null ? formatBillionVnd(item.valueBillion) : "—",
+    share: item.valueBillion !== null ? formatDonutShare(item.percent) : undefined,
   }));
   const legendProps = {
     hoveredLabel,
@@ -134,7 +105,7 @@ export const StructureDonutCard = ({
             />
           </div>
           {isBelowSplit ? (
-            <SplitLegend items={legendItems} {...legendProps} />
+            <DonutLegend columns={2} items={legendItems} {...legendProps} />
           ) : (
             <div
               className={cn(

@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   BadgeCheck,
@@ -26,6 +28,7 @@ import {
   AppButton,
   DatePickerField,
   DonutChart,
+  DonutLegend,
   InputField,
   SelectField,
   TextareaField,
@@ -301,22 +304,15 @@ const QuotationSummary = ({ form }: { form: ReturnType<typeof useForm<QuotationF
           </span>
         }
       />
-      <ul className="w-full flex-1 space-y-2 text-xs">
-        {rows.map(({ category, sub }) => (
-          <li key={category} className="flex items-center justify-between gap-3">
-            <span className="text-foreground inline-flex items-center gap-2">
-              <span
-                className="size-2.5 shrink-0 rounded-xs"
-                style={{ background: EXPENSE_CATEGORY_COLORS[category] }}
-              />
-              {tCategory(category)}
-            </span>
-            <span className="text-foreground font-semibold tabular-nums">
-              {formatVndCurrency(sub)}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <DonutLegend
+        items={rows.map(({ category, sub }) => ({
+          key: category,
+          label: tCategory(category),
+          color: EXPENSE_CATEGORY_COLORS[category],
+          value: formatVndCurrency(sub),
+          share: calculateDonutShare(sub, total),
+        }))}
+      />
     </div>
   );
 };

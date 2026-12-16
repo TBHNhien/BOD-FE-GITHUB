@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import { Building2, Layers, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -107,6 +109,7 @@ const StageDonutCard = ({
                 label: item.label,
                 color: colorFor(item.status),
                 value: formatNumber(item.count),
+                share: formatDonutShare(item.percentage),
               }))}
             />
           </div>

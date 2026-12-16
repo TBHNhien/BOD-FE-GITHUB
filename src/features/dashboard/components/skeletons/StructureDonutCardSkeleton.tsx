@@ -29,13 +29,7 @@ export const StructureDonutCardSkeleton = ({
           <div className="mx-auto w-36 max-w-40">
             <DonutRingSkeleton className="w-full" />
           </div>
-          <div className="grid w-full grid-cols-1 @min-[17rem]:grid-cols-2">
-            <LegendSkeleton rows={Math.ceil(rows / 2)} className="@min-[17rem]:pr-4" />
-            <LegendSkeleton
-              rows={Math.floor(rows / 2)}
-              className="border-border mt-2.5 @min-[17rem]:mt-0 @min-[17rem]:border-l @min-[17rem]:border-dashed @min-[17rem]:pl-4"
-            />
-          </div>
+          <LegendSkeleton rows={rows} columns={2} />
         </div>
       ) : (
         <div className="grid grid-cols-1 items-center justify-items-center gap-4 sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4">

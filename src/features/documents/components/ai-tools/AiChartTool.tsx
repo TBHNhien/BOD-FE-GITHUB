@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState } from "react";
 import { ToolCallStatus, useFrontendTool } from "@copilotkit/react-core/v2";
 import { BarChart3, PieChart, TrendingUp } from "lucide-react";
@@ -74,10 +76,12 @@ export const AiChartCard = ({ args, status }: AiChartCardProps) => {
         tooltipValue: item.formattedValue ?? formatDisplayValue(item.value, args.unit),
       }));
 
+      const sliceTotal = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0);
       const legendItems: DonutLegendItem[] = segments.map((seg, idx) => ({
         key: `${seg.label}-${idx}`,
         label: seg.label,
         color: seg.color,
+        share: seg.value >= 0 ? calculateDonutShare(seg.value, sliceTotal) : undefined,
         value: (
           <span className="text-foreground font-semibold tabular-nums">{seg.tooltipValue}</span>
         ),

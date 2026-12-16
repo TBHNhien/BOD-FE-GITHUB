@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateDonutShare } from "@/shared/utils/donut.utils";
+
 import { useState, type ReactNode } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import type { LucideIcon } from "lucide-react";
@@ -52,6 +54,9 @@ export const LegendDonutCard = ({
     tooltipValue: row.text.split(" (")[0],
   }));
 
+  const sliceTotal = colored
+    .filter((row) => !row.legendOnly)
+    .reduce((sum, row) => sum + Math.max(0, row.value), 0);
   const legendItems = colored
     .filter((row) => !row.hideInLegend)
     .map((row) => ({
@@ -59,10 +64,13 @@ export const LegendDonutCard = ({
       label: row.label,
       color: row.legendOnly ? undefined : row.color,
       value: row.text,
+      share:
+        !row.legendOnly && !row.text.includes("%") && row.value >= 0
+          ? calculateDonutShare(row.value, sliceTotal)
+          : undefined,
     }));
 
   const useTwoColLegend = legendItems.length > 10;
-  const midpoint = Math.ceil(legendItems.length / 2);
 
   return (
     <SectionCard mock={mock} title={title} titleIcon={titleIcon} className={className}>
@@ -95,29 +103,14 @@ export const LegendDonutCard = ({
               center={center}
             />
           </div>
-          {useTwoColLegend ? (
-            <div className="grid w-full grid-cols-1 gap-x-4 gap-y-2 @min-[28rem]:col-span-6 @min-[28rem]:grid-cols-2">
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                hoveredLabel={hoveredLabel}
-                onHoverChange={setHoveredLabel}
-                items={legendItems.slice(0, midpoint)}
-              />
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                hoveredLabel={hoveredLabel}
-                onHoverChange={setHoveredLabel}
-                items={legendItems.slice(midpoint)}
-              />
-            </div>
-          ) : (
+          <div className={cn("w-full min-w-0", useTwoColLegend && "@min-[28rem]:col-span-6")}>
             <DonutLegend
               className="w-full grid-cols-[minmax(0,1fr)_auto]"
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
               items={legendItems}
             />
-          )}
+          </div>
         </div>
       </div>
     </SectionCard>

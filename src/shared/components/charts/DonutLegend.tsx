@@ -13,10 +13,13 @@ export interface DonutLegendItem {
   dividerBefore?: boolean;
   /** Giá trị chính, đã format (có thể tô màu riêng). */
   value: ReactNode;
+  /** Formatted percentage from the API, or an explicitly documented FE fallback. */
+  share?: string;
 }
 
 interface DonutLegendProps {
   items: readonly DonutLegendItem[];
+  columns?: 1 | 2;
   /** Bấm một dòng (VD drill-down tỉnh). */
   onItemClick?: (key: string) => void;
   /** Nhãn lát đang được rê chuột (đồng bộ 2 chiều với `DonutChart`). */
@@ -31,7 +34,7 @@ interface DonutLegendProps {
  * cột số đứng ngay sau nhãn dài nhất và thẳng cột, không bị đẩy ra mép card.
  * Hỗ trợ highlight 2 chiều khi đồng bộ `hoveredLabel` / `onHoverChange` với `DonutChart`.
  */
-export const DonutLegend = ({
+const DonutLegendColumn = ({
   items,
   onItemClick,
   hoveredLabel,
@@ -127,9 +130,39 @@ export const DonutLegend = ({
             )}
           >
             {item.value}
+            {item.share !== undefined && (
+              <span className="text-muted-foreground font-medium"> ({item.share})</span>
+            )}
           </span>
         </li>
       );
     })}
   </ul>
 );
+
+/** Same row-wise split and dashed divider as Kinh Doanh > Doanh Thu. */
+export const DonutLegend = ({
+  items,
+  columns = items.length >= 6 ? 2 : 1,
+  className,
+  ...props
+}: DonutLegendProps) => {
+  if (columns === 1) return <DonutLegendColumn items={items} className={className} {...props} />;
+  return (
+    <div className="grid w-full min-w-0 grid-cols-2">
+      <DonutLegendColumn
+        {...props}
+        items={items.filter((_, i) => i % 2 === 0)}
+        className={cn(className, "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] pr-4")}
+      />
+      <DonutLegendColumn
+        {...props}
+        items={items.filter((_, i) => i % 2 === 1)}
+        className={cn(
+          className,
+          "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-4",
+        )}
+      />
+    </div>
+  );
+};
