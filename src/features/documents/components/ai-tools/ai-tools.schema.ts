@@ -10,8 +10,9 @@ export const AI_FRONTEND_TOOL_NAMES = {
   RENDER_CHART: "render_chart",
 } as const;
 
-/** Tên 2 backend tools do `bod-api` thực thi & phát `TOOL_CALL_RESULT` (FE chỉ render trạng thái read-only). */
+/** Tên 3 backend tools do `bod-api` thực thi & phát `TOOL_CALL_RESULT` (FE chỉ render trạng thái read-only). */
 export const AI_BACKEND_TOOL_NAMES = {
+  GET_CURRENT_USER: "get_current_user",
   LIST_DOCUMENTS: "list_documents",
   GET_DOCUMENT_FILE: "get_document_file",
 } as const;
@@ -51,6 +52,12 @@ export const renderFileCardSchema = z.object({
     .optional()
     .describe(
       "Optional safe HTTPS URL or relative BFF path (/api/...). Omit when using source + documentId from list_documents.",
+    ),
+  attachmentId: z
+    .string()
+    .optional()
+    .describe(
+      "Attachment id (att_<uuid>) of a file you generated; the UI downloads it via BOD API",
     ),
   source: z
     .enum(AI_DOCUMENT_SOURCES)

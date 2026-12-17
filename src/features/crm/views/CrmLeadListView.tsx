@@ -127,7 +127,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
 
   const funnelSummaryQuery = useQuery({
     ...crmQueries.funnel({}),
-    enabled: can("CrmAnalytics.FunnelRead"),
+    enabled: canManage && can("CrmAnalytics.FunnelRead"),
   });
 
   const items = leadsQuery.data?.items ?? [];
@@ -201,9 +201,9 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
 
   const content = (
     <div className="space-y-6">
-      {funnelSummaryQuery.isLoading && <CrmLeadKpiSkeleton />}
+      {canManage && funnelSummaryQuery.isLoading && <CrmLeadKpiSkeleton />}
 
-      {Boolean(funnelSummaryQuery.data) && (
+      {canManage && Boolean(funnelSummaryQuery.data) && (
         <section aria-label={t("leads.kpiAria")} className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard
             label={t("overview.kpi.leads")}

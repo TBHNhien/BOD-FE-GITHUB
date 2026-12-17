@@ -54,10 +54,10 @@ export const CrmLeadCardsSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Cả thân màn Tiềm năng: 3 KPI → thanh lọc → lưới thẻ 2 cột → phân trang. */
-export const CrmLeadListSkeleton = () => (
+/** Cả thân màn Tiềm năng: (tuỳ chọn 3 KPI ở màn quản lý) → thanh lọc → lưới thẻ 2 cột → phân trang. */
+export const CrmLeadListSkeleton = ({ showKpi = true }: { showKpi?: boolean }) => (
   <SkeletonStatus label="Đang tải danh sách tiềm năng..." className="space-y-6">
-    <CrmLeadKpiSkeleton />
+    {showKpi && <CrmLeadKpiSkeleton />}
     <CrmToolbarSkeleton />
     <LeadCardsShape />
   </SkeletonStatus>

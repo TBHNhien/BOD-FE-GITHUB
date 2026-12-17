@@ -2878,7 +2878,7 @@
         "partnerDraftSync": "Linked to a draft customer — updates on this lead sync automatically to the draft.",
         "provinceForDt": "Select a province for Digital Transformation to auto-create a government draft customer.",
         "companyNameFromProvince": "Optional — leave blank to use the selected province name.",
-        "convertKeepPartner": "Leave blank to keep the current customer ({name}) and activate it if still Draft.",
+        "convertKeepPartner": "Leave blank to keep the current customer ({name}). A Draft customer becomes Active when the opportunity is Closed won.",
         "partnerNoAccess": "No CRM customer access — cannot create leads.",
         "needDescription": "Describe the need clearly when one customer has multiple leads.",
         "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer."
@@ -3756,7 +3756,10 @@
           "readingDocument": "Reading document contents...",
           "readDocument": "Finished reading document",
           "readDocumentNamed": "Read document: {name}",
-          "openFile": "Open file"
+          "openFile": "Open file",
+          "readingUser": "Checking your account details...",
+          "identifiedUser": "Identified: {name}",
+          "identifiedUserAnonymous": "Checked your account details"
         },
         "approval": {
           "defaultTitle": "Action confirmation required",
@@ -3795,7 +3798,17 @@
         "unavailable": "The AI service is temporarily unavailable. Your message is still in the input box so you can resend it.",
         "timeout": "The AI assistant took too long to reply. Your message is still in the input box so you can resend it.",
         "imageTooLarge": "An image exceeds the size or resolution limit. Remove it or pick a smaller one, then send again.",
-        "imageUnsupported": "An image is corrupted or in an unsupported format. Check the selected images and send again."
+        "imageUnsupported": "An image is corrupted or in an unsupported format. Check the selected images and send again.",
+        "fileUnreadable": "The selected file could not be read. Check the file and send again."
+      },
+      "attachFile": "Attach images or documents",
+      "removeFile": "Remove file {name}",
+      "fileHint": "Attachments need a question. Up to {max} files (images, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), {mb} MB in total.",
+      "fileErrors": {
+        "type": "Only JPEG/PNG/WebP images, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON or XML are accepted: {names}",
+        "size": "File is larger than {mb} MB: {names}",
+        "count": "You can attach at most {max} files per question.",
+        "total": "Attachments exceed {mb} MB in total: {names}"
       }
     }
   },

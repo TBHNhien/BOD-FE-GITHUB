@@ -1511,7 +1511,9 @@
                 "Không có ô nhập số liệu. Câu trả lời do dịch vụ AI sinh ra.",
                 "Tài liệu mới đồng bộ từ SharePoint mặc định bật “AI được đọc”.",
                 "Mỗi tài khoản có một luồng trò chuyện riêng và được lưu lại.",
-                "Đính kèm tối đa 5 ảnh, mỗi ảnh không quá 5 MB. Câu hỏi tối đa 8.000 ký tự."
+                "Đính kèm tối đa 5 tệp: ảnh (JPEG, PNG, WebP) hoặc tài liệu (PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), tổng dung lượng không quá 20 MB. Câu hỏi tối đa 8.000 ký tự.",
+                "Khi AI tạo file (Word, Excel, PowerPoint, PDF), câu trả lời có nút mang tên file để tải về. Chỉ người hỏi tải được file đó.",
+                "Khi lỗi, màn hình báo đúng nguyên nhân (AI đang giới hạn lượt gọi, phản hồi quá lâu, dịch vụ chưa sẵn sàng) và trả câu hỏi lại vào ô nhập để gửi lại."
               ],
               "example": {
                 "inputs": [["Tài liệu “Bảng giá 2026”", "AI được đọc: Bật"]],

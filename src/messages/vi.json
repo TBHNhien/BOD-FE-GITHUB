@@ -2878,7 +2878,7 @@
         "partnerDraftSync": "Đang gắn khách hàng Nháp — chỉnh sửa thông tin Lead sẽ tự đồng bộ sang bản nháp.",
         "provinceForDt": "Chọn tỉnh/thành cho mảng Chuyển đổi số để tự tạo khách hàng Nhà nước (DRAFT).",
         "companyNameFromProvince": "Có thể để trống — hệ thống sẽ lấy tên tỉnh đã chọn làm tên khách hàng.",
-        "convertKeepPartner": "Để trống để giữ nguyên khách hàng hiện tại ({name}) và tự kích hoạt nếu đang Nháp.",
+        "convertKeepPartner": "Để trống để giữ nguyên khách hàng hiện tại ({name}). Khách đang Nháp sẽ chuyển sang Đang hoạt động khi cơ hội được Chốt thắng.",
         "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
         "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
         "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn."
@@ -3756,7 +3756,10 @@
           "readingDocument": "Đang đọc nội dung tài liệu...",
           "readDocument": "Đã đọc xong tài liệu",
           "readDocumentNamed": "Đã đọc tài liệu: {name}",
-          "openFile": "Mở tài liệu"
+          "openFile": "Mở tài liệu",
+          "readingUser": "Đang xem thông tin tài khoản của bạn...",
+          "identifiedUser": "Đã nhận diện: {name}",
+          "identifiedUserAnonymous": "Đã xem thông tin tài khoản"
         },
         "approval": {
           "defaultTitle": "Yêu cầu xác nhận thao tác",
@@ -3795,7 +3798,17 @@
         "unavailable": "Dịch vụ AI tạm chưa sẵn sàng. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
         "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
         "imageTooLarge": "Ảnh vượt giới hạn dung lượng hoặc độ phân giải. Hãy bỏ bớt hoặc chọn ảnh nhỏ hơn rồi gửi lại.",
-        "imageUnsupported": "Có ảnh bị hỏng hoặc định dạng không được hỗ trợ. Hãy kiểm tra các ảnh đã chọn rồi gửi lại."
+        "imageUnsupported": "Có ảnh bị hỏng hoặc định dạng không được hỗ trợ. Hãy kiểm tra các ảnh đã chọn rồi gửi lại.",
+        "fileUnreadable": "Không đọc được tệp đã chọn. Hãy kiểm tra lại tệp rồi gửi lại."
+      },
+      "attachFile": "Đính kèm ảnh hoặc tài liệu",
+      "removeFile": "Bỏ tệp {name}",
+      "fileHint": "Tệp gửi kèm cần có câu hỏi. Tối đa {max} tệp (ảnh, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), tổng ≤ {mb} MB.",
+      "fileErrors": {
+        "type": "Chỉ nhận ảnh JPEG/PNG/WebP, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON hoặc XML: {names}",
+        "size": "Tệp vượt quá {mb} MB: {names}",
+        "count": "Mỗi câu hỏi chỉ đính kèm tối đa {max} tệp.",
+        "total": "Tổng dung lượng tệp đính kèm vượt quá {mb} MB: {names}"
       }
     }
   },

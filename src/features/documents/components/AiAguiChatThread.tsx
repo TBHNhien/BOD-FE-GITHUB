@@ -24,12 +24,20 @@ import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
 import {
-  AI_CHAT_IMAGE_ACCEPT,
-  AI_CHAT_IMAGE_MAX_COUNT,
-  AI_CHAT_IMAGE_MAX_MB,
-  pickAcceptedImages,
+  AI_CHAT_FILE_ACCEPT,
+  AI_CHAT_FILE_MAX_COUNT,
+  AI_CHAT_FILE_MAX_MB,
+  isAiChatImageFile,
+  pickAcceptedFiles,
+  resolveAiChatFileMime,
+  type AiChatFileRejection,
 } from "../utils/ai-chat-images.utils";
-import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "./AiChatImages";
+import {
+  AiChatImageStrip,
+  AiChatLocalFile,
+  AiChatLocalImage,
+  AiChatStoredImage,
+} from "./AiChatImages";
 import { AiInlineBold, AiUserBubble } from "./AiChatPrimitives";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
 import { AI_BACKEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
@@ -43,41 +51,66 @@ const LOAD_OLDER_THRESHOLD_PX = 80;
 const RECENT_HISTORY_CONTEXT_TURNS = 6;
 const RECENT_HISTORY_TURN_MAX_CHARS = 500;
 
+/** `previewUrl` chỉ có với ảnh; tài liệu hiện dạng thẻ tên file. */
 interface LocalAttachment {
   id: number;
   file: File;
-  previewUrl: string;
+  previewUrl: string | null;
 }
 
-const fileToBase64Payload = (file: File): Promise<{ base64: string; mimeType: string }> =>
+/** Mã `RUN_ERROR.code` của BE → câu báo lỗi; mã lạ rơi về `errors.failed`. */
+const RUN_ERROR_MESSAGE_KEYS = {
+  RATE_LIMITED: "errors.rateLimited",
+  GATEWAY_TIMEOUT: "errors.timeout",
+  SERVICE_UNAVAILABLE: "errors.unavailable",
+} as const;
+
+const runErrorMessageKey = (code: string | undefined) =>
+  RUN_ERROR_MESSAGE_KEYS[code as keyof typeof RUN_ERROR_MESSAGE_KEYS] ?? "errors.failed";
+
+const fileToBase64 = (file: File): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== "string") {
-        reject(new Error("Failed to read image file."));
+        reject(new Error("Failed to read file."));
         return;
       }
       const commaIndex = reader.result.indexOf(",");
-      const base64 = commaIndex >= 0 ? reader.result.slice(commaIndex + 1) : reader.result;
-      resolve({
-        base64,
-        mimeType: file.type || "image/png",
-      });
+      resolve(commaIndex >= 0 ? reader.result.slice(commaIndex + 1) : reader.result);
     };
-    reader.onerror = () => reject(new Error("Failed to read image file."));
+    reader.onerror = () => reject(new Error("Failed to read file."));
     reader.readAsDataURL(file);
   });
 
+const toContentPart = async (file: File): Promise<InputContent> => {
+  const mimeType = resolveAiChatFileMime(file) ?? "application/octet-stream";
+  const value = await fileToBase64(file);
+  return isAiChatImageFile(file)
+    ? { type: "image", source: { type: "data", value, mimeType } }
+    : {
+        type: "document",
+        source: { type: "data", value, mimeType },
+        metadata: { filename: file.name },
+      };
+};
+
 const extractUserMessageParts = (
   message: Extract<Message, { role: "user" }>,
-): { text: string; imageDataUrls: string[] } => {
+): { text: string; imageDataUrls: string[]; documentNames: string[] } => {
   if (typeof message.content === "string") {
-    return { text: message.content, imageDataUrls: [] };
+    return { text: message.content, imageDataUrls: [], documentNames: [] };
   }
   const texts: string[] = [];
   const imageDataUrls: string[] = [];
+  const documentNames: string[] = [];
   for (const part of message.content) {
-    if (part.type === "text") {
+    if (part.type === "document") {
+      const meta: unknown = part.metadata;
+      const name =
+        typeof meta === "object" && meta !== null && "filename" in meta ? meta.filename : null;
+      documentNames.push(typeof name === "string" ? name : "file");
+    } else if (part.type === "text") {
       texts.push(part.text);
     } else if (part.type === "image") {
       if (part.source.type === "data") {
@@ -90,7 +123,7 @@ const extractUserMessageParts = (
       }
     }
   }
-  return { text: texts.join("\n"), imageDataUrls };
+  return { text: texts.join("\n"), imageDataUrls, documentNames };
 };
 
 const clipText = (text: string, maxChars: number): string =>
@@ -191,6 +224,8 @@ const AiAguiChatSurface = ({
   const nextAttachmentId = useRef(0);
   const prependAnchorRef = useRef<number | null>(null);
   const attachmentsRef = useRef<LocalAttachment[]>([]);
+  const lastSentTextRef = useRef("");
+  const runErrorShownRef = useRef(false);
 
   useEffect(() => {
     attachmentsRef.current = attachments;
@@ -198,10 +233,24 @@ const AiAguiChatSurface = ({
 
   useEffect(
     () => () => {
-      for (const item of attachmentsRef.current) URL.revokeObjectURL(item.previewUrl);
+      for (const item of attachmentsRef.current) {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      }
     },
     [],
   );
+
+  // BE phát RUN_ERROR kèm `code` (RATE_LIMITED, GATEWAY_TIMEOUT…) → báo đúng lỗi và trả lại câu hỏi vào ô nhập.
+  useEffect(() => {
+    const subscription = agent.subscribe({
+      onRunErrorEvent: ({ event }) => {
+        runErrorShownRef.current = true;
+        toast.error(tAi(runErrorMessageKey(event.code)));
+        setInput((current) => current || lastSentTextRef.current);
+      },
+    });
+    return () => subscription.unsubscribe();
+  }, [agent, tAi]);
 
   useEffect(() => {
     if (!searchParams.has(ASK_PARAM)) return;
@@ -256,39 +305,37 @@ const AiAguiChatSurface = ({
     void history.fetchNextPage();
   };
 
-  const addImages = (files: File[]) => {
-    const { accepted, rejected } = pickAcceptedImages(attachments.length, files);
+  const addFiles = (files: File[]) => {
+    const { accepted, rejected } = pickAcceptedFiles(
+      attachments.map((item) => item.file),
+      files,
+    );
     if (accepted.length > 0) {
       setAttachments((current) => [
         ...current,
         ...accepted.map((file) => ({
           id: nextAttachmentId.current++,
           file,
-          previewUrl: URL.createObjectURL(file),
+          previewUrl: isAiChatImageFile(file) ? URL.createObjectURL(file) : null,
         })),
       ]);
     }
-    const namesOf = (reason: "type" | "size") =>
+    const namesOf = (reason: AiChatFileRejection) =>
       rejected
         .filter((item) => item.reason === reason)
         .map((item) => item.name)
         .join(", ");
-    if (rejected.some((item) => item.reason === "type")) {
-      toast.error(tAi("imageErrors.badType", { names: namesOf("type") }));
-    }
-    if (rejected.some((item) => item.reason === "size")) {
-      toast.error(
-        tAi("imageErrors.tooLarge", { names: namesOf("size"), max: AI_CHAT_IMAGE_MAX_MB }),
-      );
-    }
-    if (rejected.some((item) => item.reason === "count")) {
-      toast.error(tAi("imageErrors.tooMany", { max: AI_CHAT_IMAGE_MAX_COUNT }));
+    const limits = { max: AI_CHAT_FILE_MAX_COUNT, mb: AI_CHAT_FILE_MAX_MB };
+    for (const reason of ["type", "size", "count", "total"] as const) {
+      if (rejected.some((item) => item.reason === reason)) {
+        toast.error(tAi(`fileErrors.${reason}`, { names: namesOf(reason), ...limits }));
+      }
     }
   };
 
-  const removeImage = (id: number) => {
+  const removeAttachment = (id: number) => {
     const target = attachments.find((item) => item.id === id);
-    if (target) URL.revokeObjectURL(target.previewUrl);
+    if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
     setAttachments((current) => current.filter((item) => item.id !== id));
   };
 
@@ -302,22 +349,10 @@ const AiAguiChatSurface = ({
     if (sentAttachments.length > 0) {
       setEncodingImages(true);
       try {
-        const encoded = await Promise.all(
-          sentAttachments.map((item) => fileToBase64Payload(item.file)),
-        );
-        content = [
-          { type: "text", text: trimmed },
-          ...encoded.map((img) => ({
-            type: "image" as const,
-            source: {
-              type: "data" as const,
-              value: img.base64,
-              mimeType: img.mimeType,
-            },
-          })),
-        ];
+        const parts = await Promise.all(sentAttachments.map((item) => toContentPart(item.file)));
+        content = [{ type: "text", text: trimmed }, ...parts];
       } catch {
-        toast.error(tAi("errors.imageUnsupported"));
+        toast.error(tAi("errors.fileUnreadable"));
         return;
       } finally {
         setEncodingImages(false);
@@ -325,7 +360,11 @@ const AiAguiChatSurface = ({
     }
 
     setInput("");
-    for (const item of sentAttachments) URL.revokeObjectURL(item.previewUrl);
+    lastSentTextRef.current = trimmed;
+    runErrorShownRef.current = false;
+    for (const item of sentAttachments) {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+    }
     setAttachments([]);
 
     agent.addMessage({
@@ -337,7 +376,11 @@ const AiAguiChatSurface = ({
     try {
       await copilotkit.runAgent({ agent: coreAgent });
     } catch {
-      toast.error(tAi("errors.unavailable"));
+      // RUN_ERROR đã báo đúng mã ở subscriber; còn lại là lỗi mạng / HTTP trước khi stream bắt đầu.
+      if (!runErrorShownRef.current) {
+        toast.error(tAi("errors.unavailable"));
+        setInput((current) => current || trimmed);
+      }
     } finally {
       requestAnimationFrame(() => inputRef.current?.focus());
     }
@@ -426,10 +469,17 @@ const AiAguiChatSurface = ({
 
         {visibleMessages.map((msg) => {
           if (msg.role === "user") {
-            const { text, imageDataUrls } = extractUserMessageParts(msg);
-            if (!text && imageDataUrls.length === 0) return null;
+            const { text, imageDataUrls, documentNames } = extractUserMessageParts(msg);
+            if (!text && imageDataUrls.length === 0 && documentNames.length === 0) return null;
             return (
               <AiUserBubble key={msg.id} text={text}>
+                {documentNames.length > 0 && (
+                  <AiChatImageStrip>
+                    {documentNames.map((name, index) => (
+                      <AiChatLocalFile key={`${msg.id}-doc-${index}`} name={name} />
+                    ))}
+                  </AiChatImageStrip>
+                )}
                 {imageDataUrls.length > 0 && (
                   <AiChatImageStrip>
                     {imageDataUrls.map((src, index) => (
@@ -547,15 +597,23 @@ const AiAguiChatSurface = ({
           >
             {attachments.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1 pb-2.5">
-                {attachments.map((item) => (
-                  <AiChatLocalImage
-                    key={item.id}
-                    compact
-                    src={item.previewUrl}
-                    name={item.file.name}
-                    onRemove={() => removeImage(item.id)}
-                  />
-                ))}
+                {attachments.map((item) =>
+                  item.previewUrl ? (
+                    <AiChatLocalImage
+                      key={item.id}
+                      compact
+                      src={item.previewUrl}
+                      name={item.file.name}
+                      onRemove={() => removeAttachment(item.id)}
+                    />
+                  ) : (
+                    <AiChatLocalFile
+                      key={item.id}
+                      name={item.file.name}
+                      onRemove={() => removeAttachment(item.id)}
+                    />
+                  ),
+                )}
               </div>
             )}
             <div className="flex items-end gap-2">
@@ -564,9 +622,9 @@ const AiAguiChatSurface = ({
                 type="file"
                 multiple
                 hidden
-                accept={AI_CHAT_IMAGE_ACCEPT}
+                accept={AI_CHAT_FILE_ACCEPT}
                 onChange={(event) => {
-                  addImages(Array.from(event.target.files ?? []));
+                  addFiles(Array.from(event.target.files ?? []));
                   event.target.value = "";
                 }}
               />
@@ -574,9 +632,9 @@ const AiAguiChatSurface = ({
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                aria-label={tAi("attachImage")}
-                title={tAi("attachImage")}
-                disabled={isBusy || attachments.length >= AI_CHAT_IMAGE_MAX_COUNT}
+                aria-label={tAi("attachFile")}
+                title={tAi("attachFile")}
+                disabled={isBusy || attachments.length >= AI_CHAT_FILE_MAX_COUNT}
                 onClick={() => fileInputRef.current?.click()}
                 leftIcon={<Paperclip className="size-4" />}
               />
@@ -622,7 +680,7 @@ const AiAguiChatSurface = ({
           <p className="text-muted-foreground mx-auto mt-1.5 flex max-w-3xl justify-between gap-3 text-xs">
             <span>
               {attachments.length > 0
-                ? tAi("imageHint", { max: AI_CHAT_IMAGE_MAX_COUNT, mb: AI_CHAT_IMAGE_MAX_MB })
+                ? tAi("fileHint", { max: AI_CHAT_FILE_MAX_COUNT, mb: AI_CHAT_FILE_MAX_MB })
                 : tAi("composerHint")}
             </span>
             <span className="tabular-nums">

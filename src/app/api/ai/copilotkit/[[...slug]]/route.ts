@@ -31,13 +31,16 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
- * Chuyển đổi part ảnh chuẩn AG-UI v1.0 (`{ type: "image", source }`) sang dạng `binary` / `image_url`
+ * Chuyển đổi part ảnh / tài liệu chuẩn AG-UI v1.0 (`{ type: "image" | "document", source }`) sang dạng `binary` / `image_url`
  * mà `AiChatClient.ConvertAgUiContent` trên `bod-api` hiện đang đọc. Không động chạm nếu payload không chứa ảnh.
  */
 const adaptAgUiImagesForBackend = (
   body: BodyInit | null | undefined,
 ): BodyInit | null | undefined => {
-  if (typeof body !== "string" || !body.includes('"type":"image"')) {
+  if (
+    typeof body !== "string" ||
+    !(body.includes('"type":"image"') || body.includes('"type":"document"'))
+  ) {
     return body;
   }
   try {
@@ -50,13 +53,20 @@ const adaptAgUiImagesForBackend = (
 
       let msgChanged = false;
       const adaptedParts = msg.content.map((part) => {
-        if (!isRecord(part) || part.type !== "image" || !isRecord(part.source)) return part;
+        if (!isRecord(part) || !isRecord(part.source)) return part;
+        if (part.type !== "image" && part.type !== "document") return part;
 
         const { type: sourceType, value, mimeType } = part.source;
         if (sourceType === "data" && typeof value === "string" && typeof mimeType === "string") {
           msgChanged = true;
-          return { type: "binary", mimeType, data: value };
+          const filename =
+            isRecord(part.metadata) && typeof part.metadata.filename === "string"
+              ? part.metadata.filename
+              : undefined;
+          // BE đọc `binary` + `filename` (tài liệu PDF/Office/text) giống ảnh.
+          return { type: "binary", mimeType, data: value, filename };
         }
+        if (part.type === "document") return part;
         if (sourceType === "url" && typeof value === "string") {
           msgChanged = true;
           return { type: "image_url", image_url: { url: value } };

@@ -251,6 +251,8 @@ export const ApiRouters = {
     WITH_IMAGE: "/api/ai/chat/with-image",
     /** CopilotKit Runtime BFF (AG-UI + SSE + GenUI Frontend Tools). */
     COPILOTKIT: "/api/ai/copilotkit",
+    /** File AI tạo ra (`att_<uuid>`), chỉ chủ phiên chat tải được. */
+    FILE: (id: string) => `/api/ai/chat/files/${encodeURIComponent(id)}`,
   },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
@@ -550,6 +552,7 @@ export const BackendApiPaths = {
     WITH_IMAGE: "/api/ai/chat/with-image",
     /** Endpoint AG-UI SSE trên `bod-api` (`POST /api/ai/chat/stream`). */
     STREAM: "/api/ai/chat/stream",
+    FILE: (id: string) => `/api/ai/chat/files/${encodeURIComponent(id)}`,
     IMAGE: (exchangeId: string | number, imageId: string | number) =>
       `/api/ai/chat/${exchangeId}/images/${imageId}`,
   },

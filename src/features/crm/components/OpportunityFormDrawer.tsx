@@ -22,6 +22,7 @@ import {
   CRM_LEAD_NEED_TYPES,
   CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPES,
+  CRM_STAGE_DEFAULT_PROBABILITY,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { buildRandomOpportunityForm } from "../crm.autofill";
@@ -258,6 +259,13 @@ export const OpportunityFormDrawer = ({
                 name="stage"
                 label={t("opportunities.fields.stage")}
                 required
+                // Giống kéo thẻ trên Pipeline: đổi giai đoạn thì gán xác suất mặc định, người dùng vẫn sửa tay được.
+                onValueChange={(value) =>
+                  form.setValue(
+                    "probability",
+                    CRM_STAGE_DEFAULT_PROBABILITY[value as (typeof CRM_OPEN_STAGES)[number]],
+                  )
+                }
                 options={CRM_OPEN_STAGES.map((value) => ({
                   value,
                   label: t(`enums.stage.${value}`),

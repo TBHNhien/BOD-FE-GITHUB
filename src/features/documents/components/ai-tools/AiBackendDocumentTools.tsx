@@ -1,7 +1,15 @@
 "use client";
 
 import { useRenderTool } from "@copilotkit/react-core/v2";
-import { AlertCircle, ExternalLink, FileCheck2, FileSearch, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  ExternalLink,
+  FileCheck2,
+  FileSearch,
+  Loader2,
+  UserCheck,
+} from "lucide-react";
+import { z } from "zod";
 import { useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton, StatusBadge } from "@/shared/components";
@@ -204,11 +212,77 @@ const GetDocumentFileStatusCard = ({
   );
 };
 
+interface CurrentUserResult {
+  fullName?: string;
+  nickName?: string;
+  roles?: { name?: string }[];
+  error?: string;
+}
+
+const CurrentUserStatusCard = ({
+  status,
+  result,
+}: {
+  status: "inProgress" | "executing" | "complete";
+  result: string | undefined;
+}) => {
+  const t = useTranslations("documents.ai.tools.backend");
+
+  if (status !== "complete") {
+    return (
+      <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
+        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
+        <span className="text-muted-foreground">{t("readingUser")}</span>
+      </div>
+    );
+  }
+
+  const parsed = safeParseJson<CurrentUserResult>(result);
+  if (parsed?.error) {
+    return (
+      <div className="border-destructive/30 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
+        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
+        <span className="text-destructive">{parsed.error}</span>
+      </div>
+    );
+  }
+
+  const name = parsed?.fullName || parsed?.nickName;
+  const roles = (parsed?.roles ?? [])
+    .map((role) => role.name)
+    .filter(Boolean)
+    .join(", ");
+
+  return (
+    <div className="border-border/80 bg-muted/35 my-1.5 inline-flex flex-wrap items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
+      <UserCheck className="text-primary size-3.5 shrink-0" aria-hidden />
+      <span className="text-foreground font-medium">
+        {name ? t("identifiedUser", { name }) : t("identifiedUserAnonymous")}
+      </span>
+      {roles && (
+        <StatusBadge tone="neutral" className="px-2 py-0 text-[11px]">
+          {roles}
+        </StatusBadge>
+      )}
+    </div>
+  );
+};
+
 /**
- * Đăng ký read-only renderers (`useRenderTool`) cho 2 backend tools do `bod-api` tự thực thi:
- * `list_documents` và `get_document_file`. Không gửi 2 tool này trong `RunAgentInput.tools[]`.
+ * Đăng ký read-only renderers (`useRenderTool`) cho 3 backend tools do `bod-api` tự thực thi:
+ * `get_current_user`, `list_documents` và `get_document_file`. Không gửi các tool này trong `RunAgentInput.tools[]`.
  */
 export const useBackendDocumentToolRenderers = (agentId?: string) => {
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.GET_CURRENT_USER,
+      agentId,
+      parameters: z.object({}),
+      render: ({ status, result }) => <CurrentUserStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
   useRenderTool(
     {
       name: AI_BACKEND_TOOL_NAMES.LIST_DOCUMENTS,

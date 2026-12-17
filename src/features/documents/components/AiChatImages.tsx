@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ImageOff, X } from "lucide-react";
+import { FileText, ImageOff, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { aiChatQueries } from "../queries/ai-chat.queries";
 import type { AiChatImage } from "../types/ai-chat.type";
@@ -69,6 +69,27 @@ export const AiChatStoredImage = ({ image, index }: { image: AiChatImage; index:
   if (!blob) return <div className={`${THUMB_CLASS} animate-pulse`} aria-hidden />;
 
   return <StoredImageView blob={blob} image={image} alt={t("imageAlt", { index: index + 1 })} />;
+};
+
+/** Attached document chip (PDF/Office/text); full name wraps, never truncated. Pass `onRemove` in the composer. */
+export const AiChatLocalFile = ({ name, onRemove }: { name: string; onRemove?: () => void }) => {
+  const t = useTranslations("documents.ai");
+  return (
+    <div className="border-border bg-muted/40 text-foreground relative flex max-w-64 items-start gap-2 rounded-xl border py-2 pr-6 pl-2.5 text-xs">
+      <FileText className="text-primary mt-px size-4 shrink-0" aria-hidden />
+      <span className="break-all">{name}</span>
+      {onRemove && (
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={t("removeFile", { name })}
+          className="bg-foreground text-background hover:bg-foreground/80 focus-visible:ring-ring absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none focus-visible:ring-2"
+        >
+          <X className="size-3" aria-hidden />
+        </button>
+      )}
+    </div>
+  );
 };
 
 /** Not-yet-saved image (composer or pending bubble); pass `onRemove` to show the remove button. */

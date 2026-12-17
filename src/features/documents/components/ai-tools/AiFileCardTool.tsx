@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton, Skeleton, StatusBadge, type StatusTone } from "@/shared/components";
+import { AI_ATTACHMENT_ID_RE } from "@/shared/config/ai-agent";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatFileSize } from "@/shared/utils/download.utils";
@@ -79,6 +80,10 @@ interface ResolvedFileTarget {
 export const resolveBodFileCardTarget = (
   args: Partial<RenderFileCardArgs>,
 ): ResolvedFileTarget | null => {
+  const attachmentId = args.attachmentId?.trim() ?? "";
+  if (AI_ATTACHMENT_ID_RE.test(attachmentId)) {
+    return { url: ApiRouters.AI_CHAT.FILE(attachmentId), isDirectFile: true };
+  }
   if (isSafeToolUrl(args.downloadUrl)) {
     return { url: args.downloadUrl!.trim(), isDirectFile: true };
   }
@@ -217,7 +222,7 @@ export const useRenderFileCardTool = (agentId?: string) => {
       name: AI_FRONTEND_TOOL_NAMES.RENDER_FILE_CARD,
       agentId,
       description:
-        "Display an interactive download and preview card in the chat whenever you generate, export, or cite a downloadable file (PDF, Word, Excel, PowerPoint, or image). Provide downloadUrl, or provide source + documentId returned by list_documents.",
+        "Display an interactive download and preview card in the chat whenever you generate, export, or cite a downloadable file (PDF, Word, Excel, PowerPoint, or image). Provide attachmentId (att_<uuid>) for a file you generated, or source + documentId returned by list_documents, or downloadUrl.",
       parameters: renderFileCardSchema,
       followUp: false,
       handler: async (args) => {

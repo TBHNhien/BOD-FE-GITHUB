@@ -6,7 +6,7 @@ import { buildPolicy } from "@/shared/config/policies";
 export default function CrmListPage() {
   const fallback = (
     <CrmPageShellSkeleton withIcon>
-      <CrmLeadListSkeleton />
+      <CrmLeadListSkeleton showKpi={false} />
     </CrmPageShellSkeleton>
   );
   return (
