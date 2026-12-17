@@ -116,7 +116,7 @@ export interface CrmLeadCreatePayload {
   name?: string | null;
   /** Tuỳ chọn — `null` sẽ tự tạo Customer `DRAFT`; có giá trị thì gắn vào Customer hiện có. */
   partnerId?: number | null;
-  /** Bắt buộc khi `partnerId = null` (trừ trường hợp CĐS đã chọn `provinceId`). */
+  /** Bắt buộc khi `partnerId = null` (trừ trường hợp Chuyển Đổi Số đã chọn `provinceId`). */
   companyName?: string | null;
   /** Tuỳ chọn — chỉ dùng khi tạo mới mảng `DIGITAL_TRANSFORMATION` với `partnerId = null`. */
   provinceId?: number | null;
@@ -377,7 +377,7 @@ export interface CrmCloseWonPayload {
   projectDescription?: string | null;
   projectStartDate?: string | null;
   managerUserId?: number | null;
-  /** CĐS: bật cờ Partner khi chưa là digital-transform. */
+  /** Chuyển Đổi Số: bật cờ Partner khi chưa là digital-transform. */
   provinceId?: number | null;
   /** SaaS: gắn thuê bao có sẵn — khi có thì không cần `productId`. */
   saasSubscriptionId?: number | null;

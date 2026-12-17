@@ -43,7 +43,7 @@ export const ProjectCreateView = () => {
   const { submitForm, isPending } = useFormAction({
     form,
     action: async (values) => {
-      // Mục Chuyển đổi số: Project phải gắn khách hàng CĐS ngay khi tạo (`customerPartnerId` là ID Partner).
+      // Mục Chuyển đổi số: Project phải gắn khách hàng Chuyển Đổi Số ngay khi tạo (`customerPartnerId` là ID Partner).
       if (isDx && values.customerPartnerId === "none") {
         const message = tProjects("dx.customerRequired");
         form.setError("customerPartnerId", { type: "manual", message });

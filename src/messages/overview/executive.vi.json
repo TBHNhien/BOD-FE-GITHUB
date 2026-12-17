@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Điều Hành",
+  "pageTitle": "Quản Trị",
   "pageSubtitle": "Doanh thu, chi phí, lợi nhuận, dòng tiền và kết quả kinh doanh theo kỳ báo cáo",
   "filters": {
     "unit": "Đơn vị",
@@ -57,7 +57,7 @@
     "totalContract": "Tổng giá trị hợp đồng"
   },
   "groups": {
-    "finance": "Tài Chính",
+    "finance": "Tài Chính (đơn vị: tỷ VNĐ)",
     "accounting": "Kế Toán",
     "cashflow": "Dòng Tiền",
     "financeAccounting": "Tài chính",
@@ -174,7 +174,7 @@
   "revenueSources": {
     "saas": "MebiOS",
     "project": "Dự Án",
-    "digitalTransformation": "CĐS",
+    "digitalTransformation": "Chuyển Đổi Số",
     "training": "Đào Tạo",
     "other": "Khác"
   },

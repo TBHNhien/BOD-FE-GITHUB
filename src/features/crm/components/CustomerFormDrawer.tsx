@@ -59,7 +59,7 @@ const customerFormSchema = z
         });
       }
     }
-    // Tên do người dùng nhập (kể cả khách hàng CĐS): nhiều khách hàng CĐS có thể cùng một tỉnh.
+    // Tên do người dùng nhập (kể cả khách hàng Chuyển Đổi Số): nhiều khách hàng Chuyển Đổi Số có thể cùng một tỉnh.
     if (values.name.trim().length === 0) {
       ctx.addIssue({
         code: "custom",

@@ -21,7 +21,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
   const tCommon = useTranslations("common");
   const { isDx, isDigitalTransformation } = useProjectScope();
   const lookups = useQuery(projectQueries.lookups({ isDigitalTransformation }));
-  // Tỉnh chỉ để lọc ở mục Chuyển đổi số (khách hàng CĐS có tỉnh).
+  // Tỉnh chỉ để lọc ở mục Chuyển đổi số (khách hàng Chuyển Đổi Số có tỉnh).
   const provinces = useQuery({ ...dxRevenueQueries.provinces(), enabled: isDx });
 
   const statusOptions = PROJECT_LIFECYCLE_LIST.map((status) => ({

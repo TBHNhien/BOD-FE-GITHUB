@@ -6,7 +6,8 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_APP_ENV: z.enum(["local", "develop", "staging", "production"]).default("local"),
   NEXT_PUBLIC_APP_URL: z.string().default("http://localhost:3008"),
   NEXT_PUBLIC_API_URL: z.string().default("/api/mock"),
-  NEXT_PUBLIC_AI_AGUI_ENABLED: z.enum(["true", "false"]).default("false"),
+  // Mặc định bật chat stream (BE `/api/ai/chat/stream`); đặt "false" để quay về màn chat cũ chỉ nhận ảnh.
+  NEXT_PUBLIC_AI_AGUI_ENABLED: z.enum(["true", "false"]).default("true"),
 });
 
 const parsedPublic = publicEnvSchema.safeParse({
@@ -22,7 +23,7 @@ const rawPublic = parsedPublic.success
       NEXT_PUBLIC_APP_ENV: "local" as const,
       NEXT_PUBLIC_APP_URL: "http://localhost:3008",
       NEXT_PUBLIC_API_URL: "/api/mock",
-      NEXT_PUBLIC_AI_AGUI_ENABLED: "false" as const,
+      NEXT_PUBLIC_AI_AGUI_ENABLED: "true" as const,
     };
 
 export const ENV = {

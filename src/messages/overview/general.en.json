@@ -132,7 +132,7 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Revenue",
+    "revenueByPillar": "Revenue (unit: VND billion)",
     "customerDistribution": "Customers"
   },
   "pillars": {

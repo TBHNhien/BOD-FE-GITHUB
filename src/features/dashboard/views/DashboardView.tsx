@@ -279,6 +279,7 @@ export const DashboardView = () => {
                 centerLabel={t("revenueStructure.center")}
                 items={revenueItems}
                 colors={revenueColors}
+                unitless
               />
               <StructureDonutCard
                 titleIcon={ReceiptText}
@@ -286,6 +287,7 @@ export const DashboardView = () => {
                 centerLabel={t("costStructure.center")}
                 items={costItems}
                 colors={costColors}
+                unitless
               />
               <ExecutivePnlDonutCard figures={pnlFigures!} />
             </div>

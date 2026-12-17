@@ -14,7 +14,7 @@ import {
   type DonutLegendItem,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatBillionValue, formatVndCurrency } from "@/shared/utils/format.utils";
 
 export interface PnlOverviewFigures {
   revenueBillion: number;
@@ -43,6 +43,8 @@ export const ExecutivePnlDonutCard = ({
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.pnlOverview");
+  // Đơn vị ghi một lần ở tiêu đề nhóm "Tài Chính (đơn vị: tỷ VNĐ)" nên số trong thẻ không kèm chữ "tỷ" (BOD 17/12).
+  const title = t("title");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const {
     revenueBillion,
@@ -70,7 +72,7 @@ export const ExecutivePnlDonutCard = ({
     key: item.key,
     label: item.label,
     color: item.color,
-    value: hasData ? formatBillionVnd(item.value) : "—",
+    value: hasData ? formatBillionValue(item.value) : "—",
     share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
   }));
 
@@ -79,23 +81,18 @@ export const ExecutivePnlDonutCard = ({
       key: "revenue",
       label: t("revenue"),
       icon: <CircleDollarSign aria-hidden className="text-success size-3" />,
-      value: hasData ? formatBillionVnd(revenueBillion) : "—",
+      value: hasData ? formatBillionValue(revenueBillion) : "—",
     },
     {
       key: "opportunity",
       label: t("opportunity"),
       icon: <BriefcaseBusiness aria-hidden className="text-primary size-3" />,
-      value: opportunityBillion !== null ? formatBillionVnd(opportunityBillion) : "—",
+      value: opportunityBillion !== null ? formatBillionValue(opportunityBillion) : "—",
     },
   ];
 
   return (
-    <SectionCard
-      mock={mock}
-      titleIcon={Scale}
-      title={t("title")}
-      className={cn("h-full", className)}
-    >
+    <SectionCard mock={mock} titleIcon={Scale} title={title} className={cn("h-full", className)}>
       <div className="@container">
         <div className="grid grid-cols-1 items-center justify-items-center gap-4">
           <div className="mx-auto w-40 shrink-0">
@@ -104,7 +101,7 @@ export const ExecutivePnlDonutCard = ({
               size={160}
               thickness={32}
               showPercent={hasData}
-              ariaLabel={t("title")}
+              ariaLabel={title}
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
               // Lỗ (LN âm) không vẽ được thành lát — vòng chỉ còn Chi phí + Thuế, số âm vẫn hiện ở chú giải.
@@ -118,7 +115,7 @@ export const ExecutivePnlDonutCard = ({
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                     {hasData ? (
-                      <AnimatedNumber value={revenueBillion} format={formatBillionVnd} />
+                      <AnimatedNumber value={revenueBillion} format={formatBillionValue} />
                     ) : (
                       "—"
                     )}

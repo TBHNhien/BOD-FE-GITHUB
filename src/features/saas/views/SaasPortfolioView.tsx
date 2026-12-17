@@ -110,7 +110,7 @@ const buildDonutRows = (
 };
 
 /**
- * 3.1 SaaS Portfolio — đồng bộ cấu trúc 3 tầng với Dự Án & CĐS (chốt họp BOD 10/12/2026):
+ * 3.1 SaaS Portfolio — đồng bộ cấu trúc 3 tầng với Dự Án & Chuyển Đổi Số (chốt họp BOD 10/12/2026):
  * 1. Tổng Quan: 3 biểu đồ Donut ngang hàng (Cơ Cấu Doanh Thu SaaS · Cơ Cấu Khách Hàng · Tình Trạng Khách Hàng SaaS)
  * 2. Hiệu Quả Tài Chính (P&L): P&L gộp chung các system SaaS
  * 3. Danh Sách Sản Phẩm SaaS: lưới 3 cột với icon riêng cho từng sản phẩm

@@ -21,24 +21,19 @@ interface HrOrgChartCardProps {
 interface TreeIndex {
   ancestors: Map<number, Set<number>>;
   descendants: Map<number, Set<number>>;
-  maxDeptHeadcount: number;
 }
 
 /** Lập chỉ mục tuyến báo cáo (tổ tiên / nhánh con) để highlight lineage mượt khi rê chuột. */
 const buildTreeIndex = (roots: readonly OrgChartNode[]): TreeIndex => {
   const ancestors = new Map<number, Set<number>>();
   const descendants = new Map<number, Set<number>>();
-  let maxDeptHeadcount = 0;
 
-  const walk = (node: OrgChartNode, path: number[], depth: number): Set<number> => {
+  const walk = (node: OrgChartNode, path: number[]): Set<number> => {
     ancestors.set(node.id, new Set(path));
-    if (depth >= 2 && node.headcount > maxDeptHeadcount) {
-      maxDeptHeadcount = node.headcount;
-    }
     const sub = new Set<number>();
     for (const child of node.children) {
       sub.add(child.id);
-      for (const grand of walk(child, [...path, node.id], depth + 1)) {
+      for (const grand of walk(child, [...path, node.id])) {
         sub.add(grand);
       }
     }
@@ -47,10 +42,10 @@ const buildTreeIndex = (roots: readonly OrgChartNode[]): TreeIndex => {
   };
 
   for (const root of roots) {
-    walk(root, [], 0);
+    walk(root, []);
   }
 
-  return { ancestors, descendants, maxDeptHeadcount };
+  return { ancestors, descendants };
 };
 
 const Stem = ({ active = false, className = "h-5" }: { active?: boolean; className?: string }) => (
@@ -76,7 +71,6 @@ const ConnectorDot = ({ active = false }: { active?: boolean }) => (
 
 interface OrgCardRenderContext {
   locale: string;
-  maxDeptHeadcount: number;
   hoveredId: number | null;
   activeLineage: Set<number> | null;
   collapsedIds: ReadonlySet<number>;
@@ -98,10 +92,6 @@ const DeptCard = ({
   const isHovered = ctx.hoveredId === node.id;
   const isInLineage = ctx.activeLineage === null || ctx.activeLineage.has(node.id);
   const isHighlighted = ctx.activeLineage !== null && ctx.activeLineage.has(node.id);
-  const barPercent =
-    ctx.maxDeptHeadcount > 0
-      ? Math.max(8, Math.round((node.headcount / ctx.maxDeptHeadcount) * 100))
-      : 0;
 
   return (
     <div
@@ -154,19 +144,6 @@ const DeptCard = ({
         />
         <span>{formatNumber(node.headcount)}</span>
       </span>
-
-      {/* Thanh tỷ trọng nhân sự mảnh ở tầng khối chính giúp nhận diện ngay đơn vị nòng cốt. */}
-      {isPrimaryTier && ctx.maxDeptHeadcount > 0 && (
-        <div aria-hidden className="bg-muted mt-3 h-1 w-full overflow-hidden rounded-full">
-          <div
-            className={cn(
-              "h-full rounded-full transition-all duration-300",
-              isHighlighted ? "bg-primary" : "bg-primary/65",
-            )}
-            style={{ width: `${barPercent}%` }}
-          />
-        </div>
-      )}
     </div>
   );
 };
@@ -334,7 +311,7 @@ const ExecutiveNode = ({
 /**
  * Sơ đồ tổ chức HR (Architectural Executive Org Chart):
  * - Nền chấm bi kiến trúc thoáng rộng, cụm Zoom nổi kính mờ ở góc trên phải.
- * - Phân 4 tầng thị giác rõ nét (BOD · CEO · Khối chính kèm thanh tỷ trọng · Đơn vị trực thuộc).
+ * - Phân 4 tầng thị giác rõ nét (BOD · CEO · Khối chính · Đơn vị trực thuộc).
  * - Tương tác Lineage Highlight khi rê chuột và nút thu/mở nhánh trực tiếp tại nút cha.
  */
 export const HrOrgChartCard = ({
@@ -380,7 +357,6 @@ export const HrOrgChartCard = ({
 
   const renderCtx: OrgCardRenderContext = {
     locale,
-    maxDeptHeadcount: treeIndex.maxDeptHeadcount,
     hoveredId,
     activeLineage,
     collapsedIds,

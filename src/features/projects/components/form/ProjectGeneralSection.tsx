@@ -124,7 +124,7 @@ export const ProjectGeneralSection = ({
       : []),
   ];
 
-  // Mỗi khách hàng CĐS là một option theo `id` (nhiều khách hàng có thể cùng tên, cùng tỉnh): hiện "Tên — Tỉnh/Thành".
+  // Mỗi khách hàng Chuyển Đổi Số là một option theo `id` (nhiều khách hàng có thể cùng tên, cùng tỉnh): hiện "Tên — Tỉnh/Thành".
   const catalogCustomers = (lookups.data?.customers ?? []).map((customer) => ({
     value: String(customer.id),
     label:

@@ -211,7 +211,7 @@ export const HrView = () => {
     .map((node) => ({
       code: String(node.id),
       label: resolveOrgNodeLabel(node, locale),
-      // Dùng quân số trực tiếp của từng đơn vị để không cộng trùng khi có phòng cha – phòng con (VD QLDA → Dự Án/SaaS/CĐS).
+      // Dùng quân số trực tiếp của từng đơn vị để không cộng trùng khi có phòng cha – phòng con (VD QLDA → Dự Án/SaaS/Chuyển Đổi Số).
       headcount: node.headcount,
     }))
     .filter((row) => row.headcount > 0);

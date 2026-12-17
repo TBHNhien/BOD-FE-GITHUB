@@ -11,7 +11,7 @@ interface PartnerBase {
   phone: string | null;
   address: string | null;
   status: string;
-  /** Cờ CĐS nhà nước — `true` khi `partnerType` thường là `GOVERNMENT`. */
+  /** Cờ Chuyển Đổi Số nhà nước — `true` khi `partnerType` thường là `GOVERNMENT`. */
   isDigitalTransformation: boolean;
   provinceId: number | null;
   provinceCode: string | null;

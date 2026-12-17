@@ -20,7 +20,8 @@ const round2 = (value: number) => Math.round(value * 100) / 100;
  * Gắn `viewportRef` vào khung cuộn và `contentRef` + `style={{ zoom }}` vào nội dung.
  */
 export const useFitZoom = ({
-  min = 0.4,
+  // Sơ đồ nhiều nhánh trên điện thoại cần ~25–30% mới vừa khung (BOD 17/12: mobile phải tự thu nhỏ hết).
+  min = 0.25,
   max = 1.5,
   step = 0.1,
   padding = 8,
@@ -48,12 +49,16 @@ export const useFitZoom = ({
     content.style.zoom = previousZoom;
     if (naturalWidth <= 0) return;
     // Đã vừa khung ở 100% thì giữ 100%, không trừ mép thành 99%.
-    if (naturalWidth <= viewport.clientWidth) {
+
+    // clientWidth gồm cả padding của khung cuộn (VD `px-6`) nên phải trừ ra, không thì vẫn tràn và bị cắt 2 bên.
+    const style = getComputedStyle(viewport);
+    const innerWidth =
+      viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    if (naturalWidth <= innerWidth) {
       setZoom(clamp(1));
       return;
     }
-
-    const available = Math.max(viewport.clientWidth - padding, 1);
+    const available = Math.max(innerWidth - padding, 1);
     setZoom(clamp(Math.min(1, available / naturalWidth)));
   }, [clamp, padding]);
 

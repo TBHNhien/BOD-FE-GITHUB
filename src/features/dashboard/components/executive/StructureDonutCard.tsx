@@ -12,7 +12,11 @@ import {
   type DonutLegendItem,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
+import {
+  formatBillionValue,
+  formatBillionVnd,
+  formatVndCurrency,
+} from "@/shared/utils/format.utils";
 import type { RevenueStructureItem } from "../../types/executive.type";
 
 interface StructureDonutCardProps {
@@ -35,6 +39,8 @@ interface StructureDonutCardProps {
    * `side`: giữ tương thích nếu có màn cũ muốn đặt vòng bên trái.
    */
   legendLayout?: "side" | "below-split";
+  /** Bỏ chữ "tỷ" sau từng số khi đơn vị đã ghi trên tiêu đề nhóm (BOD 17/12, màn 1.1: "Tài Chính (đơn vị: tỷ VNĐ)"). */
+  unitless?: boolean;
 }
 
 /** Cơ cấu doanh thu / chi phí theo hạng mục — chuẩn Card Biểu Đồ Tròn 2 cột (họp BOD 16/12). */
@@ -49,8 +55,10 @@ export const StructureDonutCard = ({
   splitDivider = false,
   onItemClick,
   legendLayout = "below-split",
+  unitless = false,
 }: StructureDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
+  const formatValue = unitless ? formatBillionValue : formatBillionVnd;
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
   const isBelowSplit = legendLayout === "below-split";
@@ -58,7 +66,7 @@ export const StructureDonutCard = ({
     key: item.key,
     label: item.label,
     color: colors[i % colors.length],
-    value: item.valueBillion !== null ? formatBillionVnd(item.valueBillion) : "—",
+    value: item.valueBillion !== null ? formatValue(item.valueBillion) : "—",
     share: item.valueBillion !== null ? formatDonutShare(item.percent) : undefined,
   }));
   const legendProps = {
@@ -103,7 +111,7 @@ export const StructureDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasAnyValue ? <AnimatedNumber value={total} format={formatBillionVnd} /> : "—"}
+                    {hasAnyValue ? <AnimatedNumber value={total} format={formatValue} /> : "—"}
                   </span>
                   <span className="text-muted-foreground text-xs">{centerLabel}</span>
                 </>

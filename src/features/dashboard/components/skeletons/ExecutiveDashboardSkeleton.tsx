@@ -34,15 +34,15 @@ export const ExecutiveDashboardSkeleton = () => (
         </SectionCardSkeleton>
 
         <SectionCardSkeleton className="h-full">
-          <div className="space-y-4">
+          <div className="divide-border max-h-80 divide-y overflow-hidden">
             {DOC_GROUPS.map((group) => (
-              <div key={group} className="space-y-2">
-                <Skeleton className="h-4 w-32" />
-                <div className="divide-border divide-y">
+              <div key={group} className="space-y-1.5 py-3 first:pt-0 last:pb-0">
+                <Skeleton className="h-5 w-40" />
+                <div className="divide-border/60 divide-y divide-dashed">
                   {DOC_ROWS.map((row) => (
                     <div
                       key={row}
-                      className="flex flex-wrap items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                      className="flex flex-wrap items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
                     >
                       <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
                         <Skeleton className="mt-0.5 size-4 shrink-0 rounded-sm" />

@@ -132,7 +132,7 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Doanh Thu",
+    "revenueByPillar": "Doanh Thu (đơn vị: tỷ VNĐ)",
     "customerDistribution": "Khách Hàng"
   },
   "pillars": {
@@ -144,7 +144,7 @@
     "otherProducts": "Khác",
     "projectShort": "Dự Án",
     "saasShort": "MebiOS",
-    "dxShort": "CĐS"
+    "dxShort": "Chuyển Đổi Số"
   },
   "provinces": {
     "tayNinh": "Tây Ninh",

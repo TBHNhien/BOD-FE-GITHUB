@@ -595,7 +595,7 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
-            {/* Dự Án: Tình Trạng · Lĩnh Vực · Số Lượng Dự Án Theo Khách Hàng. CĐS (chốt 10/12): Doanh Thu Theo Lĩnh Vực · Doanh Thu Theo Tỉnh · Số Lượng Dự Án Theo Tỉnh. */}
+            {/* Dự Án: Tình Trạng · Lĩnh Vực · Số Lượng Dự Án Theo Khách Hàng. Chuyển Đổi Số (chốt 10/12): Doanh Thu Theo Lĩnh Vực · Doanh Thu Theo Tỉnh · Số Lượng Dự Án Theo Tỉnh. */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {isDx ? (
                 <LegendDonutCard

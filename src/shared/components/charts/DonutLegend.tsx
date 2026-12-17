@@ -42,8 +42,14 @@ interface DonutLegendColumnProps {
   onItemClick?: (key: string) => void;
   hoveredLabel?: string | null;
   onHoverChange?: (label: string | null) => void;
+  /** Kẻ thêm đường dưới dòng cuối khi cột này ngắn hơn cột bên cạnh (BOD 17/12: dưới "Hoa Hồng"). */
+  trailingDividerClassName?: string;
   className?: string;
 }
+
+/** Cột ngắn hơn trong bố cục 2 cột được kẻ thêm đường dưới dòng cuối cho khớp với cột dài. */
+const isShorter = (items: readonly unknown[], other: readonly unknown[]) =>
+  items.length > 0 && items.length < other.length;
 
 /**
  * Chú giải chuẩn của mọi biểu đồ tròn (họp BOD 16/12):
@@ -57,6 +63,7 @@ const DonutLegendColumn = ({
   onItemClick,
   hoveredLabel,
   onHoverChange,
+  trailingDividerClassName,
   className,
 }: DonutLegendColumnProps) => (
   <ul
@@ -156,6 +163,15 @@ const DonutLegendColumn = ({
         </li>
       );
     })}
+    {rowDividers && trailingDividerClassName !== undefined && (
+      <li
+        aria-hidden
+        className={cn(
+          "border-border/75 col-span-2 my-0.5 border-t border-dashed",
+          trailingDividerClassName,
+        )}
+      />
+    )}
   </ul>
 );
 
@@ -186,6 +202,10 @@ export const DonutLegend = ({
           <DonutLegendColumn
             {...sharedProps}
             items={leftItems}
+            // Chỉ kẻ khi 2 cột nằm cạnh nhau (thẻ hẹp thì 2 nhóm xếp chồng, không cần).
+            trailingDividerClassName={
+              isShorter(leftItems, rightItems) ? "hidden @min-[25rem]:block" : undefined
+            }
             className={cn(
               className,
               "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] @min-[25rem]:pr-4",
@@ -194,6 +214,9 @@ export const DonutLegend = ({
           <DonutLegendColumn
             {...sharedProps}
             items={rightItems}
+            trailingDividerClassName={
+              isShorter(rightItems, leftItems) ? "hidden @min-[25rem]:block" : undefined
+            }
             className={cn(
               className,
               "border-border/75 mt-2 w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-t border-dashed pt-2 @min-[25rem]:mt-0 @min-[25rem]:border-t-0 @min-[25rem]:border-l @min-[25rem]:pt-0 @min-[25rem]:pl-4",
@@ -229,6 +252,8 @@ export const DonutLegend = ({
         <DonutLegendColumn
           {...sharedProps}
           items={items.filter((_, i) => i % 2 === 1)}
+          // Số mục lẻ → cột phải thiếu 1 dòng; kẻ đường dưới dòng cuối cho khớp cột trái.
+          trailingDividerClassName={items.length % 2 === 1 ? "" : undefined}
           className={cn(
             className,
             "border-border w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] border-l border-dashed pl-4",

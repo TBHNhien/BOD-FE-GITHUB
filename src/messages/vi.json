@@ -122,7 +122,7 @@
     "users": "Tài khoản",
     "audits": "Nhật ký hệ thống",
     "overviewGroup": "Tổng quan",
-    "overviewExecutive": "Điều Hành",
+    "overviewExecutive": "Quản Trị",
     "overviewStrategy": "Chiến lược & OKR",
     "overviewOperations": "Vận hành & tài chính",
     "overviewHr": "Nhân Sự",
@@ -1790,7 +1790,7 @@
         "Update": "Sửa",
         "Delete": "Xoá",
         "Export": "Xuất",
-        "ExecutiveRead": "Điều hành",
+        "ExecutiveRead": "Quản trị",
         "Approve": "Duyệt",
         "Convert": "Chuyển",
         "Close": "Đóng",
@@ -1803,7 +1803,7 @@
       },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
-        "Dashboard": "Điều hành / Tổng quan",
+        "Dashboard": "Quản trị / Tổng quan",
         "Hr": "Nhân sự",
         "Project": "Dự án",
         "Product": "Sản phẩm",
@@ -1841,7 +1841,7 @@
       "noScreenPolicies": "Màn này chưa có quyền riêng từ hệ thống nên không cần tick; truy cập đang theo quy tắc mặc định.",
       "catalogNote": "Danh mục Dự án, Sản phẩm, Lead, Cơ hội, Đối tác dùng quyền ở phân hệ tương ứng.",
       "screens": {
-        "dashboards": "Xem 3 màn tổng quan (Điều hành · Nhân sự · Kinh doanh)",
+        "dashboards": "Xem 3 màn tổng quan (Quản trị · Nhân sự · Kinh doanh)",
         "hr": "Nhân sự – dữ liệu HRM",
         "general": "Kinh doanh – doanh thu chuyển đổi số",
         "projects": "Dự án (Tổng quan · Chi tiết)",
@@ -2517,7 +2517,7 @@
     "provinceFilter": "Tỉnh/Thành"
   },
   "companyExpenses": {
-    "subtitle": "Nhập chi phí doanh nghiệp theo nhóm và kỳ — nguồn của “Cơ cấu chi phí” ở Tổng quan điều hành.",
+    "subtitle": "Nhập chi phí doanh nghiệp theo nhóm và kỳ — nguồn của “Cơ cấu chi phí” ở màn Quản Trị.",
     "tabs": {
       "expenses": "Số liệu chi phí",
       "categories": "Danh mục nhóm"
@@ -2977,7 +2977,7 @@
         "projectDescription": "Mô tả dự án",
         "projectStartDate": "Ngày bắt đầu dự án",
         "managerUserId": "Quản lý dự án (PM)",
-        "provinceId": "Tỉnh / Thành (CĐS)",
+        "provinceId": "Tỉnh / Thành (Chuyển Đổi Số)",
         "saasProduct": "Sản phẩm MebiOS",
         "saasCategory": "Gói dịch vụ MebiOS",
         "saasSubscription": "Thuê bao MebiOS",
@@ -3842,7 +3842,7 @@
     "updatedSuccess": "Đã cập nhật hồ sơ kế toán.",
     "deletedSuccess": "Đã xoá hồ sơ kế toán.",
     "deleteTitle": "Xoá hồ sơ “{title}”?",
-    "deleteDescription": "Hồ sơ sẽ biến mất khỏi trang này và khối Hồ Sơ Kế Toán ở Điều Hành.",
+    "deleteDescription": "Hồ sơ sẽ biến mất khỏi trang này và khối Hồ Sơ Kế Toán ở Quản Trị.",
     "searchPlaceholder": "Tìm theo tên hồ sơ, nhãn kỳ hoặc tên file...",
     "yearOption": "Năm {year}",
     "viewPdf": "Xem PDF",
@@ -3911,7 +3911,7 @@
         "name": "VD: Báo cáo kiểm toán"
       },
       "hints": {
-        "sortOrder": "Số nhỏ đứng trước ở Điều Hành.",
+        "sortOrder": "Số nhỏ đứng trước ở Quản Trị.",
         "isActive": "Tắt thì không chọn được khi thêm hồ sơ mới; hồ sơ cũ vẫn hiện."
       }
     },

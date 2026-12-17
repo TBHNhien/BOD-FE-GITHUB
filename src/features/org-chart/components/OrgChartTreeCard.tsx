@@ -69,7 +69,7 @@ const UnitCard = ({ node, ctx }: { node: OrgChartNode; ctx: UnitRenderContext })
 
 /**
  * Kiểm tra trường hợp đối xứng gọn: một hàng có số lẻ đơn vị (≥ 3) và CHỈ duy nhất đơn vị
- * chính giữa có con (VD `BĐH · QLDA · KT-NS` với `QLDA` ở giữa trỏ xuống `Dự Án · SaaS · CĐS`).
+ * chính giữa có con (VD `BĐH · QLDA · KT-NS` với `QLDA` ở giữa trỏ xuống `Dự Án · SaaS · Chuyển Đổi Số`).
  * Khi đó vẽ hàng trên sát đều nhau và thả nhánh con thẳng từ giữa đơn vị trung tâm xuống tầng dưới.
  */
 const findCenteredSingleParent = (nodes: readonly OrgChartNode[]): OrgChartNode | null => {

@@ -57,7 +57,7 @@
     "totalContract": "Total contract value"
   },
   "groups": {
-    "finance": "Finance",
+    "finance": "Finance (unit: VND billion)",
     "accounting": "Accounting",
     "cashflow": "Cash Flow",
     "financeAccounting": "Finance",

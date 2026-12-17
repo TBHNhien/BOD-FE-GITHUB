@@ -33,12 +33,12 @@
     {
       "key": "m1",
       "label": "1. Tài Chính - Kế Toán",
-      "intro": "Phân hệ 1 có 3 màn: Điều Hành, Nhân Sự và Kinh Doanh. Phần lớn số liệu nhập ở Cấu Hình Hệ Thống → Nhập Số Liệu.",
+      "intro": "Phân hệ 1 có 3 màn: Quản Trị, Nhân Sự và Kinh Doanh. Phần lớn số liệu nhập ở Cấu Hình Hệ Thống → Nhập Số Liệu.",
       "screens": [
         {
           "key": "executive",
-          "title": "1.1 Điều Hành",
-          "path": "Tài Chính - Kế Toán → Điều Hành",
+          "title": "1.1 Quản Trị",
+          "path": "Tài Chính - Kế Toán → Quản Trị",
           "intro": "Màn này lọc theo Tháng hoặc Năm. Lưu ý quan trọng: số Doanh thu ở tâm biểu đồ P&L là số bạn gõ tay, KHÔNG phải tổng của biểu đồ Doanh Thu bên cạnh. Hai số này có thể khác nhau.",
           "blocks": [
             {
@@ -69,7 +69,7 @@
                 "outputs": [
                   ["Dự án", "8,2 tỷ", 8.2],
                   ["MebiOS", "2,8 tỷ", 2.8],
-                  ["CĐS", "8 tỷ", 8],
+                  ["Chuyển Đổi Số", "8 tỷ", 8],
                   ["Đào tạo", "0,3 tỷ", 0.3],
                   ["Khác", "1,1 tỷ", 1.1]
                 ],
@@ -459,12 +459,12 @@
         [
           "Toàn bộ tab Dự chi (Nội dung, Nhóm chi, Hạn chi, Số tiền, Ghi chú)",
           "Nhập Số Liệu → tab Dự chi",
-          "Phần Dòng tiền ở Điều Hành đang tắt."
+          "Phần Dòng tiền ở Quản Trị đang tắt."
         ],
         [
           "Toàn bộ tab Thu tiền (Dự án, Tên đợt thu, Hạn thu, Số tiền dự thu, Trạng thái, Ngày thu, Số đã thu)",
           "Nhập Số Liệu → tab Thu tiền",
-          "Phần Dòng tiền ở Điều Hành đang tắt."
+          "Phần Dòng tiền ở Quản Trị đang tắt."
         ],
         [
           "Các ô cấp bậc (Ban điều hành, Quản lý, Nhân viên…)",
@@ -489,7 +489,7 @@
         [
           "Nhãn kỳ, Trạng thái của hồ sơ kế toán",
           "Nhập Số Liệu → Hồ sơ kế toán",
-          "Danh sách Hồ Sơ Kế Toán ở Điều Hành đọc theo Năm hiển thị."
+          "Danh sách Hồ Sơ Kế Toán ở Quản Trị đọc theo Năm hiển thị."
         ]
       ]
     },

@@ -47,7 +47,7 @@ export const ComboChartSkeleton = ({ series = 3 }: { series?: number }) => (
   </>
 );
 
-/** Khớp tầng P&L của màn Tổng Quan (Dự Án / CĐS / SaaS): thẻ số liệu + biểu đồ theo tháng. */
+/** Khớp tầng P&L của màn Tổng Quan (Dự Án / Chuyển Đổi Số / SaaS): thẻ số liệu + biểu đồ theo tháng. */
 export const PortfolioPnlSkeleton = ({
   rows = 4,
   withNote = false,

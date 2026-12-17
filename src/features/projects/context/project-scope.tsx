@@ -5,7 +5,7 @@ import { PATHS } from "@/shared/config/paths";
 
 /**
  * Hai mục dùng chung một bộ màn hình Project (FE_STATE_DIGITAL_TRANSFORMATION_API_CONTRACT):
- * - `project`: mục Dự án, chỉ các Project có khách hàng chính KHÔNG phải khách hàng CĐS (`isDigitalTransformation=false`).
+ * - `project`: mục Dự án, chỉ các Project có khách hàng chính KHÔNG phải khách hàng Chuyển Đổi Số (`isDigitalTransformation=false`).
  * - `digitalTransformation`: mục Chuyển Đổi Số Nhà Nước (`isDigitalTransformation=true`).
  * Nhóm do cờ của khách hàng chính quyết định, nên cả hai mục dùng cùng form, API và quyền `Project.*`.
  */

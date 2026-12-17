@@ -13,7 +13,7 @@ export const PATHS = {
     CREATE: "/projects/create",
     DETAIL: (id: string | number) => `/projects/${id}`,
   },
-  /** Quản lý dự án Chuyển Đổi Số Nhà Nước: cùng bản ghi Project, khách hàng chính là khách hàng CĐS. */
+  /** Quản lý dự án Chuyển Đổi Số Nhà Nước: cùng bản ghi Project, khách hàng chính là khách hàng Chuyển Đổi Số. */
   DX_PROJECTS: {
     ROOT: "/digital-transformation-projects",
     CREATE: "/digital-transformation-projects/create",

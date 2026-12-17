@@ -268,6 +268,7 @@ export const GeneralView = () => {
                 items={projectItems}
                 colors={DONUT_PALETTE}
                 legendLayout="below-split"
+                unitless
               />
               <StructureDonutCard
                 titleIcon={Layers}
@@ -276,6 +277,7 @@ export const GeneralView = () => {
                 items={saasItems}
                 colors={DONUT_PALETTE}
                 legendLayout="below-split"
+                unitless
               />
               {!provinceDonut.hide && (
                 <StructureDonutCard
@@ -286,6 +288,7 @@ export const GeneralView = () => {
                   colors={DONUT_PALETTE}
                   mock={provinceDonut.mock}
                   legendLayout="below-split"
+                  unitless
                   onItemClick={(key) => {
                     const province = dxSummaryQuery.data?.provinces.find(
                       (p) => String(p.provinceId) === key,

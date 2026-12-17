@@ -59,6 +59,15 @@ export const formatSignedBillionVnd = (
   return `${sign}${formatBillionMagnitude(Math.abs(value), unitLabel)}`;
 };
 
+/** Số tỷ không kèm chữ "tỷ" — dùng khi đơn vị đã ghi trên tiêu đề biểu đồ (BOD 17/12): 8,5 · 0,271 · -1,2. */
+export const formatBillionValue = (valueInBillion: number | null | undefined): string => {
+  if (valueInBillion === null || valueInBillion === undefined || Number.isNaN(valueInBillion)) {
+    return "0";
+  }
+  const sign = valueInBillion < 0 ? "-" : "";
+  return `${sign}${viBillionFormatter.format(Math.abs(valueInBillion))}`;
+};
+
 export const formatBillionVnd = (
   valueInBillion: number | null | undefined,
   unitLabel = "tỷ",

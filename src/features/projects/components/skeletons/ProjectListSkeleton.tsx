@@ -82,7 +82,7 @@ export const ProjectKanbanSkeleton = () => (
 );
 
 /**
- * Fallback cấp route (dùng cho cả Dự án và Dự án CĐS): tiêu đề + 2 nút + tab nhóm Danh mục +
+ * Fallback cấp route (dùng cho cả Dự án và Dự án Chuyển Đổi Số): tiêu đề + 2 nút + tab nhóm Danh mục +
  * thanh tìm/lọc/đổi chế độ xem + lưới thẻ (chế độ mặc định).
  */
 export const ProjectListPageSkeleton = () => (
