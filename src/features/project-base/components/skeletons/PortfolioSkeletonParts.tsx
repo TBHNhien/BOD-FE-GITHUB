@@ -36,9 +36,15 @@ export const LegendDonutCardSkeleton = ({
 );
 
 /** Khớp `ComboChart` (SVG viewBox 640 co theo bề rộng, trần `max-w-2xl`) + hàng chú giải bên dưới. */
-export const ComboChartSkeleton = ({ series = 3 }: { series?: number }) => (
+export const ComboChartSkeleton = ({
+  series = 3,
+  aspectClassName = "aspect-[640/220]",
+}: {
+  series?: number;
+  aspectClassName?: string;
+}) => (
   <>
-    <ChartSkeleton className="mx-auto aspect-[640/220] w-full max-w-2xl" />
+    <ChartSkeleton className={`mx-auto w-full max-w-2xl ${aspectClassName}`} />
     <div className="mt-2 flex justify-center gap-x-5">
       {Array.from({ length: series }).map((_, idx) => (
         <Skeleton key={idx} className="h-4 w-16" />
@@ -51,10 +57,13 @@ export const ComboChartSkeleton = ({ series = 3 }: { series?: number }) => (
 export const PortfolioPnlSkeleton = ({
   rows = 4,
   withNote = false,
+  lastRowWithNote = false,
+  chartAspectClassName,
 }: {
   rows?: number;
-  /** Dòng ghi chú nhỏ dưới các ô số (SaaS). */
   withNote?: boolean;
+  lastRowWithNote?: boolean;
+  chartAspectClassName?: string;
 }) => (
   <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
     <SectionCardSkeleton className="lg:col-span-5 xl:col-span-4" bodyClassName="space-y-2.5">
@@ -62,16 +71,17 @@ export const PortfolioPnlSkeleton = ({
         <div key={idx} className="bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5">
           <Skeleton className="size-4 shrink-0 rounded-sm" />
           <div className="min-w-0 space-y-2">
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="h-5 w-28" />
+            <Skeleton className="h-3 w-24 max-w-full" />
+            <Skeleton className="h-5 w-28 max-w-full" />
+            {lastRowWithNote && idx === rows - 1 && <Skeleton className="h-3 w-24 max-w-full" />}
           </div>
         </div>
       ))}
-      {withNote && <Skeleton className="mt-1 h-4 w-3/4" />}
+      {withNote && <Skeleton className="h-8 w-3/4" />}
     </SectionCardSkeleton>
 
     <SectionCardSkeleton className="lg:col-span-7 xl:col-span-8">
-      <ComboChartSkeleton />
+      <ComboChartSkeleton aspectClassName={chartAspectClassName} />
     </SectionCardSkeleton>
   </div>
 );

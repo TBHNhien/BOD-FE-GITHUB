@@ -1,5 +1,6 @@
 export { ProjectPortfolioView } from "./views/ProjectPortfolioView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
+export { PortfolioFinanceRow } from "./components/PortfolioFinanceGroup";
 export { LegendDonutCard, type LegendRow } from "./components/LegendDonutCard";
 export {
   ComboChartSkeleton,

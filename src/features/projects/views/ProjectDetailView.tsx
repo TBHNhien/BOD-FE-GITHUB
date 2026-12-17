@@ -23,6 +23,7 @@ import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
 import { ProjectFinancialDetailsSection } from "../components/ProjectFinancialDetailsSection";
+import { ProjectMilestonesSection } from "../components/ProjectMilestonesSection";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { useProjectScope } from "../context/project-scope";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
@@ -241,6 +242,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                   <ProjectFormFields project={query.data!} />
                 </form>
               </FormProvider>
+              {/* Tiến Trình 5 mốc: form riêng, lưu riêng (PUT /milestones), đặt ngay sau Lịch Trình. */}
+              <ProjectMilestonesSection projectId={id} canUpdate={canUpdate} />
               <ProjectLinksPanel
                 project={query.data!}
                 canUpdate={canUpdate}

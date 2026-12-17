@@ -84,7 +84,21 @@ export type {
   UpdateOrigin,
   UploadedDocumentFile,
 } from "./types/project-dossier.type";
-export { isKnownProjectDocumentKind } from "./types/project-dossier.type";
+export {
+  isKnownProjectDocumentKind,
+  PROJECT_MILESTONE_KEY,
+  PROJECT_MILESTONE_STATUS_KEY,
+  PROJECT_MILESTONE_STATUSES,
+  PROJECT_MILESTONE_TYPES,
+} from "./types/project-dossier.type";
+export type {
+  ProjectMilestone,
+  ProjectMilestoneStatus,
+  ProjectMilestoneView,
+  ProjectMilestoneWrite,
+  ProjectMilestoneType,
+  ProjectMilestonesTimeline,
+} from "./types/project-dossier.type";
 export { ProjectListPageSkeleton } from "./components/skeletons/ProjectListSkeleton";
 export {
   ProjectCreatePageSkeleton,

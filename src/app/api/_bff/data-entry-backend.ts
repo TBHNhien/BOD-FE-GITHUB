@@ -608,6 +608,17 @@ export const backendPaymentMilestones = {
 };
 
 export const backendSubscriptions = {
+  paged: async (request: Request, search: string) => {
+    const result = await callBackend<{
+      size: number;
+      page: number;
+      total: number;
+      totalPages: number;
+      items: BackendSubscription[];
+    }>(request, `${BackendApiPaths.DATA_ENTRY.SAAS_SUBSCRIPTIONS_PAGED}${search}`);
+    if (!result.ok) return result.response;
+    return ok({ ...result.data, items: result.data.items.map(toSubscriptionRecord) });
+  },
   list: (
     request: Request,
     params: {

@@ -157,7 +157,7 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 
 ### Named Rules
 
-**The 12px Floor Rule.** Never render readable prose, `<p>` captions, or UI labels below `12px` (`text-xs`); `10px`–`11px` is permitted solely inside SVG chart axis ticks.
+**The 12px Floor Rule.** Never render readable prose, `<p>` captions, or UI labels below `12px` (`text-xs`); `10px`–`11px` is permitted solely inside SVG chart axis ticks, chart legends, and the file names of the Hồ Sơ Kế Toán card on screen 1.1 Quản Trị (BOD request 17/12/2026).
 
 **The Anti-Truncation & Ellipsis Hover Disclosure Rule.** Brand logos, brand taglines (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả`), navigation labels, KPI titles, and headings (`h1`–`h4`) must never use `truncate`, `text-ellipsis`, or `line-clamp-1`. Whenever long secondary descriptions or metadata must show `...` due to limited space, always wrap them in `TruncatedText` (`@/shared/components`) so hovering over truncated text reveals the complete content in a tooltip.
 

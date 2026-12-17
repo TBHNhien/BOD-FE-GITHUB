@@ -91,6 +91,7 @@
       "month": "Tháng",
       "year": "Năm",
       "billionVnd": "Tỷ đồng",
+      "billionVndNote": "(đơn vị: tỷ VNĐ)",
       "percent": "%",
       "progress": "Tiến độ (%)",
       "marginPercent": "Biên lợi nhuận (%)",
@@ -643,6 +644,25 @@
         "pmo": "PMO"
       }
     },
+    "milestones": {
+      "title": "Tiến Trình Dự Án",
+      "status": "Trạng Thái",
+      "planned": "Dự Kiến",
+      "actual": "Thực Tế",
+      "saved": "Đã lưu tiến trình dự án.",
+      "steps": {
+        "kickoff": "KickOff",
+        "finalRequirement": "Final Requirement",
+        "develop": "Develop",
+        "uat": "UAT",
+        "golive": "GoLive"
+      },
+      "states": {
+        "done": "Hoàn Thành",
+        "current": "Đang Thực Hiện",
+        "pending": "Chưa Bắt Đầu"
+      }
+    },
     "financialDetails": {
       "costTitle": "Cơ Cấu Chi Phí",
       "arTitle": "Công Nợ Phải Thu (tổng các giai đoạn)",
@@ -1114,6 +1134,10 @@
     }
   },
   "products": {
+    "initialCostForm": {
+      "amount": "Chi phí ban đầu",
+      "dateHint": "Chi phí được ghi nhận vào ngày tạo sản phẩm."
+    },
     "title": "Danh Mục Sản Phẩm MebiOS",
     "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
     "createTitle": "Khởi Tạo Sản Phẩm Mới",
@@ -1988,9 +2012,12 @@
       "contractValue": "Tổng Giá Trị",
       "collectedAmount": "Tổng Đã Thu",
       "totalCost": "Tổng Chi Phí",
-      "noFinancialSource": "Chưa có nguồn dữ liệu cho 4 chỉ số tổng hợp; biểu đồ bên cạnh hiển thị doanh thu từ API.",
-      "chartTitle": "Doanh Thu – Chi Phí – Lợi Nhuận",
+      "missingCost": "Thiếu chi phí của {count} khoản.",
+      "chartTitle": "Đã Thu – Chi Phí – Lợi Nhuận",
+      "collected": "Đã Thu",
       "revenue": "Doanh Thu",
+      "portfolioMrr": "Doanh Thu Định Kỳ Hàng Tháng (MRR)",
+      "mrrAsOf": "Chốt ngày {date}",
       "mrr": "MRR (Hàng Tháng)",
       "arr": "ARR (Hàng Năm)",
       "cost": "Chi Phí",
@@ -2080,8 +2107,8 @@
       "sections": {
         "product360": "Product 360°",
         "customer360": "Customer 360°",
-        "pnl": "Hiệu Quả Tài Chính",
-        "cashflow": "Dòng Tiền"
+        "pnl": "Finance 360°",
+        "cashflow": "Contract 360°"
       },
       "heroLabel": "Thông tin tổng quan sản phẩm",
       "versionBadge": "Phiên bản: {version}",
@@ -2120,6 +2147,7 @@
         "pricingModel": "Mô hình doanh thu",
         "status": "Trạng thái"
       },
+      "customerFilterAll": "Tất Cả",
       "customerGroupTitle": "Phân Nhóm Khách Hàng (Chọn Nhóm Để Lọc)",
       "customer360ListTitle": "Hồ Sơ Khách Hàng Tiêu Biểu (Customer 360°)",
       "customerCard": {
@@ -2145,7 +2173,7 @@
         "margin": "Biên lợi nhuận"
       },
       "cashflow": {
-        "barTitle": "Thực Thu & Thực Chi Thuê Bao 12 Tháng",
+        "filesUnavailable": "Chưa thể mở {count} tệp.",
         "actualIn": "Thực thu",
         "actualOut": "Thực chi",
         "upcomingRenewal": "Gia hạn sắp thu",
@@ -2169,7 +2197,7 @@
       "revenueSeries": "Doanh thu",
       "packageTitle": "Cơ Cấu Doanh Thu Theo Gói",
       "revenueLabel": "Doanh thu",
-      "industryTitle": "Khách Hàng Theo Ngành",
+      "industryTitle": "Khách Hàng Theo Ngành Kinh Doanh",
       "customerHealthTitle": "Tình Hình Khách Hàng Sản Phẩm",
       "contractsTitle": "Hợp Đồng & Doanh Thu",
       "contracts": {
@@ -2317,7 +2345,7 @@
         "pnl": "Hiệu Quả Tài Chính",
         "cashflow": "Dòng Tiền",
         "finance360": "Finance 360°",
-        "contract360": "Contract 360"
+        "contract360": "Contract 360°"
       },
       "head": {
         "client": "Khách hàng: {value}",
@@ -2470,6 +2498,11 @@
         "planned": "Dự Kiến",
         "actual": "Thực Tế",
         "aria": "Tiến trình 5 mốc của dự án",
+        "states": {
+          "done": "Hoàn Thành",
+          "current": "Đang Thực Hiện",
+          "pending": "Chưa Bắt Đầu"
+        },
         "steps": {
           "kickoff": "KickOff",
           "finalRequirement": "Final Requirement",
@@ -2891,6 +2924,11 @@
       "openConvertedOpportunity": "Mở cơ hội đã chuyển đổi"
     },
     "opportunities": {
+      "saasCostForm": {
+        "amount": "Chi phí triển khai",
+        "note": "Diễn giải chi phí triển khai",
+        "unavailable": "Chưa thể nhập chi phí khi chốt thắng."
+      },
       "title": "Cơ Hội & Pipeline",
       "closedWonTitle": "Won",
       "closedWonEmptyTitle": "Chưa có cơ hội chốt thắng",
@@ -3263,6 +3301,44 @@
     "pipelineCenter": "hồ sơ"
   },
   "dataEntry": {
+    "saasFinance": {
+      "title": "Tài Chính MebiOS",
+      "addTitle": "Nhập Số Liệu Tài Chính",
+      "save": "Lưu",
+      "cancel": "Quay Lại",
+      "entryType": "Nội dung nhập",
+      "createContract": "Tạo hợp đồng",
+      "recordReceipt": "Ghi nhận thực thu",
+      "subscription": "Thuê bao",
+      "contractValue": "Giá trị hợp đồng",
+      "signedAt": "Ngày ký",
+      "billingCycle": "Chu kỳ thanh toán",
+      "cycles": {
+        "MONTHLY": "Hàng tháng",
+        "QUARTERLY": "Hàng quý",
+        "YEARLY": "Hàng năm",
+        "ONE_TIME": "Một lần"
+      },
+      "contract": "Hợp đồng",
+      "contractOption": "Hợp đồng #{id} · {date} · {amount}",
+      "schedule": "Kỳ phải thu",
+      "scheduleOption": "{title} · {date} · Còn {amount}",
+      "amount": "Số tiền thực thu",
+      "receivedDate": "Ngày thực thu",
+      "loading": "Đang tải dữ liệu…",
+      "noContracts": "Thuê bao chưa có hợp đồng đã xác nhận.",
+      "noSchedules": "Hợp đồng chưa có kỳ phải thu còn dư.",
+      "contractSaved": "Đã tạo hợp đồng.",
+      "receiptSaved": "Đã ghi nhận thực thu.",
+      "errors": {
+        "required": "Vui lòng điền thông tin bắt buộc.",
+        "money": "Nhập số tiền bằng đồng, tối đa 15 chữ số.",
+        "positive": "Số tiền thực thu phải lớn hơn 0.",
+        "date": "Vui lòng chọn ngày hợp lệ.",
+        "aboveRemaining": "Số tiền thực thu vượt số còn phải thu của kỳ.",
+        "schedule": "Chọn kỳ phải thu còn dư."
+      }
+    },
     "title": "Nhập Số Liệu",
     "monthLabel": "Tháng {month}/{year}",
     "shortMonth": "T{month}",
@@ -3500,6 +3576,8 @@
       "status": {
         "ACTIVE": "Đang hoạt động",
         "NEW": "Mới",
+        "RENEWED": "Đã gia hạn",
+        "INACTIVE": "Ngừng hoạt động",
         "CANCELED": "Đã huỷ"
       },
       "fields": {

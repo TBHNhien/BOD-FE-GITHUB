@@ -213,6 +213,60 @@ export interface ProjectOverviewFinance {
   currency: string;
 }
 
+/** Mã mốc Tiến Trình (FE_PROJECT_MILESTONES_API.md): 1 KickOff · 2 Final Requirement · 3 Develop · 4 UAT · 5 GoLive. */
+export const PROJECT_MILESTONE_TYPES = [1, 2, 3, 4, 5] as const;
+export type ProjectMilestoneType = (typeof PROJECT_MILESTONE_TYPES)[number];
+
+/** Khoá nhãn i18n theo mã mốc — giao diện luôn tra qua đây, mã số chỉ dùng khi giao tiếp API. */
+export const PROJECT_MILESTONE_KEY: Record<
+  ProjectMilestoneType,
+  "kickoff" | "finalRequirement" | "develop" | "uat" | "golive"
+> = { 1: "kickoff", 2: "finalRequirement", 3: "develop", 4: "uat", 5: "golive" };
+
+/** Trạng thái mốc (nhập thủ công, BE lưu): 1 Chưa Bắt Đầu · 2 Đang Thực Hiện · 3 Hoàn Thành. */
+export const PROJECT_MILESTONE_STATUSES = [1, 2, 3] as const;
+export type ProjectMilestoneStatus = (typeof PROJECT_MILESTONE_STATUSES)[number];
+
+/** Khoá trạng thái theo mã BE — FE dùng thẳng để map nhãn và màu, không tự suy từ ngày. */
+export const PROJECT_MILESTONE_STATUS_KEY: Record<
+  ProjectMilestoneStatus,
+  "pending" | "current" | "done"
+> = { 1: "pending", 2: "current", 3: "done" };
+
+/** Ngày của một mốc — phần chung giữa request và response. */
+export interface ProjectMilestone {
+  type: ProjectMilestoneType;
+  /** `YYYY-MM-DD`; `null` = chưa nhập. */
+  plannedDate: string | null;
+  actualDate: string | null;
+}
+
+/** Phần tử gửi lên PUT (v3): `status` bỏ trống / `null` = giữ trạng thái hiện tại. */
+export interface ProjectMilestoneWrite extends ProjectMilestone {
+  status?: ProjectMilestoneStatus | null;
+}
+
+/** Phần tử BE trả về (GET overview / PUT milestones) — luôn có `status`. */
+export interface ProjectMilestoneView extends ProjectMilestone {
+  status: ProjectMilestoneStatus;
+}
+
+export interface ProjectMilestonesTimeline {
+  /** Mã mốc DUY NHẤT có `status: 2`; `null` khi không có hoặc có nhiều mốc đang thực hiện. */
+  currentMilestone: ProjectMilestoneType | null;
+  milestones: ProjectMilestoneView[];
+}
+
+/** v3: không gửi `currentMilestone` (body cũ) — BE lấy mốc hiện tại từ `status` đã lưu. */
+export interface SaveProjectMilestonesPayload {
+  expectedProjectRevision: number;
+  milestones: ProjectMilestoneWrite[];
+}
+
+export interface ProjectMilestonesResult extends ProjectMilestonesTimeline {
+  projectRevision: number;
+}
+
 export interface ProjectOverview {
   projectId: number;
   projectRevision: number;
@@ -248,6 +302,10 @@ export interface ProjectOverview {
     asOfDate: string;
   } | null;
   salesAccounts: { userId: number; name: string | null }[];
+  /** Tiến Trình 5 mốc — luôn đủ 5 ô theo mã 1–5, kèm `status` BE tính; BE cũ chưa trả thì coi như chưa nhập. */
+  milestones?: ProjectMilestoneView[];
+  /** Mốc đang thực hiện; `null` khi không có. */
+  currentMilestone?: ProjectMilestoneType | null;
   resourceBreakdown: {
     total: number | null;
     knownTotal: number;

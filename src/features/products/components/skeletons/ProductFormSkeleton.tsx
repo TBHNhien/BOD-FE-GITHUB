@@ -22,7 +22,7 @@ const FieldSkeleton = ({ tall = false }: { tall?: boolean }) => (
 );
 
 /**
- * Khớp `ProductFormFields` (thẻ Thông tin chung + thẻ Chi tiết). `summary` thêm dải 4 ô
+ * Khớp `ProductFormFields`: bản tạo có ô chi phí ban đầu, bản chi tiết có dải tóm tắt. `summary` thêm dải 4 ô
  * mã / trạng thái / ngày tạo / ngày sửa của màn chi tiết.
  */
 export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) => (
@@ -48,6 +48,12 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
         <FieldSkeleton />
         <FieldSkeleton />
       </div>
+      {!summary && (
+        <div className="w-full max-w-sm space-y-1.5">
+          <FieldSkeleton />
+          <Skeleton className="h-3 w-56 max-w-full" />
+        </div>
+      )}
       <div className="space-y-2">
         <FieldSkeleton />
         <Skeleton className="h-8 w-36 rounded-full" />

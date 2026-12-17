@@ -132,7 +132,7 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Doanh Thu (đơn vị: tỷ VNĐ)",
+    "revenueByPillar": "Doanh Thu",
     "customerDistribution": "Khách Hàng"
   },
   "pillars": {

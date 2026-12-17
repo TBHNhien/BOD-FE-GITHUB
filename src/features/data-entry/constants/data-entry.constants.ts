@@ -54,6 +54,8 @@ export const SAAS_PLAN_TIERS: readonly SaasPlanTier[] = ["STARTER", "PRO", "ENTE
 export const SAAS_SUBSCRIPTION_STATUSES: readonly SaasSubscriptionStatus[] = [
   "NEW",
   "ACTIVE",
+  "RENEWED",
+  "INACTIVE",
   "CANCELED",
 ] as const;
 

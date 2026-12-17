@@ -22,6 +22,8 @@ import type {
   SaasCostsMonthRecord,
   SaasCostsMonthUpsertPayload,
   SaasSubscriptionListResult,
+  SaasSubscriptionPageParams,
+  SaasSubscriptionPageResult,
   SaasSubscriptionRecord,
   SaasSubscriptionUpsertPayload,
 } from "../types/data-entry.type";
@@ -130,6 +132,17 @@ export const getSaasSubscriptions = (
   options?: RequestOptions,
 ) =>
   callApi<SaasSubscriptionListResult>(ApiRouters.DATA_ENTRY.SUBSCRIPTIONS, params, "get", options);
+
+export const getSaasSubscriptionPage = (
+  params: SaasSubscriptionPageParams,
+  options?: RequestOptions,
+) =>
+  callApi<SaasSubscriptionPageResult>(
+    ApiRouters.DATA_ENTRY.SUBSCRIPTIONS_PAGED,
+    { ...params },
+    "get",
+    options,
+  );
 
 export const createSaasSubscription = (payload: SaasSubscriptionUpsertPayload) =>
   callApi<SaasSubscriptionRecord>(ApiRouters.DATA_ENTRY.SUBSCRIPTIONS, payload, "post");

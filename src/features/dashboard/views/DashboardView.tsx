@@ -97,6 +97,7 @@ const costGroupOf = (categoryCode: string): CostGroup => {
  */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
+  const tAxis = useTranslations("common.chartAxis");
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams({
       allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
@@ -271,7 +272,12 @@ export const DashboardView = () => {
           className={cn("space-y-7 transition-opacity duration-200", isRefreshing && "opacity-65")}
         >
           {/* Section 1: Tài chính (3 biểu đồ tròn: Doanh Thu → Chi Phí → P&L) */}
-          <OverviewGroup title={t("groups.finance")} icon={Landmark} tier="primary">
+          <OverviewGroup
+            title={t("groups.finance")}
+            titleNote={tAxis("billionVndNote")}
+            icon={Landmark}
+            tier="primary"
+          >
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <StructureDonutCard
                 titleIcon={ChartPie}

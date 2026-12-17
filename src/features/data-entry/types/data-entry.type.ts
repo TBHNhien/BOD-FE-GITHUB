@@ -271,7 +271,7 @@ export interface HrMonthUpsertPayload extends HrMonthData {
 /* ── 6. SaaS — thuê bao và chi phí sản phẩm (mục SAAS_COST) ── */
 
 export type SaasPlanTier = "STARTER" | "PRO" | "ENTERPRISE";
-export type SaasSubscriptionStatus = "NEW" | "ACTIVE" | "CANCELED";
+export type SaasSubscriptionStatus = "NEW" | "ACTIVE" | "RENEWED" | "INACTIVE" | "CANCELED";
 export type SaasBillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
 export type ProductCostType = "INFRASTRUCTURE" | "SUPPORT" | "RND" | "OTHER";
 
@@ -320,6 +320,22 @@ export interface SaasSubscriptionUpsertPayload {
   status: SaasSubscriptionStatus;
   renewedAt: string | null;
   notes: string | null;
+}
+
+export interface SaasSubscriptionPageParams {
+  status?: string;
+  partnerId?: number;
+  productId?: number;
+  saasCategoryId?: number;
+  search?: string;
+  page: number;
+  pageSize: number;
+}
+
+export interface SaasSubscriptionPageResult extends SaasSubscriptionListResult {
+  size: number;
+  page: number;
+  totalPages: number;
 }
 
 export interface SaasSubscriptionListResult {

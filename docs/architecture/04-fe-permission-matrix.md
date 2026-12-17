@@ -73,6 +73,7 @@ Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy
 | **Xem trước** tác động khi ký PL / BBNT                                                        | `POST …/sign-preview`                                                                                                                       | `Project.DocumentConfirm`                   | nút Ký vô hiệu khi thiếu quyền hoặc preview có blocker                                                             |
 | Nút **Tạo dự án**, trang tạo                                                                   | `POST /projects` (body có `code` bắt buộc, tối đa 100 ký tự; form sửa giữ mã chỉ đọc nhưng `PUT` vẫn gửi `code`)                            | `Project.Create`                            | ẩn nút; trang tạo báo thiếu quyền                                                                                  |
 | Nút **Cập nhật tiến độ** (thanh tiến độ, drawer)                                               | `POST /projects/{id}/progress-reports` (`reportDate`, `progressPercent`, `plannedProgressPercent`, `scheduleStatus`, `summary`, `blockers`) | `Project.Update`                            | ẩn nút                                                                                                             |
+| Thẻ **Tiến Trình Dự Án** (5 mốc, Mốc Đang Thực Hiện) — tab Thông tin chung & Tài chính         | Đọc `GET /projects/{id}/overview` (`milestones`, `currentMilestone`); lưu `PUT /projects/{id}/milestones` (`expectedProjectRevision`)       | `Project.Read` / `Project.Update`           | thiếu `Update`: form chỉ xem, ẩn nút Lưu                                                                           |
 | **Lưu thay đổi** (hồ sơ)                                                                       | `PUT /projects/{id}`                                                                                                                        | `Project.Update`                            | form chỉ xem, ẩn nút Lưu                                                                                           |
 | Đổi trạng thái nhanh trên Kanban                                                               | `PATCH /projects/{id}/status`                                                                                                               | `Project.Update`                            | ẩn nút chuyển cột                                                                                                  |
 | **Chỉnh sửa liên kết** sản phẩm                                                                | `PUT /projects/{id}/products`                                                                                                               | `Project.Update`                            | ẩn nút; chọn thêm cần `Product.ReadAll`. (Đối tác liên kết đã gỡ khỏi form dự án)                                  |
@@ -131,6 +132,14 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | Dropdown trên form thuê bao   | `GET /api/saas-categories?isActive=true` | `SaasCategory.ReadAll` | ẩn ô chọn; giữ `saasCategoryId` đang gắn khi lưu |
 
 Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `partnerId` (bắt buộc), `saasCategoryId` hoặc `null`, `productId` theo loại gói (combo → `null`), không gửi `planTier` / `customerName` / `productName` (BE snapshot). Form gói (`SaasCategory`) gửi `price`, `billingCycle`, `productIds` hoặc `products[]` (combo %); không gửi `code`.
+
+### Tài Chính MebiOS
+
+| Vị trí                                                         | Quyền của luồng hiện tại                                                                  | Trạng thái tích hợp                                                                                                 |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Chi Phí Ban Đầu trong Tạo Sản Phẩm                             | `Product.Create`                                                                          | Gửi số tiền và ngày tạo theo giờ Việt Nam qua API tạo sản phẩm.                                                     |
+| Chi phí triển khai trong Chốt Thắng MebiOS                     | `CrmOpportunity.Close`                                                                    | Gửi chi phí và diễn giải khi chốt thắng nhánh MebiOS.                                                               |
+| Nhập Số Liệu Tài Chính theo thuê bao tại Nhập Số Liệu → MebiOS | Dùng quyền hiện có của tab. Nút mở biểu mẫu được giới hạn bằng `SaasSubscription.Create`. | Tạo hợp đồng hoặc ghi thực thu với quyền Create. Danh sách hợp đồng và kỳ phải thu dùng `SaasSubscription.ReadAll`. |
 
 ## Chi phí doanh nghiệp — `/company-expenses`
 
@@ -232,15 +241,17 @@ Số chuyển đổi số không còn nhập theo tháng. Tạo khách hàng g�
 
 Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
 
-## SaaS — `/saas` (Tổng Quan) & `/saas/[id]` (Chi Tiết, 100% mock)
+## SaaS — `/saas` (Tổng Quan) & `/saas/[id]` (Chi Tiết)
 
-Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portfolio / Chi tiết). Mọi thẻ KPI, biểu đồ và thẻ sản phẩm đều mang `data-mock` (viền đứt vàng). Route dùng tạm `Product.ReadAll` (Tổng Quan) và `Product.Read` (Chi Tiết).
+| Thao tác                                 | API / nguồn                                                | Policy                                                                | Khi thiếu quyền                                                              |
+| ---------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Xem danh mục sản phẩm                    | `GET /api/saas/portfolio`                                  | `Product.ReadAll`                                                     | Ẩn menu, báo thiếu quyền                                                     |
+| Xem chi tiết sản phẩm                    | `GET /api/saas/products/{id}/overview`                     | `Product.Read`                                                        | Báo thiếu quyền                                                              |
+| Xem File và Tải File trong Contract 360° | `GET /api/documents/{documentId}/file` và `?download=true` | `Document.ReadAll` và quyền truy cập của từng tài liệu do BE kiểm tra | FE ẩn hành động khi thiếu `Document.ReadAll`, BE kiểm tra quyền khi trả file |
 
-| Thao tác                                       | API / nguồn             | Policy                          | Khi thiếu quyền                              |
-| ---------------------------------------------- | ----------------------- | ------------------------------- | -------------------------------------------- |
-| Vào danh mục, lọc kỳ/trạng thái/nhóm, tìm kiếm | `GET /api/mock/saas`    | `Product.ReadAll` (route, menu) | ẩn menu; trang báo thiếu quyền               |
-| Bấm thẻ sản phẩm vào thẳng chi tiết            | điều hướng `/saas/{id}` | `Product.Read`                  | không điều hướng                             |
-| Xem chi tiết (8 tab `?tab=`), đổi sản phẩm     | `GET /api/mock/saas`    | `Product.Read` (route)          | thiếu `Product.ReadAll`: ẩn picker/Prev-Next |
+**Dữ liệu còn thiếu:** để hiển thị nút cho từng file trong Contract 360°, BE cần bổ sung `files[]` vào từng nhóm `documents[]` trong API chi tiết MebiOS. Mỗi phần tử gồm `documentId` (ID ở thư viện tài liệu), `fileName` và `updatedAt` nếu có. Với response chỉ có `count`, FE hiển thị số tệp chưa thể mở, không tự ghép tài liệu theo tên.
+
+**Giá trị từng lát donut MebiOS còn thiếu:** `packageMix[]` và `industryMix[]` đang dùng `value` làm tỷ lệ phần trăm. BE cần trả riêng giá trị gốc và tỷ lệ, đồng thời xác nhận `packageMix` là cơ cấu doanh thu hay số thuê bao. FE hiển thị `— (xx%)` khi thiếu giá trị gốc, không suy ngược từ tỷ lệ làm tròn và tổng ở tâm vòng.
 
 ## Tài Liệu (SaaS, Solution) — `/documents` (Tổng Quan) & `/documents/ai` (Tương Tác AI)
 

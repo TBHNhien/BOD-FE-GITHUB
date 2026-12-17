@@ -12,8 +12,11 @@ import {
   getRealProjectOptions,
   getRevenueCostTotals,
   getSaasCostsMonth,
+  getSaasSubscriptionPage,
   getSaasSubscriptions,
 } from "../services/data-entry.service";
+
+import type { SaasSubscriptionPageParams } from "../types/data-entry.type";
 
 export const dataEntryKeys = {
   all: ["data-entry"] as const,
@@ -136,6 +139,12 @@ export const dataEntryQueries = {
     queryOptions({
       queryKey: dataEntryKeys.hr(month),
       queryFn: async ({ signal }) => unwrapApiResult(await getHrMonth(month, { signal })),
+    }),
+  subscriptionPage: (params: SaasSubscriptionPageParams) =>
+    queryOptions({
+      queryKey: [...dataEntryKeys.all, "subscriptions", "paged", params] as const,
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getSaasSubscriptionPage(params, { signal })),
     }),
   subscriptions: (params: {
     status?: string;

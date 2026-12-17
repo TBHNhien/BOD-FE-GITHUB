@@ -120,6 +120,7 @@ const buildSaasItems = (
  */
 export const GeneralView = () => {
   const t = useTranslations("overview.general");
+  const tAxis = useTranslations("common.chartAxis");
   const { can } = usePermissions();
   const canReadDx = can("DigitalTransformationRevenue.Read");
   const [drillProvince, setDrillProvince] = useState<{
@@ -259,7 +260,12 @@ export const GeneralView = () => {
         <div
           className={cn("space-y-7 transition-opacity duration-200", isRefreshing && "opacity-65")}
         >
-          <OverviewGroup title={t("sections.revenueByPillar")} icon={PieChart} tier="primary">
+          <OverviewGroup
+            title={t("sections.revenueByPillar")}
+            titleNote={tAxis("billionVndNote")}
+            icon={PieChart}
+            tier="primary"
+          >
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <StructureDonutCard
                 titleIcon={FolderKanban}

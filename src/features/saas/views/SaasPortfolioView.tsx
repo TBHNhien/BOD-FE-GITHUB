@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CHART_OTHER_COLOR,
-  CHART_PALETTE,
-  PNL_SEMANTIC_COLORS,
-} from "@/shared/config/chart-palette";
+import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -16,6 +12,7 @@ import {
   Layers,
   Percent,
   PieChart,
+  Repeat,
   Users,
 } from "lucide-react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
@@ -27,7 +24,7 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { LegendDonutCard, type LegendRow } from "@/features/project-base";
+import { LegendDonutCard, PortfolioFinanceRow, type LegendRow } from "@/features/project-base";
 import {
   ComboChart,
   EmptyState,
@@ -39,18 +36,21 @@ import {
   OverviewGroup,
   Page,
   SectionCard,
+  SeriesLegend,
   Tabs,
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatDonutShare } from "@/shared/utils/donut.utils";
 import { formatBillionVnd, formatNumber } from "@/shared/utils/format.utils";
 import { SaasCustomerStatusPanel } from "../components/SaasCustomerStatusPanel";
 import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
 import { SaasPortfolioSkeleton } from "../components/skeletons/SaasPortfolioSkeleton";
 import { saasQueries } from "../queries/saas.queries";
+import { formatSaasFinancialAmount, saasMoneyInBillions } from "../utils/saas-financials";
 
 const BILLION = 1_000_000_000;
 const UNGROUPED_KEY = "__ungrouped__";
@@ -247,42 +247,58 @@ export const SaasPortfolioView = () => {
     [data],
   );
 
-  const monthlyRevenueBillion = useMemo(
-    () =>
-      (data?.monthlyTrend ?? []).map((point) =>
-        point.revenue !== null ? Math.round((point.revenue / BILLION) * 1000) / 1000 : null,
-      ),
-    [data],
-  );
-  const hasMonthlyRevenue = monthlyRevenueBillion.some((v) => v !== null && v > 0);
-  const emptyMonthlySeries = useMemo(
-    () => monthlyLabels.map(() => null as number | null),
-    [monthlyLabels],
+  const monthlyTrend = data?.monthlyTrend ?? [];
+  const chartSeries = [
+    {
+      label: t("pnl.collected"),
+      color: CHART_PALETTE[0],
+      values: monthlyTrend.map((point) => saasMoneyInBillions(point.collectedAmount)),
+    },
+    {
+      label: t("pnl.cost"),
+      color: CHART_PALETTE[1],
+      values: monthlyTrend.map((point) => saasMoneyInBillions(point.cost)),
+    },
+    {
+      label: t("pnl.profit"),
+      color: CHART_PALETTE[2],
+      values: monthlyTrend.map((point) => saasMoneyInBillions(point.profit)),
+    },
+  ];
+  const hasMonthlyFinancials = chartSeries.some(({ values }) =>
+    values.some((value) => value != null),
   );
 
   const summary = data?.summary;
+  const financials = summary?.financials;
   const customerStatus = data?.customerStatus;
+  const mrr = summary?.mrr;
+  const cutoffDate = formatDisplayDate(data?.cutoffDate, "");
 
   const pnlRows = [
     {
       icon: Layers,
       label: t("pnl.contractValue"),
-      value: "—",
-    },
-    {
-      icon: ChartColumnIncreasing,
-      label: t("pnl.collectedAmount"),
-      value: "—",
+      value: formatSaasFinancialAmount(financials?.contractValue),
     },
     {
       icon: Coins,
       label: t("pnl.totalCost"),
-      value: "—",
+      value: formatSaasFinancialAmount(financials?.totalCost),
+      note:
+        financials && !financials.isCostComplete
+          ? t("pnl.missingCost", { count: financials.missingCostCount })
+          : undefined,
+    },
+    {
+      icon: ChartColumnIncreasing,
+      label: t("pnl.collectedAmount"),
+      value: formatSaasFinancialAmount(financials?.collectedAmount),
     },
     {
       icon: Percent,
       label: t("pnl.profit"),
-      value: "—",
+      value: formatSaasFinancialAmount(financials?.profit),
     },
   ];
 
@@ -373,20 +389,16 @@ export const SaasPortfolioView = () => {
               >
                 <div className="space-y-2.5">
                   {pnlRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5"
-                    >
-                      <row.icon aria-hidden className="text-primary size-4 shrink-0" />
-                      <div className="min-w-0">
-                        <p className="text-muted-foreground text-xs leading-snug">{row.label}</p>
-                        <p className="text-foreground text-base font-bold tabular-nums">
-                          {row.value}
-                        </p>
-                      </div>
-                    </div>
+                    <PortfolioFinanceRow key={row.label} {...row} />
                   ))}
-                  <p className="text-muted-foreground pt-1 text-xs">{t("pnl.noFinancialSource")}</p>
+                  <PortfolioFinanceRow
+                    icon={Repeat}
+                    label={t("pnl.portfolioMrr")}
+                    value={mrr == null ? "—" : formatBillionVnd(mrr / BILLION)}
+                    note={
+                      mrr != null && cutoffDate ? t("pnl.mrrAsOf", { date: cutoffDate }) : undefined
+                    }
+                  />
                 </div>
               </SectionCard>
 
@@ -395,7 +407,7 @@ export const SaasPortfolioView = () => {
                 title={t("pnl.chartTitle")}
                 titleIcon={ChartColumnIncreasing}
               >
-                {!hasMonthlyRevenue ? (
+                {!hasMonthlyFinancials ? (
                   <p className="text-muted-foreground py-10 text-center text-sm">
                     {t("pnl.noData")}
                   </p>
@@ -405,44 +417,16 @@ export const SaasPortfolioView = () => {
                     yAxis="billionVnd"
                     ariaLabel={t("pnl.chartTitle")}
                     labels={monthlyLabels}
-                    height={224}
-                    bars={[
-                      {
-                        label: t("pnl.revenue"),
-                        color: PNL_SEMANTIC_COLORS.revenue,
-                        values: monthlyRevenueBillion,
-                      },
-                      {
-                        label: t("pnl.cost"),
-                        color: PNL_SEMANTIC_COLORS.cost,
-                        values: emptyMonthlySeries,
-                      },
-                    ]}
-                    lines={[
-                      {
-                        label: t("pnl.profit"),
-                        color: PNL_SEMANTIC_COLORS.profit,
-                        values: emptyMonthlySeries,
-                      },
-                    ]}
+                    height={320}
+                    bars={chartSeries.slice(0, 2)}
+                    lines={chartSeries.slice(2)}
                   />
                 )}
-                <div className="mt-2 overflow-x-auto">
-                  <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-[11px] whitespace-nowrap">
-                    {(
-                      [
-                        ["revenue", PNL_SEMANTIC_COLORS.revenue],
-                        ["cost", PNL_SEMANTIC_COLORS.cost],
-                        ["profit", PNL_SEMANTIC_COLORS.profit],
-                      ] as const
-                    ).map(([key, color]) => (
-                      <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
-                        <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-                        {t(`pnl.${key}`)}
-                      </span>
-                    ))}
-                  </p>
-                </div>
+                {hasMonthlyFinancials && (
+                  <div className="mx-auto mt-2 w-fit max-w-full">
+                    <SeriesLegend items={chartSeries} />
+                  </div>
+                )}
               </SectionCard>
             </div>
           </OverviewGroup>

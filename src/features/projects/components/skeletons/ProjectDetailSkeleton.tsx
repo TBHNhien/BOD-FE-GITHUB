@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
-import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/components";
+import {
+  PageSkeleton,
+  SectionCardSkeleton,
+  Skeleton,
+  SkeletonStatus,
+  TabsSkeleton,
+} from "@/shared/components";
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
@@ -40,6 +46,8 @@ const ProjectFormBody = () => (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Fields count={2} />
       </div>
+      {/* Đại diện khách hàng */}
+      <Fields count={1} />
     </FormSectionSkeleton>
 
     <FormSectionSkeleton>
@@ -60,7 +68,24 @@ const ProjectFormBody = () => (
   </div>
 );
 
-/** Khớp màn chi tiết dự án: dải sức khoẻ (`ProjectHealthStrip`) + 3 tab + form tab "Thông tin". */
+/** Khớp `ProjectMilestonesSection`: 5 hàng (tên mốc · Trạng Thái | Dự Kiến | Thực Tế). */
+const MilestonesSkeleton = () => (
+  <SectionCardSkeleton bodyClassName="space-y-4">
+    <div className="divide-border divide-y">
+      {Array.from({ length: 5 }, (_, index) => (
+        <div key={index} className="space-y-2 py-3 first:pt-0 last:pb-0">
+          <Skeleton className="h-4 w-28" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Fields count={3} />
+          </div>
+        </div>
+      ))}
+    </div>
+    <Skeleton className="h-9 w-24 rounded-full" />
+  </SectionCardSkeleton>
+);
+
+/** Khớp màn chi tiết dự án: dải sức khoẻ (`ProjectHealthStrip`) + 3 tab + form tab "Thông tin" + Tiến Trình. */
 export const ProjectDetailSkeleton = () => (
   <SkeletonStatus label="Đang tải thông tin dự án..." className="space-y-4">
     <div className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
@@ -82,8 +107,9 @@ export const ProjectDetailSkeleton = () => (
 
     <div>
       <TabsSkeleton tabs={3} />
-      <div className="mt-4">
+      <div className="mt-4 space-y-4">
         <ProjectFormBody />
+        <MilestonesSkeleton />
       </div>
     </div>
   </SkeletonStatus>

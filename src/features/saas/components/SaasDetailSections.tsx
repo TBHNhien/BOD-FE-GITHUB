@@ -5,41 +5,32 @@ import { useState } from "react";
 import {
   BarChart3,
   Building2,
-  CalendarClock,
   ChartColumnIncreasing,
   Coins,
-  Eye,
-  FileSpreadsheet,
-  FileText,
   Layers,
   PieChart,
-  UserPlus,
-  Users,
-  UserX,
+  Percent,
   Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { LegendDonutCard, PortfolioFinanceRow, type LegendRow } from "@/features/project-base";
 import {
-  AppButton,
   ComboChart,
-  DetailSheet,
-  DonutChart,
-  InfoFieldList,
   SectionCard,
+  SeriesLegend,
   StatusBadge,
-  TruncatedText,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   type StatusTone,
 } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
-import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import type { SaasCustomerGroup, SaasProductStatus } from "../saas.mock";
-import type {
-  SaasCustomerCardDto,
-  SaasMixItemDto,
-  SaasProductOverviewResponse,
-} from "../types/saas.type";
-import { SaasDonutLegend, type SaasDonutLegendItem } from "./SaasDonutLegend";
+import type { SaasMixItemDto, SaasProductOverviewResponse } from "../types/saas.type";
+import { formatSaasFinancialAmount } from "../utils/saas-financials";
+import { SaasCustomerCard } from "./SaasCustomerCard";
+import { SaasContractDocuments } from "./SaasContractDocuments";
 import { mapSaasProductStatus } from "./SaasProductCard";
 import { SaasProductIcon } from "./SaasProductIcon";
 
@@ -47,8 +38,6 @@ const BILLION = 1_000_000_000;
 
 const formatMoney = (amount: number | null | undefined): string =>
   formatBillionVnd((amount ?? 0) / BILLION);
-
-const CHART_COLORS = CHART_PALETTE;
 
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
@@ -71,32 +60,20 @@ const normalizeCustomerGroup = (raw: string): SaasCustomerGroup => {
   return "active";
 };
 
-const toSegments = (items: readonly SaasMixItemDto[]): SaasDonutLegendItem[] =>
+const toMixRows = (items: readonly SaasMixItemDto[]): LegendRow[] =>
   items
     .filter((item) => item.value > 0)
-    .map((item, index) => ({
+    .map((item) => ({
       label: item.label,
       value: item.value,
-      color: CHART_COLORS[index % CHART_COLORS.length],
-      displayValue: `${formatDecimal(item.value)}%`,
+      text: "—",
+      share: `${formatDecimal(item.value)}%`,
     }));
 
 const toBillionOrNull = (value: number | null | undefined): number | null =>
   value === null || value === undefined || !Number.isFinite(value)
     ? null
     : Math.round((value / BILLION) * 1000) / 1000;
-
-const sumNullableValues = (values: readonly (number | null | undefined)[]): number | null => {
-  let hasValue = false;
-  let total = 0;
-  for (const v of values) {
-    if (v !== null && v !== undefined && Number.isFinite(v)) {
-      hasValue = true;
-      total += v;
-    }
-  }
-  return hasValue ? total : null;
-};
 
 /**
  * Section 1 — Product 360°:
@@ -105,12 +82,10 @@ const sumNullableValues = (values: readonly (number | null | undefined)[]): numb
 export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverviewResponse }) => {
   const t = useTranslations("saas");
   const { product, kpi, packageMix, industryMix } = overview;
-  const [hoveredPackage, setHoveredPackage] = useState<string | null>(null);
-  const [hoveredIndustry, setHoveredIndustry] = useState<string | null>(null);
 
   const statusKey = mapSaasProductStatus(product.status);
-  const packageSegments = toSegments(packageMix);
-  const industrySegments = toSegments(industryMix);
+  const packageRows = toMixRows(packageMix);
+  const industryRows = toMixRows(industryMix);
 
   const infoRows = [
     { label: t("detail.fields.group"), value: product.group || "—" },
@@ -130,11 +105,6 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
                 />
                 <div className="min-w-0">
                   <p className="text-foreground text-base leading-snug font-bold">{product.name}</p>
-                  {Boolean(product.description) && (
-                    <p className="text-muted-foreground text-xs leading-snug">
-                      {product.description}
-                    </p>
-                  )}
                 </div>
               </div>
               <StatusBadge tone={STATUS_TONE[statusKey]} dot>
@@ -179,85 +149,36 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
         </SectionCard>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:col-span-7">
-          <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} stretch>
-            <div className="@container my-auto">
-              <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
-                  <DonutChart
-                    fluid
-                    segments={packageSegments}
-                    hoveredLabel={hoveredPackage}
-                    onHoverChange={setHoveredPackage}
-                    size={160}
-                    thickness={30}
-                    showPercent
-                    ariaLabel={t("detail.packageTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-base font-extrabold tabular-nums">
-                          {formatMoney(kpi.revenue ?? 0)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("detail.revenueLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                </div>
-                <div className="min-w-0">
-                  {packageSegments.length > 0 ? (
-                    <SaasDonutLegend
-                      segments={packageSegments}
-                      hoveredLabel={hoveredPackage}
-                      onHoverChange={setHoveredPackage}
-                    />
-                  ) : (
-                    <p className="text-muted-foreground text-xs">{t("noData")}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </SectionCard>
-
-          <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} stretch>
-            <div className="@container my-auto">
-              <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-                <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
-                  <DonutChart
-                    fluid
-                    segments={industrySegments}
-                    hoveredLabel={hoveredIndustry}
-                    onHoverChange={setHoveredIndustry}
-                    size={160}
-                    thickness={30}
-                    showPercent
-                    ariaLabel={t("detail.industryTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-base font-extrabold tabular-nums">
-                          {formatNumber(kpi.customers ?? 0)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("chart.customerLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                </div>
-                <div className="min-w-0">
-                  {industrySegments.length > 0 ? (
-                    <SaasDonutLegend
-                      segments={industrySegments}
-                      hoveredLabel={hoveredIndustry}
-                      onHoverChange={setHoveredIndustry}
-                    />
-                  ) : (
-                    <p className="text-muted-foreground text-xs">{t("noData")}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </SectionCard>
+          <LegendDonutCard
+            title={t("detail.packageTitle")}
+            titleIcon={PieChart}
+            ariaLabel={t("detail.packageTitle")}
+            rows={packageRows}
+            legendLayout="below-split"
+            center={
+              <>
+                <span className="text-foreground text-lg font-extrabold tabular-nums">
+                  {formatSaasFinancialAmount(kpi.revenue)}
+                </span>
+                <span className="text-muted-foreground text-xs">{t("detail.revenueLabel")}</span>
+              </>
+            }
+          />
+          <LegendDonutCard
+            title={t("detail.industryTitle")}
+            titleIcon={Building2}
+            ariaLabel={t("detail.industryTitle")}
+            rows={industryRows}
+            legendLayout="below-split"
+            center={
+              <>
+                <span className="text-foreground text-lg font-extrabold tabular-nums">
+                  {kpi.customers == null ? "—" : formatNumber(kpi.customers)}
+                </span>
+                <span className="text-muted-foreground text-xs">{t("chart.customerLabel")}</span>
+              </>
+            }
+          />
         </div>
       </div>
     </div>
@@ -266,43 +187,35 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
 
 /**
  * Section 2 — Customer 360°:
- * 4 nhóm khách hàng (Hiện có · Mới · Cần gia hạn · Ngưng sử dụng) → Lưới thẻ Customer 360° & Drawer chi tiết.
+ * 4 nhóm khách hàng (Hiện có · Mới · Cần gia hạn · Ngưng sử dụng) → Lưới thẻ thông tin khách hàng.
  */
 export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOverviewResponse }) => {
   const t = useTranslations("saas");
   const [selectedGroup, setSelectedGroup] = useState<"all" | SaasCustomerGroup>("all");
-  const [selectedCustomer, setSelectedCustomer] = useState<SaasCustomerCardDto | null>(null);
 
   const { customerStatus, customers: allCustomers } = overview;
 
-  const groupCards = [
+  const groups = [
+    { key: "all" as const, label: t("detail.customerFilterAll"), count: null },
     {
       key: "active" as const,
-      label: t("customerStatus.active"),
-      count: customerStatus.active ?? 0,
-      icon: Users,
-      iconClass: "text-success",
+      label: t("customerStatus.short.active"),
+      count: customerStatus.active,
     },
     {
       key: "new" as const,
-      label: t("customerStatus.new"),
-      count: customerStatus.newCustomers ?? 0,
-      icon: UserPlus,
-      iconClass: "text-primary",
+      label: t("customerStatus.short.new"),
+      count: customerStatus.newCustomers,
     },
     {
       key: "renewal" as const,
-      label: t("customerStatus.renewal"),
-      count: customerStatus.renewalDue ?? 0,
-      icon: CalendarClock,
-      iconClass: "text-warning",
+      label: t("customerStatus.short.renewal"),
+      count: customerStatus.renewalDue,
     },
     {
       key: "churned" as const,
-      label: t("customerStatus.churned"),
-      count: customerStatus.churned ?? 0,
-      icon: UserX,
-      iconClass: "text-destructive",
+      label: t("customerStatus.short.churned"),
+      count: customerStatus.churned,
     },
   ];
 
@@ -311,288 +224,120 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
       ? allCustomers
       : allCustomers.filter((c) => normalizeCustomerGroup(c.groupStatus) === selectedGroup);
 
-  const selectedGroupKey = selectedCustomer
-    ? normalizeCustomerGroup(selectedCustomer.groupStatus)
-    : "active";
-
   return (
-    <>
-      <div className="space-y-5">
-        <SectionCard title={t("detail.customerGroupTitle")} titleIcon={Users}>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {groupCards.map((g) => {
-              const Icon = g.icon;
-              const isSelected = selectedGroup === g.key;
-              return (
-                <button
-                  key={g.key}
-                  type="button"
-                  onClick={() => setSelectedGroup((prev) => (prev === g.key ? "all" : g.key))}
-                  className={cn(
-                    "focus-visible:ring-ring flex cursor-pointer flex-col items-start justify-between rounded-xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2",
-                    isSelected
-                      ? "border-primary bg-brand-soft/45"
-                      : "border-border bg-muted/40 hover:bg-muted/70",
-                  )}
-                >
-                  <span className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
-                    <Icon className={cn("size-4 shrink-0", g.iconClass)} aria-hidden />
-                    {g.label}
-                  </span>
-                  <span className="text-foreground mt-2.5 text-2xl leading-tight font-bold tabular-nums">
-                    {g.key === "new" ? `+${formatNumber(g.count)}` : formatNumber(g.count)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </SectionCard>
-
-        <SectionCard title={t("detail.customer360ListTitle")} titleIcon={Building2}>
+    <Tabs
+      value={selectedGroup}
+      onValueChange={(value) => {
+        const group = groups.find((item) => item.key === value);
+        if (group) setSelectedGroup(group.key);
+      }}
+      className="space-y-5"
+    >
+      <div className="max-w-full min-w-0 overflow-x-auto">
+        <TabsList
+          aria-label={t("detail.customerGroupTitle")}
+          className="w-max flex-nowrap whitespace-nowrap"
+        >
+          {groups.map((group) => (
+            <TabsTrigger
+              key={group.key}
+              value={group.key}
+              disabled={group.count === 0 && selectedGroup !== group.key}
+            >
+              {group.label}
+              {group.key !== "all" && (
+                <span className="tabular-nums">
+                  ({group.count == null ? "—" : formatNumber(group.count)})
+                </span>
+              )}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
+      <TabsContent value={selectedGroup}>
+        <section aria-label={t("detail.customer360ListTitle")}>
           {customers.length === 0 ? (
-            <p className="text-muted-foreground py-4 text-center text-xs">{t("noData")}</p>
+            <p className="text-muted-foreground py-4 text-center text-sm">{t("noData")}</p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {customers.map((cust) => {
-                const groupKey = normalizeCustomerGroup(cust.groupStatus);
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {customers.map((customer) => {
+                const group = normalizeCustomerGroup(customer.groupStatus);
                 return (
-                  <article
-                    key={cust.id}
-                    className="border-border bg-muted/30 flex flex-col justify-between gap-3 rounded-xl border p-4"
-                  >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="min-w-0">
-                        <h4 className="text-foreground text-sm leading-snug font-bold">
-                          {cust.company}
-                        </h4>
-                        <p className="text-muted-foreground mt-0.5 text-xs">
-                          {cust.segment || "—"}
-                        </p>
-                      </div>
-                      <StatusBadge tone={GROUP_TONE[groupKey]} dot className="shrink-0">
-                        {t(`customerStatus.${groupKey}`)}
-                      </StatusBadge>
-                    </div>
-
-                    <dl className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
-                      <div className="bg-card rounded-lg px-2.5 py-2">
-                        <dt className="text-muted-foreground">{t("detail.customerCard.plan")}</dt>
-                        <dd className="text-foreground mt-0.5 font-semibold">
-                          {cust.planName || "—"}
-                        </dd>
-                      </div>
-                      <div className="bg-card rounded-lg px-2.5 py-2">
-                        <dt className="text-muted-foreground">MRR</dt>
-                        <dd className="text-foreground mt-0.5 font-bold tabular-nums">
-                          {formatMoney(cust.mrr ?? 0)}
-                        </dd>
-                      </div>
-                      <div className="bg-card col-span-2 rounded-lg px-2.5 py-2 sm:col-span-1">
-                        <dt className="text-muted-foreground">
-                          {t("detail.customer360Fields.revenue")}
-                        </dt>
-                        <dd className="text-foreground mt-0.5 font-bold tabular-nums">
-                          {formatMoney(cust.revenue ?? 0)}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <div className="border-border/70 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 text-xs">
-                      <span className="text-muted-foreground tabular-nums">
-                        {t("detail.customerCard.expiry", {
-                          date: cust.expiryDate ? formatDisplayDate(cust.expiryDate) : "—",
-                        })}
-                      </span>
-                      <AppButton
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedCustomer(cust)}
-                        leftIcon={<Eye className="size-3.5" />}
-                      >
-                        {t("detail.viewCustomer360")}
-                      </AppButton>
-                    </div>
-                  </article>
+                  <SaasCustomerCard
+                    key={customer.id}
+                    customer={customer}
+                    group={group}
+                    tone={GROUP_TONE[group]}
+                  />
                 );
               })}
             </div>
           )}
-        </SectionCard>
-      </div>
-
-      <DetailSheet
-        open={Boolean(selectedCustomer)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedCustomer(null);
-        }}
-        size="half"
-        title={selectedCustomer?.company ?? ""}
-        description={selectedCustomer?.segment ?? undefined}
-      >
-        {Boolean(selectedCustomer) && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <StatusBadge tone={GROUP_TONE[selectedGroupKey]} dot>
-                {t(`customerStatus.${selectedGroupKey}`)}
-              </StatusBadge>
-              {Boolean(selectedCustomer!.planName) && (
-                <StatusBadge tone="info">{selectedCustomer!.planName}</StatusBadge>
-              )}
-            </div>
-
-            <InfoFieldList
-              rows={[
-                {
-                  id: "contact",
-                  icon: Users,
-                  label: t("detail.customerCard.contact"),
-                  value: selectedCustomer!.contactName || "—",
-                },
-                {
-                  id: "mrr",
-                  icon: Wallet,
-                  label: "MRR",
-                  value: formatMoney(selectedCustomer!.mrr ?? 0),
-                },
-                {
-                  id: "revenue",
-                  icon: Coins,
-                  label: t("detail.customer360Fields.revenue"),
-                  value: formatMoney(selectedCustomer!.revenue ?? 0),
-                },
-                {
-                  id: "products",
-                  icon: Layers,
-                  label: t("detail.customer360Fields.products"),
-                  value: selectedCustomer!.products || "—",
-                },
-                {
-                  id: "projects",
-                  icon: FileSpreadsheet,
-                  label: t("detail.customer360Fields.projects"),
-                  value:
-                    selectedCustomer!.projects !== null
-                      ? formatNumber(selectedCustomer!.projects)
-                      : "—",
-                },
-                {
-                  id: "since",
-                  icon: CalendarClock,
-                  label: t("detail.customer360Fields.since"),
-                  value: `${selectedCustomer!.since ? formatDisplayDate(selectedCustomer!.since) : "—"} – ${
-                    selectedCustomer!.expiryDate
-                      ? formatDisplayDate(selectedCustomer!.expiryDate)
-                      : "—"
-                  }`,
-                },
-              ]}
-            />
-          </div>
-        )}
-      </DetailSheet>
-    </>
+        </section>
+      </TabsContent>
+    </Tabs>
   );
 };
 
-/**
- * Section 3 — P&L:
- * Cơ cấu Lãi/Lỗ + Biểu đồ Doanh thu – Chi phí – Lợi nhuận 12 tháng (dữ liệu thật từ `pnl` & `monthlyFinance`).
- */
+/** Tổng Quan Tài Chính và biến động thực thu, chi phí, lợi nhuận theo tháng. */
 export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResponse }) => {
   const t = useTranslations("saas");
-  const { pnl, monthlyFinance } = overview;
-
-  const pnlLegend: SaasDonutLegendItem[] = [
+  const { financials, monthlyFinance } = overview;
+  const rows = [
+    { icon: Layers, label: t("pnl.contractValue"), value: financials?.contractValue },
     {
-      label: t("detail.pnl.directCost"),
-      value: pnl.directCost ?? 0,
-      color: CHART_PALETTE[1],
-      displayValue:
-        pnl.directCost !== null
-          ? `${formatMoney(pnl.directCost)}${pnl.directCostPercent !== null ? ` (${formatDecimal(pnl.directCostPercent)}%)` : ""}`
-          : "—",
+      icon: Coins,
+      label: t("pnl.totalCost"),
+      value: financials?.totalCost,
+      note:
+        financials && !financials.isCostComplete
+          ? t("pnl.missingCost", { count: financials.missingCostCount })
+          : undefined,
     },
     {
-      label: t("detail.pnl.opex"),
-      value: pnl.opex ?? 0,
-      color: CHART_PALETTE[2],
-      displayValue:
-        pnl.opex !== null
-          ? `${formatMoney(pnl.opex)}${pnl.opexPercent !== null ? ` (${formatDecimal(pnl.opexPercent)}%)` : ""}`
-          : "—",
+      icon: ChartColumnIncreasing,
+      label: t("pnl.collectedAmount"),
+      value: financials?.collectedAmount,
     },
-    {
-      label: t("detail.pnl.profit"),
-      value: Math.max(0, pnl.profit ?? 0),
-      color: CHART_PALETTE[0],
-      displayValue:
-        pnl.profit !== null
-          ? `${formatMoney(pnl.profit)}${pnl.marginPercent !== null ? ` (${formatDecimal(pnl.marginPercent)}%)` : ""}`
-          : "—",
-    },
+    { icon: Percent, label: t("pnl.profit"), value: financials?.profit },
   ];
-  const pnlDonutSegments = pnlLegend.filter((seg) => seg.value > 0);
 
   const monthLabels =
     monthlyFinance.length > 0
       ? monthlyFinance.map((m) => `T${m.month}`)
       : Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`);
-  const revenueSeries = monthlyFinance.map((m) => toBillionOrNull(m.revenue));
+  const revenueSeries = monthlyFinance.map((m) => toBillionOrNull(m.cashIn));
   const costSeries = monthlyFinance.map((m) => toBillionOrNull(m.cost));
   const profitSeries = monthlyFinance.map((m) => toBillionOrNull(m.profit));
 
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-      <SectionCard stretch className="xl:col-span-5" title={t("detail.pnlTitle")} titleIcon={Coins}>
-        <div className="@container flex h-full flex-col justify-between">
-          <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
-            <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
-              <DonutChart
-                fluid
-                segments={pnlDonutSegments}
-                size={165}
-                thickness={30}
-                showPercent
-                ariaLabel={t("detail.pnlTitle")}
-                center={
-                  <>
-                    <span className="text-foreground text-base font-extrabold tabular-nums">
-                      {formatMoney(pnl.revenue ?? 0)}
-                    </span>
-                    <span className="text-muted-foreground text-xs">{t("detail.pnl.revenue")}</span>
-                  </>
-                }
-              />
-            </div>
-            <div className="min-w-0">
-              <SaasDonutLegend segments={pnlLegend} />
-            </div>
-          </div>
-
-          <div className="border-border mt-4 flex items-center justify-between border-t pt-3 text-xs">
-            <span className="text-muted-foreground font-medium">{t("detail.pnl.margin")}</span>
-            <span className="text-success text-sm font-bold tabular-nums">
-              {pnl.marginPercent !== null ? `${formatDecimal(pnl.marginPercent)}%` : "—"}
-            </span>
-          </div>
+      <SectionCard className="xl:col-span-5" title={t("pnl.summaryTitle")} titleIcon={Coins}>
+        <div className="space-y-2.5">
+          {rows.map(({ value, ...row }) => (
+            <PortfolioFinanceRow
+              key={row.label}
+              {...row}
+              value={formatSaasFinancialAmount(value)}
+            />
+          ))}
         </div>
       </SectionCard>
 
       <SectionCard
         className="xl:col-span-7"
-        title={t("detail.revenueTitle")}
+        title={t("pnl.chartTitle")}
         titleIcon={ChartColumnIncreasing}
       >
         <ComboChart
           xAxis="month"
           yAxis="billionVnd"
-          ariaLabel={t("detail.revenueTitle")}
+          ariaLabel={t("pnl.chartTitle")}
           labels={monthLabels}
           height={220}
           bars={[
             {
-              label: t("detail.pnl.revenue"),
+              label: t("pnl.collected"),
               color: CHART_PALETTE[0],
               values: revenueSeries,
             },
@@ -610,138 +355,21 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
             },
           ]}
         />
-        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-[11px] whitespace-nowrap">
-          {(
-            [
-              [t("detail.pnl.revenue"), CHART_PALETTE[0]],
-              [t("detail.pnl.totalCost"), CHART_PALETTE[1]],
-              [t("detail.pnl.profit"), CHART_PALETTE[2]],
-            ] as const
-          ).map(([label, color]) => (
-            <span key={label} className="inline-flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-              {label}
-            </span>
-          ))}
+        <div className="mx-auto mt-2.5 w-fit max-w-full">
+          <SeriesLegend
+            items={[
+              { label: t("pnl.collected"), color: CHART_PALETTE[0] },
+              { label: t("pnl.cost"), color: CHART_PALETTE[1] },
+              { label: t("pnl.profit"), color: CHART_PALETTE[2] },
+            ]}
+          />
         </div>
       </SectionCard>
     </div>
   );
 };
 
-/**
- * Section 4 — Dòng tiền & Hồ sơ chứng từ:
- * Đọc trực tiếp `monthlyFinance` (cashIn/cashOut), `contracts` và `documents` từ BE — không bịa số mẫu.
- */
-export const SaasCashflowSection = ({ overview }: { overview: SaasProductOverviewResponse }) => {
-  const t = useTranslations("saas");
-  const { monthlyFinance, contracts, documents } = overview;
-
-  const monthLabels =
-    monthlyFinance.length > 0
-      ? monthlyFinance.map((m) => `T${m.month}`)
-      : Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`);
-  const cashInSeries = monthlyFinance.map((m) => toBillionOrNull(m.cashIn));
-  const cashOutSeries = monthlyFinance.map((m) => toBillionOrNull(m.cashOut));
-
-  const actualCashInVnd = sumNullableValues(monthlyFinance.map((m) => m.cashIn));
-  const actualCashOutVnd = sumNullableValues(monthlyFinance.map((m) => m.cashOut));
-
-  return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-      <SectionCard
-        className="xl:col-span-7"
-        title={t("detail.cashflow.barTitle")}
-        titleIcon={Wallet}
-      >
-        <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-            <p className="text-muted-foreground text-xs">{t("detail.cashflow.actualIn")}</p>
-            <p className="text-success mt-0.5 text-base font-bold tabular-nums">
-              {actualCashInVnd !== null ? formatMoney(actualCashInVnd) : "—"}
-            </p>
-          </div>
-          <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-            <p className="text-muted-foreground text-xs">{t("detail.cashflow.actualOut")}</p>
-            <p className="text-foreground mt-0.5 text-base font-bold tabular-nums">
-              {actualCashOutVnd !== null ? formatMoney(actualCashOutVnd) : "—"}
-            </p>
-          </div>
-          <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-            <p className="text-muted-foreground text-xs">{t("detail.contracts.activeValue")}</p>
-            <p className="text-primary mt-0.5 text-base font-bold tabular-nums">
-              {contracts.activeValue !== null ? formatMoney(contracts.activeValue) : "—"}
-            </p>
-          </div>
-        </div>
-
-        <ComboChart
-          xAxis="month"
-          yAxis="billionVnd"
-          ariaLabel={t("detail.cashflow.barTitle")}
-          labels={monthLabels}
-          height={210}
-          bars={[
-            {
-              label: t("detail.cashflow.actualIn"),
-              color: CHART_PALETTE[0],
-              values: cashInSeries,
-            },
-            {
-              label: t("detail.cashflow.actualOut"),
-              color: CHART_PALETTE[1],
-              values: cashOutSeries,
-            },
-          ]}
-        />
-
-        <div className="text-muted-foreground mt-2.5 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-[11px] whitespace-nowrap">
-          <span className="inline-flex shrink-0 items-center gap-1.5">
-            <span className="size-2.5 rounded-xs" style={{ backgroundColor: CHART_PALETTE[0] }} />
-            {t("detail.cashflow.actualIn")}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5">
-            <span className="size-2.5 rounded-xs" style={{ backgroundColor: CHART_PALETTE[1] }} />
-            {t("detail.cashflow.actualOut")}
-          </span>
-        </div>
-      </SectionCard>
-
-      <SectionCard
-        className="xl:col-span-5"
-        title={t("detail.cashflow.docsTitle")}
-        titleIcon={FileSpreadsheet}
-      >
-        {documents.length === 0 ? (
-          <p className="text-muted-foreground py-4 text-center text-xs">{t("noData")}</p>
-        ) : (
-          <ul className="divide-border divide-y">
-            {documents.map((doc) => (
-              <li
-                key={doc.kind}
-                className="flex flex-wrap items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                  <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <TruncatedText
-                      text={doc.label}
-                      lines={1}
-                      className="text-foreground text-sm font-medium"
-                    />
-                    <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
-                      {t("detail.cashflow.fileCount", { count: doc.count })}
-                    </p>
-                  </div>
-                </div>
-                <StatusBadge tone={doc.count > 0 ? "success" : "neutral"}>
-                  {formatNumber(doc.count)}
-                </StatusBadge>
-              </li>
-            ))}
-          </ul>
-        )}
-      </SectionCard>
-    </div>
-  );
-};
+/** Contract 360°: hồ sơ của sản phẩm. */
+export const SaasContractSection = ({ overview }: { overview: SaasProductOverviewResponse }) => (
+  <SaasContractDocuments documents={overview.documents} />
+);

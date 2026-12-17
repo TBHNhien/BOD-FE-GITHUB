@@ -12,6 +12,9 @@ export interface IndustryOption extends ProductIndustry {
 }
 
 export interface ProductRecord {
+  initialCost?: number | null;
+  initialCostDate?: string | null;
+  initialCostNote?: string | null;
   id: number;
   code: string;
   name: string;
@@ -38,6 +41,8 @@ export interface ProductListResult {
 }
 
 export interface ProductUpsertPayload {
+  initialCost?: number;
+  initialCostDate?: string;
   /** Chỉ gửi khi cập nhật (tạo mới để BE tự sinh mã). */
   code?: string;
   name: string;

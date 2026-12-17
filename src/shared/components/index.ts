@@ -15,7 +15,11 @@ export {
   type DataTableProps,
   type SharedTableFeatures,
 } from "./data-display/DataTable";
-export { DataPagination, type DataPaginationProps } from "./data-display/DataPagination";
+export {
+  DATA_PAGE_SIZE_OPTIONS,
+  DataPagination,
+  type DataPaginationProps,
+} from "./data-display/DataPagination";
 export { DataListView, type DataListViewProps } from "./data-display/DataListView";
 export { FilterToolbar, type FilterToolbarProps } from "./data-display/FilterToolbar";
 export { FilterDrawer, type FilterDrawerProps } from "./data-display/FilterDrawer";
@@ -97,6 +101,7 @@ export { ErrorState } from "./feedback/ErrorState";
 export { Skeleton } from "@/shared/ui/skeleton";
 export { DashboardSkeleton } from "./feedback/DashboardSkeleton";
 export {
+  CardMetricGridSkeleton,
   ChartSkeleton,
   DonutRingSkeleton,
   FilterToolbarSkeleton,
@@ -131,8 +136,10 @@ export { AnimatedNumber } from "./charts/AnimatedNumber";
 export { useChartReveal } from "./charts/use-chart-reveal";
 export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
+export { SeriesLegend } from "./charts/SeriesLegend";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";
 export { ProgressBar, type ProgressTone } from "./charts/ProgressBar";
+export { CardMetricGrid } from "./data-display/CardMetricGrid";
 export { SectionCard } from "./data-display/SectionCard";
 export { ZoomControls, type ZoomControlsProps } from "./data-display/ZoomControls";
 export {

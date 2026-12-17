@@ -50,6 +50,8 @@ const FORM_ID = "customer-saas-subscription-form";
 const STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
   NEW: "info",
   ACTIVE: "success",
+  RENEWED: "success",
+  INACTIVE: "neutral",
   CANCELED: "neutral",
 };
 

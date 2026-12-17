@@ -1,4 +1,10 @@
-import { OverviewGroupSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/components";
+import {
+  CardMetricGridSkeleton,
+  OverviewGroupSkeleton,
+  Skeleton,
+  SkeletonStatus,
+  TabsSkeleton,
+} from "@/shared/components";
 import { LegendDonutCardSkeleton, PortfolioPnlSkeleton } from "./PortfolioSkeletonParts";
 
 /** Khớp `PortfolioProjectCard` (cùng container query nên thẻ rộng tự chuyển 2 cột như thẻ thật). */
@@ -28,14 +34,7 @@ const ProjectCardSkeleton = () => (
       </div>
 
       <div className="border-border mt-3 flex flex-col justify-between border-t pt-3 @min-[48rem]:mt-0 @min-[48rem]:border-t-0 @min-[48rem]:border-l @min-[48rem]:pt-0 @min-[48rem]:pl-5">
-        <div className="grid grid-cols-2 gap-x-3 gap-y-2 @min-[28rem]:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <div key={idx} className="min-w-0 space-y-1.5">
-              <Skeleton className="h-3 w-16 max-w-full" />
-              <Skeleton className="h-4 w-20 max-w-full" />
-            </div>
-          ))}
-        </div>
+        <CardMetricGridSkeleton />
       </div>
     </div>
   </div>

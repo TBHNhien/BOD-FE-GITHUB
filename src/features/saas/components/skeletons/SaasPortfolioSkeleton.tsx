@@ -1,5 +1,6 @@
 import { LegendDonutCardSkeleton, PortfolioPnlSkeleton } from "@/features/project-base";
 import {
+  CardMetricGridSkeleton,
   FilterToolbarSkeleton,
   OverviewGroupSkeleton,
   Skeleton,
@@ -7,9 +8,9 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-/** Khớp `SaasProductCard`: header → sparkline + tăng trưởng → 3 dòng chỉ số. */
+/** Khớp `SaasProductCard`: header → sparkline + tăng trưởng → 4 chỉ số tài chính → MRR. */
 const ProductCardSkeleton = () => (
-  <div className="border-border bg-card w-full space-y-3.5 rounded-2xl border p-5 shadow-2xs">
+  <div className="border-border bg-card @container w-full space-y-3.5 rounded-2xl border p-5 shadow-2xs">
     <div className="flex items-start justify-between gap-3">
       <div className="flex min-w-0 flex-1 items-start gap-3">
         <Skeleton className="size-5 shrink-0 rounded-sm" />
@@ -26,20 +27,19 @@ const ProductCardSkeleton = () => (
       </div>
     </div>
 
-    <div className="space-y-2.5">
-      {Array.from({ length: 3 }).map((_, idx) => (
-        <div key={idx} className="flex items-center justify-between gap-3">
-          <Skeleton className="h-4 w-24" />
-          <Skeleton className="h-5 w-20 shrink-0" />
-        </div>
-      ))}
+    <div className="border-border space-y-2.5 border-t pt-3">
+      <CardMetricGridSkeleton />
+      <div className="border-border flex items-center justify-between gap-3 border-t pt-3">
+        <Skeleton className="h-4 w-32 max-w-full" />
+        <Skeleton className="h-5 w-20 shrink-0" />
+      </div>
     </div>
   </div>
 );
 
 /**
  * Thân màn 3.1 Tổng Quan SaaS (`SaasPortfolioView`):
- * 3 donut · P&L (4 ô số + biểu đồ) · thanh lọc + lưới thẻ sản phẩm.
+ * 3 donut · P&L (4 ô số và MRR trong thẻ tổng quan + biểu đồ) · thanh lọc + lưới thẻ sản phẩm.
  */
 export const SaasPortfolioSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan MebiOS..." className="space-y-7">
@@ -55,7 +55,7 @@ export const SaasPortfolioSkeleton = () => (
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>
-      <PortfolioPnlSkeleton rows={4} withNote />
+      <PortfolioPnlSkeleton rows={5} withNote lastRowWithNote chartAspectClassName="aspect-2/1" />
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>

@@ -719,12 +719,30 @@
               "key": "progressSteps",
               "title": "Project 360° — Progress",
               "chart": "list",
-              "input": ["No input field yet — sample data"],
-              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive",
+              "input": [
+                "Project Management → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → Save"
+              ],
+              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
-                "Each milestone shows Planned and Actual dates. Done: green solid; not done: grey dashed.",
-                "The backend does not return the milestone dates yet, so every milestone shows — in grey dashed style."
-              ]
+                "Each milestone shows its Planned and Actual dates (dd/mm/yyyy); empty shows —.",
+                "At the top is a bar of numbered circles 01–05: green = Completed or In Progress, grey = Not Started; the line into a Completed or In Progress milestone is solid green, into a Not Started one dashed grey. Under each circle is the milestone card with its own coloured icon (colour per milestone, not per status). Read the status from the label, exactly as saved in the Status field: Completed (green label and card border), In Progress (green card border, blue label), Not Started (grey label).",
+                "On a narrow screen that cannot fit 5 milestones, swipe sideways to see the rest.",
+                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one, and several milestones can be In Progress at once. A project with no Progress entered shows all 5 milestones as Not Started.",
+                "Progress is saved with its own Save button in the card. If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again."
+              ],
+              "example": {
+                "inputs": [
+                  ["KickOff — Status / Actual", "Completed / 01/12/2026"],
+                  ["UAT — Status / Actual", "In Progress / (empty)"],
+                  ["GoLive — Status", "Not Started"]
+                ],
+                "outputs": [
+                  ["KickOff", "Completed", 1],
+                  ["UAT", "In Progress", 1],
+                  ["GoLive", "Not Started", 1]
+                ],
+                "result": "KickOff card labelled Completed (green), UAT card labelled In Progress (blue), GoLive card labelled Not Started (grey)."
+              }
             },
             {
               "key": "customer360",
@@ -800,7 +818,7 @@
             },
             {
               "key": "contractDocs",
-              "title": "Contract 360 — Documents",
+              "title": "Contract 360° — Documents",
               "chart": "list",
               "input": [
                 "Project Management → open a project → Documents tab → add a document: pick the document type and a PDF or Word file (.pdf, .doc, .docx), up to 20 MB"
@@ -821,7 +839,7 @@
             },
             {
               "key": "phases",
-              "title": "Contract 360 — Project Phases",
+              "title": "Contract 360° — Project Phases",
               "chart": "list",
               "input": [
                 "Project Management → Contract & Phases tab → Edit phase → Phase contract value (excl. VAT), acceptance status, acceptance date"
@@ -879,7 +897,7 @@
     {
       "key": "m3",
       "label": "3. MebiOS",
-      "intro": "Every figure in the MebiOS module is calculated from the subscription list. A subscription is one customer using one product at one MRR (money collected per month).",
+      "intro": "MebiOS uses subscription data for recurring revenue metrics and contract, receipt and cost data for financial metrics.",
       "screens": [
         {
           "key": "portfolio",
@@ -889,40 +907,71 @@
           "blocks": [
             {
               "key": "mrrArr",
-              "title": "Financial Overview (Total Value · Total Collected · Total Cost · Profit)",
+              "title": "Financial Overview",
               "chart": "list",
-              "input": ["No input/API source is connected for these four summary metrics yet."],
-              "formula": "No confirmed aggregate figures yet.",
-              "calc": [
-                "Displays — for missing data, not zero or sample figures.",
-                "The adjacent revenue chart still reads the MebiOS Portfolio API; revenue and MRR do not substitute for Total Value or Total Collected."
-              ]
-            },
-            {
-              "key": "monthlyRevenue",
-              "title": "Monthly Revenue (Jan–Dec)",
-              "chart": "bars",
               "input": [
-                "Data Entry → MebiOS → MebiOS Subscription List → MRR / month, Start date, End date"
+                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
+                "Create Product → Initial cost",
+                "MebiOS opportunity → Close Won → Implementation cost"
               ],
-              "formula": "Monthly revenue = total MRR of subscriptions running in that month",
+              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities.",
               "calc": [
-                "A subscription running even 1 day in a month counts its full MRR for that month.",
-                "A cancelled subscription still counts for months before its End date.",
-                "Future months are empty.",
-                "Cost and Profit bars are always empty because there is no cost source."
+                "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
+                "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
+                "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
+                "Use the same form to create contracts and record receipts. To record a receipt, select a contract and a payment schedule with an outstanding balance, then enter the amount received."
               ],
               "example": {
                 "inputs": [
-                  ["Subscription A (from 01 Oct)", "50.000.000 / month"],
-                  ["Subscription B (from 15 Nov)", "40.000.000 / month"]
+                  ["Total Contract Value", "1 tỷ"],
+                  ["Total Collected", "0,8 tỷ"],
+                  ["Total Cost", "0,3 tỷ"]
                 ],
-                "outputs": [
-                  ["Oct", "50", 50],
-                  ["Nov", "90", 90],
-                  ["Dec", "90", 90]
+                "outputs": [["Profit", "0,5 tỷ", 0.5]],
+                "result": "Collections of VND 0.8 billion less VND 0.3 billion in costs leave VND 0.5 billion in profit."
+              }
+            },
+            {
+              "key": "portfolioMrr",
+              "title": "Monthly Recurring Revenue (MRR)",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Monthly MRR, Status, Start Date, End Date"
+              ],
+              "formula": "Portfolio MRR equals the sum of monthly MRR for subscriptions running as of the cutoff date.",
+              "calc": [
+                "The MRR row in Financial Overview displays the portfolio MRR and cutoff date returned by the MebiOS Portfolio API for the selected period.",
+                "Amounts use billions of VND with up to 3 decimal places. The row displays — if the API has no MRR value."
+              ],
+              "example": {
+                "inputs": [
+                  ["Subscription A running at cutoff", "50,000,000 per month"],
+                  ["Subscription B running at cutoff", "40,000,000 per month"]
                 ],
-                "result": "Unit: million dong. Subscription B starts mid-November yet counts the full 40 m."
+                "outputs": [["Portfolio MRR", "0,09 tỷ", 90]],
+                "result": "The recurring revenue at the cutoff is VND 0.09 billion per month."
+              }
+            },
+            {
+              "key": "monthlyRevenue",
+              "title": "Collections – Cost – Profit",
+              "chart": "bars",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
+                "Create Product → Initial cost",
+                "MebiOS opportunity → Close Won → Implementation cost"
+              ],
+              "formula": "Monthly Profit = Monthly Collections − Monthly Cost.",
+              "calc": [
+                "The API groups amounts by the month they occurred. Collections use the receipt date, and costs use the date they are assigned to.",
+                "Missing values are left blank on the chart."
+              ],
+              "example": {
+                "inputs": [
+                  ["March collections", "0,2 tỷ"],
+                  ["March cost", "0,1 tỷ"]
+                ],
+                "outputs": [["March profit", "0,1 tỷ", 0.1]]
               }
             },
             {
@@ -977,6 +1026,26 @@
                   ["HRM", "120 m", 120]
                 ]
               }
+            },
+            {
+              "key": "productList",
+              "title": "Product List",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Product, Monthly MRR, Status, Start Date, End Date",
+                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt"
+              ],
+              "formula": "Product MRR equals the sum of monthly MRR for that product’s subscriptions running at the cutoff date.",
+              "calc": [
+                "The four metrics show cumulative amounts for each product. Missing values show —.",
+                "The Monthly recurring (MRR) row at the bottom uses the product figure from the MebiOS Portfolio API for the selected period and displays it in billions of VND. A missing MRR displays —.",
+                "The small chart uses the product’s monthly revenue series. Growth compares the last two months with data and displays — when either point is unavailable or the earlier revenue is not positive."
+              ],
+              "example": {
+                "inputs": [["CRM subscription running at cutoff", "50,000,000 per month"]],
+                "outputs": [["Monthly recurring (MRR)", "0,05 tỷ", 50]],
+                "result": "The CRM card shows VND 0.05 billion on its MRR row. Its four financial figures come from the product’s contracts, receipts and costs."
+              }
             }
           ]
         },
@@ -986,39 +1055,123 @@
           "path": "MebiOS → Overview → click a product",
           "blocks": [
             {
-              "key": "planMix",
-              "title": "Distribution By Plan",
-              "chart": "donut",
+              "key": "productFinancials",
+              "title": "Finance 360° — Financial Overview",
+              "chart": "list",
               "input": [
-                "Project Management → MebiOS → Product detail → Plans of the product",
-                "Data Entry → MebiOS → MebiOS Subscription List → MebiOS plan"
+                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
+                "Create Product → Initial cost",
+                "MebiOS opportunity → Close Won → Implementation cost"
               ],
-              "formula": "Each slice = running subscriptions of one plan",
+              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities.",
               "calc": [
-                "Counts the product's running subscriptions per plan.",
-                "Subscriptions without a plan go to Unclassified.",
-                "MRR, ARR, monthly revenue and customers on this page are calculated like the Overview, for this product only."
+                "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
+                "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
+                "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
+                "The detail page only includes amounts for the selected product."
               ],
               "example": {
-                "inputs": [["CRM subscriptions", "6 Basic, 3 Pro, 1 Enterprise"]],
+                "inputs": [
+                  ["Total Contract Value", "1 tỷ"],
+                  ["Total Collected", "0,8 tỷ"],
+                  ["Total Cost", "0,3 tỷ"]
+                ],
+                "outputs": [["Profit", "0,5 tỷ", 0.5]],
+                "result": "Collections of VND 0.8 billion less VND 0.3 billion in costs leave VND 0.5 billion in profit."
+              }
+            },
+            {
+              "key": "customerCards",
+              "title": "Customer 360°",
+              "chart": "list",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Subscription List and CRM customer information."
+              ],
+              "formula": "MRR and Revenue come directly from the API for each customer of the selected product.",
+              "calc": [
+                "The All, Existing, New, Renewal Due and Churned tabs filter the list. Counts come from the API. Tabs with zero customers are disabled except the selected tab. Missing counts show —.",
+                "Each card shows the name, status, industry, contact, plan and subscription dates. Missing values show —.",
+                "MRR and Revenue display in billions of VND. Clicking a card opens the customer detail when a valid ID and CrmCustomer.Read permission are available."
+              ],
+              "example": {
+                "inputs": [["MRR", "20.000.000 VND"]],
+                "outputs": [["MRR", "0,02 tỷ", 0.02]]
+              }
+            },
+            {
+              "key": "planMix",
+              "title": "Revenue By Package",
+              "chart": "donut",
+              "input": ["Product overview API → packageMix and kpi.revenue."],
+              "formula": "Each slice shows the share returned by the API for a service package.",
+              "calc": [
+                "The centre displays API revenue in billions of VND. The legend shows — (share %) because the API does not provide raw values for individual groups.",
+                "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts."
+              ],
+              "example": {
+                "inputs": [
+                  ["Pro", "60%"],
+                  ["Enterprise", "40%"]
+                ],
                 "outputs": [
-                  ["Basic", "6", 6],
-                  ["Pro", "3", 3],
-                  ["Enterprise", "1", 1]
+                  ["Pro", "60%"],
+                  ["Enterprise", "40%"]
                 ]
-              },
-              "notes": [
-                "Cost, Profit, Margin and Cash flow on this page are always empty because there is no input source."
-              ]
+              }
+            },
+            {
+              "key": "industryMix",
+              "title": "Customers By Business Industry",
+              "chart": "donut",
+              "input": ["CRM customer → Industry and subscriptions for this product."],
+              "formula": "Groups customers by the customer’s business industry using the shares returned in industryMix.",
+              "calc": [
+                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend.Individual industry counts show — alongside the percentage from the API."
+              ],
+              "example": {
+                "inputs": [
+                  ["Retail", "60%"],
+                  ["Logistics", "40%"]
+                ],
+                "outputs": [
+                  ["Retail", "60%"],
+                  ["Logistics", "40%"]
+                ]
+              }
+            },
+            {
+              "key": "productContract360",
+              "title": "Contract 360°",
+              "chart": "list",
+              "input": ["Product attachments returned by the MebiOS API."],
+              "formula": "Documents are grouped into SOW and contract documents.",
+              "calc": [
+                "Documents groups files into SOW and Contract Documents. View File and Download File are available when file details are provided and the user has document access."
+              ],
+              "example": {
+                "inputs": [
+                  ["SOW", "1 PDF"],
+                  ["Contract", "1 PDF"]
+                ],
+                "outputs": [
+                  ["SOW", "1"],
+                  ["Contract Documents", "1"]
+                ]
+              }
             }
           ]
         }
       ],
       "unused": [
         [
+          "Product: Description",
+          "Project Management → MebiOS → Create / edit product",
+          "Product Information in MebiOS Detail displays the name, status, group, pricing model, MRR and ARR."
+        ],
+        [
           "Product Operating Costs: Infrastructure & Cloud, Customer support, R&D, Other",
           "Data Entry → MebiOS",
-          "No screen reads them. This is why Cost / Profit in module 3 are always empty."
+          "These amounts are not included in MebiOS financial metrics."
         ],
         [
           "Renewal date of a subscription",
@@ -1240,7 +1393,7 @@
             "Tap a project card on the Overview, or open Gov Digital Transformation → Details (opens the first project).",
             "Switch project: use the Project box or the Previous / Next arrows.",
             "Choose Month for figures as of the end of that month, or Year for the whole year.",
-            "Scroll down: Project 360° → Customer 360° → Finance 360° → Contract 360. A yellow box at the top lists the figures still missing.",
+            "Scroll down: Project 360° → Customer 360° → Finance 360° → Contract 360°. A yellow box at the top lists the figures still missing.",
             "Use View File to open a document, Download File to save it.",
             "Back to the list: tap Project Portfolio above the title."
           ],
@@ -1298,12 +1451,30 @@
               "key": "progressSteps",
               "title": "Project 360° — Progress",
               "chart": "list",
-              "input": ["No input field yet"],
-              "formula": "KickOff → Final Requirement → Develop → UAT → GoLive",
+              "input": [
+                "Project Management → Digital Transformation → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → Save"
+              ],
+              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
-                "5 milestones, each with a Planned and an Actual date.",
-                "The system does not store these dates yet, so every milestone shows — with a grey dashed border."
-              ]
+                "Each milestone shows its Planned and Actual dates (dd/mm/yyyy); empty shows —.",
+                "At the top is a bar of numbered circles 01–05: green = Completed or In Progress, grey = Not Started; the line into a Completed or In Progress milestone is solid green, into a Not Started one dashed grey. Under each circle is the milestone card with its own coloured icon (colour per milestone, not per status). Read the status from the label, exactly as saved in the Status field: Completed (green label and card border), In Progress (green card border, blue label), Not Started (grey label).",
+                "On a narrow screen that cannot fit 5 milestones, swipe sideways to see the rest.",
+                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one, and several milestones can be In Progress at once. A project with no Progress entered shows all 5 milestones as Not Started.",
+                "Progress is saved with its own Save button in the card. If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again."
+              ],
+              "example": {
+                "inputs": [
+                  ["KickOff — Status / Actual", "Completed / 01/12/2026"],
+                  ["UAT — Status / Actual", "In Progress / (empty)"],
+                  ["GoLive — Status", "Not Started"]
+                ],
+                "outputs": [
+                  ["KickOff", "Completed", 1],
+                  ["UAT", "In Progress", 1],
+                  ["GoLive", "Not Started", 1]
+                ],
+                "result": "KickOff card labelled Completed (green), UAT card labelled In Progress (blue), GoLive card labelled Not Started (grey)."
+              }
             },
             {
               "key": "customer360",
@@ -1380,7 +1551,7 @@
             },
             {
               "key": "contractDocs",
-              "title": "Contract 360 — Documents",
+              "title": "Contract 360° — Documents",
               "chart": "list",
               "input": [
                 "Project Management → Digital Transformation → open project → Files & Documents → add a document: choose the type and a PDF or Word file, up to 20 MB"
@@ -1400,7 +1571,7 @@
             },
             {
               "key": "phases",
-              "title": "Contract 360 — Project Phases",
+              "title": "Contract 360° — Project Phases",
               "chart": "list",
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Phase contract value (excl. VAT), Acceptance status, Acceptance / receipt date"

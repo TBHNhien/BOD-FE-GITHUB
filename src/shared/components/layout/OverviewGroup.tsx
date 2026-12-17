@@ -41,6 +41,8 @@ const ToggleButton = ({ expanded, controlsId, title, onToggle }: ToggleButtonPro
 
 export interface OverviewGroupProps {
   title: string;
+  /** Ghi chú sau tiêu đề, chữ thường không đậm (VD "(đơn vị: tỷ VNĐ)" — BOD 17/12). */
+  titleNote?: string;
   icon: LucideIcon;
   tier?: "primary" | "secondary";
   actionHref?: string;
@@ -57,6 +59,7 @@ export interface OverviewGroupProps {
  */
 export const OverviewGroup = ({
   title,
+  titleNote,
   icon: Icon,
   tier = "primary",
   actionHref,
@@ -96,7 +99,10 @@ export const OverviewGroup = ({
             aria-hidden
             className={cn("text-primary shrink-0", isPrimary ? "size-5" : "size-4")}
           />
-          <span>{title}</span>
+          <span>
+            {title}
+            {Boolean(titleNote) && <span className="font-normal"> {titleNote}</span>}
+          </span>
         </h2>
         <div className="flex items-center gap-1.5">
           {Boolean(actionHref && actionLabel) && (

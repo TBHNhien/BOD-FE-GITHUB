@@ -42,6 +42,8 @@ import type {
   SowVersion,
   SowVersionCreatePayload,
   SowVersionWriteFields,
+  ProjectMilestonesResult,
+  SaveProjectMilestonesPayload,
 } from "../types/project-dossier.type";
 type Id = string | number;
 
@@ -66,6 +68,10 @@ export const getProjectOverview = (
   params: ProjectOverviewQuery = {},
   options?: RequestOptions,
 ) => callApi<ProjectOverview>(ApiRouters.PROJECTS.OVERVIEW(id), { ...params }, "get", options);
+
+/** PUT Tiến Trình: luôn gửi đủ 5 mốc + `currentMilestone` + `expectedProjectRevision`. */
+export const saveProjectMilestones = (id: Id, payload: SaveProjectMilestonesPayload) =>
+  callApi<ProjectMilestonesResult>(ApiRouters.PROJECTS.MILESTONES(id), payload, "put");
 
 export const getProjectDocuments = (id: Id, options?: RequestOptions) =>
   callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), undefined, "get", options);

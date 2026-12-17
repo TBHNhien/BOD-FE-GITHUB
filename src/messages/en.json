@@ -91,6 +91,7 @@
       "month": "Month",
       "year": "Year",
       "billionVnd": "VND billion",
+      "billionVndNote": "(unit: VND billion)",
       "percent": "%",
       "progress": "Progress (%)",
       "marginPercent": "Profit margin (%)",
@@ -643,6 +644,25 @@
         "pmo": "PMO"
       }
     },
+    "milestones": {
+      "title": "Project Progress",
+      "status": "Status",
+      "planned": "Planned",
+      "actual": "Actual",
+      "saved": "Project progress saved.",
+      "steps": {
+        "kickoff": "KickOff",
+        "finalRequirement": "Final Requirement",
+        "develop": "Develop",
+        "uat": "UAT",
+        "golive": "GoLive"
+      },
+      "states": {
+        "done": "Completed",
+        "current": "In Progress",
+        "pending": "Not Started"
+      }
+    },
     "financialDetails": {
       "costTitle": "Cost Structure",
       "arTitle": "Receivables (sum of phases)",
@@ -1114,6 +1134,10 @@
     }
   },
   "products": {
+    "initialCostForm": {
+      "amount": "Initial cost",
+      "dateHint": "The cost is recorded on the product creation date."
+    },
     "title": "MebiOS Product Portfolio",
     "subtitle": "Manage software products, pricing models, product owners, and live demo environments",
     "createTitle": "Create New Product",
@@ -1988,9 +2012,12 @@
       "contractValue": "Total Value",
       "collectedAmount": "Total Collected",
       "totalCost": "Total Cost",
-      "noFinancialSource": "Data sources for these four summary metrics are not connected yet; the adjacent chart displays revenue from the API.",
-      "chartTitle": "Revenue – Cost – Profit",
+      "missingCost": "Missing cost for {count} items.",
+      "chartTitle": "Collections – Cost – Profit",
+      "collected": "Collected",
       "revenue": "Revenue",
+      "portfolioMrr": "Monthly Recurring Revenue (MRR)",
+      "mrrAsOf": "As of {date}",
       "mrr": "MRR (Monthly)",
       "arr": "ARR (Annual)",
       "cost": "Cost",
@@ -2080,8 +2107,8 @@
       "sections": {
         "product360": "Product 360°",
         "customer360": "Customer 360°",
-        "pnl": "Financial Performance",
-        "cashflow": "Cash Flow"
+        "pnl": "Finance 360°",
+        "cashflow": "Contract 360°"
       },
       "heroLabel": "Product overview",
       "versionBadge": "Version: {version}",
@@ -2120,6 +2147,7 @@
         "pricingModel": "Revenue model",
         "status": "Status"
       },
+      "customerFilterAll": "All",
       "customerGroupTitle": "Customer Groups (Click To Filter)",
       "customer360ListTitle": "Key Customer Profiles (Customer 360°)",
       "customerCard": {
@@ -2145,7 +2173,7 @@
         "margin": "Profit margin"
       },
       "cashflow": {
-        "barTitle": "12-Month Subscription Cash In & Cash Out",
+        "filesUnavailable": "{count, plural, one {# file is unavailable.} other {# files are unavailable.}}",
         "actualIn": "Cash in",
         "actualOut": "Cash out",
         "upcomingRenewal": "Upcoming renewals",
@@ -2169,7 +2197,7 @@
       "revenueSeries": "Revenue",
       "packageTitle": "Revenue By Package",
       "revenueLabel": "Revenue",
-      "industryTitle": "Customers By Industry",
+      "industryTitle": "Customers By Business Industry",
       "customerHealthTitle": "Product Customer Health",
       "contractsTitle": "Contracts & Revenue",
       "contracts": {
@@ -2317,7 +2345,7 @@
         "pnl": "Project Financial Performance",
         "cashflow": "Cash Flow",
         "finance360": "Finance 360°",
-        "contract360": "Contract 360"
+        "contract360": "Contract 360°"
       },
       "head": {
         "client": "Client: {value}",
@@ -2470,6 +2498,11 @@
         "planned": "Planned",
         "actual": "Actual",
         "aria": "Five project milestones",
+        "states": {
+          "done": "Completed",
+          "current": "In Progress",
+          "pending": "Not Started"
+        },
         "steps": {
           "kickoff": "KickOff",
           "finalRequirement": "Final Requirement",
@@ -2891,6 +2924,11 @@
       "openConvertedOpportunity": "Open converted opportunity"
     },
     "opportunities": {
+      "saasCostForm": {
+        "amount": "Implementation cost",
+        "note": "Implementation cost notes",
+        "unavailable": "Cost entry is not available when closing won yet."
+      },
       "title": "Opportunities & Pipeline",
       "closedWonTitle": "Won",
       "closedWonEmptyTitle": "No closed won opportunities",
@@ -3263,6 +3301,44 @@
     "pipelineCenter": "requests"
   },
   "dataEntry": {
+    "saasFinance": {
+      "title": "MebiOS Financials",
+      "addTitle": "Enter Financial Data",
+      "save": "Save",
+      "cancel": "Back",
+      "entryType": "Entry type",
+      "createContract": "Create contract",
+      "recordReceipt": "Record receipt",
+      "subscription": "Subscription",
+      "contractValue": "Contract value",
+      "signedAt": "Signing date",
+      "billingCycle": "Billing cycle",
+      "cycles": {
+        "MONTHLY": "Monthly",
+        "QUARTERLY": "Quarterly",
+        "YEARLY": "Yearly",
+        "ONE_TIME": "One time"
+      },
+      "contract": "Contract",
+      "contractOption": "Contract #{id} · {date} · {amount}",
+      "schedule": "Payment schedule",
+      "scheduleOption": "{title} · {date} · {amount} remaining",
+      "amount": "Received amount",
+      "receivedDate": "Receipt date",
+      "loading": "Loading…",
+      "noContracts": "This subscription has no confirmed contracts.",
+      "noSchedules": "This contract has no payment schedules with an outstanding balance.",
+      "contractSaved": "Contract created.",
+      "receiptSaved": "Receipt recorded.",
+      "errors": {
+        "required": "Complete the required fields.",
+        "money": "Enter up to 15 digits in VND.",
+        "positive": "Received amount must be greater than zero.",
+        "date": "Select a valid date.",
+        "aboveRemaining": "The received amount exceeds the outstanding balance.",
+        "schedule": "Select a payment schedule with an outstanding balance."
+      }
+    },
     "title": "Data Entry",
     "monthLabel": "Month {month}/{year}",
     "shortMonth": "M{month}",
@@ -3500,6 +3576,8 @@
       "status": {
         "ACTIVE": "Active",
         "NEW": "New",
+        "RENEWED": "Renewed",
+        "INACTIVE": "Inactive",
         "CANCELED": "Canceled"
       },
       "fields": {

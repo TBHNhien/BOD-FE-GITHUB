@@ -143,7 +143,7 @@
       },
       {
         "name": "The 12px Floor Rule",
-        "body": "Never render readable prose, <p> captions, or UI labels below 12px (text-xs); 10px–11px is permitted solely inside SVG chart axis ticks.",
+        "body": "Never render readable prose, <p> captions, or UI labels below 12px (text-xs); 10px–11px is permitted solely inside SVG chart axis ticks, chart legends, and the file names of the Hồ Sơ Kế Toán card on screen 1.1 Quản Trị (BOD request 17/12/2026).",
         "section": "typography"
       },
       {

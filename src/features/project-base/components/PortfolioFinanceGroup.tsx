@@ -10,7 +10,7 @@ import {
   NO_VALUE,
 } from "../utils/project-dashboard.utils";
 
-const FinanceRow = ({
+export const PortfolioFinanceRow = ({
   icon: Icon,
   label,
   value,
@@ -63,14 +63,18 @@ export const PortfolioFinanceGroup = ({
           {t("currencyGroup", { currency: group.currency })}
         </p>
       )}
-      <FinanceRow icon={Layers} label={t("contract")} value={money(group.totalContractValue)} />
-      <FinanceRow icon={Coins} label={t("cost")} value={money(group.totalCost)} />
-      <FinanceRow
+      <PortfolioFinanceRow
+        icon={Layers}
+        label={t("contract")}
+        value={money(group.totalContractValue)}
+      />
+      <PortfolioFinanceRow icon={Coins} label={t("cost")} value={money(group.totalCost)} />
+      <PortfolioFinanceRow
         icon={ChartColumnIncreasing}
         label={t("revenue")}
         value={money(group.totalRecognizedRevenue)}
       />
-      <FinanceRow
+      <PortfolioFinanceRow
         icon={Percent}
         label={t("grossProfit")}
         value={profitText}

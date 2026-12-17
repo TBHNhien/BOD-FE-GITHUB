@@ -92,6 +92,11 @@ export const HrTabSkeleton = () => (
   </SkeletonStatus>
 );
 
+/** Khớp khối Tài Chính MebiOS trong lúc tải danh sách thuê bao. */
+export const SaasFinanceSectionSkeleton = () => (
+  <SectionCardSkeleton headerRight>{null}</SectionCardSkeleton>
+);
+
 /** Thẻ Chi phí sản phẩm ở tab SaaS (4 ô nhập). */
 export const SaasCostsSkeleton = () => (
   <SkeletonStatus label="Đang tải chi phí sản phẩm...">
@@ -124,6 +129,24 @@ export const EntryRowListSkeleton = () => (
       </div>
     ))}
   </SkeletonStatus>
+);
+
+/** Danh sách thuê bao và thanh phân trang dưới các dòng. */
+export const SaasSubscriptionListSkeleton = () => (
+  <div className="space-y-3">
+    <EntryRowListSkeleton />
+    <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <Skeleton className="h-4 w-40" />
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
+        <Skeleton className="h-8 w-28 shrink-0" />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-1.5">
+          <Skeleton className="size-8 rounded-full sm:w-20" />
+          <Skeleton className="h-8 w-12 rounded-full" />
+          <Skeleton className="size-8 rounded-full sm:w-20" />
+        </div>
+      </div>
+    </div>
+  </div>
 );
 
 /** Lưới Tổng doanh thu / chi phí (`RevenueCostTotalsCard`): hàng tiêu đề + 2 dòng. */

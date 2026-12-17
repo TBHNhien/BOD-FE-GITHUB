@@ -219,6 +219,13 @@ export const ProjectGeneralSection = ({
         placeholder={tHints("descriptionPlaceholder")}
       />
 
+      <TextareaField<ProjectFormValues>
+        name="objective"
+        label={tFields("objective")}
+        rows={3}
+        placeholder={tHints("objectivePlaceholder")}
+      />
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <SelectField<ProjectFormValues>
           name="customerPartnerId"

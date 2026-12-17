@@ -11,6 +11,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppButton, Page } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import { ProductFormFields } from "../components/ProductFormFields";
 import { productKeys, productQueries } from "../queries/product.queries";
 import { productSchema, type ProductFormValues } from "../schemas/product.schema";
@@ -37,10 +38,19 @@ export const ProductCreateView = () => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => createProduct(toProductUpsertPayload(values, { includePartners: true })),
+    action: (values) =>
+      createProduct({
+        ...toProductUpsertPayload(values, { includePartners: true }),
+        ...(values.initialCost != null && values.initialCost !== ""
+          ? { initialCost: Number(values.initialCost), initialCostDate: todayInBusinessZone() }
+          : {}),
+      }),
     successMessage: tProducts("createdSuccess"),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: productKeys.all });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: productKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["saas"] }),
+      ]);
       if (canList) router.push(PATHS.PRODUCTS.ROOT);
       else form.reset(PRODUCT_FORM_DEFAULTS);
     },

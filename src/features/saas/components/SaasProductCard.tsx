@@ -1,15 +1,29 @@
-import { ArrowDownRight, ArrowUpRight, Layers, Users, Wallet } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  ChartColumnIncreasing,
+  Coins,
+  Layers,
+  Repeat,
+  Target,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { StatusBadge } from "@/shared/components";
+import { CardMetricGrid, StatusBadge } from "@/shared/components";
 import type { StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
-import { breakLabelNote } from "@/shared/utils/label.utils";
+import { formatBillionVnd, formatSignedPercent } from "@/shared/utils/format.utils";
 import type { SaasProductStatus } from "../saas.mock";
 import type { SaasPortfolioProductDto } from "../types/saas.type";
+import { formatSaasFinancialAmount } from "../utils/saas-financials";
 import { SaasProductIcon } from "./SaasProductIcon";
 
 const BILLION = 1_000_000_000;
+const FINANCE_METRICS = [
+  { key: "contract", field: "contractValue", icon: Layers },
+  { key: "cost", field: "totalCost", icon: Coins },
+  { key: "revenue", field: "collectedAmount", icon: ChartColumnIncreasing },
+  { key: "profit", field: "profit", icon: Target },
+] as const;
 
 export const mapSaasProductStatus = (raw: string): SaasProductStatus => {
   const upper = raw.toUpperCase();
@@ -111,43 +125,21 @@ interface SaasProductCardProps {
 }
 
 /**
- * Card SP theo mock Designer: header → khối sparkline MoM → list metric dọc (nhãn | giá trị).
+ * Thẻ sản phẩm: trạng thái, xu hướng doanh thu, bốn chỉ số tài chính và MRR.
  */
 export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const t = useTranslations("saas.card");
   const tStatus = useTranslations("saas.status");
+  const tFinance = useTranslations("projectBase.portfolio.list");
 
   const statusKey = mapSaasProductStatus(product.status);
-  const customers = product.customers ?? 0;
-  const revenue = product.revenue ?? 0;
-  const mrr = product.mrr ?? 0;
+  const { mrr } = product;
 
   const sparklineValues = (product.monthlyRevenue ?? []).filter(
     (v): v is number => v !== null && Number.isFinite(v),
   );
   const momGrowth = computeMomGrowth(product.monthlyRevenue ?? []);
   const isPositive = momGrowth === null || momGrowth >= 0;
-
-  const metrics = [
-    {
-      key: "customers",
-      label: t("customers"),
-      value: formatNumber(customers),
-      icon: Users,
-    },
-    {
-      key: "revenue",
-      label: t("revenue"),
-      value: formatBillionVnd(revenue / BILLION),
-      icon: Layers,
-    },
-    {
-      key: "mrr",
-      label: breakLabelNote(t("mrr")),
-      value: formatBillionVnd(mrr / BILLION),
-      icon: Wallet,
-    },
-  ] as const;
 
   return (
     <button
@@ -202,22 +194,24 @@ export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
         </div>
       </div>
 
-      <dl className="space-y-2.5">
-        {metrics.map((metric) => {
-          const Icon = metric.icon;
-          return (
-            <div key={metric.key} className="flex items-center justify-between gap-3">
-              <dt className="text-muted-foreground inline-flex min-w-0 items-center gap-2 text-xs">
-                <Icon className="text-primary size-3.5 shrink-0" aria-hidden />
-                <span className="leading-snug whitespace-pre-line">{metric.label}</span>
-              </dt>
-              <dd className="text-foreground shrink-0 text-sm font-bold tabular-nums">
-                {metric.value}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
+      <div className="border-border space-y-2.5 border-t pt-3">
+        <CardMetricGrid
+          metrics={FINANCE_METRICS.map(({ key, field, icon }) => ({
+            icon,
+            label: tFinance(key),
+            value: formatSaasFinancialAmount(product.financials?.[field]),
+          }))}
+        />
+        <dl className="border-border flex items-center justify-between gap-3 border-t pt-3">
+          <dt className="text-muted-foreground inline-flex min-w-0 items-center gap-2 text-xs">
+            <Repeat aria-hidden className="text-primary size-3.5 shrink-0" />
+            {t("mrr")}
+          </dt>
+          <dd className="text-foreground shrink-0 text-sm font-bold tabular-nums">
+            {mrr == null ? "—" : formatBillionVnd(mrr / BILLION)}
+          </dd>
+        </dl>
+      </div>
     </button>
   );
 };

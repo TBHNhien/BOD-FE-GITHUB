@@ -57,7 +57,7 @@
     "totalContract": "Tổng giá trị hợp đồng"
   },
   "groups": {
-    "finance": "Tài Chính (đơn vị: tỷ VNĐ)",
+    "finance": "Tài Chính",
     "accounting": "Kế Toán",
     "cashflow": "Dòng Tiền",
     "financeAccounting": "Tài chính",

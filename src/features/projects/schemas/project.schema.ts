@@ -307,7 +307,7 @@ const profileFieldsOf = (
     architectureType:
       values.architectureType === "none" ? null : emptyToNull(values.architectureType),
     technologyStack: values.technologyStack.trim(),
-    objective: values.objective.trim(),
+    objective: emptyToNull(values.objective),
     businessValue: values.businessValue.trim(),
     startDate: emptyToNull(values.startDate),
     plannedEndDate: emptyToNull(values.plannedEndDate),
@@ -352,9 +352,8 @@ export const toProjectCreate = (
 ): ProjectCreatePayload => ({
   code: values.code.trim(),
   ...profileFieldsOf(values, options),
-  // Form tạo mới không có ô Kỹ thuật / Mục tiêu / Giá trị: chưa nhập thì gửi null (không phải "").
+  // Form tạo mới không có ô Kỹ thuật / Giá trị: chưa nhập thì gửi null (không phải "").
   technologyStack: emptyToNull(values.technologyStack),
-  objective: emptyToNull(values.objective),
   businessValue: emptyToNull(values.businessValue),
   customerPartnerId:
     values.customerPartnerId === "none" || !values.customerPartnerId.trim()

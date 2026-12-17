@@ -8,7 +8,17 @@ export interface SaasPeriodQueryParams {
   currency?: string;
 }
 
+export interface SaasFinancialsDto {
+  contractValue: number;
+  collectedAmount: number;
+  totalCost: number | null;
+  profit: number | null;
+  isCostComplete: boolean;
+  missingCostCount: number;
+}
+
 export interface SaasPortfolioSummaryDto {
+  financials?: SaasFinancialsDto | null;
   totalProducts: number;
   totalCustomers: number | null;
   customerGrowthPercent: number | null;
@@ -26,6 +36,9 @@ export interface SaasMonthlyTrendPointDto {
   month: number;
   revenue: number | null;
   growthPercent: number | null;
+  collectedAmount?: number | null;
+  cost?: number | null;
+  profit?: number | null;
 }
 
 export interface SaasCustomerStatusDto {
@@ -36,6 +49,7 @@ export interface SaasCustomerStatusDto {
 }
 
 export interface SaasPortfolioProductDto {
+  financials?: SaasFinancialsDto | null;
   id: number;
   code: string;
   name: string;
@@ -162,13 +176,22 @@ export interface SaasProductContractsDto {
   revenueYtd: number | null;
 }
 
+export interface SaasProductDocumentFileDto {
+  /** ID của tài liệu dùng tại GET /api/documents/{documentId}/file. */
+  documentId: number;
+  fileName: string;
+  updatedAt?: string | null;
+}
+
 export interface SaasProductDocumentCountDto {
   kind: string;
   label: string;
   count: number;
+  files?: SaasProductDocumentFileDto[];
 }
 
 export interface SaasProductOverviewResponse {
+  financials?: SaasFinancialsDto | null;
   year: number;
   periodType: SaasPeriodType;
   month: number | null;

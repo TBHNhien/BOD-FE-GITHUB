@@ -23,7 +23,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import {
-  SaasCashflowSection,
+  SaasContractSection,
   SaasCustomer360Section,
   SaasPnlSection,
   SaasProduct360Section,
@@ -33,7 +33,7 @@ import { saasQueries } from "../queries/saas.queries";
 
 /**
  * 3.2 SaaS Detail – Chi tiết sản phẩm SaaS (`GET /api/v1/saas/products/{productId}/overview`):
- * 4 Section chuẩn BOD: Product 360° · Customer 360° · P&L · Dòng tiền.
+ * 4 Section chuẩn BOD: Product 360° · Customer 360° · Finance 360° · Contract 360°.
  */
 export const SaasDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -209,7 +209,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
           </OverviewGroup>
 
           <OverviewGroup title={t("detail.sections.cashflow")} icon={Wallet} tier="primary">
-            <SaasCashflowSection overview={overview!} />
+            <SaasContractSection overview={overview!} />
           </OverviewGroup>
         </div>
       )}

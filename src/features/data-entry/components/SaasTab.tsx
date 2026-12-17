@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { parseAsInteger, parseAsNumberLiteral, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { CustomerFormDrawer } from "@/features/crm";
 import { partnerKeys, partnerQueries } from "@/features/partners";
@@ -30,7 +31,9 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  DATA_PAGE_SIZE_OPTIONS,
   DataListView,
+  DataPagination,
   DatePickerField,
   ErrorState,
   FilterSelect,
@@ -48,7 +51,11 @@ import {
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { EntryRowListSkeleton, SaasCostsSkeleton } from "./skeletons/DataEntrySkeleton";
+import {
+  SaasCostsSkeleton,
+  SaasFinanceSectionSkeleton,
+  SaasSubscriptionListSkeleton,
+} from "./skeletons/DataEntrySkeleton";
 import { SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
 import {
   dataEntryQueries,
@@ -96,6 +103,7 @@ import {
 import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
 import { applyPreviousMonthValues } from "./copy-previous-month";
 import { DataEntryNumericField } from "./DataEntryNumericField";
+import { SaasFinanceSection } from "./SaasFinanceSection";
 import { useFastEntryForm } from "./use-fast-entry-form";
 
 interface SaasTabProps {
@@ -106,6 +114,12 @@ interface SaasTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
+const subscriptionListParsers = {
+  subStatus: parseAsStringLiteral(SAAS_SUBSCRIPTION_STATUSES),
+  subPage: parseAsInteger.withDefault(1),
+  subPageSize: parseAsNumberLiteral(DATA_PAGE_SIZE_OPTIONS).withDefault(DATA_PAGE_SIZE_OPTIONS[0]),
+};
+
 const SAAS_COST_KEYS = ["infrastructure", "support", "rnd", "other"] as const;
 const CREATE_CUSTOMER_VALUE = "__create_customer__";
 const CREATE_CATEGORY_VALUE = "__create_category__";
@@ -113,6 +127,8 @@ const CREATE_CATEGORY_VALUE = "__create_category__";
 const SUB_STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
   NEW: "info",
   ACTIVE: "success",
+  RENEWED: "success",
+  INACTIVE: "neutral",
   CANCELED: "neutral",
 };
 
@@ -579,7 +595,11 @@ export const SaasTab = ({
   const { confirmDestructive } = useConfirm();
 
   const canWrite = canCreate || canUpdate;
-  const [statusFilter, setStatusFilter] = useState<string>("");
+  const [subscriptionList, setSubscriptionList] = useQueryStates(subscriptionListParsers, {
+    history: "replace",
+    clearOnDefault: true,
+  });
+  const { subStatus, subPage, subPageSize } = subscriptionList;
   const [editingId, setEditingId] = useState<number | null>(null);
   const [draftKey, setDraftKey] = useState<number | null>(null);
   const draftSeq = useRef(0);
@@ -629,10 +649,27 @@ export const SaasTab = ({
     void partnersQuery.fetchNextPage();
   }, [partnersQuery]);
 
-  const subsQuery = useQuery(dataEntryQueries.subscriptions({ status: statusFilter || undefined }));
+  const subsQuery = useQuery(dataEntryQueries.subscriptions({ status: subStatus ?? undefined }));
+  const subscriptionPage = useQuery(
+    dataEntryQueries.subscriptionPage({
+      status: subStatus ?? undefined,
+      page: Math.max(1, subPage),
+      pageSize: subPageSize,
+    }),
+  );
   const costsQuery = useQuery(dataEntryQueries.saasCosts(month));
 
   const subs = useMemo(() => subsQuery.data?.items ?? [], [subsQuery.data]);
+  const totalSubscriptions = subscriptionPage.data?.total ?? 0;
+  const lastPage = Math.max(1, subscriptionPage.data?.totalPages ?? 1);
+  const page = Math.min(Math.max(subPage, 1), lastPage);
+  const visibleSubscriptions = subscriptionPage.data?.items ?? [];
+
+  useEffect(() => {
+    if (subscriptionPage.data && page !== subPage) {
+      void setSubscriptionList({ subPage: page });
+    }
+  }, [page, setSubscriptionList, subPage, subscriptionPage.data]);
   const costRecord = costsQuery.data;
   const prevCost = costRecord?.previousMonth ?? null;
   const prevMonthLabel = formatShortMonthLabel(shiftYearMonth(month, -1));
@@ -821,8 +858,13 @@ export const SaasTab = ({
         headerRight={
           <div className="flex flex-wrap items-center gap-2">
             <FilterSelect
-              value={statusFilter}
-              onChange={setStatusFilter}
+              value={subStatus ?? ""}
+              onChange={(value) =>
+                void setSubscriptionList({
+                  subStatus: SAAS_SUBSCRIPTION_STATUSES.find((status) => status === value) ?? null,
+                  subPage: 1,
+                })
+              }
               options={SAAS_SUBSCRIPTION_STATUSES.map((s) => ({
                 value: s,
                 label: t(`saas.status.${s}`),
@@ -836,12 +878,27 @@ export const SaasTab = ({
         }
       >
         <DataListView
-          loading={subsQuery.isLoading}
-          error={subsQuery.error}
-          isEmpty={subs.length === 0 && draftKey === null}
-          onRetry={() => void subsQuery.refetch()}
-          loadingFallback={<EntryRowListSkeleton />}
+          loading={subscriptionPage.isLoading || Boolean(subscriptionPage.data && page !== subPage)}
+          error={subscriptionPage.error}
+          isEmpty={visibleSubscriptions.length === 0 && draftKey === null}
+          onRetry={() => void subscriptionPage.refetch()}
+          loadingFallback={<SaasSubscriptionListSkeleton />}
           emptyAction={addButton}
+          pagination={
+            totalSubscriptions > 0 && (
+              <DataPagination
+                page={page}
+                pageSize={subPageSize}
+                total={totalSubscriptions}
+                disabled={isRowDirty}
+                onPageChange={(nextPage) => void setSubscriptionList({ subPage: nextPage })}
+                onPageSizeChange={(size) => {
+                  const pageSize = DATA_PAGE_SIZE_OPTIONS.find((option) => option === size);
+                  if (pageSize) void setSubscriptionList({ subPage: 1, subPageSize: pageSize });
+                }}
+              />
+            )
+          }
         >
           <ul className="border-border divide-border divide-y border-t">
             {draftKey !== null && (
@@ -869,7 +926,7 @@ export const SaasTab = ({
               </li>
             )}
 
-            {subs.map((record) =>
+            {visibleSubscriptions.map((record) =>
               editingId === record.id ? (
                 <li key={record.id}>
                   <SubscriptionRowEditor
@@ -1040,6 +1097,11 @@ export const SaasTab = ({
             />
           </form>
         </FormProvider>
+      )}
+      {subsQuery.isLoading ? (
+        <SaasFinanceSectionSkeleton />
+      ) : (
+        <SaasFinanceSection canCreate={canCreate} />
       )}
     </div>
   );

@@ -19,6 +19,7 @@ import {
 import { useTranslations } from "next-intl";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 import {
+  CardMetricGrid,
   EntityLogo,
   ProgressBar,
   getCustomerLogoUrl,
@@ -190,19 +191,12 @@ export const PortfolioProjectCard = ({
         </div>
 
         <div className="border-border mt-3 flex flex-col justify-between border-t pt-3 @min-[48rem]:mt-0 @min-[48rem]:border-t-0 @min-[48rem]:border-l @min-[48rem]:pt-0 @min-[48rem]:pl-5">
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-2 @min-[28rem]:grid-cols-4">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="min-w-0">
-                <dt className="text-muted-foreground inline-flex items-center gap-1 text-[11px] leading-tight">
-                  <metric.icon aria-hidden className="text-primary size-3 shrink-0" />
-                  <span className="truncate">{metric.label}</span>
-                </dt>
-                <dd className="text-foreground mt-0.5 text-xs font-bold tabular-nums">
-                  {formatPortfolioMoney(metric.value, project.currency)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <CardMetricGrid
+            metrics={metrics.map((metric) => ({
+              ...metric,
+              value: formatPortfolioMoney(metric.value, project.currency),
+            }))}
+          />
           {project.scheduleStatus !== "NOT_ASSESSED" && (
             <p
               className={cn(

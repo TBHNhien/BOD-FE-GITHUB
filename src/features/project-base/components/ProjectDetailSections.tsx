@@ -34,6 +34,9 @@ import {
   type ProjectResourceRole,
   type ProjectCostCategory,
   isKnownProjectDocumentKind,
+  PROJECT_MILESTONE_KEY,
+  PROJECT_MILESTONE_STATUS_KEY,
+  PROJECT_MILESTONE_TYPES,
   useProjectScope,
 } from "@/features/projects";
 import { AppButton, SectionCard, StatusBadge, toast, type StatusTone } from "@/shared/components";
@@ -42,6 +45,7 @@ import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { LegendDonutCard } from "./LegendDonutCard";
 import { ProjectCumulativeChart } from "./ProjectCumulativeChart";
+import { ProjectMilestoneTimeline, type MilestoneStep } from "./ProjectMilestoneTimeline";
 
 const BILLION = 1_000_000_000;
 type ProjectDocumentItem = ProjectOverview["documents"][number];
@@ -140,35 +144,60 @@ const EmptyNote = ({ text }: { text: string }) => (
   <p className="text-muted-foreground py-6 text-center text-sm leading-relaxed">{text}</p>
 );
 
+/** `done` = Hoàn Thành · `current` = Đang Thực Hiện · `pending` = Chưa Bắt Đầu. */
+type StepState = "done" | "current" | "pending";
+
+const STEP_CARD_CLASS: Record<StepState, string> = {
+  done: "border-success/70 bg-success-soft/40 border-solid",
+  // Tông `info` (không dùng `warning` — `warning` mang nghĩa "Cần theo dõi" theo design system).
+  current: "border-chart-4/60 bg-chart-4/8 border-solid",
+  pending: "border-muted-foreground/40 border-dashed",
+};
+
+const STEP_TITLE_CLASS: Record<StepState, string> = {
+  done: "text-success",
+  current: "text-chart-4",
+  pending: "text-muted-foreground",
+};
+
+const STEP_BADGE_TONE: Record<StepState, StatusTone> = {
+  done: "success",
+  current: "info",
+  pending: "neutral",
+};
+
 /**
  * Một mốc trong chuỗi mũi tên (Tiến Trình / Giai Đoạn Dự Án): đã xong = xanh nét liền,
- * chưa xong = xám nét đứt (biên bản BOD 16/12).
+ * đang thực hiện = xanh dương nét liền, chưa bắt đầu = xám nét đứt (biên bản BOD 16/12).
  */
 const StepCard = ({
   title,
   lines,
-  done,
+  state,
+  stateLabel,
 }: {
   title: string;
   lines: readonly string[];
-  done: boolean;
+  state: StepState;
+  /** Nhãn trạng thái chữ — không để BOD đoán nghĩa chỉ qua màu. */
+  stateLabel?: string;
 }) => (
   <div
     className={cn(
-      "flex h-full min-w-0 flex-1 flex-col justify-center rounded-xl border px-3 py-2.5 text-center",
-      done
-        ? "border-success/70 bg-success-soft/40 border-solid"
-        : "border-muted-foreground/40 border-dashed",
+      "flex h-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border px-3 py-2.5 text-center",
+      STEP_CARD_CLASS[state],
     )}
   >
     <p
-      className={cn(
-        "text-sm leading-snug font-semibold wrap-break-word",
-        done ? "text-success" : "text-muted-foreground",
-      )}
+      className={cn("text-sm leading-snug font-semibold wrap-break-word", STEP_TITLE_CLASS[state])}
     >
       {title}
     </p>
+    {Boolean(stateLabel) && (
+      <StatusBadge tone={STEP_BADGE_TONE[state]} className="mt-1 whitespace-nowrap">
+        {stateLabel}
+      </StatusBadge>
+    )}
     {lines.map((line, i) => (
       <p
         key={`${i}-${line}`}
@@ -185,7 +214,13 @@ const StepChain = ({
   steps,
   ariaLabel,
 }: {
-  steps: readonly { key: string; title: string; lines: readonly string[]; done: boolean }[];
+  steps: readonly {
+    key: string;
+    title: string;
+    lines: readonly string[];
+    state: StepState;
+    stateLabel?: string;
+  }[];
   ariaLabel: string;
 }) => (
   <div className="@container">
@@ -197,7 +232,12 @@ const StepChain = ({
       {steps.map((step, i) => (
         <Fragment key={step.key}>
           <li className="flex min-w-0 flex-col @min-[34rem]:flex-1">
-            <StepCard title={step.title} lines={step.lines} done={step.done} />
+            <StepCard
+              title={step.title}
+              lines={step.lines}
+              state={step.state}
+              stateLabel={step.stateLabel}
+            />
           </li>
           {i < steps.length - 1 && (
             <li aria-hidden className="flex shrink-0 items-center justify-center">
@@ -237,11 +277,10 @@ export const ProjectWarnings = ({ overview }: { overview: ProjectOverview }) => 
   );
 };
 
-const PROGRESS_STEPS = ["kickoff", "finalRequirement", "develop", "uat", "golive"] as const;
-
 /**
- * Project 360°: 9 trường thông tin (biên bản BOD 16/12) · hàng dưới 6–6: Cơ cấu nhân sự | Tiến Trình 5 mốc.
- * Tiến Trình: BE chưa trả ngày Dự kiến / Thực tế của 5 mốc → mọi mốc đang hiện "—" và trạng thái chưa xong.
+ * Project 360°: 9 trường thông tin (biên bản BOD 16/12) · hàng dưới 1:2: Cơ cấu nhân sự | Tiến Trình 5 mốc.
+ * Tiến Trình (FE_PROJECT_MILESTONES_API.md): trạng thái từng mốc lấy thẳng `milestones[].status` BE
+ * (1 Chưa Bắt Đầu · 2 Đang Thực Hiện · 3 Hoàn Thành). Thiếu mốc nào thì coi như chưa nhập.
  */
 export const Project360Section = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
@@ -283,12 +322,18 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
     },
   ];
 
-  const steps = PROGRESS_STEPS.map((key) => ({
-    key,
-    title: t(`progress.steps.${key}`),
-    lines: [`${t("progress.planned")}: ${NO_VALUE}`, `${t("progress.actual")}: ${NO_VALUE}`],
-    done: false,
-  }));
+  const steps: MilestoneStep[] = PROJECT_MILESTONE_TYPES.map((type) => {
+    const milestone = overview.milestones?.find((m) => m.type === type);
+    const key = PROJECT_MILESTONE_KEY[type];
+    return {
+      key,
+      title: t(`progress.steps.${key}`),
+      planned: milestone?.plannedDate ?? null,
+      actual: milestone?.actualDate ?? null,
+      // Trạng thái lấy thẳng `status` BE (1/2/3); thiếu mốc hoặc mã lạ → Chưa Bắt Đầu.
+      state: (milestone && PROJECT_MILESTONE_STATUS_KEY[milestone.status]) ?? "pending",
+    };
+  });
 
   return (
     <div className="space-y-5">
@@ -345,11 +390,11 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
 
         <SectionCard
           centerBody
-          className="lg:col-span-2"
+          className="min-w-0 lg:col-span-2"
           title={t("progress.title")}
           titleIcon={ListChecks}
         >
-          <StepChain steps={steps} ariaLabel={t("progress.aria")} />
+          <ProjectMilestoneTimeline steps={steps} ariaLabel={t("progress.aria")} />
         </SectionCard>
       </div>
     </div>
@@ -705,7 +750,7 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
       key: String(phase.id),
       title: t("contract.round", { index: i + 1 }),
       lines: [phase.name, money(phase.contractValue, cur), formatDisplayDate(date)],
-      done: phase.status === "ACCEPTED",
+      state: (phase.status === "ACCEPTED" ? "done" : "pending") as StepState,
     };
   });
 

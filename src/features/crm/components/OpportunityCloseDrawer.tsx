@@ -68,6 +68,11 @@ const closeWonSchema = z.object({
   saasCategoryId: z.string(),
   billingCycle: z.string(),
   mrr: z.string().optional(),
+  cost: z
+    .string()
+    .regex(/^\d{0,15}$/)
+    .optional(),
+  costNote: z.string().trim().max(2000).optional(),
   saasStartDate: z.string().trim().optional(),
   saasEndDate: z.string().trim().optional(),
   saasStatus: z.string(),
@@ -110,6 +115,7 @@ export const OpportunityCloseDrawer = ({
 }: OpportunityCloseDrawerProps) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const tFinance = useTranslations("crm.opportunities.saasCostForm");
   const tBilling = useTranslations("saasCategories.billingCycle");
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -254,6 +260,7 @@ export const OpportunityCloseDrawer = ({
     if (result?.saasSubscriptionCreated || result?.saasSubscriptionId) {
       void queryClient.invalidateQueries({ queryKey: ["data-entry"] });
       void queryClient.invalidateQueries({ queryKey: ["saas"] });
+      void queryClient.invalidateQueries({ queryKey: ["saas-contracts"] });
     }
     if (needBranch === "DIGITAL_TRANSFORMATION" && result?.projectCreated) {
       void queryClient.invalidateQueries({ queryKey: ["gov-dx"] });
@@ -309,6 +316,8 @@ export const OpportunityCloseDrawer = ({
           saasCategoryId: toOptionalNumber(values.saasCategoryId),
           billingCycle,
           mrr: toOptionalMoney(values.mrr),
+          cost: toOptionalMoney(values.cost),
+          costNote: values.costNote?.trim() || null,
           saasStartDate: values.saasStartDate?.trim() || values.closedAt,
           saasEndDate: values.saasEndDate?.trim() || null,
           saasStatus,
@@ -557,6 +566,14 @@ export const OpportunityCloseDrawer = ({
                     label: t(`opportunities.saasStatus.${status}`),
                   }))}
                 />
+                <div className="border-border space-y-4 border-t pt-4">
+                  <MoneyField<CloseWonValues> name="cost" label={tFinance("amount")} />
+                  <TextareaField<CloseWonValues>
+                    name="costNote"
+                    label={tFinance("note")}
+                    rows={3}
+                  />
+                </div>
                 <p className="text-muted-foreground text-xs">{t("opportunities.hints.saasMode")}</p>
               </>
             ) : null}

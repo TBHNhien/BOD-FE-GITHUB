@@ -11,6 +11,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
   FormSection,
+  MoneyField,
   MultiSelectField,
   InputField,
   SelectField,
@@ -52,6 +53,7 @@ export const ProductFormFields = ({
   const tCommon = useTranslations("common");
   const tStatus = useTranslations("products.status");
   const tPricing = useTranslations("products.pricing");
+  const tFinance = useTranslations("products.initialCostForm");
 
   const { can } = usePermissions();
   const queryClient = useQueryClient();
@@ -225,6 +227,16 @@ export const ProductFormFields = ({
             />
           )}
         </div>
+
+        {mode === "create" && (
+          <div className="w-full max-w-sm">
+            <MoneyField<ProductFormValues>
+              name="initialCost"
+              label={tFinance("amount")}
+              helperText={tFinance("dateHint")}
+            />
+          </div>
+        )}
 
         <div className="space-y-2">
           <MultiSelectField<ProductFormValues>

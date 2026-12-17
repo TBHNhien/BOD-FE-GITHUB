@@ -388,6 +388,8 @@ export interface CrmCloseWonPayload {
   saasStartDate?: string | null;
   saasEndDate?: string | null;
   saasStatus?: CrmCloseWonSaasStatus | null;
+  cost?: number | null;
+  costNote?: string | null;
   notes?: string | null;
 }
 

@@ -73,18 +73,16 @@ export const AccountingDocumentsCard = ({
           <div
             // Giới hạn chiều cao ngang thẻ biểu đồ bên trái; nhiều hồ sơ thì cuộn trong thẻ, không kéo dài cả hàng.
             className={cn(
-              "divide-border max-h-80 divide-y overflow-y-auto pr-2 transition-opacity duration-200",
+              "max-h-80 space-y-4 overflow-y-auto pr-2 transition-opacity duration-200",
               query.isPlaceholderData && "opacity-60",
             )}
           >
-            {/* Đường kẻ ngăn từng nhóm (BCTC · BHXH · Thuế…); tên nhóm 16px đậm để luôn lớn hơn tên file 14px, kể cả tên file viết hoa (BOD 17/12). */}
+            {/* BOD 17/12: tên nhóm cùng cỡ tiêu đề thẻ, không đậm, gạch 1 đường bên dưới; tên file cỡ chữ chú giải biểu đồ. */}
             {groups.map((group) => (
-              <section
-                key={group.categoryId}
-                aria-label={group.categoryName}
-                className="space-y-1.5 py-3 first:pt-0 last:pb-0"
-              >
-                <h3 className="text-foreground text-base font-bold">{group.categoryName}</h3>
+              <section key={group.categoryId} aria-label={group.categoryName} className="space-y-2">
+                <h3 className="text-foreground border-border border-b pb-1.5 text-sm">
+                  {group.categoryName}
+                </h3>
                 <ul className="divide-border/60 divide-y divide-dashed">
                   {group.documents.map((doc) => (
                     <li
@@ -95,7 +93,8 @@ export const AccountingDocumentsCard = ({
                       <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
                         <FileText className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
                         <div className="min-w-0 flex-1">
-                          <p className="text-foreground text-sm wrap-break-word">{doc.title}</p>
+                          {/* 11px = cỡ chữ chú giải biểu đồ, theo yêu cầu BOD 17/12 (ngoại lệ của quy định <12px). */}
+                          <p className="text-foreground text-[11px] wrap-break-word">{doc.title}</p>
                           <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
                             {t("updatedDateLabel")}:{" "}
                             {formatDisplayDate(doc.lastModifiedAt ?? doc.documentDate)}

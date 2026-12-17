@@ -11,7 +11,34 @@ const StepChainSkeleton = ({ count }: { count: number }) => (
   <div className="@container">
     <div className="flex flex-col items-stretch gap-1.5 @min-[34rem]:flex-row">
       {Array.from({ length: count }).map((_, idx) => (
-        <Skeleton key={idx} className="h-16 rounded-xl @min-[34rem]:flex-1" />
+        <Skeleton key={idx} className="h-24 rounded-xl @min-[34rem]:flex-1" />
+      ))}
+    </div>
+  </div>
+);
+
+/** Khớp `ProjectMilestoneTimeline`: thanh vòng số 01–05 + 5 thẻ mốc bên dưới, cuộn ngang khi hẹp. */
+const MilestoneTimelineSkeleton = () => (
+  <div className="-mx-1 overflow-x-auto px-1 pb-1">
+    <div className="flex min-w-max items-stretch">
+      {Array.from({ length: 5 }).map((_, idx) => (
+        <div key={idx} className="flex min-w-43 flex-1 flex-col gap-3">
+          <div className="flex items-center">
+            <span
+              className={idx === 0 ? "flex-1" : "border-border flex-1 border-t-2 border-dashed"}
+            />
+            <Skeleton className="size-8 shrink-0 rounded-full" />
+            <span
+              className={idx === 4 ? "flex-1" : "border-border flex-1 border-t-2 border-dashed"}
+            />
+          </div>
+          <div className="border-border mx-1.5 flex flex-1 flex-col items-center gap-3 rounded-2xl border px-3 py-4">
+            <Skeleton className="size-16 rounded-full" />
+            <Skeleton className="h-5 w-24" />
+            <Skeleton className="h-5 w-20 rounded-full" />
+            <Skeleton className="h-14 w-full rounded-xl" />
+          </div>
+        </div>
       ))}
     </div>
   </div>
@@ -53,10 +80,10 @@ export const ProjectDetailSkeleton = () => (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <LegendDonutCardSkeleton legendRows={6} />
           <SectionCardSkeleton
-            className="flex h-full flex-col lg:col-span-2"
+            className="flex h-full min-w-0 flex-col lg:col-span-2"
             bodyClassName="flex min-h-0 flex-1 flex-col justify-center"
           >
-            <StepChainSkeleton count={5} />
+            <MilestoneTimelineSkeleton />
           </SectionCardSkeleton>
         </div>
       </div>

@@ -721,12 +721,30 @@
               "key": "progressSteps",
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
-              "input": ["Chưa có ô nhập — số mẫu"],
-              "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive",
+              "input": [
+                "Quản Lý Dự Án → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → Lưu"
+              ],
+              "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
-                "Mỗi mốc hiện ngày Dự Kiến và Thực Tế. Đã xong: xanh nét liền; chưa xong: xám nét đứt.",
-                "BE chưa trả ngày của 5 mốc nên mọi mốc đang hiện — và màu xám nét đứt."
-              ]
+                "Mỗi mốc hiện ngày Dự Kiến và Thực Tế (dd/mm/yyyy); chưa nhập thì hiện —.",
+                "Trên cùng là thanh vòng số 01–05: vòng xanh lá = Hoàn Thành hoặc Đang Thực Hiện, xám = Chưa Bắt Đầu; đoạn nối vào mốc Hoàn Thành hoặc Đang Thực Hiện là đường liền xanh lá, vào mốc Chưa Bắt Đầu là nét đứt xám. Dưới mỗi vòng là thẻ mốc có biểu tượng màu riêng (màu theo mốc, không theo trạng thái). Trạng thái đọc ở nhãn, đúng như ô Trạng Thái đã lưu: Hoàn Thành (nhãn và viền thẻ xanh lá), Đang Thực Hiện (viền thẻ xanh lá, nhãn xanh dương), Chưa Bắt Đầu (nhãn xám).",
+                "Màn hình hẹp không đủ chỗ cho 5 mốc thì vuốt ngang để xem tiếp.",
+                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế, và có thể nhiều mốc cùng Đang Thực Hiện. Dự án chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
+                "Tiến Trình lưu bằng nút Lưu riêng trong thẻ. Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại."
+              ],
+              "example": {
+                "inputs": [
+                  ["KickOff — Trạng Thái / Thực Tế", "Hoàn Thành / 01/12/2026"],
+                  ["UAT — Trạng Thái / Thực Tế", "Đang Thực Hiện / (trống)"],
+                  ["GoLive — Trạng Thái", "Chưa Bắt Đầu"]
+                ],
+                "outputs": [
+                  ["KickOff", "Hoàn Thành", 1],
+                  ["UAT", "Đang Thực Hiện", 1],
+                  ["GoLive", "Chưa Bắt Đầu", 1]
+                ],
+                "result": "Thẻ KickOff nhãn Hoàn Thành (xanh lá), thẻ UAT nhãn Đang Thực Hiện (xanh dương), thẻ GoLive nhãn Chưa Bắt Đầu (xám)."
+              }
             },
             {
               "key": "customer360",
@@ -804,7 +822,7 @@
             },
             {
               "key": "contractDocs",
-              "title": "Contract 360 — Hồ Sơ",
+              "title": "Contract 360° — Hồ Sơ",
               "chart": "list",
               "input": [
                 "Quản Lý Dự Án → mở dự án → tab Hồ sơ & Tài liệu → thêm tài liệu: chọn Loại tài liệu và file PDF hoặc Word (.pdf, .doc, .docx), tối đa 20 MB"
@@ -825,7 +843,7 @@
             },
             {
               "key": "phases",
-              "title": "Contract 360 — Giai Đoạn Dự Án",
+              "title": "Contract 360° — Giai Đoạn Dự Án",
               "chart": "list",
               "input": [
                 "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn (chưa VAT), Trạng thái nghiệm thu, Ngày nghiệm thu"
@@ -887,7 +905,7 @@
     {
       "key": "m3",
       "label": "3. MebiOS",
-      "intro": "Mọi số ở phân hệ MebiOS đều tính từ danh sách thuê bao. Mỗi thuê bao là một khách hàng dùng một sản phẩm với một mức MRR (tiền thu mỗi tháng).",
+      "intro": "MebiOS sử dụng dữ liệu thuê bao cho các chỉ số định kỳ và dữ liệu hợp đồng, thực thu, chi phí cho các chỉ số tài chính.",
       "screens": [
         {
           "key": "portfolio",
@@ -897,40 +915,71 @@
           "blocks": [
             {
               "key": "mrrArr",
-              "title": "Tổng Quan Tài Chính (Tổng Giá Trị · Tổng Đã Thu · Tổng Chi Phí · Lợi Nhuận)",
+              "title": "Tổng Quan Tài Chính",
               "chart": "list",
-              "input": ["Chưa có nguồn nhập/API được nối cho 4 chỉ số tổng hợp này."],
-              "formula": "Chưa có số liệu tổng hợp được xác nhận.",
-              "calc": [
-                "Hiện dấu — để báo thiếu dữ liệu, không phải số 0 hoặc số mẫu.",
-                "Biểu đồ doanh thu bên cạnh vẫn lấy từ API MebiOS Portfolio; không dùng doanh thu hoặc MRR thay cho Tổng Giá Trị/Tổng Đã Thu."
-              ]
-            },
-            {
-              "key": "monthlyRevenue",
-              "title": "Doanh Thu Theo Tháng (T1–T12)",
-              "chart": "bars",
               "input": [
-                "Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → MRR / tháng, Ngày bắt đầu, Ngày kết thúc"
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
+                "Tạo Sản Phẩm → Chi phí ban đầu",
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
               ],
-              "formula": "Doanh thu tháng = tổng MRR của các thuê bao có chạy trong tháng đó",
+              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng.",
               "calc": [
-                "Thuê bao chạy dù chỉ 1 ngày trong tháng cũng được tính trọn MRR của tháng đó.",
-                "Thuê bao đã huỷ vẫn được tính cho các tháng trước Ngày kết thúc.",
-                "Tháng chưa tới để trống.",
-                "Cột Chi phí và Lợi nhuận luôn trống vì chưa có nguồn chi phí."
+                "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
+                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
+                "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
+                "Tạo hợp đồng và ghi nhận thực thu dùng chung biểu mẫu. Khi ghi thu, chọn hợp đồng và kỳ phải thu còn dư rồi nhập số tiền của lần thu."
               ],
               "example": {
                 "inputs": [
-                  ["Thuê bao A (từ 01/10)", "50.000.000 / tháng"],
-                  ["Thuê bao B (từ 15/11)", "40.000.000 / tháng"]
+                  ["Tổng Giá Trị", "1 tỷ"],
+                  ["Tổng Đã Thu", "0,8 tỷ"],
+                  ["Tổng Chi Phí", "0,3 tỷ"]
                 ],
-                "outputs": [
-                  ["T10", "50", 50],
-                  ["T11", "90", 90],
-                  ["T12", "90", 90]
+                "outputs": [["Lợi Nhuận", "0,5 tỷ", 0.5]],
+                "result": "Đã thu 0,8 tỷ, trừ chi phí 0,3 tỷ, còn 0,5 tỷ lợi nhuận."
+              }
+            },
+            {
+              "key": "portfolioMrr",
+              "title": "Doanh Thu Định Kỳ Hàng Tháng (MRR)",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → MRR / tháng, Trạng thái, Ngày bắt đầu, Ngày kết thúc"
+              ],
+              "formula": "MRR toàn danh mục = tổng MRR / tháng của các thuê bao đang chạy tại ngày chốt.",
+              "calc": [
+                "Dòng MRR trong thẻ Tổng Quan Tài Chính hiển thị MRR toàn danh mục và ngày chốt do API MebiOS Portfolio trả về theo kỳ đã chọn.",
+                "Hệ thống hiển thị theo đơn vị tỷ, tối đa 3 chữ số thập phân. Khi API chưa trả MRR, dòng này hiện —."
+              ],
+              "example": {
+                "inputs": [
+                  ["Thuê bao A đang chạy tại ngày chốt", "50.000.000 / tháng"],
+                  ["Thuê bao B đang chạy tại ngày chốt", "40.000.000 / tháng"]
                 ],
-                "result": "Đơn vị: triệu đồng. Thuê bao B bắt đầu giữa T11 vẫn tính đủ 40 triệu."
+                "outputs": [["MRR toàn danh mục", "0,09 tỷ", 90]],
+                "result": "Mức doanh thu định kỳ tại ngày chốt là 0,09 tỷ mỗi tháng."
+              }
+            },
+            {
+              "key": "monthlyRevenue",
+              "title": "Đã Thu – Chi Phí – Lợi Nhuận",
+              "chart": "bars",
+              "input": [
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
+                "Tạo Sản Phẩm → Chi phí ban đầu",
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
+              ],
+              "formula": "Lợi Nhuận tháng = Đã Thu tháng − Chi Phí tháng.",
+              "calc": [
+                "Dữ liệu API được nhóm theo tháng phát sinh trong kỳ báo cáo. Dòng tiền sử dụng ngày thực thu, chi phí dùng ngày quy thuộc.",
+                "Giá trị chưa có sẽ bỏ trống trên biểu đồ."
+              ],
+              "example": {
+                "inputs": [
+                  ["Đã Thu tháng 3", "0,2 tỷ"],
+                  ["Chi Phí tháng 3", "0,1 tỷ"]
+                ],
+                "outputs": [["Lợi Nhuận tháng 3", "0,1 tỷ", 0.1]]
               }
             },
             {
@@ -985,6 +1034,26 @@
                   ["HRM", "120 triệu", 120]
                 ]
               }
+            },
+            {
+              "key": "productList",
+              "title": "Danh Sách Sản Phẩm",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → Sản phẩm, MRR / tháng, Trạng thái, Ngày bắt đầu, Ngày kết thúc",
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu"
+              ],
+              "formula": "MRR của sản phẩm = tổng MRR / tháng của các thuê bao đang chạy của sản phẩm tại ngày chốt.",
+              "calc": [
+                "Bốn chỉ số lấy số lũy kế của từng sản phẩm. Chỉ số chưa có dữ liệu hiện —.",
+                "Dòng Thuê bao/tháng (MRR) ở cuối thẻ lấy số theo sản phẩm từ API MebiOS Portfolio cho kỳ đã chọn, hiển thị theo đơn vị tỷ. MRR hiện — khi API chưa có số.",
+                "Biểu đồ nhỏ dùng chuỗi doanh thu tháng của sản phẩm. Tỷ lệ thay đổi so sánh hai tháng gần nhất có số và hiện — khi chưa đủ hai điểm hoặc doanh thu tháng trước không dương."
+              ],
+              "example": {
+                "inputs": [["Thuê bao CRM đang chạy tại ngày chốt", "50.000.000 / tháng"]],
+                "outputs": [["Thuê bao/tháng (MRR)", "0,05 tỷ", 50]],
+                "result": "Thẻ CRM hiển thị 0,05 tỷ ở dòng MRR. Các số tài chính lấy từ hợp đồng, thực thu và chi phí của sản phẩm."
+              }
             }
           ]
         },
@@ -994,39 +1063,123 @@
           "path": "MebiOS → Tổng Quan → bấm một sản phẩm",
           "blocks": [
             {
-              "key": "planMix",
-              "title": "Phân Bổ Theo Gói",
-              "chart": "donut",
+              "key": "productFinancials",
+              "title": "Finance 360° — Tổng Quan Tài Chính",
+              "chart": "list",
               "input": [
-                "Quản Lý Dự Án → MebiOS → Chi tiết sản phẩm → Gói MebiOS của sản phẩm",
-                "Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → Gói MebiOS"
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
+                "Tạo Sản Phẩm → Chi phí ban đầu",
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
               ],
-              "formula": "Mỗi lát = số thuê bao đang chạy của một gói",
+              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng.",
               "calc": [
-                "Đếm thuê bao đang chạy của sản phẩm theo từng gói.",
-                "Thuê bao chưa chọn gói vào nhóm Chưa phân loại.",
-                "Các số MRR, ARR, doanh thu tháng và khách hàng trên trang này tính giống màn Tổng Quan nhưng chỉ cho riêng sản phẩm."
+                "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
+                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
+                "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
+                "Trang chi tiết chỉ tính số của sản phẩm đang xem."
               ],
               "example": {
-                "inputs": [["Thuê bao CRM", "6 gói Basic, 3 gói Pro, 1 gói Enterprise"]],
+                "inputs": [
+                  ["Tổng Giá Trị", "1 tỷ"],
+                  ["Tổng Đã Thu", "0,8 tỷ"],
+                  ["Tổng Chi Phí", "0,3 tỷ"]
+                ],
+                "outputs": [["Lợi Nhuận", "0,5 tỷ", 0.5]],
+                "result": "Đã thu 0,8 tỷ, trừ chi phí 0,3 tỷ, còn 0,5 tỷ lợi nhuận."
+              }
+            },
+            {
+              "key": "customerCards",
+              "title": "Customer 360°",
+              "chart": "list",
+              "input": [
+                "Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS và thông tin khách hàng CRM."
+              ],
+              "formula": "MRR và Doanh thu lấy trực tiếp từ API theo từng khách hàng trong sản phẩm đang xem.",
+              "calc": [
+                "Thanh tab Tất Cả, Hiện Có, Khách Mới, Cần Gia Hạn, Ngưng Sử Dụng lọc danh sách. Số lượng từng nhóm lấy từ API. Nhóm có 0 khách bị khóa trừ tab đang chọn. Số chưa có hiển thị —.",
+                "Mỗi thẻ hiển thị tên, trạng thái, lĩnh vực, người liên hệ, gói cước và thời gian hợp tác. Giá trị chưa có hiện —.",
+                "MRR và Doanh thu hiển thị theo đơn vị tỷ. Bấm thẻ mở trực tiếp chi tiết khách hàng khi có ID hợp lệ và quyền CrmCustomer.Read."
+              ],
+              "example": {
+                "inputs": [["MRR", "20.000.000 VND"]],
+                "outputs": [["MRR", "0,02 tỷ", 0.02]]
+              }
+            },
+            {
+              "key": "planMix",
+              "title": "Cơ Cấu Doanh Thu Theo Gói",
+              "chart": "donut",
+              "input": ["API chi tiết sản phẩm → packageMix và kpi.revenue."],
+              "formula": "Mỗi lát hiển thị tỷ trọng do API trả về theo gói dịch vụ.",
+              "calc": [
+                "Tâm vòng hiển thị doanh thu API trả về, đơn vị tỷ. Chú giải hiển thị — (tỷ lệ %) vì API chưa trả giá trị gốc của từng nhóm.",
+                "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS."
+              ],
+              "example": {
+                "inputs": [
+                  ["Pro", "60%"],
+                  ["Enterprise", "40%"]
+                ],
                 "outputs": [
-                  ["Basic", "6", 6],
-                  ["Pro", "3", 3],
-                  ["Enterprise", "1", 1]
+                  ["Pro", "60%"],
+                  ["Enterprise", "40%"]
                 ]
-              },
-              "notes": [
-                "Các ô Chi phí, Lợi nhuận, Biên lợi nhuận, Dòng tiền trên trang này luôn trống vì chưa có nguồn nhập."
-              ]
+              }
+            },
+            {
+              "key": "industryMix",
+              "title": "Khách Hàng Theo Ngành Kinh Doanh",
+              "chart": "donut",
+              "input": ["Khách hàng CRM → Lĩnh vực và thuê bao của sản phẩm."],
+              "formula": "Nhóm khách hàng theo ngành kinh doanh của khách hàng, dùng tỷ trọng industryMix do API trả.",
+              "calc": [
+                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Số khách của từng ngành hiện —, kèm tỷ lệ API trả về."
+              ],
+              "example": {
+                "inputs": [
+                  ["Bán lẻ", "60%"],
+                  ["Logistics", "40%"]
+                ],
+                "outputs": [
+                  ["Bán lẻ", "60%"],
+                  ["Logistics", "40%"]
+                ]
+              }
+            },
+            {
+              "key": "productContract360",
+              "title": "Contract 360°",
+              "chart": "list",
+              "input": ["Hồ sơ đính kèm theo sản phẩm do API MebiOS trả về."],
+              "formula": "Hồ sơ được chia theo loại SOW và tài liệu hợp đồng.",
+              "calc": [
+                "Hồ Sơ chia thành SOW và Tài Liệu Hợp Đồng. Tệp có thông tin chi tiết và người dùng có quyền tài liệu thì có nút Xem File và Tải File."
+              ],
+              "example": {
+                "inputs": [
+                  ["SOW", "1 PDF"],
+                  ["Hợp đồng", "1 PDF"]
+                ],
+                "outputs": [
+                  ["SOW", "1"],
+                  ["Tài Liệu Hợp Đồng", "1"]
+                ]
+              }
             }
           ]
         }
       ],
       "unused": [
         [
+          "Sản phẩm: Mô tả",
+          "Quản Lý Dự Án → MebiOS → Tạo / sửa sản phẩm",
+          "Thông Tin Sản Phẩm trong Chi tiết MebiOS hiển thị tên, trạng thái, nhóm, mô hình định giá, MRR và ARR."
+        ],
+        [
           "Chi Phí Vận Hành Sản Phẩm: Hạ tầng & Cloud, Hỗ trợ khách hàng, R&D, Chi phí khác",
           "Nhập Số Liệu → MebiOS",
-          "Chưa màn nào đọc. Đây là lý do cột Chi phí / Lợi nhuận ở phân hệ 3 luôn trống."
+          "Chưa dùng cho chỉ số tài chính MebiOS."
         ],
         [
           "Ngày gia hạn của thuê bao",
@@ -1246,7 +1399,7 @@
             "Bấm thẻ dự án ở màn Tổng Quan, hoặc vào Chuyển Đổi Số → Chi Tiết (mở dự án đầu danh sách).",
             "Đổi dự án: chọn ở ô Dự án hoặc bấm hai mũi tên Dự án trước / kế tiếp.",
             "Chọn Tháng để xem số chốt đến cuối tháng đó, chọn Năm để xem cả năm.",
-            "Kéo từ trên xuống: Project 360° → Customer 360° → Finance 360° → Contract 360. Nếu đầu trang có khung cảnh báo vàng, đó là các số còn thiếu.",
+            "Kéo từ trên xuống: Project 360° → Customer 360° → Finance 360° → Contract 360°. Nếu đầu trang có khung cảnh báo vàng, đó là các số còn thiếu.",
             "Cần mở chứng từ thì bấm Xem File; cần lưu về máy thì bấm Tải File.",
             "Quay lại danh sách: bấm Danh mục dự án ở trên tiêu đề."
           ],
@@ -1304,12 +1457,30 @@
               "key": "progressSteps",
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
-              "input": ["Chưa có ô nhập"],
-              "formula": "KickOff → Final Requirement → Develop → UAT → GoLive",
+              "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → Lưu"
+              ],
+              "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
-                "5 mốc, mỗi mốc có ngày Dự Kiến và Thực Tế.",
-                "Hệ thống chưa lưu ngày của 5 mốc nên mọi mốc đang hiện — và viền xám nét đứt."
-              ]
+                "Mỗi mốc hiện ngày Dự Kiến và Thực Tế (dd/mm/yyyy); chưa nhập thì hiện —.",
+                "Trên cùng là thanh vòng số 01–05: vòng xanh lá = Hoàn Thành hoặc Đang Thực Hiện, xám = Chưa Bắt Đầu; đoạn nối vào mốc Hoàn Thành hoặc Đang Thực Hiện là đường liền xanh lá, vào mốc Chưa Bắt Đầu là nét đứt xám. Dưới mỗi vòng là thẻ mốc có biểu tượng màu riêng (màu theo mốc, không theo trạng thái). Trạng thái đọc ở nhãn, đúng như ô Trạng Thái đã lưu: Hoàn Thành (nhãn và viền thẻ xanh lá), Đang Thực Hiện (viền thẻ xanh lá, nhãn xanh dương), Chưa Bắt Đầu (nhãn xám).",
+                "Màn hình hẹp không đủ chỗ cho 5 mốc thì vuốt ngang để xem tiếp.",
+                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế, và có thể nhiều mốc cùng Đang Thực Hiện. Dự án chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
+                "Tiến Trình lưu bằng nút Lưu riêng trong thẻ. Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại."
+              ],
+              "example": {
+                "inputs": [
+                  ["KickOff — Trạng Thái / Thực Tế", "Hoàn Thành / 01/12/2026"],
+                  ["UAT — Trạng Thái / Thực Tế", "Đang Thực Hiện / (trống)"],
+                  ["GoLive — Trạng Thái", "Chưa Bắt Đầu"]
+                ],
+                "outputs": [
+                  ["KickOff", "Hoàn Thành", 1],
+                  ["UAT", "Đang Thực Hiện", 1],
+                  ["GoLive", "Chưa Bắt Đầu", 1]
+                ],
+                "result": "Thẻ KickOff nhãn Hoàn Thành (xanh lá), thẻ UAT nhãn Đang Thực Hiện (xanh dương), thẻ GoLive nhãn Chưa Bắt Đầu (xám)."
+              }
             },
             {
               "key": "customer360",
@@ -1386,7 +1557,7 @@
             },
             {
               "key": "contractDocs",
-              "title": "Contract 360 — Hồ Sơ",
+              "title": "Contract 360° — Hồ Sơ",
               "chart": "list",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hồ sơ & Tài liệu → thêm tài liệu: chọn Loại tài liệu và file PDF hoặc Word, tối đa 20 MB"
@@ -1406,7 +1577,7 @@
             },
             {
               "key": "phases",
-              "title": "Contract 360 — Giai Đoạn Dự Án",
+              "title": "Contract 360° — Giai Đoạn Dự Án",
               "chart": "list",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn (chưa VAT), Trạng thái nghiệm thu, Ngày nghiệm thu / nhận tiền"

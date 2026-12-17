@@ -4,7 +4,7 @@ import { calculateDonutShare } from "@/shared/utils/donut.utils";
 
 import { useState } from "react";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
-import { BriefcaseBusiness, CircleDollarSign, Scale } from "lucide-react";
+import { BriefcaseBusiness, Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   AnimatedNumber,
@@ -76,13 +76,8 @@ export const ExecutivePnlDonutCard = ({
     share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
   }));
 
+  // Doanh thu đã là số giữa vòng nên không lặp lại ở chú giải (BOD 17/12).
   const summaryLegendItems: DonutLegendItem[] = [
-    {
-      key: "revenue",
-      label: t("revenue"),
-      icon: <CircleDollarSign aria-hidden className="text-success size-3" />,
-      value: hasData ? formatBillionValue(revenueBillion) : "—",
-    },
     {
       key: "opportunity",
       label: t("opportunity"),

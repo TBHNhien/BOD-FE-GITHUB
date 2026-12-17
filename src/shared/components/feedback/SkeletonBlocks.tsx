@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { cn } from "@/shared/utils/cn";
+import { CARD_METRIC_GRID_CLASS } from "../data-display/CardMetricGrid";
 
 /**
  * Khối dựng skeleton theo ĐÚNG khung của component thật (`Page`, `OverviewGroup`, `SectionCard`, donut…).
@@ -187,6 +188,21 @@ export const DonutRingSkeleton = ({ className }: { className?: string }) => (
   <div className={cn("relative aspect-square w-40 shrink-0", className)}>
     <Skeleton className="size-full rounded-full" />
     <div className="bg-card absolute inset-[19%] rounded-full" />
+  </div>
+);
+
+/** Khớp bốn chỉ số tài chính trong thẻ danh mục. */
+export const CardMetricGridSkeleton = () => (
+  <div className={CARD_METRIC_GRID_CLASS}>
+    {Array.from({ length: 4 }).map((_, index) => (
+      <div key={index} className="min-w-0">
+        <div className="flex items-center gap-1">
+          <Skeleton className="size-3 shrink-0 rounded-xs" />
+          <Skeleton className="h-3 w-16 max-w-full" />
+        </div>
+        <Skeleton className="mt-0.5 h-4 w-20 max-w-full" />
+      </div>
+    ))}
   </div>
 );
 
