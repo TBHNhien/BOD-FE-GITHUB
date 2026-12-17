@@ -2262,7 +2262,7 @@
         "contract": "Total Value",
         "revenue": "Total Collected",
         "cost": "Total Cost",
-        "grossProfit": "Profit",
+        "grossProfit": "Total Profit",
         "grossProfitNote": "(Total Collected − Total Cost)",
         "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
         "noData": "No data",
@@ -2319,7 +2319,7 @@
       "provinceRevenueCard": {
         "title": "Revenue By Province",
         "aria": "Revenue By Province",
-        "center": "Total Revenue",
+        "center": "Revenue",
         "other": "Other"
       },
       "dxIndustryRevenueCard": {

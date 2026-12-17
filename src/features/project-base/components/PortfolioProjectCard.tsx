@@ -20,9 +20,7 @@ import { useTranslations } from "next-intl";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 import {
   CardMetricGrid,
-  EntityLogo,
   ProgressBar,
-  getCustomerLogoUrl,
   StatusBadge,
   TruncatedText,
   type StatusTone,
@@ -115,63 +113,55 @@ export const PortfolioProjectCard = ({
     >
       <div className="flex flex-1 flex-col @min-[48rem]:grid @min-[48rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[48rem]:items-center @min-[48rem]:gap-6">
         <div className="flex min-w-0 flex-col">
-          {/* Bố cục 4 góc (BOD 16/12/2026): logo | trạng thái — tên + thời gian | lĩnh vực. */}
+          {/* Bố cục 4 góc (BOD 17/12/2026): tên | trạng thái — thời gian | lĩnh vực (bỏ logo khách hàng). */}
           <div className="grid grid-cols-2">
-            <div className="border-border flex items-center border-b pr-3 pb-2.5">
-              <EntityLogo
-                src={getCustomerLogoUrl(project.customerPartnerId, project.customerLogoFileId)}
-                alt={project.customerName ?? project.name}
-                fallbackIcon={Building2}
-                size="md"
-                className="shrink-0"
-              />
+            <div className="border-muted-foreground/40 flex min-w-0 items-center border-b border-dashed pr-3 pb-2.5">
+              {/* Tên dự án là tiêu đề thẻ: không cắt "…", xuống dòng đủ chữ (luật Never truncate titles). */}
+              <p className="text-foreground text-sm leading-snug font-bold wrap-break-word">
+                {project.name}
+              </p>
             </div>
-            <div className="border-border flex min-w-0 items-center justify-center border-b pb-2.5 pl-3 whitespace-nowrap @max-[18rem]:pl-1">
+            <div className="border-muted-foreground/40 flex min-w-0 items-center justify-end border-b border-dashed pb-2.5 pl-3 whitespace-nowrap @max-[18rem]:pl-1">
               <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
                 <StatusIcon aria-hidden className="size-3 @max-[18rem]:hidden" />
                 {tProjects(`status.${project.status}`)}
               </StatusBadge>
             </div>
 
-            <div className="border-border min-w-0 border-r pt-2.5 pr-3">
-              {/* Tên dự án là tiêu đề thẻ: không cắt "…", xuống dòng đủ chữ (luật Never truncate titles). */}
-              <p className="text-foreground text-sm leading-snug font-bold wrap-break-word">
-                {project.name}
-              </p>
+            <div className="border-muted-foreground/40 text-muted-foreground min-w-0 border-r border-dashed pt-2.5 pr-3 text-xs">
+              <span className="inline-flex items-start gap-1 tabular-nums">
+                <CalendarDays aria-hidden className="mt-px size-3.5 shrink-0" />
+                <span className="flex flex-wrap gap-x-1">
+                  {formatDateRange(
+                    project.startDate,
+                    project.plannedEndDate,
+                    project.actualEndDate,
+                  ).map((part, index, parts) => (
+                    <span key={`${index}-${part}`} className="whitespace-nowrap">
+                      {part}
+                      {index < parts.length - 1 && " –"}
+                    </span>
+                  ))}
+                </span>
+              </span>
             </div>
-            <div className="text-muted-foreground flex min-w-0 items-start justify-center gap-1 pt-2.5 pl-3 text-xs">
+            <div className="text-muted-foreground flex min-w-0 items-start justify-end gap-1 pt-2.5 pl-3 text-xs">
               <Layers aria-hidden className="mt-px size-3.5 shrink-0" />
-              <span className="min-w-0 leading-snug wrap-break-word">{industryLabel}</span>
+              <span className="min-w-0 text-right leading-snug wrap-break-word">
+                {industryLabel}
+              </span>
             </div>
           </div>
 
-          {/* Thời gian nằm 1 hàng ngang hết bề rộng thẻ, giống hàng tiến độ bên dưới. */}
-          <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
-            <span className="inline-flex items-start gap-1 tabular-nums">
-              <CalendarDays aria-hidden className="mt-px size-3.5 shrink-0" />
-              <span className="flex flex-wrap gap-x-1">
-                {formatDateRange(
-                  project.startDate,
-                  project.plannedEndDate,
-                  project.actualEndDate,
-                ).map((part, index, parts) => (
-                  <span key={`${index}-${part}`} className="whitespace-nowrap">
-                    {part}
-                    {index < parts.length - 1 && " –"}
-                  </span>
-                ))}
-              </span>
-            </span>
-            {!hideCustomerMeta && (
-              <span className="inline-flex min-w-0 items-center gap-1">
-                <Building2 aria-hidden className="size-3.5 shrink-0" />
-                <TruncatedText
-                  text={project.customerName ?? t("portfolio.list.noCustomer")}
-                  lines={1}
-                />
-              </span>
-            )}
-          </div>
+          {!hideCustomerMeta && (
+            <div className="text-muted-foreground mt-2 flex min-w-0 items-center gap-1 text-xs">
+              <Building2 aria-hidden className="size-3.5 shrink-0" />
+              <TruncatedText
+                text={project.customerName ?? t("portfolio.list.noCustomer")}
+                lines={1}
+              />
+            </div>
+          )}
 
           <div className="mt-3 flex items-center gap-2.5">
             <ProgressBar

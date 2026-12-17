@@ -582,9 +582,9 @@
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
                 "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (4 nhóm)"
               ],
-              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
+              "formula": "Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
               "calc": [
-                "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Lợi Nhuận.",
+                "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Tổng Lợi Nhuận.",
                 "Tổng Giá Trị = cộng Giá trị chưa thuế của các dự án.",
                 "Tổng Đã Thu = cộng Thực thu (chưa VAT) của mọi giai đoạn.",
                 "Tổng Chi Phí = cộng 4 nhóm trong Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác).",
@@ -602,7 +602,7 @@
                   ["Tổng Giá Trị", "10 tỷ", 10],
                   ["Tổng Chi Phí", "4 tỷ", 4],
                   ["Tổng Đã Thu", "6 tỷ", 6],
-                  ["Lợi Nhuận", "2 tỷ", 2]
+                  ["Tổng Lợi Nhuận", "2 tỷ", 2]
                 ]
               },
               "notes": [
@@ -648,7 +648,7 @@
               "formula": "Lợi Nhuận trên thẻ = Đã Thu − Chi Phí của dự án",
               "calc": [
                 "Nhóm theo Quý (I, II, III, IV) → Tên Khách Hàng → lưới 3 cột thẻ dự án.",
-                "Thẻ: logo khách hàng và trạng thái ở trên; tên dự án, thời gian và lĩnh vực ở dưới; thanh tiến độ; 4 số Giá Trị, Chi Phí, Đã Thu, Lợi Nhuận. Không hiện mã dự án.",
+                "Thẻ: tên dự án và trạng thái ở trên; thời gian và lĩnh vực ở dưới (không hiện logo khách hàng); thanh tiến độ; 4 số Giá Trị, Chi Phí, Đã Thu, Lợi Nhuận. Không hiện mã dự án.",
                 "Thanh tiến độ lấy % thực tế của báo cáo tiến độ mới nhất; dự án đã đánh giá tiến độ hiện thêm Đúng tiến độ / Có rủi ro / Chậm tiến độ.",
                 "Tab lọc có 0 dự án bị khoá, không bấm được.",
                 "Bấm thẻ để mở trang Chi Tiết Dự Án."
@@ -1316,9 +1316,9 @@
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
               ],
-              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
+              "formula": "Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
               "calc": [
-                "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Lợi Nhuận.",
+                "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Tổng Lợi Nhuận.",
                 "Tổng Giá Trị = cộng Giá trị chưa thuế của các hợp đồng.",
                 "Tổng Đã Thu = cộng Thực thu (chưa VAT) các giai đoạn. Tổng Chi Phí = cộng Cơ Cấu Chi Phí của các dự án.",
                 "% cạnh Lợi Nhuận là biên lợi nhuận, chỉ tính trên các dự án có đủ cả Đã Thu và Chi Phí.",
@@ -1334,7 +1334,7 @@
                   ["Tổng Giá Trị", "10 tỷ", 10],
                   ["Tổng Chi Phí", "4 tỷ", 4],
                   ["Tổng Đã Thu", "6 tỷ", 6],
-                  ["Lợi Nhuận", "2 tỷ (33,3%)", 2]
+                  ["Tổng Lợi Nhuận", "2 tỷ (33,3%)", 2]
                 ]
               }
             },

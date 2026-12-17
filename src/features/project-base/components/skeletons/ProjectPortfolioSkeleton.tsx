@@ -7,26 +7,25 @@ import {
 } from "@/shared/components";
 import { LegendDonutCardSkeleton, PortfolioPnlSkeleton } from "./PortfolioSkeletonParts";
 
-/** Khớp `PortfolioProjectCard` (cùng container query nên thẻ rộng tự chuyển 2 cột như thẻ thật). */
+/** Khớp `PortfolioProjectCard` (tên | trạng thái — thời gian | lĩnh vực) (cùng container query nên thẻ rộng tự chuyển 2 cột như thẻ thật). */
 const ProjectCardSkeleton = () => (
   <div className="border-border/90 bg-card @container flex h-full flex-col rounded-xl border p-4 shadow-2xs">
     <div className="flex flex-1 flex-col @min-[48rem]:grid @min-[48rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[48rem]:items-center @min-[48rem]:gap-6">
       <div className="flex min-w-0 flex-col">
         <div className="grid grid-cols-2">
-          <div className="border-border flex items-center border-b pr-3 pb-2.5">
-            <Skeleton className="size-10 shrink-0 rounded-xl" />
-          </div>
-          <div className="border-border flex items-center justify-center border-b pb-2.5 pl-3">
-            <Skeleton className="h-5 w-24 rounded-full" />
-          </div>
-          <div className="border-border min-w-0 border-r pt-2.5 pr-3">
+          <div className="border-muted-foreground/40 flex items-center border-b border-dashed pr-3 pb-2.5">
             <Skeleton className="h-5 w-4/5" />
           </div>
-          <div className="flex items-center justify-center pt-2.5 pl-3">
+          <div className="border-muted-foreground/40 flex items-center justify-end border-b border-dashed pb-2.5 pl-3">
+            <Skeleton className="h-5 w-24 rounded-full" />
+          </div>
+          <div className="border-muted-foreground/40 min-w-0 border-r border-dashed pt-2.5 pr-3">
+            <Skeleton className="h-4 w-4/5" />
+          </div>
+          <div className="flex items-center justify-end pt-2.5 pl-3">
             <Skeleton className="h-4 w-16" />
           </div>
         </div>
-        <Skeleton className="mt-2 h-4 w-40" />
         <div className="mt-3 flex items-center gap-2.5">
           <Skeleton className="h-2 flex-1 rounded-full" />
           <Skeleton className="h-4 w-9 shrink-0" />

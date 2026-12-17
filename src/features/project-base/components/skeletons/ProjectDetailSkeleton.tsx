@@ -127,10 +127,19 @@ export const ProjectDetailSkeleton = () => (
     <OverviewGroupSkeleton>
       <div className="space-y-5">
         <SectionCardSkeleton bodyClassName="@container">
-          <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-8">
+          <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-0">
             {Array.from({ length: 2 }).map((_, group) => (
-              <div key={group} className="space-y-3">
-                <Skeleton className="h-4 w-32" />
+              <div
+                key={group}
+                className={
+                  group === 0
+                    ? "space-y-3 @min-[48rem]:pr-8"
+                    : "border-muted-foreground/40 space-y-3 @min-[48rem]:border-l @min-[48rem]:border-dashed @min-[48rem]:pl-8"
+                }
+              >
+                <div className="border-muted-foreground/40 border-b border-dashed pb-2.5">
+                  <Skeleton className="h-4 w-32" />
+                </div>
                 {Array.from({ length: 2 }).map((__, idx) => (
                   <div key={idx} className="flex flex-wrap items-center gap-3">
                     <div className="min-w-0 flex-1 basis-48 space-y-1.5">

@@ -850,12 +850,12 @@ export const ProjectPortfolioView = () => {
                           >
                             {group.subGroups.map((subGroup) => {
                               const isSubCollapsed = Boolean(collapsedSubGroups[subGroup.key]);
-                              const subLogoUrl = groupByProvince
-                                ? null
-                                : getCustomerLogoUrl(
-                                    subGroup.customerPartnerId,
-                                    subGroup.customerLogoFileId,
-                                  );
+                              // Gom theo Khách hàng (Dự Án và Chuyển Đổi Số): luôn có ô logo, KH chưa có logo hiện icon toà nhà.
+                              const showCustomerLogo = !groupByProvince && !subGroup.isUnassigned;
+                              const subLogoUrl = getCustomerLogoUrl(
+                                subGroup.customerPartnerId,
+                                subGroup.customerLogoFileId,
+                              );
                               const subCountLabel = t("portfolio.list.projectCount", {
                                 count: subGroup.items.length,
                               });
@@ -875,7 +875,7 @@ export const ProjectPortfolioView = () => {
                                     className="hover:bg-muted/70 focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-1.5 py-1 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-macos)] focus-visible:ring-2 focus-visible:outline-none active:scale-[0.995]"
                                   >
                                     <span className="flex min-w-0 items-center gap-2.5">
-                                      {subLogoUrl ? (
+                                      {showCustomerLogo ? (
                                         <EntityLogo
                                           src={subLogoUrl}
                                           alt={subGroup.label}

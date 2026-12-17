@@ -646,17 +646,19 @@ const DocGroup = ({
   busyId,
   onView,
   onDownload,
+  className,
 }: {
   title: string;
   docs: readonly ProjectDocumentItem[];
+  className?: string;
   busyId: number | null;
   onView: (doc: ProjectDocumentItem) => void;
   onDownload: (doc: ProjectDocumentItem) => void;
 }) => {
   const t = useTranslations("projectBase.detail.contract");
   return (
-    <div className="min-w-0">
-      <p className="text-foreground flex items-center gap-2 text-sm font-semibold">
+    <div className={cn("min-w-0", className)}>
+      <p className="text-foreground border-muted-foreground/40 flex items-center gap-2 border-b border-dashed pb-2.5 text-sm font-semibold">
         <FolderOpen aria-hidden className="text-primary size-4 shrink-0" />
         {title}
       </p>
@@ -758,8 +760,10 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
     <div className="space-y-5">
       <SectionCard title={t("contract.docsTitle")} titleIcon={FileText}>
         <div className="@container">
-          <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-8">
+          {/* Nét đứt ngăn tiêu đề với danh sách, và ngăn dọc 2 cột khi thẻ đủ rộng. */}
+          <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-0">
             <DocGroup
+              className="@min-[48rem]:pr-8"
               title={t("contract.sow")}
               docs={sowDocs}
               busyId={busyId}
@@ -767,6 +771,7 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
               onDownload={onDownload}
             />
             <DocGroup
+              className="border-muted-foreground/40 @min-[48rem]:border-l @min-[48rem]:border-dashed @min-[48rem]:pl-8"
               title={t("contract.contractDocs")}
               docs={contractDocs}
               busyId={busyId}

@@ -2262,7 +2262,7 @@
         "contract": "Tổng Giá Trị",
         "revenue": "Tổng Đã Thu",
         "cost": "Tổng Chi Phí",
-        "grossProfit": "Lợi Nhuận",
+        "grossProfit": "Tổng Lợi Nhuận",
         "grossProfitNote": "(Tổng Đã Thu − Tổng Chi Phí)",
         "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
         "noData": "Chưa có dữ liệu",
@@ -2319,7 +2319,7 @@
       "provinceRevenueCard": {
         "title": "Doanh Thu Theo Tỉnh",
         "aria": "Doanh Thu Theo Tỉnh",
-        "center": "Tổng Doanh Thu",
+        "center": "Doanh Thu",
         "other": "Khác"
       },
       "dxIndustryRevenueCard": {

@@ -578,9 +578,9 @@
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Received (excl. VAT)",
                 "Project Management → open a project → General & Finance → Cost Structure (4 groups)"
               ],
-              "formula": "Profit = Total Collected − Total Cost",
+              "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
-                "4 rows in order: Total Value, Total Cost, Total Collected, Profit.",
+                "4 rows in order: Total Value, Total Cost, Total Collected, Total Profit.",
                 "Total Value = sum of the projects' value excl. tax.",
                 "Total Collected = sum of Received (excl. VAT) of every phase.",
                 "Total Cost = sum of the 4 Cost Structure groups (Personnel, Infrastructure & Cloud, Operations, Other).",
@@ -598,7 +598,7 @@
                   ["Total Value", "10 billion", 10],
                   ["Total Cost", "4 billion", 4],
                   ["Total Collected", "6 billion", 6],
-                  ["Profit", "2 billion", 2]
+                  ["Total Profit", "2 billion", 2]
                 ]
               },
               "notes": [
@@ -644,7 +644,7 @@
               "formula": "Card Profit = project Collected − Cost",
               "calc": [
                 "Grouped by Quarter (I, II, III, IV) → Customer → 3-column grid of project cards.",
-                "Card: customer logo and status on top; project name, timeline and industry below; progress bar; 4 figures Value, Cost, Collected, Profit. No project code.",
+                "Card: project name and status on top; timeline and industry below (no customer logo); progress bar; 4 figures Value, Cost, Collected, Profit. No project code.",
                 "The progress bar uses the actual % of the latest progress report; assessed projects also show On track / At risk / Delayed.",
                 "Filter tabs with 0 projects are disabled.",
                 "Click a card to open the Project Detail page."
@@ -1308,9 +1308,9 @@
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)",
                 "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure"
               ],
-              "formula": "Profit = Total Collected − Total Cost",
+              "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
-                "4 rows in order: Total Value, Total Cost, Total Collected, Profit.",
+                "4 rows in order: Total Value, Total Cost, Total Collected, Total Profit.",
                 "Total Value = sum of the contracts' Value before tax.",
                 "Total Collected = sum of phases' Received (excl. VAT). Total Cost = sum of the projects' Cost Structure.",
                 "The % beside Profit is the margin, over projects that have both Collected and Cost.",
@@ -1326,7 +1326,7 @@
                   ["Total Value", "10 bn", 10],
                   ["Total Cost", "4 bn", 4],
                   ["Total Collected", "6 bn", 6],
-                  ["Profit", "2 bn (33.3%)", 2]
+                  ["Total Profit", "2 bn (33.3%)", 2]
                 ]
               }
             },
