@@ -96,7 +96,8 @@ export const OverviewGroupSkeleton = ({
         className,
       )}
     >
-      <div className="border-border -mx-3 flex items-center justify-between gap-2.5 border-b px-3 py-2.5 sm:-mx-4 sm:px-4">
+      {/* mb-2!: khớp OverviewGroup thật, nội dung cách thanh tiêu đề 8px (pt-2), bỏ khoảng space-y. */}
+      <div className="border-border -mx-3 mb-2! flex items-center justify-between gap-2.5 border-b px-3 py-2.5 sm:-mx-4 sm:px-4">
         <div className="flex items-center gap-2">
           <Skeleton
             className={cn("shrink-0 rounded-md", tier === "primary" ? "size-5" : "size-4")}

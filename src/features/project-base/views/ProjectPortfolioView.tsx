@@ -183,6 +183,19 @@ export const ProjectPortfolioView = () => {
     cost: toBillionOrNull(point.cost),
     profit: toBillionOrNull(point.profit),
   }));
+  // BE trả số lũy kế (`isCumulative`) → nhãn "… Lũy Kế" và bỏ dòng ghi chú "chưa có chi phí theo tháng".
+  const isCumulativeTrend = (data?.financialTrend ?? []).some((point) => point.isCumulative);
+  const pnlLabels = isCumulativeTrend
+    ? {
+        revenue: t("portfolio.pnlCard.revenueCumulative"),
+        cost: t("portfolio.pnlCard.costCumulative"),
+        profit: t("portfolio.pnlCard.profitCumulative"),
+      }
+    : {
+        revenue: t("portfolio.pnlCard.revenue"),
+        cost: t("portfolio.pnlCard.cost"),
+        profit: t("portfolio.pnlCard.profit"),
+      };
   const hasTrendData = trend.some(
     (point) => point.revenue !== null || point.cost !== null || point.profit !== null,
   );
@@ -720,19 +733,19 @@ export const ProjectPortfolioView = () => {
                     height={224}
                     bars={[
                       {
-                        label: t("portfolio.pnlCard.revenue"),
+                        label: pnlLabels.revenue,
                         color: PNL_SEMANTIC_COLORS.revenue,
                         values: trend.map((point) => point.revenue),
                       },
                       {
-                        label: t("portfolio.pnlCard.cost"),
+                        label: pnlLabels.cost,
                         color: PNL_SEMANTIC_COLORS.cost,
                         values: trend.map((point) => point.cost),
                       },
                     ]}
                     lines={[
                       {
-                        label: t("portfolio.pnlCard.profit"),
+                        label: pnlLabels.profit,
                         color: PNL_SEMANTIC_COLORS.profit,
                         values: trend.map((point) => point.profit),
                       },
@@ -750,12 +763,12 @@ export const ProjectPortfolioView = () => {
                     ).map(([key, color]) => (
                       <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
                         <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-                        {t(`portfolio.pnlCard.${key}`)}
+                        {pnlLabels[key]}
                       </span>
                     ))}
                   </p>
                 </div>
-                {financial?.hasMonthlyCostSource === false && !trendNote && (
+                {financial?.hasMonthlyCostSource === false && !isCumulativeTrend && !trendNote && (
                   <p className="text-muted-foreground mt-2 text-center text-xs">
                     {t("portfolio.pnlCard.noMonthlyCost")}
                   </p>

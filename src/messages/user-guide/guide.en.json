@@ -610,27 +610,28 @@
               "title": "Revenue – Cost – Profit (monthly)",
               "chart": "bars",
               "input": [
-                "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date"
+                "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date",
+                "Project Management → open a project → General & Finance → Cost Structure"
               ],
-              "formula": "Monthly revenue = Collected of phases whose payment date falls in that month",
+              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
-                "The Acceptance / payment date decides which month the money lands in.",
-                "A phase without that date falls back to: actual end, actual start, planned dates, project start.",
-                "Future months are empty, not drawn as 0.",
-                "Only the Revenue bar is available. Monthly Cost and Profit have no input source yet and stay empty."
+                "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
+                "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
+                "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
+                "If any project is missing a figure, that month's total is left empty. Future months stay empty, never drawn as 0. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
-                  ["Phase 1: paid 15 Oct", "300.000.000"],
-                  ["Phase 2: paid 20 Nov", "180.000.000"],
-                  ["Phase 3: paid 05 Dec", "150.000.000"]
+                  ["Phase 1 receipt (15/10)", "300,000,000"],
+                  ["Phase 2 receipt (20/11)", "180,000,000"],
+                  ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
-                  ["Oct", "300", 300],
-                  ["Nov", "180", 180],
-                  ["Dec", "150", 150]
+                  ["Oct Cumulative Revenue", "300", 300],
+                  ["Nov Cumulative Revenue", "480", 480],
+                  ["Nov Cumulative Profit", "280", 280]
                 ],
-                "result": "Unit: million dong."
+                "result": "Unit: million VND. Nov = 300 + 180 = 480; profit 480 − 200 = 280."
               }
             },
             {
@@ -756,8 +757,8 @@
               "calc": [
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
                 "Customer Information: sector, head office, Contact Person, phone and email come from Partners & Customers (Contact Person differs from the Customer Representative entered per project).",
-                "Total Value and Total Collected add up the customer's projects. Total Cost and Total Profit are not returned yet and show —.",
-                "If any of the customer's projects lacks a figure, the total shows —. Currencies are never mixed."
+                "Customer Totals: Total Value, Total Collected (cash received, not recognised revenue), Total Cost and Total Profit = Total Collected − Total Cost, summed over the customer's projects at the cutoff date.",
+                "If any of the customer's projects is missing a figure, that total shows —. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
               ],
               "example": {
                 "inputs": [["Company A has 2 projects", "contracts 6 bn and 4 bn"]],
@@ -778,9 +779,10 @@
               "formula": "Estimated Profit = Value − cumulative Cost",
               "calc": [
                 "Overview: 4 figures Value, Collected, Cost, Profit.",
-                "Efficiency: one cumulative stacked column per month — Cost (orange) + Estimated Profit (dark green), the top equals the project value (dashed line). A Collected column (light green) stands beside it.",
+                "Efficiency: a single cumulative stacked column per month, bottom to top: Cost (orange) → Collected (light green, its top = amount collected) → Estimated Profit (dark green); the top equals the project value (dashed line). If Collected has not passed Cost, it is a light green line inside the orange part.",
                 "When cumulative cost exceeds the project value (loss) the whole column is orange and rises above the value line.",
-                "Monthly Collected uses the month of the acceptance / receipt date."
+                "Monthly Collected uses the month of the acceptance / receipt date.",
+                "Each bar is the cumulative figure to month end (the current month up to today): Cost uses cumulative cost, Collected uses cumulative cash received."
               ],
               "example": {
                 "inputs": [
@@ -1335,24 +1337,28 @@
               "title": "Revenue – Cost – Profit (monthly)",
               "chart": "bars",
               "input": [
-                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date"
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date",
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure"
               ],
-              "formula": "Monthly revenue = Received of phases whose receipt date falls in that month",
+              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
-                "Acceptance / receipt date decides the month. A phase with no date appears in no month.",
-                "Future months stay empty, not drawn as 0.",
-                "Only the Revenue bar has data. Monthly Cost and Profit have no input source yet and stay empty."
+                "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
+                "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
+                "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
+                "If any project is missing a figure, that month's total is left empty. Future months stay empty, never drawn as 0. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
-                  ["Phase 1: received 15/10", "300.000.000"],
-                  ["Phase 2: received 20/11", "180.000.000"]
+                  ["Phase 1 receipt (15/10)", "300,000,000"],
+                  ["Phase 2 receipt (20/11)", "180,000,000"],
+                  ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
-                  ["T10", "300", 300],
-                  ["T11", "180", 180]
+                  ["Oct Cumulative Revenue", "300", 300],
+                  ["Nov Cumulative Revenue", "480", 480],
+                  ["Nov Cumulative Profit", "280", 280]
                 ],
-                "result": "Example unit: million VND."
+                "result": "Unit: million VND. Nov = 300 + 180 = 480; profit 480 − 200 = 280."
               }
             },
             {
@@ -1488,8 +1494,8 @@
               "calc": [
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
                 "Customer Information shows Province instead of Sector.",
-                "Total Cost and Total Profit per customer have no data yet and show —.",
-                "If one of the customer's projects lacks a figure, the total shows —."
+                "Customer Totals: Total Value, Total Collected (cash received, not recognised revenue), Total Cost and Total Profit = Total Collected − Total Cost, summed over the customer's projects at the cutoff date.",
+                "If any of the customer's projects is missing a figure, that total shows —. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
               ],
               "example": {
                 "inputs": [["The department has 2 projects", "Contracts 6 bn and 4 bn"]],
@@ -1511,9 +1517,10 @@
               "formula": "Profit = Collected − Cost",
               "calc": [
                 "Overview: Value, Collected, Cost, Profit.",
-                "Efficiency: monthly columns of Cost (orange) + Estimated Profit = Value − Cost (dark green), with Collected (light green) beside.",
+                "Efficiency: a single column per month, bottom to top: Cost (orange) → Collected (light green) → Estimated Profit = Value − Cost (dark green); the top equals the project value.",
                 "The chart's Estimated Profit differs from the Overview Profit: one is based on contract value, the other on money collected.",
-                "If cost exceeds the project value (loss), the whole column is orange and rises above the Project Value line."
+                "If cost exceeds the project value (loss), the whole column is orange and rises above the Project Value line.",
+                "Each bar is the cumulative figure to month end (the current month up to today): Cost uses cumulative cost, Collected uses cumulative cash received."
               ],
               "example": {
                 "inputs": [["Value / Collected / Cost", "10 bn / 6 bn / 4 bn"]],

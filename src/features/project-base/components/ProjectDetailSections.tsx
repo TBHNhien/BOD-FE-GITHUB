@@ -403,7 +403,8 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
 
 /**
  * Customer 360°: Thông tin khách hàng · 4 tổng theo khách hàng · Dự án của khách hàng (donut).
- * Tổng Chi Phí / Tổng Lợi Nhuận theo khách hàng: BE `customerPortfolio` chưa trả → hiện "—".
+ * 4 tổng lấy thẳng `customerPortfolio.byCurrency[]` (Giá Trị · Đã Thu · Chi Phí · Lợi Nhuận = Đã Thu − Chi Phí, BE tính);
+ * nhiều loại tiền → mỗi loại một bộ 4 ô. `null` (thiếu số ở ít nhất 1 dự án) hiện "—".
  */
 export const CustomerSection = ({
   overview,
@@ -472,19 +473,39 @@ export const CustomerSection = ({
       </SectionCard>
 
       <SectionCard title={t("relation.title")} titleIcon={Layers}>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <ValueTile
-            icon={Boxes}
-            label={t("relation.totalValue")}
-            value={money(group?.contractValue, groupCurrency)}
-          />
-          <ValueTile
-            icon={ChartColumnIncreasing}
-            label={t("relation.totalCollected")}
-            value={money(group?.revenue, groupCurrency)}
-          />
-          <ValueTile icon={Coins} label={t("relation.totalCost")} value={NO_VALUE} />
-          <ValueTile icon={Wallet} label={t("relation.totalProfit")} value={NO_VALUE} />
+        <div className="space-y-3">
+          {(portfolio.byCurrency.length > 0 ? portfolio.byCurrency : [null]).map((g) => {
+            const gCur = g?.currency ?? currency;
+            return (
+              <div key={gCur}>
+                {portfolio.byCurrency.length > 1 && (
+                  <p className="text-muted-foreground mb-1.5 text-xs font-semibold">{gCur}</p>
+                )}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <ValueTile
+                    icon={Boxes}
+                    label={t("relation.totalValue")}
+                    value={money(g?.contractValue, gCur)}
+                  />
+                  <ValueTile
+                    icon={ChartColumnIncreasing}
+                    label={t("relation.totalCollected")}
+                    value={money(g?.receivedAmount, gCur)}
+                  />
+                  <ValueTile
+                    icon={Coins}
+                    label={t("relation.totalCost")}
+                    value={money(g?.cost, gCur)}
+                  />
+                  <ValueTile
+                    icon={Wallet}
+                    label={t("relation.totalProfit")}
+                    value={money(g?.profit, gCur)}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </SectionCard>
 
@@ -526,10 +547,11 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
   const cur = finance.currency;
 
   const months = shownMonths(overview);
+  // `monthlyFinance` là số LŨY KẾ (isCumulative): Chi Phí = `cost`, Đã Thu = `receivedAmount` (không phải `revenue`).
   const points = months.map((m) => ({
     label: `T${m.month}`,
     cost: toBillion(m.cost),
-    collected: toBillion(m.revenue),
+    collected: toBillion(m.receivedAmount),
   }));
   const hasSeries = points.some((p) => p.cost !== null || p.collected !== null);
 

@@ -27,10 +27,10 @@ export interface CumulativePoint {
 }
 
 /**
- * Finance 360° → Hiệu Quả: cột chồng lũy kế theo tháng (biên bản BOD 16/12).
- * - Có lãi: cột = Chi phí (cam) + Lợi nhuận ước tính (xanh đậm) → đỉnh cột = Giá trị dự án.
- * - Lỗ (chi phí lũy kế > giá trị): cả cột cam, cao bằng chi phí nên vượt vạch Giá trị dự án.
- * - Đã thu: cột hẹp xanh nhạt đặt cạnh. Vạch đứt ngang = Giá trị dự án.
+ * Finance 360° → Hiệu Quả: mỗi tháng MỘT cột chồng lũy kế (yêu cầu BOD 18/12), từ dưới lên:
+ * Chi phí (cam, 0 → chi phí) · Đã thu (xanh nhạt, chi phí → đã thu) · Lợi nhuận ước tính
+ * (xanh đậm, tới Giá trị dự án). Mỗi ranh giới đọc đúng số trên trục; khi Đã thu ≤ Chi phí,
+ * Đã thu là vạch ngang trong phần cam. Lỗ (chi phí > giá trị): phần cam vượt vạch Giá trị dự án.
  * Lợi nhuận ước tính = Giá trị − Chi phí do FE tính để vẽ (BE chưa trả theo tháng).
  */
 export const ProjectCumulativeChart = ({
@@ -56,8 +56,6 @@ export const ProjectCumulativeChart = ({
   const plotH = HEIGHT - PAD.top - PAD.bottom;
   const step = plotW / Math.max(1, points.length);
   const groupW = Math.min(step * 0.72, 40);
-  const stackW = groupW * 0.62;
-  const collectedW = groupW - stackW - 2;
   const toY = (v: number) => PAD.top + ((ceiling - v) / ceiling) * plotH;
   const baseY = toY(0);
   const ticks = [0, 1, 2, 3, 4].map((i) => (ceiling / 4) * i);
@@ -108,15 +106,20 @@ export const ProjectCumulativeChart = ({
           const cx = PAD.left + step * i + step / 2;
           const stackX = cx - groupW / 2;
           const cost = point.cost;
+          const collected = point.collected;
+          const costTop = cost ?? 0;
           const isLoss = cost !== null && projectValue !== null && cost > projectValue;
           const showProfit = cost !== null && projectValue !== null && !isLoss;
+          const collectedTop = collected !== null ? Math.max(costTop, collected) : costTop;
+          const profitFrom =
+            projectValue !== null ? Math.min(projectValue, collectedTop) : collectedTop;
+          const collectedInsideCost =
+            collected !== null && collected > 0 && cost !== null && collected <= cost;
           const tooltip = [
             point.label,
             cost !== null ? `${legend.cost}: ${formatBillionVnd(cost)}` : null,
             showProfit ? `${legend.profit}: ${formatBillionVnd(projectValue - cost)}` : null,
-            point.collected !== null
-              ? `${legend.collected}: ${formatBillionVnd(point.collected)}`
-              : null,
+            collected !== null ? `${legend.collected}: ${formatBillionVnd(collected)}` : null,
           ]
             .filter(Boolean)
             .join("\n");
@@ -127,33 +130,41 @@ export const ProjectCumulativeChart = ({
                 <rect
                   x={stackX}
                   y={toY(cost)}
-                  width={stackW}
+                  width={groupW}
                   height={baseY - toY(cost)}
-                  rx={2}
                   fill={CUMULATIVE_COLORS.cost}
+                  shapeRendering="crispEdges"
                 />
               )}
-              {showProfit && projectValue - cost > 0 && (
+              {collected !== null && collectedTop > costTop && (
+                <rect
+                  x={stackX}
+                  y={toY(collectedTop)}
+                  width={groupW}
+                  height={toY(costTop) - toY(collectedTop)}
+                  fill={CUMULATIVE_COLORS.collected}
+                  shapeRendering="crispEdges"
+                  fillOpacity={COLLECTED_OPACITY}
+                />
+              )}
+              {showProfit && projectValue - profitFrom > 0 && (
                 <rect
                   x={stackX}
                   y={toY(projectValue)}
-                  width={stackW}
-                  height={toY(cost) - toY(projectValue)}
-                  rx={2}
+                  width={groupW}
+                  height={toY(profitFrom) - toY(projectValue)}
                   fill={CUMULATIVE_COLORS.profit}
+                  shapeRendering="crispEdges"
                 />
               )}
-              {point.collected !== null && point.collected > 0 && (
-                <rect
-                  x={stackX + stackW + 2}
-                  y={toY(point.collected)}
-                  width={collectedW}
-                  height={baseY - toY(point.collected)}
-                  rx={2}
-                  fill={CUMULATIVE_COLORS.collected}
-                  fillOpacity={COLLECTED_OPACITY}
+              {collectedInsideCost && (
+                <line
+                  x1={stackX}
+                  x2={stackX + groupW}
+                  y1={toY(collected)}
+                  y2={toY(collected)}
                   stroke={CUMULATIVE_COLORS.collected}
-                  strokeOpacity={0.6}
+                  strokeWidth={2}
                 />
               )}
               <text
@@ -201,10 +212,9 @@ export const ProjectCumulativeChart = ({
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="size-2.5 rounded-xs border"
+            className="size-2.5 rounded-xs"
             style={{
               backgroundColor: `color-mix(in oklab, ${CUMULATIVE_COLORS.collected} 40%, transparent)`,
-              borderColor: CUMULATIVE_COLORS.collected,
             }}
           />
           {legend.collected}

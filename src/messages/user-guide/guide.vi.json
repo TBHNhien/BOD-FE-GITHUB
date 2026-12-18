@@ -614,27 +614,28 @@
               "title": "Doanh Thu – Chi Phí – Lợi Nhuận (theo tháng)",
               "chart": "bars",
               "input": [
-                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền"
+                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
               ],
-              "formula": "Doanh thu tháng = Thực thu của các giai đoạn có ngày nhận tiền trong tháng đó",
+              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
-                "Ngày nghiệm thu / nhận tiền quyết định số tiền rơi vào tháng nào.",
-                "Giai đoạn thiếu ngày này thì lấy lần lượt: ngày kết thúc thực tế, ngày bắt đầu thực tế, ngày kế hoạch, ngày bắt đầu dự án.",
-                "Tháng chưa tới để trống, không vẽ thành 0.",
-                "Hiện chỉ vẽ được cột Doanh thu. Chi phí và Lợi nhuận theo tháng chưa có nguồn nhập nên để trống."
+                "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
+                "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
+                "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
+                "Một dự án thiếu số thì điểm tổng của tháng đó để trống. Tháng chưa tới để trống, không vẽ thành 0. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
-                  ["Giai đoạn 1: nhận tiền 15/10", "300.000.000"],
-                  ["Giai đoạn 2: nhận tiền 20/11", "180.000.000"],
-                  ["Giai đoạn 3: nhận tiền 05/12", "150.000.000"]
+                  ["Thu giai đoạn 1 (15/10)", "300.000.000"],
+                  ["Thu giai đoạn 2 (20/11)", "180.000.000"],
+                  ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
-                  ["T10", "300", 300],
-                  ["T11", "180", 180],
-                  ["T12", "150", 150]
+                  ["T10 Doanh Thu Lũy Kế", "300", 300],
+                  ["T11 Doanh Thu Lũy Kế", "480", 480],
+                  ["T11 Lợi Nhuận Lũy Kế", "280", 280]
                 ],
-                "result": "Đơn vị: triệu đồng."
+                "result": "Đơn vị: triệu đồng. T11 = 300 + 180 = 480; lợi nhuận 480 − 200 = 280."
               }
             },
             {
@@ -758,8 +759,8 @@
               "calc": [
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
                 "Thông Tin Khách Hàng: Lĩnh vực, Trụ sở, Người Liên Hệ, điện thoại, email lấy từ Đối Tác & Khách Hàng (Người Liên Hệ khác với Đại Diện Khách Hàng nhập ở từng dự án).",
-                "Tổng Giá Trị và Tổng Đã Thu cộng từ các dự án cùng khách. Tổng Chi Phí và Tổng Lợi Nhuận BE chưa trả nên hiện —.",
-                "Chỉ cần một dự án của khách thiếu số, ô tổng sẽ hiện —. Không cộng gộp khác loại tiền."
+                "Tổng Theo Khách Hàng: Tổng Giá Trị, Tổng Đã Thu (tiền đã thu, không phải doanh thu ghi nhận), Tổng Chi Phí và Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí, cộng từ các dự án cùng khách tại ngày chốt.",
+                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện —. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
               ],
               "example": {
                 "inputs": [["Công ty A có 2 dự án", "HĐ 6 tỷ và 4 tỷ"]],
@@ -780,9 +781,10 @@
               "formula": "Lợi Nhuận Ước Tính = Giá Trị − Chi Phí lũy kế",
               "calc": [
                 "Tổng Quan: 4 số Giá Trị, Đã Thu, Chi Phí, Lợi Nhuận.",
-                "Hiệu Quả: mỗi tháng một cột chồng lũy kế — Chi Phí (cam) + Lợi Nhuận Ước Tính (xanh đậm), đỉnh cột bằng Giá trị dự án (vạch đứt). Cột Đã Thu (xanh nhạt) đứng cạnh.",
+                "Hiệu Quả: mỗi tháng một cột chồng lũy kế duy nhất, từ dưới lên: Chi Phí (cam) → Đã Thu (xanh nhạt, đỉnh = số đã thu) → Lợi Nhuận Ước Tính (xanh đậm), đỉnh cột bằng Giá trị dự án (vạch đứt). Nếu Đã Thu chưa vượt Chi Phí thì Đã Thu là vạch xanh nhạt nằm trong phần cam.",
                 "Chi phí lũy kế vượt giá trị dự án (lỗ) thì cả cột màu cam và cao vượt vạch Giá trị.",
-                "Đã Thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền."
+                "Đã Thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền.",
+                "Mỗi cột là số lũy kế tới cuối tháng (tháng hiện tại tính tới hôm nay): Chi Phí lấy chi phí lũy kế, Đã Thu lấy tiền đã thu lũy kế."
               ],
               "example": {
                 "inputs": [
@@ -1343,24 +1345,28 @@
               "title": "Doanh Thu – Chi Phí – Lợi Nhuận (theo tháng)",
               "chart": "bars",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
               ],
-              "formula": "Doanh thu tháng = Thực thu của các giai đoạn có ngày nhận tiền trong tháng đó",
+              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
-                "Ngày nghiệm thu / nhận tiền quyết định tiền rơi vào tháng nào. Giai đoạn để trống ngày này không lên tháng nào.",
-                "Tháng chưa tới để trống, không vẽ thành 0.",
-                "Hiện chỉ có cột Doanh thu. Chi phí và Lợi nhuận theo tháng chưa có nguồn nhập nên để trống."
+                "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
+                "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
+                "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
+                "Một dự án thiếu số thì điểm tổng của tháng đó để trống. Tháng chưa tới để trống, không vẽ thành 0. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
-                  ["Giai đoạn 1: nhận tiền 15/10", "300.000.000"],
-                  ["Giai đoạn 2: nhận tiền 20/11", "180.000.000"]
+                  ["Thu giai đoạn 1 (15/10)", "300.000.000"],
+                  ["Thu giai đoạn 2 (20/11)", "180.000.000"],
+                  ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
-                  ["T10", "300", 300],
-                  ["T11", "180", 180]
+                  ["T10 Doanh Thu Lũy Kế", "300", 300],
+                  ["T11 Doanh Thu Lũy Kế", "480", 480],
+                  ["T11 Lợi Nhuận Lũy Kế", "280", 280]
                 ],
-                "result": "Đơn vị trong ví dụ: triệu đồng."
+                "result": "Đơn vị: triệu đồng. T11 = 300 + 180 = 480; lợi nhuận 480 − 200 = 280."
               }
             },
             {
@@ -1494,8 +1500,8 @@
               "calc": [
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
                 "Thông Tin Khách Hàng hiện Tỉnh/Thành thay cho Lĩnh vực.",
-                "Tổng Chi Phí và Tổng Lợi Nhuận theo khách chưa có số nên hiện —.",
-                "Một dự án của khách thiếu số thì ô tổng hiện —."
+                "Tổng Theo Khách Hàng: Tổng Giá Trị, Tổng Đã Thu (tiền đã thu, không phải doanh thu ghi nhận), Tổng Chi Phí và Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí, cộng từ các dự án cùng khách tại ngày chốt.",
+                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện —. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
               ],
               "example": {
                 "inputs": [["Sở có 2 dự án", "HĐ 6 tỷ và 4 tỷ"]],
@@ -1517,9 +1523,10 @@
               "formula": "Lợi Nhuận = Đã Thu − Chi Phí",
               "calc": [
                 "Tổng Quan: 4 số Giá Trị, Đã Thu, Chi Phí, Lợi Nhuận.",
-                "Hiệu Quả: cột theo tháng, gồm Chi Phí (cam) + Lợi Nhuận Ước Tính = Giá trị − Chi phí (xanh đậm); cột Đã Thu (xanh nhạt) đứng cạnh.",
+                "Hiệu Quả: mỗi tháng một cột duy nhất, từ dưới lên: Chi Phí (cam) → Đã Thu (xanh nhạt) → Lợi Nhuận Ước Tính = Giá trị − Chi phí (xanh đậm), đỉnh cột bằng Giá trị dự án.",
                 "Lợi Nhuận Ước Tính trên biểu đồ khác với Lợi Nhuận ở Tổng Quan: một bên tính trên giá trị hợp đồng, một bên trên tiền đã thu.",
-                "Chi phí vượt giá trị dự án (lỗ) thì cả cột màu cam và cao hơn vạch Giá Trị Dự Án."
+                "Chi phí vượt giá trị dự án (lỗ) thì cả cột màu cam và cao hơn vạch Giá Trị Dự Án.",
+                "Mỗi cột là số lũy kế tới cuối tháng (tháng hiện tại tính tới hôm nay): Chi Phí lấy chi phí lũy kế, Đã Thu lấy tiền đã thu lũy kế."
               ],
               "example": {
                 "inputs": [["Giá trị / Đã thu / Chi phí", "10 tỷ / 6 tỷ / 4 tỷ"]],

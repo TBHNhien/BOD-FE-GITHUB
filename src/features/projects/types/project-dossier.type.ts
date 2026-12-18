@@ -337,28 +337,54 @@ export interface ProjectOverview {
       name: string;
       currency: string;
       contractValue: Money;
+      /** Doanh thu ghi nhận — KHÔNG phải đã thu. */
       revenue: Money;
+      /** Đã thu lũy kế (thu thuần) của dự án. */
+      receivedAmount?: Money;
+      cost?: Money;
+      /** BE tính: `receivedAmount − cost`. */
+      profit?: Money;
       ar: Money;
     }[];
+    /** Tổng theo khách hàng, tách theo loại tiền. Thiếu dữ liệu ở 1 dự án → tổng tương ứng `null`. */
     byCurrency: {
       currency: string;
       projectCount: number;
       contractValue: Money;
       revenue: Money;
+      receivedAmount?: Money;
+      cost?: Money;
+      /** BE tính: `receivedAmount − cost`. */
+      profit?: Money;
+      knownReceivedAmountCount?: number;
+      knownCostCount?: number;
+      knownProfitCount?: number;
       accountsReceivable: Money;
       knownARCount: number;
     }[];
   };
   finance: ProjectOverviewFinance;
-  /** 12 tháng của `year`, số LŨY KẾ tới cuối tháng; tháng tương lai = null. */
+  /**
+   * 12 tháng của `year`, số LŨY KẾ của dự án tới `asOfDate` (gồm cả số trước năm đang xem) — không cộng các tháng.
+   * Tháng tương lai: `asOfDate` và mọi số = null.
+   */
   monthlyFinance: {
     year: number;
     month: number;
+    isCumulative?: boolean;
+    /** Cuối tháng, hoặc ngày chốt nếu tháng chưa kết thúc. */
+    asOfDate?: string | null;
+    /** Doanh thu ghi nhận lũy kế. */
     revenue: Money;
+    /** Chi phí lũy kế theo snapshot gần nhất tại/trước `asOfDate`. */
     cost: Money;
     profit: Money;
+    /** Đã thu lũy kế — nguồn của cột Đã Thu trên biểu đồ Hiệu Quả. */
     receivedAmount?: Money;
     paidAmount?: Money;
+    cumulativeRevenue?: Money;
+    cumulativeCost?: Money;
+    cumulativeProfit?: Money;
     finance: Pick<ProjectOverviewFinance, "receivedAmountCumulative" | "paidCostCumulative"> | null;
   }[];
   unassignedPhaseCount?: number;

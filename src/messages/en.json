@@ -2277,6 +2277,9 @@
         "revenue": "Revenue",
         "cost": "Cost",
         "profit": "Profit",
+        "revenueCumulative": "Cumulative Revenue",
+        "costCumulative": "Cumulative Cost",
+        "profitCumulative": "Cumulative Profit",
         "noData": "No revenue – cost figures for this period yet.",
         "multiCurrency": "The portfolio has more than one currency, so no combined chart is drawn. See each currency in the left card.",
         "noMonthlyCost": "There is no input source for monthly cost, so the chart shows only points with real figures."

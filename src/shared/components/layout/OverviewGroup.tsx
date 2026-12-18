@@ -127,7 +127,7 @@ export const OverviewGroup = ({
       <CollapsibleContent
         open={expanded}
         id={contentId}
-        innerClassName={cn(isPrimary ? "space-y-5 pt-5 pb-4" : "space-y-4 pt-4 pb-4")}
+        innerClassName={cn(isPrimary ? "space-y-5 pt-2 pb-4" : "space-y-4 pt-2 pb-4")}
       >
         {children}
       </CollapsibleContent>

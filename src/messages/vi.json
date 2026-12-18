@@ -2277,6 +2277,9 @@
         "revenue": "Doanh Thu",
         "cost": "Chi Phí",
         "profit": "Lợi Nhuận",
+        "revenueCumulative": "Doanh Thu Lũy Kế",
+        "costCumulative": "Chi Phí Lũy Kế",
+        "profitCumulative": "Lợi Nhuận Lũy Kế",
         "noData": "Chưa có số liệu doanh thu – chi phí trong kỳ này.",
         "multiCurrency": "Danh mục có nhiều loại tiền nên chưa vẽ biểu đồ chung. Xem số liệu theo từng loại tiền ở khối bên trái.",
         "noMonthlyCost": "Chi phí theo tháng chưa có nguồn nhập nên biểu đồ chỉ hiện các điểm có số thật."

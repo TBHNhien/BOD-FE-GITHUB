@@ -6,7 +6,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Gauge, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
-import { AppButton, FormDrawer, InputField, SelectField, TextareaField } from "@/shared/components";
+import {
+  AppButton,
+  FormDrawer,
+  InputField,
+  SelectField,
+  SliderField,
+  TextareaField,
+} from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { PROJECT_SCHEDULE_LIST } from "../constants/project.constants";
@@ -139,16 +146,17 @@ export const ProjectProgressDrawer = ({
             submitForm();
           }}
         >
+          <SliderField<ProgressFormValues>
+            name="progressPercent"
+            label={t("percentLabel")}
+            min={0}
+            max={100}
+            step={1}
+            maxFractionDigits={2}
+            unit="%"
+            required
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField<ProgressFormValues>
-              name="progressPercent"
-              label={t("percentLabel")}
-              type="number"
-              step="0.01"
-              min={0}
-              unit="%"
-              required
-            />
             <InputField<ProgressFormValues>
               name="plannedProgressPercent"
               label={t("plannedLabel")}
@@ -156,13 +164,13 @@ export const ProjectProgressDrawer = ({
               placeholder="0 – 100"
               helperText={t("plannedHint")}
             />
+            <SelectField<ProgressFormValues>
+              name="scheduleStatus"
+              label={t("scheduleLabel")}
+              options={scheduleOptions}
+              required
+            />
           </div>
-          <SelectField<ProgressFormValues>
-            name="scheduleStatus"
-            label={t("scheduleLabel")}
-            options={scheduleOptions}
-            required
-          />
           <TextareaField<ProgressFormValues>
             name="summary"
             label={t("summary")}

@@ -184,7 +184,7 @@ const OrgNodeCard = ({
     >
       <span aria-hidden className={cn("h-1 w-full shrink-0", style.strip)} />
       {isLeafTier ? (
-        <div className="flex flex-1 items-start gap-3 px-3.5 py-3 text-left">
+        <div className="flex flex-1 items-center justify-center gap-3 px-3.5 py-3 text-center">
           {/* Ô nền nhạt sau icon: theo mẫu BOD duyệt 17/12 (ngoại lệ của No Icon Circle Background Rule). */}
           <span
             aria-hidden
@@ -192,7 +192,7 @@ const OrgNodeCard = ({
           >
             <Icon className={cn("size-4", style.iconClass)} />
           </span>
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+          <div className="flex min-w-0 flex-col items-center gap-1">
             <span className="text-foreground text-sm leading-snug font-bold uppercase">
               {title}
             </span>

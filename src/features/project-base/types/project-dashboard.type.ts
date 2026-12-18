@@ -147,6 +147,10 @@ export interface ProjectDashboardFinancialTrendPoint {
   label: string;
   year: number;
   month: number;
+  /** `true`: mỗi điểm là số LŨY KẾ tới `asOfDate` (gồm số trước năm đang xem) — không cộng các tháng. */
+  isCumulative?: boolean;
+  /** Cuối tháng, hoặc ngày chốt nếu tháng chưa kết thúc; tháng tương lai = null. */
+  asOfDate?: string | null;
   revenue: number | null;
   cost: number | null;
   profit: number | null;
