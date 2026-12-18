@@ -8,9 +8,6 @@ import type {
   FinanceMonthData,
   FinanceTotals,
   HrMonthData,
-  PaymentMilestoneRecord,
-  PlannedExpenseRecord,
-  SaasCostsMonthData,
   SaasSubscriptionRecord,
 } from "@/features/data-entry";
 import { BackendApiPaths } from "@/shared/api/api-routes";
@@ -24,8 +21,7 @@ import {
 } from "./data-entry-model";
 
 /**
- * Cầu nối màn Nhập số liệu ⇄ BE (`/api/monthly-metrics`, `/api/planned-expenses`, `/api/payment-milestones`,
- * `/api/saas-subscriptions`, `/api/v1/dashboard/executive/manual-entries`).
+ * Cầu nối màn Nhập số liệu ⇄ BE (`/api/monthly-metrics`, `/api/saas-subscriptions`, `/api/v1/dashboard/executive/manual-entries`).
  * Mọi lỗi của BE (401, 403, 404, 5xx, mất mạng) được trả nguyên về trình duyệt.
  */
 
@@ -51,15 +47,10 @@ interface BackendSheet extends BackendAudit {
   values: Record<string, number>;
 }
 
-type BackendPlannedExpense = Omit<PlannedExpenseRecord, keyof DataEntryAuditMeta> & BackendAudit;
-type BackendPaymentMilestone = Omit<PaymentMilestoneRecord, keyof DataEntryAuditMeta> &
-  BackendAudit;
 type BackendSubscription = Omit<SaasSubscriptionRecord, keyof DataEntryAuditMeta> & BackendAudit;
 
 interface BackendManualEntries {
   sheets: BackendSheet[];
-  plannedExpenses: BackendPlannedExpense[];
-  paymentMilestones: BackendPaymentMilestone[];
   subscriptions: BackendSubscription[];
 }
 
@@ -129,8 +120,6 @@ const emptyState = (): DataEntryState => ({
   accountingByMonth: {},
   hrByMonth: {},
   saasCostsByMonth: {},
-  plannedExpenses: [],
-  paymentMilestones: [],
   subscriptions: [],
 });
 
@@ -238,33 +227,6 @@ const toRecordAudit = (item: BackendAudit): DataEntryAuditMeta => ({
   updatedBy: null,
 });
 
-const toPlannedExpenseRecord = (item: BackendPlannedExpense): PlannedExpenseRecord => ({
-  id: item.id,
-  title: item.title,
-  categoryId: item.categoryId,
-  categoryCode: item.categoryCode,
-  categoryName: item.categoryName,
-  dueDate: item.dueDate,
-  amount: item.amount,
-  approvalStatus: item.approvalStatus,
-  notes: item.notes,
-  ...toRecordAudit(item),
-});
-
-const toPaymentMilestoneRecord = (item: BackendPaymentMilestone): PaymentMilestoneRecord => ({
-  id: item.id,
-  projectId: item.projectId,
-  projectName: item.projectName,
-  title: item.title,
-  dueDate: item.dueDate,
-  amount: item.amount,
-  status: item.status,
-  paidDate: item.paidDate,
-  paidAmount: item.paidAmount,
-  notes: item.notes,
-  ...toRecordAudit(item),
-});
-
 const toSubscriptionRecord = (item: BackendSubscription): SaasSubscriptionRecord => ({
   id: item.id,
   partnerId: item.partnerId ?? null,
@@ -310,7 +272,7 @@ const readList = async <TBackend, TRecord>(
 interface OpenOptions {
   fromMonth: string;
   toMonth: string;
-  /** Kèm ba danh sách (dự chi, thu tiền, thuê bao) — cần cho trạng thái nhập liệu. */
+  /** Kèm danh sách thuê bao — cần cho trạng thái nhập liệu. */
   lists?: boolean;
 }
 
@@ -329,18 +291,6 @@ export const openDataEntry = async (
   applySheets(state, sheets.data);
   if (!lists) return { kind: "backend", state };
 
-  const planned = await readList(
-    request,
-    BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSES,
-    toPlannedExpenseRecord,
-  );
-  if (planned instanceof NextResponse) return { kind: "error", response: planned };
-  const milestones = await readList(
-    request,
-    BackendApiPaths.DATA_ENTRY.PAYMENT_MILESTONES,
-    toPaymentMilestoneRecord,
-  );
-  if (milestones instanceof NextResponse) return { kind: "error", response: milestones };
   const subscriptions = await readList(
     request,
     BackendApiPaths.DATA_ENTRY.SAAS_SUBSCRIPTIONS,
@@ -348,8 +298,6 @@ export const openDataEntry = async (
   );
   if (subscriptions instanceof NextResponse) return { kind: "error", response: subscriptions };
 
-  state.plannedExpenses = planned;
-  state.paymentMilestones = milestones;
   state.subscriptions = subscriptions;
   return { kind: "backend", state };
 };
@@ -371,8 +319,6 @@ export const openDashboardEntries = async (
 
   const state = emptyState();
   applySheets(state, feed.data.sheets);
-  state.plannedExpenses = feed.data.plannedExpenses.map(toPlannedExpenseRecord);
-  state.paymentMilestones = feed.data.paymentMilestones.map(toPaymentMilestoneRecord);
   state.subscriptions = feed.data.subscriptions.map(toSubscriptionRecord);
   return { kind: "backend", state };
 };
@@ -465,19 +411,6 @@ export const hrSections = ({ metrics, personnelCost }: HrMonthData): SectionWrit
   },
 ];
 
-export const saasCostSections = (data: SaasCostsMonthData): SectionWrite[] => [
-  {
-    section: "SAAS_COST",
-    values: {
-      infrastructure: data.infrastructure,
-      support: data.support,
-      rnd: data.rnd,
-      other: data.other,
-    },
-    notes: null,
-  },
-];
-
 /** Lưu lần lượt từng mục của tháng; trả về response lỗi đầu tiên, hoặc `null` khi xong. */
 export const saveSections = async (
   request: Request,
@@ -496,18 +429,10 @@ export const saveSections = async (
   return null;
 };
 
-/* ── Ba danh sách: dự chi, thu tiền, thuê bao ── */
+/* ── Danh sách thuê bao ── */
 
 const ok = <T>(data: T, message = "OK") =>
   NextResponse.json({ result: true, data, message, statusCode: 200 });
-
-/** Khoảng ngày của một tháng `YYYY-MM` dưới dạng query `from`/`to` của BE. */
-const monthRangeQuery = (month: string | null): string => {
-  if (!month || month === "all") return "";
-  const [year, monthNumber] = month.split("-").map(Number);
-  const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
-  return `from=${month}-01&to=${month}-${String(lastDay).padStart(2, "0")}`;
-};
 
 const withQuery = (path: string, parts: string[]): string => {
   const query = parts.filter(Boolean).join("&");
@@ -545,66 +470,6 @@ const writeResponse = async <TBackend, TRecord>(
 const deleteResponse = async (request: Request, path: string): Promise<NextResponse> => {
   const result = await callBackend<null>(request, path, "DELETE");
   return result.ok ? ok(null) : result.response;
-};
-
-export const backendPlannedExpenses = {
-  list: (request: Request, month: string | null, status: string | null) =>
-    listResponse(
-      request,
-      withQuery(BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSES, [
-        monthRangeQuery(month),
-        statusQuery(status),
-      ]),
-      toPlannedExpenseRecord,
-    ),
-  create: (request: Request, body: unknown) =>
-    writeResponse(
-      request,
-      BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSES,
-      "POST",
-      body,
-      toPlannedExpenseRecord,
-    ),
-  update: (request: Request, id: string, body: unknown) =>
-    writeResponse(
-      request,
-      BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSE(id),
-      "PUT",
-      body,
-      toPlannedExpenseRecord,
-    ),
-  remove: (request: Request, id: string) =>
-    deleteResponse(request, BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSE(id)),
-};
-
-export const backendPaymentMilestones = {
-  list: (request: Request, month: string | null, status: string | null) =>
-    listResponse(
-      request,
-      withQuery(BackendApiPaths.DATA_ENTRY.PAYMENT_MILESTONES, [
-        monthRangeQuery(month),
-        statusQuery(status),
-      ]),
-      toPaymentMilestoneRecord,
-    ),
-  create: (request: Request, body: unknown) =>
-    writeResponse(
-      request,
-      BackendApiPaths.DATA_ENTRY.PAYMENT_MILESTONES,
-      "POST",
-      body,
-      toPaymentMilestoneRecord,
-    ),
-  update: (request: Request, id: string, body: unknown) =>
-    writeResponse(
-      request,
-      BackendApiPaths.DATA_ENTRY.PAYMENT_MILESTONE(id),
-      "PUT",
-      body,
-      toPaymentMilestoneRecord,
-    ),
-  remove: (request: Request, id: string) =>
-    deleteResponse(request, BackendApiPaths.DATA_ENTRY.PAYMENT_MILESTONE(id)),
 };
 
 export const backendSubscriptions = {

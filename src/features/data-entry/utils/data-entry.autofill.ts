@@ -1,4 +1,4 @@
-import { getRandomItem, randomInt } from "@/shared/utils/autofill.utils";
+import { randomInt } from "@/shared/utils/autofill.utils";
 import {
   SAAS_CATEGORY_NONE,
   SAAS_PARTNER_NONE,
@@ -7,26 +7,8 @@ import {
   type AccountingFormValues,
   type FinanceFormValues,
   type HrFormValues,
-  type PaymentMilestoneFormValues,
-  type PlannedExpenseFormValues,
-  type SaasCostsFormValues,
   type SaasSubscriptionFormValues,
 } from "../schemas/data-entry.schema";
-
-const PLANNED_TITLES = [
-  "Gia hạn hạ tầng AWS & Cloud",
-  "Tạm ứng chi phí triển khai IoT",
-  "Chi thưởng hoàn thành sprint quý",
-  "Chi phí sự kiện khách hàng nông nghiệp",
-  "Mua bản quyền phần mềm nội bộ",
-] as const;
-
-const MILESTONE_TITLES = [
-  "Đợt 1 — Tạm ứng ký hợp đồng",
-  "Đợt 2 — Nghiệm thu UAT",
-  "Đợt 3 — Go-live bàn giao",
-  "Đợt 4 — Thanh toán bảo hành",
-] as const;
 
 /** 12 tháng tổng doanh thu mẫu (đồng): 3–8 tỷ. */
 export const buildRevenueTotalsAutofill = (): number[] =>
@@ -103,32 +85,6 @@ export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValue
   };
 };
 
-export const buildPlannedExpenseAutofill = (
-  dueDate: string,
-  categoryIds: number[],
-): PlannedExpenseFormValues => ({
-  title: getRandomItem(PLANNED_TITLES),
-  categoryId: categoryIds.length > 0 ? String(getRandomItem(categoryIds)) : "",
-  dueDate,
-  amount: String(randomInt(3, 25) * 25_000_000),
-  notes: "Dự trù thanh toán theo lịch vận hành tháng.",
-});
-
-export const buildPaymentMilestoneAutofill = (
-  dueDate: string,
-  firstProject?: { id: number; name: string },
-): PaymentMilestoneFormValues => ({
-  projectId: firstProject ? String(firstProject.id) : "",
-  projectName: firstProject ? firstProject.name : "Hệ thống ERP Nông nghiệp Công nghệ cao",
-  title: getRandomItem(MILESTONE_TITLES),
-  dueDate,
-  amount: String(randomInt(4, 18) * 100_000_000),
-  status: "INVOICED",
-  paidDate: "",
-  paidAmount: "",
-  notes: "Đã gửi đề nghị thanh toán kèm biên bản nghiệm thu.",
-});
-
 export const buildSaasSubscriptionAutofill = (
   startDate: string,
   options?: {
@@ -146,11 +102,4 @@ export const buildSaasSubscriptionAutofill = (
   status: "ACTIVE",
   renewedAt: "",
   notes: "Gói thuê bao năm thanh toán theo quý.",
-});
-
-export const buildSaasCostsAutofill = (): SaasCostsFormValues => ({
-  infrastructure: String(randomInt(18, 35) * 10_000_000),
-  support: String(randomInt(12, 22) * 10_000_000),
-  rnd: String(randomInt(35, 65) * 10_000_000),
-  other: String(randomInt(2, 6) * 10_000_000),
 });

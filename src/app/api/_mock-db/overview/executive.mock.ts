@@ -70,13 +70,6 @@ export const EXECUTIVE_EXTRA_MOCK = {
     { key: "other", label: "Khác", valueBillion: 1.101, percent: 11 },
   ],
   business: { customers: 210, customerRevenueBillion: 12.68, saasCustomers: 368 },
-  receivables: {
-    dataStatus: "none",
-    collectedBillion: null,
-    upcomingBillion: null,
-    overdueBillion: null,
-    totalContractBillion: null,
-  },
   accounting: {
     bctc: {
       dataStatus: "none",
@@ -90,12 +83,6 @@ export const EXECUTIVE_EXTRA_MOCK = {
       equityBillion: null,
       equityGrowthPercent: null,
       currentRatio: null,
-    },
-    plannedExpenses: {
-      dataStatus: "none",
-      totalBillion: null,
-      approvedPercent: null,
-      items: [],
     },
     funds: {
       dataStatus: "none",

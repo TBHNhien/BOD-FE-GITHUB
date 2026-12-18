@@ -505,7 +505,7 @@
         "receivedAmount": "Received (excl. VAT)"
       },
       "legacyNotice": "This phase still carries old finance figures (they may include VAT). The Received field is left empty; enter the net-of-VAT amount to move it to the new model. The old figures stay in history.",
-      "datesHint": "Start and end dates are for reference only. The acceptance / receipt date is when the whole received amount is booked and decides the revenue month; leave it empty and the amount counts only in the current total."
+      "datesHint": "The acceptance / receipt date is when the whole received amount is booked and decides the revenue month; leave it empty and the amount counts only in the current total."
     },
     "phaseStatus": {
       "PLANNED": "Planned (legacy)",
@@ -616,16 +616,13 @@
     },
     "sections": {
       "generalTitle": "General Information",
-      "generalDescription": "Identity, industry domain and delivery status.",
       "profileTitle": "Project Profile",
-      "profileDescription": "Technology, objective – use case and man-month resources.",
       "groupTech": "Technology",
       "groupGoal": "Objective & Use Case",
       "groupPeople": "Resources",
       "financeTitle": "Project Finance",
       "financeDescription": "Revenue, cost, delivery timeline and profit (P&L).",
       "planTitle": "Schedule And Settings",
-      "planDescription": "Start, planned end and acceptance dates.",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
     "staffing": {
@@ -733,7 +730,6 @@
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
       "usagePlaceholder": "Which problem does the system solve for users, and how well?",
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
-      "codeOptional": "Up to 100 characters. Letter case is kept as typed.",
       "codeLocked": "The code cannot be changed after the project is created.",
       "noManager": "Unassigned",
       "salesPlaceholder": "Select sales",
@@ -1836,8 +1832,6 @@
         "CompanyExpense": "Company expenses",
         "CompanyExpenseCategory": "Expense categories",
         "MonthlyMetric": "Monthly figures",
-        "PlannedExpense": "Planned expenses",
-        "PaymentMilestone": "Payment milestones",
         "SaasSubscription": "MebiOS subscriptions",
         "OrgUnit": "Org chart",
         "Role": "Permissions",
@@ -3385,8 +3379,6 @@
     "tabs": {
       "finance": "Finance",
       "accounting": "Accounting",
-      "plannedExpenses": "Planned expenses",
-      "paymentMilestones": "Collections",
       "hr": "HR",
       "saas": "MebiOS"
     },
@@ -3452,93 +3444,6 @@
       },
       "imbalanceWarning": "Total assets ({assets}) differ by {diff} from Liabilities + Equity ({rhs}). You can still save, but please review."
     },
-    "plannedExpenses": {
-      "cardTitle": "Planned Expenses",
-      "scopeMonth": "In {month}/{year}",
-      "scopeAll": "All",
-      "allStatuses": "All statuses",
-      "status": {
-        "PENDING": "Pending",
-        "APPROVED": "Approved",
-        "REJECTED": "Rejected"
-      },
-      "fields": {
-        "title": "Expense title",
-        "category": "Category",
-        "dueDate": "Due date",
-        "amount": "Amount",
-        "approvalStatus": "Status",
-        "notes": "Notes"
-      },
-      "placeholders": {
-        "title": "e.g. December payroll & bonus",
-        "notes": "Additional notes..."
-      },
-      "actions": {
-        "approve": "Approve",
-        "reject": "Reject",
-        "saveRow": "Save row"
-      },
-      "kpi": {
-        "total": "Total planned",
-        "approved": "Approved",
-        "pending": "Pending",
-        "count": "Items"
-      },
-      "confirmApproveTitle": "Approve planned expense “{title}”?",
-      "confirmApproveDescription": "This planned expense of {amount} will be marked as Approved.",
-      "confirmRejectTitle": "Reject planned expense “{title}”?",
-      "confirmRejectDescription": "This planned expense will be marked as Rejected.",
-      "deleteTitle": "Delete planned expense “{title}”?",
-      "deleteDescription": "This item will be permanently removed from the list.",
-      "createdSuccess": "Planned expense added.",
-      "updatedSuccess": "Planned expense updated.",
-      "deletedSuccess": "Planned expense deleted.",
-      "approvedSuccess": "Planned expense approved.",
-      "rejectedSuccess": "Planned expense rejected.",
-      "emptyTitle": "No Planned Expenses",
-      "emptyDescription": "Add upcoming expenses to track cash outflow planning."
-    },
-    "paymentMilestones": {
-      "cardTitle": "Contract Payment Milestones",
-      "scopeMonth": "Due in {month}/{year}",
-      "scopeAll": "All",
-      "allStatuses": "All statuses",
-      "status": {
-        "PLANNED": "Planned",
-        "INVOICED": "Invoiced",
-        "PAID": "Paid"
-      },
-      "overdueBadge": "Overdue",
-      "fields": {
-        "project": "Project",
-        "title": "Milestone title",
-        "dueDate": "Due date",
-        "amount": "Scheduled amount",
-        "status": "Status",
-        "paidDate": "Paid date",
-        "paidAmount": "Paid amount",
-        "notes": "Notes"
-      },
-      "placeholders": {
-        "project": "Select or type project name...",
-        "title": "e.g. Phase 2 — UAT sign-off",
-        "notes": "Payment terms, invoice number..."
-      },
-      "kpi": {
-        "collected": "Collected",
-        "upcoming90d": "Upcoming (≤ 90 days)",
-        "overdue": "Overdue",
-        "totalPlanned": "Total scheduled"
-      },
-      "deleteTitle": "Delete milestone “{title}”?",
-      "deleteDescription": "This milestone will be removed from the collection schedule.",
-      "createdSuccess": "Payment milestone added.",
-      "updatedSuccess": "Payment milestone updated.",
-      "deletedSuccess": "Payment milestone deleted.",
-      "emptyTitle": "No Payment Milestones",
-      "emptyDescription": "Track contract billing milestones to compute receivables and cashflow."
-    },
     "hr": {
       "flowCard": "Headcount & Movement This Month",
       "tenureCard": "Tenure (Month End)",
@@ -3576,8 +3481,7 @@
     },
     "saas": {
       "subscriptionsCard": "MebiOS Subscriptions",
-      "costsCard": "Monthly Product Operating Costs",
-      "costsSavedSuccess": "Saved MebiOS product costs for {month}.",
+      "saveRow": "Save row",
       "allStatuses": "All statuses",
       "tiers": {
         "STARTER": "Starter",
@@ -3602,11 +3506,7 @@
         "endDate": "End date",
         "status": "Status",
         "renewedAt": "Renewed date",
-        "notes": "Notes",
-        "infrastructure": "Infrastructure & Cloud",
-        "support": "Customer support",
-        "rnd": "R&D",
-        "other": "Other costs"
+        "notes": "Notes"
       },
       "placeholders": {
         "product": "Select a product...",
@@ -3627,8 +3527,7 @@
         "activeMrr": "Active MRR",
         "activeArr": "Annualized ARR (×12)",
         "activeCount": "Active subscriptions",
-        "canceledCount": "Canceled",
-        "totalMonthlyCost": "Total monthly cost"
+        "canceledCount": "Canceled"
       },
       "deleteTitle": "Delete subscription “{customer}”?",
       "deleteDescription": "This subscription will be permanently removed.",

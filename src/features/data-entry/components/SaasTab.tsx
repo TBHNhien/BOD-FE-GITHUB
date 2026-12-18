@@ -11,7 +11,6 @@ import {
   PenLine,
   Plus,
   Repeat,
-  ServerCog,
   X,
   XCircle,
   Zap,
@@ -35,7 +34,6 @@ import {
   DataListView,
   DataPagination,
   DatePickerField,
-  ErrorState,
   FilterSelect,
   InputField,
   KpiTile,
@@ -52,66 +50,43 @@ import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import {
-  SaasCostsSkeleton,
   SaasFinanceSectionSkeleton,
   SaasSubscriptionListSkeleton,
 } from "./skeletons/DataEntrySkeleton";
 import { SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
+import { dataEntryQueries, refreshSaasSubscriptions } from "../queries/data-entry.queries";
 import {
-  dataEntryQueries,
-  refreshSaasCostsMonth,
-  refreshSaasSubscriptions,
-} from "../queries/data-entry.queries";
-import {
-  EMPTY_SAAS_COSTS_FORM,
   SAAS_CATEGORY_NONE,
   SAAS_PARTNER_NONE,
   SAAS_PRODUCT_NONE,
-  saasCostsFormSchema,
   saasSubscriptionRowSchema,
-  toSaasCostsFormValues,
-  toSaasCostsUpsertPayload,
   toSaasSubscriptionFormValues,
   toSaasSubscriptionPayload,
-  type SaasCostsFormValues,
   type SaasSubscriptionFormValues,
 } from "../schemas/data-entry.schema";
 import {
   createSaasSubscription,
   deleteSaasSubscription,
-  saveSaasCostsMonth,
   updateSaasSubscription,
 } from "../services/data-entry.service";
 import type {
-  ActiveTabController,
   SaasPlanTier,
   SaasSubscriptionRecord,
   SaasSubscriptionStatus,
 } from "../types/data-entry.type";
-import {
-  buildSaasCostsAutofill,
-  buildSaasSubscriptionAutofill,
-} from "../utils/data-entry.autofill";
-import {
-  canonicalToNullableNumber,
-  formatShortMonthLabel,
-  nullableNumberToCanonical,
-  shiftYearMonth,
-  sumNullable,
-  toPeriodStart,
-} from "../utils/data-entry.utils";
-import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
-import { applyPreviousMonthValues } from "./copy-previous-month";
-import { DataEntryNumericField } from "./DataEntryNumericField";
+import { buildSaasSubscriptionAutofill } from "../utils/data-entry.autofill";
+import { toPeriodStart } from "../utils/data-entry.utils";
 import { SaasFinanceSection } from "./SaasFinanceSection";
 import { useFastEntryForm } from "./use-fast-entry-form";
 
 interface SaasTabProps {
+  /** Tháng đang chọn: làm ngày bắt đầu mặc định của thuê bao mới. */
   month: string;
   canCreate: boolean;
   canUpdate: boolean;
   canDelete: boolean;
-  onRegisterController: (controller: ActiveTabController | null) => void;
+  /** Báo cho màn cha khi đang sửa / thêm dở một dòng thuê bao, để chặn mất dữ liệu khi đổi tab hoặc tháng. */
+  onDirtyChange: (dirty: boolean) => void;
 }
 
 const subscriptionListParsers = {
@@ -120,7 +95,6 @@ const subscriptionListParsers = {
   subPageSize: parseAsNumberLiteral(DATA_PAGE_SIZE_OPTIONS).withDefault(DATA_PAGE_SIZE_OPTIONS[0]),
 };
 
-const SAAS_COST_KEYS = ["infrastructure", "support", "rnd", "other"] as const;
 const CREATE_CUSTOMER_VALUE = "__create_customer__";
 const CREATE_CATEGORY_VALUE = "__create_category__";
 
@@ -537,7 +511,7 @@ const SubscriptionRowEditor = ({
               loading={isPending}
               leftIcon={<Check className="size-3.5" />}
             >
-              {isEdit ? tCommon("save") : t("plannedExpenses.actions.saveRow")}
+              {isEdit ? tCommon("save") : t("saas.saveRow")}
             </AppButton>
           </div>
         </form>
@@ -586,15 +560,13 @@ export const SaasTab = ({
   canCreate,
   canUpdate,
   canDelete,
-  onRegisterController,
+  onDirtyChange,
 }: SaasTabProps) => {
   const t = useTranslations("dataEntry");
-  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
-  const canWrite = canCreate || canUpdate;
   const [subscriptionList, setSubscriptionList] = useQueryStates(subscriptionListParsers, {
     history: "replace",
     clearOnDefault: true,
@@ -657,7 +629,6 @@ export const SaasTab = ({
       pageSize: subPageSize,
     }),
   );
-  const costsQuery = useQuery(dataEntryQueries.saasCosts(month));
 
   const subs = useMemo(() => subsQuery.data?.items ?? [], [subsQuery.data]);
   const totalSubscriptions = subscriptionPage.data?.total ?? 0;
@@ -670,47 +641,6 @@ export const SaasTab = ({
       void setSubscriptionList({ subPage: page });
     }
   }, [page, setSubscriptionList, subPage, subscriptionPage.data]);
-  const costRecord = costsQuery.data;
-  const prevCost = costRecord?.previousMonth ?? null;
-  const prevMonthLabel = formatShortMonthLabel(shiftYearMonth(month, -1));
-
-  const costForm = useForm<SaasCostsFormValues>({
-    resolver: zodResolver(saasCostsFormSchema),
-    defaultValues: EMPTY_SAAS_COSTS_FORM,
-    disabled: !canWrite,
-  });
-
-  useEffect(() => {
-    if (!costRecord) return;
-    costForm.reset(toSaasCostsFormValues(costRecord));
-  }, [costForm, costRecord]);
-
-  const { submitForm: submitCosts, isPending: isSavingCosts } = useFormAction({
-    form: costForm,
-    action: (values) => saveSaasCostsMonth(month, toSaasCostsUpsertPayload(month, values)),
-    successMessage: t("saas.costsSavedSuccess", { month: formatShortMonthLabel(month) }),
-    onSuccess: (saved) => {
-      costForm.reset(toSaasCostsFormValues(saved));
-      void refreshSaasCostsMonth(queryClient, month);
-    },
-  });
-
-  const { formRef: costFormRef, handleKeyDown: handleCostKeyDown } = useFastEntryForm({
-    focusKey: `saas-costs-${month}`,
-    ready: Boolean(costRecord),
-    disabled: !canWrite,
-    onSubmit: submitCosts,
-  });
-
-  const watchedCosts = useWatch({ control: costForm.control });
-  const liveCost = useMemo(() => {
-    const infrastructure = canonicalToNullableNumber(watchedCosts.infrastructure ?? "");
-    const support = canonicalToNullableNumber(watchedCosts.support ?? "");
-    const rnd = canonicalToNullableNumber(watchedCosts.rnd ?? "");
-    const other = canonicalToNullableNumber(watchedCosts.other ?? "");
-    return { total: sumNullable([infrastructure, support, rnd, other]) };
-  }, [watchedCosts]);
-
   const subKpis = useMemo(() => {
     const activeSubs = subs.filter((s) => s.status === "ACTIVE");
     const canceledSubs = subs.filter((s) => s.status === "CANCELED");
@@ -723,69 +653,11 @@ export const SaasTab = ({
     };
   }, [subs]);
 
-  const hasPreviousMonthData = useMemo(() => {
-    if (!prevCost) return false;
-    return [prevCost.infrastructure, prevCost.support, prevCost.rnd, prevCost.other].some(
-      (v) => v !== null,
-    );
-  }, [prevCost]);
-
-  const handleCopyPrevious = useCallback(() => {
-    const prevValues = prevCost
-      ? {
-          infrastructure: nullableNumberToCanonical(prevCost.infrastructure),
-          support: nullableNumberToCanonical(prevCost.support),
-          rnd: nullableNumberToCanonical(prevCost.rnd),
-          other: nullableNumberToCanonical(prevCost.other),
-        }
-      : null;
-
-    applyPreviousMonthValues({
-      form: costForm,
-      prevValues,
-      prevMonthLabel,
-      confirmDestructive,
-      messages: {
-        empty: t("copyPrevEmpty", { month: prevMonthLabel }),
-        confirmTitle: t("copyPrevConfirmTitle"),
-        confirmDescription: t("copyPrevConfirmDescription"),
-        confirmOverwrite: t("copyPrevOverwrite"),
-        cancel: tCommon("cancel"),
-        filledEmptyOnly: (count) => t("copyPrevFilledEmptyOnly", { count, month: prevMonthLabel }),
-        copiedAll: t("copyPrevCopied", { month: prevMonthLabel }),
-      },
-    });
-  }, [confirmDestructive, costForm, prevCost, prevMonthLabel, t, tCommon]);
-
-  const isCostDirty = costForm.formState.isDirty;
   const isRowDirty = editingId !== null || draftKey !== null;
-  const isDirty = isCostDirty || isRowDirty;
-  const lastSavedAt = costRecord?.updatedAt ?? null;
-  const updatedBy = costRecord?.updatedBy ?? null;
 
   useEffect(() => {
-    onRegisterController({
-      isDirty,
-      isSaving: isSavingCosts,
-      canSave: canWrite && isCostDirty && !isSavingCosts,
-      hasPreviousMonthData,
-      lastSavedAt,
-      updatedBy,
-      save: submitCosts,
-      copyFromPrevious: handleCopyPrevious,
-    });
-  }, [
-    canWrite,
-    handleCopyPrevious,
-    hasPreviousMonthData,
-    isCostDirty,
-    isDirty,
-    isSavingCosts,
-    lastSavedAt,
-    onRegisterController,
-    submitCosts,
-    updatedBy,
-  ]);
+    onDirtyChange(isRowDirty);
+  }, [isRowDirty, onDirtyChange]);
 
   const openNewDraft = useCallback(() => {
     setEditingId(null);
@@ -1036,68 +908,6 @@ export const SaasTab = ({
         </DataListView>
       </SectionCard>
 
-      {/* Phần (b): Form chi phí sản phẩm theo tháng */}
-      {costsQuery.isLoading ? (
-        <SaasCostsSkeleton />
-      ) : costsQuery.error || !costRecord ? (
-        <ErrorState error={costsQuery.error} onRetry={() => void costsQuery.refetch()} />
-      ) : (
-        <FormProvider {...costForm}>
-          <form
-            ref={costFormRef}
-            onKeyDown={handleCostKeyDown}
-            onSubmit={(event) => {
-              event.preventDefault();
-              submitCosts();
-            }}
-            className="space-y-4"
-          >
-            <SectionCard
-              titleIcon={ServerCog}
-              title={t("saas.costsCard")}
-              headerRight={
-                <div className="flex items-center gap-3">
-                  <span className="text-muted-foreground text-xs tabular-nums">
-                    {t("saas.kpi.totalMonthlyCost")}:{" "}
-                    <strong className="text-foreground font-bold">
-                      {liveCost.total === null ? "—" : formatVndCurrency(liveCost.total)}
-                    </strong>
-                  </span>
-                  {canWrite && (
-                    <ClearCardButton
-                      title={t("saas.costsCard")}
-                      onClear={() => {
-                        for (const key of SAAS_COST_KEYS) {
-                          costForm.setValue(key, "", { shouldDirty: true });
-                        }
-                      }}
-                    />
-                  )}
-                </div>
-              }
-            >
-              <div className="@container">
-                <div className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2 @min-[62rem]:grid-cols-4">
-                  {SAAS_COST_KEYS.map((key) => (
-                    <DataEntryNumericField<SaasCostsFormValues>
-                      key={key}
-                      name={key}
-                      label={t(`saas.fields.${key}`)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </SectionCard>
-
-            <AuditStampBar
-              canWrite={canWrite}
-              onAutofill={() => {
-                costForm.reset(buildSaasCostsAutofill(), { keepDefaultValues: true });
-              }}
-            />
-          </form>
-        </FormProvider>
-      )}
       {subsQuery.isLoading ? (
         <SaasFinanceSectionSkeleton />
       ) : (

@@ -17,9 +17,7 @@ import {
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
-  PHASE_PAYMENT_STATUS_NONE,
   PHASE_PAYMENT_STATUS_TONE,
-  PROJECT_PHASE_PAYMENT_STATUS_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_WRITE_STATUS_LIST,
   type ProjectPhaseStatus,
@@ -228,10 +226,6 @@ export const ProjectPhaseInlineCard = ({
     value: code,
     label: tStatus(code),
   }));
-  const paymentStatusOptions = [
-    PHASE_PAYMENT_STATUS_NONE,
-    ...PROJECT_PHASE_PAYMENT_STATUS_LIST,
-  ].map((code) => ({ value: code, label: tPayment(code) }));
   const savedPaymentStatus = phase?.paymentStatus ?? null;
 
   const copyFromContract = () => {
@@ -318,24 +312,16 @@ export const ProjectPhaseInlineCard = ({
 
           {/* 1. Cơ bản */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-            <div className="md:col-span-12 xl:col-span-4">
+            <div className="md:col-span-6">
               <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
             </div>
-            <div className="md:col-span-6 xl:col-span-4">
+            <div className="md:col-span-6">
               <SelectField<PhaseFormValues>
                 name="status"
                 label={t("fields.acceptanceStatus")}
                 options={statusOptions}
                 disabled={!canUpdate}
                 required
-              />
-            </div>
-            <div className="md:col-span-6 xl:col-span-4">
-              <SelectField<PhaseFormValues>
-                name="paymentStatus"
-                label={t("fields.paymentStatus")}
-                options={paymentStatusOptions}
-                disabled={!canUpdate}
               />
             </div>
           </div>
@@ -412,14 +398,6 @@ export const ProjectPhaseInlineCard = ({
           {/* 3. Ngày thực tế & Ghi chú */}
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <DatePickerField<PhaseFormValues>
-                name="actualStartDate"
-                label={t("fields.actualStartDate")}
-              />
-              <DatePickerField<PhaseFormValues>
-                name="actualEndDate"
-                label={t("fields.actualEndDate")}
-              />
               <DatePickerField<PhaseFormValues>
                 name="acceptedDate"
                 label={t("fields.acceptedDate")}

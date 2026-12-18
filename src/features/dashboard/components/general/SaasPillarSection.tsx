@@ -237,7 +237,7 @@ interface SaasPnlPricingCardProps {
 }
 
 /**
- * P&L sản phẩm SaaS (doanh thu = Σ MRR các tháng kỳ, chi phí từ `saas-costs`) & phân bổ gói bảng giá.
+ * P&L sản phẩm SaaS (doanh thu = Σ MRR các tháng kỳ) & phân bổ gói bảng giá.
  * Khi chưa có dữ liệu nhập ⇒ hiện "—" (không dùng số mẫu mâu thuẫn).
  */
 export const SaasPnlPricingCard = ({ pillar, className }: SaasPnlPricingCardProps) => {

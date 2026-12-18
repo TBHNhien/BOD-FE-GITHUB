@@ -1,9 +1,7 @@
 import type {
   AccountingBctcSnapshot,
   AccountingFundsSnapshot,
-  AccountingPlannedExpenseSnapshot,
   BlockDataStatus,
-  EnteredCashflowSummary,
   EnteredFinanceRollup,
   EnteredSaasSummary,
   ExecutiveExtraData,
@@ -11,9 +9,7 @@ import type {
   HrDashboardData,
   HrPersonnelCostBreakdownItem,
   HrPersonnelCostSummary,
-  PlannedExpenseItem,
   ProfitabilitySnapshot,
-  ReceivablesSnapshot,
   RevenueStructureItem,
   SaasPillarMock,
   SaasPricingTierSummary,
@@ -30,7 +26,7 @@ export interface RollupPeriodParams {
   year: number;
   quarter?: number;
   month?: number;
-  /** Ngày tham chiếu `YYYY-MM-DD` cho tính quá hạn / sắp thu (mặc định ngày hiện tại giờ VN). */
+  /** Ngày tham chiếu `YYYY-MM-DD` cho tính dự chi sắp tới (mặc định ngày hiện tại giờ VN). */
   todayIso?: string;
 }
 
@@ -82,26 +78,10 @@ export const monthEndDateIso = (monthKey: string): string => {
   return `${monthKey}-${String(lastDay).padStart(2, "0")}`;
 };
 
-export const addDaysIso = (isoDate: string, days: number): string => {
-  const [yStr, mStr, dStr] = isoDate.split("-");
-  const date = new Date(Date.UTC(Number(yStr), Number(mStr) - 1, Number(dStr)));
-  date.setUTCDate(date.getUTCDate() + days);
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(date.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-};
-
 const formatDateDdMmYyyy = (isoDate: string): string => {
   const [y, m, d] = isoDate.split("-");
   if (!y || !m || !d) return isoDate;
   return `${d}/${m}/${y}`;
-};
-
-const formatDateDdMm = (isoDate: string): string => {
-  const [, m, d] = isoDate.split("-");
-  if (!m || !d) return isoDate;
-  return `${d}/${m}`;
 };
 
 const clampQuarter = (quarter: number): number => Math.min(4, Math.max(1, Math.trunc(quarter)));
@@ -660,130 +640,6 @@ export const rollupAccounting = (
   return { bctc, funds };
 };
 
-/* ── 3. Planned Expenses rollup ── */
-
-export const rollupPlannedExpenses = (
-  state: DataEntryState,
-  resolved: ResolvedPeriod,
-): AccountingPlannedExpenseSnapshot => {
-  const inPeriod = state.plannedExpenses.filter(
-    (item) =>
-      item.approvalStatus !== "REJECTED" &&
-      item.amount !== null &&
-      item.dueDate >= resolved.fromDate &&
-      item.dueDate <= resolved.toDate,
-  );
-
-  if (inPeriod.length === 0) {
-    return {
-      dataStatus: "none",
-      totalBillion: null,
-      approvedPercent: null,
-      items: [],
-    };
-  }
-
-  const totalVnd = inPeriod.reduce((sum, item) => sum + (item.amount ?? 0), 0);
-  const approvedVnd = inPeriod
-    .filter((item) => item.approvalStatus === "APPROVED")
-    .reduce((sum, item) => sum + (item.amount ?? 0), 0);
-  const approvedPercent = totalVnd > 0 ? Math.round((approvedVnd / totalVnd) * 100) : 0;
-
-  const refDate =
-    resolved.todayIso >= resolved.fromDate && resolved.todayIso <= resolved.toDate
-      ? resolved.todayIso
-      : resolved.fromDate;
-
-  const upcoming = inPeriod
-    .filter((item) => item.dueDate >= refDate)
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  const earlier = inPeriod
-    .filter((item) => item.dueDate < refDate)
-    .sort((a, b) => b.dueDate.localeCompare(a.dueDate));
-
-  const topItems: PlannedExpenseItem[] = [...upcoming, ...earlier].slice(0, 3).map((item) => ({
-    id: `pe-${item.id}`,
-    title: item.title,
-    amountBillion: (item.amount ?? 0) / BILLION,
-    dueDate: formatDateDdMm(item.dueDate),
-    status: item.approvalStatus === "APPROVED" ? "approved" : "pending",
-  }));
-
-  return {
-    dataStatus: "actual",
-    totalBillion: totalVnd / BILLION,
-    approvedPercent,
-    items: topItems,
-  };
-};
-
-/* ── 4. Payment Milestones / Receivables rollup ── */
-
-export const rollupReceivables = (
-  state: DataEntryState,
-  resolved: ResolvedPeriod,
-): { receivables: ReceivablesSnapshot; cashflowEntry: EnteredCashflowSummary } => {
-  const refDate =
-    resolved.todayIso >= resolved.fromDate && resolved.todayIso <= resolved.toDate
-      ? resolved.todayIso
-      : resolved.toDate;
-  const horizon90 = addDaysIso(refDate, 90);
-
-  const paidInPeriod = state.paymentMilestones.filter((m) => {
-    if (m.status !== "PAID") return false;
-    const effectiveDate = m.paidDate ?? m.dueDate;
-    return effectiveDate >= resolved.fromDate && effectiveDate <= resolved.toDate;
-  });
-
-  const upcomingItems = state.paymentMilestones.filter(
-    (m) => m.status !== "PAID" && m.dueDate >= refDate && m.dueDate <= horizon90,
-  );
-
-  const overdueItems = state.paymentMilestones.filter((m) => {
-    if (m.status === "PAID") return false;
-    if (m.dueDate < refDate) return true;
-    const createdDate = m.createdAt ? m.createdAt.slice(0, 10) : "";
-    return m.dueDate > horizon90 && createdDate !== "" && createdDate <= resolved.toDate;
-  });
-
-  const paidAmountVnd = paidInPeriod.reduce((sum, m) => sum + (m.paidAmount ?? m.amount ?? 0), 0);
-  const cashflowEntry: EnteredCashflowSummary = {
-    dataStatus: paidInPeriod.length > 0 ? "actual" : "none",
-    collectedInPeriodVnd: paidInPeriod.length > 0 ? paidAmountVnd : null,
-  };
-
-  const hasAnyMilestone =
-    paidInPeriod.length > 0 || upcomingItems.length > 0 || overdueItems.length > 0;
-
-  if (!hasAnyMilestone) {
-    return {
-      cashflowEntry,
-      receivables: {
-        dataStatus: "none",
-        collectedBillion: null,
-        upcomingBillion: null,
-        overdueBillion: null,
-        totalContractBillion: null,
-      },
-    };
-  }
-
-  const upcomingVnd = upcomingItems.reduce((sum, m) => sum + (m.amount ?? 0), 0);
-  const overdueVnd = overdueItems.reduce((sum, m) => sum + (m.amount ?? 0), 0);
-  const totalContractVnd = paidAmountVnd + upcomingVnd + overdueVnd;
-
-  return {
-    cashflowEntry,
-    receivables: {
-      dataStatus: "actual",
-      collectedBillion: paidAmountVnd / BILLION,
-      upcomingBillion: upcomingVnd / BILLION,
-      overdueBillion: overdueVnd / BILLION,
-      totalContractBillion: totalContractVnd / BILLION,
-    },
-  };
-};
-
 /* ── 5. HR rollup ── */
 
 export const rollupHr = (
@@ -1113,8 +969,6 @@ export const buildExecutiveFromEntry = (
   const resolved = resolvePeriod(params);
   const { enteredFinance, profitability } = rollupFinance(state, resolved);
   const { bctc, funds } = rollupAccounting(state, resolved);
-  const plannedExpenses = rollupPlannedExpenses(state, resolved);
-  const { receivables, cashflowEntry } = rollupReceivables(state, resolved);
 
   // Build SaaS summary (reuse same subscription rollup with minimal seed placeholder)
   const dummySaasSeed: SaasPillarMock = {
@@ -1189,16 +1043,13 @@ export const buildExecutiveFromEntry = (
     ...seed,
     netCashflowBillion: null,
     netCashflowStatus: "none",
-    cashflowEntry,
     enteredFinance,
     saasSummary: saasRollup.summary,
     profitability,
     revenueStructure,
     revenueStructureStatus: enteredFinance.revenueStatus,
-    receivables,
     accounting: {
       bctc,
-      plannedExpenses,
       funds,
     },
   };

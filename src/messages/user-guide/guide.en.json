@@ -457,16 +457,6 @@
           "A Funds card exists but is not placed on any screen."
         ],
         [
-          "The whole Planned expenses tab (Title, Group, Due date, Amount, Notes)",
-          "Data Entry → Planned expenses tab",
-          "The Cash flow section on Executive is switched off."
-        ],
-        [
-          "The whole Collections tab (Project, Milestone, Due date, Expected amount, Status, Collected date, Collected amount)",
-          "Data Entry → Collections tab",
-          "The Cash flow section on Executive is switched off."
-        ],
-        [
           "Level fields (Executives, Managers, Staff…)",
           "Data Entry → HR tab",
           "The HR screen draws no level chart."
@@ -864,12 +854,7 @@
       ],
       "unused": [
         [
-          "Technology, Business value, Expected acceptance date",
-          "Project Management → General info & Finance",
-          "Not shown on the 360 detail page."
-        ],
-        [
-          "Contract: Description, Notes, Payment terms, Signatories, Signed / effective / expiry dates",
+          "Contract: Signatories, Signed / effective dates",
           "Project Management → Contract & Phases tab",
           "Only Value before tax is used in calculations."
         ],
@@ -888,11 +873,6 @@
           "“Reason” fields (status adjustment, reopen, correction)",
           "Project Management",
           "Kept for history lookup only."
-        ],
-        [
-          "PM, architecture type, project MebiOS subscriptions, phase payment status",
-          "Project Management → General & Finance, Contract & Phases tab",
-          "Not shown on the Project Detail page (BOD minutes 16/12)."
         ]
       ]
     },
@@ -1169,11 +1149,6 @@
           "Product: Description",
           "Project Management → MebiOS → Create / edit product",
           "Product Information in MebiOS Detail displays the name, status, group, pricing model, MRR and ARR."
-        ],
-        [
-          "Product Operating Costs: Infrastructure & Cloud, Customer support, R&D, Other",
-          "Data Entry → MebiOS",
-          "These amounts are not included in MebiOS financial metrics."
         ],
         [
           "Renewal date of a subscription",
@@ -1601,12 +1576,7 @@
       ],
       "unused": [
         [
-          "Technology, Business value, Expected acceptance date",
-          "System Settings → Project Management → Digital Transformation → General Info & Finance",
-          "Not shown on the detail page."
-        ],
-        [
-          "Contract: Description, Notes, Payment terms, Signed / effective / expiry dates",
+          "Contract: Signed / effective dates",
           "System Settings → Project Management → Digital Transformation → Contract & Phases",
           "Only Value before tax is used in calculations."
         ],
@@ -1619,11 +1589,6 @@
           "Progress: Planned %, Summary, Blockers",
           "System Settings → Project Management → Digital Transformation → Update progress",
           "Board screens show the actual % and schedule status only."
-        ],
-        [
-          "Project manager, Phase payment status",
-          "System Settings → Project Management → Digital Transformation → General Info & Finance, Contract & Phases",
-          "Not shown on the detail page."
         ]
       ]
     },

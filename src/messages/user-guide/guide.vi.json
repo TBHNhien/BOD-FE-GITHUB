@@ -457,16 +457,6 @@
           "Thẻ Quỹ tiền đã có sẵn nhưng chưa đặt lên màn nào."
         ],
         [
-          "Toàn bộ tab Dự chi (Nội dung, Nhóm chi, Hạn chi, Số tiền, Ghi chú)",
-          "Nhập Số Liệu → tab Dự chi",
-          "Phần Dòng tiền ở Quản Trị đang tắt."
-        ],
-        [
-          "Toàn bộ tab Thu tiền (Dự án, Tên đợt thu, Hạn thu, Số tiền dự thu, Trạng thái, Ngày thu, Số đã thu)",
-          "Nhập Số Liệu → tab Thu tiền",
-          "Phần Dòng tiền ở Quản Trị đang tắt."
-        ],
-        [
           "Các ô cấp bậc (Ban điều hành, Quản lý, Nhân viên…)",
           "Nhập Số Liệu → tab Nhân sự",
           "Màn Nhân Sự không vẽ biểu đồ cấp bậc."
@@ -868,12 +858,7 @@
       ],
       "unused": [
         [
-          "Công nghệ, Giá trị mang lại, Ngày nghiệm thu dự kiến",
-          "Quản Lý Dự Án → Thông tin chung & Tài chính",
-          "Trang Chi Tiết không hiện."
-        ],
-        [
-          "Hợp đồng: Mô tả, Ghi chú, Điều khoản thanh toán, Người ký hai bên, Ngày ký / hiệu lực / hết hạn",
+          "Hợp đồng: Người ký hai bên, Ngày ký / hiệu lực",
           "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn",
           "Chỉ Giá trị chưa thuế được dùng để tính."
         ],
@@ -896,11 +881,6 @@
           "Các ô “Lý do” (điều chỉnh trạng thái, mở lại, sửa sai)",
           "Quản Lý Dự Án",
           "Chỉ lưu để tra cứu lịch sử."
-        ],
-        [
-          "PM phụ trách, Hình thức, Thuê bao MebiOS của dự án, Trạng thái thanh toán giai đoạn",
-          "Quản Lý Dự Án → Thông tin chung & Tài chính, tab Hợp đồng & Giai đoạn",
-          "Trang Chi Tiết Dự Án không hiện (biên bản BOD 16/12)."
         ]
       ]
     },
@@ -1177,11 +1157,6 @@
           "Sản phẩm: Mô tả",
           "Quản Lý Dự Án → MebiOS → Tạo / sửa sản phẩm",
           "Thông Tin Sản Phẩm trong Chi tiết MebiOS hiển thị tên, trạng thái, nhóm, mô hình định giá, MRR và ARR."
-        ],
-        [
-          "Chi Phí Vận Hành Sản Phẩm: Hạ tầng & Cloud, Hỗ trợ khách hàng, R&D, Chi phí khác",
-          "Nhập Số Liệu → MebiOS",
-          "Chưa dùng cho chỉ số tài chính MebiOS."
         ],
         [
           "Ngày gia hạn của thuê bao",
@@ -1607,12 +1582,7 @@
       ],
       "unused": [
         [
-          "Công nghệ, Giá trị mang lại, Ngày nghiệm thu dự kiến",
-          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Thông tin chung & Tài chính",
-          "Trang Chi Tiết không hiện."
-        ],
-        [
-          "Hợp đồng: Mô tả, Ghi chú, Điều khoản thanh toán, Ngày ký / hiệu lực / hết hạn",
+          "Hợp đồng: Ngày ký / hiệu lực",
           "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn",
           "Chỉ Giá trị chưa thuế được dùng để tính."
         ],
@@ -1625,11 +1595,6 @@
           "Tiến độ: % kế hoạch, Tóm tắt, Vướng mắc",
           "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Cập nhật tiến độ",
           "Màn BOD chỉ hiện % thực tế và trạng thái tiến độ."
-        ],
-        [
-          "Giám đốc dự án, Trạng thái thanh toán giai đoạn",
-          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Thông tin chung & Tài chính, Hợp đồng & Giai đoạn",
-          "Trang Chi Tiết không hiện."
         ]
       ]
     },

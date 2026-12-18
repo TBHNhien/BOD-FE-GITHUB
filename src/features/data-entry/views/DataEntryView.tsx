@@ -2,15 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  CalendarClock,
-  FilePenLine,
-  HandCoins,
-  Landmark,
-  Layers,
-  Scale,
-  Users,
-} from "lucide-react";
+import { FilePenLine, Landmark, Layers, Scale, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -27,8 +19,6 @@ import { AccountingTab } from "../components/AccountingTab";
 import { DataEntryHeaderActions } from "../components/DataEntryHeaderActions";
 import { FinanceTab } from "../components/FinanceTab";
 import { HrTab } from "../components/HrTab";
-import { PaymentMilestonesTab } from "../components/PaymentMilestonesTab";
-import { PlannedExpensesTab } from "../components/PlannedExpensesTab";
 import { SaasTab } from "../components/SaasTab";
 import { TabStatusDot } from "../components/TabStatusDot";
 import { YearMonthOverviewStrip } from "../components/YearMonthOverviewStrip";
@@ -62,16 +52,6 @@ const TAB_POLICIES: Record<DataEntryTabKey, TabPolicy> = {
   finance: MONTHLY_POLICY,
   accounting: MONTHLY_POLICY,
   hr: MONTHLY_POLICY,
-  "planned-expenses": {
-    create: "PlannedExpense.Create",
-    update: "PlannedExpense.Update",
-    delete: "PlannedExpense.Delete",
-  },
-  "payment-milestones": {
-    create: "PaymentMilestone.Create",
-    update: "PaymentMilestone.Update",
-    delete: "PaymentMilestone.Delete",
-  },
   saas: {
     create: "SaasSubscription.Create",
     update: "SaasSubscription.Update",
@@ -85,8 +65,8 @@ const queryParsers = {
 };
 
 /**
- * Màn Nhập số liệu (phân hệ 1) — nhập tay theo tháng cho Tài chính, Kế toán, Dự chi,
- * Thu tiền, Nhân sự và SaaS, tối ưu thao tác bàn phím và bảo vệ dữ liệu chưa lưu.
+ * Màn Nhập số liệu (phân hệ 1) — nhập tay theo tháng cho Tài chính, Kế toán,
+ * Nhân sự và SaaS, tối ưu thao tác bàn phím và bảo vệ dữ liệu chưa lưu.
  */
 export const DataEntryView = () => {
   const t = useTranslations("dataEntry");
@@ -197,10 +177,6 @@ export const DataEntryView = () => {
         return tabStatus.finance;
       case "accounting":
         return tabStatus.accounting;
-      case "planned-expenses":
-        return tabStatus.plannedExpenses;
-      case "payment-milestones":
-        return tabStatus.paymentMilestones;
       case "hr":
         return tabStatus.hr;
       case "saas":
@@ -247,22 +223,6 @@ export const DataEntryView = () => {
                 inverted={activeTab === "accounting"}
               />
             </TabsTrigger>
-            <TabsTrigger value="planned-expenses">
-              <CalendarClock aria-hidden />
-              <span>{t("tabs.plannedExpenses")}</span>
-              <TabStatusDot
-                status={statusFor("planned-expenses")}
-                inverted={activeTab === "planned-expenses"}
-              />
-            </TabsTrigger>
-            <TabsTrigger value="payment-milestones">
-              <HandCoins aria-hidden />
-              <span>{t("tabs.paymentMilestones")}</span>
-              <TabStatusDot
-                status={statusFor("payment-milestones")}
-                inverted={activeTab === "payment-milestones"}
-              />
-            </TabsTrigger>
             <TabsTrigger value="hr">
               <Users aria-hidden />
               <span>{t("tabs.hr")}</span>
@@ -295,30 +255,6 @@ export const DataEntryView = () => {
             )}
           </TabsContent>
 
-          <TabsContent value="planned-expenses">
-            {activeTab === "planned-expenses" && (
-              <PlannedExpensesTab
-                month={selectedMonth}
-                canCreate={canCreate}
-                canUpdate={canUpdate}
-                canDelete={canDelete}
-                onDirtyChange={setListTabDirty}
-              />
-            )}
-          </TabsContent>
-
-          <TabsContent value="payment-milestones">
-            {activeTab === "payment-milestones" && (
-              <PaymentMilestonesTab
-                month={selectedMonth}
-                canCreate={canCreate}
-                canUpdate={canUpdate}
-                canDelete={canDelete}
-                onDirtyChange={setListTabDirty}
-              />
-            )}
-          </TabsContent>
-
           <TabsContent value="hr">
             {activeTab === "hr" && (
               <HrTab
@@ -336,7 +272,7 @@ export const DataEntryView = () => {
                 canCreate={canCreate}
                 canUpdate={canUpdate}
                 canDelete={canDelete}
-                onRegisterController={handleRegisterController}
+                onDirtyChange={setListTabDirty}
               />
             )}
           </TabsContent>

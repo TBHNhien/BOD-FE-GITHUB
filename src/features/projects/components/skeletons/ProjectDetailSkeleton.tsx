@@ -11,10 +11,7 @@ const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
     <div className="mb-5 flex items-start gap-3">
       <Skeleton className="size-10 shrink-0 rounded-full" />
-      <div className="min-w-0 space-y-1.5">
-        <Skeleton className="h-5 w-44" />
-        <Skeleton className="h-3 w-64 max-w-full" />
-      </div>
+      <Skeleton className="mt-2.5 h-5 w-44" />
     </div>
     <div className="min-w-0 space-y-4">{children}</div>
   </div>
@@ -39,15 +36,14 @@ const ProjectFormBody = () => (
           <Skeleton className="h-8 w-32 rounded-full" />
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Fields count={2} />
+      {/* Tên · Trạng thái · Khách hàng · Đại diện KH · Sales · Lĩnh vực */}
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <Fields count={6} />
       </div>
-      <Fields count={1} tall />
+      {/* Mô tả | Mục tiêu */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Fields count={2} />
+        <Fields count={2} tall />
       </div>
-      {/* Đại diện khách hàng */}
-      <Fields count={1} />
     </FormSectionSkeleton>
 
     <FormSectionSkeleton>
@@ -61,8 +57,8 @@ const ProjectFormBody = () => (
     </FormSectionSkeleton>
 
     <FormSectionSkeleton>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Fields count={4} />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Fields count={3} />
       </div>
     </FormSectionSkeleton>
   </div>

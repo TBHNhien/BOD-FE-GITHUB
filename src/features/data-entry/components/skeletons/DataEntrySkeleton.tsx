@@ -97,14 +97,7 @@ export const SaasFinanceSectionSkeleton = () => (
   <SectionCardSkeleton headerRight>{null}</SectionCardSkeleton>
 );
 
-/** Thẻ Chi phí sản phẩm ở tab SaaS (4 ô nhập). */
-export const SaasCostsSkeleton = () => (
-  <SkeletonStatus label="Đang tải chi phí sản phẩm...">
-    <FieldCard count={4} gridClassName={FOUR_COL} />
-  </SkeletonStatus>
-);
-
-/** Danh sách dòng trong thẻ ở tab Dự chi / Thu tiền / SaaS: tên + nhãn, dòng phụ, số tiền + menu. */
+/** Danh sách dòng trong thẻ ở tab SaaS: tên + nhãn, dòng phụ, số tiền + menu. */
 export const EntryRowListSkeleton = () => (
   <SkeletonStatus
     label="Đang tải danh sách..."
@@ -167,7 +160,7 @@ export const TotalsGridSkeleton = () => (
 
 /**
  * Fallback cấp route (tab mặc định "Tài chính"): tiêu đề + cụm chọn tháng/lưu + tab nhóm Nhập số liệu
- * + tiêu đề màn + dải 12 tháng + 6 tab nhập liệu + thân tab.
+ * + tiêu đề màn + dải 12 tháng + 4 tab nhập liệu + thân tab.
  */
 export const DataEntryPageSkeleton = () => (
   <PageSkeleton actions={4}>
@@ -191,7 +184,7 @@ export const DataEntryPageSkeleton = () => (
           </div>
         </div>
 
-        <TabsSkeleton tabs={6} />
+        <TabsSkeleton tabs={4} />
         <FinanceBody />
       </div>
     </SkeletonStatus>

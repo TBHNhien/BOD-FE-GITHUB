@@ -93,22 +93,6 @@
       "period": "{period} · Updated {date}",
       "currentRatio": "Current ratio {value}x"
     },
-    "plannedExpense": {
-      "title": "Planned Disbursements",
-      "totalLabel": "Upcoming total",
-      "approvedRatio": "{value}% approved",
-      "progressAria": "Share of planned disbursements approved",
-      "empty": "No planned expenses in this period",
-      "items": {
-        "payroll": "December payroll & bonus",
-        "cloudLicense": "Cloud & software licenses",
-        "equipmentVendor": "Equipment vendor settlement"
-      },
-      "status": {
-        "approved": "Approved",
-        "pending": "Pending"
-      }
-    },
     "funds": {
       "title": "Cash & Bank Funds",
       "totalLabel": "Total fund balance",

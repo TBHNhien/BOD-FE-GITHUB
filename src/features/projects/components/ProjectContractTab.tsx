@@ -17,7 +17,6 @@ import {
   MoneyField,
   SelectField,
   Skeleton,
-  TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
@@ -37,8 +36,6 @@ import {
 import { getProjectById, upsertProjectContract } from "../services/project.service";
 import type { ProjectDetail } from "../types/project.type";
 import { buildContractAutofillValues } from "../utils/project-dossier.autofill";
-import { EM_DASH } from "../utils/project.metrics";
-import { formatProjectMoney } from "../utils/project.money";
 
 export const ProjectContractTab = ({
   project,
@@ -69,9 +66,9 @@ export const ProjectContractTab = ({
     defaultValues: CONTRACT_FORM_DEFAULTS,
   });
 
-  const [status, contractValue, taxAmount, currency] = useWatch({
+  const [status, currency] = useWatch({
     control: form.control,
-    name: ["status", "contractValue", "taxAmount", "currency"],
+    name: ["status", "currency"],
   });
 
   useEffect(() => {
@@ -124,14 +121,6 @@ export const ProjectContractTab = ({
   }));
 
   const currencyLocked = Boolean(project.latestFinance);
-  const previewTotal = (() => {
-    const value = Number(contractValue || 0);
-    const tax = taxAmount ? Number(taxAmount) : null;
-    if (!Number.isFinite(value)) return null;
-    if (tax === null || !Number.isFinite(tax)) return null;
-    return value + tax;
-  })();
-
   if (contractQuery.isPending) {
     return <Skeleton className="h-64 w-full rounded-2xl" />;
   }
@@ -189,12 +178,6 @@ export const ProjectContractTab = ({
               <InputField<ContractFormValues> name="name" label={t("fields.name")} required />
             </div>
 
-            <TextareaField<ContractFormValues>
-              name="description"
-              label={t("fields.description")}
-              rows={3}
-            />
-
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <MoneyField<ContractFormValues>
                 name="contractValue"
@@ -202,22 +185,6 @@ export const ProjectContractTab = ({
                 currency={currency || "VND"}
                 required
               />
-              <MoneyField<ContractFormValues>
-                name="taxAmount"
-                label={t("fields.taxAmount")}
-                currency={currency || "VND"}
-                helperText={t("taxHint")}
-              />
-              <div className="space-y-1.5">
-                <p className="text-foreground text-sm font-medium">{t("fields.totalValue")}</p>
-                <p className="text-foreground text-sm font-semibold tabular-nums">
-                  {formatProjectMoney(previewTotal, currency || "VND") ?? EM_DASH}
-                </p>
-                <p className="text-muted-foreground text-xs">{t("totalHint")}</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <InputField<ContractFormValues>
                 name="currency"
                 label={t("fields.currency")}
@@ -233,7 +200,7 @@ export const ProjectContractTab = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <DatePickerField<ContractFormValues>
                 name="signedDate"
                 label={t("fields.signedDate")}
@@ -244,18 +211,7 @@ export const ProjectContractTab = ({
                 label={t("fields.effectiveDate")}
                 required={status === "EFFECTIVE"}
               />
-              <DatePickerField<ContractFormValues>
-                name="expiryDate"
-                label={t("fields.expiryDate")}
-              />
             </div>
-
-            <TextareaField<ContractFormValues>
-              name="paymentTerms"
-              label={t("fields.paymentTerms")}
-              rows={2}
-            />
-            <TextareaField<ContractFormValues> name="notes" label={t("fields.notes")} rows={2} />
 
             {canEdit && (
               <div className="border-border flex flex-wrap items-center justify-end gap-2 border-t pt-4">

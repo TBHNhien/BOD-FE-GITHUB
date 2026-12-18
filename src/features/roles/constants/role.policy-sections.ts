@@ -76,8 +76,6 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
           "MonthlyMetric",
           "CompanyExpenseCategory",
           "CompanyExpense",
-          "PlannedExpense",
-          "PaymentMilestone",
           "SaasSubscription",
           "AccountingDocument",
         ],

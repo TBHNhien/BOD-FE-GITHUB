@@ -199,12 +199,7 @@ export const ApiRouters = {
     FINANCE_MONTH: (month: string) => `/api/monthly-metrics/${month}/finance`,
     ACCOUNTING_MONTH: (month: string) => `/api/monthly-metrics/${month}/accounting`,
     HR_MONTH: (month: string) => `/api/monthly-metrics/${month}/hr`,
-    SAAS_COSTS_MONTH: (month: string) => `/api/monthly-metrics/${month}/saas-costs`,
-    // Ba danh sách: path BFF = path BE 1:1.
-    PLANNED_EXPENSES: "/api/planned-expenses",
-    PLANNED_EXPENSE_DETAIL: (id: string | number) => `/api/planned-expenses/${id}`,
-    PAYMENT_MILESTONES: "/api/payment-milestones",
-    PAYMENT_MILESTONE_DETAIL: (id: string | number) => `/api/payment-milestones/${id}`,
+    // Danh sách thuê bao: path BFF = path BE 1:1.
     SUBSCRIPTIONS: "/api/saas-subscriptions",
     SAAS_CONTRACTS: "/api/saas-contracts",
     SAAS_CONTRACT_SCHEDULES: (id: string | number) => `/api/saas-contracts/${id}/payment-schedules`,
@@ -370,15 +365,11 @@ export const BackendApiPaths = {
     ROOT: "/api/company-expense-categories",
     DETAIL: (id: string | number) => `/api/company-expense-categories/${id}`,
   },
-  /** Nhập số liệu phân hệ 1: số theo tháng (một sheet / tháng / mục) và ba danh sách. */
+  /** Nhập số liệu phân hệ 1: số theo tháng (một sheet / tháng / mục) và danh sách thuê bao. */
   DATA_ENTRY: {
     MONTHLY_METRICS: "/api/monthly-metrics",
     MONTHLY_METRIC_SECTION: (periodStart: string, section: string) =>
       `/api/monthly-metrics/${periodStart}/${section}`,
-    PLANNED_EXPENSES: "/api/planned-expenses",
-    PLANNED_EXPENSE: (id: string | number) => `/api/planned-expenses/${id}`,
-    PAYMENT_MILESTONES: "/api/payment-milestones",
-    PAYMENT_MILESTONE: (id: string | number) => `/api/payment-milestones/${id}`,
     SAAS_SUBSCRIPTIONS: "/api/saas-subscriptions",
     SAAS_CONTRACTS: "/api/saas-contracts",
     SAAS_CONTRACT_SCHEDULES: (id: string | number) => `/api/saas-contracts/${id}/payment-schedules`,

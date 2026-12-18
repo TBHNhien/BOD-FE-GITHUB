@@ -15,7 +15,7 @@ interface YearMonthOverviewStripProps {
 }
 
 /**
- * Dải tổng quan tình trạng nhập: tóm tắt "Tháng MM/YYYY: X/6 mục đã nhập"
+ * Dải tổng quan tình trạng nhập: tóm tắt "Tháng MM/YYYY: X/4 mục đã nhập"
  * + dải 12 tháng của năm có chấm ✓ / ◐ / ○ bấm để nhảy nhanh giữa các tháng.
  */
 export const YearMonthOverviewStrip = ({
@@ -26,7 +26,7 @@ export const YearMonthOverviewStrip = ({
   const t = useTranslations("dataEntry");
   const { year, month } = parseYearMonth(selectedMonth);
   const completedTabs = statusData?.completedTabs ?? 0;
-  const totalTabs = statusData?.totalTabs ?? 6;
+  const totalTabs = statusData?.totalTabs ?? 4;
   const yearOverview = statusData?.yearOverview ?? [];
 
   return (

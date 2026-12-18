@@ -10,8 +10,6 @@ export default function DataEntryPage() {
     <PolicyGuard
       policies={[
         buildPolicy("MonthlyMetric", "ReadAll"),
-        buildPolicy("PlannedExpense", "ReadAll"),
-        buildPolicy("PaymentMilestone", "ReadAll"),
         buildPolicy("SaasSubscription", "ReadAll"),
         // Đường lùi khi BE chưa triển khai các quyền nhập liệu mới.
         buildPolicy("CompanyExpense", "ReadAll"),

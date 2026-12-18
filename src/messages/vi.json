@@ -505,7 +505,7 @@
         "receivedAmount": "Thực thu (chưa VAT)"
       },
       "legacyNotice": "Giai đoạn này còn số tài chính cũ (có thể gồm VAT). Ô Thực thu để trống; nhập Thực thu chưa VAT để chuyển sang mô hình mới, số cũ vẫn được giữ trong lịch sử.",
-      "datesHint": "Ngày bắt đầu và kết thúc chỉ để tham khảo. Ngày nghiệm thu / nhận tiền là mốc nhận toàn bộ Thực thu và quyết định tháng của doanh thu; để trống thì số chỉ nằm trong tổng hiện tại."
+      "datesHint": "Ngày nghiệm thu / nhận tiền là mốc nhận toàn bộ Thực thu và quyết định tháng của doanh thu; để trống thì số chỉ nằm trong tổng hiện tại."
     },
     "phaseStatus": {
       "PLANNED": "Lập kế hoạch (cũ)",
@@ -616,16 +616,13 @@
     },
     "sections": {
       "generalTitle": "Thông Tin Chung",
-      "generalDescription": "Định danh, lĩnh vực triển khai và tình trạng vận hành.",
       "profileTitle": "Thông Tin Dự Án",
-      "profileDescription": "Kỹ thuật, mục tiêu – công dụng và nguồn lực man-month.",
       "groupTech": "Kỹ Thuật",
       "groupGoal": "Mục Tiêu & Công Dụng",
       "groupPeople": "Nguồn Lực",
       "financeTitle": "Tài Chính Dự Án",
       "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (P&L).",
       "planTitle": "Lịch Trình Và Cấu Hình",
-      "planDescription": "Ngày khởi động, kết thúc và nghiệm thu.",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
     "staffing": {
@@ -733,7 +730,6 @@
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
       "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
-      "codeOptional": "Tối đa 100 ký tự. Hệ thống giữ nguyên chữ hoa và chữ thường.",
       "codeLocked": "Mã không đổi sau khi tạo.",
       "noManager": "Chưa phân công",
       "salesPlaceholder": "Chọn Sales",
@@ -1836,8 +1832,6 @@
         "CompanyExpense": "Chi phí doanh nghiệp",
         "CompanyExpenseCategory": "Nhóm chi phí",
         "MonthlyMetric": "Số liệu nhập theo tháng",
-        "PlannedExpense": "Dự chi",
-        "PaymentMilestone": "Lịch thu tiền",
         "SaasSubscription": "Thuê bao MebiOS",
         "OrgUnit": "Sơ đồ tổ chức",
         "Role": "Phân quyền",
@@ -3385,8 +3379,6 @@
     "tabs": {
       "finance": "Tài chính",
       "accounting": "Kế toán",
-      "plannedExpenses": "Dự chi",
-      "paymentMilestones": "Thu tiền",
       "hr": "Nhân sự",
       "saas": "MebiOS"
     },
@@ -3452,93 +3444,6 @@
       },
       "imbalanceWarning": "Tổng tài sản ({assets}) đang lệch {diff} so với Tổng nợ + Vốn chủ ({rhs}). Vẫn có thể lưu nhưng nên rà soát lại."
     },
-    "plannedExpenses": {
-      "cardTitle": "Danh Sách Khoản Dự Chi",
-      "scopeMonth": "Trong tháng {month}/{year}",
-      "scopeAll": "Tất cả",
-      "allStatuses": "Mọi trạng thái",
-      "status": {
-        "PENDING": "Chờ duyệt",
-        "APPROVED": "Đã duyệt",
-        "REJECTED": "Từ chối"
-      },
-      "fields": {
-        "title": "Nội dung dự chi",
-        "category": "Nhóm chi",
-        "dueDate": "Hạn chi",
-        "amount": "Số tiền",
-        "approvalStatus": "Trạng thái",
-        "notes": "Ghi chú"
-      },
-      "placeholders": {
-        "title": "VD: Lương & thưởng tháng 12",
-        "notes": "Ghi chú thêm..."
-      },
-      "actions": {
-        "approve": "Duyệt",
-        "reject": "Từ chối",
-        "saveRow": "Lưu dòng"
-      },
-      "kpi": {
-        "total": "Tổng dự chi",
-        "approved": "Đã duyệt",
-        "pending": "Chờ duyệt",
-        "count": "Số khoản dự chi"
-      },
-      "confirmApproveTitle": "Phê duyệt khoản dự chi “{title}”?",
-      "confirmApproveDescription": "Khoản dự chi trị giá {amount} sẽ được đánh dấu là Đã duyệt.",
-      "confirmRejectTitle": "Từ chối khoản dự chi “{title}”?",
-      "confirmRejectDescription": "Khoản dự chi sẽ chuyển sang trạng thái Từ chối.",
-      "deleteTitle": "Xoá khoản dự chi “{title}”?",
-      "deleteDescription": "Bản ghi dự chi sẽ bị xoá khỏi danh sách. Thao tác không thể hoàn tác.",
-      "createdSuccess": "Đã thêm khoản dự chi.",
-      "updatedSuccess": "Đã cập nhật khoản dự chi.",
-      "deletedSuccess": "Đã xoá khoản dự chi.",
-      "approvedSuccess": "Đã duyệt khoản dự chi.",
-      "rejectedSuccess": "Đã từ chối khoản dự chi.",
-      "emptyTitle": "Chưa Có Khoản Dự Chi Nào",
-      "emptyDescription": "Thêm khoản dự chi sắp tới để theo dõi kế hoạch dòng tiền."
-    },
-    "paymentMilestones": {
-      "cardTitle": "Lịch Thu Tiền Theo Hợp Đồng",
-      "scopeMonth": "Hạn thu tháng {month}/{year}",
-      "scopeAll": "Tất cả",
-      "allStatuses": "Mọi trạng thái",
-      "status": {
-        "PLANNED": "Kế hoạch",
-        "INVOICED": "Đã xuất HĐ",
-        "PAID": "Đã thu"
-      },
-      "overdueBadge": "Quá hạn",
-      "fields": {
-        "project": "Dự án",
-        "title": "Tên đợt thu",
-        "dueDate": "Hạn thu",
-        "amount": "Số tiền dự thu",
-        "status": "Trạng thái",
-        "paidDate": "Ngày thu",
-        "paidAmount": "Số đã thu",
-        "notes": "Ghi chú"
-      },
-      "placeholders": {
-        "project": "Chọn hoặc nhập tên dự án...",
-        "title": "VD: Đợt 2 — Nghiệm thu UAT",
-        "notes": "Điều khoản thanh toán, số hoá đơn..."
-      },
-      "kpi": {
-        "collected": "Đã thu",
-        "upcoming90d": "Sắp thu (≤ 90 ngày)",
-        "overdue": "Quá hạn",
-        "totalPlanned": "Tổng giá trị lịch thu"
-      },
-      "deleteTitle": "Xoá đợt thu “{title}”?",
-      "deleteDescription": "Đợt thu sẽ bị xoá khỏi lịch thu tiền. Thao tác không thể hoàn tác.",
-      "createdSuccess": "Đã thêm đợt thu tiền.",
-      "updatedSuccess": "Đã cập nhật đợt thu tiền.",
-      "deletedSuccess": "Đã xoá đợt thu tiền.",
-      "emptyTitle": "Chưa Có Đợt Thu Tiền Nào",
-      "emptyDescription": "Ghi nhận lịch thu theo hợp đồng để tổng hợp dòng tiền và công nợ."
-    },
     "hr": {
       "flowCard": "Quân Số & Biến Động Trong Tháng",
       "tenureCard": "Thâm Niên (Cuối Tháng)",
@@ -3576,8 +3481,7 @@
     },
     "saas": {
       "subscriptionsCard": "Danh Sách Thuê Bao MebiOS",
-      "costsCard": "Chi Phí Vận Hành Sản Phẩm Theo Tháng",
-      "costsSavedSuccess": "Đã lưu chi phí sản phẩm MebiOS tháng {month}.",
+      "saveRow": "Lưu dòng",
       "allStatuses": "Mọi trạng thái",
       "tiers": {
         "STARTER": "Starter",
@@ -3602,11 +3506,7 @@
         "endDate": "Ngày kết thúc",
         "status": "Trạng thái",
         "renewedAt": "Ngày gia hạn",
-        "notes": "Ghi chú",
-        "infrastructure": "Hạ tầng & Cloud",
-        "support": "Hỗ trợ khách hàng",
-        "rnd": "Nghiên cứu & phát triển (R&D)",
-        "other": "Chi phí khác"
+        "notes": "Ghi chú"
       },
       "placeholders": {
         "product": "Chọn sản phẩm...",
@@ -3627,8 +3527,7 @@
         "activeMrr": "Tổng MRR hoạt động",
         "activeArr": "ARR quy đổi (×12)",
         "activeCount": "Thuê bao hoạt động",
-        "canceledCount": "Đã huỷ",
-        "totalMonthlyCost": "Tổng chi phí tháng"
+        "canceledCount": "Đã huỷ"
       },
       "deleteTitle": "Xoá thuê bao “{customer}”?",
       "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách MebiOS. Thao tác không thể hoàn tác.",

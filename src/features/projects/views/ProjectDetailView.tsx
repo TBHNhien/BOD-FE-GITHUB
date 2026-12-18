@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -27,7 +27,6 @@ import { ProjectMilestonesSection } from "../components/ProjectMilestonesSection
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { useProjectScope } from "../context/project-scope";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
-import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectDetailSkeleton } from "../components/skeletons/ProjectDetailSkeleton";
 import { PROJECT_RESOURCE_ROLES, isClosedLifecycleStatus } from "../constants/project.constants";
@@ -58,7 +57,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
   const [isSaving, setIsSaving] = useState(false);
-  const productLinksSubmitRef = useRef<(() => Promise<boolean>) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -140,23 +138,13 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   /** Nút Lưu đầu trang lưu hồ sơ dự án; hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn. */
   const handleSave = async () => {
-    const saveLinks = productLinksSubmitRef.current;
     setIsSaving(true);
     try {
-      if (saveLinks) {
-        // Đang mở bộ chọn gói SaaS: lưu gói trước, rồi lưu hồ sơ nếu có ô đã sửa.
-        const linked = await saveLinks();
-        if (!linked || Object.keys(form.formState.dirtyFields).length === 0) return;
-      }
       await submitFormAsync();
     } finally {
       setIsSaving(false);
     }
   };
-
-  const bindProductLinksSubmit = useCallback((submit: (() => Promise<boolean>) | null) => {
-    productLinksSubmitRef.current = submit;
-  }, []);
 
   const showHeaderSave = canUpdate && activeTab === "info";
 
@@ -244,11 +232,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               </FormProvider>
               {/* Tiến Trình 5 mốc: form riêng, lưu riêng (PUT /milestones), đặt ngay sau Lịch Trình. */}
               <ProjectMilestonesSection projectId={id} canUpdate={canUpdate} />
-              <ProjectLinksPanel
-                project={query.data!}
-                canUpdate={canUpdate}
-                onBindProductSubmit={bindProductLinksSubmit}
-              />
               <ProjectFinancialDetailsSection
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}

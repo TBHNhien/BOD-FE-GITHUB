@@ -38,11 +38,7 @@ export const ProjectProfileSection = () => {
   ];
 
   return (
-    <FormSection
-      title={tSections("profileTitle")}
-      description={tSections("profileDescription")}
-      icon={<Laptop className="size-5" />}
-    >
+    <FormSection title={tSections("profileTitle")} icon={<Laptop className="size-5" />}>
       <FieldGroup title={tSections("groupTech")}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <SelectField<ProjectFormValues>

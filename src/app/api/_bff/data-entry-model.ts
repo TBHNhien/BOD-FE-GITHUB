@@ -9,9 +9,6 @@ import type {
   FinanceTotals,
   HrMonthData,
   MonthTabStatusMap,
-  PaymentMilestoneRecord,
-  PlannedExpenseRecord,
-  SaasCostEntry,
   SaasCostsMonthData,
   SaasSubscriptionRecord,
   TabCompletionStatus,
@@ -43,8 +40,6 @@ export interface DataEntryState {
   accountingByMonth: Record<string, StoredAccountingMonth>;
   hrByMonth: Record<string, StoredHrMonth>;
   saasCostsByMonth: Record<string, StoredSaasCostsMonth>;
-  plannedExpenses: PlannedExpenseRecord[];
-  paymentMilestones: PaymentMilestoneRecord[];
   subscriptions: SaasSubscriptionRecord[];
 }
 
@@ -147,13 +142,6 @@ export const buildEmptySaasCosts = (month: string): StoredSaasCostsMonth => ({
   updatedBy: null,
 });
 
-export const toSaasCostEntries = (data: SaasCostsMonthData): SaasCostEntry[] => [
-  { costType: "INFRASTRUCTURE", amount: data.infrastructure },
-  { costType: "SUPPORT", amount: data.support },
-  { costType: "RND", amount: data.rnd },
-  { costType: "OTHER", amount: data.other },
-];
-
 const completionOfNumbers = (values: readonly (number | null)[]): TabCompletionStatus => {
   const filled = values.filter((v) => v !== null).length;
   if (filled === 0) return "empty";
@@ -191,22 +179,6 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
       ])
     : "empty";
 
-  const monthPlanned = state.plannedExpenses.filter((item) => item.dueDate.startsWith(month));
-  const plannedExpenses: TabCompletionStatus =
-    monthPlanned.length === 0
-      ? "empty"
-      : monthPlanned.every((item) => item.approvalStatus !== "PENDING")
-        ? "complete"
-        : "partial";
-
-  const monthMilestones = state.paymentMilestones.filter((item) => item.dueDate.startsWith(month));
-  const paymentMilestones: TabCompletionStatus =
-    monthMilestones.length === 0
-      ? "empty"
-      : monthMilestones.every((item) => item.status === "PAID")
-        ? "complete"
-        : "partial";
-
   const hrRec = state.hrByMonth[month];
   const hr: TabCompletionStatus = hrRec
     ? completionOfNumbers([
@@ -219,28 +191,18 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
       ])
     : "empty";
 
-  const costRec = state.saasCostsByMonth[month];
-  const costStatus: TabCompletionStatus = costRec
-    ? completionOfNumbers([costRec.infrastructure, costRec.support, costRec.rnd, costRec.other])
-    : "empty";
+  // Tab MebiOS chỉ còn danh sách thuê bao: tháng có thuê bao phát sinh (bắt đầu / gia hạn / kết thúc) là đã nhập.
   const hasMonthSubActivity = state.subscriptions.some(
     (sub) =>
       sub.startDate.startsWith(month) ||
       Boolean(sub.renewedAt?.startsWith(month)) ||
       Boolean(sub.endDate?.startsWith(month)),
   );
-  const saas: TabCompletionStatus =
-    costStatus === "complete"
-      ? "complete"
-      : costStatus !== "empty" || hasMonthSubActivity
-        ? "partial"
-        : "empty";
+  const saas: TabCompletionStatus = hasMonthSubActivity ? "complete" : "empty";
 
   return {
     finance,
     accounting,
-    plannedExpenses,
-    paymentMilestones,
     hr,
     saas,
   };

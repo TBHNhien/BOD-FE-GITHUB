@@ -37,14 +37,11 @@ export { GeneralDashboardSkeleton } from "./components/skeletons/GeneralDashboar
 export type {
   AccountingBctcSnapshot,
   AccountingFundsSnapshot,
-  AccountingPlannedExpenseSnapshot,
   EnteredCashflowSummary,
   EnteredFinanceRollup,
   EnteredSaasSummary,
   ExecutiveExtraData,
-  PlannedExpenseItem,
   ProfitabilitySnapshot,
-  ReceivablesSnapshot,
   RevenueStructureItem,
 } from "./types/executive.type";
 export type {

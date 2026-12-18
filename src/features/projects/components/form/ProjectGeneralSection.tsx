@@ -104,26 +104,6 @@ export const ProjectGeneralSection = ({
     isClosedLifecycleStatus(project!.status) &&
     selectedStatus !== project!.status;
 
-  const catalogManagers = (lookups.data?.managers ?? []).map((manager) => ({
-    value: String(manager.id),
-    label: manager.name,
-  }));
-  const hasLinkedManager =
-    project?.managerUserId != null &&
-    !catalogManagers.some((manager) => manager.value === String(project.managerUserId));
-  const managerOptions = [
-    { value: "none", label: tHints("noManager") },
-    ...catalogManagers,
-    ...(hasLinkedManager
-      ? [
-          {
-            value: String(project!.managerUserId),
-            label: project!.managerName ?? `#${project!.managerUserId}`,
-          },
-        ]
-      : []),
-  ];
-
   // Mỗi khách hàng Chuyển Đổi Số là một option theo `id` (nhiều khách hàng có thể cùng tên, cùng tỉnh): hiện "Tên — Tỉnh/Thành".
   const catalogCustomers = (lookups.data?.customers ?? []).map((customer) => ({
     value: String(customer.id),
@@ -168,11 +148,7 @@ export const ProjectGeneralSection = ({
   })();
 
   return (
-    <FormSection
-      title={tSections("generalTitle")}
-      description={tSections("generalDescription")}
-      icon={<Info className="size-5" />}
-    >
+    <FormSection title={tSections("generalTitle")} icon={<Info className="size-5" />}>
       <div className="mb-4">
         <LogoUploadField
           label={tCommon("logo.projectLabel")}
@@ -196,155 +172,24 @@ export const ProjectGeneralSection = ({
           onRemove={handleRemoveLogo}
         />
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <InputField<ProjectFormValues>
-          name="code"
-          label={tFields("code")}
-          placeholder="VD: BOD-2026-01"
-          required
-          helperText={tHints("codeOptional")}
-        />
+      {/* Lưới 1 → 2 → 3 cột: ô ngắn đứng cạnh nhau để không bỏ trống nửa hàng. */}
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {/* Mã dự án chỉ nhập khi tạo (BE bắt buộc); màn sửa không hiện. */}
+        {!project && (
+          <InputField<ProjectFormValues>
+            name="code"
+            label={tFields("code")}
+            placeholder="VD: BOD-2026-01"
+            required
+          />
+        )}
         <InputField<ProjectFormValues>
           name="name"
           label={tFields("name")}
           placeholder="VD: Nền tảng MebiCRM Đa Ngành"
           required
         />
-      </div>
-
-      <TextareaField<ProjectFormValues>
-        name="description"
-        label={tFields("description")}
-        rows={3}
-        placeholder={tHints("descriptionPlaceholder")}
-      />
-
-      <TextareaField<ProjectFormValues>
-        name="objective"
-        label={tFields("objective")}
-        rows={3}
-        placeholder={tHints("objectivePlaceholder")}
-      />
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <SelectField<ProjectFormValues>
-          name="customerPartnerId"
-          label={isDx ? tFields("dxCustomer") : tFields("customer")}
-          options={customerOptions}
-          disabled={isReadOnly}
-          required={isDx}
-        />
-        <SelectField<ProjectFormValues>
-          name="managerUserId"
-          label={tFields("manager")}
-          options={managerOptions}
-        />
-      </div>
-
-      <InputField<ProjectFormValues>
-        name="customerRepresentativeName"
-        label={tFields("customerRepresentative")}
-        placeholder={tHints("customerRepresentativePlaceholder")}
-        maxLength={200}
-      />
-
-      <MultiSelectField<ProjectFormValues>
-        name="salesUserIds"
-        label={tFields("sales")}
-        options={(lookups.data?.salesAccounts ?? []).map((account) => ({
-          value: account.id,
-          label: account.name,
-        }))}
-        loading={lookups.isLoading}
-        placeholder={tHints("salesPlaceholder")}
-        searchPlaceholder={tHints("salesSearch")}
-        emptyText={tHints("noSales")}
-      />
-
-      {/* Mục Chuyển đổi số không có ô lĩnh vực: BE xếp vào nhóm Chưa phân loại. */}
-      {!isDx && (
-        <div className="space-y-2">
-          <SelectField<ProjectFormValues>
-            name="industryId"
-            label={tFields("industries")}
-            placeholder={tHints("industryPlaceholder")}
-            disabled={isReadOnly || lookups.isLoading}
-            options={[
-              { value: "none", label: tHints("noIndustry") },
-              ...industryOptions.map((opt) => ({
-                value: String(opt.value),
-                label: opt.label,
-              })),
-            ]}
-          />
-          {hasLegacyMultiIndustry && (project?.industries.length ?? 0) > 1 && (
-            <div className="border-warning/60 bg-warning-soft/35 text-foreground space-y-2 rounded-xl border px-3 py-2.5 text-xs">
-              <p className="leading-relaxed font-medium">
-                {tHints("multiIndustryWarning", {
-                  names: project!.industries.map((ind) => ind.name).join(", "),
-                })}
-              </p>
-              {!isReadOnly && (
-                <div className="flex flex-wrap gap-1.5">
-                  {project!.industries.map((ind) => (
-                    <AppButton
-                      key={ind.id}
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() =>
-                        setValue("industryId", String(ind.id), {
-                          shouldDirty: true,
-                          shouldValidate: true,
-                        })
-                      }
-                    >
-                      {ind.name}
-                    </AppButton>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-          {Boolean(industryHelper) && (
-            <p className="text-muted-foreground text-xs">{industryHelper}</p>
-          )}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Can policy="Industry.Create" when={!isReadOnly}>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                leftIcon={<Plus className="size-3.5" />}
-                onClick={() => setIndustryDrawerOpen(true)}
-              >
-                {tHints("addIndustry")}
-              </AppButton>
-            </Can>
-          </div>
-          {lookups.isError && (
-            <AppButton
-              type="button"
-              size="sm"
-              variant="outline"
-              loading={lookups.isFetching}
-              leftIcon={<RotateCcw className="size-3.5" />}
-              onClick={() => void lookups.refetch()}
-            >
-              {tCommon("retry")}
-            </AppButton>
-          )}
-        </div>
-      )}
-
-      <IndustryFormDrawer
-        open={isIndustryDrawerOpen}
-        onOpenChange={setIndustryDrawerOpen}
-        record={null}
-      />
-
-      {Boolean(project) && (
-        <div className="space-y-4">
+        {Boolean(project) && (
           <SelectField<ProjectFormValues>
             name="status"
             label={tFields("lifecycleStatus")}
@@ -354,24 +199,146 @@ export const ProjectGeneralSection = ({
             }))}
             required
           />
-          {needsStatusReason && (
-            <div className="space-y-1.5">
-              <TextareaField<ProjectFormValues>
-                name="statusChangeReason"
-                label={tFields("statusChangeReason")}
-                rows={3}
-                placeholder={tHints("statusChangeReasonPlaceholder")}
-                required
-              />
-              <p className="text-muted-foreground text-xs">
-                {can("Project.DocumentCorrect")
-                  ? tHints("statusChangeReasonHint")
-                  : tHints("statusChangeReasonNeedCorrect")}
-              </p>
+        )}
+        <SelectField<ProjectFormValues>
+          name="customerPartnerId"
+          label={isDx ? tFields("dxCustomer") : tFields("customer")}
+          options={customerOptions}
+          disabled={isReadOnly}
+          required={isDx}
+        />
+        <InputField<ProjectFormValues>
+          name="customerRepresentativeName"
+          label={tFields("customerRepresentative")}
+          placeholder={tHints("customerRepresentativePlaceholder")}
+          maxLength={200}
+        />
+        <MultiSelectField<ProjectFormValues>
+          name="salesUserIds"
+          label={tFields("sales")}
+          options={(lookups.data?.salesAccounts ?? []).map((account) => ({
+            value: account.id,
+            label: account.name,
+          }))}
+          loading={lookups.isLoading}
+          placeholder={tHints("salesPlaceholder")}
+          searchPlaceholder={tHints("salesSearch")}
+          emptyText={tHints("noSales")}
+        />
+        {/* Mục Chuyển đổi số không có ô lĩnh vực: BE xếp vào nhóm Chưa phân loại. */}
+        {!isDx && (
+          <div className="space-y-2">
+            <SelectField<ProjectFormValues>
+              name="industryId"
+              label={tFields("industries")}
+              placeholder={tHints("industryPlaceholder")}
+              disabled={isReadOnly || lookups.isLoading}
+              options={[
+                { value: "none", label: tHints("noIndustry") },
+                ...industryOptions.map((opt) => ({
+                  value: String(opt.value),
+                  label: opt.label,
+                })),
+              ]}
+            />
+            {hasLegacyMultiIndustry && (project?.industries.length ?? 0) > 1 && (
+              <div className="border-warning/60 bg-warning-soft/35 text-foreground space-y-2 rounded-xl border px-3 py-2.5 text-xs">
+                <p className="leading-relaxed font-medium">
+                  {tHints("multiIndustryWarning", {
+                    names: project!.industries.map((ind) => ind.name).join(", "),
+                  })}
+                </p>
+                {!isReadOnly && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {project!.industries.map((ind) => (
+                      <AppButton
+                        key={ind.id}
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          setValue("industryId", String(ind.id), {
+                            shouldDirty: true,
+                            shouldValidate: true,
+                          })
+                        }
+                      >
+                        {ind.name}
+                      </AppButton>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            {Boolean(industryHelper) && (
+              <p className="text-muted-foreground text-xs">{industryHelper}</p>
+            )}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Can policy="Industry.Create" when={!isReadOnly}>
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  leftIcon={<Plus className="size-3.5" />}
+                  onClick={() => setIndustryDrawerOpen(true)}
+                >
+                  {tHints("addIndustry")}
+                </AppButton>
+              </Can>
             </div>
-          )}
+            {lookups.isError && (
+              <AppButton
+                type="button"
+                size="sm"
+                variant="outline"
+                loading={lookups.isFetching}
+                leftIcon={<RotateCcw className="size-3.5" />}
+                onClick={() => void lookups.refetch()}
+              >
+                {tCommon("retry")}
+              </AppButton>
+            )}
+          </div>
+        )}
+      </div>
+
+      {needsStatusReason && (
+        <div className="space-y-1.5">
+          <TextareaField<ProjectFormValues>
+            name="statusChangeReason"
+            label={tFields("statusChangeReason")}
+            rows={3}
+            placeholder={tHints("statusChangeReasonPlaceholder")}
+            required
+          />
+          <p className="text-muted-foreground text-xs">
+            {can("Project.DocumentCorrect")
+              ? tHints("statusChangeReasonHint")
+              : tHints("statusChangeReasonNeedCorrect")}
+          </p>
         </div>
       )}
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <TextareaField<ProjectFormValues>
+          name="description"
+          label={tFields("description")}
+          rows={3}
+          placeholder={tHints("descriptionPlaceholder")}
+        />
+        <TextareaField<ProjectFormValues>
+          name="objective"
+          label={tFields("objective")}
+          rows={3}
+          placeholder={tHints("objectivePlaceholder")}
+        />
+      </div>
+
+      <IndustryFormDrawer
+        open={isIndustryDrawerOpen}
+        onOpenChange={setIndustryDrawerOpen}
+        record={null}
+      />
     </FormSection>
   );
 };

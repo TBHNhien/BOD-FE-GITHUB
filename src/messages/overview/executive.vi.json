@@ -93,22 +93,6 @@
       "period": "Kỳ {period} · Cập nhật {date}",
       "currentRatio": "Thanh toán ngắn hạn {value}x"
     },
-    "plannedExpense": {
-      "title": "Dự Chi",
-      "totalLabel": "Tổng dự chi kỳ tới",
-      "approvedRatio": "{value}% đã duyệt",
-      "progressAria": "Tỷ lệ khoản dự chi đã được phê duyệt",
-      "empty": "Chưa có khoản dự chi nào trong kỳ",
-      "items": {
-        "payroll": "Lương & thưởng tháng 12",
-        "cloudLicense": "Hạ tầng Cloud & bản quyền",
-        "equipmentVendor": "Thanh toán NCC thiết bị"
-      },
-      "status": {
-        "approved": "Đã duyệt",
-        "pending": "Chờ duyệt"
-      }
-    },
     "funds": {
       "title": "Quỹ Tiền Mặt & Ngân Hàng",
       "totalLabel": "Tổng số dư quỹ",

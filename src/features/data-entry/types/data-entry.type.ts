@@ -1,5 +1,4 @@
-export type DataEntryTabKey =
-  "finance" | "accounting" | "planned-expenses" | "payment-milestones" | "hr" | "saas";
+export type DataEntryTabKey = "finance" | "accounting" | "hr" | "saas";
 
 export type TabCompletionStatus = "complete" | "partial" | "empty";
 
@@ -12,8 +11,6 @@ export interface DataEntryAuditMeta {
 export interface MonthTabStatusMap {
   finance: TabCompletionStatus;
   accounting: TabCompletionStatus;
-  plannedExpenses: TabCompletionStatus;
-  paymentMilestones: TabCompletionStatus;
   hr: TabCompletionStatus;
   saas: TabCompletionStatus;
 }
@@ -154,72 +151,7 @@ export interface AccountingMonthUpsertPayload extends AccountingMonthData {
   asOfDate: string;
 }
 
-/* ── 3. Dự chi ── */
-
-export type PlannedExpenseApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
-
-export interface PlannedExpenseRecord extends DataEntryAuditMeta {
-  id: number;
-  title: string;
-  categoryId: number;
-  categoryCode: string;
-  categoryName: string;
-  /** `YYYY-MM-DD` */
-  dueDate: string;
-  amount: number | null;
-  approvalStatus: PlannedExpenseApprovalStatus;
-  notes: string | null;
-}
-
-export interface PlannedExpenseUpsertPayload {
-  title: string;
-  categoryId: number;
-  dueDate: string;
-  amount: number | null;
-  notes: string | null;
-}
-
-export interface PlannedExpenseListResult {
-  items: PlannedExpenseRecord[];
-  total: number;
-}
-
-/* ── 4. Thu tiền ── */
-
-export type PaymentMilestoneStatus = "PLANNED" | "INVOICED" | "PAID";
-
-export interface PaymentMilestoneRecord extends DataEntryAuditMeta {
-  id: number;
-  projectId: number | null;
-  projectName: string;
-  title: string;
-  /** `YYYY-MM-DD` */
-  dueDate: string;
-  amount: number | null;
-  status: PaymentMilestoneStatus;
-  paidDate: string | null;
-  paidAmount: number | null;
-  notes: string | null;
-}
-
-export interface PaymentMilestoneUpsertPayload {
-  projectId: number | null;
-  projectName: string;
-  title: string;
-  dueDate: string;
-  amount: number | null;
-  status: PaymentMilestoneStatus;
-  paidDate: string | null;
-  paidAmount: number | null;
-  notes: string | null;
-}
-
-export interface PaymentMilestoneListResult {
-  items: PaymentMilestoneRecord[];
-  total: number;
-}
-
-/* ── 5. Nhân sự — mục HR_METRICS và PERSONNEL_COST ── */
+/* ── 3. Nhân sự — mục HR_METRICS và PERSONNEL_COST ── */
 
 /** Biến động và cơ cấu nhân sự nhập theo tháng: tuyển, nghỉ (luồng) và thâm niên, phòng ban (tồn cuối tháng). */
 export type HrWorkforceKey =
@@ -268,7 +200,7 @@ export interface HrMonthUpsertPayload extends HrMonthData {
   periodStart: string;
 }
 
-/* ── 6. SaaS — thuê bao và chi phí sản phẩm (mục SAAS_COST) ── */
+/* ── 5. SaaS — thuê bao và chi phí sản phẩm (mục SAAS_COST) ── */
 
 export type SaasPlanTier = "STARTER" | "PRO" | "ENTERPRISE";
 export type SaasSubscriptionStatus = "NEW" | "ACTIVE" | "RENEWED" | "INACTIVE" | "CANCELED";
@@ -343,28 +275,12 @@ export interface SaasSubscriptionListResult {
   total: number;
 }
 
-export interface SaasCostEntry {
-  costType: ProductCostType;
-  amount: number | null;
-}
-
+/** Chi phí vận hành sản phẩm theo tháng (mục SAAS_COST): chỉ còn đọc từ BE, màn Nhập số liệu không còn ô nhập (BOD 17/12). */
 export interface SaasCostsMonthData {
   infrastructure: number | null;
   support: number | null;
   rnd: number | null;
   other: number | null;
-}
-
-export interface SaasCostsMonthRecord extends SaasCostsMonthData, DataEntryAuditMeta {
-  /** `YYYY-MM-01` */
-  periodStart: string;
-  entries: SaasCostEntry[];
-  previousMonth: SaasCostsMonthData | null;
-}
-
-export interface SaasCostsMonthUpsertPayload extends SaasCostsMonthData {
-  periodStart: string;
-  entries: SaasCostEntry[];
 }
 
 /* ── Cầu nối giữa form theo tháng đang mở và thanh trên cùng ── */

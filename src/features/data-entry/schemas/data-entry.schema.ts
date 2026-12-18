@@ -1,10 +1,6 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
-import {
-  CLOSING_STATUSES,
-  PAYMENT_MILESTONE_STATUSES,
-  SAAS_SUBSCRIPTION_STATUSES,
-} from "../constants/data-entry.constants";
+import { CLOSING_STATUSES, SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
 import { HR_WORKFORCE_KEYS } from "../constants/data-entry.constants";
 import type {
   HrWorkforceKey,
@@ -14,12 +10,6 @@ import type {
   FinanceMonthUpsertPayload,
   HrMonthData,
   HrMonthUpsertPayload,
-  PaymentMilestoneRecord,
-  PaymentMilestoneUpsertPayload,
-  PlannedExpenseRecord,
-  PlannedExpenseUpsertPayload,
-  SaasCostsMonthRecord,
-  SaasCostsMonthUpsertPayload,
   SaasSubscriptionRecord,
   SaasSubscriptionUpsertPayload,
 } from "../types/data-entry.type";
@@ -213,126 +203,7 @@ export const toAccountingUpsertPayload = (
   },
 });
 
-/* ── 3. Dự chi ── */
-
-export const plannedExpenseRowSchema = z.object({
-  title: z.string().trim().min(1, "Vui lòng nhập nội dung dự chi.").max(255, "Tối đa 255 ký tự."),
-  categoryId: z.string().min(1, "Vui lòng chọn nhóm chi."),
-  dueDate: z
-    .string()
-    .trim()
-    .refine((v) => ISO_DATE_REGEX.test(v), "Vui lòng chọn hạn chi hợp lệ."),
-  amount: optionalMoneyString,
-  notes: optionalNotesString,
-});
-
-export type PlannedExpenseFormValues = z.infer<typeof plannedExpenseRowSchema>;
-
-export const toPlannedExpenseFormValues = (
-  record: PlannedExpenseRecord | null,
-  defaultDueDate: string,
-): PlannedExpenseFormValues =>
-  record
-    ? {
-        title: record.title,
-        categoryId: String(record.categoryId),
-        dueDate: record.dueDate,
-        amount: nullableNumberToCanonical(record.amount),
-        notes: record.notes ?? "",
-      }
-    : {
-        title: "",
-        categoryId: "",
-        dueDate: defaultDueDate,
-        amount: "",
-        notes: "",
-      };
-
-export const toPlannedExpensePayload = (
-  values: PlannedExpenseFormValues,
-): PlannedExpenseUpsertPayload => ({
-  title: values.title.trim(),
-  categoryId: Number(values.categoryId),
-  dueDate: values.dueDate,
-  amount: canonicalToNullableNumber(values.amount),
-  notes: values.notes.trim() || null,
-});
-
-/* ── 4. Thu tiền ── */
-
-export const paymentMilestoneRowSchema = z
-  .object({
-    projectId: z.string(),
-    projectName: z.string().trim().min(1, "Vui lòng chọn hoặc nhập tên dự án."),
-    title: z.string().trim().min(1, "Vui lòng nhập tên đợt thu.").max(255, "Tối đa 255 ký tự."),
-    dueDate: z
-      .string()
-      .trim()
-      .refine((v) => ISO_DATE_REGEX.test(v), "Vui lòng chọn hạn thu hợp lệ."),
-    amount: optionalMoneyString,
-    status: z.enum(PAYMENT_MILESTONE_STATUSES),
-    paidDate: z
-      .string()
-      .trim()
-      .refine((v) => v === "" || ISO_DATE_REGEX.test(v), "Ngày thu không hợp lệ."),
-    paidAmount: optionalMoneyString,
-    notes: optionalNotesString,
-  })
-  .superRefine((v, ctx) => {
-    if (v.status === "PAID" && !v.paidDate) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["paidDate"],
-        message: "Đợt đã thu cần có ngày thu.",
-      });
-    }
-  });
-
-export type PaymentMilestoneFormValues = z.infer<typeof paymentMilestoneRowSchema>;
-
-export const toPaymentMilestoneFormValues = (
-  record: PaymentMilestoneRecord | null,
-  defaultDueDate: string,
-): PaymentMilestoneFormValues =>
-  record
-    ? {
-        projectId: record.projectId ? String(record.projectId) : "",
-        projectName: record.projectName,
-        title: record.title,
-        dueDate: record.dueDate,
-        amount: nullableNumberToCanonical(record.amount),
-        status: record.status,
-        paidDate: record.paidDate ?? "",
-        paidAmount: nullableNumberToCanonical(record.paidAmount),
-        notes: record.notes ?? "",
-      }
-    : {
-        projectId: "",
-        projectName: "",
-        title: "",
-        dueDate: defaultDueDate,
-        amount: "",
-        status: "PLANNED",
-        paidDate: "",
-        paidAmount: "",
-        notes: "",
-      };
-
-export const toPaymentMilestonePayload = (
-  values: PaymentMilestoneFormValues,
-): PaymentMilestoneUpsertPayload => ({
-  projectId: values.projectId ? Number(values.projectId) : null,
-  projectName: values.projectName.trim(),
-  title: values.title.trim(),
-  dueDate: values.dueDate,
-  amount: canonicalToNullableNumber(values.amount),
-  status: values.status,
-  paidDate: values.paidDate.trim() || null,
-  paidAmount: canonicalToNullableNumber(values.paidAmount),
-  notes: values.notes.trim() || null,
-});
-
-/* ── 5. Nhân sự ── */
+/* ── 3. Nhân sự ── */
 
 const workforceField = z
   .string()
@@ -423,7 +294,7 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
   },
 });
 
-/* ── 6. SaaS — Thuê bao & Chi phí sản phẩm ── */
+/* ── 5. SaaS — Thuê bao & Chi phí sản phẩm ── */
 
 export const SAAS_CATEGORY_NONE = "__none__";
 export const SAAS_PRODUCT_NONE = "__none__";
@@ -530,50 +401,3 @@ export const toSaasSubscriptionPayload = (
   renewedAt: values.renewedAt.trim() || null,
   notes: values.notes.trim() || null,
 });
-
-export const saasCostsFormSchema = z.object({
-  infrastructure: optionalMoneyString,
-  support: optionalMoneyString,
-  rnd: optionalMoneyString,
-  other: optionalMoneyString,
-});
-
-export type SaasCostsFormValues = z.infer<typeof saasCostsFormSchema>;
-
-export const EMPTY_SAAS_COSTS_FORM: SaasCostsFormValues = {
-  infrastructure: "",
-  support: "",
-  rnd: "",
-  other: "",
-};
-
-export const toSaasCostsFormValues = (record: SaasCostsMonthRecord): SaasCostsFormValues => ({
-  infrastructure: nullableNumberToCanonical(record.infrastructure),
-  support: nullableNumberToCanonical(record.support),
-  rnd: nullableNumberToCanonical(record.rnd),
-  other: nullableNumberToCanonical(record.other),
-});
-
-export const toSaasCostsUpsertPayload = (
-  month: string,
-  values: SaasCostsFormValues,
-): SaasCostsMonthUpsertPayload => {
-  const infrastructure = canonicalToNullableNumber(values.infrastructure);
-  const support = canonicalToNullableNumber(values.support);
-  const rnd = canonicalToNullableNumber(values.rnd);
-  const other = canonicalToNullableNumber(values.other);
-
-  return {
-    periodStart: toPeriodStart(month),
-    infrastructure,
-    support,
-    rnd,
-    other,
-    entries: [
-      { costType: "INFRASTRUCTURE", amount: infrastructure },
-      { costType: "SUPPORT", amount: support },
-      { costType: "RND", amount: rnd },
-      { costType: "OTHER", amount: other },
-    ],
-  };
-};

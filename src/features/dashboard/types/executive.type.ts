@@ -30,15 +30,6 @@ export interface AlertItem {
   level: AlertLevel;
 }
 
-/** Cơ cấu thu tiền: đã thu / sắp thu (≤ 90 ngày) / còn phải thu (> 90 ngày). */
-export interface ReceivablesSnapshot {
-  dataStatus: BlockDataStatus;
-  collectedBillion: number | null;
-  upcomingBillion: number | null;
-  overdueBillion: number | null;
-  totalContractBillion: number | null;
-}
-
 /** Chuỗi 3 năm gần nhất (tỷ đồng) cho biểu đồ "Xu hướng tài chính". */
 export interface YearlyTrend {
   labels: string[];
@@ -79,28 +70,6 @@ export interface AccountingBctcSnapshot {
   currentRatio: number | null;
 }
 
-export type PlannedExpenseStatus = "approved" | "pending";
-
-export interface PlannedExpenseItem {
-  id: string;
-  /** Tên khoản dự chi do người dùng nhập. */
-  title?: string;
-  /** Khoá cũ của số mẫu, dùng khi không có `title`. */
-  key?: "payroll" | "cloudLicense" | "equipmentVendor";
-  amountBillion: number;
-  /** `dd/MM` */
-  dueDate: string;
-  status: PlannedExpenseStatus;
-}
-
-/** Dự chi: các khoản chi dự kiến trong kỳ — từ danh sách dự chi đã nhập. */
-export interface AccountingPlannedExpenseSnapshot {
-  dataStatus: BlockDataStatus;
-  totalBillion: number | null;
-  approvedPercent: number | null;
-  items: PlannedExpenseItem[];
-}
-
 /** Số dư quỹ (tiền mặt & tiền gửi ngân hàng) — từ mục Quỹ tiền đã nhập. */
 export interface AccountingFundsSnapshot {
   dataStatus: BlockDataStatus;
@@ -114,11 +83,10 @@ export interface AccountingFundsSnapshot {
 
 export interface AccountingSnapshot {
   bctc: AccountingBctcSnapshot;
-  plannedExpenses: AccountingPlannedExpenseSnapshot;
   funds: AccountingFundsSnapshot;
 }
 
-/** Tiền đã thu trong kỳ từ lịch thu tiền (đồng). */
+/** Tiền đã thu trong kỳ (đồng) — hiện chưa có nguồn nhập nên luôn `none`. */
 export interface EnteredCashflowSummary {
   dataStatus: BlockDataStatus;
   collectedInPeriodVnd: number | null;
@@ -169,7 +137,6 @@ export interface ExecutiveExtraData {
   costStructure: RevenueStructureItem[];
   /** Mảng "Kinh doanh theo lĩnh vực": khách hàng + số KH SaaS (BE chưa có bảng khách hàng). */
   business: { customers: number; customerRevenueBillion: number; saasCustomers: number };
-  receivables: ReceivablesSnapshot;
   accounting: AccountingSnapshot;
   yearlyTrend: YearlyTrend;
   /** Tăng trưởng so với cùng kỳ mà BE chưa trả (chi phí, biên lợi nhuận). */
