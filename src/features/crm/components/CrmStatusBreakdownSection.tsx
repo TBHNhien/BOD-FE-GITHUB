@@ -131,17 +131,38 @@ export const CrmStatusBreakdownSection = ({
   onRetryBreakdown,
 }: CrmStatusBreakdownSectionProps) => {
   const t = useTranslations("crm");
+  const leadLabels = new Map([
+    ["NEW", t("overview.statusBreakdown.leadStatuses.NEW")],
+    ["CONTACTED", t("overview.statusBreakdown.leadStatuses.CONTACTED")],
+    ["QUALIFIED", t("overview.statusBreakdown.leadStatuses.QUALIFIED")],
+    ["DISQUALIFIED", t("overview.statusBreakdown.leadStatuses.DISQUALIFIED")],
+    ["CONVERTED", t("overview.statusBreakdown.leadStatuses.CONVERTED")],
+  ]);
   const opportunityLabels = new Map([
     ["DISCOVERY", t("overview.statusBreakdown.opportunityStages.DISCOVERY")],
-    ["EVALUATION", t("overview.statusBreakdown.opportunityStages.EVALUATION")],
     ["PROPOSAL", t("overview.statusBreakdown.opportunityStages.PROPOSAL")],
+    ["QUOTATION", t("overview.statusBreakdown.opportunityStages.QUOTATION")],
     ["NEGOTIATION", t("overview.statusBreakdown.opportunityStages.NEGOTIATION")],
     ["CLOSED_WON", t("overview.statusBreakdown.opportunityStages.CLOSED_WON")],
     ["CLOSED_LOST", t("overview.statusBreakdown.opportunityStages.CLOSED_LOST")],
   ]);
+  const customerLabels = new Map([
+    ["ACTIVE", t("customers.statusOptions.ACTIVE")],
+    ["INACTIVE", t("customers.statusOptions.INACTIVE")],
+    ["DRAFT", t("customers.statusOptions.DRAFT")],
+  ]);
+
+  const leadItems = (leads?.items ?? []).map((item) => ({
+    ...item,
+    label: leadLabels.get(item.status.trim().toUpperCase()) ?? item.label,
+  }));
   const opportunityItems = (opportunities?.items ?? []).map((item) => ({
     ...item,
     label: opportunityLabels.get(item.status.trim().toUpperCase()) ?? item.label,
+  }));
+  const customerItems = (customers?.items ?? []).map((item) => ({
+    ...item,
+    label: customerLabels.get(item.status.trim().toUpperCase()) ?? item.label,
   }));
 
   return (
@@ -154,7 +175,7 @@ export const CrmStatusBreakdownSection = ({
         titleIcon={UserPlus}
         total={leads?.total ?? 0}
         centerLabel={t("overview.statusBreakdown.leadsCenter")}
-        items={leads?.items ?? []}
+        items={leadItems}
         colorFor={(status) => resolveStatusBreakdownColor("leads", status)}
         loading={breakdownLoading}
         error={breakdownError}
@@ -176,7 +197,7 @@ export const CrmStatusBreakdownSection = ({
         titleIcon={Building2}
         total={customers?.total ?? 0}
         centerLabel={t("overview.statusBreakdown.customersCenter")}
-        items={customers?.items ?? []}
+        items={customerItems}
         colorFor={(status) => resolveStatusBreakdownColor("customers", status)}
         loading={breakdownLoading}
         error={breakdownError}

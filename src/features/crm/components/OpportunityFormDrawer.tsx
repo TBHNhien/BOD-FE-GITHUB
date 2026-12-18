@@ -23,6 +23,7 @@ import {
   CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPES,
   CRM_STAGE_DEFAULT_PROBABILITY,
+  normalizeCrmStage,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { buildRandomOpportunityForm } from "../crm.autofill";
@@ -36,7 +37,7 @@ const opportunitySchema = z
   .object({
     name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội."),
     opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
-    stage: z.enum(["DISCOVERY", "EVALUATION", "PROPOSAL", "NEGOTIATION"]),
+    stage: z.enum(["DISCOVERY", "PROPOSAL", "QUOTATION", "NEGOTIATION"]),
     needDescription: z.string(),
     expectedValue: z
       .string()
@@ -124,10 +125,11 @@ export const OpportunityFormDrawer = ({
   useEffect(() => {
     if (!open) return;
     if (opportunity) {
+      const normalizedStage = normalizeCrmStage(opportunity.stage);
       const openStage =
-        opportunity.stage === "CLOSED_WON" || opportunity.stage === "CLOSED_LOST"
+        normalizedStage === "CLOSED_WON" || normalizedStage === "CLOSED_LOST"
           ? "NEGOTIATION"
-          : opportunity.stage;
+          : normalizedStage;
       const normalizedNeed = normalizeLeadNeedType(opportunity.needDescription);
       form.reset({
         name: opportunity.name,

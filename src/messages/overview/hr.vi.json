@@ -85,7 +85,8 @@
       "in": "Phóng to",
       "out": "Thu nhỏ",
       "fit": "Vừa khung hình"
-    }
+    },
+    "members": "{count} thành viên"
   },
   "structure": {
     "title": "Phòng Ban",

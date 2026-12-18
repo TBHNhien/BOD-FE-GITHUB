@@ -2736,18 +2736,18 @@
         "UPSELL": "Upsell"
       },
       "stage": {
-        "DISCOVERY": "Discovery",
-        "EVALUATION": "Evaluation",
-        "PROPOSAL": "Proposal",
+        "DISCOVERY": "Needs Discovery",
+        "PROPOSAL": "Solution Proposal",
+        "QUOTATION": "Quotation Sent",
         "NEGOTIATION": "Negotiation",
-        "CLOSED_WON": "Closed won",
-        "CLOSED_LOST": "Closed lost"
+        "CLOSED_WON": "Closed Won",
+        "CLOSED_LOST": "Closed Lost"
       },
       "workflowStep": {
-        "QUALIFY": "Qualify",
+        "QUALIFY": "Discovery",
         "PROPOSAL": "Proposal",
         "NEGOTIATE": "Negotiate",
-        "CONTRACT": "Contract"
+        "CONTRACT": "Closed Won"
       }
     },
     "overview": {
@@ -2813,10 +2813,17 @@
         "customers": "Customer Structure",
         "leadsCenter": "Lead",
         "opportunitiesCenter": "Opty",
+        "leadStatuses": {
+          "NEW": "New",
+          "CONTACTED": "Contacted",
+          "QUALIFIED": "Qualified",
+          "DISQUALIFIED": "Disqualified",
+          "CONVERTED": "Converted"
+        },
         "opportunityStages": {
           "DISCOVERY": "Needs Discovery",
-          "EVALUATION": "Opportunity Assessment",
-          "PROPOSAL": "Proposal",
+          "PROPOSAL": "Solution Proposal",
+          "QUOTATION": "Quotation Sent",
           "NEGOTIATION": "Negotiation",
           "CLOSED_WON": "Closed Won",
           "CLOSED_LOST": "Closed Lost"
@@ -2845,7 +2852,8 @@
       "emptyTitle": "No Leads Found",
       "emptyDescription": "No leads match the current filters.",
       "backToList": "Back to leads",
-      "infoSection": "Company & Contact Info",
+      "infoSection": "Contact Info",
+      "classificationSection": "Classification",
       "needAndNotes": "Requirements & Notes",
       "linkedOpportunities": "Converted Opportunities",
       "noOpportunities": "This lead has not been converted to any opportunity yet.",

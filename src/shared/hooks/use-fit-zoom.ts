@@ -21,7 +21,7 @@ const round2 = (value: number) => Math.round(value * 100) / 100;
  */
 export const useFitZoom = ({
   // Sơ đồ nhiều nhánh trên điện thoại cần ~25–30% mới vừa khung (BOD 17/12: mobile phải tự thu nhỏ hết).
-  min = 0.25,
+  min = 0.2,
   max = 1.5,
   step = 0.1,
   padding = 8,

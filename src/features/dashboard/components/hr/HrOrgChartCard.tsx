@@ -1,13 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BriefcaseBusiness, Crown, Minus, Plus, UsersRound } from "lucide-react";
+import {
+  Building2,
+  Crown,
+  Minus,
+  Plus,
+  UserRound,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
 import { ErrorState, Skeleton, ZoomControls } from "@/shared/components";
 import { useFitZoom } from "@/shared/hooks/use-fit-zoom";
 import { cn } from "@/shared/utils/cn";
-import { formatNumber } from "@/shared/utils/format.utils";
+import { removeVietnameseTones } from "@/shared/utils/text-search";
 
 interface HrOrgChartCardProps {
   roots?: readonly OrgChartNode[];
@@ -76,22 +84,87 @@ interface OrgCardRenderContext {
   collapsedIds: ReadonlySet<number>;
   onHover: (id: number | null) => void;
   onToggleCollapse: (id: number) => void;
-  labels: { collapseBranch: string; expandBranch: string };
+  labels: {
+    collapseBranch: string;
+    expandBranch: string;
+    members: (count: number) => string;
+  };
 }
 
-const DeptCard = ({
+/**
+ * Màu + icon theo tầng (mẫu BOD duyệt 17/12): BOD đỏ gạch · CEO cam · khối chính xanh · đơn vị trực thuộc vàng.
+ * Tầng sâu hơn dùng lại kiểu cuối.
+ */
+const TIERS: readonly { strip: string; icon: LucideIcon; iconClass: string; pill: string }[] = [
+  {
+    strip: "bg-chart-6",
+    icon: Crown,
+    iconClass: "text-chart-6",
+    pill: "border-chart-6/40 bg-chart-6/10",
+  },
+  {
+    strip: "bg-brand",
+    icon: UserRound,
+    iconClass: "text-brand",
+    pill: "border-brand/40 bg-brand/10",
+  },
+  {
+    strip: "bg-success",
+    icon: UsersRound,
+    iconClass: "text-success",
+    pill: "border-success/40 bg-success-soft",
+  },
+  {
+    strip: "bg-warning",
+    icon: Building2,
+    iconClass: "text-warning",
+    pill: "border-warning/50 bg-warning-soft",
+  },
+];
+
+/**
+ * Mã ngắn do người dùng tự đặt (VD "BĐH", "CEO") thì làm dòng tên đậm, tên đầy đủ xuống dòng phụ.
+ * Mã BE tự sinh từ tên (có gạch nối hoặc trùng tên) thì bỏ qua, chỉ hiện tên.
+ */
+const resolveNodeTitle = (node: OrgChartNode, locale: string) => {
+  const label = resolveOrgNodeLabel(node, locale);
+  const code = node.code.trim();
+  const isShortCode =
+    /^[\p{L}&]{2,8}$/u.test(code) &&
+    removeVietnameseTones(code).toLowerCase() !== removeVietnameseTones(label).toLowerCase();
+  return isShortCode
+    ? { title: code.toUpperCase(), subtitle: label }
+    : { title: label, subtitle: null };
+};
+
+/** Thẻ đơn vị: dải màu trên đầu, icon + tên, dòng phụ và nhãn số thành viên. Tầng ≥ 3 xếp ngang (icon trái). */
+const OrgNodeCard = ({
   node,
-  depth,
+  tier,
   ctx,
 }: {
   node: OrgChartNode;
-  depth: number;
+  tier: number;
   ctx: OrgCardRenderContext;
 }) => {
-  const isPrimaryTier = depth === 0;
+  const style = TIERS[Math.min(tier, TIERS.length - 1)];
+  const Icon = style.icon;
+  const isLeafTier = tier >= TIERS.length - 1;
   const isHovered = ctx.hoveredId === node.id;
   const isInLineage = ctx.activeLineage === null || ctx.activeLineage.has(node.id);
   const isHighlighted = ctx.activeLineage !== null && ctx.activeLineage.has(node.id);
+  const { title, subtitle } = resolveNodeTitle(node, ctx.locale);
+
+  const memberPill = node.headcount > 0 && (
+    <span
+      className={cn(
+        "text-foreground inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums",
+        style.pill,
+      )}
+    >
+      {ctx.labels.members(node.headcount)}
+    </span>
+  );
 
   return (
     <div
@@ -101,49 +174,46 @@ const DeptCard = ({
       onFocus={() => ctx.onHover(node.id)}
       onBlur={() => ctx.onHover(null)}
       className={cn(
-        "bg-card relative flex h-full w-full cursor-default flex-col items-center text-center transition-all duration-200 outline-none",
+        "bg-card relative flex h-full w-full cursor-default flex-col overflow-hidden rounded-xl border shadow-2xs transition-all duration-200 outline-none",
         "focus-visible:ring-ring focus-visible:ring-2",
-        isPrimaryTier
-          ? "rounded-2xl border px-4 py-3.5 shadow-2xs"
-          : "rounded-xl border px-3.5 py-2.5 shadow-2xs",
-        isHovered
-          ? "border-primary ring-primary/15 -translate-y-0.5 shadow-md ring-2"
-          : isHighlighted
-            ? "border-primary/70 shadow-sm"
-            : isPrimaryTier
-              ? "border-border hover:border-primary/60"
-              : "border-border/90 bg-card/95 hover:border-primary/55",
+        isHovered && "border-primary ring-primary/15 -translate-y-0.5 shadow-md ring-2",
+        !isHovered && isHighlighted && "border-primary/70 shadow-sm",
+        !isHovered && !isHighlighted && "border-border hover:border-primary/60",
         !isInLineage && "opacity-40",
       )}
     >
-      <span
-        className={cn(
-          "w-full leading-snug",
-          isPrimaryTier
-            ? "text-foreground text-xs font-semibold"
-            : "text-muted-foreground text-xs font-medium",
-          isHighlighted && !isPrimaryTier && "text-foreground font-semibold",
-        )}
-      >
-        {resolveOrgNodeLabel(node, ctx.locale)}
-      </span>
-
-      <span
-        className={cn(
-          "text-foreground mt-auto inline-flex items-center justify-center gap-1.5 pt-2.5 tracking-tight tabular-nums",
-          isPrimaryTier ? "text-xl font-extrabold" : "text-base font-bold",
-        )}
-      >
-        <UsersRound
-          aria-hidden
-          className={cn(
-            "shrink-0 transition-colors duration-200",
-            isPrimaryTier ? "text-primary size-4" : "text-primary/80 size-3.5",
-            isHighlighted && "text-primary",
+      <span aria-hidden className={cn("h-1 w-full shrink-0", style.strip)} />
+      {isLeafTier ? (
+        <div className="flex flex-1 items-start gap-3 px-3.5 py-3 text-left">
+          {/* Ô nền nhạt sau icon: theo mẫu BOD duyệt 17/12 (ngoại lệ của No Icon Circle Background Rule). */}
+          <span
+            aria-hidden
+            className="bg-warning-soft flex size-9 shrink-0 items-center justify-center rounded-lg"
+          >
+            <Icon className={cn("size-4", style.iconClass)} />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+            <span className="text-foreground text-sm leading-snug font-bold uppercase">
+              {title}
+            </span>
+            {Boolean(subtitle) && (
+              <span className="text-muted-foreground text-xs leading-snug">{subtitle}</span>
+            )}
+            {memberPill}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-1 flex-col items-center gap-1 px-4 py-3 text-center">
+          <span className="text-foreground inline-flex items-center gap-2 text-sm leading-snug font-bold">
+            <Icon aria-hidden className={cn("size-4 shrink-0", style.iconClass)} />
+            {title}
+          </span>
+          {Boolean(subtitle) && (
+            <span className="text-muted-foreground text-xs leading-snug">{subtitle}</span>
           )}
-        />
-        <span>{formatNumber(node.headcount)}</span>
-      </span>
+          {memberPill}
+        </div>
+      )}
     </div>
   );
 };
@@ -163,7 +233,7 @@ const OrgTreeRow = ({
 }) => {
   if (nodes.length === 0) return null;
   const hasSiblings = nodes.length > 1;
-  const cardWidthClass = depth === 0 ? "w-52" : "w-44";
+  const cardWidthClass = depth === 0 ? "w-52" : "w-60";
   const mid = (nodes.length - 1) / 2;
   const activeIndices =
     ctx.activeLineage === null
@@ -223,7 +293,7 @@ const OrgTreeRow = ({
               )}
               <ConnectorDot active={isNodeActive} />
               <div className={cn("flex flex-1 flex-col", cardWidthClass)}>
-                <DeptCard node={node} depth={depth} ctx={ctx} />
+                <OrgNodeCard node={node} tier={depth + 2} ctx={ctx} />
               </div>
             </div>
 
@@ -266,52 +336,10 @@ const OrgTreeRow = ({
   );
 };
 
-const ExecutiveNode = ({
-  node,
-  tone,
-  ctx,
-}: {
-  node: OrgChartNode;
-  tone: "bod" | "exec";
-  ctx: OrgCardRenderContext;
-}) => {
-  const isHovered = ctx.hoveredId === node.id;
-  const isInLineage = ctx.activeLineage === null || ctx.activeLineage.has(node.id);
-  const isHighlighted = ctx.activeLineage !== null && ctx.activeLineage.has(node.id);
-
-  return (
-    <div
-      tabIndex={0}
-      onMouseEnter={() => ctx.onHover(node.id)}
-      onMouseLeave={() => ctx.onHover(null)}
-      onFocus={() => ctx.onHover(node.id)}
-      onBlur={() => ctx.onHover(null)}
-      className={cn(
-        "inline-flex min-w-44 cursor-default items-center justify-center gap-2 rounded-2xl border px-7 py-2.5 text-sm font-bold tracking-tight transition-all duration-200 outline-none",
-        "focus-visible:ring-ring focus-visible:ring-2",
-        tone === "bod"
-          ? "border-warning/80 bg-warning-soft text-foreground shadow-2xs"
-          : "border-primary bg-primary text-primary-foreground shadow-sm",
-        isHovered && "-translate-y-0.5 shadow-md",
-        tone === "bod" && isHighlighted && "border-warning ring-warning/20 ring-2",
-        tone === "exec" && isHighlighted && "ring-primary/25 ring-2",
-        !isInLineage && "opacity-45",
-      )}
-    >
-      {tone === "bod" ? (
-        <Crown aria-hidden className="text-warning size-4 shrink-0" />
-      ) : (
-        <BriefcaseBusiness aria-hidden className="text-primary-foreground/90 size-4 shrink-0" />
-      )}
-      <span>{resolveOrgNodeLabel(node, ctx.locale)}</span>
-    </div>
-  );
-};
-
 /**
  * Sơ đồ tổ chức HR (Architectural Executive Org Chart):
  * - Nền chấm bi kiến trúc thoáng rộng, cụm Zoom nổi kính mờ ở góc trên phải.
- * - Phân 4 tầng thị giác rõ nét (BOD · CEO · Khối chính · Đơn vị trực thuộc).
+ * - Mỗi đơn vị là một thẻ có dải màu theo tầng (BOD · CEO · Khối chính · Đơn vị trực thuộc) + nhãn số thành viên.
  * - Tương tác Lineage Highlight khi rê chuột và nút thu/mở nhánh trực tiếp tại nút cha.
  */
 export const HrOrgChartCard = ({
@@ -365,6 +393,7 @@ export const HrOrgChartCard = ({
     labels: {
       collapseBranch: t("orgChart.collapseBranch"),
       expandBranch: t("orgChart.expandBranch"),
+      members: (count) => t("orgChart.members", { count }),
     },
   };
 
@@ -415,9 +444,14 @@ export const HrOrgChartCard = ({
         <p className="text-muted-foreground py-10 text-center text-sm">{t("orgChart.empty")}</p>
       )}
       {!error && !isLoading && bod ? (
-        <div ref={viewportRef} className="max-h-[70vh] overflow-auto px-6 pt-14 pb-8 sm:pt-8">
+        <div
+          ref={viewportRef}
+          className="max-h-[70vh] overflow-auto px-3 pt-14 pb-8 sm:px-6 sm:pt-8"
+        >
           <div ref={contentRef} className="flex min-w-max flex-col items-center" style={{ zoom }}>
-            <ExecutiveNode node={bod} tone="bod" ctx={renderCtx} />
+            <div className="w-52">
+              <OrgNodeCard node={bod} tier={0} ctx={renderCtx} />
+            </div>
             {levelOne.length === 0 ? (
               <p className="text-muted-foreground py-4 text-center text-sm">
                 {t("orgChart.empty")}
@@ -431,13 +465,15 @@ export const HrOrgChartCard = ({
                       <Stem active={isExecActive} className="h-5" />
                       {exec.children.length > 0 ? (
                         <>
-                          <ExecutiveNode node={exec} tone="exec" ctx={renderCtx} />
+                          <div className="w-52">
+                            <OrgNodeCard node={exec} tier={1} ctx={renderCtx} />
+                          </div>
                           <Stem active={isExecActive} className="h-5" />
                           <OrgTreeRow nodes={exec.children} depth={0} ctx={renderCtx} />
                         </>
                       ) : (
                         <div className="w-52">
-                          <DeptCard node={exec} depth={0} ctx={renderCtx} />
+                          <OrgNodeCard node={exec} tier={2} ctx={renderCtx} />
                         </div>
                       )}
                     </div>

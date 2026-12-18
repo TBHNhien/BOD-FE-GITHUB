@@ -37,6 +37,7 @@ import {
   CRM_PROGRESS_STEPS,
   CRM_STAGE_DEFAULT_PROBABILITY,
   CRM_STAGE_TONE,
+  normalizeCrmStage,
   normalizeLeadNeedType,
   resolveCrmProgressStepIndex,
 } from "../constants/crm.constants";
@@ -88,7 +89,7 @@ export const CrmOpportunityDetailView = ({
           },
         ]
       : []),
-    { label: opty ? `${opty.code} — ${opty.name}` : id },
+    { label: opty ? (canManage ? `${opty.code} — ${opty.name}` : opty.name) : id },
   ];
 
   const stageMutation = useMutation({
@@ -139,11 +140,13 @@ export const CrmOpportunityDetailView = ({
     );
   }
 
-  const isClosed = opty.stage === "CLOSED_WON" || opty.stage === "CLOSED_LOST";
-  const currentStepIdx = resolveCrmProgressStepIndex(opty.stage);
+  const stage = normalizeCrmStage(opty.stage);
+  const isClosed = stage === "CLOSED_WON" || stage === "CLOSED_LOST";
+  const currentStepIdx = resolveCrmProgressStepIndex(stage);
   const normalizedNeed = normalizeLeadNeedType(opty.needDescription);
-  const needLabel =
-    opty.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
+  const needLabel = normalizedNeed
+    ? t(`enums.leadNeed.${normalizedNeed}`)
+    : opty.needDescriptionLabel || null;
 
   const handleDelete = () => {
     confirmDestructive({
@@ -172,7 +175,7 @@ export const CrmOpportunityDetailView = ({
   return (
     <Page
       title={opty.name}
-      subtitle={opty.code}
+      subtitle={canManage ? opty.code : opty.partnerName || opty.leadCompanyName || undefined}
       titleIcon={BriefcaseBusiness}
       breadcrumb={breadcrumb}
       actions={
@@ -224,10 +227,7 @@ export const CrmOpportunityDetailView = ({
             label={t("opportunities.fields.probability")}
             value={`${opty.probability}%`}
           />
-          <CrmKpiCard
-            label={t("opportunities.fields.stage")}
-            value={opty.stageLabel || t(`enums.stage.${opty.stage}`)}
-          />
+          <CrmKpiCard label={t("opportunities.fields.stage")} value={t(`enums.stage.${stage}`)} />
           <CrmKpiCard label={t("leads.fields.owner")} value={opty.ownerName || "—"} />
         </div>
 
@@ -242,9 +242,9 @@ export const CrmOpportunityDetailView = ({
                   className="bg-success h-full rounded-full transition-all duration-500 ease-out"
                   style={{
                     width: `${
-                      opty.stage === "CLOSED_WON"
+                      stage === "CLOSED_WON"
                         ? 100
-                        : opty.stage === "CLOSED_LOST"
+                        : stage === "CLOSED_LOST"
                           ? 0
                           : (Math.max(0, currentStepIdx) / (CRM_PROGRESS_STEPS.length - 1)) * 100
                     }%`,
@@ -255,12 +255,10 @@ export const CrmOpportunityDetailView = ({
               <ol className="relative grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
                 {CRM_PROGRESS_STEPS.map((step, idx) => {
                   const isDone =
-                    opty.stage === "CLOSED_WON" ||
-                    (opty.stage !== "CLOSED_LOST" && currentStepIdx >= 0 && idx < currentStepIdx);
+                    stage === "CLOSED_WON" ||
+                    (stage !== "CLOSED_LOST" && currentStepIdx >= 0 && idx < currentStepIdx);
                   const isCurrent =
-                    opty.stage !== "CLOSED_WON" &&
-                    opty.stage !== "CLOSED_LOST" &&
-                    idx === currentStepIdx;
+                    stage !== "CLOSED_WON" && stage !== "CLOSED_LOST" && idx === currentStepIdx;
                   const stepLabel =
                     step === "CONTRACT"
                       ? t("enums.workflowStep.CONTRACT")
@@ -315,15 +313,15 @@ export const CrmOpportunityDetailView = ({
                 <span className="text-muted-foreground mr-1 text-xs font-medium">
                   {t("opportunities.quickMoveStage")}:
                 </span>
-                {CRM_OPEN_STAGES.map((stage) => (
+                {CRM_OPEN_STAGES.map((openStage) => (
                   <AppButton
-                    key={stage}
+                    key={openStage}
                     size="sm"
-                    variant={opty.stage === stage ? "default" : "outline"}
-                    disabled={opty.stage === stage || stageMutation.isPending}
-                    onClick={() => stageMutation.mutate(stage)}
+                    variant={stage === openStage ? "default" : "outline"}
+                    disabled={stage === openStage || stageMutation.isPending}
+                    onClick={() => stageMutation.mutate(openStage)}
                   >
-                    {t(`enums.stage.${stage}`)}
+                    {t(`enums.stage.${openStage}`)}
                   </AppButton>
                 ))}
               </div>
@@ -342,12 +340,12 @@ export const CrmOpportunityDetailView = ({
           <SectionCard title={t("opportunities.infoSection")} titleIcon={FileText}>
             <CrmKeyValueList
               rows={[
-                { label: t("leads.fields.code"), value: opty.code },
+                ...(canManage ? [{ label: t("leads.fields.code"), value: opty.code }] : []),
                 {
                   label: t("opportunities.fields.stage"),
                   value: (
-                    <StatusBadge tone={CRM_STAGE_TONE[opty.stage]}>
-                      {opty.stageLabel || t(`enums.stage.${opty.stage}`)}
+                    <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
+                      {t(`enums.stage.${stage}`)}
                     </StatusBadge>
                   ),
                 },
@@ -463,13 +461,17 @@ export const CrmOpportunityDetailView = ({
             ) : (
               <ol className="divide-border divide-y">
                 {opty.stageHistories.map((entry, idx) => {
-                  const stageKey = entry.toStage ?? entry.stage;
+                  const rawStageKey = entry.toStage ?? entry.stage;
+                  const historyStage = rawStageKey ? normalizeCrmStage(rawStageKey) : null;
                   return (
                     <li key={entry.id ?? idx} className="space-y-1 py-3 first:pt-0 last:pb-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        {stageKey ? (
-                          <StatusBadge tone={CRM_STAGE_TONE[stageKey]}>
-                            {entry.stageLabel || t(`enums.stage.${stageKey}`)}
+                        {historyStage ? (
+                          <StatusBadge
+                            tone={CRM_STAGE_TONE[historyStage]}
+                            className="whitespace-nowrap"
+                          >
+                            {t(`enums.stage.${historyStage}`)}
                           </StatusBadge>
                         ) : (
                           <span className="text-foreground text-xs font-semibold">

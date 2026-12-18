@@ -133,23 +133,37 @@ export const ProjectDetailSkeleton = () => (
                 key={group}
                 className={
                   group === 0
-                    ? "space-y-3 @min-[48rem]:pr-8"
-                    : "border-muted-foreground/40 space-y-3 @min-[48rem]:border-l @min-[48rem]:border-dashed @min-[48rem]:pl-8"
+                    ? "min-w-0"
+                    : "border-muted-foreground/40 min-w-0 @min-[48rem]:border-l @min-[48rem]:border-dashed"
                 }
               >
-                <div className="border-muted-foreground/40 border-b border-dashed pb-2.5">
+                <div
+                  className={
+                    group === 0
+                      ? "border-muted-foreground/40 border-b border-dashed pb-3 @min-[48rem]:pr-6"
+                      : "border-muted-foreground/40 border-b border-dashed pb-3 @min-[48rem]:pl-6"
+                  }
+                >
                   <Skeleton className="h-4 w-32" />
                 </div>
-                {Array.from({ length: 2 }).map((__, idx) => (
-                  <div key={idx} className="flex flex-wrap items-center gap-3">
-                    <div className="min-w-0 flex-1 basis-48 space-y-1.5">
-                      <Skeleton className="h-4 w-3/4" />
-                      <Skeleton className="h-3 w-1/2" />
+                <div
+                  className={
+                    group === 0
+                      ? "space-y-3 pt-3 @min-[48rem]:pr-6"
+                      : "space-y-3 pt-3 @min-[48rem]:pl-6"
+                  }
+                >
+                  {Array.from({ length: 2 }).map((__, idx) => (
+                    <div key={idx} className="flex flex-wrap items-center gap-3">
+                      <div className="min-w-0 flex-1 basis-48 space-y-1.5">
+                        <Skeleton className="h-4 w-3/4" />
+                        <Skeleton className="h-3 w-1/2" />
+                      </div>
+                      <Skeleton className="h-8 w-20 rounded-full" />
+                      <Skeleton className="h-8 w-20 rounded-full" />
                     </div>
-                    <Skeleton className="h-8 w-20 rounded-full" />
-                    <Skeleton className="h-8 w-20 rounded-full" />
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             ))}
           </div>

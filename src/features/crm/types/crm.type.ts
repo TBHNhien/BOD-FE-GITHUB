@@ -11,7 +11,7 @@ export type CrmLeadNeedType = "PROJECT" | "SAAS" | "DIGITAL_TRANSFORMATION" | "O
 
 export type CrmOpportunityType = "NEW_BUSINESS" | "CROSS_SELL" | "UPSELL";
 
-export type CrmOpenPipelineStage = "DISCOVERY" | "EVALUATION" | "PROPOSAL" | "NEGOTIATION";
+export type CrmOpenPipelineStage = "DISCOVERY" | "PROPOSAL" | "QUOTATION" | "NEGOTIATION";
 
 export type CrmPipelineStage = CrmOpenPipelineStage | "CLOSED_WON" | "CLOSED_LOST";
 

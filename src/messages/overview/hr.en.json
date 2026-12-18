@@ -85,7 +85,8 @@
       "in": "Zoom in",
       "out": "Zoom out",
       "fit": "Fit to view"
-    }
+    },
+    "members": "{count} members"
   },
   "structure": {
     "title": "Departments",

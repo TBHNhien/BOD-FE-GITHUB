@@ -43,8 +43,8 @@ export const CRM_LEAD_STATUSES: readonly CrmLeadStatus[] = [
   "NEW",
   "CONTACTED",
   "QUALIFIED",
-  "CONVERTED",
   "DISQUALIFIED",
+  "CONVERTED",
 ];
 
 export const CRM_EDITABLE_LEAD_STATUSES: readonly Exclude<CrmLeadStatus, "CONVERTED">[] = [
@@ -65,8 +65,8 @@ export const CRM_CROSS_SELL_TYPES: readonly Extract<CrmOpportunityType, "CROSS_S
 
 export const CRM_OPEN_STAGES: readonly CrmOpenPipelineStage[] = [
   "DISCOVERY",
-  "EVALUATION",
   "PROPOSAL",
+  "QUOTATION",
   "NEGOTIATION",
 ];
 
@@ -75,6 +75,13 @@ export const CRM_ALL_STAGES: readonly CrmPipelineStage[] = [
   "CLOSED_WON",
   "CLOSED_LOST",
 ];
+
+export const normalizeCrmStage = (stage: string): CrmPipelineStage => {
+  const upper = stage.trim().toUpperCase();
+  if (upper === "EVALUATION") return "DISCOVERY";
+  if ((CRM_ALL_STAGES as readonly string[]).includes(upper)) return upper as CrmPipelineStage;
+  return "DISCOVERY";
+};
 
 export const CRM_WORKFLOW_STEPS: readonly CrmWorkflowStep[] = [
   "QUALIFY",
@@ -87,25 +94,26 @@ export type CrmProgressStep = CrmOpenPipelineStage | Extract<CrmWorkflowStep, "C
 
 export const CRM_PROGRESS_STEPS: readonly CrmProgressStep[] = [
   "DISCOVERY",
-  "EVALUATION",
   "PROPOSAL",
+  "QUOTATION",
   "NEGOTIATION",
   "CONTRACT",
 ];
 
 export const resolveCrmProgressStepIndex = (stage: CrmPipelineStage): number => {
-  if (stage === "DISCOVERY") return 0;
-  if (stage === "EVALUATION") return 1;
-  if (stage === "PROPOSAL") return 2;
-  if (stage === "NEGOTIATION") return 3;
-  if (stage === "CLOSED_WON") return 4;
+  const normalized = normalizeCrmStage(stage);
+  if (normalized === "DISCOVERY") return 0;
+  if (normalized === "PROPOSAL") return 1;
+  if (normalized === "QUOTATION") return 2;
+  if (normalized === "NEGOTIATION") return 3;
+  if (normalized === "CLOSED_WON") return 4;
   return -1;
 };
 
 export const CRM_STAGE_DEFAULT_PROBABILITY: Record<CrmPipelineStage, number> = {
   DISCOVERY: 20,
-  EVALUATION: 40,
-  PROPOSAL: 60,
+  PROPOSAL: 40,
+  QUOTATION: 60,
   NEGOTIATION: 80,
   CLOSED_WON: 100,
   CLOSED_LOST: 0,
@@ -127,8 +135,8 @@ export const CRM_LEAD_STATUS_TONE: Record<CrmLeadStatus, StatusTone> = {
 
 export const CRM_STAGE_TONE: Record<CrmPipelineStage, StatusTone> = {
   DISCOVERY: "info",
-  EVALUATION: "warning",
-  PROPOSAL: "info",
+  PROPOSAL: "warning",
+  QUOTATION: "info",
   NEGOTIATION: "success",
   CLOSED_WON: "success",
   CLOSED_LOST: "danger",
@@ -136,8 +144,8 @@ export const CRM_STAGE_TONE: Record<CrmPipelineStage, StatusTone> = {
 
 export const CRM_STAGE_COLOR: Record<CrmOpenPipelineStage, string> = {
   DISCOVERY: "var(--chart-4)",
-  EVALUATION: "var(--chart-2)",
-  PROPOSAL: "var(--chart-3)",
+  PROPOSAL: "var(--chart-2)",
+  QUOTATION: "var(--chart-3)",
   NEGOTIATION: "var(--chart-1)",
 };
 
@@ -146,14 +154,14 @@ export const CRM_LEAD_STATUS_COLOR: Record<CrmLeadStatus, string> = {
   NEW: "var(--chart-4)",
   CONTACTED: "var(--chart-2)",
   QUALIFIED: "var(--chart-3)",
-  CONVERTED: "var(--chart-1)",
   DISQUALIFIED: "var(--muted-foreground)",
+  CONVERTED: "var(--chart-1)",
 };
 
 export const CRM_PIPELINE_STAGE_COLOR: Record<CrmPipelineStage, string> = {
   DISCOVERY: "var(--chart-4)",
-  EVALUATION: "var(--chart-5)",
-  PROPOSAL: "var(--chart-2)",
+  PROPOSAL: "var(--chart-5)",
+  QUOTATION: "var(--chart-2)",
   NEGOTIATION: "var(--chart-1)",
   CLOSED_WON: "var(--success)",
   CLOSED_LOST: "var(--destructive)",

@@ -30,6 +30,7 @@ import {
   CRM_LEAD_SOURCES,
   CRM_LEAD_STATUSES,
   CRM_LEAD_STATUS_TONE,
+  CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
@@ -258,22 +259,47 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
       {!leadsQuery.isLoading && !leadsQuery.error && items.length > 0 && (
         <div className="space-y-5">
           <section aria-label={t("leads.title")} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {items.map((lead) => (
-              <button
-                key={lead.id}
-                type="button"
-                disabled={!can("CrmLead.Read")}
-                onClick={() => router.push(detailHref(lead.id))}
-                className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-muted-foreground font-mono text-xs font-medium">
-                        {lead.code}
-                      </p>
+            {items.map((lead) => {
+              const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+              const needLabel = normalizedNeed
+                ? t(`enums.leadNeed.${normalizedNeed}`)
+                : lead.needDescriptionLabel || null;
+              const contactChannelLabel = lead.phone
+                ? t("leads.fields.phone")
+                : lead.email
+                  ? t("leads.fields.email")
+                  : t("leads.fields.phone");
+              const contactChannelValue = lead.phone || lead.email || "—";
+
+              return (
+                <button
+                  key={lead.id}
+                  type="button"
+                  disabled={!can("CrmLead.Read")}
+                  onClick={() => router.push(detailHref(lead.id))}
+                  className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container flex w-full cursor-pointer flex-col justify-between gap-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <TruncatedText
+                        text={lead.name || lead.companyName}
+                        lines={1}
+                        className="text-foreground text-base leading-snug font-bold tracking-tight"
+                      />
+                      {Boolean(lead.name) && lead.name !== lead.companyName && (
+                        <TruncatedText
+                          text={lead.companyName}
+                          lines={1}
+                          className="text-muted-foreground text-xs font-medium"
+                        />
+                      )}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
                       {Boolean(lead.partnerStatus) && (
-                        <StatusBadge tone={resolveCustomerStatusTone(lead.partnerStatus!)}>
+                        <StatusBadge
+                          tone={resolveCustomerStatusTone(lead.partnerStatus!)}
+                          className="whitespace-nowrap"
+                        >
                           {lead.partnerStatus === "ACTIVE" ||
                           lead.partnerStatus === "DRAFT" ||
                           lead.partnerStatus === "INACTIVE"
@@ -281,60 +307,90 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                             : lead.partnerStatus}
                         </StatusBadge>
                       )}
+                      <StatusBadge
+                        tone={CRM_LEAD_STATUS_TONE[lead.status]}
+                        className="whitespace-nowrap"
+                      >
+                        {t(`enums.leadStatus.${lead.status}`)}
+                      </StatusBadge>
                     </div>
-                    <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                      {lead.name || lead.companyName}
-                    </h3>
-                    {Boolean(lead.name) && lead.name !== lead.companyName && (
-                      <p className="text-muted-foreground text-xs font-medium">
-                        {lead.companyName}
-                      </p>
-                    )}
-                    {(() => {
-                      const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
-                      const needLabel =
-                        lead.needDescriptionLabel ||
-                        (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
-                      return needLabel ? (
-                        <p className="text-muted-foreground text-xs">
-                          {t("leads.fields.needDescription")}:{" "}
-                          <span className="text-foreground font-medium">{needLabel}</span>
-                        </p>
-                      ) : null;
-                    })()}
                   </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <StatusBadge tone={CRM_LEAD_STATUS_TONE[lead.status]}>
-                      {t(`enums.leadStatus.${lead.status}`)}
-                    </StatusBadge>
-                    <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
-                      {t(`enums.priority.${lead.priority}`)}
-                    </StatusBadge>
-                  </div>
-                </div>
 
-                <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">
-                  <div className="min-w-0 space-y-0.5">
-                    <dt className="text-muted-foreground">{t("leads.fields.source")}</dt>
-                    <dd className="text-foreground font-semibold">
-                      {t(`enums.leadSource.${lead.source}`)}
-                    </dd>
+                  <div className="border-border/70 space-y-3 border-t pt-3">
+                    <div className="space-y-1.5">
+                      <p className="text-muted-foreground text-[11px] font-semibold tracking-wide">
+                        {t("leads.infoSection")}
+                      </p>
+                      <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs @min-[24rem]:grid-cols-3">
+                        <div className="min-w-0 space-y-0.5">
+                          <dt className="text-muted-foreground whitespace-nowrap">
+                            {t("leads.fields.contactName")}
+                          </dt>
+                          <dd className="text-foreground font-semibold">
+                            <TruncatedText text={lead.contactName || "—"} lines={1} />
+                          </dd>
+                        </div>
+                        <div className="min-w-0 space-y-0.5">
+                          <dt className="text-muted-foreground whitespace-nowrap">
+                            {contactChannelLabel}
+                          </dt>
+                          <dd className="text-foreground font-semibold tabular-nums">
+                            <TruncatedText text={contactChannelValue} lines={1} />
+                          </dd>
+                        </div>
+                        <div className="col-span-2 min-w-0 space-y-0.5 @min-[24rem]:col-span-1">
+                          <dt className="text-muted-foreground whitespace-nowrap">
+                            {t("leads.fields.owner")}
+                          </dt>
+                          <dd className="text-foreground font-semibold">
+                            <TruncatedText text={lead.ownerName || "—"} lines={1} />
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <div className="border-border/60 space-y-1.5 border-t border-dashed pt-2.5">
+                      <p className="text-muted-foreground text-[11px] font-semibold tracking-wide">
+                        {t("leads.classificationSection")}
+                      </p>
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {needLabel && (
+                            <StatusBadge
+                              tone={normalizedNeed ? CRM_NEED_TYPE_TONE[normalizedNeed] : "neutral"}
+                              className="whitespace-nowrap"
+                            >
+                              {needLabel}
+                            </StatusBadge>
+                          )}
+                          <StatusBadge
+                            tone={CRM_PRIORITY_TONE[lead.priority]}
+                            className="whitespace-nowrap"
+                          >
+                            {t(`enums.priority.${lead.priority}`)}
+                          </StatusBadge>
+                        </div>
+                        <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 truncate">
+                          <span className="text-foreground shrink-0 font-medium whitespace-nowrap">
+                            {t(`enums.leadSource.${lead.source}`)}
+                          </span>
+                          {Boolean(lead.industryName) && (
+                            <>
+                              <span aria-hidden>·</span>
+                              <TruncatedText
+                                text={lead.industryName!}
+                                lines={1}
+                                className="min-w-0"
+                              />
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="min-w-0 space-y-0.5">
-                    <dt className="text-muted-foreground">{t("leads.fields.owner")}</dt>
-                    <dd className="text-foreground font-semibold">
-                      <TruncatedText text={lead.ownerName || "—"} lines={1} />
-                    </dd>
-                  </div>
-                  <div className="min-w-0 space-y-0.5">
-                    <dt className="text-muted-foreground">{t("leads.fields.industry")}</dt>
-                    <dd className="text-foreground font-semibold">
-                      <TruncatedText text={lead.industryName || "—"} lines={1} />
-                    </dd>
-                  </div>
-                </dl>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </section>
 
           <DataPagination

@@ -646,26 +646,50 @@ const DocGroup = ({
   busyId,
   onView,
   onDownload,
-  className,
+  side,
 }: {
   title: string;
   docs: readonly ProjectDocumentItem[];
-  className?: string;
+  /** Cột trái / phải khi thẻ đủ rộng: lề trong đặt ở tiêu đề + danh sách để nét đứt ngang chạy liền tới vạch dọc. */
+  side: "left" | "right";
   busyId: number | null;
   onView: (doc: ProjectDocumentItem) => void;
   onDownload: (doc: ProjectDocumentItem) => void;
 }) => {
   const t = useTranslations("projectBase.detail.contract");
   return (
-    <div className={cn("min-w-0", className)}>
-      <p className="text-foreground border-muted-foreground/40 flex items-center gap-2 border-b border-dashed pb-2.5 text-sm font-semibold">
+    <div
+      className={cn(
+        "min-w-0",
+        side === "right" &&
+          "border-muted-foreground/40 @min-[48rem]:border-l @min-[48rem]:border-dashed",
+      )}
+    >
+      <p
+        className={cn(
+          "text-foreground border-muted-foreground/40 flex items-center gap-2 border-b border-dashed pb-3 text-sm font-semibold",
+          side === "left" ? "@min-[48rem]:pr-6" : "@min-[48rem]:pl-6",
+        )}
+      >
         <FolderOpen aria-hidden className="text-primary size-4 shrink-0" />
         {title}
       </p>
       {docs.length === 0 ? (
-        <p className="text-muted-foreground py-4 text-sm">{t("groupEmpty")}</p>
+        <p
+          className={cn(
+            "text-muted-foreground py-4 text-sm",
+            side === "left" ? "@min-[48rem]:pr-6" : "@min-[48rem]:pl-6",
+          )}
+        >
+          {t("groupEmpty")}
+        </p>
       ) : (
-        <ul className="divide-border mt-1 divide-y divide-dashed">
+        <ul
+          className={cn(
+            "divide-border divide-y",
+            side === "left" ? "@min-[48rem]:pr-6" : "@min-[48rem]:pl-6",
+          )}
+        >
           {docs.map((doc) => {
             const busy = busyId === doc.file.fileAttachmentId;
             return (
@@ -760,10 +784,10 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
     <div className="space-y-5">
       <SectionCard title={t("contract.docsTitle")} titleIcon={FileText}>
         <div className="@container">
-          {/* Nét đứt ngăn tiêu đề với danh sách, và ngăn dọc 2 cột khi thẻ đủ rộng. */}
+          {/* Dạng bảng: 1 nét đứt ngang liền dưới 2 tiêu đề, 1 nét đứt dọc cao hết 2 cột, gặp nhau ở giữa. */}
           <div className="grid grid-cols-1 gap-5 @min-[48rem]:grid-cols-2 @min-[48rem]:gap-0">
             <DocGroup
-              className="@min-[48rem]:pr-8"
+              side="left"
               title={t("contract.sow")}
               docs={sowDocs}
               busyId={busyId}
@@ -771,7 +795,7 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
               onDownload={onDownload}
             />
             <DocGroup
-              className="border-muted-foreground/40 @min-[48rem]:border-l @min-[48rem]:border-dashed @min-[48rem]:pl-8"
+              side="right"
               title={t("contract.contractDocs")}
               docs={contractDocs}
               busyId={busyId}

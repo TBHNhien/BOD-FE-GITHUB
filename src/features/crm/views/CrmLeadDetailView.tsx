@@ -8,8 +8,8 @@ import {
   ArrowRight,
   ArrowRightLeft,
   BriefcaseBusiness,
-  FileText,
   Pencil,
+  Tag,
   Trash2,
   UserPlus,
 } from "lucide-react";
@@ -29,8 +29,10 @@ import { PATHS } from "@/shared/config/paths";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_LEAD_STATUS_TONE,
+  CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
   CRM_STAGE_TONE,
+  normalizeCrmStage,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
@@ -70,7 +72,9 @@ export const CrmLeadDetailView = ({
   const leadDisplayName = lead ? lead.name || lead.companyName : id;
   const breadcrumb = [
     ...(canReadList ? [{ label: t("leads.title"), href: listHref }] : []),
-    { label: lead ? `${lead.code} — ${leadDisplayName}` : id },
+    {
+      label: lead ? (canManage ? `${lead.code} — ${leadDisplayName}` : leadDisplayName) : id,
+    },
   ];
 
   if (detailQuery.isLoading) {
@@ -120,10 +124,22 @@ export const CrmLeadDetailView = ({
     });
   };
 
+  const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
+  const needLabel = normalizedNeed
+    ? t(`enums.leadNeed.${normalizedNeed}`)
+    : lead.needDescriptionLabel || null;
+  const pageSubtitle = canManage
+    ? lead.name
+      ? `${lead.code} · ${lead.companyName}`
+      : lead.code
+    : lead.name && lead.name !== lead.companyName
+      ? lead.companyName
+      : undefined;
+
   return (
     <Page
       title={lead.name || lead.companyName}
-      subtitle={lead.name ? `${lead.code} · ${lead.companyName}` : lead.code}
+      subtitle={pageSubtitle}
       titleIcon={UserPlus}
       breadcrumb={breadcrumb}
       actions={
@@ -182,39 +198,18 @@ export const CrmLeadDetailView = ({
           <SectionCard title={t("leads.infoSection")} titleIcon={UserPlus}>
             <CrmKeyValueList
               rows={[
-                { label: t("leads.fields.code"), value: lead.code },
+                ...(canManage ? [{ label: t("leads.fields.code"), value: lead.code }] : []),
                 { label: t("leads.fields.name"), value: lead.name || "—" },
                 { label: t("leads.fields.companyName"), value: lead.companyName || "—" },
-                {
-                  label: t("leads.fields.status"),
-                  value: (
-                    <StatusBadge tone={CRM_LEAD_STATUS_TONE[lead.status]}>
-                      {t(`enums.leadStatus.${lead.status}`)}
-                    </StatusBadge>
-                  ),
-                },
-                {
-                  label: t("leads.fields.priority"),
-                  value: (
-                    <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
-                      {t(`enums.priority.${lead.priority}`)}
-                    </StatusBadge>
-                  ),
-                },
-                {
-                  label: t("leads.fields.source"),
-                  value: t(`enums.leadSource.${lead.source}`),
-                },
                 { label: t("leads.fields.contactName"), value: lead.contactName || "—" },
-                { label: t("leads.fields.email"), value: lead.email || "—" },
                 { label: t("leads.fields.phone"), value: lead.phone || "—" },
-                { label: t("leads.fields.industry"), value: lead.industryName || "—" },
+                { label: t("leads.fields.email"), value: lead.email || "—" },
                 { label: t("leads.fields.owner"), value: lead.ownerName || "—" },
                 {
                   label: t("leads.fields.partner"),
                   value:
                     lead.partnerId && lead.partnerName ? (
-                      <span className="inline-flex flex-wrap items-center gap-2">
+                      <span className="inline-flex flex-wrap items-center justify-end gap-2">
                         {canManage && can("CrmCustomer.Read") ? (
                           <Link
                             href={PATHS.CRM.CUSTOMER_DETAIL(lead.partnerId)}
@@ -233,7 +228,10 @@ export const CrmLeadDetailView = ({
                           lead.partnerName
                         )}
                         {Boolean(lead.partnerStatus) && (
-                          <StatusBadge tone={resolveCustomerStatusTone(lead.partnerStatus!)}>
+                          <StatusBadge
+                            tone={resolveCustomerStatusTone(lead.partnerStatus!)}
+                            className="whitespace-nowrap"
+                          >
                             {lead.partnerStatus === "ACTIVE" ||
                             lead.partnerStatus === "DRAFT" ||
                             lead.partnerStatus === "INACTIVE"
@@ -246,36 +244,58 @@ export const CrmLeadDetailView = ({
                       "—"
                     ),
                 },
-                { label: t("leads.fields.createdAt"), value: formatCrmDate(lead.createdAt) },
-                { label: t("leads.fields.updatedAt"), value: formatCrmDate(lead.updatedAt) },
               ]}
             />
           </SectionCard>
 
-          <SectionCard title={t("leads.needAndNotes")} titleIcon={FileText}>
-            <div className="space-y-4 text-sm">
-              <div className="space-y-1">
-                <p className="text-muted-foreground text-xs font-medium">
-                  {t("leads.fields.needDescription")}
-                </p>
-                <p className="text-foreground leading-relaxed">
-                  {(() => {
-                    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
-                    return (
-                      lead.needDescriptionLabel ||
-                      (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null) ||
-                      "—"
-                    );
-                  })()}
-                </p>
-              </div>
-              <div className="border-border/70 space-y-1 border-t pt-4">
-                <p className="text-muted-foreground text-xs font-medium">
-                  {t("leads.fields.notes")}
-                </p>
-                <p className="text-foreground leading-relaxed">{lead.notes || "—"}</p>
-              </div>
-            </div>
+          <SectionCard title={t("leads.classificationSection")} titleIcon={Tag}>
+            <CrmKeyValueList
+              rows={[
+                {
+                  label: t("leads.fields.status"),
+                  value: (
+                    <StatusBadge
+                      tone={CRM_LEAD_STATUS_TONE[lead.status]}
+                      className="whitespace-nowrap"
+                    >
+                      {t(`enums.leadStatus.${lead.status}`)}
+                    </StatusBadge>
+                  ),
+                },
+                {
+                  label: t("leads.fields.needDescription"),
+                  value: needLabel ? (
+                    <StatusBadge
+                      tone={normalizedNeed ? CRM_NEED_TYPE_TONE[normalizedNeed] : "neutral"}
+                      className="whitespace-nowrap"
+                    >
+                      {needLabel}
+                    </StatusBadge>
+                  ) : (
+                    "—"
+                  ),
+                },
+                {
+                  label: t("leads.fields.priority"),
+                  value: (
+                    <StatusBadge
+                      tone={CRM_PRIORITY_TONE[lead.priority]}
+                      className="whitespace-nowrap"
+                    >
+                      {t(`enums.priority.${lead.priority}`)}
+                    </StatusBadge>
+                  ),
+                },
+                {
+                  label: t("leads.fields.source"),
+                  value: t(`enums.leadSource.${lead.source}`),
+                },
+                { label: t("leads.fields.industry"), value: lead.industryName || "—" },
+                { label: t("leads.fields.createdAt"), value: formatCrmDate(lead.createdAt) },
+                { label: t("leads.fields.updatedAt"), value: formatCrmDate(lead.updatedAt) },
+                ...(lead.notes ? [{ label: t("leads.fields.notes"), value: lead.notes }] : []),
+              ]}
+            />
           </SectionCard>
         </div>
 
@@ -284,35 +304,40 @@ export const CrmLeadDetailView = ({
             <p className="text-muted-foreground text-sm">{t("leads.noOpportunities")}</p>
           ) : (
             <ul className="divide-border divide-y">
-              {lead.opportunities.map((opty) => (
-                <li
-                  key={opty.id}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    {can("CrmOpportunity.Read") ? (
-                      <Link
-                        href={opportunityHref(opty.id)}
-                        className="text-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm font-semibold"
-                      >
-                        <span>{opty.name}</span>
-                        <ArrowRight className="size-3.5" aria-hidden />
-                      </Link>
-                    ) : (
-                      <p className="text-foreground text-sm font-semibold">{opty.name}</p>
-                    )}
-                    <p className="text-muted-foreground font-mono text-xs">{opty.code}</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-foreground text-sm font-bold tabular-nums">
-                      {formatVndCurrency(opty.expectedValue)}
-                    </span>
-                    <StatusBadge tone={CRM_STAGE_TONE[opty.stage]}>
-                      {opty.stageLabel || t(`enums.stage.${opty.stage}`)}
-                    </StatusBadge>
-                  </div>
-                </li>
-              ))}
+              {lead.opportunities.map((opty) => {
+                const stage = normalizeCrmStage(opty.stage);
+                return (
+                  <li
+                    key={opty.id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      {can("CrmOpportunity.Read") ? (
+                        <Link
+                          href={opportunityHref(opty.id)}
+                          className="text-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm font-semibold"
+                        >
+                          <span>{opty.name}</span>
+                          <ArrowRight className="size-3.5" aria-hidden />
+                        </Link>
+                      ) : (
+                        <p className="text-foreground text-sm font-semibold">{opty.name}</p>
+                      )}
+                      {canManage && (
+                        <p className="text-muted-foreground font-mono text-xs">{opty.code}</p>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-foreground text-sm font-bold tabular-nums">
+                        {formatVndCurrency(opty.expectedValue)}
+                      </span>
+                      <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
+                        {t(`enums.stage.${stage}`)}
+                      </StatusBadge>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </SectionCard>

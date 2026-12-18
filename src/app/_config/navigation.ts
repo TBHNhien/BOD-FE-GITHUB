@@ -221,6 +221,12 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
     children: [
       {
+        key: "crmOverview",
+        href: PATHS.CRM.ROOT,
+        labelKey: "crmOverview",
+        policy: "CrmAnalytics.FunnelRead",
+      },
+      {
         key: "crmLeads",
         href: PATHS.CRM.LEADS,
         labelKey: "crmLeads",

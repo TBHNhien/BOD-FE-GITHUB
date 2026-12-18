@@ -38,6 +38,7 @@ import {
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_DEFAULT_PROBABILITY,
   CRM_STAGE_TONE,
+  normalizeCrmStage,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
@@ -52,8 +53,8 @@ import type { CrmOpenPipelineStage, CrmOpportunityListItem } from "../types/crm.
 
 const COLUMN_TOP_BORDER: Record<CrmOpenPipelineStage, string> = {
   DISCOVERY: "border-t-chart-4",
-  EVALUATION: "border-t-chart-5",
-  PROPOSAL: "border-t-chart-2",
+  PROPOSAL: "border-t-chart-5",
+  QUOTATION: "border-t-chart-2",
   NEGOTIATION: "border-t-chart-1",
 };
 
@@ -353,7 +354,7 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                         <header className="space-y-1">
                           <div className="flex items-baseline justify-between gap-2">
                             <h2 className="text-foreground text-sm font-bold tracking-tight">
-                              {col.stageLabel || t(`enums.stage.${col.stage}`)}
+                              {t(`enums.stage.${col.stage}`)}
                             </h2>
                             <span className="text-muted-foreground text-xs font-medium tabular-nums">
                               {t("opportunities.dealsCount", { count: formatNumber(col.count) })}
@@ -434,9 +435,9 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                                 <div className="flex flex-wrap items-center justify-end gap-1.5">
                                   {(() => {
                                     const need = normalizeLeadNeedType(item.needDescription);
-                                    const needLabel =
-                                      item.needDescriptionLabel ||
-                                      (need ? t(`enums.leadNeed.${need}`) : null);
+                                    const needLabel = need
+                                      ? t(`enums.leadNeed.${need}`)
+                                      : item.needDescriptionLabel || null;
                                     return needLabel ? (
                                       <StatusBadge
                                         tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
@@ -489,8 +490,10 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
               >
                 {listItems.map((item) => {
                   const need = normalizeLeadNeedType(item.needDescription);
-                  const needLabel =
-                    item.needDescriptionLabel || (need ? t(`enums.leadNeed.${need}`) : null);
+                  const needLabel = need
+                    ? t(`enums.leadNeed.${need}`)
+                    : item.needDescriptionLabel || null;
+                  const stage = normalizeCrmStage(item.stage);
 
                   const Card = !canManage && can("CrmOpportunity.Read") ? Link : "div";
                   const CardLink = canManage ? "button" : "div";
@@ -507,17 +510,23 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                           onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
                           className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
                         >
-                          <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
-                          <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                            {item.name}
-                          </h3>
-                          <p className="text-muted-foreground text-xs">
-                            {item.partnerName || item.leadCompanyName || "—"}
-                          </p>
+                          {canManage && (
+                            <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
+                          )}
+                          <TruncatedText
+                            text={item.name}
+                            lines={1}
+                            className="text-foreground text-base leading-snug font-bold tracking-tight"
+                          />
+                          <TruncatedText
+                            text={item.partnerName || item.leadCompanyName || "—"}
+                            lines={1}
+                            className="text-muted-foreground text-xs"
+                          />
                         </CardLink>
                         <div className="flex shrink-0 flex-col items-end gap-2">
-                          <StatusBadge tone={CRM_STAGE_TONE[item.stage]}>
-                            {item.stageLabel || t(`enums.stage.${item.stage}`)}
+                          <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
+                            {t(`enums.stage.${stage}`)}
                           </StatusBadge>
                           <Can policy="CrmOpportunity.Delete" when={canManage}>
                             <AppButton

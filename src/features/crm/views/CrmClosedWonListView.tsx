@@ -25,6 +25,7 @@ import {
   CRM_LEAD_NEED_TYPES,
   CRM_OPPORTUNITY_TYPES,
   CRM_STAGE_TONE,
+  normalizeCrmStage,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { CrmClosedWonCardsSkeleton } from "../components/skeletons/CrmClosedWonListSkeleton";
@@ -131,8 +132,10 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
               >
                 {items.map((item) => {
                   const need = normalizeLeadNeedType(item.needDescription);
-                  const needLabel =
-                    item.needDescriptionLabel || (need ? t(`enums.leadNeed.${need}`) : null);
+                  const needLabel = need
+                    ? t(`enums.leadNeed.${need}`)
+                    : item.needDescriptionLabel || null;
+                  const stage = normalizeCrmStage(item.stage);
                   return (
                     <button
                       key={item.id}
@@ -148,25 +151,34 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                       className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-1">
-                          <p className="text-muted-foreground font-mono text-xs font-medium">
-                            {item.code}
-                          </p>
-                          <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
-                            {item.name}
-                          </h3>
-                          <p className="text-muted-foreground text-xs font-medium">
-                            {item.partnerName || item.leadCompanyName || "—"}
-                          </p>
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          {canManage && (
+                            <p className="text-muted-foreground font-mono text-xs font-medium">
+                              {item.code}
+                            </p>
+                          )}
+                          <TruncatedText
+                            text={item.name}
+                            lines={1}
+                            className="text-foreground text-base leading-snug font-bold tracking-tight"
+                          />
+                          <TruncatedText
+                            text={item.partnerName || item.leadCompanyName || "—"}
+                            lines={1}
+                            className="text-muted-foreground text-xs font-medium"
+                          />
                           {Boolean(needLabel) && (
-                            <p className="text-muted-foreground text-xs">
+                            <p className="text-muted-foreground truncate text-xs">
                               {t("leads.fields.needDescription")}:{" "}
                               <span className="text-foreground font-medium">{needLabel}</span>
                             </p>
                           )}
                         </div>
-                        <StatusBadge tone={CRM_STAGE_TONE[item.stage]} className="shrink-0">
-                          {item.stageLabel || t(`enums.stage.${item.stage}`)}
+                        <StatusBadge
+                          tone={CRM_STAGE_TONE[stage]}
+                          className="shrink-0 whitespace-nowrap"
+                        >
+                          {t(`enums.stage.${stage}`)}
                         </StatusBadge>
                       </div>
                       <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">

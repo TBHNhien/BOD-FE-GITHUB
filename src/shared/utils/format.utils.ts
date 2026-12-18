@@ -82,11 +82,15 @@ export const formatBillionVnd = (
 const BILLION = 1_000_000_000;
 const MILLION = 1_000_000;
 
-/** VND thô từ BE (số nguyên đồng) → "X,X tỷ" / "X,X triệu" / "X đ". */
+/**
+ * VND thô từ BE (số nguyên đồng) → "X,XXX tỷ" / "X,X triệu" / "X đ".
+ * Phần tỷ dùng cùng độ chính xác với `formatBillionVnd` (tối đa 3 chữ số thập phân, chỉ đạo BOD 16/12)
+ * để số ở biểu đồ và ô KPI không lệch nhau (2,67 tỷ không bị làm tròn thành 2,7 tỷ).
+ */
 export const formatVndCurrency = (amount: number | null | undefined): string => {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
   const abs = Math.abs(amount);
-  if (abs >= BILLION) return `${viMoneyFormatter.format(amount / BILLION)} tỷ`;
+  if (abs >= BILLION) return `${viBillionFormatter.format(amount / BILLION)} tỷ`;
   if (abs >= MILLION) return `${viMoneyFormatter.format(amount / MILLION)} triệu`;
   return `${viNumberFormatter.format(amount)} đ`;
 };

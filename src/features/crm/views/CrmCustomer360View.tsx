@@ -40,6 +40,7 @@ import {
   CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_TONE,
+  normalizeCrmStage,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
@@ -368,9 +369,14 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                         <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[opty.opportunityType]}>
                           {t(`enums.opportunityType.${opty.opportunityType}`)}
                         </StatusBadge>
-                        <StatusBadge tone={CRM_STAGE_TONE[opty.stage]}>
-                          {opty.stageLabel || t(`enums.stage.${opty.stage}`)}
-                        </StatusBadge>
+                        {(() => {
+                          const stage = normalizeCrmStage(opty.stage);
+                          return (
+                            <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
+                              {t(`enums.stage.${stage}`)}
+                            </StatusBadge>
+                          );
+                        })()}
                       </div>
                     </li>
                   ))}
