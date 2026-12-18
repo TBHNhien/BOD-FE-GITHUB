@@ -1,3 +1,4 @@
+import { ProductDocumentsSkeleton } from "./ProductDocumentsSkeleton";
 import type { ReactNode } from "react";
 import { PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
 
@@ -38,6 +39,10 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       </div>
     )}
 
+    <div className="space-y-4">
+      <Skeleton className="h-4 w-32" />
+      <Skeleton className="h-16 w-full rounded-xl" />
+    </div>
     <FormSectionSkeleton>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FieldSkeleton />
@@ -64,6 +69,13 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       <FieldSkeleton />
       <FieldSkeleton tall />
     </FormSectionSkeleton>
+    <ProductDocumentsSkeleton />
+    {summary && (
+      <>
+        <Skeleton className="h-32 w-full rounded-2xl" />
+        <Skeleton className="h-32 w-full rounded-2xl" />
+      </>
+    )}
   </SkeletonStatus>
 );
 
@@ -71,7 +83,7 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
 export const ProductFormPageSkeleton = ({ summary = false }: { summary?: boolean }) => (
   <div className="space-y-6">
     <Skeleton className="h-4 w-48" />
-    <PageSkeleton actions={3}>
+    <PageSkeleton withIcon actions={3}>
       <ProductFormSkeleton summary={summary} />
     </PageSkeleton>
   </div>

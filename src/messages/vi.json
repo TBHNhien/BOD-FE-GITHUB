@@ -117,6 +117,7 @@
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
     "industries": "Danh Mục Lĩnh Vực",
+    "resourceRoles": "Chi Phí Vai Trò Nhân Sự",
     "saasCategories": "Danh mục thẻ MebiOS",
     "settings": "Cấu Hình Hệ Thống",
     "roles": "Phân quyền",
@@ -347,6 +348,7 @@
     }
   },
   "projects": {
+    "searchPlaceholder": "Tìm kiếm theo tên dự án...",
     "title": "Quản Lý Dự Án",
     "subtitle": "Chuẩn hoá tài sản dự án trọng điểm làm tiền đề nhân rộng sản phẩm MebiOS",
     "createTitle": "Khởi Tạo Dự Án Mới",
@@ -629,17 +631,10 @@
       "title": "Cơ Cấu Nhân Sự",
       "total": "Tổng {count} người",
       "headcount": "Số lượng",
-      "costPerMember": "Chi phí mỗi thành viên",
       "subtotal": "Tạm tính: {value}",
       "totalCost": "Chi phí nhân sự tạm tính {value}",
-      "roles": {
-        "dev": "DEV",
-        "ba": "BA",
-        "qa": "QA",
-        "implementation": "Triển khai",
-        "supportOps": "Hỗ trợ & vận hành",
-        "pmo": "PMO"
-      }
+      "noRoles": "Chưa có vai trò nhân sự đang dùng. Thêm ở Cấu Hình Hệ Thống → Danh mục → Chi Phí Vai Trò Nhân Sự.",
+      "inactiveRole": "Ngừng dùng"
     },
     "milestones": {
       "title": "Tiến Trình Dự Án",
@@ -820,7 +815,6 @@
         "CANCELED": "Đã huỷ"
       }
     },
-    "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}",
     "kanbanMoveLabel": "Chuyển trạng thái:",
     "productRelations": {
@@ -831,7 +825,7 @@
     },
     "statusMoved": "Đã chuyển trạng thái dự án.",
     "statusMovingTo": "Đang chuyển sang “{status}”…",
-    "statusIncoming": "Đang nhận dự án {code}…",
+    "statusIncoming": "Đang nhận dự án {name}…",
     "statusChangeReasonTitle": "Nhập lý do điều chỉnh trạng thái",
     "statusChangeReasonDescription": "“{name}”: {from} → {to}. Dự án đã đóng nên BE yêu cầu lý do.",
     "statusChangeReasonConfirm": "Xác nhận chuyển trạng thái",
@@ -1253,7 +1247,57 @@
         "statusSubtitle": "Số sản phẩm theo trạng thái vận hành",
         "productCount": "{count} sản phẩm"
       }
-    }
+    },
+    "documents": {
+      "title": "Tài Liệu Sản Phẩm",
+      "add": "Thêm tài liệu",
+      "createTitle": "Thêm tài liệu sản phẩm",
+      "editTitle": "Sửa tài liệu sản phẩm",
+      "types": {
+        "INTRODUCTION": "Giới thiệu sản phẩm",
+        "CONTRACT_TEMPLATE": "Hợp đồng mẫu"
+      },
+      "fields": {
+        "type": "Loại tài liệu",
+        "displayName": "Tên tài liệu",
+        "date": "Ngày tài liệu",
+        "notes": "Ghi chú",
+        "allowAiRead": "Cho phép AI đọc tài liệu"
+      },
+      "nameRequired": "Vui lòng nhập tên tài liệu.",
+      "nameTooLong": "Tên tài liệu tối đa 255 ký tự.",
+      "notesTooLong": "Ghi chú tối đa 2000 ký tự.",
+      "fileRequired": "Vui lòng chọn tệp tài liệu.",
+      "uploadFailed": "Không nhận được tệp sau khi tải lên.",
+      "fileInvalidType": "Định dạng tệp không được hỗ trợ.",
+      "fileTooLarge": "Mỗi tệp tối đa 20 MB.",
+      "fileNameTooLong": "Tên tệp tối đa 255 ký tự.",
+      "saved": "Đã lưu tài liệu sản phẩm.",
+      "deleted": "Đã xóa tài liệu sản phẩm.",
+      "deleteTitle": "Xóa tài liệu “{name}”?",
+      "download": "Tải tệp",
+      "downloadFailed": "Không thể tải tệp tài liệu.",
+      "chooseFile": "Chọn tệp",
+      "fileHint": "PDF, Word, Excel, PowerPoint, CSV hoặc ảnh; tối đa 20 MB/tệp. Mỗi tài liệu gắn một tệp.",
+      "empty": "Chưa có tài liệu.",
+      "aiEnabled": "AI được phép đọc tài liệu",
+      "aiDisabled": "AI không được phép đọc tài liệu",
+      "pendingHint": "Thêm tài liệu tại đây; các tệp sẽ được tải lên khi tạo sản phẩm.",
+      "queueSave": "Lưu vào danh sách chờ"
+    },
+    "logo": {
+      "title": "Logo Sản Phẩm",
+      "hint": "PNG, JPG, WEBP hoặc GIF; tối đa 5 MB.",
+      "upload": "Tải logo lên",
+      "replace": "Thay logo",
+      "remove": "Xóa logo",
+      "invalidType": "Chọn ảnh PNG, JPG, WEBP hoặc GIF.",
+      "tooLarge": "Logo tối đa 5 MB.",
+      "saved": "Đã cập nhật logo sản phẩm.",
+      "deleteTitle": "Xóa logo sản phẩm?"
+    },
+    "retryAssets": "Thử lại tải tệp",
+    "assetsIncomplete": "Sản phẩm đã được tạo. Một số tệp chưa lưu xong; bấm Thử lại tải tệp để tiếp tục trên sản phẩm này. Giữ trang mở để giữ các tệp đã chọn."
   },
   "ai": {
     "title": "AI",
@@ -1615,7 +1659,7 @@
       "nameAsc": "Tên A → Z",
       "nameDesc": "Tên Z → A"
     },
-    "searchPlaceholder": "Tìm theo mã, tên đối tác, sản phẩm hoặc dự án...",
+    "searchPlaceholder": "Tìm theo mã, tên đối tác, tên sản phẩm hoặc dự án...",
     "usage": {
       "none": "Chưa tham gia",
       "products": "{count} sản phẩm",
@@ -1677,6 +1721,55 @@
       "deactivate": "Ngừng sử dụng"
     }
   },
+  "resourceRoles": {
+    "title": "Chi Phí Vai Trò Nhân Sự",
+    "createButton": "Thêm vai trò",
+    "createTitle": "Thêm Vai Trò Nhân Sự",
+    "createDescription": "Vai trò mới dùng được ngay trong Cơ cấu nhân sự của dự án.",
+    "editTitle": "Chỉnh Sửa Vai Trò Nhân Sự",
+    "searchPlaceholder": "Tìm theo mã hoặc tên vai trò...",
+    "createdSuccess": "Đã thêm vai trò nhân sự.",
+    "updatedSuccess": "Đã cập nhật vai trò nhân sự.",
+    "deletedSuccess": "Đã xoá vai trò nhân sự.",
+    "activatedSuccess": "Đã kích hoạt lại vai trò.",
+    "deactivatedSuccess": "Đã ngừng sử dụng vai trò.",
+    "deleteTitle": "Xoá vai trò “{name}”?",
+    "deleteDescription": "Vai trò sẽ biến mất khỏi danh mục. Mã này không dùng lại được để tạo mới. Nếu chỉ muốn ẩn khỏi dự án mới, hãy chọn “Ngừng sử dụng”.",
+    "assignedProjects": "Đang dùng ở {count} dự án",
+    "sortOrderLabel": "Thứ tự {value}",
+    "costImpactWarning": "Vai trò đang dùng ở {count} dự án. Lưu đơn giá mới sẽ tự tính lại chi phí nhân sự của các dự án này.",
+    "fields": {
+      "code": "Mã vai trò",
+      "name": "Tên vai trò",
+      "defaultUnitCost": "Chi phí mặc định / thành viên",
+      "sortOrder": "Thứ tự hiển thị",
+      "description": "Mô tả",
+      "isActive": "Đang sử dụng"
+    },
+    "placeholders": {
+      "code": "VD: DEV",
+      "name": "VD: Lập trình viên",
+      "description": "Phạm vi công việc, cách tính đơn giá..."
+    },
+    "hints": {
+      "codeCreate": "Bỏ trống để hệ thống tự tạo từ tên. Hệ thống tự viết hoa khi lưu.",
+      "code": "Duy nhất. Hệ thống tự viết hoa khi lưu.",
+      "sortOrder": "Số nhỏ hiện trước trong form dự án.",
+      "isActive": "Tắt để ẩn khỏi dự án mới. Dự án đã gán vẫn giữ vai trò và chi phí."
+    },
+    "status": {
+      "active": "Đang sử dụng",
+      "inactive": "Ngừng sử dụng"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "actions": {
+      "activate": "Kích hoạt lại",
+      "deactivate": "Ngừng sử dụng"
+    }
+  },
   "saasCategories": {
     "subtitle": "Gói dịch vụ MebiOS gắn theo từng sản phẩm (Free, Basic, Pro, Plus, Enterprise...). Mã do hệ thống tạo và không đổi.",
     "createButton": "Thêm gói",
@@ -1717,7 +1810,8 @@
     "billingCycle": {
       "MONTHLY": "Tháng",
       "QUARTERLY": "Quý",
-      "YEARLY": "Năm"
+      "YEARLY": "Năm",
+      "ONE_TIME": "Một lần"
     },
     "hints": {
       "isActive": "Tắt để ngừng chọn cho thuê bao mới. Thuê bao cũ vẫn giữ gói này.",
@@ -2043,9 +2137,9 @@
       "revenueSubtitle": "Cột: Doanh thu MebiOS (tỷ đồng)",
       "revenueSeries": "Doanh Thu MebiOS",
       "growthSeries": "Tăng Trưởng (%)",
-      "productMixTitle": "Cơ Cấu Doanh Thu",
+      "productMixTitle": "Doanh Thu Theo SubSystem",
       "revenueLabel": "Doanh Thu",
-      "customerMixTitle": "Cơ Cấu Khách Hàng",
+      "customerMixTitle": "Số Lượng Khách Hàng",
       "customerLabel": "Khách Hàng"
     },
     "customerStatus": {
@@ -2070,8 +2164,6 @@
       "revenue": "Tổng giá trị",
       "mrr": "Thuê bao/tháng (MRR)",
       "arr": "ARR (Năm)",
-      "vsLastMonth": "Doanh thu\nso với tháng trước",
-      "shareAria": "Xu hướng doanh thu theo tháng của {name}",
       "billion": "{value} tỷ",
       "million": "{value} triệu"
     },
@@ -2135,6 +2227,13 @@
         "churned": "Ngưng sử dụng"
       },
       "product360": "Thông Tin Sản Phẩm",
+      "packages": {
+        "title": "Gói Dịch Vụ",
+        "monthlyTitle": "Gói dịch vụ theo tháng",
+        "activeAccounts": "Account đang sử dụng",
+        "activeAccountsShort": "Đang dùng",
+        "loadError": "Không Tải Được Gói Dịch Vụ"
+      },
       "fields": {
         "code": "Mã sản phẩm",
         "group": "Nhóm sản phẩm",
@@ -2377,7 +2476,6 @@
       "p360": {
         "title": "Project 360 – {name}",
         "cardTitle": "Thông Tin Dự Án",
-        "code": "Mã dự án",
         "name": "Tên Dự Án",
         "client": "Tên Khách Hàng",
         "pm": "PM phụ trách",
@@ -2396,16 +2494,8 @@
         "title": "Cơ Cấu Nhân Sự Dự Án ({count} Nhân Sự)",
         "center": "Nhân sự",
         "aria": "Cơ cấu nhân sự theo vai trò",
-        "roles": {
-          "dev": "Phát triển (DEV)",
-          "ba": "BA / Phân tích",
-          "qa": "Kiểm thử (QA)",
-          "impl": "Triển khai (Impl)",
-          "ops": "Hỗ trợ & Vận hành",
-          "pmo": "Quản lý dự án (PMO)"
-        },
         "titleNoCount": "Cơ Cấu Nhân Sự Dự Án",
-        "incomplete": "Chưa nhập đủ 6 nhóm vai trò ({known} nhân sự đã nhập). Nhập ở Quản lý dự án → Thông tin chung → Nhân lực."
+        "incomplete": "Chưa nhập cơ cấu nhân sự ({known} nhân sự đã nhập). Nhập ở Cấu Hình Hệ Thống → Quản Lý Dự Án → mở dự án → Cơ Cấu Nhân Sự."
       },
       "workstream": {
         "title": "Workstream / Sản Phẩm Triển Khai",
@@ -3063,6 +3153,7 @@
       "detailTitle": "Hồ Sơ Khách Hàng 360",
       "searchPlaceholder": "Tìm theo tên khách hàng, mã số thuế, liên hệ...",
       "filterTitle": "Lọc Danh Mục Khách Hàng",
+      "showDraft": "Hiện khách hàng nháp",
       "createButton": "Thêm Khách Hàng",
       "createTitle": "Thêm Khách Hàng CRM",
       "createSubmit": "Tạo Khách Hàng",
@@ -3355,11 +3446,34 @@
       "errors": {
         "required": "Vui lòng điền thông tin bắt buộc.",
         "money": "Nhập số tiền bằng đồng, tối đa 15 chữ số.",
-        "positive": "Số tiền thực thu phải lớn hơn 0.",
+        "positive": "Số tiền phải lớn hơn 0.",
         "date": "Vui lòng chọn ngày hợp lệ.",
         "aboveRemaining": "Số tiền thực thu vượt số còn phải thu của kỳ.",
-        "schedule": "Chọn kỳ phải thu còn dư."
-      }
+        "schedule": "Chọn kỳ phải thu còn dư.",
+        "dateOrder": "Ngày kết thúc dịch vụ phải từ ngày bắt đầu trở đi."
+      },
+      "createSchedule": "Tạo kỳ phải thu",
+      "scheduleTitle": "Tên kỳ phải thu",
+      "scheduleAmount": "Số tiền phải thu",
+      "dueDate": "Ngày đến hạn",
+      "serviceFrom": "Dịch vụ từ ngày",
+      "serviceTo": "Dịch vụ đến ngày",
+      "notes": "Ghi chú",
+      "scheduleSaved": "Đã tạo kỳ phải thu.",
+      "dueInMonth": "Kỳ Đến Hạn Tháng {month} (VND)",
+      "receiptsInMonth": "Thực Thu Tháng {month} (VND)",
+      "contractId": "Hợp đồng #{id}",
+      "overdue": "Quá hạn",
+      "schedulePaid": "Đã thu của kỳ (lũy kế)",
+      "scheduleRemaining": "Còn phải thu của kỳ",
+      "receivedOn": "Ngày thu: {date}",
+      "noMonthlySchedules": "Không có kỳ phải thu đến hạn trong tháng đã chọn.",
+      "noMonthlyReceipts": "Không có lần thực thu hợp lệ trong tháng đã chọn.",
+      "deleteSchedule": "Xoá kỳ phải thu",
+      "deleteScheduleLabel": "Xoá kỳ “{title}” của hợp đồng #{contractId}",
+      "deleteScheduleConfirm": "Bạn muốn xoá kỳ “{title}” của hợp đồng #{contractId}?",
+      "scheduleDeleted": "Đã xoá kỳ phải thu.",
+      "scheduleDeleteFailed": "Không thể xoá kỳ phải thu."
     },
     "title": "Nhập Số Liệu",
     "monthLabel": "Tháng {month}/{year}",

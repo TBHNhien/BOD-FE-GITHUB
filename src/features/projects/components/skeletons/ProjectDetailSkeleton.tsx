@@ -46,11 +46,17 @@ const ProjectFormBody = () => (
       </div>
     </FormSectionSkeleton>
 
+    {/* Cơ cấu nhân sự: dòng tổng + mỗi vai trò 2 cột (tên · tạm tính / số lượng). Số vai trò động — phác 6 vai trò mặc định. */}
     <FormSectionSkeleton>
-      <div className="space-y-4">
+      <Skeleton className="mb-4 h-4 w-64 max-w-full" />
+      <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
         {Array.from({ length: 6 }, (_, index) => (
-          <div key={index} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Fields count={2} />
+          <div key={index} className="border-border space-y-3 border-t pt-4">
+            <div className="flex items-center justify-between gap-4">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-3 w-24" />
+            </div>
+            <Fields count={1} />
           </div>
         ))}
       </div>

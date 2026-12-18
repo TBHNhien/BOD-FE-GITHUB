@@ -178,7 +178,7 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 | **Dùng chung**            | `StructureDonutCard`, `ExecutivePnlDonutCard` (Điều Hành, Kinh Doanh), `LegendDonutCard` (Dự Án), `SaasCustomerStatusPanel` (SaaS), `CrmStatusBreakdownSection` (CRM), `GeneralMixDonutCard` | Vòng và chú giải `DonutLegend` **cạnh nhau 6:6** từ `sm` (640px) trở lên; dưới `sm` (mobile) chú giải **xuống dưới vòng**, rộng hết card để tên không bị cắt.                                                                             |
 | **Viết riêng (ngoại lệ)** | `HrDonutCard` — chỉ màn 1.2 Nhân Sự                                                                                                                                                          | Vòng **luôn ở trên** (cỡ cố định `w-40`), chú giải **bên dưới chia đôi 6-6** (2 cột trên cả desktop và mobile). Dòng chỉ số phụ (Nghỉ Việc, Lương TB) nằm riêng, rộng hết card ở cuối. Theo ý sếp: "dưới vòng tròn, chia 6-6 hoặc 4-4-4". |
 
-- **Màn MebiOS (BOD 16/12/2026):** Cơ Cấu Doanh Thu, Cơ Cấu Khách Hàng và Tình Trạng Khách Hàng cùng dùng `LegendDonutCard legendLayout="below-split"`: vòng `w-40` (160px), dày 32px ở trên; đường phân cách ngang và một `DonutLegend columns={2}` bên dưới trên mobile và desktop, đồng nhất bố cục donut Điều Hành hiện tại. Giá trị và phần trăm truyền riêng để giữ `value (xx%)` cùng dòng, phần trăm màu muted. Skeleton dùng cùng chế độ.
+- **Màn MebiOS (BOD 16/12/2026):** Doanh Thu Theo SubSystem, Số Lượng Khách Hàng và Tình Trạng Khách Hàng cùng dùng `LegendDonutCard legendLayout="below-split"`: vòng `w-40` (160px), dày 32px ở trên; đường phân cách ngang và một `DonutLegend columns={2}` bên dưới trên mobile và desktop, đồng nhất bố cục donut Điều Hành hiện tại. Giá trị và phần trăm truyền riêng để giữ `value (xx%)` cùng dòng, phần trăm màu muted. Skeleton dùng cùng chế độ.
 
 - **Ngoại lệ màn 1.3 Kinh Doanh (BOD 15/12/2026):** 3 thẻ Doanh Thu (Dự Án, MebiOS, Chuyển Đổi Số Theo Tỉnh) dùng `StructureDonutCard legendLayout="below-split"` — vòng ở trên (`w-36 max-w-40`), chú giải bên dưới **chia 2 cột ngăn bởi vạch đứt dọc**, đọc theo hàng (1 | 2, 3 | 4, "Khác" cuối cột trái), nhãn 1 dòng (dài thì `…`, rê chuột xem đủ); hai cột dùng chung `DonutLegend columns={2}` trên cả desktop và mobile. Các màn khác giữ `side` (6:6), legend từ 6 mục chia hai cột.
 - `HrDonutCard` khác thiết kế có chủ đích; **không "đồng bộ" nó về bố cục dùng chung** và không sửa `DonutLegend` dùng chung để phục vụ riêng màn này.
@@ -224,6 +224,8 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 ---
 
 ## 7. Quy chuẩn Responsive Bề rộng Trung gian (`1024px → 1536px`)
+
+- **Số nhỏ trên chart tiền tệ:** Giữ đơn vị tỷ đồng và chuẩn 3 số lẻ cho giá trị thông thường. `ComboChart` dùng `formatChartBillionValue` để tăng độ chính xác khi bước trục hoặc giá trị nhỏ hơn 0,001 tỷ, tránh mốc trùng nhau hoặc số khác 0 bị hiển thị thành 0. Không làm tròn dữ liệu trước khi vẽ. Quy tắc này không đổi định dạng KPI.
 
 Từ mốc `lg` (`1024px`), `AppSidebar` (`240px`) + `<main className="p-4">` (`32px`) cố định lấy **`272px`**, nên bề rộng vùng nội dung thực chỉ còn `828px` (`1100`), `928px` (`1200`), `1028px` (`1300`) và `1168px` (`1440`). Khi chia lưới và kích thước thành phần con phải tuân thủ:
 

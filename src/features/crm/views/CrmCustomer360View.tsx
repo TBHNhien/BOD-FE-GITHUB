@@ -278,8 +278,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                             <p className="text-foreground text-sm font-bold">{proj.name}</p>
                           )}
                           <p className="text-muted-foreground font-mono text-xs">
-                            {proj.code} · {formatCrmDate(proj.startDate)} →{" "}
-                            {formatCrmDate(proj.plannedEndDate)}
+                            {formatCrmDate(proj.startDate)} → {formatCrmDate(proj.plannedEndDate)}
                           </p>
                         </div>
                         <div className="flex items-center gap-3">

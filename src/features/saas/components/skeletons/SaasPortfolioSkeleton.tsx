@@ -1,4 +1,5 @@
 import { LegendDonutCardSkeleton, PortfolioPnlSkeleton } from "@/features/project-base";
+import { Can } from "@/shared/auth/Can";
 import {
   CardMetricGridSkeleton,
   FilterToolbarSkeleton,
@@ -8,31 +9,24 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-/** Khớp `SaasProductCard`: header → sparkline + tăng trưởng → 4 chỉ số tài chính → MRR. */
+/** Khớp `SaasProductCard`: tên và trạng thái → 4 chỉ số tài chính → Xem chi tiết. */
 const ProductCardSkeleton = () => (
   <div className="border-border bg-card @container w-full space-y-3.5 rounded-2xl border p-5 shadow-2xs">
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex min-w-0 flex-1 items-start gap-3">
-        <Skeleton className="size-5 shrink-0 rounded-sm" />
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <Skeleton className="size-10 shrink-0 rounded-xl" />
         <Skeleton className="h-5 w-32 max-w-full" />
       </div>
       <Skeleton className="h-5 w-20 shrink-0 rounded-full" />
     </div>
 
-    <div className="border-border/70 flex items-center justify-between gap-3 border-t pt-3.5">
-      <Skeleton className="h-9 w-full max-w-36" />
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <Skeleton className="h-4 w-12" />
-        <Skeleton className="h-6 w-28" />
-      </div>
-    </div>
-
     <div className="border-border space-y-2.5 border-t pt-3">
       <CardMetricGridSkeleton />
-      <div className="border-border flex items-center justify-between gap-3 border-t pt-3">
-        <Skeleton className="h-4 w-32 max-w-full" />
-        <Skeleton className="h-5 w-20 shrink-0" />
-      </div>
+      <Can policy="Product.Read">
+        <div className="border-border flex justify-end border-t pt-3">
+          <Skeleton className="h-8 w-24 rounded-full" />
+        </div>
+      </Can>
     </div>
   </div>
 );
@@ -55,7 +49,7 @@ export const SaasPortfolioSkeleton = () => (
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>
-      <PortfolioPnlSkeleton rows={5} withNote lastRowWithNote chartAspectClassName="aspect-2/1" />
+      <PortfolioPnlSkeleton rows={5} withNote lastRowWithNote chartAspectClassName="aspect-video" />
     </OverviewGroupSkeleton>
 
     <OverviewGroupSkeleton>

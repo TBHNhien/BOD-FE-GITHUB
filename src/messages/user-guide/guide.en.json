@@ -687,15 +687,19 @@
               "title": "Project 360° — Project Staffing Structure",
               "chart": "donut",
               "input": [
-                "Project Management → open a project → General & Finance → Resources (6 roles)"
+                "System Settings → Project Management → Resource Role Costs → Add role / edit (Role name, Default cost per member, Display order, Active)",
+                "Project Management → open a project → General & Finance → Staffing → Headcount per role"
               ],
               "formula": "Each slice = headcount of one role",
               "calc": [
-                "6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO.",
-                "The chart shows only when all 6 fields are entered (enter 0 for none)."
+                "Roles come from the Resource Role Costs catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
+                "Inactive roles cannot be picked for new projects, but projects that already use them keep them and still show them on the chart.",
+                "The chart shows only when the system reports the staffing as complete and the total headcount is above 0."
               ],
               "example": {
-                "inputs": [["DEV / BA / QA / Impl / Support / PMO", "5 / 2 / 2 / 1 / 1 / 1"]],
+                "inputs": [
+                  ["DEV / BA / QA / Implementation / Support & ops / PMO", "5 / 2 / 2 / 1 / 1 / 1"]
+                ],
                 "outputs": [
                   ["DEV", "5", 5],
                   ["BA", "2", 2],
@@ -795,6 +799,7 @@
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
               "calc": [
+                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Uses the latest entry of the 4 groups.",
                 "The chart shows only when all 4 groups are entered and the total is above 0."
               ],
@@ -901,7 +906,7 @@
                 "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
                 "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
                 "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
-                "Use the same form to create contracts and record receipts. To record a receipt, select a contract and a payment schedule with an outstanding balance, then enter the amount received."
+                "Use the same form to Create contract, Create payment schedule and Record receipt. To create a schedule, select a subscription and a confirmed contract, enter Schedule title, Amount due and Due date; Service start date, Service end date and Notes are optional. Saving switches to Record receipt with the new schedule selected. Only schedules with an outstanding balance can receive payments. A yearly billing cycle does not itself mean 12 monthly payment schedules. For example, a 48 million VND contract can have a March schedule for 4 million VND due on 05/03/2026. Creating the schedule does not increase Total Collected. Recording a 4 million VND receipt on 05/03/2026 increases Total Collected by that amount."
               ],
               "example": {
                 "inputs": [
@@ -911,6 +916,33 @@
                 ],
                 "outputs": [["Profit", "0,5 tỷ", 0.5]],
                 "result": "Collections of VND 0.8 billion less VND 0.3 billion in costs leave VND 0.5 billion in profit."
+              }
+            },
+            {
+              "key": "monthlyCollections",
+              "title": "Monthly Collection Tracking",
+              "chart": "list",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Financials → Create payment schedule and Record receipt"
+              ],
+              "formula": "Due schedules follow Due date; receipts follow Receipt date in the selected month.",
+              "calc": [
+                "Only confirmed VND contracts are displayed. Contracts are not filtered by signing date, so older contracts can still contribute schedules and receipts.",
+                "Schedules Due shows title, customer, product, contract, due date, amount due, collected to date and remaining balance returned by BE. The Overdue flag comes from BE at query time, not historical status for the selected month.",
+                "Receipts lists each non-voided receipt by receipt date, including collections for schedules due in another month. FE does not calculate monthly monetary totals.",
+                "Record receipt on an outstanding schedule preselects its subscription, contract and schedule.",
+                "Delete payment schedule is available for schedules without valid receipts and requires confirmation. For example, an incorrect 4 million VND schedule can be deleted before recording a receipt."
+              ],
+              "example": {
+                "inputs": [
+                  ["March schedule due 05/03/2026", "4 million VND"],
+                  ["Receipt dated 05/04/2026", "4 million VND"]
+                ],
+                "outputs": [
+                  ["Schedules Due in March", "4 million VND schedule"],
+                  ["Receipts in April", "4 million VND receipt"]
+                ],
+                "result": "The April receipt is not reassigned to March. Schedule collected amounts are current lifetime values, not collections in the selected month."
               }
             },
             {
@@ -946,7 +978,9 @@
               "formula": "Monthly Profit = Monthly Collections − Monthly Cost.",
               "calc": [
                 "The API groups amounts by the month they occurred. Collections use the receipt date, and costs use the date they are assigned to.",
-                "Missing values are left blank on the chart."
+                "Missing values are left blank on the chart.",
+                "The overview and detail charts use billions of VND on the Y axis and tooltip, normally with up to 3 decimal places. For example, VND 100,000 appears as 0.0001 billion.",
+                "A short colored mark near zero identifies a nonzero bar too short to see. Tap the month to see the amount. A value of zero has no bar."
               ],
               "example": {
                 "inputs": [
@@ -963,32 +997,29 @@
               "input": [
                 "Data Entry → MebiOS → MebiOS Subscription List → Customer, Status, Start date, End date"
               ],
-              "formula": "Counts customers in 4 groups",
+              "formula": "Slice share = customer count for the group ÷ sum of the four group counts.",
               "calc": [
-                "Active: customers with at least one running subscription. This is also Total customers.",
-                "New: active customers whose first subscription started in the filtered period.",
-                "Renewal due: active customers with a subscription ending within the next 90 days.",
-                "Churned: customers with no running subscription left (cancelled or expired).",
-                "A customer with several subscriptions is counted once."
+                "The Active count in the center uses totalActive. Older responses without totalActive use active.",
+                "The legend uses the API counts for Active, New, Renewal and Churned.",
+                "New customers started their first subscription this period. Renewal customers are active and have a subscription ending within 90 days. Churned customers have no running subscriptions."
               ],
               "example": {
-                "inputs": [
-                  ["20 customers with subscriptions", "16 active (3 new, 2 expiring), 4 churned"]
-                ],
+                "inputs": [["Customers with subscriptions", "1 active and due for renewal"]],
                 "outputs": [
-                  ["Active", "16", 16],
-                  ["New", "3", 3],
-                  ["Renewal due", "2", 2],
-                  ["Churned", "4", 4]
-                ]
+                  ["Active", "0 (0,0%)", 0],
+                  ["New", "0 (0,0%)", 0],
+                  ["Renewal", "1 (100,0%)", 1],
+                  ["Churned", "0 (0,0%)", 0]
+                ],
+                "result": "The center shows 1 Active."
               },
               "notes": [
-                "New and Renewal due are already inside Active. The 4 slices therefore overlap and the ring percentages are not true shares. Read the counts instead."
+                "The chart calculates percentages from the sum of the four group counts because the API does not send percentages."
               ]
             },
             {
               "key": "productMix",
-              "title": "Revenue Mix & Customer Mix By Product",
+              "title": "Revenue By Subsystem & Customer Count",
               "chart": "donut",
               "input": [
                 "System Settings → Project Management → MebiOS → create Products and Plans",
@@ -1014,19 +1045,29 @@
               "title": "Product List",
               "chart": "list",
               "input": [
-                "System Settings → Data Entry → MebiOS → MebiOS Subscription List → Product, Monthly MRR, Status, Start Date, End Date",
-                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt"
+                "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
+                "Create Product → Initial Cost",
+                "MebiOS Opportunity → Close Won → Implementation Cost"
               ],
-              "formula": "Product MRR equals the sum of monthly MRR for that product’s subscriptions running at the cutoff date.",
+              "formula": "Profit = Collected − Cost. Cost = initial cost + implementation cost.",
               "calc": [
-                "The four metrics show cumulative amounts for each product. Missing values show —.",
-                "The Monthly recurring (MRR) row at the bottom uses the product figure from the MebiOS Portfolio API for the selected period and displays it in billions of VND. A missing MRR displays —.",
-                "The small chart uses the product’s monthly revenue series. Growth compares the last two months with data and displays — when either point is unavailable or the earlier revenue is not positive."
+                "The card shows cumulative Value, Collected, Cost and Profit per product through the cutoff date using API figures. Missing values show —.",
+                "Select View details to open the product page if you have permission to view product details.",
+                "Cards display the logo uploaded in Product Logo through the product’s private image endpoint; products without a logo show a default icon."
               ],
               "example": {
-                "inputs": [["CRM subscription running at cutoff", "50,000,000 per month"]],
-                "outputs": [["Monthly recurring (MRR)", "0,05 tỷ", 50]],
-                "result": "The CRM card shows VND 0.05 billion on its MRR row. Its four financial figures come from the product’s contracts, receipts and costs."
+                "inputs": [
+                  ["Confirmed CRM contract", "VND 480 million"],
+                  ["Valid receipts", "VND 240 million"],
+                  ["Initial and implementation costs", "VND 120 million"]
+                ],
+                "outputs": [
+                  ["Value", "VND 0.48 billion", 480],
+                  ["Collected", "VND 0.24 billion", 240],
+                  ["Cost", "VND 0.12 billion", 120],
+                  ["Profit", "VND 0.12 billion", 120]
+                ],
+                "result": "Select View details on the CRM card to open the CRM detail page."
               }
             }
           ]
@@ -1034,8 +1075,32 @@
         {
           "key": "productDetail",
           "title": "3.2 Product Detail",
-          "path": "MebiOS → Overview → click a product",
+          "path": "MebiOS → Overview → Product List → View details",
           "blocks": [
+            {
+              "key": "productPackages",
+              "title": "Service Plans",
+              "chart": "list",
+              "input": [
+                "System Settings → Project Management → MebiOS → Product Plans → Name, List price, and Billing cycle.",
+                "The account count is stored on each subscription linked to the plan."
+              ],
+              "formula": "The backend sums account counts for subscriptions on the plan that are undeleted, have status NEW, ACTIVE, or RENEWED, and are in effect today.",
+              "calc": [
+                "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the full price on one line and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
+                "Missing prices or account counts display as —. A zero returned by the API displays as 0."
+              ],
+              "example": {
+                "inputs": [
+                  [
+                    "Pro",
+                    "VND 12 million per month, with 25 and 40 accounts on two current subscriptions"
+                  ]
+                ],
+                "outputs": [["Pro", "VND 12 million · 65 accounts (Monthly service plans)"]]
+              },
+              "notes": ["The section requires permission to list service plans."]
+            },
             {
               "key": "productFinancials",
               "title": "Finance 360° — Financial Overview",
@@ -1084,20 +1149,22 @@
               "key": "planMix",
               "title": "Revenue By Package",
               "chart": "donut",
-              "input": ["Product overview API → packageMix and kpi.revenue."],
-              "formula": "Each slice shows the share returned by the API for a service package.",
+              "input": [
+                "Data Entry → MebiOS → MebiOS Financials → Record receipt. Find each subscription’s package in the MebiOS Subscription List."
+              ],
+              "formula": "The API uses each package’s share of revenue in the period. When total revenue is zero, it uses the share of subscriptions.",
               "calc": [
-                "The centre displays API revenue in billions of VND. The legend shows — (share %) because the API does not provide raw values for individual groups.",
+                "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue displays as 0 tỷ; missing data displays as —.",
                 "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts."
               ],
               "example": {
                 "inputs": [
-                  ["Pro", "60%"],
-                  ["Enterprise", "40%"]
+                  ["Pro", "VND 3,600,000,000 collected"],
+                  ["Unclassified", "VND 2,000,000,000 collected"]
                 ],
                 "outputs": [
-                  ["Pro", "60%"],
-                  ["Enterprise", "40%"]
+                  ["Pro", "3.6 billion VND (64.3%)"],
+                  ["Unclassified", "2 billion VND (35.7%)"]
                 ]
               }
             },
@@ -1108,16 +1175,16 @@
               "input": ["CRM customer → Industry and subscriptions for this product."],
               "formula": "Groups customers by the customer’s business industry using the shares returned in industryMix.",
               "calc": [
-                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend.Individual industry counts show — alongside the percentage from the API."
+                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays — alongside the share."
               ],
               "example": {
                 "inputs": [
-                  ["Retail", "60%"],
-                  ["Logistics", "40%"]
+                  ["Retail", "3 customers"],
+                  ["Logistics", "2 customers"]
                 ],
                 "outputs": [
-                  ["Retail", "60%"],
-                  ["Logistics", "40%"]
+                  ["Retail", "3 (60.0%)"],
+                  ["Logistics", "2 (40.0%)"]
                 ]
               }
             },
@@ -1125,30 +1192,67 @@
               "key": "productContract360",
               "title": "Contract 360°",
               "chart": "list",
-              "input": ["Product attachments returned by the MebiOS API."],
-              "formula": "Documents are grouped into SOW and contract documents.",
+              "input": [
+                "System Configuration → Project Management → MebiOS → Create / Product details → Product Documents."
+              ],
+              "formula": "Group documents by type: INTRODUCTION → Product Documents; CONTRACT_TEMPLATE → Contract template.",
               "calc": [
-                "Documents groups files into SOW and Contract Documents. View File and Download File are available when file details are provided and the user has document access."
+                "Contract 360° contains only Product Documents and Contract template; it no longer displays the Records block, SOW or library documents from overview.documents.",
+                "The groups sit side by side when space allows, with dashed dividers between columns and below each heading; narrow screens stack them vertically.",
+                "Each file shows the document name, Updated date and View File / Download File buttons matching Projects; the original file name is hidden. Updated date uses lastModifiedAt, falling back to createdAt. Empty groups show No documents yet.",
+                "Data comes directly from GET /api/products/{id}/documents and does not depend on reporting periods. Viewing and downloading require Product.Read; files pass through the authenticated BFF. PDFs and supported images open in the viewer; other formats download."
               ],
               "example": {
                 "inputs": [
-                  ["SOW", "1 PDF"],
-                  ["Contract", "1 PDF"]
+                  ["Product introduction", "MebiOS introduction.pdf"],
+                  ["Contract template", "0 files"]
                 ],
                 "outputs": [
-                  ["SOW", "1"],
-                  ["Contract Documents", "1"]
+                  ["Product Documents", "MebiOS introduction.pdf — View File / Download File"],
+                  ["Contract template", "No documents yet."]
                 ]
               }
+            },
+            {
+              "key": "productDocuments",
+              "title": "Product Documents and Product Logo",
+              "chart": "list",
+              "input": [
+                "System Configuration → Project Management → MebiOS → Create product or Product details → Product Logo / Product Documents.",
+                "Add document: Document type, Document name (required, up to 255 characters), Document date, Notes (up to 2000 characters), Allow AI to read this document and Choose file."
+              ],
+              "formula": "Display saved documents and logos directly; no metric calculation.",
+              "calc": [
+                "Documents are grouped into Product introduction and Contract template; each group supports multiple documents. Reporting period filters do not affect documents.",
+                "Each new document has one file: upload the private file, then save metadata. PDF, Word, Excel, PowerPoint, CSV and images are supported; up to 20 MB/file and 255 characters per file name.",
+                "Editing can replace the file; clearing Document date or Notes removes the saved value. AI reading defaults to enabled on creation. Deletion is soft and removes the document from the list.",
+                "MebiOS → Product details → Contract 360° shows only Product Documents (Product introduction) and Contract template. Viewing/downloading requires Product.Read; adding/editing/deleting documents and uploading/replacing/removing logos require Product.Update.",
+                "Logos accept PNG, JPG, WEBP and GIF up to 5 MB; they appear on Product List cards, the configuration detail screen and Product 360°. Products without a logo use a default icon.",
+                "On Create product, select a logo and queue multiple documents before selecting Create. Save to pending list in the document drawer only updates the queue; it does not upload files. The system creates the product first, then uploads the logo and each document. If a later step fails, keep the page open and select Retry file uploads; only unfinished steps resume, without recreating the product or successfully saved documents. Logo/document selection requires Product.Update in addition to Product.Create."
+              ],
+              "example": {
+                "inputs": [
+                  ["Document type", "Product introduction"],
+                  ["Document name", "MebiOS 2027 introduction"],
+                  ["Choose file", "MebiOS-2027.pptx (3 MB)"]
+                ],
+                "outputs": [
+                  ["Product introduction", "MebiOS 2027 introduction — Download file"],
+                  ["Contract template", "No documents yet."]
+                ]
+              },
+              "notes": [
+                "Files are private and downloaded using the authenticated session, without public /files links."
+              ]
             }
           ]
         }
       ],
       "unused": [
         [
-          "Product: Description",
+          "Product: Description, Product group, Revenue model",
           "Project Management → MebiOS → Create / edit product",
-          "Product Information in MebiOS Detail displays the name, status, group, pricing model, MRR and ARR."
+          "Product Info on the Product Detail page shows the name, status, and Service Plans."
         ],
         [
           "Renewal date of a subscription",
@@ -1159,7 +1263,12 @@
         [
           "Plan: Description, Order",
           "Project Management → MebiOS → Plans of the product",
-          "Plan price and cycle only suggest the MRR when creating a subscription."
+          "The Service Plans section shows the price and cycle on each plan card."
+        ],
+        [
+          "Payment schedule: Service start date, Service end date, Notes",
+          "Data Entry → MebiOS → MebiOS Financials → Create payment schedule",
+          "Supplementary schedule information, not displayed in BOD blocks."
         ]
       ]
     },
@@ -1407,17 +1516,18 @@
               "title": "Project 360° — Project Team Structure",
               "chart": "donut",
               "input": [
-                "Project Management → Digital Transformation → open project → General Info & Finance → Staffing (Headcount of the 6 roles)"
+                "System Settings → Project Management → Resource Role Costs → Add role / edit (Role name, Default cost per member, Display order, Active)",
+                "Project Management → Digital Transformation → open a project → General & Finance → Staffing → Headcount per role"
               ],
               "formula": "Each slice = headcount of one role",
               "calc": [
-                "6 roles: DEV, BA, QA, Implementation, Support & ops, PMO.",
-                "Drawn only when all 6 boxes are filled (enter 0 for none)."
+                "Roles come from the Resource Role Costs catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
+                "Inactive roles cannot be picked for new projects, but projects that already use them keep them and still show them on the chart.",
+                "The chart shows only when the system reports the staffing as complete and the total headcount is above 0."
               ],
               "example": {
                 "inputs": [
-                  ["DEV / BA / QA", "5 / 2 / 2"],
-                  ["Implementation / Support / PMO", "1 / 1 / 1"]
+                  ["DEV / BA / QA / Implementation / Support & ops / PMO", "5 / 2 / 2 / 1 / 1 / 1"]
                 ],
                 "outputs": [
                   ["DEV", "5", 5],
@@ -1511,12 +1621,12 @@
               "title": "Finance 360° — Cost Structure",
               "chart": "donut",
               "input": [
-                "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount, Cost per member",
+                "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
                 "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (Infrastructure & cloud, Operations, Other) → Save"
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
               "calc": [
-                "Personnel is not typed: it is Headcount × Cost per member summed over the roles.",
+                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
                 "When viewing a past period, only a cost entry saved by the end of that period counts."
               ],

@@ -175,7 +175,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         </div>
       }
     >
-      {isLoading && <SaasDetailSkeleton />}
+      {isLoading && <SaasDetailSkeleton showPackages={can("SaasCategory.ReadAll")} />}
 
       {!isLoading && Boolean(activeError) && (
         <ErrorState

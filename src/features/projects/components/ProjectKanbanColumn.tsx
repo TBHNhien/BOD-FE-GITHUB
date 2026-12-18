@@ -138,7 +138,7 @@ export const ProjectKanbanColumn = ({
             className="border-primary/50 bg-accent/40 text-foreground flex items-center gap-2 rounded-xl border border-dashed p-3.5 text-xs font-semibold"
           >
             <Loader2 className="text-primary size-4 shrink-0 animate-spin" />
-            {tProjects("statusIncoming", { code: movingProject.code })}
+            {tProjects("statusIncoming", { name: movingProject.name })}
           </div>
         )}
 

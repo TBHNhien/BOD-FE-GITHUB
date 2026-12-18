@@ -97,6 +97,18 @@ Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy
 | Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                                 |
 | Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                                        |
 
+### Tài liệu và logo sản phẩm (contract 18/12/2026)
+
+| Hành động                                         | API                                                                                      | Quyền            | Khi thiếu quyền                                              |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------ |
+| Xem tài liệu sản phẩm ở cấu hình và Contract 360° | `GET /api/products/{id}/documents`, `GET …/documents/{documentId}`                       | `Product.Read`   | không gọi API / không hiển thị khối                          |
+| Tải tệp private                                   | `GET /api/products/{id}/document-files/{fileId}/download`                                | `Product.Read`   | ẩn nút                                                       |
+| Thêm / sửa / thay tệp / xóa mềm tài liệu          | `POST …/document-files`, `POST …/documents`, `PATCH` / `DELETE …/documents/{documentId}` | `Product.Update` | ẩn nút và form; màn BOD luôn chỉ xem                         |
+| Tải / thay / xóa logo                             | `POST` / `DELETE /api/products/{id}/logo`                                                | `Product.Update` | chỉ hiển thị logo                                            |
+| Xem ảnh logo                                      | `GET /api/products/{id}/logo`                                                            | Đã đăng nhập     | BFF chuyển tiếp phiên xác thực; 404 dùng biểu tượng mặc định |
+
+Tài liệu Product chỉ có `INTRODUCTION` và `CONTRACT_TEMPLATE`; không dùng quyền `Document.*`, `Project.*` hoặc revision của Dự án. Contract 360° đã bỏ hồ sơ thư viện cũ, chỉ dùng hai nhóm tài liệu Product. Các CTA mới dùng `Product.Update`, đã có trong `CTA_GATED_POLICIES`.
+
 ## Đối tác — CRM chỉ xem `/crm/partners`
 
 | Thao tác                                              | API                              | Policy                                | Khi thiếu quyền             |
@@ -120,6 +132,18 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt                 |
 | **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                                           |
 
+## Chi phí vai trò nhân sự — `/resource-roles` (DASHBO-186)
+
+| Thao tác                                           | API                           | Policy                 | Khi thiếu quyền                                          |
+| -------------------------------------------------- | ----------------------------- | ---------------------- | -------------------------------------------------------- |
+| Danh sách, lọc trạng thái, tìm                     | `GET /resource-roles`         | `ResourceRole.ReadAll` | ẩn tab Chi Phí Vai Trò Nhân Sự                           |
+| Mở form xem/sửa (lấy bản mới nhất)                 | `GET /resource-roles/{id}`    | `ResourceRole.Read`    | dùng dữ liệu dòng trong danh sách                        |
+| **Thêm vai trò**                                   | `POST /resource-roles`        | `ResourceRole.Create`  | ẩn nút                                                   |
+| **Sửa** (kể cả đơn giá), **Ngừng / Kích hoạt lại** | `PUT /resource-roles/{id}`    | `ResourceRole.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt                     |
+| **Xoá**                                            | `DELETE /resource-roles/{id}` | `ResourceRole.Delete`  | ẩn mục Xoá; cũng ẩn khi `assignedProjectCount > 0` (409) |
+
+Form dự án (khối **Cơ Cấu Nhân Sự**) lấy vai trò từ `GET /projects/lookups` → `resourceRoles` (gate `Project.ReadAll`), **không** gọi `/resource-roles` để người chỉ có quyền Dự án không bị 403; thiếu `Project.ReadAll` thì chỉ hiện các vai trò đã gán. Lưu cùng `PUT /projects/{id}` (`Project.Update`).
+
 ## Danh mục thẻ SaaS — `/saas-categories`
 
 | Thao tác                      | API                                      | Policy                 | Khi thiếu quyền                                  |
@@ -135,11 +159,15 @@ Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `partnerId` (bắt b
 
 ### Tài Chính MebiOS
 
-| Vị trí                                                         | Quyền của luồng hiện tại                                                                  | Trạng thái tích hợp                                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Chi Phí Ban Đầu trong Tạo Sản Phẩm                             | `Product.Create`                                                                          | Gửi số tiền và ngày tạo theo giờ Việt Nam qua API tạo sản phẩm.                                                     |
-| Chi phí triển khai trong Chốt Thắng MebiOS                     | `CrmOpportunity.Close`                                                                    | Gửi chi phí và diễn giải khi chốt thắng nhánh MebiOS.                                                               |
-| Nhập Số Liệu Tài Chính theo thuê bao tại Nhập Số Liệu → MebiOS | Dùng quyền hiện có của tab. Nút mở biểu mẫu được giới hạn bằng `SaasSubscription.Create`. | Tạo hợp đồng hoặc ghi thực thu với quyền Create. Danh sách hợp đồng và kỳ phải thu dùng `SaasSubscription.ReadAll`. |
+| Vị trí                                                         | Quyền của luồng hiện tại                                                                  | Trạng thái tích hợp                                                                                                                                                                                                              |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chi Phí Ban Đầu trong Tạo Sản Phẩm                             | `Product.Create`                                                                          | Gửi số tiền và ngày tạo theo giờ Việt Nam qua API tạo sản phẩm.                                                                                                                                                                  |
+| Chi phí triển khai trong Chốt Thắng MebiOS                     | `CrmOpportunity.Close`                                                                    | Gửi chi phí và diễn giải khi chốt thắng nhánh MebiOS.                                                                                                                                                                            |
+| Nhập Số Liệu Tài Chính theo thuê bao tại Nhập Số Liệu → MebiOS | Dùng quyền hiện có của tab. Nút mở biểu mẫu được giới hạn bằng `SaasSubscription.Create`. | Tạo hợp đồng, tạo kỳ phải thu hoặc ghi thực thu với quyền Create. `POST /api/saas-contracts/{contractId}/payment-schedules` tạo kỳ trên hợp đồng đã xác nhận. Danh sách hợp đồng và kỳ phải thu dùng `SaasSubscription.ReadAll`. |
+
+Danh sách Tài Chính MebiOS theo tháng dùng `SaasSubscription.ReadAll` cho `GET /api/saas-contracts` và `GET /api/saas-contracts/{contractId}/payment-schedules`. Nút Ghi nhận thực thu trên mỗi kỳ dùng `SaasSubscription.Create`; không gọi API danh sách khi thiếu ReadAll.
+
+Nút **Xoá kỳ phải thu** dùng quyền `SaasSubscription.Delete` của tab và gọi `DELETE /api/saas-payment-schedules/{id}`. BE quyết định quyền cuối cùng và từ chối xoá nếu kỳ có thực thu hợp lệ (`409`).
 
 ## Chi phí doanh nghiệp — `/company-expenses`
 
@@ -243,13 +271,15 @@ Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sác
 
 ## SaaS — `/saas` (Tổng Quan) & `/saas/[id]` (Chi Tiết)
 
-| Thao tác                                 | API / nguồn                                                | Policy                                                                | Khi thiếu quyền                                                              |
-| ---------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Xem danh mục sản phẩm                    | `GET /api/saas/portfolio`                                  | `Product.ReadAll`                                                     | Ẩn menu, báo thiếu quyền                                                     |
-| Xem chi tiết sản phẩm                    | `GET /api/saas/products/{id}/overview`                     | `Product.Read`                                                        | Báo thiếu quyền                                                              |
-| Xem File và Tải File trong Contract 360° | `GET /api/documents/{documentId}/file` và `?download=true` | `Document.ReadAll` và quyền truy cập của từng tài liệu do BE kiểm tra | FE ẩn hành động khi thiếu `Document.ReadAll`, BE kiểm tra quyền khi trả file |
+| Thao tác                                 | API / nguồn                                                                                   | Policy                 | Khi thiếu quyền                                                              |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- |
+| Xem danh mục sản phẩm                    | `GET /api/saas/portfolio`                                                                     | `Product.ReadAll`      | Ẩn menu, báo thiếu quyền                                                     |
+| Xem chi tiết sản phẩm                    | `GET /api/saas/products/{id}/overview`                                                        | `Product.Read`         | Ẩn nút Xem chi tiết. Đường dẫn trực tiếp báo thiếu quyền.                    |
+| Xem thẻ Gói Dịch Vụ trong chi tiết       | `GET /api/saas-categories?productId={id}`                                                     | `SaasCategory.ReadAll` | Ẩn thẻ Gói Dịch Vụ.                                                          |
+| Xem File và Tải File trong Contract 360° | `GET /api/products/{id}/documents`, `GET /api/products/{id}/document-files/{fileId}/download` | `Product.Read`         | Không gọi API / ẩn hành động khi thiếu quyền                                 |
+| Logo trên thẻ sản phẩm và Product 360°   | `GET /api/products/{id}/logo`                                                                 | Đã đăng nhập           | 404 dùng biểu tượng mặc định; không cần gọi chi tiết Product.Read để lấy ảnh |
 
-**Dữ liệu còn thiếu:** để hiển thị nút cho từng file trong Contract 360°, BE cần bổ sung `files[]` vào từng nhóm `documents[]` trong API chi tiết MebiOS. Mỗi phần tử gồm `documentId` (ID ở thư viện tài liệu), `fileName` và `updatedAt` nếu có. Với response chỉ có `count`, FE hiển thị số tệp chưa thể mở, không tự ghép tài liệu theo tên.
+Contract 360° chỉ hiển thị `INTRODUCTION` (Tài Liệu Sản Phẩm) và `CONTRACT_TEMPLATE` (Hợp đồng mẫu) từ API Product Documents. Đã bỏ khối Hồ Sơ / SOW và nguồn `overview.documents` cũ; không còn phụ thuộc quyền `Document.*` hay chờ `files[]` trong overview. Logo dùng `logoFileId` nếu portfolio/profile có trả; nếu trường vắng thì đọc trực tiếp endpoint logo private (BFF không cache), không tải thêm một API chi tiết cho mỗi thẻ.
 
 **Giá trị từng lát donut MebiOS còn thiếu:** `packageMix[]` và `industryMix[]` đang dùng `value` làm tỷ lệ phần trăm. BE cần trả riêng giá trị gốc và tỷ lệ, đồng thời xác nhận `packageMix` là cơ cấu doanh thu hay số thuê bao. FE hiển thị `— (xx%)` khi thiếu giá trị gốc, không suy ngược từ tỷ lệ làm tròn và tổng ở tâm vòng.
 
@@ -328,3 +358,7 @@ Menu **Đối Tác & Khách Hàng** mở Tổng Quan (`/crm`) và có đúng 3 m
 | --------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------- |
 | `Project.Export`      | FE có nút **Xuất báo cáo** (chưa nối API, chỉ hiện thông báo) nhưng BE **không có** mã này | chỉ super admin thấy nút            |
 | `AiAgent.*`, `Menu.*` | BE không có mã nào; màn AI vẫn dùng dữ liệu mock                                           | tài khoản thường không thấy menu AI |
+
+### Logo và tài liệu trong Tạo sản phẩm
+
+Trang `/products/create` vẫn yêu cầu `Product.Create`. Chọn logo, thêm/sửa/gỡ tài liệu chờ chỉ hiển thị khi có thêm `Product.Update`, vì API con yêu cầu quyền này. Tệp được giữ trên trình duyệt trước khi tạo. Sau khi có ID sản phẩm, FE mới gọi upload logo và luồng stage → tạo tài liệu. Nếu một bước sau khi tạo lỗi, giữ ID, OperationId và tiến trình trong phiên trang; thử lại chỉ chạy phần chưa hoàn thành, không gọi lại POST sản phẩm. Không có `Product.ReadAll` thì sau khi hoàn tất vẫn ở form đã reset như hiện tại.

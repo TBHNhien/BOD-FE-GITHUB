@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@copilotkit/runtime", "pino", "pino-pretty", "thread-stream"],
   ...(devAllowedOrigins.length > 0 ? { allowedDevOrigins: devAllowedOrigins } : {}),
   experimental: {
-    // proxy.ts khớp cả /api/* nên buffer body; mặc định 10MB làm đứt upload. Cần ≥ 5 ảnh × 5MiB của chat AI.
-    proxyClientMaxBodySize: "30mb",
+    // Product uploads allow 10 × 20 MiB plus multipart overhead; proxy buffers API bodies.
+    proxyClientMaxBodySize: "210mb",
   },
   turbopack: {
     rules: {

@@ -1,5 +1,6 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { dashboardKeys } from "@/features/dashboard";
+import { saasCategoryKeys } from "@/features/saas-categories";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getAccountingMonth,
@@ -68,6 +69,7 @@ export const refreshHrMonth = (queryClient: QueryClient, month: string) =>
 export const refreshSaasSubscriptions = (queryClient: QueryClient) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: [...dataEntryKeys.all, "subscriptions"] }),
+    queryClient.invalidateQueries({ queryKey: saasCategoryKeys.all }),
     queryClient.invalidateQueries({ queryKey: ["crm", "customers"] }),
     queryClient.invalidateQueries({ queryKey: ["saas"] }),
     refreshDataEntryStatus(queryClient),

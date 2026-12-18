@@ -160,17 +160,27 @@ const LegendSkeletonColumn = ({ rows = 4, className }: { rows?: number; classNam
 export const LegendSkeleton = ({
   rows = 4,
   columns = rows >= 6 ? 2 : 1,
+  compactSplit = false,
   className,
 }: {
   rows?: number;
   columns?: 1 | 2;
+  compactSplit?: boolean;
   className?: string;
 }) => {
   if (columns === 1) return <LegendSkeletonColumn rows={rows} className={className} />;
   return (
     <div className="@container w-full min-w-0">
-      <LegendSkeletonColumn rows={rows} className={cn(className, "@min-[25rem]:hidden")} />
-      <div className="hidden w-full min-w-0 @min-[25rem]:grid @min-[25rem]:grid-cols-2">
+      <LegendSkeletonColumn
+        rows={rows}
+        className={cn(className, compactSplit ? "@min-[17rem]:hidden" : "@min-[25rem]:hidden")}
+      />
+      <div
+        className={cn(
+          "hidden w-full min-w-0 grid-cols-2",
+          compactSplit ? "@min-[17rem]:grid" : "@min-[25rem]:grid",
+        )}
+      >
         <LegendSkeletonColumn
           rows={Math.ceil(rows / 2)}
           className={cn(className, "min-w-0 pr-4")}

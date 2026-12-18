@@ -14,6 +14,8 @@ export interface SaasCategoryRecord {
   currency: string;
   sortOrder: number;
   isActive: boolean;
+  /** Tổng account đang hoạt động do BE trả về; API cũ có thể chưa trả trường này. */
+  accountCount?: number | null;
   creatorId: number | null;
   createdAt: string | null;
   lastModifierId: number | null;

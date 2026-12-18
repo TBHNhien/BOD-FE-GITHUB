@@ -1,3 +1,4 @@
+import { getProductDocuments } from "../services/product-document.service";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
@@ -21,6 +22,7 @@ export const productKeys = {
   lookups: () => [...productKeys.all, "lookups"] as const,
   details: () => [...productKeys.all, "detail"] as const,
   detail: (id: string) => [...productKeys.details(), id] as const,
+  documents: (id: string) => [...productKeys.all, "documents", id] as const,
   owners: () => [...productKeys.all, "owners"] as const,
   options: () => [...productKeys.all, "options"] as const,
   industries: () => ["industries"] as const,
@@ -32,6 +34,12 @@ const nextPageOf = (last: ProductListResult): number | undefined =>
   last.page < last.totalPages ? last.page + 1 : undefined;
 
 export const productQueries = {
+  documents: (id: string) =>
+    queryOptions({
+      queryKey: productKeys.documents(id),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProductDocuments(id, undefined, { signal })),
+    }),
   list: (params: ProductFilterParams) =>
     queryOptions({
       queryKey: productKeys.list(params),

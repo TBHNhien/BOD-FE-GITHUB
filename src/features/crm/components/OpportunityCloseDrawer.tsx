@@ -11,7 +11,7 @@ import { z } from "zod";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { productQueries } from "@/features/products";
 import { projectKeys } from "@/features/projects";
-import { saasCategoryQueries } from "@/features/saas-categories";
+import { saasCategoryKeys, saasCategoryQueries } from "@/features/saas-categories";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -259,6 +259,7 @@ export const OpportunityCloseDrawer = ({
     void queryClient.invalidateQueries({ queryKey: ["partners"] });
     if (result?.saasSubscriptionCreated || result?.saasSubscriptionId) {
       void queryClient.invalidateQueries({ queryKey: ["data-entry"] });
+      void queryClient.invalidateQueries({ queryKey: saasCategoryKeys.all });
       void queryClient.invalidateQueries({ queryKey: ["saas"] });
       void queryClient.invalidateQueries({ queryKey: ["saas-contracts"] });
     }
@@ -349,7 +350,7 @@ export const OpportunityCloseDrawer = ({
       if (data?.projectCreated && data.projectId) {
         toast.success(
           t("opportunities.closeWonProjectCreated", {
-            name: data.projectName ?? data.projectCode ?? String(data.projectId),
+            name: data.projectName ?? String(data.projectId),
           }),
         );
         router.push(PATHS.PROJECTS.DETAIL(data.projectId));

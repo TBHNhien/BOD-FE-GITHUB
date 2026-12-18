@@ -25,6 +25,7 @@ interface DonutLegendProps {
    */
   columnGroups?: readonly [readonly DonutLegendItem[], readonly DonutLegendItem[]];
   columns?: 1 | 2;
+  compactSplit?: boolean;
   /** Kẻ đường nét đứt ngang ngăn giữa các dòng bên trong mỗi cột (chuẩn họp BOD 16/12). */
   rowDividers?: boolean;
   /** Bấm một dòng (VD drill-down tỉnh). */
@@ -185,6 +186,7 @@ const DonutLegendColumn = ({
 export const DonutLegend = ({
   items = [],
   columnGroups,
+  compactSplit = false,
   columns = columnGroups ? 2 : items.length >= 6 ? 2 : 1,
   rowDividers = true,
   className,
@@ -233,17 +235,21 @@ export const DonutLegend = ({
 
   return (
     <div className="@container w-full min-w-0">
-      {/* Thẻ hẹp (< 400px): 1 cột liền mạch đúng thứ tự ưu tiên để đủ bề rộng cho toàn bộ chữ. */}
       <DonutLegendColumn
         {...sharedProps}
         items={items}
         className={cn(
           className,
-          "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] @min-[25rem]:hidden",
+          "w-full min-w-0 grid-cols-[minmax(0,1fr)_auto]",
+          compactSplit ? "@min-[17rem]:hidden" : "@min-[25rem]:hidden",
         )}
       />
-      {/* Thẻ đủ rộng (≥ 400px): chia 2 cột 6–6 có vạch đứt dọc ở giữa. */}
-      <div className="hidden w-full min-w-0 @min-[25rem]:grid @min-[25rem]:grid-cols-2">
+      <div
+        className={cn(
+          "hidden w-full min-w-0 grid-cols-2",
+          compactSplit ? "@min-[17rem]:grid" : "@min-[25rem]:grid",
+        )}
+      >
         <DonutLegendColumn
           {...sharedProps}
           items={items.filter((_, i) => i % 2 === 0)}

@@ -187,7 +187,6 @@ export interface ProjectOverviewQuery {
   asOfDate?: string;
 }
 
-export type ProjectResourceRole = "DEV" | "BA" | "QA" | "IMPLEMENTATION" | "SUPPORT_OPS" | "PMO";
 export type ProjectCostCategory =
   "PERSONNEL" | "INFRA_CLOUD" | "EQUIPMENT_IOT" | "OUTSOURCE" | "OPERATIONS" | "OTHER";
 /** Trạng thái thanh toán người dùng chọn trên Phase (`null` = chưa chọn); BE không còn tự tính. */
@@ -310,7 +309,14 @@ export interface ProjectOverview {
     total: number | null;
     knownTotal: number;
     isComplete: boolean;
-    items: { role: ProjectResourceRole; count: number | null; percentage: Money }[];
+    /** Vai trò động theo danh mục `/resource-roles`; `roleName` là nhãn hiển thị. */
+    items: {
+      resourceRoleId?: number | null;
+      role: string;
+      roleName?: string | null;
+      count: number | null;
+      percentage: Money;
+    }[];
   };
   /** Liên kết sản phẩm cũ (chỉ `IMPLEMENTATION`) — chỉ dùng khi chưa có thuê bao. */
   products: { productId: number; code: string; name: string; description: string | null }[];

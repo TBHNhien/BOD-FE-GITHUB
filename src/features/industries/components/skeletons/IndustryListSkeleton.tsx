@@ -35,7 +35,7 @@ export const IndustryListSkeleton = () => (
 export const IndustryListPageSkeleton = () => (
   <PageSkeleton actions={1}>
     <div className="space-y-5">
-      <TabsSkeleton tabs={5} />
+      <TabsSkeleton tabs={6} />
       <div className="space-y-4">
         <FilterToolbarSkeleton filters={1} />
         <IndustryListSkeleton />

@@ -13,6 +13,12 @@ export const getProjectLogoUrl = (
     ? `${ApiRouters.PROJECTS.LOGO(projectId)}?v=${logoFileId}`
     : null;
 
+export const getProductLogoUrl = (
+  productId: string | number,
+  logoFileId: number | null | undefined,
+): string | null =>
+  logoFileId != null ? `${ApiRouters.PRODUCTS.LOGO(productId)}?v=${logoFileId}` : null;
+
 export const getCustomerLogoUrl = (
   customerId: string | number | null | undefined,
   logoFileId: number | null | undefined,

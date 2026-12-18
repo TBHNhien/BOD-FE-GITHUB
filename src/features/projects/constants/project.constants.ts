@@ -214,17 +214,6 @@ export const PROJECT_COST_CATEGORIES = [
 
 export type ProjectCostCategory = (typeof PROJECT_COST_CATEGORIES)[number];
 
-export const PROJECT_RESOURCE_ROLES = [
-  "dev",
-  "ba",
-  "qa",
-  "implementation",
-  "supportOps",
-  "pmo",
-] as const;
-
-export type ProjectResourceRole = (typeof PROJECT_RESOURCE_ROLES)[number];
-
 /** Tình trạng mô tả của tài liệu, không điều khiển quy trình ký. */
 export const PROJECT_DOCUMENT_STATUSES = ["UNSIGNED", "SIGNED", "RECONCILING"] as const;
 

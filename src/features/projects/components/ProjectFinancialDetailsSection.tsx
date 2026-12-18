@@ -58,13 +58,10 @@ export const ProjectFinancialDetailsSection = ({
   projectId,
   projectRevision,
   canUpdate,
-  personnelCost = null,
 }: {
   projectId: string;
   projectRevision: number;
   canUpdate: boolean;
-  /** Nhân sự tính từ form dự án (số lượng × chi phí mỗi thành viên); `null` = chưa sửa, giữ số đã lưu. */
-  personnelCost?: number | null;
 }) => {
   const t = useTranslations("projects.financialDetails");
   const tCommon = useTranslations("common");
@@ -89,11 +86,6 @@ export const ProjectFinancialDetailsSection = ({
     }
     costForm.reset(next, { keepDirtyValues: true });
   }, [costForm, detailsQuery.data]);
-
-  useEffect(() => {
-    if (personnelCost === null) return;
-    costForm.setValue("PERSONNEL", personnelCost, { shouldDirty: true });
-  }, [costForm, personnelCost]);
 
   const costAction = useFormAction({
     form: costForm,

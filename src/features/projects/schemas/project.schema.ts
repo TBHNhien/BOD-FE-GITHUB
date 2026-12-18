@@ -9,7 +9,6 @@ import {
   PROJECT_PHASE_PAYMENT_STATUS_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_STATUS_LIST,
-  PROJECT_RESOURCE_ROLES,
   PROJECT_SCHEDULE_LIST,
 } from "../constants/project.constants";
 import {
@@ -19,7 +18,6 @@ import {
   type MoneyInputIssue,
 } from "../utils/project.money";
 import {
-  EMPTY_PROJECT_RESOURCES,
   type ProjectContract,
   type ProjectContractWritePayload,
   type ProjectCreatePayload,
@@ -27,67 +25,42 @@ import {
   type ProjectPhase,
   type ProjectPhaseCreatePayload,
   type ProjectProgressWritePayload,
-  type ProjectResourceBreakdown,
-  type ProjectResources,
   type ProjectResourcesPayload,
   type ProjectUpdatePayload,
 } from "../types/project.type";
 
 const optionalDate = z.string();
 
-/** BE `resources.items[].role` (HOA) → key form camelCase. */
-const BE_RESOURCE_ROLE_TO_FORM: Record<string, (typeof PROJECT_RESOURCE_ROLES)[number]> = {
-  DEV: "dev",
-  BA: "ba",
-  QA: "qa",
-  IMPLEMENTATION: "implementation",
-  SUPPORT_OPS: "supportOps",
-  PMO: "pmo",
-};
+/** Key form của một vai trò: tiền tố `r` để RHF không hiểu `resources.12` là chỉ số mảng. */
+export const resourceFormKey = (resourceRoleId: number): string => `r${resourceRoleId}`;
 
-const isResourceBreakdown = (value: unknown): value is ProjectResourceBreakdown =>
-  typeof value === "object" &&
-  value !== null &&
-  "items" in value &&
-  Array.isArray((value as ProjectResourceBreakdown).items);
+const resourceRowSchema = z.object({
+  quantity: z
+    .number("Nhập số lượng.")
+    .int("Số nhân sự phải là số nguyên.")
+    .min(0, "Số nhân sự không được âm."),
+  /** `null` = theo đơn giá cấu hình của vai trò (tự cập nhật khi Admin đổi giá). */
+  unitCostOverride: z.number("Nhập số tiền.").min(0, "Số tiền không được âm.").nullish(),
+  /** Giữ ghi chú đã lưu để PUT thay toàn bộ không xoá mất (form chưa cho sửa). */
+  notes: z.string().nullish(),
+});
 
-/** Map `resources` từ GET detail (breakdown hoặc flat legacy) → object form. */
-export const toProjectResourcesForm = (resources: ProjectDetail["resources"]): ProjectResources => {
-  if (!resources) return { ...EMPTY_PROJECT_RESOURCES };
+export type ProjectResourceRowValues = z.infer<typeof resourceRowSchema>;
 
-  if (isResourceBreakdown(resources)) {
-    const next = { ...EMPTY_PROJECT_RESOURCES };
-    for (const item of resources.items) {
-      const key = BE_RESOURCE_ROLE_TO_FORM[item.role];
-      if (!key) continue;
-      const count = item.count;
-      next[key] = typeof count === "number" && Number.isFinite(count) ? Math.max(0, count) : 0;
-    }
-    return next;
-  }
-
-  const next = { ...EMPTY_PROJECT_RESOURCES };
-  for (const role of PROJECT_RESOURCE_ROLES) {
-    const raw = (resources as ProjectResources)[role];
-    next[role] = typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, raw) : 0;
-  }
-  return next;
-};
-
-const costAmount = z.number("Nhập số tiền.").min(0, "Số tiền không được âm.");
-
-/** Map chi phí mỗi thành viên từ `resources.items[].unitCost` của GET detail → object form (chưa nhập = 0). */
-export const toProjectResourceCostsForm = (
+/** `resources.items` của GET detail → map `r{id}` → dòng form; dòng cũ chưa có `resourceRoleId` bị bỏ qua. */
+export const toProjectResourcesForm = (
   resources: ProjectDetail["resources"],
-): Record<(typeof PROJECT_RESOURCE_ROLES)[number], number> => {
-  const next = { dev: 0, ba: 0, qa: 0, implementation: 0, supportOps: 0, pmo: 0 };
-  if (!resources || !isResourceBreakdown(resources)) return next;
-  for (const item of resources.items) {
-    const key = BE_RESOURCE_ROLE_TO_FORM[item.role];
-    const unitCost = item.unitCost;
-    if (key && typeof unitCost === "number" && Number.isFinite(unitCost)) {
-      next[key] = Math.max(0, unitCost);
-    }
+): Record<string, ProjectResourceRowValues> => {
+  const next: Record<string, ProjectResourceRowValues> = {};
+  for (const item of resources?.items ?? []) {
+    if (typeof item.resourceRoleId !== "number") continue;
+    const quantity = item.quantity ?? item.count;
+    next[resourceFormKey(item.resourceRoleId)] = {
+      quantity:
+        typeof quantity === "number" && Number.isFinite(quantity) ? Math.max(0, quantity) : 0,
+      unitCostOverride: typeof item.unitCostOverride === "number" ? item.unitCostOverride : null,
+      notes: item.notes ?? null,
+    };
   }
   return next;
 };
@@ -116,29 +89,8 @@ export const projectSchema = z
       .trim()
       .max(200, "Tên đại diện khách hàng tối đa 200 ký tự."),
     salesUserIds: z.array(z.number().int().positive()),
-    resources: z.object({
-      dev: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
-      ba: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
-      qa: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
-      implementation: z
-        .number()
-        .int("Số nhân sự phải là số nguyên.")
-        .min(0, "Số nhân sự không được âm."),
-      supportOps: z
-        .number()
-        .int("Số nhân sự phải là số nguyên.")
-        .min(0, "Số nhân sự không được âm."),
-      pmo: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
-    }),
-    /** Chi phí cho mỗi thành viên của từng vị trí, số tiền VND (0 = chưa nhập, gửi BE là null). */
-    resourceCosts: z.object({
-      dev: costAmount,
-      ba: costAmount,
-      qa: costAmount,
-      implementation: costAmount,
-      supportOps: costAmount,
-      pmo: costAmount,
-    }),
+    /** Chỉ chứa vai trò đã gán hoặc người dùng đã nhập; vai trò chưa nhập coi như 0 người. */
+    resources: z.record(z.string(), resourceRowSchema),
     architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
     technologyStack: z.string().trim().max(1000, "Công nghệ tối đa 1000 ký tự."),
     objective: z.string().trim().max(2000, "Mục tiêu tối đa 2000 ký tự."),
@@ -192,8 +144,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   industryId: "none",
   customerRepresentativeName: "",
   salesUserIds: [],
-  resources: { ...EMPTY_PROJECT_RESOURCES },
-  resourceCosts: { dev: 0, ba: 0, qa: 0, implementation: 0, supportOps: 0, pmo: 0 },
+  resources: {},
   architectureType: "none",
   technologyStack: "",
   objective: "",
@@ -246,24 +197,32 @@ const emptyToNull = (value: string): string | null => {
   return trimmed.length > 0 ? trimmed : null;
 };
 
-const costOrNull = (value: number | undefined): number | null =>
-  typeof value === "number" && value > 0 ? value : null;
+/** Chỉ gửi vai trò có số lượng > 0 — BE thay toàn bộ danh sách, vai trò không gửi bị gỡ khỏi dự án. */
+const resourcesOf = (values: ProjectFormValues): ProjectResourcesPayload => ({
+  items: Object.entries(values.resources)
+    .filter(([, row]) => row.quantity > 0)
+    .map(([key, row]) => ({
+      resourceRoleId: Number(key.slice(1)),
+      quantity: row.quantity,
+      // Không dùng đơn giá riêng: mọi vai trò theo Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự.
+      unitCostOverride: null,
+      notes: row.notes ?? null,
+    })),
+});
 
-const resourcesOf = (values: ProjectFormValues): ProjectResourcesPayload => {
-  const resources = { ...EMPTY_PROJECT_RESOURCES };
-  for (const role of PROJECT_RESOURCE_ROLES) {
-    resources[role] = values.resources[role] ?? 0;
-  }
-  const costs = values.resourceCosts;
-  return {
-    ...resources,
-    devCost: costOrNull(costs.dev),
-    baCost: costOrNull(costs.ba),
-    qaCost: costOrNull(costs.qa),
-    implementationCost: costOrNull(costs.implementation),
-    supportOpsCost: costOrNull(costs.supportOps),
-    pmoCost: costOrNull(costs.pmo),
-  };
+/**
+ * Dự án cũ chỉ có nhân sự dạng cột (`resourceRoleId = null`) mà form chưa map được vai trò nào
+ * (không tải được danh mục): bỏ `resources` để BE giữ nguyên, tránh `items: []` xoá số liệu cũ.
+ */
+const updateResourcesOf = (
+  values: ProjectFormValues,
+  current: ProjectDetail,
+): { resources?: ProjectResourcesPayload } => {
+  const items = current.resources?.items ?? [];
+  const onlyLegacy =
+    items.length > 0 && items.every((item) => typeof item.resourceRoleId !== "number");
+  if (onlyLegacy && Object.keys(values.resources).length === 0) return {};
+  return { resources: resourcesOf(values) };
 };
 
 /** `includeIndustries = false` (mục Chuyển đổi số ẩn ô lĩnh vực): bỏ field để BE giữ nguyên, không gửi `[]` làm xoá. */
@@ -343,7 +302,6 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   statusChangeReason: "",
   salesUserIds: record.salesUserIds ?? [],
   resources: toProjectResourcesForm(record.resources),
-  resourceCosts: toProjectResourceCostsForm(record.resources),
 });
 
 export const toProjectCreate = (
@@ -383,7 +341,7 @@ export const toProjectUpdate = (
       ? null
       : Number(values.customerPartnerId),
   salesUserIds: values.salesUserIds,
-  resources: resourcesOf(values),
+  ...updateResourcesOf(values, current),
 });
 
 /** @deprecated Dùng toProjectCreate / toProjectUpdate. */

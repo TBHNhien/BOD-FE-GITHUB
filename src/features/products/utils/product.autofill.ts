@@ -43,3 +43,11 @@ export const buildProductAutofillValues = (
     partnerIds: getRandomSubset(availablePartnerIds, 2),
   };
 };
+
+export const buildProductDocumentAutofillValues = () => ({
+  type: "INTRODUCTION" as const,
+  displayName: `Giới thiệu MebiOS ${uniqueSuffix()}`,
+  documentDate: "",
+  notes: getRandomItem(PRODUCT_SAMPLE_DESCRIPTIONS),
+  allowAiRead: true,
+});

@@ -128,8 +128,8 @@ export interface ProjectDetail extends ProjectListItem {
   saasSubscriptions?: ProjectSaasSubscription[];
   partners?: ProjectPartnerLink[];
   salesUserIds?: number[];
-  /** BE trả breakdown `items[]`; form map sang `ProjectResources` phẳng khi sửa. */
-  resources?: ProjectResources | ProjectResourceBreakdown | null;
+  /** BE trả breakdown `items[]`; form map sang `resources` theo `r{resourceRoleId}` khi sửa. */
+  resources?: ProjectResourceBreakdown | null;
 }
 
 export interface ProjectCreatedResult {
@@ -156,45 +156,48 @@ export interface ProjectProfileWriteFields {
   actualEndDate: string | null;
 }
 
-export interface ProjectResources {
-  dev: number;
-  ba: number;
-  qa: number;
-  implementation: number;
-  supportOps: number;
-  pmo: number;
+/** Một dòng ghi nhân sự (DASHBO-186): `unitCostOverride: null` = theo đơn giá cấu hình của vai trò. */
+export interface ProjectResourceWriteItem {
+  resourceRoleId: number;
+  quantity: number;
+  unitCostOverride: number | null;
+  notes?: string | null;
 }
 
-export const EMPTY_PROJECT_RESOURCES: ProjectResources = {
-  dev: 0,
-  ba: 0,
-  qa: 0,
-  implementation: 0,
-  supportOps: 0,
-  pmo: 0,
-};
-
-/** Chi phí mỗi thành viên theo vị trí khi ghi: bỏ key = giữ nguyên, `null` = xoá, số >= 0 = đặt giá trị. */
-export interface ProjectResourceCostsPayload {
-  devCost: number | null;
-  baCost: number | null;
-  qaCost: number | null;
-  implementationCost: number | null;
-  supportOpsCost: number | null;
-  pmoCost: number | null;
+/** BE thay toàn bộ danh sách: vai trò không có trong `items` bị gỡ khỏi dự án. */
+export interface ProjectResourcesPayload {
+  items: ProjectResourceWriteItem[];
 }
 
-export type ProjectResourcesPayload = ProjectResources & ProjectResourceCostsPayload;
+/** Vai trò nhân sự đang dùng — `GET /projects/lookups` → `resourceRoles`. */
+export interface ProjectResourceRoleOption {
+  id: number;
+  code: string;
+  name: string;
+  defaultUnitCost: number;
+  currency: string;
+  sortOrder: number;
+}
 
-/** Shape BE `GET /projects/{id}` — `resources.items[].role` viết HOA (DEV, BA…). */
+/** Shape BE `resources.items[]` (detail, `/resources`, overview) — vai trò động theo danh mục. */
 export interface ProjectResourceBreakdownItem {
+  /** `null` ở dữ liệu cũ chưa map vào danh mục vai trò. */
+  resourceRoleId?: number | null;
+  /** Mã vai trò (DEV, BA…). */
   role: string;
+  /** Tên hiển thị — BE cũ chưa trả thì dùng `role`. */
+  roleName?: string | null;
   count: number | null;
+  quantity?: number | null;
   percentage?: number | null;
-  /** Chi phí mỗi thành viên của vị trí (`null` = chưa nhập). */
+  defaultUnitCost?: number | null;
+  unitCostOverride?: number | null;
+  /** Đơn giá áp dụng = `unitCostOverride ?? defaultUnitCost` (BE tính). */
   unitCost?: number | null;
-  /** BE tính: `count × unitCost` (`null` nếu thiếu một trong hai). */
+  isCustomCost?: boolean;
+  /** BE tính: `quantity × unitCost`. */
   totalCost?: number | null;
+  notes?: string | null;
 }
 
 export interface ProjectResourceBreakdown {
@@ -260,7 +263,8 @@ export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
   customerPartnerId: number | null;
   configuration?: ProjectConfiguration;
   salesUserIds: number[];
-  resources: ProjectResourcesPayload;
+  /** Bỏ trống = BE giữ nguyên phân bổ nhân sự. */
+  resources?: ProjectResourcesPayload;
 }
 
 export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;
@@ -580,6 +584,8 @@ export interface ProjectLookups {
   salesAccounts?: ProjectManagerOption[];
   /** Mã loại hồ sơ (`CONTRACT`, `INVOICE`…) — dropdown Loại tài liệu. */
   documentTypes?: string[];
+  /** Vai trò nhân sự đang dùng (DASHBO-186) — dựng các dòng Cơ cấu nhân sự. */
+  resourceRoles?: ProjectResourceRoleOption[];
 }
 
 export interface ProjectFilterDraft {

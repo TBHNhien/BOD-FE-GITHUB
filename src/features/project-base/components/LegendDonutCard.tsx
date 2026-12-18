@@ -33,6 +33,7 @@ interface LegendDonutCardProps {
   ariaLabel: string;
   className?: string;
   mock?: boolean;
+  compactLegend?: boolean;
   legendLayout?: "side" | "below-split";
 }
 
@@ -56,6 +57,7 @@ export const LegendDonutCard = ({
   ariaLabel,
   className,
   mock = false,
+  compactLegend = false,
   legendLayout = "below-split",
 }: LegendDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
@@ -137,6 +139,7 @@ export const LegendDonutCard = ({
           >
             <DonutLegend
               columns={isBelowSplit ? 2 : undefined}
+              compactSplit={compactLegend}
               className={isBelowSplit ? undefined : "w-full grid-cols-[minmax(0,1fr)_auto]"}
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}

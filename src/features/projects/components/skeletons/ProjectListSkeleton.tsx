@@ -88,7 +88,7 @@ export const ProjectKanbanSkeleton = () => (
 export const ProjectListPageSkeleton = () => (
   <PageSkeleton actions={2}>
     <div className="space-y-5">
-      <TabsSkeleton tabs={5} />
+      <TabsSkeleton tabs={6} />
       <div className="space-y-4">
         <div className="border-border bg-card flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:gap-3">
           <Skeleton className="h-9 w-full rounded-full sm:w-60" />

@@ -689,15 +689,19 @@
               "title": "Project 360° — Cơ Cấu Nhân Sự Dự Án",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Nhân lực (6 vai trò)"
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chi Phí Vai Trò Nhân Sự → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò"
               ],
               "formula": "Mỗi lát = số người của một vai trò",
               "calc": [
-                "6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & Vận hành, PMO.",
-                "Chỉ vẽ biểu đồ khi nhập đủ cả 6 ô (ô không có người thì nhập 0)."
+                "Vai trò lấy từ danh mục Chi Phí Vai Trò Nhân Sự (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
+                "Vai trò ngừng sử dụng không chọn được cho dự án mới, nhưng dự án đã gán vẫn giữ và vẫn hiện trên biểu đồ.",
+                "Chỉ vẽ biểu đồ khi hệ thống báo đã nhập đủ cơ cấu và tổng số người lớn hơn 0."
               ],
               "example": {
-                "inputs": [["DEV / BA / QA / Triển khai / Hỗ trợ / PMO", "5 / 2 / 2 / 1 / 1 / 1"]],
+                "inputs": [
+                  ["DEV / BA / QA / Triển khai / Hỗ trợ & vận hành / PMO", "5 / 2 / 2 / 1 / 1 / 1"]
+                ],
                 "outputs": [
                   ["DEV", "5", 5],
                   ["BA", "2", 2],
@@ -797,6 +801,7 @@
               ],
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
+                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
                 "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0."
               ],
@@ -909,7 +914,7 @@
                 "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
                 "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
                 "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
-                "Tạo hợp đồng và ghi nhận thực thu dùng chung biểu mẫu. Khi ghi thu, chọn hợp đồng và kỳ phải thu còn dư rồi nhập số tiền của lần thu."
+                "Tạo hợp đồng, Tạo kỳ phải thu và Ghi nhận thực thu dùng chung biểu mẫu. Để tạo kỳ, chọn thuê bao và hợp đồng đã xác nhận, nhập Tên kỳ phải thu, Số tiền phải thu, Ngày đến hạn; có thể nhập Dịch vụ từ ngày, Dịch vụ đến ngày và Ghi chú. Lưu xong chuyển sang Ghi nhận thực thu với kỳ vừa tạo. Khi ghi thu, chỉ chọn được kỳ còn dư. Chu kỳ Năm không tự đồng nghĩa với 12 kỳ thu tháng. Ví dụ: hợp đồng 48 triệu có thể tạo kỳ tháng 3 phải thu 4 triệu, đến hạn 05/03/2026; tạo kỳ chưa làm tăng Tổng Đã Thu. Chỉ sau khi ghi nhận thực thu 4 triệu ngày 05/03/2026, Tổng Đã Thu mới tăng 4 triệu."
               ],
               "example": {
                 "inputs": [
@@ -919,6 +924,33 @@
                 ],
                 "outputs": [["Lợi Nhuận", "0,5 tỷ", 0.5]],
                 "result": "Đã thu 0,8 tỷ, trừ chi phí 0,3 tỷ, còn 0,5 tỷ lợi nhuận."
+              }
+            },
+            {
+              "key": "monthlyCollections",
+              "title": "Theo Dõi Thu Tiền Theo Tháng",
+              "chart": "list",
+              "input": [
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo kỳ phải thu và Ghi nhận thực thu"
+              ],
+              "formula": "Kỳ đến hạn lọc theo Ngày đến hạn; Thực thu lọc theo Ngày thực thu của tháng đang chọn.",
+              "calc": [
+                "Chỉ hiển thị hợp đồng đã xác nhận bằng VND. Không lọc hợp đồng theo ngày ký, nên hợp đồng ký từ các tháng trước vẫn có kỳ và thực thu xuất hiện.",
+                "Kỳ Đến Hạn hiển thị tên kỳ, khách hàng, sản phẩm, hợp đồng, ngày đến hạn, số phải thu, đã thu của kỳ lũy kế và còn phải thu do BE trả về. Cờ Quá hạn lấy từ BE tại thời điểm truy vấn, không phải trạng thái lịch sử ở tháng đang xem.",
+                "Thực Thu hiển thị từng lần thu hợp lệ theo ngày thực thu, kể cả thu cho kỳ đến hạn tháng khác; loại các lần thu đã vô hiệu. Không tự cộng tổng tiền theo tháng trên FE.",
+                "Nút Ghi nhận thực thu trên kỳ còn dư mở sẵn thuê bao, hợp đồng và kỳ tương ứng.",
+                "Nút Xoá kỳ phải thu chỉ có trên kỳ chưa có lần thu hợp lệ và yêu cầu xác nhận. Ví dụ, có thể xoá kỳ 4 triệu nhập nhầm trước khi ghi nhận thực thu."
+              ],
+              "example": {
+                "inputs": [
+                  ["Kỳ tháng 3, đến hạn 05/03/2026", "4 triệu"],
+                  ["Thực thu ngày 05/04/2026", "4 triệu"]
+                ],
+                "outputs": [
+                  ["Kỳ Đến Hạn tháng 3", "Kỳ 4 triệu"],
+                  ["Thực Thu tháng 4", "Lần thu 4 triệu"]
+                ],
+                "result": "Khoản thu tháng 4 không được chuyển về tháng 3. Đã thu của kỳ là lũy kế hiện tại, không phải số thực thu riêng tháng đang chọn."
               }
             },
             {
@@ -954,7 +986,9 @@
               "formula": "Lợi Nhuận tháng = Đã Thu tháng − Chi Phí tháng.",
               "calc": [
                 "Dữ liệu API được nhóm theo tháng phát sinh trong kỳ báo cáo. Dòng tiền sử dụng ngày thực thu, chi phí dùng ngày quy thuộc.",
-                "Giá trị chưa có sẽ bỏ trống trên biểu đồ."
+                "Giá trị chưa có sẽ bỏ trống trên biểu đồ.",
+                "Trục Y và tooltip của biểu đồ tổng và chi tiết dùng đơn vị tỷ đồng, thông thường tối đa 3 chữ số thập phân. Ví dụ, 100.000 đồng hiển thị là 0,0001 tỷ.",
+                "Cột khác 0 quá thấp để nhìn thấy được đánh dấu bằng một vạch màu sát mốc 0. Chạm vào tháng để xem số tiền. Tháng có giá trị bằng 0 không có cột."
               ],
               "example": {
                 "inputs": [
@@ -971,32 +1005,27 @@
               "input": [
                 "Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → Khách hàng, Trạng thái, Ngày bắt đầu, Ngày kết thúc"
               ],
-              "formula": "Đếm khách hàng theo 4 nhóm",
+              "formula": "Tỷ lệ mỗi lát = số khách của nhóm ÷ tổng số đếm của 4 nhóm.",
               "calc": [
-                "Đang dùng: khách có ít nhất một thuê bao đang chạy. Đây cũng là số Tổng khách hàng.",
-                "Mới: khách đang dùng và thuê bao đầu tiên bắt đầu trong kỳ đang lọc.",
-                "Cần gia hạn: khách đang dùng và có thuê bao hết hạn trong vòng 90 ngày tới.",
-                "Ngừng dùng: khách không còn thuê bao nào đang chạy (đã huỷ hoặc đã hết hạn).",
-                "Một khách hàng dùng nhiều thuê bao chỉ đếm 1 lần."
+                "Số Đang Dùng ở tâm vòng lấy từ totalActive. Phản hồi cũ thiếu totalActive thì lấy active.",
+                "Chú giải lấy 4 nhóm Hiện Có, Khách Mới, Cần Gia Hạn và Ngưng Sử Dụng từ API.",
+                "Khách Mới có thuê bao đầu tiên bắt đầu trong kỳ. Cần Gia Hạn áp dụng cho khách đang dùng có thuê bao hết hạn trong 90 ngày tới. Ngưng Sử Dụng là khách không còn thuê bao đang chạy."
               ],
               "example": {
-                "inputs": [
-                  ["20 khách có thuê bao", "16 đang dùng (3 mới, 2 sắp hết hạn), 4 đã ngừng"]
-                ],
+                "inputs": [["Khách có thuê bao", "1 đang dùng và thuộc nhóm Cần Gia Hạn"]],
                 "outputs": [
-                  ["Đang dùng", "16", 16],
-                  ["Mới", "3", 3],
-                  ["Cần gia hạn", "2", 2],
-                  ["Ngừng dùng", "4", 4]
-                ]
+                  ["Hiện Có", "0 (0,0%)", 0],
+                  ["Khách Mới", "0 (0,0%)", 0],
+                  ["Cần Gia Hạn", "1 (100,0%)", 1],
+                  ["Ngưng Sử Dụng", "0 (0,0%)", 0]
+                ],
+                "result": "Tâm vòng hiện 1 Đang Dùng."
               },
-              "notes": [
-                "Khách Mới và Cần gia hạn đã nằm trong nhóm Đang dùng. Vì vậy 4 lát bị đếm trùng và tỷ lệ % trên vòng không phải tỷ trọng thật. Nên đọc theo số lượng."
-              ]
+              "notes": ["Phần trăm được tính trên tổng số đếm của 4 nhóm vì API chưa trả tỷ lệ."]
             },
             {
               "key": "productMix",
-              "title": "Cơ Cấu Doanh Thu & Cơ Cấu Khách Hàng Theo Sản Phẩm",
+              "title": "Doanh Thu Theo SubSystem & Số Lượng Khách Hàng",
               "chart": "donut",
               "input": [
                 "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → tạo Sản phẩm và Gói",
@@ -1022,19 +1051,29 @@
               "title": "Danh Sách Sản Phẩm",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → Sản phẩm, MRR / tháng, Trạng thái, Ngày bắt đầu, Ngày kết thúc",
-                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu"
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
+                "Tạo Sản Phẩm → Chi phí ban đầu",
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
               ],
-              "formula": "MRR của sản phẩm = tổng MRR / tháng của các thuê bao đang chạy của sản phẩm tại ngày chốt.",
+              "formula": "Lợi Nhuận = Đã Thu − Chi Phí. Chi Phí = chi phí ban đầu + chi phí triển khai.",
               "calc": [
-                "Bốn chỉ số lấy số lũy kế của từng sản phẩm. Chỉ số chưa có dữ liệu hiện —.",
-                "Dòng Thuê bao/tháng (MRR) ở cuối thẻ lấy số theo sản phẩm từ API MebiOS Portfolio cho kỳ đã chọn, hiển thị theo đơn vị tỷ. MRR hiện — khi API chưa có số.",
-                "Biểu đồ nhỏ dùng chuỗi doanh thu tháng của sản phẩm. Tỷ lệ thay đổi so sánh hai tháng gần nhất có số và hiện — khi chưa đủ hai điểm hoặc doanh thu tháng trước không dương."
+                "Thẻ hiển thị Giá Trị, Đã Thu, Chi Phí và Lợi Nhuận lũy kế của từng sản phẩm đến ngày chốt theo số liệu API. Chỉ số chưa có dữ liệu hiện —.",
+                "Bấm Xem chi tiết để mở trang của sản phẩm khi có quyền xem chi tiết.",
+                "Thẻ lấy logo đã tải tại Logo Sản Phẩm qua endpoint ảnh private của sản phẩm; sản phẩm chưa có logo hiện biểu tượng mặc định."
               ],
               "example": {
-                "inputs": [["Thuê bao CRM đang chạy tại ngày chốt", "50.000.000 / tháng"]],
-                "outputs": [["Thuê bao/tháng (MRR)", "0,05 tỷ", 50]],
-                "result": "Thẻ CRM hiển thị 0,05 tỷ ở dòng MRR. Các số tài chính lấy từ hợp đồng, thực thu và chi phí của sản phẩm."
+                "inputs": [
+                  ["Hợp đồng CRM đã xác nhận", "480 triệu"],
+                  ["Thực thu hợp lệ", "240 triệu"],
+                  ["Chi phí ban đầu và triển khai", "120 triệu"]
+                ],
+                "outputs": [
+                  ["Giá Trị", "0,48 tỷ", 480],
+                  ["Đã Thu", "0,24 tỷ", 240],
+                  ["Chi Phí", "0,12 tỷ", 120],
+                  ["Lợi Nhuận", "0,12 tỷ", 120]
+                ],
+                "result": "Bấm Xem chi tiết trên thẻ CRM để mở trang chi tiết CRM."
               }
             }
           ]
@@ -1042,8 +1081,29 @@
         {
           "key": "productDetail",
           "title": "3.2 Chi Tiết Sản Phẩm",
-          "path": "MebiOS → Tổng Quan → bấm một sản phẩm",
+          "path": "MebiOS → Tổng Quan → Danh Sách Sản Phẩm → Xem chi tiết",
           "blocks": [
+            {
+              "key": "productPackages",
+              "title": "Gói Dịch Vụ",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → Gói MebiOS của sản phẩm → Tên gói, Giá niêm yết và Chu kỳ thanh toán.",
+                "Số lượng account được lưu trên từng thuê bao đã gắn với gói."
+              ],
+              "formula": "BE cộng số lượng account của các thuê bao thuộc gói, chưa bị xóa, có trạng thái NEW, ACTIVE hoặc RENEWED và còn hiệu lực hôm nay.",
+              "calc": [
+                "Trong Thông Tin Sản Phẩm, Gói Dịch Vụ chia cột theo số gói, tối đa bốn cột khi đủ rộng, hai cột ở cỡ vừa và một cột trên điện thoại. Mỗi thẻ hiển thị giá trên một dòng và nhãn Đang dùng cạnh số account. Khi tất cả gói tính theo tháng, tiêu đề Gói dịch vụ theo tháng nêu đơn vị chung. Nếu danh sách có gói tính theo quý hoặc năm, từng mức giá dương hiển thị chu kỳ thanh toán bên dưới. Nhãn đầy đủ Account đang sử dụng hiện khi rê chuột hoặc đặt tiêu điểm. Số tài khoản lấy từ API danh mục gói và phản ánh hiện tại, độc lập với kỳ báo cáo.",
+                "Giá hoặc số account bị thiếu hiển thị —. Số 0 do API trả về hiển thị 0."
+              ],
+              "example": {
+                "inputs": [
+                  ["Pro", "12.000.000 ₫ mỗi tháng, hai thuê bao còn hiệu lực có 25 và 40 account"]
+                ],
+                "outputs": [["Pro", "12.000.000 ₫ · 65 account (Gói dịch vụ theo tháng)"]]
+              },
+              "notes": ["Cần quyền xem danh sách gói dịch vụ để thấy mục này."]
+            },
             {
               "key": "productFinancials",
               "title": "Finance 360° — Tổng Quan Tài Chính",
@@ -1092,20 +1152,22 @@
               "key": "planMix",
               "title": "Cơ Cấu Doanh Thu Theo Gói",
               "chart": "donut",
-              "input": ["API chi tiết sản phẩm → packageMix và kpi.revenue."],
-              "formula": "Mỗi lát hiển thị tỷ trọng do API trả về theo gói dịch vụ.",
+              "input": [
+                "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Ghi nhận thực thu. Xem gói của từng thuê bao ở Danh Sách Thuê Bao MebiOS."
+              ],
+              "formula": "BE tính tỷ trọng theo doanh thu trong kỳ của từng gói. Khi tổng doanh thu bằng 0, BE dùng tỷ trọng số thuê bao.",
               "calc": [
-                "Tâm vòng hiển thị doanh thu API trả về, đơn vị tỷ. Chú giải hiển thị — (tỷ lệ %) vì API chưa trả giá trị gốc của từng nhóm.",
+                "Tâm vòng và doanh thu từng gói trong chú giải đều dùng đơn vị tỷ đồng, tối đa 3 chữ số thập phân; ví dụ 40.000.000 đồng hiển thị 0,04 tỷ. Tỷ trọng giữ nguyên từ API, ví dụ 0,04 tỷ (100,0%). Doanh thu bằng 0 hiển thị 0 tỷ; dữ liệu thiếu hiển thị —.",
                 "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS."
               ],
               "example": {
                 "inputs": [
-                  ["Pro", "60%"],
-                  ["Enterprise", "40%"]
+                  ["Pro", "3.600.000.000 đồng thực thu"],
+                  ["Chưa phân loại", "2.000.000.000 đồng thực thu"]
                 ],
                 "outputs": [
-                  ["Pro", "60%"],
-                  ["Enterprise", "40%"]
+                  ["Pro", "3,6 tỷ (64,3%)"],
+                  ["Chưa phân loại", "2 tỷ (35,7%)"]
                 ]
               }
             },
@@ -1116,16 +1178,16 @@
               "input": ["Khách hàng CRM → Lĩnh vực và thuê bao của sản phẩm."],
               "formula": "Nhóm khách hàng theo ngành kinh doanh của khách hàng, dùng tỷ trọng industryMix do API trả.",
               "calc": [
-                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Số khách của từng ngành hiện —, kèm tỷ lệ API trả về."
+                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện — cùng tỷ lệ."
               ],
               "example": {
                 "inputs": [
-                  ["Bán lẻ", "60%"],
-                  ["Logistics", "40%"]
+                  ["Bán lẻ", "3 khách hàng"],
+                  ["Logistics", "2 khách hàng"]
                 ],
                 "outputs": [
-                  ["Bán lẻ", "60%"],
-                  ["Logistics", "40%"]
+                  ["Bán lẻ", "3 (60,0%)"],
+                  ["Logistics", "2 (40,0%)"]
                 ]
               }
             },
@@ -1133,30 +1195,67 @@
               "key": "productContract360",
               "title": "Contract 360°",
               "chart": "list",
-              "input": ["Hồ sơ đính kèm theo sản phẩm do API MebiOS trả về."],
-              "formula": "Hồ sơ được chia theo loại SOW và tài liệu hợp đồng.",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → Tạo / Chi tiết sản phẩm → Tài Liệu Sản Phẩm."
+              ],
+              "formula": "Chia tài liệu theo loại: INTRODUCTION → Tài Liệu Sản Phẩm; CONTRACT_TEMPLATE → Hợp đồng mẫu.",
               "calc": [
-                "Hồ Sơ chia thành SOW và Tài Liệu Hợp Đồng. Tệp có thông tin chi tiết và người dùng có quyền tài liệu thì có nút Xem File và Tải File."
+                "Contract 360° chỉ có hai nhóm Tài Liệu Sản Phẩm và Hợp đồng mẫu; không hiển thị khối Hồ Sơ, SOW hoặc tài liệu thư viện từ overview.documents.",
+                "Hai nhóm nằm cạnh nhau khi đủ rộng, có đường phân cách nét đứt giữa hai cột và dưới mỗi tiêu đề; màn hẹp xếp dọc.",
+                "Mỗi tệp hiển thị tên tài liệu, Ngày Cập Nhật và nút Xem File / Tải File theo mẫu Dự án; không hiển thị tên tệp gốc. Ngày Cập Nhật lấy lastModifiedAt, nếu trống dùng createdAt. Nhóm rỗng hiện Chưa có tài liệu.",
+                "Dữ liệu lấy trực tiếp từ GET /api/products/{id}/documents, không phụ thuộc kỳ báo cáo. Xem và tải cần Product.Read, tệp được tải qua BFF có xác thực. PDF và ảnh được bộ xem hỗ trợ mở trong khung xem; định dạng khác được tải xuống."
               ],
               "example": {
                 "inputs": [
-                  ["SOW", "1 PDF"],
-                  ["Hợp đồng", "1 PDF"]
+                  ["Giới thiệu sản phẩm", "Giới thiệu MebiOS.pdf"],
+                  ["Hợp đồng mẫu", "0 tệp"]
                 ],
                 "outputs": [
-                  ["SOW", "1"],
-                  ["Tài Liệu Hợp Đồng", "1"]
+                  ["Tài Liệu Sản Phẩm", "Giới thiệu MebiOS.pdf — Xem File / Tải File"],
+                  ["Hợp đồng mẫu", "Chưa có tài liệu."]
                 ]
               }
+            },
+            {
+              "key": "productDocuments",
+              "title": "Tài Liệu Sản Phẩm và Logo Sản Phẩm",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → Tạo sản phẩm hoặc Chi tiết sản phẩm → Logo Sản Phẩm / Tài Liệu Sản Phẩm.",
+                "Thêm tài liệu: Loại tài liệu, Tên tài liệu (bắt buộc, tối đa 255 ký tự), Ngày tài liệu, Ghi chú (tối đa 2000 ký tự), Cho phép AI đọc tài liệu và Chọn tệp."
+              ],
+              "formula": "Hiển thị trực tiếp tài liệu và logo đã lưu; không tính toán số liệu.",
+              "calc": [
+                "Tài liệu chia thành Giới thiệu sản phẩm và Hợp đồng mẫu; mỗi nhóm có thể có nhiều tài liệu. Không phụ thuộc bộ lọc kỳ báo cáo.",
+                "Mỗi lần thêm một tài liệu gắn một tệp: tải tệp private lên trước rồi lưu thông tin. Hỗ trợ PDF, Word, Excel, PowerPoint, CSV và ảnh; tối đa 20 MB/tệp, tên tệp tối đa 255 ký tự.",
+                "Sửa có thể thay tệp; xóa Ngày tài liệu hoặc Ghi chú sẽ xóa giá trị đã lưu. Cho phép AI đọc tài liệu mặc định bật khi tạo mới. Xóa tài liệu là xóa mềm, tài liệu biến mất khỏi danh sách.",
+                "MebiOS → Chi tiết sản phẩm → Contract 360° chỉ hiển thị Tài Liệu Sản Phẩm (Giới thiệu sản phẩm) và Hợp đồng mẫu. Xem/tải tệp cần Product.Read; thêm/sửa/xóa tài liệu và tải/thay/xóa logo cần Product.Update.",
+                "Logo nhận PNG, JPG, WEBP, GIF tối đa 5 MB; hiển thị trên thẻ Danh Sách Sản Phẩm, thông tin sản phẩm ở màn nhập và Product 360°. Sản phẩm chưa có logo dùng biểu tượng mặc định.",
+                "Ở Tạo sản phẩm, chọn logo và thêm nhiều tài liệu vào danh sách chờ trước khi bấm Tạo. Nút Lưu vào danh sách chờ trong drawer chỉ thêm/sửa tài liệu chờ, chưa tải tệp lên. Khi tạo, hệ thống lưu sản phẩm trước rồi tải logo và từng tài liệu. Nếu lỗi sau khi sản phẩm đã tạo, giữ trang mở và bấm Thử lại tải tệp; hệ thống tiếp tục phần chưa xong, không tạo lại sản phẩm hoặc tài liệu đã lưu thành công. Chọn logo/tài liệu cần Product.Update bên cạnh Product.Create."
+              ],
+              "example": {
+                "inputs": [
+                  ["Loại tài liệu", "Giới thiệu sản phẩm"],
+                  ["Tên tài liệu", "Giới thiệu MebiOS 2027"],
+                  ["Chọn tệp", "MebiOS-2027.pptx (3 MB)"]
+                ],
+                "outputs": [
+                  ["Giới thiệu sản phẩm", "Giới thiệu MebiOS 2027 — Tải tệp"],
+                  ["Hợp đồng mẫu", "Chưa có tài liệu."]
+                ]
+              },
+              "notes": [
+                "Tệp lưu private, tải qua phiên đăng nhập; không dùng liên kết /files công khai."
+              ]
             }
           ]
         }
       ],
       "unused": [
         [
-          "Sản phẩm: Mô tả",
+          "Sản phẩm: Mô tả, Nhóm sản phẩm, Mô hình doanh thu",
           "Quản Lý Dự Án → MebiOS → Tạo / sửa sản phẩm",
-          "Thông Tin Sản Phẩm trong Chi tiết MebiOS hiển thị tên, trạng thái, nhóm, mô hình định giá, MRR và ARR."
+          "Thông Tin Sản Phẩm trong Chi Tiết Sản Phẩm hiển thị tên, trạng thái và Gói Dịch Vụ."
         ],
         [
           "Ngày gia hạn của thuê bao",
@@ -1167,7 +1266,12 @@
         [
           "Gói: Mô tả, Thứ tự",
           "Quản Lý Dự Án → MebiOS → Gói MebiOS của sản phẩm",
-          "Giá và Chu kỳ của gói chỉ dùng để gợi ý MRR khi tạo thuê bao."
+          "Giá và Chu kỳ của gói xuất hiện trên từng thẻ trong mục Gói Dịch Vụ."
+        ],
+        [
+          "Kỳ phải thu: Dịch vụ từ ngày, Dịch vụ đến ngày, Ghi chú",
+          "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo kỳ phải thu",
+          "Thông tin bổ sung của kỳ phải thu, chưa hiển thị trên các khối BOD."
         ]
       ]
     },
@@ -1413,17 +1517,18 @@
               "title": "Project 360° — Cơ Cấu Nhân Sự Dự Án",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự (Số lượng của 6 vai trò)"
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chi Phí Vai Trò Nhân Sự → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò"
               ],
               "formula": "Mỗi lát = số người của một vai trò",
               "calc": [
-                "6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO.",
-                "Chỉ vẽ khi nhập đủ cả 6 ô (không có người thì nhập 0)."
+                "Vai trò lấy từ danh mục Chi Phí Vai Trò Nhân Sự (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
+                "Vai trò ngừng sử dụng không chọn được cho dự án mới, nhưng dự án đã gán vẫn giữ và vẫn hiện trên biểu đồ.",
+                "Chỉ vẽ biểu đồ khi hệ thống báo đã nhập đủ cơ cấu và tổng số người lớn hơn 0."
               ],
               "example": {
                 "inputs": [
-                  ["DEV / BA / QA", "5 / 2 / 2"],
-                  ["Triển khai / Hỗ trợ / PMO", "1 / 1 / 1"]
+                  ["DEV / BA / QA / Triển khai / Hỗ trợ & vận hành / PMO", "5 / 2 / 2 / 1 / 1 / 1"]
                 ],
                 "outputs": [
                   ["DEV", "5", 5],
@@ -1517,12 +1622,12 @@
               "title": "Finance 360° — Cơ Cấu Chi Phí",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng, Chi phí mỗi thành viên",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu"
               ],
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
-                "Ô Nhân sự không gõ tay: tự tính = Số lượng × Chi phí mỗi thành viên của các vai trò.",
+                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
                 "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó."
               ],

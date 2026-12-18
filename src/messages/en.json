@@ -117,6 +117,7 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
+    "resourceRoles": "Resource Role Costs",
     "saasCategories": "MebiOS plan categories",
     "settings": "System Settings",
     "roles": "Permissions",
@@ -347,6 +348,7 @@
     }
   },
   "projects": {
+    "searchPlaceholder": "Search by project name...",
     "title": "Project Portfolio",
     "subtitle": "Standardize project deliveries into reusable MebiOS product assets",
     "createTitle": "Create New Project",
@@ -629,17 +631,10 @@
       "title": "Staffing",
       "total": "Total {count} people",
       "headcount": "Headcount",
-      "costPerMember": "Cost per member",
       "subtotal": "Estimate: {value}",
       "totalCost": "Estimated staffing cost {value}",
-      "roles": {
-        "dev": "DEV",
-        "ba": "BA",
-        "qa": "QA",
-        "implementation": "Implementation",
-        "supportOps": "Support & ops",
-        "pmo": "PMO"
-      }
+      "noRoles": "No active resource roles yet. Add them in System Settings → Catalog → Resource Role Costs.",
+      "inactiveRole": "Inactive"
     },
     "milestones": {
       "title": "Project Progress",
@@ -820,7 +815,6 @@
         "CANCELED": "Canceled"
       }
     },
-    "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}",
     "kanbanMoveLabel": "Change status:",
     "productRelations": {
@@ -831,7 +825,7 @@
     },
     "statusMoved": "Project status updated.",
     "statusMovingTo": "Moving to “{status}”…",
-    "statusIncoming": "Receiving project {code}…",
+    "statusIncoming": "Receiving project {name}…",
     "statusChangeReasonTitle": "Enter a status change reason",
     "statusChangeReasonDescription": "“{name}”: {from} → {to}. Closed projects require a reason.",
     "statusChangeReasonConfirm": "Confirm status change",
@@ -1253,7 +1247,57 @@
         "statusSubtitle": "Product count by operating status",
         "productCount": "{count} products"
       }
-    }
+    },
+    "documents": {
+      "title": "Product Documents",
+      "add": "Add document",
+      "createTitle": "Add product document",
+      "editTitle": "Edit product document",
+      "types": {
+        "INTRODUCTION": "Product introduction",
+        "CONTRACT_TEMPLATE": "Contract template"
+      },
+      "fields": {
+        "type": "Document type",
+        "displayName": "Document name",
+        "date": "Document date",
+        "notes": "Notes",
+        "allowAiRead": "Allow AI to read this document"
+      },
+      "nameRequired": "Enter a document name.",
+      "nameTooLong": "Document names must not exceed 255 characters.",
+      "notesTooLong": "Notes must not exceed 2000 characters.",
+      "fileRequired": "Select a document file.",
+      "uploadFailed": "The upload did not return a file.",
+      "fileInvalidType": "This file format is not supported.",
+      "fileTooLarge": "Each file must not exceed 20 MB.",
+      "fileNameTooLong": "File names must not exceed 255 characters.",
+      "saved": "Product document saved.",
+      "deleted": "Product document deleted.",
+      "deleteTitle": "Delete document “{name}”?",
+      "download": "Download file",
+      "downloadFailed": "Unable to download the document.",
+      "chooseFile": "Choose file",
+      "fileHint": "PDF, Word, Excel, PowerPoint, CSV or image; up to 20 MB/file. Each document has one file.",
+      "empty": "No documents yet.",
+      "aiEnabled": "AI may read this document",
+      "aiDisabled": "AI may not read this document",
+      "pendingHint": "Add documents here; files will be uploaded when the product is created.",
+      "queueSave": "Save to pending list"
+    },
+    "logo": {
+      "title": "Product Logo",
+      "hint": "PNG, JPG, WEBP or GIF; up to 5 MB.",
+      "upload": "Upload logo",
+      "replace": "Replace logo",
+      "remove": "Remove logo",
+      "invalidType": "Choose a PNG, JPG, WEBP or GIF image.",
+      "tooLarge": "Logos must not exceed 5 MB.",
+      "saved": "Product logo updated.",
+      "deleteTitle": "Remove product logo?"
+    },
+    "retryAssets": "Retry file uploads",
+    "assetsIncomplete": "The product has been created. Some files have not been saved; select Retry file uploads to continue on this product. Keep this page open to retain selected files."
   },
   "ai": {
     "title": "AI",
@@ -1615,7 +1659,7 @@
       "nameAsc": "Name A → Z",
       "nameDesc": "Name Z → A"
     },
-    "searchPlaceholder": "Search partner, product or project code/name...",
+    "searchPlaceholder": "Search partner code/name, product or project name...",
     "usage": {
       "none": "Not linked",
       "products": "{count} products",
@@ -1677,6 +1721,55 @@
       "deactivate": "Deactivate"
     }
   },
+  "resourceRoles": {
+    "title": "Resource Role Costs",
+    "createButton": "Add role",
+    "createTitle": "Add Resource Role",
+    "createDescription": "The new role is available right away in project staffing.",
+    "editTitle": "Edit Resource Role",
+    "searchPlaceholder": "Search by role code or name...",
+    "createdSuccess": "Resource role added.",
+    "updatedSuccess": "Resource role updated.",
+    "deletedSuccess": "Resource role deleted.",
+    "activatedSuccess": "Role reactivated.",
+    "deactivatedSuccess": "Role deactivated.",
+    "deleteTitle": "Delete role “{name}”?",
+    "deleteDescription": "The role will be removed from the catalog and its code cannot be reused. To only hide it from new projects, choose “Deactivate”.",
+    "assignedProjects": "Used in {count} projects",
+    "sortOrderLabel": "Order {value}",
+    "costImpactWarning": "This role is used in {count} projects. Saving a new unit cost recalculates personnel cost for these projects.",
+    "fields": {
+      "code": "Role code",
+      "name": "Role name",
+      "defaultUnitCost": "Default cost per member",
+      "sortOrder": "Display order",
+      "description": "Description",
+      "isActive": "Active"
+    },
+    "placeholders": {
+      "code": "e.g. DEV",
+      "name": "e.g. Developer",
+      "description": "Scope of work, how the rate is set..."
+    },
+    "hints": {
+      "codeCreate": "Leave empty to generate it from the name. Saved in upper case automatically.",
+      "code": "Unique. Saved in upper case automatically.",
+      "sortOrder": "Lower numbers show first in the project form.",
+      "isActive": "Turn off to hide from new projects. Projects already using it keep the role and cost."
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "activate": "Reactivate",
+      "deactivate": "Deactivate"
+    }
+  },
   "saasCategories": {
     "subtitle": "MebiOS plans attached to each product (Free, Basic, Pro, Plus, Enterprise...). The code is generated and never changes.",
     "createButton": "Add plan",
@@ -1717,7 +1810,8 @@
     "billingCycle": {
       "MONTHLY": "Monthly",
       "QUARTERLY": "Quarterly",
-      "YEARLY": "Yearly"
+      "YEARLY": "Yearly",
+      "ONE_TIME": "One time"
     },
     "hints": {
       "isActive": "Turn off to hide it from new subscriptions. Existing subscriptions keep this plan.",
@@ -2043,9 +2137,9 @@
       "revenueSubtitle": "Bars: MebiOS revenue (VND billion)",
       "revenueSeries": "MebiOS Revenue",
       "growthSeries": "Growth (%)",
-      "productMixTitle": "Revenue Breakdown",
+      "productMixTitle": "Revenue By Subsystem",
       "revenueLabel": "Revenue",
-      "customerMixTitle": "Customer Breakdown",
+      "customerMixTitle": "Customer Count",
       "customerLabel": "Customers"
     },
     "customerStatus": {
@@ -2070,8 +2164,6 @@
       "revenue": "Total value",
       "mrr": "Monthly recurring (MRR)",
       "arr": "ARR (Year)",
-      "vsLastMonth": "Revenue\nvs last month",
-      "shareAria": "Monthly revenue trend of {name}",
       "billion": "{value}B",
       "million": "{value}M"
     },
@@ -2135,6 +2227,13 @@
         "churned": "Churned"
       },
       "product360": "Product Info",
+      "packages": {
+        "title": "Service Plans",
+        "monthlyTitle": "Monthly service plans",
+        "activeAccounts": "Accounts in use",
+        "activeAccountsShort": "In use",
+        "loadError": "Could Not Load Service Plans"
+      },
       "fields": {
         "code": "Product code",
         "group": "Product group",
@@ -2377,7 +2476,6 @@
       "p360": {
         "title": "Project 360 – {name}",
         "cardTitle": "Project Information",
-        "code": "Project code",
         "name": "Project Name",
         "client": "Customer Name",
         "pm": "Project manager",
@@ -2396,16 +2494,8 @@
         "title": "Project Team ({count} People)",
         "center": "People",
         "aria": "Team by role",
-        "roles": {
-          "dev": "Development (DEV)",
-          "ba": "BA / Analysis",
-          "qa": "Testing (QA)",
-          "impl": "Implementation",
-          "ops": "Support & Operations",
-          "pmo": "Project management (PMO)"
-        },
         "titleNoCount": "Project Team Structure",
-        "incomplete": "Not all 6 roles are entered ({known} people entered). Enter them in Project management → General info → Resources."
+        "incomplete": "Staffing not entered yet ({known} members entered). Enter it in System Settings → Project Management → open the project → Staffing."
       },
       "workstream": {
         "title": "Workstreams / Delivered Products",
@@ -3063,6 +3153,7 @@
       "detailTitle": "Customer 360 Profile",
       "searchPlaceholder": "Search by customer name, code, tax code, contact...",
       "filterTitle": "Filter Customers",
+      "showDraft": "Show draft customers",
       "createButton": "Add customer",
       "createTitle": "Add CRM Customer",
       "createSubmit": "Create customer",
@@ -3355,11 +3446,34 @@
       "errors": {
         "required": "Complete the required fields.",
         "money": "Enter up to 15 digits in VND.",
-        "positive": "Received amount must be greater than zero.",
+        "positive": "Amount must be greater than zero.",
         "date": "Select a valid date.",
         "aboveRemaining": "The received amount exceeds the outstanding balance.",
-        "schedule": "Select a payment schedule with an outstanding balance."
-      }
+        "schedule": "Select a payment schedule with an outstanding balance.",
+        "dateOrder": "Service end date must be on or after its start date."
+      },
+      "createSchedule": "Create payment schedule",
+      "scheduleTitle": "Schedule title",
+      "scheduleAmount": "Amount due",
+      "dueDate": "Due date",
+      "serviceFrom": "Service start date",
+      "serviceTo": "Service end date",
+      "notes": "Notes",
+      "scheduleSaved": "Payment schedule created.",
+      "dueInMonth": "Schedules Due In {month} (VND)",
+      "receiptsInMonth": "Receipts In {month} (VND)",
+      "contractId": "Contract #{id}",
+      "overdue": "Overdue",
+      "schedulePaid": "Collected for schedule (to date)",
+      "scheduleRemaining": "Schedule balance",
+      "receivedOn": "Received: {date}",
+      "noMonthlySchedules": "No payment schedules are due in the selected month.",
+      "noMonthlyReceipts": "No valid receipts in the selected month.",
+      "deleteSchedule": "Delete payment schedule",
+      "deleteScheduleLabel": "Delete “{title}” from contract #{contractId}",
+      "deleteScheduleConfirm": "Delete the schedule “{title}” from contract #{contractId}?",
+      "scheduleDeleted": "Payment schedule deleted.",
+      "scheduleDeleteFailed": "Could not delete the payment schedule."
     },
     "title": "Data Entry",
     "monthLabel": "Month {month}/{year}",

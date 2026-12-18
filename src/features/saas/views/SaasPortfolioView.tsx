@@ -25,6 +25,7 @@ import {
   useDashboardSearchParams,
 } from "@/features/dashboard";
 import { LegendDonutCard, PortfolioFinanceRow, type LegendRow } from "@/features/project-base";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   ComboChart,
   EmptyState,
@@ -117,6 +118,8 @@ const buildDonutRows = (
  */
 export const SaasPortfolioView = () => {
   const router = useRouter();
+  const { can } = usePermissions();
+  const canOpenProduct = can("Product.Read");
   const t = useTranslations("saas");
 
   const {
@@ -417,7 +420,8 @@ export const SaasPortfolioView = () => {
                     yAxis="billionVnd"
                     ariaLabel={t("pnl.chartTitle")}
                     labels={monthlyLabels}
-                    height={320}
+                    height={360}
+                    showSmallBars
                     bars={chartSeries.slice(0, 2)}
                     lines={chartSeries.slice(2)}
                   />
@@ -522,9 +526,11 @@ export const SaasPortfolioView = () => {
                     <SaasProductCard
                       key={product.id}
                       product={product}
-                      onOpen={(item) => {
-                        router.push(PATHS.SAAS.DETAIL(item.id));
-                      }}
+                      onOpen={
+                        canOpenProduct
+                          ? () => router.push(PATHS.SAAS.DETAIL(product.id))
+                          : undefined
+                      }
                     />
                   ))}
                 </div>

@@ -49,7 +49,7 @@ export const LinkSectionEditButton = ({ onClick }: { onClick: () => void }) => {
 export interface LinkRow {
   /** Khóa dòng — cùng đối tượng có thể xuất hiện nhiều lần với vai trò khác nhau. */
   key: string;
-  code: string;
+  code?: string;
   name: string;
   relationLabel: string;
   notes?: string | null;
@@ -71,7 +71,9 @@ export const LinkList = ({ rows, emptyText }: { rows: readonly LinkRow[]; emptyT
       {rows.map((row) => (
         <li key={row.key} className="flex items-baseline justify-between gap-3 py-3">
           <div className="min-w-0">
-            <p className="text-primary font-mono text-xs font-semibold">{row.code}</p>
+            {Boolean(row.code) && (
+              <p className="text-primary font-mono text-xs font-semibold">{row.code}</p>
+            )}
             {row.href ? (
               <Link
                 href={row.href}

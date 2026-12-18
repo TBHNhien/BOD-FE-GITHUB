@@ -12,6 +12,7 @@ export interface IndustryOption extends ProductIndustry {
 }
 
 export interface ProductRecord {
+  logoFileId: number | null;
   initialCost?: number | null;
   initialCostDate?: string | null;
   initialCostNote?: string | null;

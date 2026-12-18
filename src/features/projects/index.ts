@@ -73,7 +73,6 @@ export type {
   ProjectOverviewQuery,
   ProjectCostCategory,
   ProjectPaymentStatus,
-  ProjectResourceRole,
   ProjectSow,
   SignPreviewResult,
   SowConfirmPayload,

@@ -21,3 +21,7 @@ export type {
 } from "./types/product-analytics.type";
 export { ProductListPageSkeleton } from "./components/skeletons/ProductListSkeleton";
 export { ProductFormPageSkeleton } from "./components/skeletons/ProductFormSkeleton";
+
+export { ProductDocumentsSection } from "./components/ProductDocumentsSection";
+export { ProductDisplayLogo } from "./components/ProductDisplayLogo";
+export { ProductDocumentsSkeleton } from "./components/skeletons/ProductDocumentsSkeleton";

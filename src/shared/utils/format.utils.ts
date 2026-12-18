@@ -79,6 +79,15 @@ export const formatBillionVnd = (
   return `${sign}${formatBillionMagnitude(Math.abs(valueInBillion), unitLabel)}`;
 };
 
+/** Giữ các mốc nhỏ phân biệt được trên chart tỷ đồng; KPI vẫn dùng chuẩn tối đa 3 số lẻ. */
+export const formatChartBillionValue = (value: number, step = 0.001): string => {
+  const precisionValue = Math.min(Math.abs(value) || Math.abs(step), Math.abs(step));
+  const decimals = precisionValue.toFixed(12).replace(/0+$/, "").split(".")[1]?.length ?? 0;
+  return new Intl.NumberFormat("vi-VN", {
+    maximumFractionDigits: Math.max(3, decimals),
+  }).format(value);
+};
+
 const BILLION = 1_000_000_000;
 const MILLION = 1_000_000;
 

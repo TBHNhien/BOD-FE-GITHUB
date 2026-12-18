@@ -6,39 +6,26 @@ import {
   SkeletonStatus,
   TabsSkeleton,
 } from "@/shared/components";
-import { DocumentGroupGrid } from "../SaasDocumentGroups";
+import { SaasContractDocumentsSkeleton } from "./SaasContractDocumentsSkeleton";
+import { SaasProductPackagesSkeleton } from "./SaasProductPackagesSkeleton";
 
 /**
  * Thân màn 3.2 Chi Tiết SaaS (`SaasDetailView`):
  * Product 360° · Customer 360° · Finance 360° · Contract 360°.
  */
-export const SaasDetailSkeleton = () => (
+export const SaasDetailSkeleton = ({ showPackages = true }: { showPackages?: boolean }) => (
   <SkeletonStatus label="Đang tải chi tiết sản phẩm MebiOS..." className="space-y-7">
     {/* Section 1: thông tin sản phẩm | cơ cấu gói cước + phân loại theo ngành */}
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <SectionCardSkeleton className="xl:col-span-5" bodyClassName="space-y-4">
           <Skeleton className="h-14 rounded-xl" />
-          <div className="divide-border divide-y">
-            {Array.from({ length: 2 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
-              >
-                <Skeleton className="h-5 w-28" />
-                <Skeleton className="h-5 w-36" />
-              </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 gap-2.5 pt-1">
-            <Skeleton className="h-16 rounded-xl" />
-            <Skeleton className="h-16 rounded-xl" />
-          </div>
+          {showPackages && <SaasProductPackagesSkeleton />}
         </SectionCardSkeleton>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:col-span-7">
+        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:col-span-7">
           {Array.from({ length: 2 }).map((_, idx) => (
-            <LegendDonutCardSkeleton key={idx} legendRows={4} />
+            <LegendDonutCardSkeleton key={idx} legendRows={4} compactLegend />
           ))}
         </div>
       </div>
@@ -89,32 +76,14 @@ export const SaasDetailSkeleton = () => (
         </SectionCardSkeleton>
 
         <SectionCardSkeleton className="xl:col-span-7">
-          <ComboChartSkeleton />
+          <ComboChartSkeleton aspectClassName="aspect-video" />
         </SectionCardSkeleton>
       </div>
     </OverviewGroupSkeleton>
 
-    {/* Section 4: hai nhóm hồ sơ */}
+    {/* Section 4: Tài Liệu Sản Phẩm | Hợp đồng mẫu */}
     <OverviewGroupSkeleton>
-      <SectionCardSkeleton>
-        <DocumentGroupGrid>
-          {Array.from({ length: 2 }).map((_, idx) => (
-            <div key={idx} className="space-y-3">
-              <Skeleton className="h-4 w-32" />
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-                <div className="min-w-0 flex-1 basis-48 space-y-1.5">
-                  <Skeleton className="h-4 w-3/4" />
-                  <Skeleton className="h-3 w-1/2" />
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <Skeleton className="h-8 w-20 rounded-full" />
-                  <Skeleton className="h-8 w-20 rounded-full" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </DocumentGroupGrid>
-      </SectionCardSkeleton>
+      <SaasContractDocumentsSkeleton />
     </OverviewGroupSkeleton>
   </SkeletonStatus>
 );

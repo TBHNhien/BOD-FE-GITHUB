@@ -1,21 +1,110 @@
 "use client";
 
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useWatch } from "react-hook-form";
-import { FormSection, InputField } from "@/shared/components";
+import { useFormContext, useWatch } from "react-hook-form";
+import { usePermissions } from "@/shared/auth/use-permissions";
+import { FormSection, InputField, StatusBadge } from "@/shared/components";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { PROJECT_RESOURCE_ROLES } from "../../constants/project.constants";
-import type { ProjectFormValues } from "../../schemas/project.schema";
+import { useProjectScope } from "../../context/project-scope";
+import { projectQueries } from "../../queries/project.queries";
+import { resourceFormKey, type ProjectFormValues } from "../../schemas/project.schema";
+import type { ProjectDetail, ProjectResourceRoleOption } from "../../types/project.type";
 
-export const ProjectStaffingSection = () => {
+interface StaffingRow {
+  key: string;
+  name: string;
+  code: string;
+  /** Đơn giá cấu hình của vai trò; `null` khi không đọc được danh mục. */
+  defaultUnitCost: number | null;
+  /** Vai trò đã gán cho dự án nhưng nay ngừng sử dụng — vẫn hiện để không mất dữ liệu. */
+  inactive: boolean;
+}
+
+/**
+ * Dòng = vai trò đang dùng (lookups, theo `sortOrder`) + vai trò đã gán nhưng ngừng dùng.
+ * Thiếu `Project.ReadAll` (không gọi được lookups) thì chỉ hiện các vai trò đã gán.
+ */
+const buildRows = (
+  catalog: readonly ProjectResourceRoleOption[],
+  project: ProjectDetail | undefined,
+  catalogLoaded: boolean,
+): StaffingRow[] => {
+  const rows: StaffingRow[] = [...catalog]
+    .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))
+    .map((role) => ({
+      key: resourceFormKey(role.id),
+      name: role.name,
+      code: role.code,
+      defaultUnitCost: role.defaultUnitCost,
+      inactive: false,
+    }));
+  const seen = new Set(rows.map((row) => row.key));
+  for (const item of project?.resources?.items ?? []) {
+    if (typeof item.resourceRoleId !== "number") continue;
+    const key = resourceFormKey(item.resourceRoleId);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push({
+      key,
+      name: item.roleName || item.role,
+      code: item.role,
+      defaultUnitCost: item.defaultUnitCost ?? null,
+      inactive: catalogLoaded,
+    });
+  }
+  return rows;
+};
+
+const useLookupsRoles = () => {
+  const { can } = usePermissions();
+  const { isDigitalTransformation } = useProjectScope();
+  // Cùng query key với ProjectGeneralSection → dùng chung cache, không gọi thêm request.
+  const lookups = useQuery({
+    ...projectQueries.lookups({ isDigitalTransformation }),
+    enabled: can("Project.ReadAll"),
+  });
+  if (!lookups.isSuccess) return null;
+  return lookups.data.resourceRoles ?? EMPTY_ROLES;
+};
+
+const EMPTY_ROLES: readonly ProjectResourceRoleOption[] = [];
+
+export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail }) => {
   const t = useTranslations("projects.staffing");
-  const resources = useWatch<ProjectFormValues, "resources">({ name: "resources" });
-  const costs = useWatch<ProjectFormValues, "resourceCosts">({ name: "resourceCosts" });
-  const total = PROJECT_RESOURCE_ROLES.reduce((sum, role) => sum + (resources?.[role] ?? 0), 0);
-  const subtotalOf = (role: (typeof PROJECT_RESOURCE_ROLES)[number]) =>
-    (resources?.[role] ?? 0) * (costs?.[role] ?? 0);
-  const totalCost = PROJECT_RESOURCE_ROLES.reduce((sum, role) => sum + subtotalOf(role), 0);
+  const { control, setValue, getValues } = useFormContext<ProjectFormValues>();
+  const catalog = useLookupsRoles();
+  const rows = buildRows(catalog ?? [], project, catalog !== null);
+  const values = useWatch({ control, name: "resources" });
+
+  // Dữ liệu cũ BE chưa gắn `resourceRoleId` (`null`): khớp theo mã vai trò với danh mục để đưa vào form.
+  // Không làm vậy thì dòng đó hiện 0 người và lần Lưu kế tiếp (BE thay toàn bộ danh sách) sẽ xoá mất nhân sự cũ.
+  useEffect(() => {
+    if (!catalog) return;
+    const idByCode = new Map(catalog.map((role) => [role.code, role.id]));
+    for (const item of project?.resources?.items ?? []) {
+      if (typeof item.resourceRoleId === "number") continue;
+      const roleId = idByCode.get(item.role);
+      if (roleId === undefined) continue;
+      const key = resourceFormKey(roleId);
+      if (getValues(`resources.${key}`)) continue;
+      const quantity = item.quantity ?? item.count ?? 0;
+      setValue(`resources.${key}`, {
+        quantity: Math.max(0, quantity),
+        unitCostOverride: null,
+        notes: item.notes ?? null,
+      });
+    }
+  }, [catalog, getValues, project, setValue]);
+
+  // Xem trước trên FE khi đang nhập: số lượng × Chi phí mặc định của vai trò.
+  // Sau khi lưu, BE tính lại và đồng bộ chi phí Nhân sự của dự án (totalCost / totalEstimatedCost).
+  const quantityOf = (key: string) => values?.[key]?.quantity ?? 0;
+  const subtotalOf = (row: StaffingRow) => quantityOf(row.key) * (row.defaultUnitCost ?? 0);
+  const total = rows.reduce((sum, row) => sum + quantityOf(row.key), 0);
+  const totalCost = rows.reduce((sum, row) => sum + subtotalOf(row), 0);
 
   return (
     <FormSection title={t("title")} icon={<Users className="size-5" />}>
@@ -24,32 +113,31 @@ export const ProjectStaffingSection = () => {
         {" · "}
         {t("totalCost", { value: formatVndCurrency(totalCost) })}
       </p>
-      <div className="space-y-4">
-        {PROJECT_RESOURCE_ROLES.map((role) => (
-          <div key={role} className="space-y-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <p className="text-foreground text-sm font-semibold">{t(`roles.${role}`)}</p>
-              <p className="text-muted-foreground text-xs tabular-nums">
-                {t("subtotal", { value: formatVndCurrency(subtotalOf(role)) })}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {rows.length === 0 ? (
+        <p className="text-muted-foreground text-sm">{t("noRoles")}</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+          {rows.map((row) => (
+            <div key={row.key} className="border-border space-y-3 border-t pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <p className="text-foreground inline-flex flex-wrap items-center gap-2 text-sm font-semibold">
+                  {row.name}
+                  {row.inactive && <StatusBadge tone="neutral">{t("inactiveRole")}</StatusBadge>}
+                </p>
+                <p className="text-muted-foreground text-xs tabular-nums">
+                  {t("subtotal", { value: formatVndCurrency(subtotalOf(row)) })}
+                </p>
+              </div>
               <InputField<ProjectFormValues>
-                name={`resources.${role}`}
+                name={`resources.${row.key}.quantity`}
                 label={t("headcount")}
                 type="number"
                 min={0}
               />
-              <InputField<ProjectFormValues>
-                name={`resourceCosts.${role}`}
-                label={t("costPerMember")}
-                type="number"
-                min={0}
-              />
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </FormSection>
   );
 };

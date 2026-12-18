@@ -291,13 +291,13 @@ export const crmService = {
       hasOpportunity: options?.hasOpportunity,
       customerPartnerId: options?.customerPartnerId ?? undefined,
     });
-    const res = await callApi<PaginatedData<{ id: number; code: string; name: string }>>(
+    const res = await callApi<PaginatedData<{ id: number; name: string }>>(
       `${ApiRouters.PROJECTS.ROOT}${qs}`,
       undefined,
       "get",
       { signal: options?.signal },
     );
     if (!res.result || !Array.isArray(res.data?.items)) return [];
-    return res.data.items.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
+    return res.data.items.map((item) => ({ id: item.id, label: item.name }));
   },
 };

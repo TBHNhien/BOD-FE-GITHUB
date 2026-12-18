@@ -1,8 +1,6 @@
 import dayjs from "dayjs";
 import { URL_DATE_FORMAT } from "@/shared/utils/date.utils";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import { PROJECT_RESOURCE_ROLES } from "../constants/project.constants";
-import { EMPTY_PROJECT_RESOURCES } from "../types/project.type";
 import { PROJECT_FORM_DEFAULTS, type ProjectFormValues } from "../schemas/project.schema";
 
 const PROJECT_THEMES = [
@@ -30,14 +28,8 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     industryId: "none",
     customerRepresentativeName: "Nguyễn Văn An",
     salesUserIds: [],
-    resources: PROJECT_RESOURCE_ROLES.reduce(
-      (resources, role) => ({ ...resources, [role]: randomInt(0, 4) }),
-      { ...EMPTY_PROJECT_RESOURCES },
-    ),
-    resourceCosts: PROJECT_RESOURCE_ROLES.reduce(
-      (costs, role) => ({ ...costs, [role]: randomInt(10, 40) * 1_000_000 }),
-      { ...PROJECT_FORM_DEFAULTS.resourceCosts },
-    ),
+    // Vai trò nhân sự là danh mục động (lookups) — để trống, người dùng nhập ở khối Cơ cấu nhân sự.
+    resources: {},
     architectureType: PROJECT_FORM_DEFAULTS.architectureType,
     technologyStack: PROJECT_FORM_DEFAULTS.technologyStack,
     objective: PROJECT_FORM_DEFAULTS.objective,

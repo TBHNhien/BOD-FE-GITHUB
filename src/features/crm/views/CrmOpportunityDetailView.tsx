@@ -451,9 +451,7 @@ export const CrmOpportunityDetailView = ({
                           href={PATHS.PROJECTS.DETAIL(opty.projectId)}
                           className="text-primary hover:underline"
                         >
-                          {opty.projectCode
-                            ? `${opty.projectCode} · ${opty.projectName}`
-                            : opty.projectName}
+                          {opty.projectName}
                         </Link>
                       ) : (
                         opty.projectName

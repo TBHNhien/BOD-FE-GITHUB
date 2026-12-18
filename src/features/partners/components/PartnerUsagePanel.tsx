@@ -49,7 +49,6 @@ export const PartnerUsagePanel = ({ partner }: { partner: PartnerDetail }) => {
           emptyText={t("noProjects")}
           rows={partner.projects.map((item) => ({
             key: `${item.id}|${item.relationType}`,
-            code: item.code,
             name: item.name,
             relationLabel: relationLabel(item.relationType),
             href: can("Project.Read") ? PATHS.PROJECTS.DETAIL(item.id) : undefined,

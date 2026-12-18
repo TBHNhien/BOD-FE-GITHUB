@@ -909,9 +909,9 @@ export const SaasTab = ({
       </SectionCard>
 
       {subsQuery.isLoading ? (
-        <SaasFinanceSectionSkeleton />
+        <SaasFinanceSectionSkeleton canCreate={canCreate} canDelete={canDelete} />
       ) : (
-        <SaasFinanceSection canCreate={canCreate} />
+        <SaasFinanceSection canCreate={canCreate} canDelete={canDelete} month={month} />
       )}
     </div>
   );

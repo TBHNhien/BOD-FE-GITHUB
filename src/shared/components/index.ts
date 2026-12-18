@@ -88,6 +88,7 @@ export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerFie
 export { MonthInput, type MonthInputProps } from "./form/MonthInput";
 export { MonthPickerField, type MonthPickerFieldProps } from "./form/MonthPickerField";
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
+export { FilterSwitch, type FilterSwitchProps } from "./form/FilterSwitch";
 export { SliderField, type SliderFieldProps } from "./form/SliderField";
 export { TagsField, type TagsFieldProps } from "./form/TagsField";
 export {
@@ -147,6 +148,7 @@ export {
   EntityLogo,
   getCustomerLogoUrl,
   getProjectLogoUrl,
+  getProductLogoUrl,
   resolveProjectDisplayLogoUrl,
   type EntityLogoProps,
 } from "./data-display/EntityLogo";

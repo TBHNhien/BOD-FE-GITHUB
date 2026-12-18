@@ -14,6 +14,8 @@ import {
   ErrorState,
   FormDrawer,
   MoneyField,
+  InputField,
+  TextareaField,
   SelectField,
   type SelectOption,
 } from "@/shared/components";
@@ -28,6 +30,7 @@ import {
 import {
   createSaasContract,
   createSaasReceipt,
+  createSaasPaymentSchedule,
   getSaasContracts,
   getSaasContractSchedules,
 } from "../services/saas-finance.service";
@@ -35,11 +38,16 @@ import {
 interface SaasFinanceFormDrawerProps {
   subscriptions: SelectOption[];
   onClose: () => void;
+  initialReceipt?: { subscriptionId: string; contractId: string; scheduleId: string };
 }
 
 const financeQueryKey = ["saas-contracts"] as const;
 
-export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFormDrawerProps) => {
+export const SaasFinanceFormDrawer = ({
+  subscriptions,
+  onClose,
+  initialReceipt,
+}: SaasFinanceFormDrawerProps) => {
   const t = useTranslations("dataEntry.saasFinance");
   const formId = useId();
   const queryClient = useQueryClient();
@@ -50,25 +58,35 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
         money: t("errors.money"),
         positive: t("errors.positive"),
         date: t("errors.date"),
+        dateOrder: t("errors.dateOrder"),
       }),
     ),
-    defaultValues: {
-      mode: "contract",
-      subscriptionId: "",
-      contractValue: "",
-      signedAt: todayInBusinessZone(),
-    },
+    defaultValues: initialReceipt
+      ? {
+          mode: "receipt",
+          ...initialReceipt,
+          amount: "",
+          receivedDate: todayInBusinessZone(),
+        }
+      : {
+          mode: "contract",
+          subscriptionId: "",
+          contractValue: "",
+          signedAt: todayInBusinessZone(),
+        },
   });
   const [mode, subscriptionId, contractId] = useWatch({
     control: form.control,
     name: ["mode", "subscriptionId", "contractId"],
   });
   const isReceipt = mode === "receipt";
+  const isSchedule = mode === "schedule";
+  const needsContract = isReceipt || isSchedule;
   const contractsQuery = useQuery({
     queryKey: [...financeQueryKey, "subscription", subscriptionId],
     queryFn: async ({ signal }) =>
       unwrapApiResult(await getSaasContracts(subscriptionId, { signal })),
-    enabled: isReceipt && Boolean(subscriptionId),
+    enabled: needsContract && Boolean(subscriptionId),
   });
   const contracts = (contractsQuery.data ?? []).filter((item) => item.status === "CONFIRMED");
   const hasContract = contracts.some((item) => String(item.id) === contractId);
@@ -93,6 +111,21 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
         });
       }
 
+      if (values.mode === "schedule") {
+        if (!hasContract) {
+          const message = t("errors.required");
+          form.setError("contractId", { type: "manual", message });
+          return { result: false, data: null, message, statusCode: 400 };
+        }
+        return createSaasPaymentSchedule(values.contractId, {
+          title: values.title,
+          dueDate: values.dueDate,
+          amount: Number(values.amount),
+          serviceFrom: values.serviceFrom || null,
+          serviceTo: values.serviceTo || null,
+          notes: values.notes || null,
+        });
+      }
       const schedule = payableSchedules.find((item) => String(item.id) === values.scheduleId);
       const amount = Number(values.amount);
       if (!hasContract || !schedule || amount > schedule.remainingAmount) {
@@ -102,9 +135,21 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
       }
       return createSaasReceipt(values.scheduleId, { receivedDate: values.receivedDate, amount });
     },
-    successMessage: isReceipt ? t("receiptSaved") : t("contractSaved"),
-    onSuccess: () => {
-      onClose();
+    successMessage: t(`${mode}Saved`),
+    onSuccess: (data) => {
+      if (isSchedule) {
+        form.reset({
+          mode: "receipt",
+          subscriptionId,
+          contractId,
+          scheduleId:
+            typeof data === "object" && data !== null && "id" in data ? String(data.id) : "",
+          amount: "",
+          receivedDate: todayInBusinessZone(),
+        });
+      } else {
+        onClose();
+      }
       void Promise.all([
         queryClient.invalidateQueries({ queryKey: financeQueryKey }),
         queryClient.invalidateQueries({ queryKey: saasKeys.all }),
@@ -115,7 +160,8 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
 
   const canSave =
     subscriptions.length > 0 &&
-    (!isReceipt || (hasContract && schedulesQuery.isSuccess && payableSchedules.length > 0));
+    (!needsContract || hasContract) &&
+    (!isReceipt || (schedulesQuery.isSuccess && payableSchedules.length > 0));
 
   return (
     <FormDrawer
@@ -150,10 +196,15 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
               label={t("entryType")}
               options={[
                 { value: "contract", label: t("createContract") },
+                { value: "schedule", label: t("createSchedule") },
                 { value: "receipt", label: t("recordReceipt") },
               ]}
               onValueChange={(value) => {
                 form.clearErrors();
+                form.setValue("amount", "");
+                if (value === "schedule" && !form.getValues("dueDate")) {
+                  form.setValue("dueDate", todayInBusinessZone());
+                }
                 if (value === "receipt" && !form.getValues("receivedDate")) {
                   form.setValue("receivedDate", todayInBusinessZone());
                 }
@@ -171,7 +222,7 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
               }}
               required
             />
-            {isReceipt ? (
+            {needsContract && (
               <>
                 <SelectField<SaasFinanceValues>
                   name="contractId"
@@ -200,6 +251,20 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
                     onRetry={() => void contractsQuery.refetch()}
                   />
                 )}
+              </>
+            )}
+            {isSchedule && (
+              <>
+                <InputField<SaasFinanceValues> name="title" label={t("scheduleTitle")} required />
+                <MoneyField<SaasFinanceValues> name="amount" label={t("scheduleAmount")} required />
+                <DatePickerField<SaasFinanceValues> name="dueDate" label={t("dueDate")} required />
+                <DatePickerField<SaasFinanceValues> name="serviceFrom" label={t("serviceFrom")} />
+                <DatePickerField<SaasFinanceValues> name="serviceTo" label={t("serviceTo")} />
+                <TextareaField<SaasFinanceValues> name="notes" label={t("notes")} />
+              </>
+            )}
+            {isReceipt && (
+              <>
                 <SelectField<SaasFinanceValues>
                   name="scheduleId"
                   label={t("schedule")}
@@ -220,6 +285,26 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
                     {t("noSchedules")}
                   </p>
                 )}
+                <AppButton
+                  type="button"
+                  variant="outline"
+                  disabled={!hasContract}
+                  onClick={() =>
+                    form.reset({
+                      mode: "schedule",
+                      subscriptionId,
+                      contractId,
+                      title: "",
+                      amount: "",
+                      dueDate: todayInBusinessZone(),
+                      serviceFrom: "",
+                      serviceTo: "",
+                      notes: "",
+                    })
+                  }
+                >
+                  {t("createSchedule")}
+                </AppButton>
                 {schedulesQuery.isError && (
                   <ErrorState
                     error={schedulesQuery.error}
@@ -233,7 +318,8 @@ export const SaasFinanceFormDrawer = ({ subscriptions, onClose }: SaasFinanceFor
                   required
                 />
               </>
-            ) : (
+            )}
+            {mode === "contract" && (
               <>
                 <MoneyField<SaasFinanceValues>
                   name="contractValue"

@@ -42,6 +42,8 @@ export interface SaasMonthlyTrendPointDto {
 }
 
 export interface SaasCustomerStatusDto {
+  total?: number | null;
+  totalActive?: number | null;
   active: number | null;
   newCustomers: number | null;
   renewalDue: number | null;
@@ -49,6 +51,7 @@ export interface SaasCustomerStatusDto {
 }
 
 export interface SaasPortfolioProductDto {
+  logoFileId?: number | null;
   financials?: SaasFinancialsDto | null;
   id: number;
   code: string;
@@ -84,6 +87,7 @@ export interface SaasPortfolioResponse {
 }
 
 export interface SaasProductProfileDto {
+  logoFileId?: number | null;
   id: number;
   code: string;
   name: string;
@@ -123,7 +127,12 @@ export interface SaasProductUsageDto {
 
 export interface SaasMixItemDto {
   label: string;
+  /** Tỷ trọng theo API, tính theo phần trăm. */
   value: number;
+  /** Doanh thu trong kỳ theo VND cho từng gói. */
+  amount: number | null;
+  /** Số thuê bao theo gói hoặc số khách hàng theo ngành. */
+  count: number | null;
 }
 
 export interface SaasRoadmapItemDto {

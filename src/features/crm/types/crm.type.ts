@@ -542,6 +542,8 @@ export interface CrmCustomerPortfolioParams {
   status?: string;
   /** `true` = chỉ khách hàng CRM (bắt buộc cho màn danh mục KH). */
   isCustomer?: boolean;
+  /** `true` = ẩn khách hàng nháp (BE lọc cả danh sách lẫn KPI). */
+  excludeDraft?: boolean;
   page?: number;
   pageSize?: number;
 }

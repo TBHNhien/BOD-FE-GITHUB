@@ -112,6 +112,7 @@ export const ProjectListView = () => {
           toolbar={
             <FilterToolbar
               searchValue={params.q}
+              searchPlaceholder={tProjects("searchPlaceholder")}
               onSearchChange={(q) => void setParams({ q, page: 1 })}
               activeFilterCount={activeFilterCount}
               onOpenFilter={openFilterDrawer}

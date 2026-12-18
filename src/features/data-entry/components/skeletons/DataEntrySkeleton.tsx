@@ -92,9 +92,61 @@ export const HrTabSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Khớp khối Tài Chính MebiOS trong lúc tải danh sách thuê bao. */
-export const SaasFinanceSectionSkeleton = () => (
-  <SectionCardSkeleton headerRight>{null}</SectionCardSkeleton>
+interface SaasFinanceSkeletonProps {
+  canCreate: boolean;
+  canDelete: boolean;
+}
+
+/** Khớp bố cục các kỳ và lần thực thu trong Tài Chính MebiOS. */
+export const SaasFinanceMonthSkeleton = ({ canCreate, canDelete }: SaasFinanceSkeletonProps) => (
+  <SkeletonStatus label="Đang tải kỳ phải thu và thực thu..." className="space-y-6">
+    {[0, 1].map((group) => (
+      <div key={group}>
+        <Skeleton className="h-5 w-56 max-w-full" />
+        <div className="divide-border mt-4 divide-y">
+          {[0, 1, 2].map((row) => (
+            <div
+              key={row}
+              className={
+                group === 0
+                  ? "@container space-y-3 py-4"
+                  : "flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between"
+              }
+            >
+              <div className="min-w-0 space-y-1">
+                <Skeleton className="h-5 w-48 max-w-full" />
+                <Skeleton className="h-4 w-64 max-w-full" />
+                {group === 1 && <Skeleton className="h-4 w-32" />}
+              </div>
+              {group === 0 ? (
+                <>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 @min-[28rem]:grid-cols-4">
+                    {[0, 1, 2, 3].map((metric) => (
+                      <Skeleton key={metric} className="h-9 w-full" />
+                    ))}
+                  </div>
+                  {(canCreate || canDelete) && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {canCreate && <Skeleton className="h-8 w-40 rounded-full" />}
+                      {canDelete && <Skeleton className="h-8 w-32 rounded-full" />}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Skeleton className="h-4 w-32" />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </SkeletonStatus>
+);
+
+export const SaasFinanceSectionSkeleton = (props: SaasFinanceSkeletonProps) => (
+  <SectionCardSkeleton headerRight={props.canCreate}>
+    <SaasFinanceMonthSkeleton {...props} />
+  </SectionCardSkeleton>
 );
 
 /** Danh sách dòng trong thẻ ở tab SaaS: tên + nhãn, dòng phụ, số tiền + menu. */

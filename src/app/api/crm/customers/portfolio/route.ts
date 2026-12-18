@@ -10,6 +10,7 @@ const ALLOWED_PARAMS = [
   "ownerUserId",
   "status",
   "isCustomer",
+  "excludeDraft",
   "page",
   "pageSize",
 ] as const;

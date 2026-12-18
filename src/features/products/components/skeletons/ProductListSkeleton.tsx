@@ -90,7 +90,7 @@ export const ProductAnalyticsSkeleton = () => (
 export const ProductListPageSkeleton = () => (
   <PageSkeleton actions={2}>
     <div className="space-y-5">
-      <TabsSkeleton tabs={5} />
+      <TabsSkeleton tabs={6} />
       <div className="space-y-6">
         {/* Thanh lọc màn này luôn là ô tìm + nút "Bộ lọc" (không có ô lọc inline). */}
         <div className="border-border bg-card flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:gap-3">

@@ -7,6 +7,7 @@ export type SettingsTabLabelKey =
   | "users"
   | "roles"
   | "industries"
+  | "resourceRoles"
   | "saasCategories"
   | "projects"
   | "products"
@@ -66,6 +67,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       },
       { href: PATHS.PRODUCTS.ROOT, labelKey: "products", policy: "Product.ReadAll" },
       { href: PATHS.INDUSTRIES.ROOT, labelKey: "industries", policy: "Industry.ReadAll" },
+      {
+        href: PATHS.RESOURCE_ROLES.ROOT,
+        labelKey: "resourceRoles",
+        policy: "ResourceRole.ReadAll",
+      },
     ],
   },
   {

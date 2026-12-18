@@ -52,7 +52,6 @@ export const DxProvinceProjectsDrawer = ({
                 >
                   {project.name}
                 </Link>
-                <p className="text-muted-foreground font-mono text-xs">{project.code}</p>
               </div>
               <span className="text-foreground text-sm font-bold tabular-nums">
                 {formatVndCurrency(project.revenue)}

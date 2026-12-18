@@ -1,17 +1,9 @@
 "use client";
 
+import { ProductDisplayLogo } from "@/features/products";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useState } from "react";
-import {
-  BarChart3,
-  Building2,
-  ChartColumnIncreasing,
-  Coins,
-  Layers,
-  PieChart,
-  Percent,
-  Wallet,
-} from "lucide-react";
+import { Building2, ChartColumnIncreasing, Coins, Layers, PieChart, Percent } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LegendDonutCard, PortfolioFinanceRow, type LegendRow } from "@/features/project-base";
 import {
@@ -25,19 +17,16 @@ import {
   TabsTrigger,
   type StatusTone,
 } from "@/shared/components";
-import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import type { SaasCustomerGroup, SaasProductStatus } from "../saas.mock";
 import type { SaasMixItemDto, SaasProductOverviewResponse } from "../types/saas.type";
 import { formatSaasFinancialAmount } from "../utils/saas-financials";
 import { SaasCustomerCard } from "./SaasCustomerCard";
 import { SaasContractDocuments } from "./SaasContractDocuments";
 import { mapSaasProductStatus } from "./SaasProductCard";
-import { SaasProductIcon } from "./SaasProductIcon";
+import { SaasProductPackagesSection } from "./SaasProductPackagesSection";
 
 const BILLION = 1_000_000_000;
-
-const formatMoney = (amount: number | null | undefined): string =>
-  formatBillionVnd((amount ?? 0) / BILLION);
 
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
@@ -60,20 +49,22 @@ const normalizeCustomerGroup = (raw: string): SaasCustomerGroup => {
   return "active";
 };
 
-const toMixRows = (items: readonly SaasMixItemDto[]): LegendRow[] =>
+const toMixRows = (
+  items: readonly SaasMixItemDto[],
+  field: "amount" | "count",
+  formatValue: (value: number) => string,
+): LegendRow[] =>
   items
     .filter((item) => item.value > 0)
     .map((item) => ({
       label: item.label,
       value: item.value,
-      text: "—",
+      text: item[field] == null ? "—" : formatValue(item[field]),
       share: `${formatDecimal(item.value)}%`,
     }));
 
 const toBillionOrNull = (value: number | null | undefined): number | null =>
-  value === null || value === undefined || !Number.isFinite(value)
-    ? null
-    : Math.round((value / BILLION) * 1000) / 1000;
+  value === null || value === undefined || !Number.isFinite(value) ? null : value / BILLION;
 
 /**
  * Section 1 — Product 360°:
@@ -84,102 +75,66 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
   const { product, kpi, packageMix, industryMix } = overview;
 
   const statusKey = mapSaasProductStatus(product.status);
-  const packageRows = toMixRows(packageMix);
-  const industryRows = toMixRows(industryMix);
-
-  const infoRows = [
-    { label: t("detail.fields.group"), value: product.group || "—" },
-    { label: t("detail.fields.pricingModel"), value: product.pricingModel || "—" },
-  ];
+  const packageRows = toMixRows(packageMix, "amount", formatSaasFinancialAmount);
+  const industryRows = toMixRows(industryMix, "count", formatNumber);
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-5" title={t("detail.product360")} titleIcon={Layers}>
-          <div className="space-y-4">
-            <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-xl px-3.5 py-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <SaasProductIcon
-                  productId={product.code.toLowerCase()}
-                  className="text-primary size-7 shrink-0"
-                />
-                <div className="min-w-0">
-                  <p className="text-foreground text-base leading-snug font-bold">{product.name}</p>
-                </div>
-              </div>
-              <StatusBadge tone={STATUS_TONE[statusKey]} dot>
-                {t(`status.${statusKey}`)}
-              </StatusBadge>
-            </div>
-
-            <dl className="divide-border divide-y text-sm">
-              {infoRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
-                >
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <dd className="text-foreground font-semibold sm:text-right">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            {/* 2 ô thống kê sản phẩm */}
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                  <Wallet className="text-primary size-3.5 shrink-0" aria-hidden />
-                  {t("detail.kpi.mrr")}
-                </p>
-                <p className="text-foreground mt-1 text-base font-bold tabular-nums">
-                  {formatMoney(kpi.mrr ?? 0)}
-                </p>
-              </div>
-              <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                  <BarChart3 className="text-primary size-3.5 shrink-0" aria-hidden />
-                  {t("detail.kpi.arr")}
-                </p>
-                <p className="text-foreground mt-1 text-base font-bold tabular-nums">
-                  {formatMoney(kpi.arr ?? 0)}
-                </p>
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      <SectionCard className="xl:col-span-5" title={t("detail.product360")} titleIcon={Layers}>
+        <div className="space-y-4">
+          <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-xl px-3.5 py-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <ProductDisplayLogo
+                productId={product.id}
+                name={product.name}
+                logoFileId={product.logoFileId}
+              />
+              <div className="min-w-0">
+                <p className="text-foreground text-base leading-snug font-bold">{product.name}</p>
               </div>
             </div>
+            <StatusBadge tone={STATUS_TONE[statusKey]} dot>
+              {t(`status.${statusKey}`)}
+            </StatusBadge>
           </div>
-        </SectionCard>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:col-span-7">
-          <LegendDonutCard
-            title={t("detail.packageTitle")}
-            titleIcon={PieChart}
-            ariaLabel={t("detail.packageTitle")}
-            rows={packageRows}
-            legendLayout="below-split"
-            center={
-              <>
-                <span className="text-foreground text-lg font-extrabold tabular-nums">
-                  {formatSaasFinancialAmount(kpi.revenue)}
-                </span>
-                <span className="text-muted-foreground text-xs">{t("detail.revenueLabel")}</span>
-              </>
-            }
-          />
-          <LegendDonutCard
-            title={t("detail.industryTitle")}
-            titleIcon={Building2}
-            ariaLabel={t("detail.industryTitle")}
-            rows={industryRows}
-            legendLayout="below-split"
-            center={
-              <>
-                <span className="text-foreground text-lg font-extrabold tabular-nums">
-                  {kpi.customers == null ? "—" : formatNumber(kpi.customers)}
-                </span>
-                <span className="text-muted-foreground text-xs">{t("chart.customerLabel")}</span>
-              </>
-            }
-          />
+          <SaasProductPackagesSection productId={product.id} />
         </div>
+      </SectionCard>
+
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:col-span-7">
+        <LegendDonutCard
+          title={t("detail.packageTitle")}
+          titleIcon={PieChart}
+          ariaLabel={t("detail.packageTitle")}
+          rows={packageRows}
+          legendLayout="below-split"
+          compactLegend
+          center={
+            <>
+              <span className="text-foreground text-lg font-extrabold tabular-nums">
+                {formatSaasFinancialAmount(kpi.revenue)}
+              </span>
+              <span className="text-muted-foreground text-xs">{t("detail.revenueLabel")}</span>
+            </>
+          }
+        />
+        <LegendDonutCard
+          title={t("detail.industryTitle")}
+          titleIcon={Building2}
+          ariaLabel={t("detail.industryTitle")}
+          rows={industryRows}
+          legendLayout="below-split"
+          compactLegend
+          center={
+            <>
+              <span className="text-foreground text-lg font-extrabold tabular-nums">
+                {kpi.customers == null ? "—" : formatNumber(kpi.customers)}
+              </span>
+              <span className="text-muted-foreground text-xs">{t("chart.customerLabel")}</span>
+            </>
+          }
+        />
       </div>
     </div>
   );
@@ -334,7 +289,8 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
           yAxis="billionVnd"
           ariaLabel={t("pnl.chartTitle")}
           labels={monthLabels}
-          height={220}
+          height={360}
+          showSmallBars
           bars={[
             {
               label: t("pnl.collected"),
@@ -369,7 +325,7 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
   );
 };
 
-/** Contract 360°: hồ sơ của sản phẩm. */
+/** Contract 360°: hai nhóm tài liệu Product, không dùng hồ sơ thư viện cũ. */
 export const SaasContractSection = ({ overview }: { overview: SaasProductOverviewResponse }) => (
-  <SaasContractDocuments documents={overview.documents} />
+  <SaasContractDocuments key={overview.product.id} productId={String(overview.product.id)} />
 );

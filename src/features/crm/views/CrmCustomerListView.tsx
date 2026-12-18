@@ -14,7 +14,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { parseAsBoolean, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { deletePartner, partnerKeys } from "@/features/partners";
 import { handleApiResponse } from "@/shared/api/handle-api";
@@ -28,6 +28,7 @@ import {
   FilterDrawer,
   FilterPillSelect,
   FilterSelect,
+  FilterSwitch,
   FilterToolbar,
   getCustomerLogoUrl,
   SettingsSectionPage,
@@ -56,6 +57,8 @@ const PORTFOLIO_PARSERS = {
   ownerUserId: parseAsInteger,
   provinceId: parseAsInteger,
   status: parseAsString.withDefault(""),
+  // BOD 18/12: mặc định ẩn khách hàng nháp, bật ô lọc mới hiện.
+  showDraft: parseAsBoolean.withDefault(false),
   page: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(10),
 };
@@ -81,6 +84,7 @@ export const CrmCustomerListView = () => {
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
     provinceId: params.provinceId ? String(params.provinceId) : "",
     status: params.status,
+    showDraft: params.showDraft,
   });
 
   const { industries, owners } = useCrmLookups({
@@ -102,6 +106,8 @@ export const CrmCustomerListView = () => {
       provinceId: params.provinceId ?? undefined,
       status: params.status || undefined,
       isCustomer: true,
+      // Đang lọc đúng trạng thái "Nháp" thì không ẩn, tránh danh sách rỗng khó hiểu.
+      excludeDraft: params.showDraft || params.status === "DRAFT" ? undefined : true,
       page: params.page,
       pageSize: params.pageSize,
     }),
@@ -115,7 +121,8 @@ export const CrmCustomerListView = () => {
     (params.industryId ? 1 : 0) +
     (params.ownerUserId ? 1 : 0) +
     (params.provinceId ? 1 : 0) +
-    (params.status ? 1 : 0);
+    (params.status ? 1 : 0) +
+    (params.showDraft ? 1 : 0);
 
   const openFilterDrawer = () => {
     setDraft({
@@ -123,6 +130,7 @@ export const CrmCustomerListView = () => {
       ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
       provinceId: params.provinceId ? String(params.provinceId) : "",
       status: params.status,
+      showDraft: params.showDraft,
     });
     setFilterOpen(true);
   };
@@ -133,18 +141,20 @@ export const CrmCustomerListView = () => {
       ownerUserId: draft.ownerUserId ? Number(draft.ownerUserId) : null,
       provinceId: draft.provinceId ? Number(draft.provinceId) : null,
       status: draft.status || null,
+      showDraft: draft.showDraft || null,
       page: 1,
     });
     setFilterOpen(false);
   };
 
   const resetFilter = () => {
-    setDraft({ industryId: "", ownerUserId: "", provinceId: "", status: "" });
+    setDraft({ industryId: "", ownerUserId: "", provinceId: "", status: "", showDraft: false });
     void setParams({
       industryId: null,
       ownerUserId: null,
       provinceId: null,
       status: null,
+      showDraft: null,
       page: 1,
     });
     setFilterOpen(false);
@@ -403,12 +413,22 @@ export const CrmCustomerListView = () => {
         onOpenChange={setFilterOpen}
         title={t("customers.filterTitle")}
         hasActiveDraft={Boolean(
-          draft.status || draft.industryId || draft.ownerUserId || draft.provinceId,
+          draft.status ||
+          draft.industryId ||
+          draft.ownerUserId ||
+          draft.provinceId ||
+          draft.showDraft,
         )}
         onApply={applyFilter}
         onClear={resetFilter}
       >
         <div className="space-y-5">
+          <FilterSwitch
+            id="customers-show-draft"
+            label={t("customers.showDraft")}
+            checked={draft.showDraft}
+            onCheckedChange={(checked) => setDraft((prev) => ({ ...prev, showDraft: checked }))}
+          />
           <FilterSelect
             label={t("customers.fields.status")}
             value={draft.status}

@@ -31,7 +31,6 @@ import { useTranslations } from "next-intl";
 import {
   downloadDocumentFile,
   type ProjectOverview,
-  type ProjectResourceRole,
   type ProjectCostCategory,
   isKnownProjectDocumentKind,
   PROJECT_MILESTONE_KEY,
@@ -84,15 +83,6 @@ const initials = (name: string): string => {
     .slice(0, 3)
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
-};
-
-const ROLE_KEY: Record<ProjectResourceRole, "dev" | "ba" | "qa" | "impl" | "ops" | "pmo"> = {
-  DEV: "dev",
-  BA: "ba",
-  QA: "qa",
-  IMPLEMENTATION: "impl",
-  SUPPORT_OPS: "ops",
-  PMO: "pmo",
 };
 
 const COST_KEY: Record<
@@ -376,7 +366,8 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
             titleIcon={Users}
             ariaLabel={t("team.aria")}
             rows={team.items.map((r) => ({
-              label: t(`team.roles.${ROLE_KEY[r.role]}`),
+              // Vai trò động theo danh mục (DASHBO-186): nhãn = tên BE trả, dữ liệu cũ thiếu tên thì dùng mã.
+              label: r.roleName || r.role,
               value: r.count ?? 0,
               text: `${r.count ?? 0} (${formatDecimal(num(r.percentage) ?? 0)}%)`,
             }))}

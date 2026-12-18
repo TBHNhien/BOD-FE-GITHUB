@@ -16,6 +16,9 @@ interface PartnerFilterFieldsProps {
 const toOptions = (items: readonly PartnerFilterOption[] | undefined) =>
   (items ?? []).map((item) => ({ value: String(item.id), label: `${item.code} · ${item.name}` }));
 
+const toProjectOptions = (items: readonly PartnerFilterOption[] | undefined) =>
+  (items ?? []).map((item) => ({ value: String(item.id), label: item.name }));
+
 /**
  * 4 bộ lọc (loại, trạng thái, sản phẩm, dự án) → luôn nằm trong FilterDrawer theo quy ước ≥3 field.
  * Bộ lọc Sản phẩm/Dự án chỉ hiện khi tài khoản đọc được danh mục tương ứng.
@@ -76,7 +79,7 @@ export const PartnerFilterFields = ({ values, onChange }: PartnerFilterFieldsPro
           label={tFilters("project")}
           value={values.projectId}
           onChange={(projectId) => onChange({ projectId })}
-          options={toOptions(projects.data)}
+          options={toProjectOptions(projects.data)}
           placeholder={tFilters("project")}
           allLabel={tFilters("allProjects")}
         />

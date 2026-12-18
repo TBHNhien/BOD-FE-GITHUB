@@ -9,7 +9,7 @@ import {
   shortenSameYearLabels,
 } from "@/shared/utils/chart-axis.utils";
 import { cn } from "@/shared/utils/cn";
-import { formatNumber } from "@/shared/utils/format.utils";
+import { formatChartBillionValue, formatNumber } from "@/shared/utils/format.utils";
 import type { ChartAxisKind } from "./chart-axis";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -36,6 +36,8 @@ interface ComboChartProps {
   yMax?: number;
   /** Có truyền thì hiện số trên đầu mỗi cột (chuỗi cột đầu tiên). */
   formatBarValue?: (value: number) => string;
+  /** Đánh dấu cột khác 0 quá thấp để nhìn thấy, đồng thời bỏ cột bằng 0. */
+  showSmallBars?: boolean;
   /** Trục Y phải (tùy chọn) — khi khai báo, các đường `lines` vẽ theo thang đo độc lập bên phải. */
   rightAxis?: ChartAxisKind;
   /** Hiển thị số trên trục Y phải (VD `${Math.round(v)}%`). */
@@ -54,10 +56,11 @@ const TIP_ROW_H = 22;
 const finiteNumbers = (values: readonly (number | null)[]): number[] =>
   values.filter((value): value is number => value !== null && Number.isFinite(value));
 
-const formatTipValue = (value: number | null | undefined) =>
-  value === null || value === undefined || !Number.isFinite(value)
-    ? "—"
-    : formatNumber(Math.round(value * 100) / 100);
+const formatTipValue = (value: number | null | undefined, axis: ChartAxisKind) => {
+  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
+  if (axis === "billionVnd") return formatChartBillionValue(value);
+  return formatNumber(Math.round(value * 100) / 100);
+};
 
 /**
  * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại.
@@ -69,9 +72,10 @@ export const ComboChart = ({
   labels,
   bars = [],
   lines = [],
-  formatTick = (value) => String(Math.round(value * 100) / 100),
+  formatTick,
   yMax,
   formatBarValue,
+  showSmallBars = false,
   rightAxis,
   formatRightTick = (value) => String(Math.round(value * 100) / 100),
   height = 236,
@@ -100,10 +104,20 @@ export const ComboChart = ({
   );
   const maxVal = Math.max(0, ...leftValues);
   const minVal = Math.min(0, ...leftValues);
-  const ceiling = yMax ?? niceAxisMax(maxVal);
+  const ceiling = yMax ?? (maxVal === 0 && minVal < 0 && showSmallBars ? 0 : niceAxisMax(maxVal));
   const floor = minVal < 0 ? -niceAxisMax(-minVal) : 0;
   // Không ép span >= 1: số < 1 tỷ (trần 0,4) sẽ đẩy mốc 0,75/1 lên trên vùng vẽ, đè chữ đơn vị.
   const span = ceiling - floor || 1;
+  const formatLeftTick =
+    formatTick ??
+    (yAxis === "billionVnd"
+      ? (value: number) => formatChartBillionValue(value, span / 4)
+      : (value: number) => String(Math.round(value * 100) / 100));
+  const ticks = [0, 1, 2, 3, 4].map((i) => floor + (span / 4) * i);
+  if (showSmallBars) {
+    // Giữ nhãn có nhiều chữ số thập phân trong khung SVG trên điện thoại.
+    PAD.left = Math.max(PAD.left, ...ticks.map((tick) => formatLeftTick(tick).length * 10 + 6));
+  }
 
   const rightValues = hasRightAxis ? finiteNumbers(lines.flatMap((s) => s.values)) : [];
   const rightCeiling = hasRightAxis ? niceAxisMax(Math.max(0, ...rightValues)) : ceiling;
@@ -122,7 +136,6 @@ export const ComboChart = ({
   const lineBaseY = Math.max(PAD.top, Math.min(PAD.top + plotH, toLineY(0)));
   const groupW = Math.min(step * 0.72, 40);
   const barW = bars.length > 0 ? groupW / bars.length : 0;
-  const ticks = [0, 1, 2, 3, 4].map((i) => floor + (span / 4) * i);
   const rightTicks = hasRightAxis
     ? [0, 1, 2, 3, 4].map((i) => rightFloor + (rightSpan / 4) * i)
     : [];
@@ -137,7 +150,7 @@ export const ComboChart = ({
     ...bars.map((s) => ({
       label: s.label,
       color: s.color,
-      value: formatTipValue(s.values[i]),
+      value: formatTipValue(s.values[i], yAxis),
     })),
     ...lines.map((s) => ({
       label: s.label,
@@ -145,7 +158,7 @@ export const ComboChart = ({
       value:
         hasRightAxis && s.values[i] !== null && s.values[i] !== undefined
           ? formatRightTick(s.values[i])
-          : formatTipValue(s.values[i]),
+          : formatTipValue(s.values[i], yAxis),
     })),
   ];
   const tipTitle = (i: number) => (unit ? `${labels[i]} · ${unit}` : labels[i]);
@@ -283,7 +296,7 @@ export const ComboChart = ({
             textAnchor="end"
             className="fill-muted-foreground text-base tabular-nums"
           >
-            {formatTick(tick)}
+            {formatLeftTick(tick)}
           </text>
         </g>
       ))}
@@ -340,19 +353,38 @@ export const ComboChart = ({
       {bars.map((series, s) =>
         series.values.map((v, i) => {
           if (v === null || !Number.isFinite(v)) return null;
+          if (showSmallBars && v === 0) return null;
           const x = PAD.left + step * i + step / 2 - groupW / 2 + barW * s;
           const targetY = v >= 0 ? toY(v) : zeroY;
-          const targetH = Math.max(1, Math.abs(toY(v) - zeroY));
+          const scaledHeight = Math.abs(toY(v) - zeroY);
+          const width = Math.max(2, barW - 1.5);
           const staggerMs = Math.min(i * 45, 520);
           const isHoveredMonth = active === i;
           const isDimmed = active !== null && !isHoveredMonth;
+          if (showSmallBars && scaledHeight < 4) {
+            const markerY = zeroY + (v < 0 ? 2 : -2);
+            return (
+              <line
+                key={`${series.label}-${i}`}
+                x1={x}
+                x2={x + width}
+                y1={markerY}
+                y2={markerY}
+                stroke={series.color}
+                strokeWidth={2}
+                vectorEffect="non-scaling-stroke"
+                opacity={revealed ? (isDimmed ? 0.38 : 1) : 0}
+                style={{ transition: "opacity 180ms ease-out" }}
+              />
+            );
+          }
           return (
             <rect
               key={`${series.label}-${i}`}
               x={x}
               y={targetY}
-              width={Math.max(2, barW - 1.5)}
-              height={targetH}
+              width={width}
+              height={Math.max(1, scaledHeight)}
               rx={2}
               fill={series.color}
               opacity={isDimmed ? 0.38 : 1}

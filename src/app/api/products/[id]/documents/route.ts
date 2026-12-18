@@ -1,0 +1,24 @@
+import type { NextRequest } from "next/server";
+import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
+import { BackendApiPaths } from "@/shared/api/api-routes";
+import { readJson } from "@/app/api/_bff/read-json";
+interface RouteContext {
+  params: Promise<{ id: string }>;
+}
+export async function GET(request: NextRequest, { params }: RouteContext) {
+  const { id } = await params;
+  return forwardBackendJson({
+    request,
+    backendPath: BackendApiPaths.PRODUCTS.DOCUMENTS(id) + request.nextUrl.search,
+    method: "GET",
+  });
+}
+export async function POST(request: NextRequest, { params }: RouteContext) {
+  const { id } = await params;
+  return forwardBackendJson({
+    request,
+    backendPath: BackendApiPaths.PRODUCTS.DOCUMENTS(id),
+    method: "POST",
+    body: await readJson(request),
+  });
+}

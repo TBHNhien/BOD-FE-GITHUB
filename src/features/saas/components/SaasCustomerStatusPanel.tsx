@@ -22,6 +22,7 @@ interface SaasCustomerStatusPanelProps {
 export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatusPanelProps) => {
   const t = useTranslations("saas.customerStatus");
 
+  const totalActive = status?.totalActive ?? status?.active;
   const active = status?.active ?? 0;
   const newCount = status?.newCustomers ?? 0;
   const renewalCount = status?.renewalDue ?? 0;
@@ -80,7 +81,11 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
       center={
         <>
           <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-            <AnimatedNumber value={active} format={(n) => formatNumber(Math.round(n))} />
+            {totalActive == null ? (
+              "—"
+            ) : (
+              <AnimatedNumber value={totalActive} format={(n) => formatNumber(Math.round(n))} />
+            )}
           </span>
           <span className="text-muted-foreground text-xs">{t("centerLabel")}</span>
         </>

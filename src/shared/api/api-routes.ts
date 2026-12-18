@@ -167,11 +167,22 @@ export const ApiRouters = {
     LOOKUPS: "/api/products/lookups",
     DETAIL: (id: string | number) => `/api/products/${id}`,
     PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
+    LOGO: (id: string | number) => `/api/products/${id}/logo`,
+    DOCUMENTS: (id: string | number) => `/api/products/${id}/documents`,
+    DOCUMENT: (id: string | number, documentId: string | number) =>
+      `/api/products/${id}/documents/${documentId}`,
+    DOCUMENT_FILES: (id: string | number) => `/api/products/${id}/document-files`,
+    DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
+      `/api/products/${id}/document-files/${fileId}/download`,
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
+  },
+  RESOURCE_ROLES: {
+    ROOT: "/api/resource-roles",
+    DETAIL: (id: string | number) => `/api/resource-roles/${id}`,
   },
   SAAS_CATEGORIES: {
     ROOT: "/api/saas-categories",
@@ -203,6 +214,7 @@ export const ApiRouters = {
     SUBSCRIPTIONS: "/api/saas-subscriptions",
     SAAS_CONTRACTS: "/api/saas-contracts",
     SAAS_CONTRACT_SCHEDULES: (id: string | number) => `/api/saas-contracts/${id}/payment-schedules`,
+    SAAS_SCHEDULE: (id: string | number) => `/api/saas-payment-schedules/${id}`,
     SAAS_SCHEDULE_RECEIPTS: (id: string | number) => `/api/saas-payment-schedules/${id}/receipts`,
     SUBSCRIPTIONS_PAGED: "/api/saas-subscriptions/paged",
     SUBSCRIPTION_DETAIL: (id: string | number) => `/api/saas-subscriptions/${id}`,
@@ -348,11 +360,22 @@ export const BackendApiPaths = {
     LOOKUPS: "/api/products/lookups",
     DETAIL: (id: string | number) => `/api/products/${id}`,
     PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
+    LOGO: (id: string | number) => `/api/products/${id}/logo`,
+    DOCUMENTS: (id: string | number) => `/api/products/${id}/documents`,
+    DOCUMENT: (id: string | number, documentId: string | number) =>
+      `/api/products/${id}/documents/${documentId}`,
+    DOCUMENT_FILES: (id: string | number) => `/api/products/${id}/document-files`,
+    DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
+      `/api/products/${id}/document-files/${fileId}/download`,
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
+  },
+  RESOURCE_ROLES: {
+    ROOT: "/api/resource-roles",
+    DETAIL: (id: string | number) => `/api/resource-roles/${id}`,
   },
   SAAS_CATEGORIES: {
     ROOT: "/api/saas-categories",
@@ -375,6 +398,7 @@ export const BackendApiPaths = {
     SAAS_SUBSCRIPTIONS: "/api/saas-subscriptions",
     SAAS_CONTRACTS: "/api/saas-contracts",
     SAAS_CONTRACT_SCHEDULES: (id: string | number) => `/api/saas-contracts/${id}/payment-schedules`,
+    SAAS_SCHEDULE: (id: string | number) => `/api/saas-payment-schedules/${id}`,
     SAAS_SCHEDULE_RECEIPTS: (id: string | number) => `/api/saas-payment-schedules/${id}/receipts`,
     SAAS_SUBSCRIPTIONS_PAGED: "/api/saas-subscriptions/paged",
     SAAS_SUBSCRIPTION: (id: string | number) => `/api/saas-subscriptions/${id}`,

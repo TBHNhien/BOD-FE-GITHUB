@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ExternalLink, Eye, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Eye, Package, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { PartnerLinksSection } from "@/features/partners";
@@ -16,6 +16,8 @@ import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/c
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
+import { ProductLogoSection } from "../components/ProductLogoSection";
+import { ProductDocumentsSection } from "../components/ProductDocumentsSection";
 import { ProductFormFields } from "../components/ProductFormFields";
 import { ProductFormSkeleton } from "../components/skeletons/ProductFormSkeleton";
 import { resolveProductStatusTone } from "../configs/product.columns";
@@ -85,15 +87,12 @@ export const ProductDetailView = ({ id }: { id: string }) => {
   };
 
   const product = query.data;
-  const pageSubtitle = product
-    ? tProducts("detailSubtitle", { code: product.code })
-    : tProducts("subtitle");
-
   const resolvedStatusLabel =
     product && isKnownStatus(product.status) ? tStatus(product.status) : (product?.status ?? "");
 
   const infoSections = product ? (
     <>
+      <ProductLogoSection product={product} />
       <FormProvider {...form}>
         <form
           onSubmit={(e) => {
@@ -108,6 +107,8 @@ export const ProductDetailView = ({ id }: { id: string }) => {
           />
         </form>
       </FormProvider>
+
+      <ProductDocumentsSection key={id} productId={id} />
 
       <ProductSaasPackagesSection
         productId={product.id}
@@ -129,7 +130,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       title={product?.name ?? tProducts("title")}
-      subtitle={pageSubtitle}
+      titleIcon={Package}
       breadcrumb={[
         { label: tProducts("title"), href: canList ? PATHS.PRODUCTS.ROOT : undefined },
         { label: product?.code ?? id },
