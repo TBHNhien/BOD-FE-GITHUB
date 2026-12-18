@@ -91,6 +91,14 @@ export {
   PROJECT_MILESTONE_STATUSES,
   PROJECT_MILESTONE_TYPES,
 } from "./types/project-dossier.type";
+export {
+  MILESTONE_BADGE_TONE,
+  MILESTONE_CARD_CLASS,
+  MilestoneIcon,
+  MilestoneMarkerRow,
+  type MilestoneKey,
+  type MilestoneState,
+} from "./components/MilestoneLook";
 export type {
   ProjectMilestone,
   ProjectMilestoneStatus,

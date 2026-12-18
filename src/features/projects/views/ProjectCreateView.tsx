@@ -49,7 +49,7 @@ export const ProjectCreateView = () => {
         form.setError("customerPartnerId", { type: "manual", message });
         return { result: false, statusCode: 400, message, data: null };
       }
-      return createProject(toProjectCreate(values, { includeIndustries: !isDx }));
+      return createProject(toProjectCreate(values));
     },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("createdSuccess"),

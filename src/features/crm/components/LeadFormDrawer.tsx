@@ -11,6 +11,7 @@ import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  DatePickerField,
   FormDrawer,
   InputField,
   SelectField,
@@ -30,6 +31,7 @@ import {
 import { buildRandomLeadForm } from "../crm.autofill";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
+import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
 import type {
   CrmLeadCreatedResult,
   CrmLeadDetail,
@@ -58,6 +60,7 @@ const leadFormSchema = z
     ownerUserId: z.string(),
     needDescription: z.string(),
     notes: z.string().trim().optional(),
+    createdAt: z.string().optional(),
   })
   .superRefine((values, ctx) => {
     const isNewCustomer = !values.partnerId || values.partnerId === NONE_VALUE;
@@ -127,6 +130,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       ownerUserId: NONE_VALUE,
       needDescription: NONE_VALUE,
       notes: "",
+      createdAt: "",
     },
   });
 
@@ -165,6 +169,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
         needDescription: normalizedNeed ?? NONE_VALUE,
         notes: lead.notes ?? "",
+        createdAt: "",
       });
       return;
     }
@@ -183,6 +188,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       ownerUserId: NONE_VALUE,
       needDescription: NONE_VALUE,
       notes: "",
+      createdAt: "",
     });
   }, [form, lead, open]);
 
@@ -208,6 +214,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       ownerUserId: toOptionalNumber(values.ownerUserId),
       needDescription,
       notes: values.notes?.trim() || null,
+      createdAt: values.createdAt || null,
       allowDuplicate,
     };
   };
@@ -431,6 +438,16 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   value,
                   label: t(`enums.leadStatus.${value}`),
                 }))}
+              />
+            )}
+
+            {!isEdit && (
+              <DatePickerField
+                name="createdAt"
+                label={t("leads.fields.createdAtLead")}
+                minDate={CRM_DATE_MIN}
+                maxDate={CRM_DATE_MAX}
+                helperText={t("leads.hints.createdAtOptional")}
               />
             )}
 

@@ -161,3 +161,7 @@ export const formatCrmDate = (value: string | null | undefined): string => {
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString("vi-VN");
 };
+
+/** BE chỉ nhận ngày trong khoảng năm 2000..2100 (`DateOutOfRange`). */
+export const CRM_DATE_MIN = "2000-01-01";
+export const CRM_DATE_MAX = "2100-12-31";

@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowRightLeft,
   BriefcaseBusiness,
+  CalendarClock,
   Pencil,
   Tag,
   Trash2,
@@ -38,6 +39,7 @@ import {
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
+import { LeadDatesDrawer } from "../components/LeadDatesDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import { CrmLeadDetailPageSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
@@ -64,6 +66,7 @@ export const CrmLeadDetailView = ({
 
   const [editOpen, setEditOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
+  const [datesOpen, setDatesOpen] = useState(false);
 
   const detailQuery = useQuery(crmQueries.leadDetail(id));
   const lead = detailQuery.data;
@@ -102,6 +105,8 @@ export const CrmLeadDetailView = ({
 
   const isConverted = lead.status === "CONVERTED";
   const canConvert = lead.status !== "CONVERTED" && lead.status !== "DISQUALIFIED";
+  // BE `PATCH /dates` nhận CrmLead.Update HOẶC CrmLead.Convert và dùng được cả khi Lead đã CONVERTED.
+  const canEditDates = canManage && (can("CrmLead.Update") || can("CrmLead.Convert"));
 
   const handleDelete = () => {
     confirmDestructive({
@@ -144,12 +149,19 @@ export const CrmLeadDetailView = ({
       breadcrumb={breadcrumb}
       actions={
         canManage &&
-        !isConverted &&
-        (can("CrmLead.Delete") ||
-          can("CrmLead.Update") ||
-          (canConvert && can("CrmLead.Convert"))) ? (
+        ((!isConverted &&
+          (can("CrmLead.Delete") ||
+            can("CrmLead.Update") ||
+            (canConvert && can("CrmLead.Convert")))) ||
+          canEditDates) ? (
           <div className="flex flex-wrap items-center gap-2">
-            {canManage && (
+            {canEditDates && (
+              <AppButton variant="outline" onClick={() => setDatesOpen(true)}>
+                <CalendarClock className="size-4" aria-hidden />
+                {t("leads.editDatesButton")}
+              </AppButton>
+            )}
+            {canManage && !isConverted && (
               <Can policy="CrmLead.Delete">
                 <AppButton variant="outline" onClick={handleDelete}>
                   <Trash2 className="size-4" aria-hidden />
@@ -157,7 +169,7 @@ export const CrmLeadDetailView = ({
                 </AppButton>
               </Can>
             )}
-            {canManage && (
+            {canManage && !isConverted && (
               <Can policy="CrmLead.Update">
                 <AppButton variant="outline" onClick={() => setEditOpen(true)}>
                   <Pencil className="size-4" aria-hidden />
@@ -165,7 +177,7 @@ export const CrmLeadDetailView = ({
                 </AppButton>
               </Can>
             )}
-            {canManage && canConvert && (
+            {canManage && !isConverted && canConvert && (
               <Can policy="CrmLead.Convert">
                 <AppButton variant="default" onClick={() => setConvertOpen(true)}>
                   <ArrowRightLeft className="size-4" aria-hidden />
@@ -292,6 +304,14 @@ export const CrmLeadDetailView = ({
                 },
                 { label: t("leads.fields.industry"), value: lead.industryName || "—" },
                 { label: t("leads.fields.createdAt"), value: formatCrmDate(lead.createdAt) },
+                ...(isConverted
+                  ? [
+                      {
+                        label: t("leads.fields.convertedAt"),
+                        value: formatCrmDate(lead.convertedAt),
+                      },
+                    ]
+                  : []),
                 { label: t("leads.fields.updatedAt"), value: formatCrmDate(lead.updatedAt) },
                 ...(lead.notes ? [{ label: t("leads.fields.notes"), value: lead.notes }] : []),
               ]}
@@ -354,6 +374,7 @@ export const CrmLeadDetailView = ({
       {canManage && (
         <LeadConvertDrawer open={convertOpen} onOpenChange={setConvertOpen} lead={lead} />
       )}
+      {canEditDates && <LeadDatesDrawer open={datesOpen} onOpenChange={setDatesOpen} lead={lead} />}
     </Page>
   );
 };

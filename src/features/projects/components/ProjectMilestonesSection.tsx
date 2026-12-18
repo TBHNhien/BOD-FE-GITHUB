@@ -4,9 +4,10 @@ import { useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ListChecks } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm, type Path } from "react-hook-form";
-import { AppButton, DatePickerField, SectionCard, SelectField } from "@/shared/components";
+import { FormProvider, useForm, useWatch, type Path } from "react-hook-form";
+import { DatePickerField, SectionCard, SelectField } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { cn } from "@/shared/utils/cn";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { saveProjectMilestones } from "../services/project-dossier.service";
 import {
@@ -17,6 +18,12 @@ import {
   type ProjectMilestoneStatus,
   type ProjectMilestonesTimeline,
 } from "../types/project-dossier.type";
+import {
+  MILESTONE_CARD_CLASS,
+  MilestoneIcon,
+  MilestoneMarkerRow,
+  type MilestoneState,
+} from "./MilestoneLook";
 
 /**
  * Trạng thái THỦ CÔNG (FE_PROJECT_MILESTONES_API v3): mỗi mốc tự chọn Trạng Thái, ngày không làm đổi trạng thái.
@@ -67,12 +74,14 @@ const FIELD_MAPPING = PROJECT_MILESTONE_TYPES.reduce<Record<string, Path<Milesto
 export const ProjectMilestonesSection = ({
   projectId,
   canUpdate,
+  onBindSubmit,
 }: {
   projectId: string;
   canUpdate: boolean;
+  /** Nút "Lưu thay đổi" đầu trang gọi hàm này để lưu Tiến Trình (chỉ khi có sửa) trước hồ sơ dự án. */
+  onBindSubmit?: (submit: (() => Promise<boolean>) | null) => void;
 }) => {
   const t = useTranslations("projects.milestones");
-  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const overviewQuery = useQuery(projectQueries.overview(projectId));
   const revisionRef = useRef<number | null>(null);
@@ -94,7 +103,7 @@ export const ProjectMilestonesSection = ({
     form.reset(toFormValues(overview), { keepDirtyValues: true });
   }, [form, overviewQuery.data]);
 
-  const { submitForm, isPending } = useFormAction({
+  const { submitForm, submitFormAsync } = useFormAction({
     form,
     action: async (values) => {
       const res = await saveProjectMilestones(projectId, {
@@ -126,6 +135,22 @@ export const ProjectMilestonesSection = ({
     },
   });
 
+  // Không sửa gì thì không gửi PUT (tránh tăng revision vô ích).
+  const { isDirty } = form.formState;
+  useEffect(() => {
+    if (!onBindSubmit) return;
+    onBindSubmit(() => (isDirty ? submitFormAsync() : Promise.resolve(true)));
+    return () => onBindSubmit(null);
+  }, [onBindSubmit, submitFormAsync, isDirty]);
+
+  const watched = useWatch({ control: form.control, name: "milestones" });
+  // Màu vòng số / đường nối / viền thẻ đổi ngay theo Trạng Thái đang chọn (chưa cần lưu).
+  const states: MilestoneState[] = PROJECT_MILESTONE_TYPES.map(
+    (_type, index) =>
+      PROJECT_MILESTONE_STATUS_KEY[Number(watched?.[index]?.status) as ProjectMilestoneStatus] ??
+      "pending",
+  );
+
   const statusOptions = PROJECT_MILESTONE_STATUSES.map((status) => ({
     value: String(status),
     label: t(`states.${PROJECT_MILESTONE_STATUS_KEY[status]}`),
@@ -141,35 +166,50 @@ export const ProjectMilestonesSection = ({
             if (canUpdate) submitForm();
           }}
         >
-          <div className="divide-border divide-y">
-            {PROJECT_MILESTONE_TYPES.map((type, index) => (
-              <div key={type} className="space-y-2 py-3 first:pt-0 last:pb-0">
-                <p className="text-foreground text-sm font-semibold">
-                  {t(`steps.${PROJECT_MILESTONE_KEY[type]}`)}
-                </p>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <SelectField<MilestoneFormValues>
-                    name={`milestones.${index}.status`}
-                    label={t("status")}
-                    options={statusOptions}
-                  />
-                  <DatePickerField<MilestoneFormValues>
-                    name={`milestones.${index}.plannedDate`}
-                    label={t("planned")}
-                  />
-                  <DatePickerField<MilestoneFormValues>
-                    name={`milestones.${index}.actualDate`}
-                    label={t("actual")}
-                  />
-                </div>
-              </div>
-            ))}
+          {/* Cùng giao diện thẻ với Tiến Trình ở trang 2.2 Chi Tiết Dự Án, thêm ô nhập; hẹp thì cuộn ngang. */}
+          <div className="-mx-1 overflow-x-auto px-1 pb-1">
+            <ol aria-label={t("title")} className="flex min-w-max items-stretch">
+              {PROJECT_MILESTONE_TYPES.map((type, index) => {
+                const key = PROJECT_MILESTONE_KEY[type];
+                const state = states[index];
+                return (
+                  <li key={type} className="flex w-60 shrink-0 grow flex-col gap-3">
+                    <MilestoneMarkerRow
+                      index={index}
+                      state={state}
+                      nextState={states.at(index + 1)}
+                    />
+                    <div
+                      className={cn(
+                        "bg-card mx-1.5 flex flex-1 flex-col items-center gap-3 rounded-2xl border px-3 py-4 shadow-2xs",
+                        MILESTONE_CARD_CLASS[state],
+                      )}
+                    >
+                      <MilestoneIcon milestoneKey={key} />
+                      <p className="text-foreground text-center text-base leading-snug font-semibold">
+                        {t(`steps.${key}`)}
+                      </p>
+                      <div className="w-full space-y-3 text-left">
+                        <SelectField<MilestoneFormValues>
+                          name={`milestones.${index}.status`}
+                          label={t("status")}
+                          options={statusOptions}
+                        />
+                        <DatePickerField<MilestoneFormValues>
+                          name={`milestones.${index}.plannedDate`}
+                          label={t("planned")}
+                        />
+                        <DatePickerField<MilestoneFormValues>
+                          name={`milestones.${index}.actualDate`}
+                          label={t("actual")}
+                        />
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          {canUpdate && (
-            <AppButton type="submit" loading={isPending}>
-              {tCommon("save")}
-            </AppButton>
-          )}
         </form>
       </FormProvider>
     </SectionCard>

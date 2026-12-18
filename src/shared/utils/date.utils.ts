@@ -68,6 +68,15 @@ export const formatDisplayDateTime = (
   return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
 };
 
+/** Timestamp từ API → `YYYY-MM-DD` theo giờ Việt Nam (khớp cách BE chuẩn hóa ngày). */
+export const toBusinessDate = (value: string | Date | null | undefined): string => {
+  if (!value) return "";
+  const date = parseApiTimestamp(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const p = partsOf(date);
+  return `${p.year}-${p.month}-${p.day}`;
+};
+
 /** Ngày hiện tại (`YYYY-MM-DD`) theo giờ Việt Nam. */
 export const todayInBusinessZone = (now: Date = new Date()): string => {
   const p = partsOf(now);

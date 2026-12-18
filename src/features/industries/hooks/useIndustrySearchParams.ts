@@ -1,12 +1,10 @@
 "use client";
 
-import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { parseAsString, useQueryStates } from "nuqs";
 
 export const industrySearchParsers = {
   q: parseAsString.withDefault(""),
   status: parseAsString.withDefault(""),
-  page: parseAsInteger.withDefault(1),
-  pageSize: parseAsInteger.withDefault(10),
 };
 
 export const useIndustrySearchParams = () => {

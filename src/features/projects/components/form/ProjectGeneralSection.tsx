@@ -225,81 +225,78 @@ export const ProjectGeneralSection = ({
           searchPlaceholder={tHints("salesSearch")}
           emptyText={tHints("noSales")}
         />
-        {/* Mục Chuyển đổi số không có ô lĩnh vực: BE xếp vào nhóm Chưa phân loại. */}
-        {!isDx && (
-          <div className="space-y-2">
-            <SelectField<ProjectFormValues>
-              name="industryId"
-              label={tFields("industries")}
-              placeholder={tHints("industryPlaceholder")}
-              disabled={isReadOnly || lookups.isLoading}
-              options={[
-                { value: "none", label: tHints("noIndustry") },
-                ...industryOptions.map((opt) => ({
-                  value: String(opt.value),
-                  label: opt.label,
-                })),
-              ]}
-            />
-            {hasLegacyMultiIndustry && (project?.industries.length ?? 0) > 1 && (
-              <div className="border-warning/60 bg-warning-soft/35 text-foreground space-y-2 rounded-xl border px-3 py-2.5 text-xs">
-                <p className="leading-relaxed font-medium">
-                  {tHints("multiIndustryWarning", {
-                    names: project!.industries.map((ind) => ind.name).join(", "),
-                  })}
-                </p>
-                {!isReadOnly && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {project!.industries.map((ind) => (
-                      <AppButton
-                        key={ind.id}
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() =>
-                          setValue("industryId", String(ind.id), {
-                            shouldDirty: true,
-                            shouldValidate: true,
-                          })
-                        }
-                      >
-                        {ind.name}
-                      </AppButton>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-            {Boolean(industryHelper) && (
-              <p className="text-muted-foreground text-xs">{industryHelper}</p>
-            )}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Can policy="Industry.Create" when={!isReadOnly}>
-                <AppButton
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  leftIcon={<Plus className="size-3.5" />}
-                  onClick={() => setIndustryDrawerOpen(true)}
-                >
-                  {tHints("addIndustry")}
-                </AppButton>
-              </Can>
+        <div className="space-y-2">
+          <SelectField<ProjectFormValues>
+            name="industryId"
+            label={tFields("industries")}
+            placeholder={tHints("industryPlaceholder")}
+            disabled={isReadOnly || lookups.isLoading}
+            options={[
+              { value: "none", label: tHints("noIndustry") },
+              ...industryOptions.map((opt) => ({
+                value: String(opt.value),
+                label: opt.label,
+              })),
+            ]}
+          />
+          {hasLegacyMultiIndustry && (project?.industries.length ?? 0) > 1 && (
+            <div className="border-warning/60 bg-warning-soft/35 text-foreground space-y-2 rounded-xl border px-3 py-2.5 text-xs">
+              <p className="leading-relaxed font-medium">
+                {tHints("multiIndustryWarning", {
+                  names: project!.industries.map((ind) => ind.name).join(", "),
+                })}
+              </p>
+              {!isReadOnly && (
+                <div className="flex flex-wrap gap-1.5">
+                  {project!.industries.map((ind) => (
+                    <AppButton
+                      key={ind.id}
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        setValue("industryId", String(ind.id), {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                    >
+                      {ind.name}
+                    </AppButton>
+                  ))}
+                </div>
+              )}
             </div>
-            {lookups.isError && (
+          )}
+          {Boolean(industryHelper) && (
+            <p className="text-muted-foreground text-xs">{industryHelper}</p>
+          )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Can policy="Industry.Create" when={!isReadOnly}>
               <AppButton
                 type="button"
                 size="sm"
                 variant="outline"
-                loading={lookups.isFetching}
-                leftIcon={<RotateCcw className="size-3.5" />}
-                onClick={() => void lookups.refetch()}
+                leftIcon={<Plus className="size-3.5" />}
+                onClick={() => setIndustryDrawerOpen(true)}
               >
-                {tCommon("retry")}
+                {tHints("addIndustry")}
               </AppButton>
-            )}
+            </Can>
           </div>
-        )}
+          {lookups.isError && (
+            <AppButton
+              type="button"
+              size="sm"
+              variant="outline"
+              loading={lookups.isFetching}
+              leftIcon={<RotateCcw className="size-3.5" />}
+              onClick={() => void lookups.refetch()}
+            >
+              {tCommon("retry")}
+            </AppButton>
+          )}
+        </div>
       </div>
 
       {needsStatusReason && (

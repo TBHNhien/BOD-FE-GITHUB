@@ -14,6 +14,8 @@ import { deleteIndustry, updateIndustry } from "../services/industry.service";
 import type { IndustryRecord } from "../types/industry.type";
 import { useIndustrySearchParams } from "./useIndustrySearchParams";
 
+const INDUSTRY_MAX_PAGE_SIZE = 100;
+
 export interface IndustryDrawerState {
   open: boolean;
   record: IndustryRecord | null;
@@ -34,10 +36,11 @@ export const useIndustryListController = () => {
     () => ({
       q: params.q || undefined,
       isActive: toIsActiveParam(params.status),
-      page: params.page,
-      pageSize: params.pageSize,
+      // shortcut: danh mục ít bản ghi nên không phân trang; nâng cấp khi vượt 100 (MaxPageSize của BE).
+      page: 1,
+      pageSize: INDUSTRY_MAX_PAGE_SIZE,
     }),
-    [params.page, params.pageSize, params.q, params.status],
+    [params.q, params.status],
   );
   const query = useQuery(industryQueries.list(queryParams));
 
@@ -132,10 +135,10 @@ export const useIndustryListController = () => {
       setDraftStatus(params.status);
       setFilterDrawerOpen(true);
     },
-    applyFilterDraft: () => void setParams({ status: draftStatus, page: 1 }),
+    applyFilterDraft: () => void setParams({ status: draftStatus }),
     clearFilterDraft: () => {
       setDraftStatus("");
-      void setParams({ status: "", page: 1 });
+      void setParams({ status: "" });
     },
   };
 };

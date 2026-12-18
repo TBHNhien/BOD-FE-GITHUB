@@ -9,7 +9,7 @@ import { buildPolicy } from "@/shared/config/policies";
 export default function GovDxOverviewPage() {
   const fallback = (
     <PageSkeleton withIcon actions={3}>
-      <ProjectPortfolioSkeleton isDx />
+      <ProjectPortfolioSkeleton />
     </PageSkeleton>
   );
 

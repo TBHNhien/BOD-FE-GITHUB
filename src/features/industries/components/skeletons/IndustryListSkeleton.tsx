@@ -6,7 +6,7 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-/** Khớp thân `DataListView` của màn Lĩnh vực: lưới `IndustryCardList` + thanh `DataPagination`. */
+/** Khớp thân `DataListView` của màn Lĩnh vực: lưới `IndustryCardList` (không phân trang). */
 export const IndustryListSkeleton = () => (
   <SkeletonStatus label="Đang tải danh sách lĩnh vực..." className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -27,18 +27,6 @@ export const IndustryListSkeleton = () => (
           </div>
         </div>
       ))}
-    </div>
-
-    <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-      <Skeleton className="h-4 w-44" />
-      <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
-        <Skeleton className="h-8 w-28 rounded-full" />
-        <div className="flex shrink-0 items-center gap-2 sm:gap-1.5">
-          <Skeleton className="size-8 rounded-full sm:w-20" />
-          <Skeleton className="h-8 w-12 rounded-full" />
-          <Skeleton className="size-8 rounded-full sm:w-20" />
-        </div>
-      </div>
     </div>
   </SkeletonStatus>
 );

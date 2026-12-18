@@ -571,7 +571,7 @@
       "actualEndDate": "Actual end date",
       "lifecycleStatus": "Project status",
       "statusChangeReason": "Status change reason",
-      "customer": "Primary customer",
+      "customer": "Customer",
       "customerRepresentative": "Customer representative",
       "dxCustomer": "Digital transformation customer"
     },
@@ -2844,7 +2844,8 @@
         "createdNewest": "Newest Created",
         "createdOldest": "Oldest Created",
         "updatedNewest": "Recently Updated",
-        "valueHighest": "Highest Expected Value"
+        "valueHighest": "Highest Expected Value",
+        "convertedNewest": "Recently Converted"
       },
       "emptyTitle": "No Leads Found",
       "emptyDescription": "No leads match the current filters.",
@@ -2892,7 +2893,9 @@
         "finalValue": "Closed contract value",
         "closedAt": "Closed date",
         "createdAt": "Created at",
-        "updatedAt": "Last updated"
+        "updatedAt": "Last updated",
+        "createdAtLead": "Lead Created Date",
+        "convertedAt": "Converted To Opportunity Date"
       },
       "sections": {
         "customerInfo": "Customer Information",
@@ -2919,14 +2922,20 @@
         "convertKeepPartner": "Leave blank to keep the current customer ({name}). A Draft customer becomes Active when the opportunity is Closed won.",
         "partnerNoAccess": "No CRM customer access — cannot create leads.",
         "needDescription": "Describe the need clearly when one customer has multiple leads.",
-        "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer."
+        "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer.",
+        "createdAtOptional": "Leave empty to use today. Pick an earlier date when entering a historical Lead.",
+        "convertedAtOptional": "Leave empty to use today. Cannot be earlier than the Lead created date.",
+        "convertedAtSync": "Changing this also updates the source Opportunity created date and the monthly charts."
       },
       "kpiAria": "Lead overview metrics",
       "kpi": {
         "converted": "Converted to opportunity",
         "conversionRate": "Lead → Opty rate"
       },
-      "openConvertedOpportunity": "Open converted opportunity"
+      "openConvertedOpportunity": "Open converted opportunity",
+      "editDatesButton": "Edit Dates",
+      "datesTitle": "Edit Lead Dates",
+      "datesUpdateSuccess": "Lead dates updated."
     },
     "opportunities": {
       "saasCostForm": {
@@ -2945,6 +2954,8 @@
       "createTitle": "Create New Opportunity",
       "createDescription": "Add a new deal to the pipeline board.",
       "editTitle": "Edit Opportunity",
+      "renameButton": "Rename",
+      "renameTitle": "Rename Opportunity",
       "filterTitle": "Filter Opportunities",
       "kpiAria": "Pipeline summary metrics",
       "kpi": {
@@ -2997,7 +3008,9 @@
         "closeWonNeed": "Need type: {need}.",
         "projectMode": "Creates a new project by default. Pick an existing one only to relink.",
         "projectNameDefault": "Leave blank to use the opportunity name.",
-        "saasMode": "Leave MRR / billing cycle blank for the BE to compute from the plan or final value."
+        "saasMode": "Leave MRR / billing cycle blank for the BE to compute from the plan or final value.",
+        "createdAtSync": "Changing this also updates the source Lead converted date and the monthly charts.",
+        "closedAtSync": "Changing the closed date updates the stage history and the SaaS contract signed date (if any)."
       },
       "closeLostButton": "Close Lost",
       "closeLostTitle": "Close Opportunity As Lost",
@@ -3030,7 +3043,8 @@
         "saasEndDate": "Subscription end date",
         "saasStatus": "Subscription status",
         "lostReason": "Lost reason",
-        "customerOrLead": "Customer / Company"
+        "customerOrLead": "Customer / Company",
+        "createdAtOpty": "Created / Converted From Lead Date"
       },
       "dealsCount": "{count} deals",
       "probabilityShort": "Probability {value}%",
@@ -3038,7 +3052,10 @@
         "done": "Completed",
         "current": "In progress",
         "upcoming": "Upcoming"
-      }
+      },
+      "editDatesButton": "Edit Dates",
+      "datesTitle": "Edit Opportunity Dates",
+      "datesUpdateSuccess": "Opportunity dates updated."
     },
     "customers": {
       "title": "Customer Portfolio",

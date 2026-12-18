@@ -420,14 +420,14 @@
               "title": "Phân Bổ Khách Hàng Theo Mảng (3 đường theo tháng)",
               "chart": "line",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý Dự Án → khách hàng chính và Ngày bắt đầu của dự án",
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → khách hàng chính, Ngày bắt đầu của dự án và Ngày ký của Hợp Đồng Chính",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS"
               ],
               "formula": "Mỗi tháng đếm số khách hàng của 3 mảng",
               "calc": [
-                "Dự án: đếm khách hàng (không phải chuyển đổi số) có dự án đã bắt đầu tính đến cuối tháng. Số cộng dồn, chỉ tăng.",
+                "Dự án: đếm khách hàng (không phải chuyển đổi số) có dự án đã bắt đầu tính đến cuối tháng. Ngày bắt đầu lấy theo Ngày bắt đầu của dự án; nếu để trống thì lấy Ngày ký của Hợp Đồng Chính; không có cả hai thì dự án không được đếm vào tháng nào. Số cộng dồn, chỉ tăng.",
                 "MebiOS: đếm khách hàng có thuê bao đang chạy trong tháng đó.",
-                "Chuyển đổi số: đếm số tỉnh có dự án, cộng dồn.",
+                "Chuyển đổi số: đếm số tỉnh có dự án, cộng dồn, tính ngày bắt đầu như mảng Dự án.",
                 "Luôn hiện 12 tháng của năm đang lọc. Dự án đã huỷ và khách hàng Bản nháp không được đếm."
               ],
               "example": {
@@ -555,7 +555,7 @@
                 "Hiện tối đa 18 khách hàng, còn lại gộp Khác. Dự án chưa gắn khách vào dòng Chưa có khách hàng."
               ],
               "example": {
-                "inputs": [["Khách hàng chính", "Công ty A"]],
+                "inputs": [["Khách hàng", "Công ty A"]],
                 "outputs": [
                   ["Công ty A", "3 dự án", 3],
                   ["Công ty B", "2 dự án", 2],
@@ -666,7 +666,7 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách hàng chính, Đại diện khách hàng, Sales, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực, Khách hàng, Đại diện khách hàng, Sales, Mục tiêu, Thời gian, Trạng thái)",
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế"
               ],
               "formula": "Hiện đúng 9 trường đã nhập, không tính toán",
@@ -713,7 +713,7 @@
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → Lưu"
+                "Quản Lý Dự Án → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu thay đổi đầu trang (lưu cùng hồ sơ dự án)"
               ],
               "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
@@ -1199,7 +1199,7 @@
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm khách hàng → bật Chuyển đổi số → chọn Tỉnh/Thành phố",
                 "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn Khách hàng chuyển đổi số"
               ],
-              "formula": "Khách hàng chính có bật Chuyển đổi số → dự án thuộc phân hệ 4",
+              "formula": "Khách hàng có bật Chuyển đổi số → dự án thuộc phân hệ 4",
               "calc": [
                 "Hệ thống nhìn vào khách hàng chính của dự án, không nhìn vào tên hay loại dự án.",
                 "Khách hàng chuyển đổi số bắt buộc có Tỉnh/Thành phố. Một tỉnh có thể có nhiều khách hàng.",
@@ -1222,12 +1222,13 @@
               "title": "Doanh Thu Theo Lĩnh Vực",
               "chart": "donut",
               "input": [
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Lĩnh vực triển khai",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)"
               ],
               "formula": "Doanh thu lĩnh vực = tổng Đã Thu các dự án thuộc lĩnh vực đó",
               "calc": [
-                "Form dự án Chuyển Đổi Số hiện không có ô Lĩnh vực, nên dự án tạo ở đây vào nhóm Chưa Phân Loại.",
-                "Chỉ dự án đã được gắn lĩnh vực từ trước mới hiện thành lát riêng.",
+                "Lĩnh vực lấy từ ô Lĩnh vực triển khai của từng dự án.",
+                "Dự án chưa chọn lĩnh vực vào nhóm Chưa Phân Loại.",
                 "Giữa vòng là Tổng Doanh Thu. Tỷ lệ % = doanh thu lĩnh vực chia tổng doanh thu."
               ],
               "example": {
@@ -1390,13 +1391,13 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Khách hàng chuyển đổi số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách hàng chuyển đổi số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế"
               ],
               "formula": "Hiện đúng thông tin đã nhập, không tính toán",
               "calc": [
                 "9 mục: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Sale Phụ Trách, Đại Diện Khách Hàng, Giá Trị, Thời Gian, Mục Tiêu Dự Án, Trạng Thái.",
-                "Lĩnh Vực hiện — vì form Chuyển Đổi Số không có ô này.",
+                "Lĩnh Vực là lĩnh vực của dự án. Dự án chưa gắn lĩnh vực, hoặc dự án cũ đang gắn nhiều lĩnh vực, thì hiện —.",
                 "Thời Gian ưu tiên ngày thực tế, chưa có thì lấy ngày kế hoạch. Mục Tiêu để trống thì lấy Mô tả."
               ],
               "example": {
@@ -1439,7 +1440,7 @@
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → Lưu"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu thay đổi đầu trang (lưu cùng hồ sơ dự án)"
               ],
               "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
@@ -1716,7 +1717,7 @@
               "title": "Phễu Chuyển Đổi Theo Tháng (T1–T12)",
               "chart": "bars",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý CRM → Lead / Opty (ngày tạo do hệ thống tự ghi)"
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Lead / Opty (ngày tạo mặc định do hệ thống ghi; sửa được bằng nút \"Sửa Ngày\" ở trang chi tiết Lead / Cơ hội, hoặc chọn ngày khi tạo Lead / Chuyển sang Cơ hội)"
               ],
               "formula": "Mỗi tháng đếm số Lead, Opty và Opty chốt thắng được TẠO trong tháng đó",
               "calc": [
@@ -1735,7 +1736,8 @@
                 "result": "Cơ hội chốt tháng 6 vẫn hiện ở cột Chốt thắng của tháng 3."
               },
               "notes": [
-                "Vì xếp theo tháng tạo, số Chốt thắng của các tháng cũ có thể tăng thêm sau này khi cơ hội cũ được chốt."
+                "Vì xếp theo tháng tạo, số Chốt thắng của các tháng cũ có thể tăng thêm sau này khi cơ hội cũ được chốt.",
+                "Sửa ngày chuyển của Lead hoặc ngày tạo của Cơ hội sẽ tự đồng bộ cho nhau (cùng một mốc) và đổi tháng hiển thị trên biểu đồ; ngày phải nằm trong năm 2000–2100 và ngày chốt không được trước ngày tạo."
               ]
             },
             {

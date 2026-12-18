@@ -553,7 +553,7 @@
       "description": "Mô tả",
       "manager": "Giám đốc dự án",
       "sales": "Sales phụ trách",
-      "industries": "Lĩnh vực triển khai",
+      "industries": "Lĩnh vực",
       "businessValue": "Giá trị mang lại",
       "plannedEndDate": "Ngày kết thúc dự kiến",
       "plannedAcceptanceDate": "Ngày nghiệm thu dự kiến",
@@ -571,7 +571,7 @@
       "actualEndDate": "Ngày kết thúc thực tế",
       "lifecycleStatus": "Trạng thái dự án",
       "statusChangeReason": "Lý do điều chỉnh trạng thái",
-      "customer": "Khách hàng chính",
+      "customer": "Khách hàng",
       "customerRepresentative": "Đại diện khách hàng",
       "dxCustomer": "Khách hàng chuyển đổi số"
     },
@@ -2724,7 +2724,7 @@
       "leadNeed": {
         "PROJECT": "Dự Án",
         "SAAS": "MebiOS",
-        "DIGITAL_TRANSFORMATION": "CĐS",
+        "DIGITAL_TRANSFORMATION": "Chuyển Đổi Số",
         "OTHER": "Khác"
       },
       "opportunityType": {
@@ -2844,7 +2844,8 @@
         "createdNewest": "Mới Tạo Nhất",
         "createdOldest": "Cũ Nhất",
         "updatedNewest": "Cập Nhật Gần Nhất",
-        "valueHighest": "Giá Trị Cao Nhất"
+        "valueHighest": "Giá Trị Cao Nhất",
+        "convertedNewest": "Chuyển Cơ Hội Gần Nhất"
       },
       "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
       "emptyDescription": "Không tìm thấy Lead nào khớp với điều kiện lọc hiện tại.",
@@ -2892,7 +2893,9 @@
         "finalValue": "Giá Trị Chốt HĐ",
         "closedAt": "Ngày Chốt",
         "createdAt": "Ngày Tạo",
-        "updatedAt": "Cập Nhật"
+        "updatedAt": "Cập Nhật",
+        "createdAtLead": "Ngày Tạo Tiềm Năng",
+        "convertedAt": "Ngày Chuyển Sang Cơ Hội"
       },
       "sections": {
         "customerInfo": "Thông Tin Khách Hàng",
@@ -2919,14 +2922,20 @@
         "convertKeepPartner": "Để trống để giữ nguyên khách hàng hiện tại ({name}). Khách đang Nháp sẽ chuyển sang Đang hoạt động khi cơ hội được Chốt thắng.",
         "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
         "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
-        "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn."
+        "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn.",
+        "createdAtOptional": "Để trống để lấy ngày hôm nay. Chọn ngày cũ nếu nhập lại Lead từ trước.",
+        "convertedAtOptional": "Để trống để lấy ngày hôm nay. Không được trước ngày tạo Lead.",
+        "convertedAtSync": "Sửa ngày này sẽ tự cập nhật ngày tạo của Cơ hội gốc và biểu đồ theo tháng."
       },
       "kpiAria": "Chỉ Số Tổng Quan Lead",
       "kpi": {
         "converted": "Đã Chuyển Sang Cơ Hội",
         "conversionRate": "Tỷ Lệ Chuyển Thành Opty"
       },
-      "openConvertedOpportunity": "Mở Cơ Hội Đã Chuyển Đổi"
+      "openConvertedOpportunity": "Mở Cơ Hội Đã Chuyển Đổi",
+      "editDatesButton": "Sửa Ngày",
+      "datesTitle": "Sửa Ngày Của Khách Hàng Tiềm Năng",
+      "datesUpdateSuccess": "Đã cập nhật ngày của khách hàng tiềm năng."
     },
     "opportunities": {
       "saasCostForm": {
@@ -2945,6 +2954,8 @@
       "createTitle": "Tạo Cơ Hội Kinh Doanh Mới",
       "createDescription": "Khởi tạo cơ hội mới trên bảng Pipeline.",
       "editTitle": "Cập Nhật Cơ Hội Kinh Doanh",
+      "renameButton": "Sửa Tên",
+      "renameTitle": "Sửa Tên Cơ Hội",
       "filterTitle": "Lọc Cơ Hội Kinh Doanh",
       "kpiAria": "Chỉ Số Pipeline",
       "kpi": {
@@ -2997,7 +3008,9 @@
         "closeWonNeed": "Nhu cầu: {need}.",
         "projectMode": "Mặc định tạo dự án mới. Chỉ chọn dự án có sẵn khi muốn gắn lại.",
         "projectNameDefault": "Để trống thì BE lấy tên cơ hội.",
-        "saasMode": "Để trống MRR / chu kỳ thì BE tự tính theo gói hoặc giá trị chốt."
+        "saasMode": "Để trống MRR / chu kỳ thì BE tự tính theo gói hoặc giá trị chốt.",
+        "createdAtSync": "Sửa ngày này sẽ tự cập nhật ngày chuyển của Lead nguồn và biểu đồ theo tháng.",
+        "closedAtSync": "Sửa ngày chốt sẽ cập nhật lịch sử giai đoạn và ngày ký hợp đồng SaaS (nếu có)."
       },
       "closeLostButton": "Không Thành Công",
       "closeLostTitle": "Đóng Cơ Hội Không Thành Công (Close Lost)",
@@ -3020,7 +3033,7 @@
         "projectDescription": "Mô Tả Dự Án",
         "projectStartDate": "Ngày Bắt Đầu Dự Án",
         "managerUserId": "Quản Lý Dự Án (PM)",
-        "provinceId": "Tỉnh / Thành (CĐS)",
+        "provinceId": "Tỉnh / Thành (Chuyển Đổi Số)",
         "saasProduct": "Sản Phẩm MebiOS",
         "saasCategory": "Gói Dịch Vụ MebiOS",
         "saasSubscription": "Thuê Bao MebiOS",
@@ -3030,7 +3043,8 @@
         "saasEndDate": "Ngày Kết Thúc Thuê Bao",
         "saasStatus": "Trạng Thái Thuê Bao",
         "lostReason": "Lý Do Không Thành Công",
-        "customerOrLead": "Khách Hàng / Doanh Nghiệp"
+        "customerOrLead": "Khách Hàng / Doanh Nghiệp",
+        "createdAtOpty": "Ngày Tạo / Ngày Chuyển Từ Lead"
       },
       "dealsCount": "{count} Cơ Hội",
       "probabilityShort": "Xác Suất {value}%",
@@ -3038,7 +3052,10 @@
         "done": "Hoàn Thành",
         "current": "Đang Thực Hiện",
         "upcoming": "Chưa Thực Hiện"
-      }
+      },
+      "editDatesButton": "Sửa Ngày",
+      "datesTitle": "Sửa Ngày Của Cơ Hội",
+      "datesUpdateSuccess": "Đã cập nhật ngày của cơ hội."
     },
     "customers": {
       "title": "Danh Mục Khách Hàng",

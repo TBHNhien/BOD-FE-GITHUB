@@ -1,4 +1,4 @@
-import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { crmService } from "../services/crm.service";
@@ -176,3 +176,15 @@ export const useCrmLookups = (opts?: {
     projects: projectsQuery.data ?? [],
   };
 };
+
+/** Sửa ngày Lead/Opportunity làm đổi phễu + biểu đồ T1..T12 và lịch sử giai đoạn → tải lại mọi nhóm liên quan. */
+export const refreshCrmAfterDateChange = (queryClient: QueryClient) =>
+  Promise.all(
+    [
+      crmKeys.leadsRoot(),
+      crmKeys.opportunitiesRoot(),
+      crmKeys.customersRoot(),
+      crmKeys.funnelRoot(),
+      crmKeys.statusBreakdownRoot(),
+    ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+  );

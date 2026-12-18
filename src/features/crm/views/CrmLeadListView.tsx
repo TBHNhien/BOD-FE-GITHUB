@@ -46,6 +46,7 @@ import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 const LEAD_SORT_VALUES = [
   "createdAt:desc",
   "createdAt:asc",
+  "convertedAt:desc",
   "updatedAt:desc",
   "expectedValue:desc",
 ] as const;
@@ -54,9 +55,12 @@ type LeadSortValue = (typeof LEAD_SORT_VALUES)[number];
 
 const parseLeadSort = (
   value: LeadSortValue,
-): { sortBy: "createdAt" | "updatedAt" | "expectedValue"; sortDir: "asc" | "desc" } => {
+): {
+  sortBy: "createdAt" | "convertedAt" | "updatedAt" | "expectedValue";
+  sortDir: "asc" | "desc";
+} => {
   const [sortBy, sortDir] = value.split(":") as [
-    "createdAt" | "updatedAt" | "expectedValue",
+    "createdAt" | "convertedAt" | "updatedAt" | "expectedValue",
     "asc" | "desc",
   ];
   return { sortBy, sortDir };
@@ -239,6 +243,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
             options={[
               { value: "createdAt:desc", label: t("leads.sort.createdNewest") },
               { value: "createdAt:asc", label: t("leads.sort.createdOldest") },
+              { value: "convertedAt:desc", label: t("leads.sort.convertedNewest") },
               { value: "updatedAt:desc", label: t("leads.sort.updatedNewest") },
               { value: "expectedValue:desc", label: t("leads.sort.valueHighest") },
             ]}

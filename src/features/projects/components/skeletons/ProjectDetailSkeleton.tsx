@@ -64,20 +64,37 @@ const ProjectFormBody = () => (
   </div>
 );
 
-/** Khớp `ProjectMilestonesSection`: 5 hàng (tên mốc · Trạng Thái | Dự Kiến | Thực Tế). */
+/** Khớp `ProjectMilestonesSection`: thanh vòng số 01–05 + 5 thẻ (biểu tượng · tên · Trạng Thái · Dự Kiến · Thực Tế), cuộn ngang khi hẹp (lưu bằng nút đầu trang). */
 const MilestonesSkeleton = () => (
   <SectionCardSkeleton bodyClassName="space-y-4">
-    <div className="divide-border divide-y">
-      {Array.from({ length: 5 }, (_, index) => (
-        <div key={index} className="space-y-2 py-3 first:pt-0 last:pb-0">
-          <Skeleton className="h-4 w-28" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Fields count={3} />
+    <div className="-mx-1 overflow-x-auto px-1 pb-1">
+      <div className="flex min-w-max items-stretch">
+        {Array.from({ length: 5 }, (_, index) => (
+          <div key={index} className="flex w-60 shrink-0 grow flex-col gap-3">
+            <div className="flex items-center">
+              <span
+                className={
+                  index === 0 ? "invisible flex-1" : "border-border flex-1 border-t-2 border-dashed"
+                }
+              />
+              <Skeleton className="size-8 shrink-0 rounded-full" />
+              <span
+                className={
+                  index === 4 ? "invisible flex-1" : "border-border flex-1 border-t-2 border-dashed"
+                }
+              />
+            </div>
+            <div className="border-border mx-1.5 flex flex-1 flex-col items-center gap-3 rounded-2xl border px-3 py-4">
+              <Skeleton className="size-16 rounded-full" />
+              <Skeleton className="h-5 w-28" />
+              <div className="w-full space-y-3">
+                <Fields count={3} />
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-    <Skeleton className="h-9 w-24 rounded-full" />
   </SectionCardSkeleton>
 );
 

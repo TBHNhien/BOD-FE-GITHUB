@@ -22,7 +22,7 @@ const MilestoneTimelineSkeleton = () => (
   <div className="-mx-1 overflow-x-auto px-1 pb-1">
     <div className="flex min-w-max items-stretch">
       {Array.from({ length: 5 }).map((_, idx) => (
-        <div key={idx} className="flex min-w-43 flex-1 flex-col gap-3">
+        <div key={idx} className="flex min-w-56 flex-1 flex-col gap-3">
           <div className="flex items-center">
             <span
               className={idx === 0 ? "flex-1" : "border-border flex-1 border-t-2 border-dashed"}

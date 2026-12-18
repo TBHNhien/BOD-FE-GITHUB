@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BriefcaseBusiness,
+  CalendarClock,
   Check,
   CheckCircle2,
   Clock,
@@ -43,7 +44,9 @@ import {
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
+import { OpportunityDatesDrawer } from "../components/OpportunityDatesDrawer";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
+import { OpportunityRenameDrawer } from "../components/OpportunityRenameDrawer";
 import { CrmOpportunityDetailPageSkeleton } from "../components/skeletons/CrmOpportunityDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
@@ -71,6 +74,7 @@ export const CrmOpportunityDetailView = ({
   const backHref = won ? PATHS.CRM.CLOSED_WON : listHref;
 
   const [editOpen, setEditOpen] = useState(false);
+  const [datesOpen, setDatesOpen] = useState(false);
   const [closeMode, setCloseMode] = useState<"won" | "lost" | null>(null);
 
   const detailQuery = useQuery(crmQueries.opportunityDetail(id));
@@ -142,6 +146,8 @@ export const CrmOpportunityDetailView = ({
 
   const stage = normalizeCrmStage(opty.stage);
   const isClosed = stage === "CLOSED_WON" || stage === "CLOSED_LOST";
+  // BE `PATCH /dates` nhận CrmOpportunity.Update HOẶC CrmOpportunity.Close, ở mọi giai đoạn.
+  const canEditDates = canManage && (can("CrmOpportunity.Update") || can("CrmOpportunity.Close"));
   const currentStepIdx = resolveCrmProgressStepIndex(stage);
   const normalizedNeed = normalizeLeadNeedType(opty.needDescription);
   const needLabel = normalizedNeed
@@ -181,13 +187,29 @@ export const CrmOpportunityDetailView = ({
       actions={
         canManage &&
         (can("CrmOpportunity.Delete") ||
-          (!isClosed && (can("CrmOpportunity.Update") || can("CrmOpportunity.Close")))) && (
+          can("CrmOpportunity.Update") ||
+          (!isClosed && can("CrmOpportunity.Close")) ||
+          canEditDates) && (
           <div className="flex flex-wrap items-center gap-2">
+            {canEditDates && (
+              <AppButton variant="outline" onClick={() => setDatesOpen(true)}>
+                <CalendarClock className="size-4" aria-hidden />
+                {t("opportunities.editDatesButton")}
+              </AppButton>
+            )}
             {canManage && (
               <Can policy="CrmOpportunity.Delete">
                 <AppButton variant="outline" onClick={handleDelete}>
                   <Trash2 className="size-4" aria-hidden />
                   {tCommon("delete")}
+                </AppButton>
+              </Can>
+            )}
+            {isClosed && (
+              <Can policy="CrmOpportunity.Update">
+                <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                  <Pencil className="size-4" aria-hidden />
+                  {t("opportunities.renameButton")}
                 </AppButton>
               </Can>
             )}
@@ -387,6 +409,10 @@ export const CrmOpportunityDetailView = ({
                     ]
                   : []),
                 {
+                  label: t("opportunities.fields.createdAtOpty"),
+                  value: formatCrmDate(opty.createdAt),
+                },
+                {
                   label: t("opportunities.fields.expectedCloseDate"),
                   value: formatCrmDate(opty.expectedCloseDate),
                 },
@@ -518,8 +544,14 @@ export const CrmOpportunityDetailView = ({
         )}
       </div>
 
-      {canManage && (
-        <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+      {canManage &&
+        (isClosed ? (
+          <OpportunityRenameDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+        ) : (
+          <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+        ))}
+      {canEditDates && (
+        <OpportunityDatesDrawer open={datesOpen} onOpenChange={setDatesOpen} opportunity={opty} />
       )}
       {canManage && (
         <OpportunityCloseDrawer

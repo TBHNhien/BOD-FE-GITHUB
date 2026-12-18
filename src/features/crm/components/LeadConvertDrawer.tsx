@@ -20,9 +20,11 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { toBusinessDate } from "@/shared/utils/date.utils";
 import { CRM_OPPORTUNITY_TYPES, normalizeLeadNeedType } from "../constants/crm.constants";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
+import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
 import type { CrmLeadConvertResult, CrmLeadDetail, CrmLeadListItem } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
@@ -40,6 +42,7 @@ const convertSchema = z.object({
     .min(0, "Xác suất phải từ 0 đến 100%.")
     .max(100, "Xác suất phải từ 0 đến 100%."),
   expectedCloseDate: z.string().optional(),
+  convertedAt: z.string().optional(),
   partnerId: z.string(),
   ownerUserId: z.string(),
   notes: z.string().trim().optional(),
@@ -78,6 +81,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       expectedValue: "0",
       probability: 20,
       expectedCloseDate: "",
+      convertedAt: "",
       partnerId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
       notes: "",
@@ -96,6 +100,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       expectedValue: "0",
       probability: 20,
       expectedCloseDate: "",
+      convertedAt: "",
       partnerId: NONE_VALUE,
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
       notes: lead.notes ?? "",
@@ -119,6 +124,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
         expectedValue: Number(values.expectedValue) || 0,
         probability: values.probability,
         expectedCloseDate: values.expectedCloseDate?.trim() || null,
+        convertedAt: values.convertedAt?.trim() || null,
         partnerId: toOptionalNumber(values.partnerId),
         ownerUserId: toOptionalNumber(values.ownerUserId),
         notes: values.notes?.trim() || null,
@@ -196,6 +202,13 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
               label={t("opportunities.fields.expectedCloseDate")}
             />
           </div>
+          <DatePickerField
+            name="convertedAt"
+            label={t("leads.fields.convertedAt")}
+            minDate={lead ? toBusinessDate(lead.createdAt) : CRM_DATE_MIN}
+            maxDate={CRM_DATE_MAX}
+            helperText={t("leads.hints.convertedAtOptional")}
+          />
           {activeCustomers.length > 0 && (
             <div className="space-y-1.5">
               <SelectField

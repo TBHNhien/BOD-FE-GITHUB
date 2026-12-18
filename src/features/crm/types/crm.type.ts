@@ -64,6 +64,9 @@ export interface CrmLeadOpportunityRef {
   stageLabel?: string | null;
   expectedValue: number;
   probability: number;
+  createdAt?: string | null;
+  /** `YYYY-MM-DD` (DateOnly) — chỉ có khi cơ hội đã đóng. */
+  closedAt?: string | null;
 }
 
 export interface CrmLeadListItem {
@@ -89,6 +92,8 @@ export interface CrmLeadListItem {
   partnerStatus?: string | null;
   notes: string | null;
   createdAt: string;
+  /** Ngày chuyển sang Cơ hội — `null` khi Lead chưa `CONVERTED`. */
+  convertedAt?: string | null;
   updatedAt: string;
 }
 
@@ -107,7 +112,14 @@ export interface CrmLeadListParams {
   partnerId?: number;
   page?: number;
   pageSize?: number;
-  sortBy?: "companyName" | "code" | "priority" | "createdAt" | "updatedAt" | "expectedValue";
+  sortBy?:
+    | "companyName"
+    | "code"
+    | "priority"
+    | "createdAt"
+    | "convertedAt"
+    | "updatedAt"
+    | "expectedValue";
   sortDir?: "asc" | "desc";
 }
 
@@ -129,6 +141,8 @@ export interface CrmLeadCreatePayload {
   priority: CrmLeadPriority;
   ownerUserId?: number | null;
   notes?: string | null;
+  /** Tuỳ chọn `YYYY-MM-DD` — ngày tạo lịch sử; bỏ trống = hôm nay. */
+  createdAt?: string | null;
   allowDuplicate?: boolean;
 }
 
@@ -145,7 +159,7 @@ export interface CrmLeadCreatedResult {
 
 export interface CrmLeadUpdatePayload extends Omit<
   CrmLeadCreatePayload,
-  "allowDuplicate" | "provinceId"
+  "allowDuplicate" | "provinceId" | "createdAt"
 > {
   status: Exclude<CrmLeadStatus, "CONVERTED">;
 }
@@ -157,8 +171,26 @@ export interface CrmLeadConvertPayload {
   expectedValue: number;
   probability: number;
   expectedCloseDate?: string | null;
+  /** Tuỳ chọn `YYYY-MM-DD` — ngày chuyển đổi lịch sử; bỏ trống = hôm nay. */
+  convertedAt?: string | null;
   ownerUserId?: number | null;
   notes?: string | null;
+}
+
+/** PATCH `/leads/{id}/dates` — partial update, ít nhất 1 trường. */
+export interface CrmLeadDatesPayload {
+  createdAt?: string;
+  /** Chỉ gửi khi `lead.status === "CONVERTED"`. */
+  convertedAt?: string;
+}
+
+/** PATCH `/opportunities/{id}/dates` — partial update, ít nhất 1 trường. */
+export interface CrmOpportunityDatesPayload {
+  createdAt?: string;
+  /** `null` = xoá ngày dự kiến chốt. */
+  expectedCloseDate?: string | null;
+  /** Chỉ gửi khi cơ hội đã `CLOSED_WON` / `CLOSED_LOST`, không được `null`. */
+  closedAt?: string;
 }
 
 export interface CrmLeadConvertResult {
@@ -174,6 +206,7 @@ export interface CrmLeadConvertResult {
   partnerName?: string | null;
   partnerStatus?: string | null;
   partnerActivated?: boolean;
+  convertedAt?: string | null;
 }
 
 /** Payload chuyển thẳng Lead → Customer (mọi field optional — `{}` = 1-click). */

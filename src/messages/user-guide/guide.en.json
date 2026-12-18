@@ -418,14 +418,14 @@
               "title": "Customers By Segment (3 monthly lines)",
               "chart": "line",
               "input": [
-                "System Settings → Project Management → main customer and Start date of the project",
+                "System Settings → Project Management → main customer, Start date of the project and Signed date of the Main Contract",
                 "System Settings → Data Entry → MebiOS → MebiOS Subscription List"
               ],
               "formula": "Each month counts the customers of 3 segments",
               "calc": [
-                "Projects: customers (not digital transformation) with a project started by month end. Cumulative, only goes up.",
+                "Projects: customers (not digital transformation) with a project started by month end. The start date is the project's Start date; if empty, the Main Contract's Signed date; if neither exists, the project is not counted in any month. Cumulative, only goes up.",
                 "MebiOS: customers with a subscription running in that month.",
-                "Digital transformation: number of provinces with projects, cumulative.",
+                "Digital transformation: number of provinces with projects, cumulative, using the same start date rule as Projects.",
                 "Always shows 12 months of the filtered year. Cancelled projects and Draft customers are not counted."
               ],
               "example": {
@@ -664,7 +664,7 @@
               "title": "Project 360° — Project Information",
               "chart": "list",
               "input": [
-                "Project Management → open a project → General & Finance (name, industry, primary customer, customer representative, Sales, objective, timeline, status)",
+                "Project Management → open a project → General & Finance (name, industry, customer, customer representative, Sales, objective, timeline, status)",
                 "Project Management → open a project → Contract & Phases tab → Value excl. tax"
               ],
               "formula": "Shows the 9 entered fields, no calculation",
@@ -711,7 +711,7 @@
               "title": "Project 360° — Progress",
               "chart": "list",
               "input": [
-                "Project Management → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → Save"
+                "Project Management → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → the Save changes button at the top (saved together with the project profile)"
               ],
               "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
@@ -1214,12 +1214,13 @@
               "title": "Revenue By Industry",
               "chart": "donut",
               "input": [
+                "Project Management → Digital Transformation → open project → General Info & Finance → Industry",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)"
               ],
               "formula": "Industry revenue = total collected of the projects in that industry",
               "calc": [
-                "The Digital Transformation project form has no Industry field, so projects created there fall into Unassigned.",
-                "Only projects that already carry an industry show as their own slice.",
+                "The industry comes from the Industry field on each project.",
+                "Projects with no industry fall into Unassigned.",
                 "The centre is Total Revenue. % = industry revenue divided by total revenue."
               ],
               "example": {
@@ -1384,13 +1385,13 @@
               "title": "Project 360° — Project Information",
               "chart": "list",
               "input": [
-                "Project Management → Digital Transformation → open project → General Info & Finance (Project name, Digital transformation customer, Customer representative, Sales, Objective, Timeline, Status)",
+                "Project Management → Digital Transformation → open project → General Info & Finance (Project name, Industry, Digital transformation customer, Customer representative, Sales, Objective, Timeline, Status)",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax"
               ],
               "formula": "Shows what was entered, no calculation",
               "calc": [
                 "9 items: Project Name, Industry, Customer Name, Sales Owner, Customer Representative, Value, Timeline, Project Goal, Status.",
-                "Industry shows — because the Digital Transformation form has no such field.",
+                "Industry is the project's industry. A project without an industry, or a legacy project with several industries, shows —.",
                 "Timeline prefers actual dates, else planned ones. An empty Goal falls back to Description."
               ],
               "example": {
@@ -1433,7 +1434,7 @@
               "title": "Project 360° — Progress",
               "chart": "list",
               "input": [
-                "Project Management → Digital Transformation → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → Save"
+                "Project Management → Digital Transformation → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → the Save changes button at the top (saved together with the project profile)"
               ],
               "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
@@ -1710,7 +1711,7 @@
               "title": "Monthly Conversion Funnel (Jan–Dec)",
               "chart": "bars",
               "input": [
-                "System Settings → CRM Management → Lead / Opty (the created date is recorded automatically)"
+                "System Settings → CRM Management → Lead / Opty (the created date is recorded automatically by default; edit it with the \"Edit Dates\" button on the Lead / Opportunity detail page, or pick a date when creating a Lead / converting to an Opportunity)"
               ],
               "formula": "Each month counts Leads, Opties and won Opties CREATED in that month",
               "calc": [
@@ -1729,7 +1730,8 @@
                 "result": "The opty won in June still appears in March's Won bar."
               },
               "notes": [
-                "Because bars follow the created month, Won figures of past months can still grow later when old opties are won."
+                "Because bars follow the created month, Won figures of past months can still grow later when old opties are won.",
+                "Editing a Lead's converted date or an Opportunity's created date keeps the two in sync (same timestamp) and moves the month shown on the chart; dates must fall within 2000–2100 and the closed date cannot be before the created date."
               ]
             },
             {

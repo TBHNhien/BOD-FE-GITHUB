@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -57,6 +57,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
   const [isSaving, setIsSaving] = useState(false);
+  const milestonesSubmitRef = useRef<(() => Promise<boolean>) | null>(null);
+  const bindMilestonesSubmit = useCallback((submit: (() => Promise<boolean>) | null) => {
+    milestonesSubmitRef.current = submit;
+  }, []);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -120,10 +124,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         snapshot = fresh.data;
         revision = fresh.data.projectRevision ?? revision;
       }
-      return updateProject(
-        id,
-        toProjectUpdate(values, snapshot, revision, { includeIndustries: !isDx }),
-      );
+      return updateProject(id, toProjectUpdate(values, snapshot, revision));
     },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
@@ -136,10 +137,19 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  /** Nút Lưu đầu trang lưu hồ sơ dự án; hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn. */
+  /**
+   * Nút Lưu đầu trang lưu Tiến Trình (nếu có sửa) rồi hồ sơ dự án; hợp đồng có nút lưu riêng ở tab
+   * Hợp đồng & Giai đoạn. Tiến Trình lưu trước và tải lại chi tiết để hồ sơ dùng revision mới (tránh 409).
+   */
   const handleSave = async () => {
     setIsSaving(true);
     try {
+      const saveMilestones = milestonesSubmitRef.current;
+      if (saveMilestones) {
+        const saved = await saveMilestones();
+        if (!saved) return;
+        await queryClient.refetchQueries({ queryKey: projectKeys.detail(id), exact: true });
+      }
       await submitFormAsync();
     } finally {
       setIsSaving(false);
@@ -230,8 +240,12 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                   <ProjectFormFields project={query.data!} />
                 </form>
               </FormProvider>
-              {/* Tiến Trình 5 mốc: form riêng, lưu riêng (PUT /milestones), đặt ngay sau Lịch Trình. */}
-              <ProjectMilestonesSection projectId={id} canUpdate={canUpdate} />
+              {/* Tiến Trình 5 mốc: form riêng (PUT /milestones), lưu bằng nút "Lưu thay đổi" đầu trang. */}
+              <ProjectMilestonesSection
+                projectId={id}
+                canUpdate={canUpdate}
+                onBindSubmit={bindMilestonesSubmit}
+              />
               <ProjectFinancialDetailsSection
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}

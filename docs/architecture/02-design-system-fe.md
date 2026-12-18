@@ -166,7 +166,7 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 
 - Chuỗi/lát thứ N dùng `CHART_PALETTE[N]`. Không khai báo mảng màu riêng trong feature, không viết `"var(--chart-N)"` trực tiếp cho chuỗi phân loại.
 - Số của token (`--chart-2`, `--chart-3`…) **không** phải thứ tự ưu tiên — thứ tự nằm ở `CHART_PALETTE`.
-- Cùng một đối tượng giữ cùng màu trên các màn: Doanh thu / Thực thu = xanh lá, Chi phí / Thực chi = cam, Lợi nhuận trên biểu đồ cột-đường = vàng; mảng Dự án = xanh lá, SaaS = cam, CĐS = vàng.
+- Cùng một đối tượng giữ cùng màu trên các màn: Doanh thu / Thực thu = xanh lá, Chi phí / Thực chi = cam, Lợi nhuận trên biểu đồ cột-đường = vàng; mảng Dự án = xanh lá, SaaS = cam, Chuyển Đổi Số = vàng.
 - Nhóm gộp "Khác" / chưa phân loại dùng xám (`CHART_OTHER_COLOR`).
 - **Ngoại lệ (không theo thứ tự):** màu mang nghĩa trạng thái hoặc tiến trình — `--success` / `--warning` / `--destructive`, Đúng tiến độ / Cần theo dõi / Chậm, các bước phễu CRM, tuyển mới / nghỉ việc — và tông `info` xanh dương của icon/nhãn.
 - Kiểm tra khi đổi bảng màu: cặp liền kề phải phân biệt được với người mù màu; vàng và cam có độ tương phản thấp trên nền trắng nên biểu đồ luôn phải có chú giải kèm số.
@@ -180,7 +180,7 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 
 - **Màn MebiOS (BOD 16/12/2026):** Cơ Cấu Doanh Thu, Cơ Cấu Khách Hàng và Tình Trạng Khách Hàng cùng dùng `LegendDonutCard legendLayout="below-split"`: vòng `w-40` (160px), dày 32px ở trên; đường phân cách ngang và một `DonutLegend columns={2}` bên dưới trên mobile và desktop, đồng nhất bố cục donut Điều Hành hiện tại. Giá trị và phần trăm truyền riêng để giữ `value (xx%)` cùng dòng, phần trăm màu muted. Skeleton dùng cùng chế độ.
 
-- **Ngoại lệ màn 1.3 Kinh Doanh (BOD 15/12/2026):** 3 thẻ Doanh Thu (Dự Án, MebiOS, CĐS Theo Tỉnh) dùng `StructureDonutCard legendLayout="below-split"` — vòng ở trên (`w-36 max-w-40`), chú giải bên dưới **chia 2 cột ngăn bởi vạch đứt dọc**, đọc theo hàng (1 | 2, 3 | 4, "Khác" cuối cột trái), nhãn 1 dòng (dài thì `…`, rê chuột xem đủ); hai cột dùng chung `DonutLegend columns={2}` trên cả desktop và mobile. Các màn khác giữ `side` (6:6), legend từ 6 mục chia hai cột.
+- **Ngoại lệ màn 1.3 Kinh Doanh (BOD 15/12/2026):** 3 thẻ Doanh Thu (Dự Án, MebiOS, Chuyển Đổi Số Theo Tỉnh) dùng `StructureDonutCard legendLayout="below-split"` — vòng ở trên (`w-36 max-w-40`), chú giải bên dưới **chia 2 cột ngăn bởi vạch đứt dọc**, đọc theo hàng (1 | 2, 3 | 4, "Khác" cuối cột trái), nhãn 1 dòng (dài thì `…`, rê chuột xem đủ); hai cột dùng chung `DonutLegend columns={2}` trên cả desktop và mobile. Các màn khác giữ `side` (6:6), legend từ 6 mục chia hai cột.
 - `HrDonutCard` khác thiết kế có chủ đích; **không "đồng bộ" nó về bố cục dùng chung** và không sửa `DonutLegend` dùng chung để phục vụ riêng màn này.
 - Thêm bố cục biểu đồ riêng mới thì ghi vào bảng này để agent sau biết đó là ngoại lệ, không phải lỗi.
 

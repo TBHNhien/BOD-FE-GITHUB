@@ -6,7 +6,6 @@ import { Can } from "@/shared/auth/Can";
 import {
   AppButton,
   DataListView,
-  DataPagination,
   FilterDrawer,
   FilterToolbar,
   SettingsSectionPage,
@@ -64,25 +63,16 @@ export const IndustryListView = () => {
             <FilterToolbar
               searchValue={params.q}
               searchPlaceholder={t("searchPlaceholder")}
-              onSearchChange={(q) => void setParams({ q, page: 1 })}
+              onSearchChange={(q) => void setParams({ q })}
               inlineFilters={
                 <IndustryFilterFields
                   layout="inline"
                   status={params.status}
-                  onChange={(status) => void setParams({ status, page: 1 })}
+                  onChange={(status) => void setParams({ status })}
                 />
               }
               activeFilterCount={activeFilterCount}
               onOpenFilter={openFilterDrawer}
-            />
-          }
-          pagination={
-            <DataPagination
-              page={params.page}
-              pageSize={params.pageSize}
-              total={query.data?.total ?? 0}
-              onPageChange={(page) => void setParams({ page })}
-              onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
             />
           }
         >

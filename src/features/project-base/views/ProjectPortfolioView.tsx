@@ -591,7 +591,7 @@ export const ProjectPortfolioView = () => {
         </div>
       }
     >
-      {query.isLoading && !data && <ProjectPortfolioSkeleton isDx={isDx} />}
+      {query.isLoading && !data && <ProjectPortfolioSkeleton />}
       {Boolean(query.error) && !query.isLoading && !data && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
@@ -680,7 +680,7 @@ export const ProjectPortfolioView = () => {
               )}
 
               <LegendDonutCard
-                className={isDx && showProvinceRevenue ? undefined : "md:col-span-2 xl:col-span-1"}
+                className="md:col-span-2 xl:col-span-1"
                 title={
                   isDx
                     ? t("portfolio.dxProvinceProjectsCard.title")

@@ -61,15 +61,15 @@ const SubGroupSkeleton = () => (
 
 /**
  * Thân màn 2.1 Tổng Quan Dự Án và 4.1 Tổng Quan Chuyển Đổi Số (`ProjectPortfolioView`):
- * 3 donut · P&L (số liệu + biểu đồ) · danh sách dự án theo quý. `isDx` chỉ đổi độ rộng donut thứ 3.
+ * 3 donut · P&L (số liệu + biểu đồ) · danh sách dự án theo quý. Dự Án và Chuyển Đổi Số dùng chung một skeleton.
  */
-export const ProjectPortfolioSkeleton = ({ isDx = false }: { isDx?: boolean }) => (
+export const ProjectPortfolioSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan dự án..." className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <LegendDonutCardSkeleton />
         <LegendDonutCardSkeleton />
-        <LegendDonutCardSkeleton className={isDx ? undefined : "md:col-span-2 xl:col-span-1"} />
+        <LegendDonutCardSkeleton className="md:col-span-2 xl:col-span-1" />
       </div>
     </OverviewGroupSkeleton>
 

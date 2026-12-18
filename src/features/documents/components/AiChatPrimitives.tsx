@@ -5,6 +5,9 @@ import { Download } from "lucide-react";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton } from "@/shared/components";
 import { AI_FILE_MARKER_RE } from "@/shared/config/ai-agent";
+import { AiMermaidBlock } from "./AiMermaidBlock";
+
+const MERMAID_FENCE_RE = /```mermaid[ \t]*\r?\n([\s\S]*?)```/g;
 
 const BoldText = ({ text }: { text: string }) => (
   <>
@@ -35,6 +38,25 @@ const downloadAiFile = (attachmentId: string, fileName: string) => {
  * into a download button; everything else stays plain text (React escapes it).
  */
 export const AiInlineBold = ({ text }: { text: string }) => {
+  // Chỉ bắt khối mermaid đã đóng đủ ```; khối đang stream dở vẫn hiện dạng chữ.
+  const segments = text.split(MERMAID_FENCE_RE);
+  if (segments.length > 1) {
+    return (
+      <>
+        {segments.map((segment, i) =>
+          i % 2 === 1 ? (
+            <AiMermaidBlock key={i} code={segment.trim()} />
+          ) : (
+            <AiFileMarkers key={i} text={segment} />
+          ),
+        )}
+      </>
+    );
+  }
+  return <AiFileMarkers text={text} />;
+};
+
+const AiFileMarkers = ({ text }: { text: string }) => {
   const nodes: ReactNode[] = [];
   let cursor = 0;
   for (const match of text.matchAll(AI_FILE_MARKER_RE)) {

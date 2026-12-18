@@ -19,12 +19,14 @@ import type {
   CrmLeadConvertResult,
   CrmLeadCreatedResult,
   CrmLeadCreatePayload,
+  CrmLeadDatesPayload,
   CrmLeadDetail,
   CrmLeadListItem,
   CrmLeadListParams,
   CrmLeadUpdatePayload,
   CrmLookupOption,
   CrmOpportunityCreatePayload,
+  CrmOpportunityDatesPayload,
   CrmOpportunityDetail,
   CrmOpportunityListItem,
   CrmOpportunityListParams,
@@ -94,6 +96,18 @@ export const crmService = {
     payload: CrmLeadUpdatePayload,
   ): Promise<ApiResponse<CrmLeadDetail | null>> =>
     callApi<CrmLeadDetail | null>(ApiRouters.CRM.LEAD_DETAIL(id), payload, "put"),
+
+  updateLeadDates: (
+    id: string | number,
+    payload: CrmLeadDatesPayload,
+  ): Promise<ApiResponse<CrmLeadDetail | null>> =>
+    callApi<CrmLeadDetail | null>(ApiRouters.CRM.LEAD_DATES(id), payload, "patch"),
+
+  updateOpportunityDates: (
+    id: string | number,
+    payload: CrmOpportunityDatesPayload,
+  ): Promise<ApiResponse<CrmOpportunityDetail | null>> =>
+    callApi<CrmOpportunityDetail | null>(ApiRouters.CRM.OPPORTUNITY_DATES(id), payload, "patch"),
 
   deleteLead: (id: string | number): Promise<ApiResponse<null>> =>
     callApi<null>(ApiRouters.CRM.LEAD_DETAIL(id), undefined, "delete"),
