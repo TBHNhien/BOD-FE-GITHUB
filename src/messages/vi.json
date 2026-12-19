@@ -3747,7 +3747,38 @@
       "allFileTypes": "Mọi định dạng",
       "openSharePoint": "SharePoint",
       "openFolderSharePoint": "Mở thư mục trên SharePoint",
-      "openSharePointHint": "Mở trên SharePoint (cần đăng nhập Microsoft 365 công ty)"
+      "openSharePointHint": "Mở trên SharePoint (cần đăng nhập Microsoft 365 công ty)",
+      "sharePointConfig": {
+        "button": "Cấu hình SharePoint",
+        "title": "Cấu Hình Nguồn SharePoint",
+        "source": {
+          "DATABASE": "Đang dùng link tùy chỉnh",
+          "DEFAULT_CONFIG": "Đang dùng cấu hình mặc định",
+          "NONE": "Chưa cấu hình"
+        },
+        "serverDisabled": "Đồng bộ SharePoint đang tắt trên máy chủ",
+        "urlLabel": "Link thư mục SharePoint",
+        "urlPlaceholder": "https://tenant.sharepoint.com/sites/TenSite/Shared Documents/ThuMuc",
+        "urlHint": "Mở thư mục trên SharePoint và copy link trực tiếp trên thanh địa chỉ trình duyệt (không dùng nút Copy link chia sẻ).",
+        "syncImmediately": "Đồng bộ tài liệu ngay sau khi lưu",
+        "replaceWarning": "Khi đổi sang thư mục SharePoint khác, các tài liệu đồng bộ từ SharePoint cũ sẽ được thay bằng thư mục mới. Tài liệu upload thủ công không bị ảnh hưởng.",
+        "saved": "Đã lưu cấu hình SharePoint.",
+        "reset": "Khôi phục mặc định",
+        "resetTitle": "Khôi phục cấu hình SharePoint mặc định?",
+        "resetDescription": "Link tùy chỉnh sẽ bị xóa và hệ thống quay về cấu hình mặc định của máy chủ.",
+        "resetDone": "Đã khôi phục cấu hình SharePoint mặc định.",
+        "preview": {
+          "site": "Site",
+          "drive": "Thư viện",
+          "root": "Thư mục gốc",
+          "wholeLibrary": "Toàn bộ thư viện",
+          "schedule": "Lịch tự đồng bộ",
+          "daily": "{time} hàng ngày ({zone})",
+          "webhook": "Đồng bộ tức thì (Webhook)",
+          "on": "Đang bật",
+          "off": "Đang tắt"
+        }
+      }
     },
     "manage": {
       "tabs": {
@@ -3807,6 +3838,11 @@
       },
       "syncLogs": {
         "loading": "Đang tải lịch sử đồng bộ...",
+        "trigger": {
+          "MANUAL": "Thủ công",
+          "SCHEDULED": "Tự động (08:00)",
+          "WEBHOOK": "Tự động (SharePoint Webhook)"
+        },
         "folderStats": "Thư mục: +{created} · sửa {updated} · gỡ {deleted}",
         "documentStats": "Tài liệu: +{created} · sửa {updated} · bỏ qua {skipped} · gỡ {deleted}",
         "status": {

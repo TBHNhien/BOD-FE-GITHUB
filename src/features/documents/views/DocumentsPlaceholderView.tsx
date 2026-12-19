@@ -50,6 +50,7 @@ import {
   opensOnSharePoint,
   sharePointUrlOf,
 } from "../utils/document-library.utils";
+import { SharePointConfigButton } from "../components/SharePointConfigButton";
 import { SharePointLink } from "../components/SharePointLink";
 
 export type DocumentsSection = "overview" | "ai";
@@ -299,15 +300,18 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       actions={
         <>
           {can("Document.Sync") && (
-            <AppButton
-              variant="outline"
-              size="sm"
-              loading={syncMutation.isPending}
-              leftIcon={<RefreshCw className="size-4" />}
-              onClick={() => syncMutation.mutate()}
-            >
-              {t("library.syncSharePoint")}
-            </AppButton>
+            <>
+              <SharePointConfigButton size="sm" />
+              <AppButton
+                variant="outline"
+                size="sm"
+                loading={syncMutation.isPending}
+                leftIcon={<RefreshCw className="size-4" />}
+                onClick={() => syncMutation.mutate()}
+              >
+                {t("library.syncSharePoint")}
+              </AppButton>
+            </>
           )}
           <Link href={PATHS.DOCUMENTS.AI}>
             <AppButton variant="outline" size="sm" leftIcon={<Sparkles className="size-4" />}>

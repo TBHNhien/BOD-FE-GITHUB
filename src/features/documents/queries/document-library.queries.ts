@@ -4,6 +4,7 @@ import {
   getDocumentFolderTree,
   getDocuments,
   getDocumentSyncLogs,
+  getSharePointConfig,
 } from "../services/document-library.service";
 import type { DocumentListParams } from "../types/document-library.type";
 
@@ -13,6 +14,7 @@ export const documentLibraryKeys = {
   list: (params: DocumentListParams) => [...documentLibraryKeys.all, "list", params] as const,
   syncLogs: (page: number, pageSize: number) =>
     [...documentLibraryKeys.all, "sync-logs", page, pageSize] as const,
+  sharePointConfig: () => [...documentLibraryKeys.all, "sharepoint-config"] as const,
 };
 
 export const documentLibraryQueries = {
@@ -28,6 +30,11 @@ export const documentLibraryQueries = {
       queryKey: documentLibraryKeys.list(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getDocuments(params, { signal })),
       placeholderData: keepPreviousData,
+    }),
+  sharePointConfig: () =>
+    queryOptions({
+      queryKey: documentLibraryKeys.sharePointConfig(),
+      queryFn: async ({ signal }) => unwrapApiResult(await getSharePointConfig({ signal })),
     }),
   syncLogs: (page: number, pageSize: number) =>
     queryOptions({

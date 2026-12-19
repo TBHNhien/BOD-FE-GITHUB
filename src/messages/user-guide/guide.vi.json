@@ -1736,11 +1736,13 @@
               "chart": "list",
               "input": [
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Tài liệu → Upload",
-                "BOD Sales → Tổng Quan → nút Đồng bộ SharePoint"
+                "BOD Sales → Tổng Quan → nút Đồng bộ SharePoint",
+                "BOD Sales → Tổng Quan → nút Cấu hình SharePoint (dán link thư mục SharePoint cần đồng bộ)"
               ],
               "formula": "Số bên cạnh thư mục = số tài liệu bạn được phép xem trong thư mục đó và mọi thư mục con",
               "calc": [
-                "Tài liệu SharePoint chỉ cập nhật khi có người bấm Đồng bộ SharePoint, không tự chạy theo lịch.",
+                "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
+                "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
                 "Mỗi tài khoản chỉ thấy tài liệu có cấp bảo mật bằng hoặc thấp hơn cấp của mình.",
                 "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha."

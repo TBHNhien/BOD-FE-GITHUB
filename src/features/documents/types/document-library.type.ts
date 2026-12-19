@@ -98,6 +98,32 @@ export interface DocumentSyncLog {
   completedAt: string | null;
 }
 
+export type SharePointConfigSource = "DATABASE" | "DEFAULT_CONFIG" | "NONE";
+
+/** `GET/PUT/DELETE /api/documents/sharepoint-config` (DASHBO-179). BE không bao giờ trả secrets. */
+export interface SharePointConfigResponse {
+  enabled: boolean;
+  isConfigured: boolean;
+  source: SharePointConfigSource;
+  sharePointUrl: string | null;
+  siteHostname: string | null;
+  sitePath: string | null;
+  driveName: string | null;
+  rootFolderPath: string | null;
+  cronExpression: string;
+  timeZoneId: string;
+  webhookEnabled: boolean;
+  updatedAt: string | null;
+  updatedByUserId: number | null;
+  syncResult: DocumentSyncResult | null;
+}
+
+export interface UpdateSharePointConfigRequest {
+  sharePointUrl: string;
+  validateConnection?: boolean;
+  syncImmediately?: boolean;
+}
+
 export interface DocumentSyncResult {
   syncLogId: number;
   status: DocumentSyncStatus;

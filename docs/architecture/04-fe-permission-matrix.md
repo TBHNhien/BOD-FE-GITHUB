@@ -287,10 +287,12 @@ Contract 360° chỉ hiển thị `INTRODUCTION` (Tài Liệu Sản Phẩm) và 
 
 `/documents` (Tổng Quan) vẫn là placeholder ("Đang phát triển") khi BE chưa cấp policy `Document.*`; hiển thị cho mọi tài khoản đã đăng nhập.
 
-| Thao tác trên giao diện                            | API (BFF → BE)                               | Policy                      | Khi thiếu quyền                                 |
-| -------------------------------------------------- | -------------------------------------------- | --------------------------- | ----------------------------------------------- |
-| Mở Tương Tác AI, xem lịch sử, cuộn tải lượt cũ hơn | `GET /api/ai/chat/history?beforeId&pageSize` | `Ai.Chat` (route, menu con) | ẩn menu con Tương Tác AI; route báo thiếu quyền |
-| Gửi câu hỏi                                        | `POST /api/ai/chat`                          | `Ai.Chat`                   | (không vào được màn)                            |
+| Thao tác trên giao diện                                     | API (BFF → BE)                                          | Policy                      | Khi thiếu quyền                                 |
+| ----------------------------------------------------------- | ------------------------------------------------------- | --------------------------- | ----------------------------------------------- |
+| Mở Tương Tác AI, xem lịch sử, cuộn tải lượt cũ hơn          | `GET /api/ai/chat/history?beforeId&pageSize`            | `Ai.Chat` (route, menu con) | ẩn menu con Tương Tác AI; route báo thiếu quyền |
+| Gửi câu hỏi                                                 | `POST /api/ai/chat`                                     | `Ai.Chat`                   | (không vào được màn)                            |
+| Đồng bộ SharePoint                                          | `POST /api/documents/sync-sharepoint`                   | `Document.Sync`             | ẩn nút                                          |
+| Xem / đổi / khôi phục link SharePoint (Cấu hình SharePoint) | `GET`, `PUT`, `DELETE /api/documents/sharepoint-config` | `Document.Sync`             | ẩn nút Cấu hình SharePoint (cùng nút Đồng bộ)   |
 
 ## Đối Tác & Khách Hàng — CRM chỉ xem + Quản Lý CRM nhập liệu
 

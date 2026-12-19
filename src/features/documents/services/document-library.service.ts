@@ -8,6 +8,8 @@ import type {
   DocumentListParams,
   DocumentSyncLog,
   DocumentSyncResult,
+  SharePointConfigResponse,
+  UpdateSharePointConfigRequest,
 } from "../types/document-library.type";
 
 const ROUTES = ApiRouters.DOCUMENTS;
@@ -42,6 +44,20 @@ export const deleteDocument = (id: number) => callApi<null>(ROUTES.DETAIL(id), u
 
 export const syncSharePointDocuments = () =>
   callApi<DocumentSyncResult>(ROUTES.SYNC_SHAREPOINT, undefined, "post", {
+    timeout: LONG_TIMEOUT_MS,
+  });
+
+export const getSharePointConfig = (options?: RequestOptions) =>
+  callApi<SharePointConfigResponse>(ROUTES.SHAREPOINT_CONFIG, undefined, "get", options);
+
+/** PUT kiểm tra kết nối Graph (và đồng bộ ngay nếu bật) nên dùng timeout dài. */
+export const updateSharePointConfig = (payload: UpdateSharePointConfigRequest) =>
+  callApi<SharePointConfigResponse>(ROUTES.SHAREPOINT_CONFIG, payload, "put", {
+    timeout: LONG_TIMEOUT_MS,
+  });
+
+export const resetSharePointConfig = () =>
+  callApi<SharePointConfigResponse>(ROUTES.SHAREPOINT_CONFIG, undefined, "delete", {
     timeout: LONG_TIMEOUT_MS,
   });
 

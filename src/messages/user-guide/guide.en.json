@@ -1735,11 +1735,13 @@
               "chart": "list",
               "input": [
                 "System Settings → Data Entry → Document Management → Documents tab → Upload",
-                "BOD Sales → Overview → Sync SharePoint button"
+                "BOD Sales → Overview → Sync SharePoint button",
+                "BOD Sales → Overview → SharePoint settings button (paste the SharePoint folder link to sync)"
               ],
               "formula": "Number beside a folder = documents you may see in that folder and all its subfolders",
               "calc": [
-                "SharePoint documents update only when someone presses Sync SharePoint; there is no schedule.",
+                "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
+                "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
                 "Each account sees only documents at or below its own security level.",
                 "A subfolder inherits the stricter level of its parent."

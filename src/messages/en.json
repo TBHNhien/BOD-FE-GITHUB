@@ -3747,7 +3747,38 @@
       "allFileTypes": "All file types",
       "openSharePoint": "SharePoint",
       "openFolderSharePoint": "Open folder in SharePoint",
-      "openSharePointHint": "Open in SharePoint (requires the company Microsoft 365 sign-in)"
+      "openSharePointHint": "Open in SharePoint (requires the company Microsoft 365 sign-in)",
+      "sharePointConfig": {
+        "button": "SharePoint settings",
+        "title": "SharePoint Source Settings",
+        "source": {
+          "DATABASE": "Using a custom link",
+          "DEFAULT_CONFIG": "Using the default configuration",
+          "NONE": "Not configured"
+        },
+        "serverDisabled": "SharePoint sync is turned off on the server",
+        "urlLabel": "SharePoint folder link",
+        "urlPlaceholder": "https://tenant.sharepoint.com/sites/SiteName/Shared Documents/Folder",
+        "urlHint": "Open the folder in SharePoint and copy the link straight from the browser address bar (not the Copy link share button).",
+        "syncImmediately": "Sync documents right after saving",
+        "replaceWarning": "When you switch to another SharePoint folder, documents synced from the old one are replaced by the new folder. Manually uploaded documents are not affected.",
+        "saved": "SharePoint settings saved.",
+        "reset": "Restore default",
+        "resetTitle": "Restore the default SharePoint configuration?",
+        "resetDescription": "The custom link is removed and the system returns to the server's default configuration.",
+        "resetDone": "Default SharePoint configuration restored.",
+        "preview": {
+          "site": "Site",
+          "drive": "Library",
+          "root": "Root folder",
+          "wholeLibrary": "Whole library",
+          "schedule": "Auto-sync schedule",
+          "daily": "{time} daily ({zone})",
+          "webhook": "Instant sync (Webhook)",
+          "on": "On",
+          "off": "Off"
+        }
+      }
     },
     "manage": {
       "tabs": {
@@ -3807,6 +3838,11 @@
       },
       "syncLogs": {
         "loading": "Loading sync history...",
+        "trigger": {
+          "MANUAL": "Manual",
+          "SCHEDULED": "Automatic (08:00)",
+          "WEBHOOK": "Automatic (SharePoint Webhook)"
+        },
         "folderStats": "Folders: +{created} · updated {updated} · removed {deleted}",
         "documentStats": "Documents: +{created} · updated {updated} · skipped {skipped} · removed {deleted}",
         "status": {

@@ -35,6 +35,7 @@ import {
   ManagedRowListSkeleton,
 } from "../components/skeletons/DocumentManagementSkeleton";
 import { useSyncSharePoint } from "../hooks/use-sync-sharepoint";
+import { SharePointConfigButton } from "../components/SharePointConfigButton";
 import { documentLibraryKeys, documentLibraryQueries } from "../queries/document-library.queries";
 import { deleteDocument, deleteDocumentFolder } from "../services/document-library.service";
 import type {
@@ -231,14 +232,17 @@ export const DocumentManagementView = () => {
     });
 
   const syncButton = can("Document.Sync") && (
-    <AppButton
-      variant="outline"
-      loading={syncMutation.isPending}
-      leftIcon={<RefreshCw className="size-4" />}
-      onClick={() => syncMutation.mutate()}
-    >
-      {tLibrary("syncSharePoint")}
-    </AppButton>
+    <>
+      <SharePointConfigButton />
+      <AppButton
+        variant="outline"
+        loading={syncMutation.isPending}
+        leftIcon={<RefreshCw className="size-4" />}
+        onClick={() => syncMutation.mutate()}
+      >
+        {tLibrary("syncSharePoint")}
+      </AppButton>
+    </>
   );
   const createDocButton = can("Document.Create") && (
     <AppButton
@@ -471,7 +475,13 @@ export const DocumentManagementView = () => {
                     {log.completedAt ? ` → ${formatDisplayDateTime(log.completedAt)}` : ""}
                   </p>
                   <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                    <span>{log.triggerSource}</span>
+                    <span>
+                      {log.triggerSource === "MANUAL" ||
+                      log.triggerSource === "SCHEDULED" ||
+                      log.triggerSource === "WEBHOOK"
+                        ? t(`syncLogs.trigger.${log.triggerSource}`)
+                        : log.triggerSource}
+                    </span>
                     <span>
                       {t("syncLogs.folderStats", {
                         created: log.foldersCreated,
