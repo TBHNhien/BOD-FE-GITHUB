@@ -93,11 +93,16 @@ export {
 export {
   MILESTONE_BADGE_TONE,
   MILESTONE_CARD_CLASS,
+  MILESTONE_LINE_CLASS,
   MilestoneIcon,
   MilestoneMarkerRow,
   type MilestoneKey,
   type MilestoneState,
 } from "./components/MilestoneLook";
+export {
+  useProjectPhaseMilestones,
+  type MilestonePhaseOption,
+} from "./hooks/useProjectPhaseMilestones";
 export type {
   ProjectMilestone,
   ProjectMilestoneStatus,

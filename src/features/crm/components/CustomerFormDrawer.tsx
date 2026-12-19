@@ -16,6 +16,7 @@ import {
   getCustomerLogoUrl,
   InputField,
   LogoUploadField,
+  MultiSelectField,
   SelectField,
   SwitchField,
   TextareaField,
@@ -46,7 +47,7 @@ const customerFormSchema = z
     notes: z.string().trim().optional(),
     status: z.enum(["ACTIVE", "DRAFT", "INACTIVE"]),
     onboardedDate: z.string().optional(),
-    industryId: z.string(),
+    industryIds: z.array(z.number()),
     ownerUserId: z.string(),
   })
   .superRefine((values, ctx) => {
@@ -90,7 +91,7 @@ const emptyValues = (): CustomerFormValues => ({
   notes: "",
   status: "ACTIVE",
   onboardedDate: "",
-  industryId: NONE_VALUE,
+  industryIds: [],
   ownerUserId: NONE_VALUE,
 });
 
@@ -172,7 +173,7 @@ export const CustomerFormDrawer = ({
               ? "DRAFT"
               : "ACTIVE",
         onboardedDate: customer.onboardedDate ?? "",
-        industryId: customer.industryId ? String(customer.industryId) : NONE_VALUE,
+        industryIds: customer.industryIds ?? (customer.industryId ? [customer.industryId] : []),
         ownerUserId: customer.ownerUserId ? String(customer.ownerUserId) : NONE_VALUE,
       });
       return;
@@ -269,7 +270,7 @@ export const CustomerFormDrawer = ({
         address: values.address?.trim() || null,
         notes: values.notes?.trim() || null,
         onboardedDate: values.onboardedDate?.trim() || null,
-        industryId: toOptionalNumber(values.industryId),
+        industryIds: values.industryIds,
         ownerUserId: toOptionalNumber(values.ownerUserId),
       };
 
@@ -329,7 +330,7 @@ export const CustomerFormDrawer = ({
                 form.reset({
                   ...emptyValues(),
                   ...sample,
-                  industryId: form.getValues("industryId"),
+                  industryIds: form.getValues("industryIds"),
                   ownerUserId: form.getValues("ownerUserId"),
                 });
               }}
@@ -421,17 +422,14 @@ export const CustomerFormDrawer = ({
           <InputField name="address" label={t("customers.fields.address")} />
           <DatePickerField name="onboardedDate" label={t("customers.fields.onboardedDate")} />
           {industries.length > 0 && (
-            <SelectField
-              name="industryId"
+            <MultiSelectField<CustomerFormValues>
+              name="industryIds"
               label={t("leads.fields.industry")}
-              searchable
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...industries.map((item) => ({
-                  value: String(item.id),
-                  label: item.label,
-                })),
-              ]}
+              options={industries.map((item) => ({ value: item.id, label: item.label }))}
+              placeholder={t("leads.hints.industryPlaceholder")}
+              searchPlaceholder={t("leads.hints.industrySearch")}
+              emptyText={t("leads.hints.industryEmpty")}
+              helperText={t("leads.hints.industryPrimary")}
             />
           )}
           {owners.length > 0 && (

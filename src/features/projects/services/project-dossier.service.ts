@@ -69,9 +69,22 @@ export const getProjectOverview = (
   options?: RequestOptions,
 ) => callApi<ProjectOverview>(ApiRouters.PROJECTS.OVERVIEW(id), { ...params }, "get", options);
 
-/** PUT Tiến Trình: luôn gửi đủ 5 mốc + `currentMilestone` + `expectedProjectRevision`. */
-export const saveProjectMilestones = (id: Id, payload: SaveProjectMilestonesPayload) =>
-  callApi<ProjectMilestonesResult>(ApiRouters.PROJECTS.MILESTONES(id), payload, "put");
+/** GET Tiến Trình của một giai đoạn (`Project.Read`). */
+export const getPhaseMilestones = (id: Id, phaseId: Id, options?: RequestOptions) =>
+  callApi<ProjectMilestonesResult>(
+    ApiRouters.PROJECTS.PHASE_MILESTONES(id, phaseId),
+    undefined,
+    "get",
+    options,
+  );
+
+/** PUT Tiến Trình của một giai đoạn (`Project.Update`) — response cùng cấu trúc với GET. */
+export const savePhaseMilestones = (id: Id, phaseId: Id, payload: SaveProjectMilestonesPayload) =>
+  callApi<ProjectMilestonesResult>(
+    ApiRouters.PROJECTS.PHASE_MILESTONES(id, phaseId),
+    payload,
+    "put",
+  );
 
 export const getProjectDocuments = (id: Id, options?: RequestOptions) =>
   callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), undefined, "get", options);

@@ -33,6 +33,7 @@ import {
   CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
   CRM_STAGE_TONE,
+  formatIndustryNames,
   normalizeCrmStage,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
@@ -302,7 +303,7 @@ export const CrmLeadDetailView = ({
                   label: t("leads.fields.source"),
                   value: t(`enums.leadSource.${lead.source}`),
                 },
-                { label: t("leads.fields.industry"), value: lead.industryName || "—" },
+                { label: t("leads.fields.industry"), value: formatIndustryNames(lead) || "—" },
                 { label: t("leads.fields.createdAt"), value: formatCrmDate(lead.createdAt) },
                 ...(isConverted
                   ? [

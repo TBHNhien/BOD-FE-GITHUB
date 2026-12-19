@@ -111,17 +111,25 @@ export const MilestoneMarkerRow = ({
 );
 
 /** Vòng biểu tượng màu của mốc. */
-export const MilestoneIcon = ({ milestoneKey }: { milestoneKey: MilestoneKey }) => {
+export const MilestoneIcon = ({
+  milestoneKey,
+  size = "md",
+}: {
+  milestoneKey: MilestoneKey;
+  /** `sm` = thẻ mốc gọn ở Tiến Trình trang 360. */
+  size?: "sm" | "md";
+}) => {
   const look = MILESTONE_LOOK[milestoneKey];
   return (
     <span
       aria-hidden
       className={cn(
-        "flex size-16 shrink-0 items-center justify-center rounded-full border-2 ring-4",
+        "flex shrink-0 items-center justify-center rounded-full border-2",
+        size === "sm" ? "size-10 ring-2" : "size-16 ring-4",
         look.circle,
       )}
     >
-      <look.icon className={cn("size-7", look.tone)} strokeWidth={1.6} />
+      <look.icon className={cn(size === "sm" ? "size-5" : "size-7", look.tone)} strokeWidth={1.6} />
     </span>
   );
 };

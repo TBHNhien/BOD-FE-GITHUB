@@ -161,21 +161,12 @@ export const useAuditLogListController = () => {
     sortDir: params.sortDir,
   };
 
-  const rowActions = useCallback(
-    (record: AuditLogListItem) => ({
-      onEdit: () => openDetail(record),
-      readOnly: true as const,
-    }),
-    [openDetail],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items,
-    rowActions,
     filtersQuery,
     filterValues,
     draft,

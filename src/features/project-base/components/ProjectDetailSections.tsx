@@ -36,6 +36,7 @@ import {
   PROJECT_MILESTONE_KEY,
   PROJECT_MILESTONE_STATUS_KEY,
   PROJECT_MILESTONE_TYPES,
+  useProjectPhaseMilestones,
   useProjectScope,
 } from "@/features/projects";
 import { AppButton, SectionCard, StatusBadge, toast, type StatusTone } from "@/shared/components";
@@ -44,7 +45,8 @@ import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { LegendDonutCard } from "./LegendDonutCard";
 import { ProjectCumulativeChart } from "./ProjectCumulativeChart";
-import { ProjectMilestoneTimeline, type MilestoneStep } from "./ProjectMilestoneTimeline";
+import { type MilestoneStep } from "./ProjectMilestoneTimeline";
+import { ProjectPhaseArrowTimeline } from "./ProjectPhaseArrowTimeline";
 
 const BILLION = 1_000_000_000;
 type ProjectDocumentItem = ProjectOverview["documents"][number];
@@ -269,13 +271,25 @@ export const ProjectWarnings = ({ overview }: { overview: ProjectOverview }) => 
 
 /**
  * Project 360°: 9 trường thông tin (biên bản BOD 16/12) · hàng dưới 1:2: Cơ cấu nhân sự | Tiến Trình 5 mốc.
- * Tiến Trình (FE_PROJECT_MILESTONES_API.md): trạng thái từng mốc lấy thẳng `milestones[].status` BE
+ * Tiến Trình theo giai đoạn (FE_PROJECT_PHASE_MILESTONES_CONTRACT.md): mặc định giai đoạn `milestonePhaseId`,
+ * chọn giai đoạn khác thì GET Tiến Trình của giai đoạn đó. Trạng thái từng mốc lấy thẳng `milestones[].status` BE
  * (1 Chưa Bắt Đầu · 2 Đang Thực Hiện · 3 Hoàn Thành). Thiếu mốc nào thì coi như chưa nhập.
  */
-export const Project360Section = ({ overview }: { overview: ProjectOverview }) => {
+export const Project360Section = ({
+  overview,
+  overviewUpdatedAt,
+}: {
+  overview: ProjectOverview;
+  overviewUpdatedAt?: number;
+}) => {
   const t = useTranslations("projectBase.detail");
   const tStatus = useTranslations("projects.status");
   const { project, contract, resourceBreakdown: team } = overview;
+  const milestoneTimeline = useProjectPhaseMilestones(
+    String(overview.projectId),
+    overview,
+    overviewUpdatedAt,
+  );
 
   const start = project.actualStartDate ?? project.startDate;
   const end = project.actualEndDate ?? project.plannedEndDate;
@@ -313,7 +327,7 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
   ];
 
   const steps: MilestoneStep[] = PROJECT_MILESTONE_TYPES.map((type) => {
-    const milestone = overview.milestones?.find((m) => m.type === type);
+    const milestone = milestoneTimeline.timeline?.milestones.find((m) => m.type === type);
     const key = PROJECT_MILESTONE_KEY[type];
     return {
       key,
@@ -385,7 +399,14 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
           title={t("progress.title")}
           titleIcon={ListChecks}
         >
-          <ProjectMilestoneTimeline steps={steps} ariaLabel={t("progress.aria")} />
+          <ProjectPhaseArrowTimeline
+            phases={milestoneTimeline.phases}
+            selectedPhaseId={milestoneTimeline.selectedPhaseId}
+            onSelect={milestoneTimeline.selectPhase}
+            steps={steps}
+            isLoading={milestoneTimeline.isLoading}
+            ariaLabel={t("progress.aria")}
+          />
         </SectionCard>
       </div>
     </div>
@@ -606,7 +627,10 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
           titleIcon={ChartPie}
           ariaLabel={t("costs.aria")}
           rows={cb.items.map((c) => ({
-            label: t(`costs.groups.${COST_KEY[c.category]}`),
+            // Nhóm đang dùng chi phí đề xuất (BE chia từ Chi phí doanh nghiệp tháng) ghi rõ để BOD biết không phải số nhập tay.
+            label: c.isSuggested
+              ? t("costs.suggestedLabel", { name: t(`costs.groups.${COST_KEY[c.category]}`) })
+              : t(`costs.groups.${COST_KEY[c.category]}`),
             value: num(c.amount) ?? 0,
             text: `${money(c.amount, cb.currency)} (${formatDecimal(num(c.percentage) ?? 0)}%)`,
           }))}

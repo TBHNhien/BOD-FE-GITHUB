@@ -1,25 +1,53 @@
-import { FilterToolbarSkeleton, PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+"use client";
 
-/** Khớp thân `DataListView` của Nhật ký hệ thống: lưới `AuditLogCardList` + thanh `DataPagination`. */
+import { createColumnHelper } from "@tanstack/react-table";
+import {
+  DataTable,
+  FilterToolbarSkeleton,
+  PageSkeleton,
+  Skeleton,
+  SkeletonStatus,
+  type SharedTableFeatures,
+} from "@/shared/components";
+
+const rows = Array.from({ length: 6 }, (_, index) => ({ id: String(index) }));
+const column = createColumnHelper<SharedTableFeatures, (typeof rows)[number]>();
+const columns = column.columns([
+  column.display({
+    id: "createdAt",
+    header: () => <Skeleton className="h-3.5 w-16" />,
+    cell: () => <Skeleton className="h-4 w-32" />,
+  }),
+  column.display({
+    id: "creatorName",
+    header: () => <Skeleton className="h-3.5 w-28" />,
+    cell: () => <Skeleton className="h-4 w-28" />,
+  }),
+  column.display({
+    id: "action",
+    header: () => <Skeleton className="h-3.5 w-16" />,
+    cell: () => <Skeleton className="h-6 w-20 rounded-full" />,
+  }),
+  column.display({
+    id: "entityTable",
+    header: () => <Skeleton className="h-3.5 w-20" />,
+    cell: () => <Skeleton className="h-4 w-32" />,
+  }),
+  column.display({
+    id: "modifiedFields",
+    header: () => <Skeleton className="h-3.5 w-24" />,
+    cell: () => <Skeleton className="h-4 w-36" />,
+  }),
+  column.display({
+    id: "actions",
+    cell: () => <Skeleton className="ml-auto size-8 rounded-full" />,
+  }),
+]);
+
 export const AuditLogListSkeleton = () => (
   <SkeletonStatus label="Đang tải nhật ký hệ thống..." className="space-y-3">
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      {Array.from({ length: 6 }).map((_, idx) => (
-        <div key={idx} className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-2">
-              <Skeleton className="h-3 w-28" />
-              <Skeleton className="h-5 w-40 max-w-full" />
-              <Skeleton className="h-4 w-48 max-w-full" />
-              <Skeleton className="h-3 w-full" />
-            </div>
-            <div className="flex shrink-0 items-center gap-1">
-              <Skeleton className="h-6 w-20 rounded-full" />
-              <Skeleton className="size-8 rounded-full" />
-            </div>
-          </div>
-        </div>
-      ))}
+    <div aria-hidden="true">
+      <DataTable data={rows} columns={columns} />
     </div>
 
     <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">

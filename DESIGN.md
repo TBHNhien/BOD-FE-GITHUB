@@ -179,6 +179,8 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 - **The No-Nested-Cards Rule:** Never place a bordered or shadowed card inside another card. Group internal metrics and lists with `1px` hairlines (`border-y`, `border-t`, `divide-x`, `divide-y`) and whitespace.
 - **The Item-First List Rule (CEO direction, matches `AGENTS.md`):** List screens render records as item cards, not tables: `grid-cols-1` on mobile, `lg:grid-cols-2` on desktop, `gap-4`, each item `p-5 rounded-2xl` with at most one anchor metric, one comparison bar/chart and one warning badge. The section wrapper stays borderless (no card inside a bordered card). Clicking an item goes straight to the detail page (or the edit form drawer when the module has no detail route) — no right-side preview sheet. `DetailSheet` / form drawers are for create (and existing edit drawers) only. Do not add `DataTable` or a `Cards | Table` toggle to new list screens (`ViewModeToggle` is reserved for status boards such as Kanban); `DataTable` (with its sticky right `id: "actions"` column) remains only on legacy screens not yet migrated.
 
+- **Audit & Security exception:** The sole exception to the Item-First List Rule is Nhật Ký & Bảo Mật (`/audits`), which uses the shared `DataTable` at every viewport size. The table scrolls horizontally with a pinned right actions column for users with `AuditLog.Read`, and retains the existing read-only detail drawer.
+
 ## Components
 
 ### Action Buttons — The Capsule Action Rule

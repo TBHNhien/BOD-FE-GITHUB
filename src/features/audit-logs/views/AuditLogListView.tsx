@@ -8,9 +8,9 @@ import {
   FilterToolbar,
   SettingsSectionPage,
 } from "@/shared/components";
-import { AuditLogCardList } from "../components/AuditLogCardList";
 import { AuditLogDetailDrawer } from "../components/AuditLogDetailDrawer";
 import { AuditLogFilterFields } from "../components/AuditLogFilterFields";
+import { AuditLogTable } from "../components/AuditLogTable";
 import { AuditLogListSkeleton } from "../components/skeletons/AuditLogListSkeleton";
 import { useAuditLogListController } from "../hooks/useAuditLogListController";
 
@@ -22,7 +22,8 @@ export const AuditLogListView = () => {
     activeFilterCount,
     query,
     items,
-    rowActions,
+    canRead,
+    openDetail,
     filtersQuery,
     filterValues,
     draft,
@@ -89,12 +90,11 @@ export const AuditLogListView = () => {
             />
           }
         >
-          <AuditLogCardList
+          <AuditLogTable
             items={items}
             actionLabel={actionLabel}
             entityLabel={entityLabel}
-            maskedLabel={t("maskedActor")}
-            rowActions={rowActions}
+            onOpenDetail={canRead ? openDetail : undefined}
           />
         </DataListView>
       </div>

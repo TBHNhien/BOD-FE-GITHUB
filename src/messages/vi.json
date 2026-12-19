@@ -653,7 +653,9 @@
         "done": "Hoàn Thành",
         "current": "Đang Thực Hiện",
         "pending": "Chưa Bắt Đầu"
-      }
+      },
+      "noPhase": "Chưa có giai đoạn",
+      "loadError": "Không tải được tiến trình của giai đoạn này."
     },
     "financialDetails": {
       "costTitle": "Cơ Cấu Chi Phí",
@@ -671,7 +673,12 @@
       },
       "arUnknown": "Chưa đủ số liệu",
       "arReadOnlyHint": "Chỉ đọc: BE tổng hợp từ công nợ các giai đoạn (Giá trị HĐ − Thực thu chưa VAT), không gồm dòng chung chưa phân bổ. Nhập ở tab Hợp đồng & Giai đoạn.",
-      "arPartial": "Mới có số của {known}/{total} giai đoạn nên chưa tính được tổng."
+      "arPartial": "Mới có số của {known}/{total} giai đoạn nên chưa tính được tổng.",
+      "breakdownTotalIncomplete": "Tổng cơ cấu (chưa đủ số liệu các nhóm) {value}",
+      "usingSuggested": "Đang dùng đề xuất",
+      "useSuggested": "Dùng đề xuất",
+      "suggestedHint": "Đề xuất T{month}: {value} (chia đều cho {count} dự án/CĐS hoạt động). Để trống để dùng số này.",
+      "suggestedMissing": "Chưa có chi phí doanh nghiệp tháng {month}."
     },
     "documents": {
       "add": "Thêm tài liệu",
@@ -1727,19 +1734,18 @@
     "createTitle": "Thêm Vai Trò Nhân Sự",
     "createDescription": "Vai trò mới dùng được ngay trong Cơ cấu nhân sự của dự án.",
     "editTitle": "Chỉnh Sửa Vai Trò Nhân Sự",
-    "searchPlaceholder": "Tìm theo mã hoặc tên vai trò...",
+    "searchPlaceholder": "Tìm theo tên vai trò...",
     "createdSuccess": "Đã thêm vai trò nhân sự.",
     "updatedSuccess": "Đã cập nhật vai trò nhân sự.",
     "deletedSuccess": "Đã xoá vai trò nhân sự.",
     "activatedSuccess": "Đã kích hoạt lại vai trò.",
     "deactivatedSuccess": "Đã ngừng sử dụng vai trò.",
     "deleteTitle": "Xoá vai trò “{name}”?",
-    "deleteDescription": "Vai trò sẽ biến mất khỏi danh mục. Mã này không dùng lại được để tạo mới. Nếu chỉ muốn ẩn khỏi dự án mới, hãy chọn “Ngừng sử dụng”.",
+    "deleteDescription": "Vai trò sẽ biến mất khỏi danh mục. Nếu chỉ muốn ẩn khỏi dự án mới, hãy chọn “Ngừng sử dụng”.",
     "assignedProjects": "Đang dùng ở {count} dự án",
     "sortOrderLabel": "Thứ tự {value}",
     "costImpactWarning": "Vai trò đang dùng ở {count} dự án. Lưu đơn giá mới sẽ tự tính lại chi phí nhân sự của các dự án này.",
     "fields": {
-      "code": "Mã vai trò",
       "name": "Tên vai trò",
       "defaultUnitCost": "Chi phí mặc định / thành viên",
       "sortOrder": "Thứ tự hiển thị",
@@ -1747,13 +1753,10 @@
       "isActive": "Đang sử dụng"
     },
     "placeholders": {
-      "code": "VD: DEV",
       "name": "VD: Lập trình viên",
       "description": "Phạm vi công việc, cách tính đơn giá..."
     },
     "hints": {
-      "codeCreate": "Bỏ trống để hệ thống tự tạo từ tên. Hệ thống tự viết hoa khi lưu.",
-      "code": "Duy nhất. Hệ thống tự viết hoa khi lưu.",
       "sortOrder": "Số nhỏ hiện trước trong form dự án.",
       "isActive": "Tắt để ẩn khỏi dự án mới. Dự án đã gán vẫn giữ vai trò và chi phí."
     },
@@ -2530,7 +2533,8 @@
           "operation": "Vận hành",
           "other": "Khác"
         },
-        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí."
+        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí.",
+        "suggestedLabel": "{name} (đề xuất)"
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",
@@ -2582,6 +2586,7 @@
       "dxTitle": "Chi Tiết Chuyển Đổi Số",
       "progress": {
         "title": "Tiến Trình",
+        "phasesAria": "Các giai đoạn của dự án",
         "planned": "Dự Kiến",
         "actual": "Thực Tế",
         "aria": "Tiến trình 5 mốc của dự án",
@@ -3013,6 +3018,11 @@
         "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
         "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
         "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn.",
+        "industryPlaceholder": "Chọn một hoặc nhiều lĩnh vực",
+        "industrySearch": "Tìm lĩnh vực...",
+        "industryEmpty": "Danh mục lĩnh vực đang trống.",
+        "industryInheritFromCustomer": "Để trống thì hệ thống lấy toàn bộ lĩnh vực của khách hàng đã chọn. Lĩnh vực đầu tiên là lĩnh vực chính.",
+        "industryPrimary": "Có thể chọn nhiều lĩnh vực. Lĩnh vực đầu tiên là lĩnh vực chính (dùng cho biểu đồ).",
         "createdAtOptional": "Để trống để lấy ngày hôm nay. Chọn ngày cũ nếu nhập lại Lead từ trước.",
         "convertedAtOptional": "Để trống để lấy ngày hôm nay. Không được trước ngày tạo Lead.",
         "convertedAtSync": "Sửa ngày này sẽ tự cập nhật ngày tạo của Cơ hội gốc và biểu đồ theo tháng."

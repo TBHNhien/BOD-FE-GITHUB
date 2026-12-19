@@ -115,20 +115,12 @@ const ResourceRoleFormBody = ({
         {isEdit && detail.isPending && detail.fetchStatus === "fetching" && (
           <Skeleton className="h-1 w-full rounded-full" />
         )}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <InputField<ResourceRoleFormValues>
-            name="code"
-            label={t("fields.code")}
-            placeholder={t("placeholders.code")}
-            helperText={isEdit ? t("hints.code") : t("hints.codeCreate")}
-          />
-          <InputField<ResourceRoleFormValues>
-            name="name"
-            label={t("fields.name")}
-            placeholder={t("placeholders.name")}
-            required
-          />
-        </div>
+        <InputField<ResourceRoleFormValues>
+          name="name"
+          label={t("fields.name")}
+          placeholder={t("placeholders.name")}
+          required
+        />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <MoneyField<ResourceRoleFormValues>
             name="defaultUnitCost"
@@ -187,7 +179,7 @@ export const ResourceRoleFormDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("editTitle") : t("createTitle")}
-      description={isEdit ? record.code : t("createDescription")}
+      description={isEdit ? record.name : t("createDescription")}
       icon={<UserCog className="size-4" />}
       footer={
         <>

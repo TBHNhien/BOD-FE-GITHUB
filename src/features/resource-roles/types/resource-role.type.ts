@@ -20,9 +20,8 @@ export interface ResourceRoleListParams {
   isActive?: boolean;
 }
 
-/** POST/PUT thay toàn bộ trường; `code` rỗng khi tạo = BE tự sinh từ tên. */
+/** POST/PUT: FE không gửi `code` — BE tự sinh khi tạo, giữ nguyên khi sửa. */
 export interface ResourceRoleUpsertPayload {
-  code: string | null;
   name: string;
   defaultUnitCost: number;
   currency: string;

@@ -7,7 +7,6 @@ const MAX_UNIT_COST = 99_999_999_999_999_999;
 const DEFAULT_CURRENCY = "VND";
 
 export const resourceRoleSchema = z.object({
-  code: z.string().trim().max(50, "Mã vai trò tối đa 50 ký tự."),
   name: z
     .string()
     .trim()
@@ -32,7 +31,6 @@ export const resourceRoleSchema = z.object({
 export type ResourceRoleFormValues = z.infer<typeof resourceRoleSchema>;
 
 export const RESOURCE_ROLE_FORM_DEFAULTS: ResourceRoleFormValues = {
-  code: "",
   name: "",
   defaultUnitCost: "",
   currency: DEFAULT_CURRENCY,
@@ -42,7 +40,6 @@ export const RESOURCE_ROLE_FORM_DEFAULTS: ResourceRoleFormValues = {
 };
 
 export const RESOURCE_ROLE_FORM_FIELD_MAP: Record<string, Path<ResourceRoleFormValues>> = {
-  Code: "code",
   Name: "name",
   DefaultUnitCost: "defaultUnitCost",
   Currency: "currency",
@@ -52,7 +49,6 @@ export const RESOURCE_ROLE_FORM_FIELD_MAP: Record<string, Path<ResourceRoleFormV
 };
 
 export const toResourceRoleFormValues = (record: ResourceRole): ResourceRoleFormValues => ({
-  code: record.code,
   name: record.name,
   defaultUnitCost: String(record.defaultUnitCost ?? ""),
   currency: record.currency || DEFAULT_CURRENCY,
@@ -64,7 +60,6 @@ export const toResourceRoleFormValues = (record: ResourceRole): ResourceRoleForm
 export const toResourceRoleUpsert = (
   values: ResourceRoleFormValues,
 ): ResourceRoleUpsertPayload => ({
-  code: values.code.trim() || null,
   name: values.name.trim(),
   defaultUnitCost: Number(values.defaultUnitCost),
   currency: values.currency || DEFAULT_CURRENCY,

@@ -69,7 +69,20 @@ export interface CrmLeadOpportunityRef {
   closedAt?: string | null;
 }
 
-export interface CrmLeadListItem {
+export interface CrmIndustryItem {
+  id: number;
+  /** Bản ghi cũ chưa backfill có thể trả `""` — chỉ hiển thị `name`. */
+  code: string;
+  name: string;
+}
+
+/** Lĩnh vực nhiều–nhiều (DASHBO-187): `industryId`/`industryName` là lĩnh vực chính (phần tử đầu). */
+export interface CrmHasIndustries {
+  industryIds?: number[];
+  industries?: CrmIndustryItem[];
+}
+
+export interface CrmLeadListItem extends CrmHasIndustries {
   id: number;
   code: string;
   name?: string | null;
@@ -137,7 +150,8 @@ export interface CrmLeadCreatePayload {
   phone?: string | null;
   source: CrmLeadSource;
   needDescription?: CrmLeadNeedType | null;
-  industryId?: number | null;
+  /** Bỏ qua (undefined) khi gắn khách cũ để BE kế thừa lĩnh vực từ hồ sơ khách; `[]` = xóa hết. */
+  industryIds?: number[];
   priority: CrmLeadPriority;
   ownerUserId?: number | null;
   notes?: string | null;
@@ -456,7 +470,7 @@ export interface CrmCloseLostPayload {
   closedAt: string;
 }
 
-export interface CrmCustomerListItem {
+export interface CrmCustomerListItem extends CrmHasIndustries {
   id: number;
   code: string;
   name: string;
@@ -497,7 +511,8 @@ export interface CrmCreateCustomerPayload {
   notes?: string | null;
   status?: string | null;
   onboardedDate?: string | null;
-  industryId?: number | null;
+  /** `[]` = xóa hết lĩnh vực; BE tự đặt lĩnh vực chính = phần tử đầu. */
+  industryIds?: number[];
   ownerUserId?: number | null;
 }
 
@@ -515,7 +530,7 @@ export interface CrmUpdateCustomerPayload {
   notes?: string | null;
   status: string;
   onboardedDate?: string | null;
-  industryId?: number | null;
+  industryIds?: number[];
   ownerUserId?: number | null;
 }
 
@@ -576,7 +591,7 @@ export interface CrmCustomerSaasRef {
   relationType: string | null;
 }
 
-export interface CrmCustomer360Data {
+export interface CrmCustomer360Data extends CrmHasIndustries {
   id: number;
   code: string;
   name: string;

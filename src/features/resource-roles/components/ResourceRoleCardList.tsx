@@ -49,10 +49,9 @@ export const ResourceRoleCardList = ({
             className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 space-y-1">
-                <h3 className="text-foreground text-base leading-snug font-bold">{role.name}</h3>
-                <p className="text-muted-foreground font-mono text-xs">{role.code}</p>
-              </div>
+              <h3 className="text-foreground min-w-0 text-base leading-snug font-bold">
+                {role.name}
+              </h3>
               <div
                 className="flex shrink-0 items-center gap-1"
                 onClick={(e) => e.stopPropagation()}

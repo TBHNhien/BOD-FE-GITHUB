@@ -39,7 +39,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { resolveCustomerStatusTone } from "../constants/crm.constants";
+import { formatIndustryNames, resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
 import { CrmCustomerPortfolioSkeleton } from "../components/skeletons/CrmCustomerListSkeleton";
@@ -302,7 +302,7 @@ export const CrmCustomerListView = () => {
                               text={
                                 [
                                   customer.isDigitalTransformation ? customer.provinceName : null,
-                                  customer.industryName,
+                                  formatIndustryNames(customer),
                                   customer.ownerName,
                                 ]
                                   .filter(Boolean)

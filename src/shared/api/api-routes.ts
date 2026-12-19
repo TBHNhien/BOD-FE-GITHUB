@@ -51,7 +51,8 @@ export const ApiRouters = {
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
     OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
-    MILESTONES: (id: string | number) => `/api/projects/${id}/milestones`,
+    PHASE_MILESTONES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/milestones`,
     CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
     CONTRACT_SIGN: (id: string | number) => `/api/projects/${id}/contract/sign`,
     CONTRACT_CORRECTIONS: (id: string | number) => `/api/projects/${id}/contract/corrections`,
@@ -438,7 +439,8 @@ export const BackendApiPaths = {
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
     OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
-    MILESTONES: (id: string | number) => `/api/projects/${id}/milestones`,
+    PHASE_MILESTONES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/milestones`,
     CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
     CONTRACT_SIGN: (id: string | number) => `/api/projects/${id}/contract/sign`,
     CONTRACT_CORRECTIONS: (id: string | number) => `/api/projects/${id}/contract/corrections`,

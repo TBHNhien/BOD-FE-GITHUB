@@ -44,7 +44,7 @@ const SubGroupSkeleton = () => (
   <div className="border-border/75 bg-muted/45 space-y-3 rounded-2xl border p-3.5">
     <div className="flex items-center justify-between gap-3 px-1.5 py-1">
       <div className="flex min-w-0 items-center gap-2.5">
-        <Skeleton className="size-6 shrink-0 rounded-md" />
+        <Skeleton className="size-10 shrink-0 rounded-xl" />
         <Skeleton className="h-4 w-40" />
       </div>
       <Skeleton className="h-4 w-14 shrink-0" />

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { Label } from "@/shared/ui/label";
@@ -19,6 +20,8 @@ export interface MoneyFieldProps<TValues extends FieldValues> {
   maxFractionDigits?: number;
   placeholder?: string;
   helperText?: string;
+  /** Phần gắn ngay sau nhãn (VD badge trạng thái "Đang dùng đề xuất"). */
+  labelAddon?: ReactNode;
 }
 
 const MAX_MONEY_INTEGER_DIGITS = 17;
@@ -34,6 +37,7 @@ export const MoneyField = <TValues extends FieldValues>({
   maxFractionDigits,
   placeholder,
   helperText,
+  labelAddon,
 }: MoneyFieldProps<TValues>) => {
   const t = useTranslations("common");
   const { control } = useFormContext<TValues>();
@@ -52,10 +56,13 @@ export const MoneyField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <div className="flex flex-wrap items-center gap-2">
+              <Label htmlFor={name} className="text-foreground text-sm font-medium">
+                {label}
+                {required && <span className="text-destructive ml-0.5">*</span>}
+              </Label>
+              {labelAddon}
+            </div>
             <NumericInput
               id={name}
               name={field.name}

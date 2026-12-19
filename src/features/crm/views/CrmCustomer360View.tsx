@@ -40,6 +40,7 @@ import {
   CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_TONE,
+  formatIndustryNames,
   normalizeCrmStage,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
@@ -126,7 +127,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
   return (
     <Page
       title={customer.name}
-      subtitle={`${customer.code} · ${customer.industryName || "—"}`}
+      subtitle={`${customer.code} · ${formatIndustryNames(customer) || "—"}`}
       titleIcon={Building2}
       breadcrumb={breadcrumb}
       actions={
@@ -245,7 +246,10 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                   { label: t("leads.fields.email"), value: customer.email || "—" },
                   { label: t("leads.fields.phone"), value: customer.phone || "—" },
                   { label: t("customers.fields.address"), value: customer.address || "—" },
-                  { label: t("leads.fields.industry"), value: customer.industryName || "—" },
+                  {
+                    label: t("leads.fields.industry"),
+                    value: formatIndustryNames(customer) || "—",
+                  },
                   { label: t("leads.fields.owner"), value: customer.ownerName || "—" },
                   {
                     label: t("customers.fields.onboardedDate"),

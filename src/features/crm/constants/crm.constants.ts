@@ -1,5 +1,6 @@
 import type { StatusTone } from "@/shared/components";
 import type {
+  CrmHasIndustries,
   CrmLeadNeedType,
   CrmLeadPriority,
   CrmLeadSource,
@@ -37,6 +38,14 @@ export const normalizeLeadNeedType = (raw?: string | null): CrmLeadNeedType | nu
   return (CRM_LEAD_NEED_TYPES as readonly string[]).includes(canonical)
     ? (canonical as CrmLeadNeedType)
     : null;
+};
+
+/** Các lĩnh vực của Lead/Khách hàng nối bằng ", "; bản ghi cũ chưa có `industries` thì dùng `industryName`. Rỗng → "". */
+export const formatIndustryNames = (
+  item: CrmHasIndustries & { industryName?: string | null },
+): string => {
+  const names = (item.industries ?? []).map((industry) => industry.name).filter(Boolean);
+  return names.length > 0 ? names.join(", ") : (item.industryName ?? "");
 };
 
 export const CRM_LEAD_STATUSES: readonly CrmLeadStatus[] = [

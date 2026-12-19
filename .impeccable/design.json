@@ -157,6 +157,11 @@
         "section": "layout"
       },
       {
+        "name": "The Audit & Security List Exception",
+        "body": "The sole exception to the Item-First List Rule is Nhật Ký & Bảo Mật (/audits). It uses the shared DataTable at every viewport size, horizontal scrolling, a sticky trailing actions column for users with AuditLog.Read, and the existing read-only detail drawer.",
+        "section": "layout"
+      },
+      {
         "name": "The Tabular Numerals Rule",
         "body": "Every currency value, percentage, KPI count, progress label, date range, and table cell must apply tabular-nums.",
         "section": "typography"

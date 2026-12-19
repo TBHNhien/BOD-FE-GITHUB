@@ -893,8 +893,8 @@ export const ProjectPortfolioView = () => {
                                           src={subLogoUrl}
                                           alt={subGroup.label}
                                           fallbackIcon={Building2}
-                                          size="sm"
-                                          className="size-6 shrink-0 rounded-md"
+                                          size="md"
+                                          className="shrink-0"
                                         />
                                       ) : (
                                         <span

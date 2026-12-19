@@ -25,6 +25,7 @@ import {
   getPhaseDossier,
   getProjectContractTerms,
   getProjectDocuments,
+  getPhaseMilestones,
   getProjectOverview,
   getSow,
   getSowVersion,
@@ -73,6 +74,8 @@ export const projectKeys = {
     [...projectKeys.saasSubscriptionsAll(id), available ? "available" : "assigned"] as const,
   overview: (id: string, params: ProjectOverviewQuery = {}) =>
     [...projectKeys.detail(id), "overview", params] as const,
+  phaseMilestones: (id: string, phaseId: number) =>
+    [...projectKeys.detail(id), "phase-milestones", phaseId] as const,
   documents: (id: string) => [...projectKeys.detail(id), "documents"] as const,
   contractTerms: (id: string, params: ProjectContractTermsParams) =>
     [...projectKeys.detail(id), "contract-terms", params] as const,
@@ -246,6 +249,12 @@ export const projectQueries = {
       queryKey: projectKeys.overview(id, params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getProjectOverview(id, params, { signal })),
+    }),
+  phaseMilestones: (id: string, phaseId: number) =>
+    queryOptions({
+      queryKey: projectKeys.phaseMilestones(id, phaseId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getPhaseMilestones(id, phaseId, { signal })),
     }),
   documents: (id: string) =>
     queryOptions({

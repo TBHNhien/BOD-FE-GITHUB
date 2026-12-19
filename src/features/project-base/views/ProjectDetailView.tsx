@@ -198,7 +198,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           <ProjectWarnings overview={overview!} />
 
           <OverviewGroup title={t("sections.project360")} icon={FolderKanban} tier="primary">
-            <Project360Section overview={overview!} />
+            <Project360Section
+              overview={overview!}
+              overviewUpdatedAt={overviewQuery.dataUpdatedAt}
+            />
           </OverviewGroup>
 
           <OverviewGroup title={t("sections.customer360")} icon={Building2} tier="primary">

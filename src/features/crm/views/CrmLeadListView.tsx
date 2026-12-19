@@ -32,6 +32,7 @@ import {
   CRM_LEAD_STATUS_TONE,
   CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
+  formatIndustryNames,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
@@ -379,11 +380,11 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                           <span className="text-foreground shrink-0 font-medium whitespace-nowrap">
                             {t(`enums.leadSource.${lead.source}`)}
                           </span>
-                          {Boolean(lead.industryName) && (
+                          {Boolean(formatIndustryNames(lead)) && (
                             <>
                               <span aria-hidden>·</span>
                               <TruncatedText
-                                text={lead.industryName!}
+                                text={formatIndustryNames(lead)}
                                 lines={1}
                                 className="min-w-0"
                               />

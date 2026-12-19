@@ -240,12 +240,12 @@ export interface ProjectMilestone {
   actualDate: string | null;
 }
 
-/** Phần tử gửi lên PUT (v3): `status` bỏ trống / `null` = giữ trạng thái hiện tại. */
+/** Phần tử gửi lên PUT: luôn gửi cả 2 ngày (`null` = xoá); `status` bỏ trống / `null` = chỉ sửa ngày, giữ trạng thái. */
 export interface ProjectMilestoneWrite extends ProjectMilestone {
   status?: ProjectMilestoneStatus | null;
 }
 
-/** Phần tử BE trả về (GET overview / PUT milestones) — luôn có `status`. */
+/** Phần tử BE trả về (GET overview / GET-PUT milestones của giai đoạn) — luôn có `status`. */
 export interface ProjectMilestoneView extends ProjectMilestone {
   status: ProjectMilestoneStatus;
 }
@@ -256,13 +256,16 @@ export interface ProjectMilestonesTimeline {
   milestones: ProjectMilestoneView[];
 }
 
-/** v3: không gửi `currentMilestone` (body cũ) — BE lấy mốc hiện tại từ `status` đã lưu. */
+/** `PUT /projects/{id}/phases/{phaseId}/milestones` — BE từ chối field lạ (`currentMilestone` → 400). */
 export interface SaveProjectMilestonesPayload {
   expectedProjectRevision: number;
   milestones: ProjectMilestoneWrite[];
 }
 
+/** GET / PUT Tiến Trình của một giai đoạn (FE_PROJECT_PHASE_MILESTONES_CONTRACT.md). */
 export interface ProjectMilestonesResult extends ProjectMilestonesTimeline {
+  /** Giai đoạn của response — đối chiếu khi người dùng đổi giai đoạn liên tiếp. */
+  phaseId: number;
   projectRevision: number;
 }
 
@@ -301,9 +304,14 @@ export interface ProjectOverview {
     asOfDate: string;
   } | null;
   salesAccounts: { userId: number; name: string | null }[];
-  /** Tiến Trình 5 mốc — luôn đủ 5 ô theo mã 1–5, kèm `status` BE tính; BE cũ chưa trả thì coi như chưa nhập. */
+  /**
+   * Giai đoạn mặc định của Tiến Trình: giai đoạn `createdAt` mới nhất (bằng nhau lấy ID lớn hơn),
+   * không theo `sequence` hay bộ lọc năm. `null` khi dự án chưa có giai đoạn.
+   */
+  milestonePhaseId?: number | null;
+  /** 5 mốc của `milestonePhaseId` (sắp theo `type`); `[]` khi chưa có giai đoạn. */
   milestones?: ProjectMilestoneView[];
-  /** Mốc đang thực hiện; `null` khi không có. */
+  /** Mốc đang thực hiện của `milestonePhaseId`; `null` khi không có đúng một mốc đang thực hiện. */
   currentMilestone?: ProjectMilestoneType | null;
   resourceBreakdown: {
     total: number | null;
@@ -404,7 +412,19 @@ export interface ProjectOverview {
     isComplete: boolean;
     isReconciled?: boolean;
     canRenderDonut: boolean;
-    items: { category: ProjectCostCategory; amount: Money; percentage: Money }[];
+    /** Tháng tính chi phí đề xuất Hạ tầng & Cloud / Vận hành (tháng của `asOfDate`). */
+    suggestedPeriodStart?: string | null;
+    activeProjectCount?: number | null;
+    items: {
+      category: ProjectCostCategory;
+      /** Chi phí ÁP DỤNG = số nhập tay ?? số đề xuất. */
+      amount: Money;
+      percentage: Money;
+      configuredAmount?: Money;
+      suggestedAmount?: Money;
+      /** Nhóm đang dùng số đề xuất (chia từ Chi phí doanh nghiệp tháng). */
+      isSuggested?: boolean;
+    }[];
   };
   /**
    * AR chung do người dùng báo cho cả Project (`Project AR`) — khác AR của khách hàng

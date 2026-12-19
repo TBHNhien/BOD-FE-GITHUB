@@ -1,11 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  PageSkeleton,
-  SectionCardSkeleton,
-  Skeleton,
-  SkeletonStatus,
-  TabsSkeleton,
-} from "@/shared/components";
+import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/components";
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
@@ -70,41 +64,7 @@ const ProjectFormBody = () => (
   </div>
 );
 
-/** Khớp `ProjectMilestonesSection`: thanh vòng số 01–05 + 5 thẻ (biểu tượng · tên · Trạng Thái · Dự Kiến · Thực Tế), cuộn ngang khi hẹp (lưu bằng nút đầu trang). */
-const MilestonesSkeleton = () => (
-  <SectionCardSkeleton bodyClassName="space-y-4">
-    <div className="-mx-1 overflow-x-auto px-1 pb-1">
-      <div className="flex min-w-max items-stretch">
-        {Array.from({ length: 5 }, (_, index) => (
-          <div key={index} className="flex w-60 shrink-0 grow flex-col gap-3">
-            <div className="flex items-center">
-              <span
-                className={
-                  index === 0 ? "invisible flex-1" : "border-border flex-1 border-t-2 border-dashed"
-                }
-              />
-              <Skeleton className="size-8 shrink-0 rounded-full" />
-              <span
-                className={
-                  index === 4 ? "invisible flex-1" : "border-border flex-1 border-t-2 border-dashed"
-                }
-              />
-            </div>
-            <div className="border-border mx-1.5 flex flex-1 flex-col items-center gap-3 rounded-2xl border px-3 py-4">
-              <Skeleton className="size-16 rounded-full" />
-              <Skeleton className="h-5 w-28" />
-              <div className="w-full space-y-3">
-                <Fields count={3} />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </SectionCardSkeleton>
-);
-
-/** Khớp màn chi tiết dự án: dải sức khoẻ (`ProjectHealthStrip`) + 3 tab + form tab "Thông tin" + Tiến Trình. */
+/** Khớp màn chi tiết dự án: dải sức khoẻ (`ProjectHealthStrip`) + 3 tab + form tab "Thông tin" (Tiến Trình nằm trong thẻ giai đoạn ở tab Hợp đồng & Giai đoạn). */
 export const ProjectDetailSkeleton = () => (
   <SkeletonStatus label="Đang tải thông tin dự án..." className="space-y-4">
     <div className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
@@ -128,7 +88,6 @@ export const ProjectDetailSkeleton = () => (
       <TabsSkeleton tabs={3} />
       <div className="mt-4 space-y-4">
         <ProjectFormBody />
-        <MilestonesSkeleton />
       </div>
     </div>
   </SkeletonStatus>

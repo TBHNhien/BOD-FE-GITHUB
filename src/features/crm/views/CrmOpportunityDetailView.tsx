@@ -460,19 +460,6 @@ export const CrmOpportunityDetailView = ({
                       "—"
                     ),
                 },
-                {
-                  label: t("opportunities.fields.saasSubscription"),
-                  value:
-                    opty.saasSubscriptionId || opty.saasProductName || opty.saasCategoryName
-                      ? [
-                          opty.saasProductName,
-                          opty.saasCategoryName,
-                          opty.saasSubscriptionId ? `#${opty.saasSubscriptionId}` : null,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")
-                      : "—",
-                },
                 { label: t("leads.fields.owner"), value: opty.ownerName || "—" },
                 { label: t("leads.fields.notes"), value: opty.notes || "—" },
               ]}

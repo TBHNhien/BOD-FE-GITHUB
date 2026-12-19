@@ -21,7 +21,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { CRM_PRIORITY_TONE } from "../constants/crm.constants";
+import { CRM_PRIORITY_TONE, formatIndustryNames } from "../constants/crm.constants";
 import { CrmConversionFunnel } from "../components/CrmConversionFunnel";
 import { CrmFunnelTrendChart } from "../components/CrmFunnelTrendChart";
 import { CrmStatusBreakdownSection } from "../components/CrmStatusBreakdownSection";
@@ -322,7 +322,7 @@ export const CrmFunnelView = () => {
                                 className="text-foreground text-sm font-semibold"
                               />
                               <p className="text-muted-foreground truncate text-xs">
-                                {[lead.name ? lead.companyName : null, lead.industryName]
+                                {[lead.name ? lead.companyName : null, formatIndustryNames(lead)]
                                   .filter(Boolean)
                                   .join(" · ") || "—"}
                               </p>

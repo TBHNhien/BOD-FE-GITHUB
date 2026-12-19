@@ -14,6 +14,7 @@ import {
   DatePickerField,
   FormDrawer,
   InputField,
+  MultiSelectField,
   SelectField,
   StatusBadge,
   TextareaField,
@@ -56,7 +57,7 @@ const leadFormSchema = z
     source: z.enum(["WEBSITE", "MANUAL", "IMPORT", "OCR", "REFERRAL", "EVENT", "OTHER"]),
     priority: z.enum(["HIGH", "MEDIUM", "LOW"]),
     status: z.enum(["NEW", "CONTACTED", "QUALIFIED", "DISQUALIFIED"]),
-    industryId: z.string(),
+    industryIds: z.array(z.number()),
     ownerUserId: z.string(),
     needDescription: z.string(),
     notes: z.string().trim().optional(),
@@ -126,7 +127,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       source: "MANUAL",
       priority: "MEDIUM",
       status: "NEW",
-      industryId: NONE_VALUE,
+      industryIds: [],
       ownerUserId: NONE_VALUE,
       needDescription: NONE_VALUE,
       notes: "",
@@ -165,7 +166,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         source: lead.source,
         priority: lead.priority,
         status: editableStatus,
-        industryId: lead.industryId ? String(lead.industryId) : NONE_VALUE,
+        industryIds: lead.industryIds ?? (lead.industryId ? [lead.industryId] : []),
         ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
         needDescription: normalizedNeed ?? NONE_VALUE,
         notes: lead.notes ?? "",
@@ -184,7 +185,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       source: "MANUAL",
       priority: "MEDIUM",
       status: "NEW",
-      industryId: NONE_VALUE,
+      industryIds: [],
       ownerUserId: NONE_VALUE,
       needDescription: NONE_VALUE,
       notes: "",
@@ -210,7 +211,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       phone: values.phone?.trim() || null,
       source: values.source,
       priority: values.priority,
-      industryId: toOptionalNumber(values.industryId),
+      // Không chọn → bỏ trường để BE kế thừa lĩnh vực từ khách cũ (gửi [] sẽ xóa hết).
+      industryIds: values.industryIds.length > 0 ? values.industryIds : undefined,
       ownerUserId: toOptionalNumber(values.ownerUserId),
       needDescription,
       notes: values.notes?.trim() || null,
@@ -229,7 +231,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     source: values.source,
     priority: values.priority,
     status: values.status,
-    industryId: toOptionalNumber(values.industryId),
+    // Sửa luôn gửi đúng danh sách đang chọn (kể cả [] để xóa hết).
+    industryIds: values.industryIds,
     ownerUserId: toOptionalNumber(values.ownerUserId),
     needDescription: toOptionalNeedType(values.needDescription),
     notes: values.notes?.trim() || null,
@@ -544,14 +547,18 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             {(industries.length > 0 || owners.length > 0) && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {industries.length > 0 && (
-                  <SelectField
-                    name="industryId"
+                  <MultiSelectField<LeadFormValues>
+                    name="industryIds"
                     label={t("leads.fields.industry")}
-                    searchable
-                    options={[
-                      { value: NONE_VALUE, label: t("common.noneOption") },
-                      ...industries.map((item) => ({ value: String(item.id), label: item.label })),
-                    ]}
+                    options={industries.map((item) => ({ value: item.id, label: item.label }))}
+                    placeholder={t("leads.hints.industryPlaceholder")}
+                    searchPlaceholder={t("leads.hints.industrySearch")}
+                    emptyText={t("leads.hints.industryEmpty")}
+                    helperText={
+                      !isEdit && !isNewCustomer
+                        ? t("leads.hints.industryInheritFromCustomer")
+                        : t("leads.hints.industryPrimary")
+                    }
                   />
                 )}
                 {owners.length > 0 && (

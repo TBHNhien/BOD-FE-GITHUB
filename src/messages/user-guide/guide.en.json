@@ -91,7 +91,8 @@
                 "The system sums every expense in the period and groups it into 5 slices by group code: Personnel, Infrastructure, Operations, Commission, Other.",
                 "Expense groups you create yourself are merged into Other.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
-                "Slice % = slice divided by total cost."
+                "Slice % = slice divided by total cost.",
+                "Each month’s Infrastructure & Cloud and Operations amounts are also split evenly across the Projects & DX active that month, as the suggested cost in each project’s Cost Breakdown (for projects that leave these two fields empty)."
               ],
               "example": {
                 "inputs": [
@@ -715,18 +716,21 @@
               "title": "Project 360° — Progress",
               "chart": "list",
               "input": [
-                "Project Management → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → the Save changes button at the top (saved together with the project profile)"
+                "Project Management → open a project → Contract & Phases tab → a phase card → Project Progress part (pick a Status and enter the Planned and Actual dates for each milestone) → the Save phase button at the bottom of the card (saves both the phase and its Progress)"
               ],
-              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
+              "formula": "Each phase has its own 5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
+                "Progress is kept per phase (the General finance row does not count): every phase card in the Contract & Phases tab has its own Progress part. On the Project Detail page each phase is an arrow, in phase order; a collapsed arrow shows only its number (hover to see the name); the most recently created phase opens by default (its arrow widens and its 5 milestones show below). Clicking another phase arrow collapses the open phase and opens the clicked one; on phones the phases stack vertically. Phase order and the year filter do not change the default phase. A project with no phase shows “No phase yet”.",
                 "Each milestone shows its Planned and Actual dates (dd/mm/yyyy); empty shows —.",
                 "At the top is a bar of numbered circles 01–05: green = Completed or In Progress, grey = Not Started; the line into a Completed or In Progress milestone is solid green, into a Not Started one dashed grey. Under each circle is the milestone card with its own coloured icon (colour per milestone, not per status). Read the status from the label, exactly as saved in the Status field: Completed (green label and card border), In Progress (green card border, blue label), Not Started (grey label).",
                 "On a narrow screen that cannot fit 5 milestones, swipe sideways to see the rest.",
-                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one, and several milestones can be In Progress at once. A project with no Progress entered shows all 5 milestones as Not Started.",
-                "Progress is saved with its own Save button in the card. If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again."
+                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one. On save, setting a milestone to Completed also completes the milestones before it; setting it to Not Started or In Progress resets the milestones after it to Not Started — only within the selected phase. A phase with no Progress entered shows all 5 milestones as Not Started.",
+                "Progress is saved with the phase by the Save phase button at the bottom of the card: the system saves the phase details first (if changed), then the Progress (if changed). If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again.",
+                "Since Progress became per phase: a project with a single phase keeps its old Progress; a project with several phases starts with empty Progress in every phase and must be re-entered."
               ],
               "example": {
                 "inputs": [
+                  ["Phase", "P1 · Rollout (most recently created phase)"],
                   ["KickOff — Status / Actual", "Completed / 01/12/2026"],
                   ["UAT — Status / Actual", "In Progress / (empty)"],
                   ["GoLive — Status", "Not Started"]
@@ -795,13 +799,17 @@
               "title": "Finance 360° — Cost Structure",
               "chart": "donut",
               "input": [
-                "Project Management → open a project → General & Finance → Cost Structure (Personnel, Infrastructure & Cloud, Operations, Other)"
+                "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) — leave Infrastructure & Cloud / Operations empty to use the suggested cost",
+                "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
+                "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
+                "An empty field = uses the suggested cost (shows the “Using suggestion” tag, the suggestion is in the hint under the field) and updates itself when Company Expenses or the number of active projects change. A typed number (even 0) = uses that number; press “Use suggestion” to fill the suggested amount (rounded to the dong) into the field — once saved it is a typed amount and no longer follows Company Expenses; clear the field to make it follow again. A month with no Company Expenses entered has no suggestion.",
                 "Uses the latest entry of the 4 groups.",
-                "The chart shows only when all 4 groups are entered and the total is above 0."
+                "The chart shows only when all 4 groups are entered and the total is above 0.",
+                "On the chart, a group using the suggested cost is marked “(suggested)”."
               ],
               "example": {
                 "inputs": [["Personnel / Infra / Operations / Other", "1.2 / 0.4 / 0.3 / 0.1 bn"]],
@@ -1175,7 +1183,8 @@
               "input": ["CRM customer → Industry and subscriptions for this product."],
               "formula": "Groups customers by the customer’s business industry using the shares returned in industryMix.",
               "calc": [
-                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays — alongside the share."
+                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays — alongside the share.",
+                "A customer with several industries is counted only under its primary industry (the first one in the selection), so the total always stays 100%."
               ],
               "example": {
                 "inputs": [
@@ -1544,18 +1553,21 @@
               "title": "Project 360° — Progress",
               "chart": "list",
               "input": [
-                "Project Management → Digital Transformation → open a project → General & Finance tab → Project Progress card (pick a Status and enter the Planned and Actual dates for each milestone) → the Save changes button at the top (saved together with the project profile)"
+                "Project Management → Digital Transformation → open a project → Contract & Phases tab → a phase card → Project Progress part (pick a Status and enter the Planned and Actual dates for each milestone) → the Save phase button at the bottom of the card (saves both the phase and its Progress)"
               ],
-              "formula": "5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
+              "formula": "Each phase has its own 5 milestones: KickOff → Final Requirement → Develop → UAT → GoLive; status chosen by the user for each milestone",
               "calc": [
+                "Progress is kept per phase (the General finance row does not count): every phase card in the Contract & Phases tab has its own Progress part. On the Project Detail page each phase is an arrow, in phase order; a collapsed arrow shows only its number (hover to see the name); the most recently created phase opens by default (its arrow widens and its 5 milestones show below). Clicking another phase arrow collapses the open phase and opens the clicked one; on phones the phases stack vertically. Phase order and the year filter do not change the default phase. A project with no phase shows “No phase yet”.",
                 "Each milestone shows its Planned and Actual dates (dd/mm/yyyy); empty shows —.",
                 "At the top is a bar of numbered circles 01–05: green = Completed or In Progress, grey = Not Started; the line into a Completed or In Progress milestone is solid green, into a Not Started one dashed grey. Under each circle is the milestone card with its own coloured icon (colour per milestone, not per status). Read the status from the label, exactly as saved in the Status field: Completed (green label and card border), In Progress (green card border, blue label), Not Started (grey label).",
                 "On a narrow screen that cannot fit 5 milestones, swipe sideways to see the rest.",
-                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one, and several milestones can be In Progress at once. A project with no Progress entered shows all 5 milestones as Not Started.",
-                "Progress is saved with its own Save button in the card. If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again."
+                "Planned dates, Actual dates and the year filter do not change the status: a Completed milestone may have no Actual date, an In Progress one may already have one. On save, setting a milestone to Completed also completes the milestones before it; setting it to Not Started or In Progress resets the milestones after it to Not Started — only within the selected phase. A phase with no Progress entered shows all 5 milestones as Not Started.",
+                "Progress is saved with the phase by the Save phase button at the bottom of the card: the system saves the phase details first (if changed), then the Progress (if changed). If someone else just changed the project, the system reports a conflict, keeps your draft and reloads the data — check it and press Save again.",
+                "Since Progress became per phase: a project with a single phase keeps its old Progress; a project with several phases starts with empty Progress in every phase and must be re-entered."
               ],
               "example": {
                 "inputs": [
+                  ["Phase", "P1 · Rollout (most recently created phase)"],
                   ["KickOff — Status / Actual", "Completed / 01/12/2026"],
                   ["UAT — Status / Actual", "In Progress / (empty)"],
                   ["GoLive — Status", "Not Started"]
@@ -1622,13 +1634,17 @@
               "chart": "donut",
               "input": [
                 "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
-                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (Infrastructure & cloud, Operations, Other) → Save"
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save — leave Infrastructure & Cloud / Operations empty to use the suggested cost",
+                "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
+                "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
+                "An empty field = uses the suggested cost (shows the “Using suggestion” tag, the suggestion is in the hint under the field) and updates itself when Company Expenses or the number of active projects change. A typed number (even 0) = uses that number; press “Use suggestion” to fill the suggested amount (rounded to the dong) into the field — once saved it is a typed amount and no longer follows Company Expenses; clear the field to make it follow again. A month with no Company Expenses entered has no suggestion.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
-                "When viewing a past period, only a cost entry saved by the end of that period counts."
+                "When viewing a past period, only a cost entry saved by the end of that period counts.",
+                "On the chart, a group using the suggested cost is marked “(suggested)”."
               ],
               "example": {
                 "inputs": [

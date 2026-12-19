@@ -93,7 +93,8 @@
                 "Hệ thống cộng mọi khoản chi trong kỳ đang lọc rồi gom thành 5 lát theo mã nhóm: Nhân sự, Hạ tầng, Vận hành, Hoa hồng, Khác.",
                 "Nhóm chi phí bạn tự tạo thêm sẽ được gộp vào lát Khác.",
                 "Lọc theo Năm thì cộng cả các khoản nhập theo năm. Lọc theo Tháng thì chỉ cộng khoản của tháng đó.",
-                "Tỷ lệ % = lát đó chia tổng chi phí."
+                "Tỷ lệ % = lát đó chia tổng chi phí.",
+                "Khoản Hạ tầng & Cloud và Vận hành của mỗi tháng còn được chia đều cho các Dự án & CĐS đang hoạt động trong tháng đó, làm chi phí đề xuất ở Cơ Cấu Chi Phí của từng dự án (dự án để trống 2 ô này)."
               ],
               "example": {
                 "inputs": [
@@ -717,18 +718,21 @@
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu thay đổi đầu trang (lưu cùng hồ sơ dự án)"
+                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → thẻ giai đoạn → phần Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu giai đoạn cuối thẻ (lưu cả giai đoạn và Tiến Trình)"
               ],
-              "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
+              "formula": "Mỗi giai đoạn có riêng 5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
+                "Tiến Trình tính theo từng giai đoạn (không tính dòng Tài chính chung): mỗi thẻ giai đoạn ở tab Hợp đồng & Giai đoạn có phần Tiến Trình riêng. Trên trang Chi Tiết Dự Án, mỗi giai đoạn là một mũi tên xếp theo thứ tự giai đoạn; mũi tên thu gọn chỉ hiện số thứ tự (rê chuột để xem tên); mặc định mở giai đoạn được tạo gần nhất (mũi tên giãn ra, 5 mốc hiện bên dưới). Bấm mũi tên giai đoạn khác thì giai đoạn đang mở thu lại và giai đoạn được bấm mở ra; trên điện thoại các giai đoạn xếp dọc. Thứ tự giai đoạn và bộ lọc năm không đổi giai đoạn mặc định. Dự án chưa có giai đoạn hiện “Chưa có giai đoạn”.",
                 "Mỗi mốc hiện ngày Dự Kiến và Thực Tế (dd/mm/yyyy); chưa nhập thì hiện —.",
                 "Trên cùng là thanh vòng số 01–05: vòng xanh lá = Hoàn Thành hoặc Đang Thực Hiện, xám = Chưa Bắt Đầu; đoạn nối vào mốc Hoàn Thành hoặc Đang Thực Hiện là đường liền xanh lá, vào mốc Chưa Bắt Đầu là nét đứt xám. Dưới mỗi vòng là thẻ mốc có biểu tượng màu riêng (màu theo mốc, không theo trạng thái). Trạng thái đọc ở nhãn, đúng như ô Trạng Thái đã lưu: Hoàn Thành (nhãn và viền thẻ xanh lá), Đang Thực Hiện (viền thẻ xanh lá, nhãn xanh dương), Chưa Bắt Đầu (nhãn xám).",
                 "Màn hình hẹp không đủ chỗ cho 5 mốc thì vuốt ngang để xem tiếp.",
-                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế, và có thể nhiều mốc cùng Đang Thực Hiện. Dự án chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
-                "Tiến Trình lưu bằng nút Lưu riêng trong thẻ. Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại."
+                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế. Khi lưu, đổi một mốc sang Hoàn Thành thì các mốc trước nó tự thành Hoàn Thành; đổi sang Chưa Bắt Đầu hoặc Đang Thực Hiện thì các mốc sau nó tự về Chưa Bắt Đầu — chỉ trong giai đoạn đang chọn. Giai đoạn chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
+                "Tiến Trình lưu cùng giai đoạn bằng nút Lưu giai đoạn cuối thẻ: hệ thống lưu thông tin giai đoạn trước (nếu có sửa) rồi tới Tiến Trình (nếu có sửa). Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại.",
+                "Từ khi Tiến Trình tách theo giai đoạn: dự án chỉ có một giai đoạn giữ nguyên Tiến Trình cũ; dự án có nhiều giai đoạn bắt đầu với Tiến Trình trống ở mọi giai đoạn và cần nhập lại."
               ],
               "example": {
                 "inputs": [
+                  ["Giai đoạn", "GĐ1 · Triển khai (giai đoạn tạo gần nhất)"],
                   ["KickOff — Trạng Thái / Thực Tế", "Hoàn Thành / 01/12/2026"],
                   ["UAT — Trạng Thái / Thực Tế", "Đang Thực Hiện / (trống)"],
                   ["GoLive — Trạng Thái", "Chưa Bắt Đầu"]
@@ -797,13 +801,17 @@
               "title": "Finance 360° — Cơ Cấu Chi Phí",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác)"
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) — để trống Hạ tầng & Cloud / Vận hành để dùng chi phí đề xuất",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
+                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
+                "Ô để trống = dùng chi phí đề xuất (hiện nhãn “Đang dùng đề xuất”, số đề xuất ở dòng gợi ý dưới ô) và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Nhập số (kể cả 0) = dùng số đã nhập; bấm “Dùng đề xuất” để điền số đề xuất (làm tròn đồng) vào ô — sau khi Lưu đó là số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp; muốn tự cập nhật thì xoá trắng ô. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
-                "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0."
+                "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0.",
+                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."
               ],
               "example": {
                 "inputs": [
@@ -1178,7 +1186,8 @@
               "input": ["Khách hàng CRM → Lĩnh vực và thuê bao của sản phẩm."],
               "formula": "Nhóm khách hàng theo ngành kinh doanh của khách hàng, dùng tỷ trọng industryMix do API trả.",
               "calc": [
-                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện — cùng tỷ lệ."
+                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện — cùng tỷ lệ.",
+                "Khách hàng chọn nhiều lĩnh vực chỉ được tính vào lĩnh vực chính (lĩnh vực đầu tiên trong danh sách chọn), nên tổng luôn là 100%."
               ],
               "example": {
                 "inputs": [
@@ -1545,18 +1554,21 @@
               "title": "Project 360° — Tiến Trình",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Thông tin chung & Tài chính → thẻ Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu thay đổi đầu trang (lưu cùng hồ sơ dự án)"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → tab Hợp đồng & Giai đoạn → thẻ giai đoạn → phần Tiến Trình Dự Án (mỗi mốc chọn Trạng Thái, nhập ngày Dự Kiến và Thực Tế) → nút Lưu giai đoạn cuối thẻ (lưu cả giai đoạn và Tiến Trình)"
               ],
-              "formula": "5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
+              "formula": "Mỗi giai đoạn có riêng 5 mốc: KickOff → Final Requirement → Develop → UAT → GoLive; trạng thái do người nhập chọn cho từng mốc",
               "calc": [
+                "Tiến Trình tính theo từng giai đoạn (không tính dòng Tài chính chung): mỗi thẻ giai đoạn ở tab Hợp đồng & Giai đoạn có phần Tiến Trình riêng. Trên trang Chi Tiết Dự Án, mỗi giai đoạn là một mũi tên xếp theo thứ tự giai đoạn; mũi tên thu gọn chỉ hiện số thứ tự (rê chuột để xem tên); mặc định mở giai đoạn được tạo gần nhất (mũi tên giãn ra, 5 mốc hiện bên dưới). Bấm mũi tên giai đoạn khác thì giai đoạn đang mở thu lại và giai đoạn được bấm mở ra; trên điện thoại các giai đoạn xếp dọc. Thứ tự giai đoạn và bộ lọc năm không đổi giai đoạn mặc định. Dự án chưa có giai đoạn hiện “Chưa có giai đoạn”.",
                 "Mỗi mốc hiện ngày Dự Kiến và Thực Tế (dd/mm/yyyy); chưa nhập thì hiện —.",
                 "Trên cùng là thanh vòng số 01–05: vòng xanh lá = Hoàn Thành hoặc Đang Thực Hiện, xám = Chưa Bắt Đầu; đoạn nối vào mốc Hoàn Thành hoặc Đang Thực Hiện là đường liền xanh lá, vào mốc Chưa Bắt Đầu là nét đứt xám. Dưới mỗi vòng là thẻ mốc có biểu tượng màu riêng (màu theo mốc, không theo trạng thái). Trạng thái đọc ở nhãn, đúng như ô Trạng Thái đã lưu: Hoàn Thành (nhãn và viền thẻ xanh lá), Đang Thực Hiện (viền thẻ xanh lá, nhãn xanh dương), Chưa Bắt Đầu (nhãn xám).",
                 "Màn hình hẹp không đủ chỗ cho 5 mốc thì vuốt ngang để xem tiếp.",
-                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế, và có thể nhiều mốc cùng Đang Thực Hiện. Dự án chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
-                "Tiến Trình lưu bằng nút Lưu riêng trong thẻ. Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại."
+                "Ngày Dự Kiến, ngày Thực Tế và bộ lọc năm không làm đổi trạng thái: mốc Hoàn Thành có thể chưa có ngày Thực Tế, mốc Đang Thực Hiện có thể đã có ngày Thực Tế. Khi lưu, đổi một mốc sang Hoàn Thành thì các mốc trước nó tự thành Hoàn Thành; đổi sang Chưa Bắt Đầu hoặc Đang Thực Hiện thì các mốc sau nó tự về Chưa Bắt Đầu — chỉ trong giai đoạn đang chọn. Giai đoạn chưa nhập Tiến Trình thì cả 5 mốc là Chưa Bắt Đầu.",
+                "Tiến Trình lưu cùng giai đoạn bằng nút Lưu giai đoạn cuối thẻ: hệ thống lưu thông tin giai đoạn trước (nếu có sửa) rồi tới Tiến Trình (nếu có sửa). Nếu người khác vừa sửa dự án, hệ thống báo xung đột, giữ nguyên phần đang nhập và tải lại dữ liệu — kiểm tra rồi bấm Lưu lại.",
+                "Từ khi Tiến Trình tách theo giai đoạn: dự án chỉ có một giai đoạn giữ nguyên Tiến Trình cũ; dự án có nhiều giai đoạn bắt đầu với Tiến Trình trống ở mọi giai đoạn và cần nhập lại."
               ],
               "example": {
                 "inputs": [
+                  ["Giai đoạn", "GĐ1 · Triển khai (giai đoạn tạo gần nhất)"],
                   ["KickOff — Trạng Thái / Thực Tế", "Hoàn Thành / 01/12/2026"],
                   ["UAT — Trạng Thái / Thực Tế", "Đang Thực Hiện / (trống)"],
                   ["GoLive — Trạng Thái", "Chưa Bắt Đầu"]
@@ -1623,13 +1635,17 @@
               "chart": "donut",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu — để trống Hạ tầng & Cloud / Vận hành để dùng chi phí đề xuất",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
+                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
+                "Ô để trống = dùng chi phí đề xuất (hiện nhãn “Đang dùng đề xuất”, số đề xuất ở dòng gợi ý dưới ô) và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Nhập số (kể cả 0) = dùng số đã nhập; bấm “Dùng đề xuất” để điền số đề xuất (làm tròn đồng) vào ô — sau khi Lưu đó là số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp; muốn tự cập nhật thì xoá trắng ô. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
-                "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó."
+                "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó.",
+                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."
               ],
               "example": {
                 "inputs": [

@@ -17,29 +17,31 @@ const StepChainSkeleton = ({ count }: { count: number }) => (
   </div>
 );
 
-/** Khớp `ProjectMilestoneTimeline`: thanh vòng số 01–05 + 5 thẻ mốc bên dưới, cuộn ngang khi hẹp. */
-const MilestoneTimelineSkeleton = () => (
-  <div className="-mx-1 overflow-x-auto px-1 pb-1">
-    <div className="flex min-w-max items-stretch">
-      {Array.from({ length: 5 }).map((_, idx) => (
-        <div key={idx} className="flex min-w-56 flex-1 flex-col gap-3">
-          <div className="flex items-center">
-            <span
-              className={idx === 0 ? "flex-1" : "border-border flex-1 border-t-2 border-dashed"}
-            />
-            <Skeleton className="size-8 shrink-0 rounded-full" />
-            <span
-              className={idx === 4 ? "flex-1" : "border-border flex-1 border-t-2 border-dashed"}
-            />
+/**
+ * Khớp `ProjectPhaseArrowTimeline`: dải mũi tên giai đoạn (thu gọn `w-20`, chỉ số · đang mở giãn ra · thu gọn),
+ * bên dưới là 5 thẻ mốc full chiều rộng thẻ, cuộn ngang khi thiếu chỗ; thẻ hẹp (< 40rem) xếp dọc như accordion.
+ */
+const PhaseArrowTimelineSkeleton = () => (
+  <div className="@container space-y-5">
+    <div className="flex flex-col gap-2 @min-[40rem]:flex-row">
+      <Skeleton className="h-14 rounded-xl @min-[40rem]:grow" />
+      <Skeleton className="h-14 rounded-xl @min-[40rem]:w-20 @min-[40rem]:shrink-0" />
+      <Skeleton className="h-14 rounded-xl @min-[40rem]:w-20 @min-[40rem]:shrink-0" />
+    </div>
+    <div className="-mx-1 overflow-x-auto px-1 pb-1">
+      <div className="flex items-stretch">
+        {Array.from({ length: 5 }).map((_, idx) => (
+          <div key={idx} className="flex min-w-32 flex-1 basis-0 items-stretch">
+            {idx > 0 && <div className="w-6 shrink-0" />}
+            <div className="border-border flex flex-1 flex-col items-center gap-2 rounded-2xl border p-3">
+              <Skeleton className="size-10 rounded-full" />
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-5 w-20 rounded-full" />
+              <Skeleton className="h-12 w-full rounded-xl" />
+            </div>
           </div>
-          <div className="border-border mx-1.5 flex flex-1 flex-col items-center gap-3 rounded-2xl border px-3 py-4">
-            <Skeleton className="size-16 rounded-full" />
-            <Skeleton className="h-5 w-24" />
-            <Skeleton className="h-5 w-20 rounded-full" />
-            <Skeleton className="h-14 w-full rounded-xl" />
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 );
@@ -79,11 +81,12 @@ export const ProjectDetailSkeleton = () => (
         </SectionCardSkeleton>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <LegendDonutCardSkeleton legendRows={6} />
+          {/* Tiến Trình: dải mũi tên giai đoạn, giai đoạn đang mở chứa 5 mốc */}
           <SectionCardSkeleton
             className="flex h-full min-w-0 flex-col lg:col-span-2"
             bodyClassName="flex min-h-0 flex-1 flex-col justify-center"
           >
-            <MilestoneTimelineSkeleton />
+            <PhaseArrowTimelineSkeleton />
           </SectionCardSkeleton>
         </div>
       </div>

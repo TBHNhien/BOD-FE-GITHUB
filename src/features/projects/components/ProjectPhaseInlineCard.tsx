@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Layers, Save, Trash2, Zap } from "lucide-react";
@@ -47,6 +47,7 @@ import type {
 } from "../types/project.type";
 import { buildPhaseAutofillValues } from "../utils/project-dossier.autofill";
 import { checkMoneyInput, formatProjectMoney, inputMoneyToApi } from "../utils/project.money";
+import { ProjectPhaseMilestones, type PhaseMilestonesBinding } from "./ProjectPhaseMilestones";
 
 export const PHASE_TONE: Record<
   ProjectPhaseStatus,
@@ -168,7 +169,7 @@ export const ProjectPhaseInlineCard = ({
     return () => window.clearTimeout(handle);
   }, [canFinanceUpdate, canUpdate, contractValue, phase, projectId]);
 
-  const { submitForm, isPending } = useFormAction({
+  const { submitForm, submitFormAsync, isPending } = useFormAction({
     form,
     action: (values) => {
       const revision = project.projectRevision ?? 0;
@@ -201,6 +202,26 @@ export const ProjectPhaseInlineCard = ({
       ]);
     },
   });
+
+  // Nút "Lưu giai đoạn" cuối thẻ lưu giai đoạn (khi có sửa, hoặc khi không sửa gì như trước) rồi tới Tiến Trình (khi có sửa).
+  const milestonesRef = useRef<PhaseMilestonesBinding | null>(null);
+  const bindMilestones = useCallback((binding: PhaseMilestonesBinding | null) => {
+    milestonesRef.current = binding;
+  }, []);
+  const [isSavingAll, setIsSavingAll] = useState(false);
+  const saveAll = async () => {
+    const milestones = milestonesRef.current;
+    setIsSavingAll(true);
+    try {
+      if (form.formState.isDirty || !milestones?.isDirty) {
+        const saved = await submitFormAsync();
+        if (!saved) return;
+      }
+      await milestones?.submit();
+    } finally {
+      setIsSavingAll(false);
+    }
+  };
 
   const visibleContractCheck =
     contractCheck &&
@@ -406,7 +427,7 @@ export const ProjectPhaseInlineCard = ({
             <p className="text-muted-foreground text-xs">{t("datesHint")}</p>
           </div>
 
-          {canUpdate && (
+          {canUpdate && !isEdit && (
             <div className="border-border flex flex-wrap items-center justify-end gap-2 border-t pt-4">
               {!isEdit && (
                 <AppButton type="button" variant="outline" onClick={onCancelCreate}>
@@ -420,6 +441,30 @@ export const ProjectPhaseInlineCard = ({
           )}
         </form>
       </FormProvider>
+      {/* Tiến Trình 5 mốc của giai đoạn: form riêng đặt ngoài form giai đoạn (không lồng form); nút Lưu giai đoạn cuối thẻ lưu cả hai. */}
+      {isEdit && (
+        <div className="mt-5 space-y-4">
+          <ProjectPhaseMilestones
+            projectId={projectId}
+            phaseId={phase.id}
+            projectRevision={project.projectRevision ?? 0}
+            canUpdate={canUpdate}
+            onBindSubmit={bindMilestones}
+          />
+          {canUpdate && (
+            <div className="border-border flex justify-end border-t pt-4">
+              <AppButton
+                type="button"
+                loading={isPending || isSavingAll}
+                leftIcon={<Save className="size-4" />}
+                onClick={() => void saveAll()}
+              >
+                {t("save")}
+              </AppButton>
+            </div>
+          )}
+        </div>
+      )}
     </li>
   );
 };

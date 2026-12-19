@@ -653,7 +653,9 @@
         "done": "Completed",
         "current": "In Progress",
         "pending": "Not Started"
-      }
+      },
+      "noPhase": "No phase yet",
+      "loadError": "Could not load this phase's progress."
     },
     "financialDetails": {
       "costTitle": "Cost Structure",
@@ -671,7 +673,12 @@
       },
       "arUnknown": "Not enough data",
       "arReadOnlyHint": "Read only: the server sums the phase receivables (contract value − net received), excluding the unallocated general line. Enter them on the Contract & Phases tab.",
-      "arPartial": "Only {known}/{total} phases have figures, so the total cannot be calculated yet."
+      "arPartial": "Only {known}/{total} phases have figures, so the total cannot be calculated yet.",
+      "breakdownTotalIncomplete": "Breakdown total (some groups missing) {value}",
+      "usingSuggested": "Using suggestion",
+      "useSuggested": "Use suggestion",
+      "suggestedHint": "Suggested for {month}: {value} (split evenly across {count} active projects/DX). Leave empty to use it.",
+      "suggestedMissing": "No company expense entered for {month} yet."
     },
     "documents": {
       "add": "Add document",
@@ -1727,19 +1734,18 @@
     "createTitle": "Add Resource Role",
     "createDescription": "The new role is available right away in project staffing.",
     "editTitle": "Edit Resource Role",
-    "searchPlaceholder": "Search by role code or name...",
+    "searchPlaceholder": "Search by role name...",
     "createdSuccess": "Resource role added.",
     "updatedSuccess": "Resource role updated.",
     "deletedSuccess": "Resource role deleted.",
     "activatedSuccess": "Role reactivated.",
     "deactivatedSuccess": "Role deactivated.",
     "deleteTitle": "Delete role “{name}”?",
-    "deleteDescription": "The role will be removed from the catalog and its code cannot be reused. To only hide it from new projects, choose “Deactivate”.",
+    "deleteDescription": "The role will be removed from the catalog. To only hide it from new projects, choose “Deactivate”.",
     "assignedProjects": "Used in {count} projects",
     "sortOrderLabel": "Order {value}",
     "costImpactWarning": "This role is used in {count} projects. Saving a new unit cost recalculates personnel cost for these projects.",
     "fields": {
-      "code": "Role code",
       "name": "Role name",
       "defaultUnitCost": "Default cost per member",
       "sortOrder": "Display order",
@@ -1747,13 +1753,10 @@
       "isActive": "Active"
     },
     "placeholders": {
-      "code": "e.g. DEV",
       "name": "e.g. Developer",
       "description": "Scope of work, how the rate is set..."
     },
     "hints": {
-      "codeCreate": "Leave empty to generate it from the name. Saved in upper case automatically.",
-      "code": "Unique. Saved in upper case automatically.",
       "sortOrder": "Lower numbers show first in the project form.",
       "isActive": "Turn off to hide from new projects. Projects already using it keep the role and cost."
     },
@@ -2530,7 +2533,8 @@
           "operation": "Operations",
           "other": "Other"
         },
-        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → General Info & Finance tab → Cost structure."
+        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → General Info & Finance tab → Cost structure.",
+        "suggestedLabel": "{name} (suggested)"
       },
       "acceptance": {
         "title": "Acceptance & Payment",
@@ -2582,6 +2586,7 @@
       "dxTitle": "Digital Transformation Detail",
       "progress": {
         "title": "Progress",
+        "phasesAria": "Project phases",
         "planned": "Planned",
         "actual": "Actual",
         "aria": "Five project milestones",
@@ -3013,6 +3018,11 @@
         "partnerNoAccess": "No CRM customer access — cannot create leads.",
         "needDescription": "Describe the need clearly when one customer has multiple leads.",
         "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer.",
+        "industryPlaceholder": "Select one or more industries",
+        "industrySearch": "Search industries...",
+        "industryEmpty": "The industry catalog is empty.",
+        "industryInheritFromCustomer": "Leave blank to inherit all industries of the selected customer. The first one is the primary industry.",
+        "industryPrimary": "You can select several industries. The first one is the primary industry (used for charts).",
         "createdAtOptional": "Leave empty to use today. Pick an earlier date when entering a historical Lead.",
         "convertedAtOptional": "Leave empty to use today. Cannot be earlier than the Lead created date.",
         "convertedAtSync": "Changing this also updates the source Opportunity created date and the monthly charts."

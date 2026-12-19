@@ -212,7 +212,21 @@ export interface ProjectResourceBreakdown {
 
 export interface ProjectCostLine {
   category: string;
-  amount: number;
+  /** `null` = để trống: Hạ tầng & Cloud / Vận hành dùng chi phí đề xuất của BE. `0` = chủ động nhập 0. */
+  amount: number | null;
+}
+
+/** Một nhóm chi phí trong `costBreakdown.items[]` (FE_PROJECT_SUGGESTED_COST_CONTRACT.md). */
+export interface ProjectCostBreakdownItem {
+  category?: string | null;
+  /** Chi phí ÁP DỤNG = `configuredAmount ?? suggestedAmount` — dùng cho tổng / biểu đồ, KHÔNG nạp vào ô nhập. */
+  amount?: number | string | null;
+  /** Số người dùng tự nhập — nguồn duy nhất để nạp ô nhập. `null` = để trống (dùng đề xuất), `0` = nhập 0. */
+  configuredAmount?: number | string | null;
+  /** Đề xuất BE tính (chỉ INFRA_CLOUD / OPERATIONS) = chi phí doanh nghiệp tháng ÷ số dự án/CĐS hoạt động. */
+  suggestedAmount?: number | string | null;
+  /** `true` khi đang áp dụng số đề xuất (`configuredAmount = null` và có `suggestedAmount`). */
+  isSuggested?: boolean | null;
 }
 
 export interface ProjectFinancialDetails {
@@ -220,7 +234,16 @@ export interface ProjectFinancialDetails {
   costBreakdown?: {
     reportDate?: string | null;
     notes?: string | null;
-    items?: { category?: string | null; amount?: number | string | null }[] | null;
+    /** Ngày đầu tháng dùng tính chi phí đề xuất (tháng của `asOfDate`, mặc định tháng hiện tại giờ VN). */
+    suggestedPeriodStart?: string | null;
+    /** Số Dự án & CĐS đang hoạt động trong tháng đó — mẫu số chia chi phí doanh nghiệp. */
+    activeProjectCount?: number | null;
+    /** Tổng chi phí áp dụng đủ 6 nhóm; `null` khi còn nhóm chưa có giá trị (hoặc dự án chưa lưu cơ cấu lần nào). */
+    totalBreakdown?: number | string | null;
+    /** Tổng các nhóm đã có giá trị áp dụng (gồm cả số đề xuất). */
+    knownSubtotal?: number | string | null;
+    isComplete?: boolean | null;
+    items?: ProjectCostBreakdownItem[] | null;
   } | null;
   /**
    * CHỈ ĐỌC: tổng công nợ các Phase thật (không gồm dòng chung chưa phân bổ), BE tổng hợp.
