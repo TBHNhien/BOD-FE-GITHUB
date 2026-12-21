@@ -66,6 +66,7 @@ export const LeadConvertToCustomerDrawer = ({
   lead,
 }: LeadConvertToCustomerDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -203,22 +204,44 @@ export const LeadConvertToCustomerDrawer = ({
           }}
           className="space-y-4"
         >
-          <InputField name="customerName" label={t("customers.fields.name")} />
+          <InputField
+            name="customerName"
+            placeholder={tPh("customerName")}
+            label={t("customers.fields.name")}
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField name="taxCode" label={t("customers.fields.taxCode")} />
+            <InputField
+              name="taxCode"
+              placeholder={tPh("taxCode")}
+              label={t("customers.fields.taxCode")}
+            />
             <DatePickerField name="closedAt" label={t("leads.fields.closedAt")} />
           </div>
-          <InputField name="address" label={t("customers.fields.address")} />
-          <InputField name="opportunityName" label={t("opportunities.fields.name")} />
+          <InputField
+            name="address"
+            placeholder={tPh("address")}
+            label={t("customers.fields.address")}
+          />
+          <InputField
+            name="opportunityName"
+            placeholder={tPh("opportunityName")}
+            label={t("opportunities.fields.name")}
+          />
           <SelectField
             name="opportunityType"
+            tooltip={t("tooltips.opportunityType")}
             label={t("opportunities.fields.type")}
             options={CRM_OPPORTUNITY_TYPES.map((value) => ({
               value,
               label: t(`enums.opportunityType.${value}`),
             }))}
           />
-          <MoneyField name="finalValue" label={t("leads.fields.finalValue")} />
+          <MoneyField
+            name="finalValue"
+            tooltip={t("tooltips.finalValue")}
+            placeholder={tPh("money")}
+            label={t("leads.fields.finalValue")}
+          />
           {activeCustomers.length > 0 && (
             <div className="space-y-1.5">
               <SelectField
@@ -265,7 +288,12 @@ export const LeadConvertToCustomerDrawer = ({
               ]}
             />
           )}
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+          <TextareaField
+            name="notes"
+            placeholder={tPh("notes")}
+            label={t("leads.fields.notes")}
+            rows={3}
+          />
         </form>
       </FormProvider>
     </FormDrawer>

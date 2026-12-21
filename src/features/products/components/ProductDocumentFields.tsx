@@ -27,6 +27,7 @@ export const ProductDocumentFields = ({
   onPickFile: (file: File) => void;
 }) => {
   const t = useTranslations("products.documents");
+  const tPh = useTranslations("placeholders");
   const input = useRef<HTMLInputElement>(null);
   const form = useFormContext<ProductDocumentFormValues>();
   return (
@@ -39,11 +40,16 @@ export const ProductDocumentFields = ({
       />
       <InputField<ProductDocumentFormValues>
         name="displayName"
+        placeholder={tPh("documentName")}
         label={t("fields.displayName")}
         required
       />
       <DatePickerField<ProductDocumentFormValues> name="documentDate" label={t("fields.date")} />
-      <TextareaField<ProductDocumentFormValues> name="notes" label={t("fields.notes")} />
+      <TextareaField<ProductDocumentFormValues>
+        name="notes"
+        placeholder={tPh("notes")}
+        label={t("fields.notes")}
+      />
       <SwitchField<ProductDocumentFormValues> name="allowAiRead" label={t("fields.allowAiRead")} />
       <div className="space-y-2">
         <AppButton type="button" variant="outline" onClick={() => input.current?.click()}>

@@ -7,7 +7,7 @@ import { CircleDollarSign, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { AppButton, InputField, MoneyField, SectionCard } from "@/shared/components";
+import { AppButton, FormSection, InputField, MoneyField } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { randomInt } from "@/shared/utils/autofill.utils";
@@ -88,7 +88,9 @@ export const ProjectFinancialDetailsSection = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.financialDetails");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const detailsQuery = useQuery(projectQueries.financialDetails(projectId));
   const breakdown = detailsQuery.data?.costBreakdown ?? null;
@@ -249,9 +251,9 @@ export const ProjectFinancialDetailsSection = ({
   };
 
   return (
-    <SectionCard
+    <FormSection
       title={t("costTitle")}
-      titleIcon={CircleDollarSign}
+      icon={<CircleDollarSign className="size-5" />}
       headerRight={
         canUpdate &&
         ENV.IS_LOCAL && (
@@ -289,9 +291,11 @@ export const ProjectFinancialDetailsSection = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&_[data-field]>:first-child]:min-h-8">
             <InputField<CostValues>
               name="PERSONNEL"
+              tooltip={tTip("project.personnelCost")}
               label={t("categories.PERSONNEL")}
               type="number"
               min={0}
+              unit="đ"
               disabled
               className="disabled:bg-muted disabled:text-muted-foreground caret-transparent select-none disabled:border-solid"
             />
@@ -299,9 +303,12 @@ export const ProjectFinancialDetailsSection = ({
             {suggestedField("OPERATIONS")}
             <InputField<CostValues>
               name="OTHER"
+              tooltip={tTip("project.otherCost")}
+              placeholder={tPh("money")}
               label={t("categories.OTHER")}
               type="number"
               min={0}
+              unit="đ"
             />
           </div>
           {canUpdate && (
@@ -311,6 +318,6 @@ export const ProjectFinancialDetailsSection = ({
           )}
         </form>
       </FormProvider>
-    </SectionCard>
+    </FormSection>
   );
 };

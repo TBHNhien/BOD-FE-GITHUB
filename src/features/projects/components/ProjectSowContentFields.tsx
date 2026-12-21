@@ -30,6 +30,7 @@ export const ProjectSowContentFields = ({
   phases: readonly ProjectPhase[];
 }) => {
   const t = useTranslations("projects.sows");
+  const tPh = useTranslations("placeholders");
 
   const addendaQuery = useQuery({
     ...projectQueries.addenda(projectId, { ...DOSSIER_LIST_PARAMS, status: "SIGNED" }),
@@ -50,8 +51,18 @@ export const ProjectSowContentFields = ({
 
   return (
     <>
-      <InputField<SowVersionFormValues> name="name" label={t("fields.name")} required />
-      <TextareaField<SowVersionFormValues> name="summary" label={t("fields.summary")} rows={2} />
+      <InputField<SowVersionFormValues>
+        name="name"
+        placeholder={tPh("sowName")}
+        label={t("fields.name")}
+        required
+      />
+      <TextareaField<SowVersionFormValues>
+        name="summary"
+        placeholder={tPh("sowSummary")}
+        label={t("fields.summary")}
+        rows={2}
+      />
       <MultiSelectField<SowVersionFormValues>
         name="phaseIds"
         showSelectAll
@@ -67,26 +78,31 @@ export const ProjectSowContentFields = ({
       />
       <TextareaField<SowVersionFormValues>
         name="scopeText"
+        placeholder={tPh("scopeText")}
         label={t("fields.scopeText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="deliverablesText"
+        placeholder={tPh("deliverablesText")}
         label={t("fields.deliverablesText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="acceptanceCriteriaText"
+        placeholder={tPh("acceptanceCriteriaText")}
         label={t("fields.acceptanceCriteriaText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="outOfScopeText"
+        placeholder={tPh("outOfScopeText")}
         label={t("fields.outOfScopeText")}
         rows={3}
       />
       <TextareaField<SowVersionFormValues>
         name="customerResponsibilitiesText"
+        placeholder={tPh("customerResponsibilitiesText")}
         label={t("fields.customerResponsibilitiesText")}
         rows={3}
       />

@@ -64,6 +64,7 @@ interface LeadConvertDrawerProps {
 
 export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -176,9 +177,14 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
           }}
           className="space-y-4"
         >
-          <InputField name="opportunityName" label={t("opportunities.fields.name")} />
+          <InputField
+            name="opportunityName"
+            placeholder={tPh("opportunityName")}
+            label={t("opportunities.fields.name")}
+          />
           <SelectField
             name="opportunityType"
+            tooltip={t("tooltips.opportunityType")}
             label={t("opportunities.fields.type")}
             required
             options={CRM_OPPORTUNITY_TYPES.map((value) => ({
@@ -188,12 +194,16 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
           />
           <MoneyField
             name="expectedValue"
+            tooltip={t("tooltips.expectedValue")}
+            placeholder={tPh("money")}
             label={t("opportunities.fields.expectedValue")}
             required
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField
               name="probability"
+              tooltip={t("tooltips.probability")}
+              placeholder={tPh("probability")}
               label={t("opportunities.fields.probability")}
               type="number"
               required
@@ -214,6 +224,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
             <div className="space-y-1.5">
               <SelectField
                 name="partnerId"
+                tooltip={t("tooltips.convertPartner")}
                 label={t("leads.fields.partner")}
                 searchable
                 options={[
@@ -234,6 +245,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
           {owners.length > 0 && (
             <SelectField
               name="ownerUserId"
+              tooltip={t("tooltips.owner")}
               label={t("leads.fields.owner")}
               searchable
               options={[
@@ -242,7 +254,12 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
               ]}
             />
           )}
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+          <TextareaField
+            name="notes"
+            placeholder={tPh("notes")}
+            label={t("leads.fields.notes")}
+            rows={3}
+          />
         </form>
       </FormProvider>
     </FormDrawer>

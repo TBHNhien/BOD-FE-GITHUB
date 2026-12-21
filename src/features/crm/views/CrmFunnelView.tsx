@@ -52,6 +52,8 @@ const FILTER_PARSERS = {
   industryId: parseAsInteger,
 };
 
+const PRIORITY_LEADS_LIMIT = 5;
+
 export const CrmFunnelView = () => {
   const t = useTranslations("crm");
   const { can } = usePermissions();
@@ -87,16 +89,10 @@ export const CrmFunnelView = () => {
   const data = funnelQuery.data;
 
   const priorityLeadsQuery = useQuery({
-    ...crmQueries.leads({
-      priority: "HIGH",
-      page: 1,
-      pageSize: 20,
-      sortBy: "expectedValue",
-      sortDir: "desc",
-    }),
+    ...crmQueries.priorityTopLeads(PRIORITY_LEADS_LIMIT),
     enabled: can("CrmLead.ReadAll"),
   });
-  const priorityLeads = (priorityLeadsQuery.data?.items ?? []).slice(0, 5);
+  const priorityLeads = priorityLeadsQuery.data?.items ?? [];
   const activeFilterCount =
     (filters.fromDate ? 1 : 0) +
     (filters.toDate ? 1 : 0) +

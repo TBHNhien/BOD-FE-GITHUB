@@ -86,7 +86,9 @@ const SaasCategoryFormBody = ({
   onPendingChange: (pending: boolean) => void;
 }) => {
   const t = useTranslations("saasCategories");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const { can } = usePermissions();
@@ -284,9 +286,15 @@ const SaasCategoryFormBody = ({
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <MoneyField<SaasCategoryFormValues> name="price" label={t("fields.price")} />
+          <MoneyField<SaasCategoryFormValues>
+            name="price"
+            tooltip={tTip("catalog.packagePrice")}
+            placeholder={tPh("money")}
+            label={t("fields.price")}
+          />
           <SelectField<SaasCategoryFormValues>
             name="billingCycle"
+            tooltip={tTip("catalog.packageBillingCycle")}
             label={t("fields.billingCycle")}
             options={SAAS_BILLING_CYCLES.map((cycle) => ({
               value: cycle,
@@ -312,6 +320,7 @@ const SaasCategoryFormBody = ({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <InputField<SaasCategoryFormValues>
             name="sortOrder"
+            tooltip={tTip("catalog.sortOrder")}
             label={t("fields.sortOrder")}
             placeholder={t("placeholders.sortOrder")}
           />

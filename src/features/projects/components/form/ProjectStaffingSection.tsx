@@ -74,6 +74,8 @@ const EMPTY_ROLES: readonly ProjectResourceRoleOption[] = [];
 
 export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail }) => {
   const t = useTranslations("projects.staffing");
+  const tPh = useTranslations("placeholders");
+  const tTips = useTranslations("projects.tooltips");
   const { control, setValue, getValues } = useFormContext<ProjectFormValues>();
   const catalog = useLookupsRoles();
   const rows = buildRows(catalog ?? [], project, catalog !== null);
@@ -96,6 +98,12 @@ export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail })
         unitCostOverride: null,
         notes: item.notes ?? null,
       });
+    }
+    // Vai trò chưa có dữ liệu mặc định 0 người — user chỉ nhập vai trò dự án dùng.
+    for (const role of catalog) {
+      const key = resourceFormKey(role.id);
+      if (getValues(`resources.${key}`)) continue;
+      setValue(`resources.${key}`, { quantity: 0, unitCostOverride: null, notes: null });
     }
   }, [catalog, getValues, project, setValue]);
 
@@ -130,9 +138,12 @@ export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail })
               </div>
               <InputField<ProjectFormValues>
                 name={`resources.${row.key}.quantity`}
+                placeholder={tPh("quantity")}
                 label={t("headcount")}
+                tooltip={tTips("headcount")}
                 type="number"
                 min={0}
+                initialValue={0}
               />
             </div>
           ))}

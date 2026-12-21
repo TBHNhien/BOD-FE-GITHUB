@@ -3,7 +3,7 @@ import { PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
-    <div className="mb-5 flex items-start gap-3">
+    <div className="mb-5 flex items-center gap-3">
       <Skeleton className="size-10 shrink-0 rounded-full" />
       <div className="min-w-0 space-y-1.5">
         <Skeleton className="h-5 w-44" />

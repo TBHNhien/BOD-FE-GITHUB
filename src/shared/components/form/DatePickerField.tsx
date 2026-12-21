@@ -1,13 +1,15 @@
 "use client";
 
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { DateInput } from "./DateInput";
 
 export interface DatePickerFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
   label: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   /** Chặn chọn ngày ngoài khoảng (`YYYY-MM-DD`) — VD: ngày kết thúc không trước ngày bắt đầu. */
   minDate?: string;
@@ -19,6 +21,7 @@ export const DatePickerField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
+  tooltip,
   disabled,
   minDate,
   maxDate,
@@ -36,10 +39,7 @@ export const DatePickerField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             <DateInput
               id={name}
               name={field.name}

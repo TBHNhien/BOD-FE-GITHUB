@@ -55,6 +55,8 @@ const ResourceRoleFormBody = ({
   onPendingChange: (pending: boolean) => void;
 }) => {
   const t = useTranslations("resourceRoles");
+  const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const { can } = usePermissions();
@@ -124,12 +126,15 @@ const ResourceRoleFormBody = ({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <MoneyField<ResourceRoleFormValues>
             name="defaultUnitCost"
+            tooltip={tTip("catalog.resourceRoleCost")}
+            placeholder={tPh("unitCost")}
             label={t("fields.defaultUnitCost")}
             currency={source?.currency ?? "VND"}
             required
           />
           <InputField<ResourceRoleFormValues>
             name="sortOrder"
+            placeholder={tPh("sortOrder")}
             label={t("fields.sortOrder")}
             helperText={t("hints.sortOrder")}
             type="number"

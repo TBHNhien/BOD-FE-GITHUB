@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
@@ -13,7 +13,7 @@ import { AppButton, Page } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { useProjectScope } from "../context/project-scope";
-import { projectKeys } from "../queries/project.queries";
+import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { createProject, uploadProjectLogo } from "../services/project.service";
 import { buildProjectAutofillValues } from "../utils/project.autofill";
@@ -31,7 +31,12 @@ export const ProjectCreateView = () => {
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
-  const { isDx, paths } = useProjectScope();
+  const { isDx, paths, isDigitalTransformation } = useProjectScope();
+  // Cùng query key với khối Cơ cấu nhân sự → dùng chung cache.
+  const lookups = useQuery({
+    ...projectQueries.lookups({ isDigitalTransformation }),
+    enabled: can("Project.ReadAll"),
+  });
 
   const [pendingLogoFile, setPendingLogoFile] = useState<File | null>(null);
 
@@ -90,7 +95,11 @@ export const ProjectCreateView = () => {
             type="button"
             variant="outline"
             leftIcon={<Zap className="text-warning size-4" />}
-            onClick={() => form.reset(buildProjectAutofillValues(), { keepDefaultValues: false })}
+            onClick={() =>
+              form.reset(buildProjectAutofillValues(lookups.data?.resourceRoles), {
+                keepDefaultValues: false,
+              })
+            }
           >
             {tCommon("autofill")}
           </AppButton>

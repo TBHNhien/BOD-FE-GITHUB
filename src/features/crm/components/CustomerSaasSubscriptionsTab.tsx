@@ -107,6 +107,7 @@ const CustomerSaasSubscriptionDrawer = ({
   const t = useTranslations("crm");
   const tEntry = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const isEdit = record !== null;
@@ -353,6 +354,7 @@ const CustomerSaasSubscriptionDrawer = ({
 
           <SelectField<SubscriptionFormValues>
             name="productId"
+            tooltip={tTip("subscription.product")}
             label={tEntry("saas.fields.product")}
             required
             options={productOptions}
@@ -369,6 +371,7 @@ const CustomerSaasSubscriptionDrawer = ({
 
           <MoneyField<SubscriptionFormValues>
             name="mrr"
+            tooltip={t("tooltips.mrr")}
             label={tEntry("saas.fields.mrr")}
             placeholder={tEntry("notEnteredPlaceholder")}
             helperText={
@@ -383,11 +386,13 @@ const CustomerSaasSubscriptionDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <DatePickerField<SubscriptionFormValues>
               name="startDate"
+              tooltip={tTip("subscription.startDate")}
               label={tEntry("saas.fields.startDate")}
               required
             />
             <DatePickerField<SubscriptionFormValues>
               name="endDate"
+              tooltip={tTip("subscription.endDate")}
               label={tEntry("saas.fields.endDate")}
             />
           </div>
@@ -395,6 +400,7 @@ const CustomerSaasSubscriptionDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <SelectField<SubscriptionFormValues>
               name="status"
+              tooltip={tTip("subscription.status")}
               label={tEntry("saas.fields.status")}
               required
               options={SAAS_SUBSCRIPTION_STATUSES.map((status) => ({
@@ -404,6 +410,7 @@ const CustomerSaasSubscriptionDrawer = ({
             />
             <DatePickerField<SubscriptionFormValues>
               name="renewedAt"
+              tooltip={tTip("subscription.renewedAt")}
               label={tEntry("saas.fields.renewedAt")}
             />
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type InputHTMLAttributes } from "react";
+import { useEffect, useState, type InputHTMLAttributes } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -11,7 +11,7 @@ import {
   type Path,
 } from "react-hook-form";
 import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { cn } from "@/shared/utils/cn";
 import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
 import { AppButton } from "../data-display/AppButton";
@@ -24,9 +24,13 @@ export interface InputFieldProps<TValues extends FieldValues> extends Omit<
   name: Path<TValues>;
   label: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   helperText?: string;
   /** Đơn vị hiển thị ở cuối ô số (VD: `%`, `ngày`). */
   unit?: string;
+  /** Ô số: giá trị ban đầu khi form chưa có (kể cả sau `reset`) — nạp lặng lẽ, không đánh dấu form đã sửa. */
+  initialValue?: number;
 }
 
 /** Số chữ số thập phân suy từ `step` (`"0.5"` → 1, `"0.01"` → 2, mặc định số nguyên). */
@@ -45,10 +49,12 @@ const NumberFieldInput = <TValues extends FieldValues>({
   step,
   min,
   unit,
+  initialValue,
   className,
   ...rest
 }: {
   field: ControllerRenderProps<TValues, Path<TValues>>;
+  initialValue?: number;
   step: InputHTMLAttributes<HTMLInputElement>["step"];
   min: InputHTMLAttributes<HTMLInputElement>["min"];
   unit?: string;
@@ -56,8 +62,16 @@ const NumberFieldInput = <TValues extends FieldValues>({
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "onChange" | "type" | "step" | "min"
 >) => {
+  const { setValue } = useFormContext<TValues>();
   const [draft, setDraft] = useState<string | null>(null);
   const fieldValue = typeof field.value === "number" ? field.value : null;
+  const missing = field.value === undefined || field.value === null;
+
+  useEffect(() => {
+    if (missing && initialValue !== undefined) {
+      setValue(field.name, initialValue as never, { shouldDirty: false, shouldValidate: false });
+    }
+  }, [missing, initialValue, setValue, field.name]);
   const canonical = draft ?? numberToNumericText(fieldValue);
 
   return (
@@ -86,8 +100,10 @@ export const InputField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
+  tooltip,
   helperText,
   unit,
+  initialValue,
   disabled,
   type = "text",
   className,
@@ -111,10 +127,7 @@ export const InputField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             {type === "number" ? (
               <NumberFieldInput
                 {...rest}
@@ -123,6 +136,7 @@ export const InputField = <TValues extends FieldValues>({
                 step={step}
                 min={min}
                 unit={unit}
+                initialValue={initialValue}
                 disabled={isDisabled}
                 aria-invalid={Boolean(errorMessage)}
                 className={cn("bg-background h-9", className)}

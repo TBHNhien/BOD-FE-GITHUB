@@ -48,6 +48,7 @@ export const ProductFormFields = ({
   canReadLookups = false,
 }: ProductFormFieldsProps) => {
   const tSections = useTranslations("products.sections");
+  const tPh = useTranslations("placeholders");
   const tFields = useTranslations("products.fields");
   const tHints = useTranslations("products.hints");
   const tCommon = useTranslations("common");
@@ -232,6 +233,7 @@ export const ProductFormFields = ({
           <div className="w-full max-w-sm">
             <MoneyField<ProductFormValues>
               name="initialCost"
+              placeholder={tPh("money")}
               label={tFinance("amount")}
               helperText={tFinance("dateHint")}
             />

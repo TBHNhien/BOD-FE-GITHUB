@@ -192,6 +192,7 @@ const SubscriptionRowEditor = ({
 }: SubscriptionRowEditorProps) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const [customerDrawerOpen, setCustomerDrawerOpen] = useState(false);
@@ -370,6 +371,7 @@ const SubscriptionRowEditor = ({
             {canPickPartner ? (
               <SelectField<SaasSubscriptionFormValues>
                 name="partnerId"
+                tooltip={tTip("subscription.partner")}
                 label={t("saas.fields.customerName")}
                 required
                 options={partnerOptions}
@@ -397,6 +399,7 @@ const SubscriptionRowEditor = ({
             )}
             <SelectField<SaasSubscriptionFormValues>
               name="productId"
+              tooltip={tTip("subscription.product")}
               label={t("saas.fields.product")}
               required
               options={productOptions}
@@ -439,15 +442,18 @@ const SubscriptionRowEditor = ({
             />
             <DatePickerField<SaasSubscriptionFormValues>
               name="startDate"
+              tooltip={tTip("subscription.startDate")}
               label={t("saas.fields.startDate")}
               required
             />
             <DatePickerField<SaasSubscriptionFormValues>
               name="endDate"
+              tooltip={tTip("subscription.endDate")}
               label={t("saas.fields.endDate")}
             />
             <SelectField<SaasSubscriptionFormValues>
               name="status"
+              tooltip={tTip("subscription.status")}
               label={t("saas.fields.status")}
               required
               options={SAAS_SUBSCRIPTION_STATUSES.map((s) => ({
@@ -457,6 +463,7 @@ const SubscriptionRowEditor = ({
             />
             <DatePickerField<SaasSubscriptionFormValues>
               name="renewedAt"
+              tooltip={tTip("subscription.renewedAt")}
               label={t("saas.fields.renewedAt")}
             />
             <div className="sm:col-span-2 xl:col-span-4">

@@ -2,7 +2,7 @@
 
 import type { TextareaHTMLAttributes } from "react";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { Textarea } from "@/shared/ui/textarea";
 import { cn } from "@/shared/utils/cn";
 
@@ -13,12 +13,15 @@ export interface TextareaFieldProps<TValues extends FieldValues> extends Omit<
   name: Path<TValues>;
   label?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
 }
 
 export const TextareaField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
+  tooltip,
   disabled,
   rows = 3,
   className,
@@ -37,10 +40,12 @@ export const TextareaField = <TValues extends FieldValues>({
         return (
           <div className="space-y-1.5" data-field={name}>
             {Boolean(label) && (
-              <Label htmlFor={name} className="text-foreground text-sm font-medium">
-                {label}
-                {required && <span className="text-destructive ml-0.5">*</span>}
-              </Label>
+              <FieldLabel
+                htmlFor={name}
+                label={label ?? ""}
+                required={required}
+                tooltip={tooltip}
+              />
             )}
             <Textarea
               {...rest}

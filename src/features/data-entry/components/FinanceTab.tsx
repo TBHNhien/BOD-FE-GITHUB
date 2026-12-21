@@ -177,6 +177,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           <div className="max-w-xs">
             <DataEntryNumericField<FinanceFormValues>
               name="taxAmount"
+              tooltip={t("finance.tooltips.taxAmount")}
               label={t("finance.fields.taxAmount")}
             />
           </div>
@@ -198,15 +199,18 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <DataEntryNumericField<FinanceFormValues>
                 name="revTraining"
+                tooltip={t("finance.tooltips.revTraining")}
                 label={t("finance.fields.revTraining")}
               />
               <DataEntryNumericField<FinanceFormValues>
                 name="revOther"
+                tooltip={t("finance.tooltips.revOther")}
                 label={t("finance.fields.revOther")}
               />
             </div>
             <TextareaField<FinanceFormValues>
               name="notes"
+              tooltip={t("finance.tooltips.notes")}
               label={t("finance.fields.notes")}
               placeholder={t("finance.placeholders.notes")}
               required={notesRequired}

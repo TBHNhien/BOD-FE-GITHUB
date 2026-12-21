@@ -63,6 +63,7 @@ export const ProjectAcceptanceFormDrawer = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.acceptances");
+  const tPh = useTranslations("placeholders");
   const tSows = useTranslations("projects.sows");
   const tCommon = useTranslations("common");
   const projectId = String(project.id);
@@ -218,15 +219,26 @@ export const ProjectAcceptanceFormDrawer = ({
             <p className="text-muted-foreground text-xs">{t("lockedHint")}</p>
           )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField<AcceptanceFormValues> name="number" label={t("fields.number")} required />
+            <InputField<AcceptanceFormValues>
+              name="number"
+              placeholder={tPh("acceptanceNumber")}
+              label={t("fields.number")}
+              required
+            />
             <DatePickerField<AcceptanceFormValues>
               name="acceptanceDate"
               label={t("fields.acceptanceDate")}
             />
           </div>
-          <InputField<AcceptanceFormValues> name="name" label={t("fields.name")} required />
+          <InputField<AcceptanceFormValues>
+            name="name"
+            placeholder={tPh("acceptanceName")}
+            label={t("fields.name")}
+            required
+          />
           <TextareaField<AcceptanceFormValues>
             name="resultSummary"
+            placeholder={tPh("resultSummary")}
             label={t("fields.resultSummary")}
             rows={2}
           />
@@ -267,6 +279,7 @@ export const ProjectAcceptanceFormDrawer = ({
                   />
                   <TextareaField<AcceptanceFormValues>
                     name={`phases.${index}.acceptedContent`}
+                    placeholder={tPh("acceptedContent")}
                     label={t("fields.acceptedContent")}
                     rows={2}
                     required
@@ -280,6 +293,7 @@ export const ProjectAcceptanceFormDrawer = ({
                   {valueKind === "MONETARY" && (
                     <MoneyField<AcceptanceFormValues>
                       name={`phases.${index}.acceptedValue`}
+                      placeholder={tPh("money")}
                       label={t("fields.acceptedValue")}
                       currency={currency}
                       required
@@ -300,6 +314,7 @@ export const ProjectAcceptanceFormDrawer = ({
                   />
                   <TextareaField<AcceptanceFormValues>
                     name={`phases.${index}.remainingIssues`}
+                    placeholder={tPh("remainingIssues")}
                     label={t("fields.remainingIssues")}
                     rows={2}
                   />

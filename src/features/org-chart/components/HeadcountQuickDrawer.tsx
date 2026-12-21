@@ -40,6 +40,7 @@ export const HeadcountQuickDrawer = ({
 }: HeadcountQuickDrawerProps) => {
   const t = useTranslations("orgChart");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
 
   const form = useForm<HeadcountFormValues>({
@@ -108,6 +109,7 @@ export const HeadcountQuickDrawer = ({
             </p>
             <InputField<HeadcountFormValues>
               name="headcount"
+              tooltip={tTip("catalog.orgHeadcount")}
               label={t("fields.headcount")}
               placeholder="0"
               required

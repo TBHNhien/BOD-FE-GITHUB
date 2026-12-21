@@ -5,7 +5,7 @@ import { Check, ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { cn } from "@/shared/utils/cn";
@@ -26,6 +26,8 @@ export interface SelectFieldProps<TValues extends FieldValues> {
   searchPlaceholder?: string;
   emptyText?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   /** Gọi sau khi đổi giá trị — dùng để bắt option hành động (VD: Thêm khách hàng). */
   onValueChange?: (value: string) => void;
@@ -257,6 +259,7 @@ export const SelectField = <TValues extends FieldValues>({
   searchPlaceholder,
   emptyText,
   required = false,
+  tooltip,
   disabled,
   onValueChange,
   pinnedOption,
@@ -283,10 +286,7 @@ export const SelectField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             {searchable ? (
               <SearchableSelectControl
                 id={name}

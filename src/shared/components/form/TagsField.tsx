@@ -3,7 +3,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { cn } from "@/shared/utils/cn";
 
 export interface TagsFieldProps<TValues extends FieldValues> {
@@ -13,6 +13,8 @@ export interface TagsFieldProps<TValues extends FieldValues> {
   helperText?: string;
   emptyText?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
 }
 
@@ -26,6 +28,7 @@ export const TagsField = <TValues extends FieldValues>({
   helperText,
   emptyText = "—",
   required = false,
+  tooltip,
   disabled,
 }: TagsFieldProps<TValues>) => {
   const { control } = useFormContext<TValues>();
@@ -60,10 +63,7 @@ export const TagsField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             <div
               aria-invalid={Boolean(errorMessage)}
               className={cn(

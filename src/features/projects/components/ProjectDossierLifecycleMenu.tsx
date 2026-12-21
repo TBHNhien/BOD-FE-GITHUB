@@ -64,6 +64,7 @@ const ReasonDrawer = ({
   documentLabel: string;
 }) => {
   const t = useTranslations("projects.dossier.lifecycle");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const refresh = useProjectDossierRefresh(projectId);
   const resolvedAction = action ?? "cancel";
@@ -132,6 +133,7 @@ const ReasonDrawer = ({
         >
           <TextareaField<TransitionReasonFormValues>
             name="reason"
+            placeholder={tPh("lifecycleReason")}
             label={t("reason")}
             rows={4}
             required={reasonRequired}

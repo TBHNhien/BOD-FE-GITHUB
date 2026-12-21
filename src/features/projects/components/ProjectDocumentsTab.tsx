@@ -94,6 +94,7 @@ export const ProjectDocumentsTab = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.documents");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const { can } = usePermissions();
   // Lookup cần Project.ReadAll — thiếu quyền thì dùng danh sách mã FE đã biết.
@@ -397,7 +398,11 @@ export const ProjectDocumentsTab = ({
                 }}
               />
             </div>
-            <InputField<DocumentFormValues> name="displayName" label={t("fields.displayName")} />
+            <InputField<DocumentFormValues>
+              name="displayName"
+              placeholder={tPh("documentName")}
+              label={t("fields.displayName")}
+            />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <SelectField<DocumentFormValues>
                 name="documentStatus"

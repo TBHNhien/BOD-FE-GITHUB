@@ -66,6 +66,7 @@ const AccountingDocumentFormBody = ({
   onPendingChange,
 }: FormBodyProps) => {
   const t = useTranslations("accountingDocuments");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -167,6 +168,7 @@ const AccountingDocumentFormBody = ({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <InputField<AccountingDocumentFormValues>
             name="year"
+            placeholder={tPh("year")}
             label={t("fields.year")}
             inputMode="numeric"
             required

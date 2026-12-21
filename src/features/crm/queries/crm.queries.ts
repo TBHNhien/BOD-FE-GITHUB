@@ -19,6 +19,7 @@ export const crmKeys = {
   statusBreakdownRoot: () => [...crmKeys.all, "status-breakdown"] as const,
   leadsRoot: () => [...crmKeys.all, "leads"] as const,
   leads: (params: CrmLeadListParams) => [...crmKeys.leadsRoot(), params] as const,
+  priorityTopLeads: (limit: number) => [...crmKeys.leadsRoot(), "priority-top", limit] as const,
   leadDetail: (id: string | number) => [...crmKeys.leadsRoot(), "detail", String(id)] as const,
   opportunitiesRoot: () => [...crmKeys.all, "opportunities"] as const,
   pipeline: (params: CrmPipelineParams) =>
@@ -58,6 +59,14 @@ export const crmQueries = {
     queryOptions({
       queryKey: crmKeys.leads(params),
       queryFn: async ({ signal }) => unwrapApiResult(await crmService.getLeads(params, { signal })),
+      staleTime: 30_000,
+    }),
+
+  priorityTopLeads: (limit: number) =>
+    queryOptions({
+      queryKey: crmKeys.priorityTopLeads(limit),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await crmService.getPriorityTopLeads(limit, { signal })),
       staleTime: 30_000,
     }),
 

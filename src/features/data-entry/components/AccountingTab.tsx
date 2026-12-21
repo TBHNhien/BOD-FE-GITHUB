@@ -317,11 +317,13 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                     key={key}
                     name={key}
                     label={t(`accounting.fields.${key}`)}
+                    tooltip={t(`accounting.tooltips.${key}`)}
                     allowNegative={key === "equity"}
                   />
                 ))}
                 <SelectField<AccountingFormValues>
                   name="closingStatus"
+                  tooltip={t("accounting.tooltips.closingStatus")}
                   label={t("accounting.fields.closingStatus")}
                   options={CLOSING_STATUSES.map((status) => ({
                     value: status,
@@ -349,14 +351,17 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                 <DataEntryNumericField<AccountingFormValues>
                   name="bankBalance"
                   label={t("accounting.fields.bankBalance")}
+                  tooltip={t("accounting.tooltips.bankBalance")}
                 />
                 <DataEntryNumericField<AccountingFormValues>
                   name="cashOnHand"
                   label={t("accounting.fields.cashOnHand")}
+                  tooltip={t("accounting.tooltips.cashOnHand")}
                 />
                 <DataEntryNumericField<AccountingFormValues>
                   name="fundLoan"
                   label={t("accounting.fields.fundLoan")}
+                  tooltip={t("accounting.tooltips.fundLoan")}
                 />
               </div>
             </div>

@@ -11,7 +11,7 @@ import {
   ErrorState,
   InputField,
   MoneyField,
-  SectionCard,
+  FormSection,
   Skeleton,
   StatusBadge,
 } from "@/shared/components";
@@ -41,6 +41,7 @@ export const ProjectAllocationsPanel = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.allocations");
+  const tPh = useTranslations("placeholders");
   const tStatus = useTranslations("projects.phaseStatus");
   const projectId = String(project.id);
   const refresh = useProjectDossierRefresh(projectId);
@@ -103,9 +104,9 @@ export const ProjectAllocationsPanel = ({
   const itemByPhase = new Map(data.items.map((item) => [item.phaseId, item]));
 
   return (
-    <SectionCard
+    <FormSection
       title={t("title")}
-      titleIcon={PieChart}
+      icon={<PieChart className="size-5" />}
       headerRight={
         canUpdate && (
           <AppButton
@@ -188,6 +189,7 @@ export const ProjectAllocationsPanel = ({
                   </div>
                   <MoneyField<AllocationsFormValues>
                     name={`items.${index}.allocatedValue`}
+                    placeholder={tPh("money")}
                     label={t("fields.allocatedValue")}
                     currency={currency}
                     helperText={
@@ -213,10 +215,14 @@ export const ProjectAllocationsPanel = ({
           </ul>
 
           {canUpdate && (
-            <InputField<AllocationsFormValues> name="reason" label={t("fields.reason")} />
+            <InputField<AllocationsFormValues>
+              name="reason"
+              placeholder={tPh("allocationReason")}
+              label={t("fields.reason")}
+            />
           )}
         </form>
       </FormProvider>
-    </SectionCard>
+    </FormSection>
   );
 };

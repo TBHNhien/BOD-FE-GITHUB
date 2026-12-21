@@ -3,7 +3,7 @@
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { AppButton, AppTooltip, NumericInput } from "@/shared/components";
+import { AppButton, AppTooltip, FieldLabel, NumericInput } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndReadable } from "@/shared/utils/format.utils";
 
@@ -13,6 +13,8 @@ export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   mode?: "money" | "number";
   unit?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   allowNegative?: boolean;
   maxFractionDigits?: number;
@@ -33,6 +35,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
   mode = "money",
   unit,
   required = false,
+  tooltip,
   disabled = false,
   allowNegative = false,
   maxFractionDigits,
@@ -60,10 +63,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
         return (
           <div className="space-y-1.5" data-field={name}>
             <div className="flex min-h-5 items-center justify-between gap-2">
-              <label htmlFor={name} className="text-foreground text-sm leading-snug font-medium">
-                {label}
-                {required && <span className="text-destructive ml-0.5">*</span>}
-              </label>
+              <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
               {hasValue && !isDisabled && (
                 <AppTooltip content={t("clearField", { label })}>
                   <AppButton

@@ -31,6 +31,7 @@ export const ProjectPhaseReopenDrawer = ({
   phase: ProjectPhase | null;
 }) => {
   const t = useTranslations("projects.dossier.phaseReopen");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const projectId = String(project.id);
   const refresh = useProjectDossierRefresh(projectId);
@@ -94,6 +95,7 @@ export const ProjectPhaseReopenDrawer = ({
         >
           <TextareaField<TransitionReasonFormValues>
             name="reason"
+            placeholder={tPh("reopenReason")}
             label={t("reason")}
             rows={4}
             required

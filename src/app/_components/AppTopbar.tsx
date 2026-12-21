@@ -1,5 +1,6 @@
 "use client";
 
+import { SHOW_NOTIFICATION_BELL } from "@/shared/config/ui-flags";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -128,7 +129,7 @@ export const AppTopbar = () => {
       */}
 
       <div className="ml-auto flex shrink-0 items-center gap-3">
-        <NotificationBell />
+        {SHOW_NOTIFICATION_BELL && <NotificationBell />}
         {/* Tạm ẩn nút Trợ giúp & QR — bỏ comment để bật lại (nhớ bật lại import CircleHelp, QrCode ở trên).
         {[
           { icon: CircleHelp, label: tCommon("help"), message: tCommon("helpSoon") },

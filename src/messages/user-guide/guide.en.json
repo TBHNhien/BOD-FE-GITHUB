@@ -1956,24 +1956,28 @@
               "title": "Priority Leads",
               "chart": "list",
               "input": [
-                "System Settings → CRM Management → Lead → Priority = High",
+                "System Settings → CRM Management → Lead → Priority (High / Medium / Low) and Status",
                 "System Settings → CRM Management → Opties of that Lead → Expected value"
               ],
-              "formula": "The 5 High-priority Leads with the largest total expected value",
+              "formula": "5 open Leads ordered by Priority (High → Medium → Low), then largest total expected value",
               "calc": [
-                "Only Leads with Priority = High.",
-                "Sorted by the total Expected value of the Lead's Opties, largest first.",
+                "Only open Leads (New, Contacted, Qualified); Converted and Disqualified are skipped.",
+                "High-priority Leads come first. If fewer than 5, Medium Leads fill the list, then Low.",
+                "Within one priority: a larger total Expected value of the Lead's Opties ranks first; on a tie the newer Lead ranks first.",
                 "This list ignores the Overview filters."
               ],
               "example": {
                 "inputs": [
                   ["Lead Company A (High)", "Opties 2 bn + 1 bn"],
-                  ["Lead Company B (High)", "Opty 1.5 bn"]
+                  ["Lead Company B (High)", "Opty 1.5 bn"],
+                  ["Lead Company C (Medium)", "Opty 5 bn"]
                 ],
                 "outputs": [
                   ["Company A", "3 bn", 3],
-                  ["Company B", "1.5 bn", 1.5]
-                ]
+                  ["Company B", "1.5 bn", 1.5],
+                  ["Company C", "5 bn", 5]
+                ],
+                "result": "Company C ranks after A and B because its priority is lower, despite the larger value; it only moves up when there are not enough High Leads."
               }
             },
             {

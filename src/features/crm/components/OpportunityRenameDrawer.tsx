@@ -34,6 +34,7 @@ export const OpportunityRenameDrawer = ({
   opportunity,
 }: OpportunityRenameDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
 
@@ -97,8 +98,18 @@ export const OpportunityRenameDrawer = ({
           }}
           className="space-y-4"
         >
-          <InputField name="name" label={t("opportunities.fields.name")} required />
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+          <InputField
+            name="name"
+            placeholder={tPh("opportunityName")}
+            label={t("opportunities.fields.name")}
+            required
+          />
+          <TextareaField
+            name="notes"
+            placeholder={tPh("notes")}
+            label={t("leads.fields.notes")}
+            rows={3}
+          />
         </form>
       </FormProvider>
     </FormDrawer>

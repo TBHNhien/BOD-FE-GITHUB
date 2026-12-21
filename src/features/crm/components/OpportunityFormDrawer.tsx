@@ -88,6 +88,7 @@ export const OpportunityFormDrawer = ({
   opportunity,
 }: OpportunityFormDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { can } = usePermissions();
@@ -234,10 +235,16 @@ export const OpportunityFormDrawer = ({
           }}
           className="space-y-4"
         >
-          <InputField name="name" label={t("opportunities.fields.name")} required />
+          <InputField
+            name="name"
+            placeholder={tPh("opportunityName")}
+            label={t("opportunities.fields.name")}
+            required
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <SelectField
               name="opportunityType"
+              tooltip={t("tooltips.opportunityType")}
               label={t("opportunities.fields.type")}
               required
               options={CRM_OPPORTUNITY_TYPES.map((value) => ({
@@ -247,6 +254,7 @@ export const OpportunityFormDrawer = ({
             />
             <SelectField
               name="needDescription"
+              tooltip={t("tooltips.needDescription")}
               label={t("leads.fields.needDescription")}
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
@@ -259,6 +267,7 @@ export const OpportunityFormDrawer = ({
             {!isEdit && (
               <SelectField
                 name="stage"
+                tooltip={t("tooltips.stage")}
                 label={t("opportunities.fields.stage")}
                 required
                 // Giống kéo thẻ trên Pipeline: đổi giai đoạn thì gán xác suất mặc định, người dùng vẫn sửa tay được.
@@ -277,12 +286,16 @@ export const OpportunityFormDrawer = ({
           </div>
           <MoneyField
             name="expectedValue"
+            tooltip={t("tooltips.expectedValue")}
+            placeholder={tPh("money")}
             label={t("opportunities.fields.expectedValue")}
             required
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField
               name="probability"
+              tooltip={t("tooltips.probability")}
+              placeholder={tPh("probability")}
               label={t("opportunities.fields.probability")}
               type="number"
               required
@@ -295,6 +308,7 @@ export const OpportunityFormDrawer = ({
           {canReadCustomers ? (
             <SelectField
               name="partnerId"
+              tooltip={t("tooltips.oppPartner")}
               label={t("leads.fields.partner")}
               searchable
               required
@@ -326,6 +340,7 @@ export const OpportunityFormDrawer = ({
           {owners.length > 0 && (
             <SelectField
               name="ownerUserId"
+              tooltip={t("tooltips.owner")}
               label={t("leads.fields.owner")}
               searchable
               options={[
@@ -334,7 +349,12 @@ export const OpportunityFormDrawer = ({
               ]}
             />
           )}
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+          <TextareaField
+            name="notes"
+            placeholder={tPh("notes")}
+            label={t("leads.fields.notes")}
+            rows={3}
+          />
         </form>
       </FormProvider>
     </FormDrawer>

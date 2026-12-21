@@ -55,10 +55,16 @@ export const RoleFormFields = ({
             </div>
           )}
           <div className="md:col-span-1" />
-          <InputField name="name" label={t("fields.name")} placeholder={t("placeholders.name")} />
+          <InputField
+            name="name"
+            label={t("fields.name")}
+            placeholder={t("placeholders.name")}
+            required
+          />
           <InputField
             name="nameEn"
             label={t("fields.nameEn")}
+            required
             placeholder={t("placeholders.nameEn")}
           />
           <div className="md:col-span-2">

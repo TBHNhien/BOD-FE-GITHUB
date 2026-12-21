@@ -100,9 +100,11 @@ export const ProjectPhaseInlineCard = ({
   onCreated,
 }: ProjectPhaseInlineCardProps) => {
   const t = useTranslations("projects.phases");
+  const tPh = useTranslations("placeholders");
   const tStatus = useTranslations("projects.phaseStatus");
   const tPayment = useTranslations("projects.phasePaymentStatus");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
 
   const projectId = String(project.id);
@@ -334,7 +336,12 @@ export const ProjectPhaseInlineCard = ({
           {/* 1. Cơ bản */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-6">
-              <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
+              <InputField<PhaseFormValues>
+                name="name"
+                placeholder={tPh("phaseName")}
+                label={t("fields.name")}
+                required
+              />
             </div>
             <div className="md:col-span-6">
               <SelectField<PhaseFormValues>
@@ -359,11 +366,15 @@ export const ProjectPhaseInlineCard = ({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <MoneyField<PhaseFormValues>
                     name="contractValue"
+                    tooltip={tTip("project.phaseContractValue")}
+                    placeholder={tPh("money")}
                     label={t("fields.contractValue")}
                     currency={currency}
                   />
                   <MoneyField<PhaseFormValues>
                     name="receivedAmount"
+                    tooltip={tTip("project.receivedAmount")}
+                    placeholder={tPh("money")}
                     label={t("fields.receivedAmount")}
                     currency={currency}
                   />
@@ -421,6 +432,7 @@ export const ProjectPhaseInlineCard = ({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <DatePickerField<PhaseFormValues>
                 name="acceptedDate"
+                tooltip={tTip("project.acceptedDate")}
                 label={t("fields.acceptedDate")}
               />
             </div>

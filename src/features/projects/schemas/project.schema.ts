@@ -69,11 +69,6 @@ export const LEGACY_MULTI_INDUSTRY = "__multi__";
 
 export const projectSchema = z
   .object({
-    code: z
-      .string()
-      .trim()
-      .min(1, "Vui lòng nhập mã dự án.")
-      .max(100, "Mã dự án tối đa 100 ký tự."),
     name: z
       .string()
       .trim()
@@ -136,7 +131,6 @@ export const projectSchema = z
 export type ProjectFormValues = z.infer<typeof projectSchema>;
 
 export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
-  code: "",
   name: "",
   description: "",
   customerPartnerId: "none",
@@ -163,7 +157,6 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
 };
 
 export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
-  Code: "code",
   Name: "name",
   Description: "description",
   CustomerPartnerId: "customerPartnerId",
@@ -221,7 +214,7 @@ const updateResourcesOf = (
   const items = current.resources?.items ?? [];
   const onlyLegacy =
     items.length > 0 && items.every((item) => typeof item.resourceRoleId !== "number");
-  if (onlyLegacy && Object.keys(values.resources).length === 0) return {};
+  if (onlyLegacy && Object.values(values.resources).every((row) => row.quantity === 0)) return {};
   return { resources: resourcesOf(values) };
 };
 
@@ -276,7 +269,6 @@ const profileFieldsOf = (
 };
 
 export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues => ({
-  code: record.code,
   name: record.name,
   description: record.description ?? "",
   customerPartnerId: record.customerPartnerId ? String(record.customerPartnerId) : "none",
@@ -308,7 +300,6 @@ export const toProjectCreate = (
   values: ProjectFormValues,
   options?: ProjectWriteOptions,
 ): ProjectCreatePayload => ({
-  code: values.code.trim(),
   ...profileFieldsOf(values, options),
   // Form tạo mới không có ô Kỹ thuật / Giá trị: chưa nhập thì gửi null (không phải "").
   technologyStack: emptyToNull(values.technologyStack),
@@ -334,7 +325,6 @@ export const toProjectUpdate = (
   options?: ProjectWriteOptions,
 ): ProjectUpdatePayload => ({
   ...profileFieldsOf(values, options, current),
-  code: values.code.trim(),
   expectedProjectRevision,
   customerPartnerId:
     values.customerPartnerId === "none" || !values.customerPartnerId.trim()

@@ -86,6 +86,7 @@ export const ProjectSignDrawer = ({
   onSubmit: (values: SignDocumentFormValues) => Promise<ApiResponse<ProjectDossierMutationResult>>;
 }) => {
   const t = useTranslations("projects.dossier.sign");
+  const tPh = useTranslations("placeholders");
   const tPreview = useTranslations("projects.dossier.signPreview");
   const tCommon = useTranslations("common");
   const refresh = useProjectDossierRefresh(projectId);
@@ -237,6 +238,7 @@ export const ProjectSignDrawer = ({
               )}
               <TextareaField<SignDocumentFormValues>
                 name="confirmationDescription"
+                placeholder={tPh("confirmationDescription")}
                 label={t("confirmationDescription")}
                 rows={3}
                 required={confirmationMethod === "OTHER"}
@@ -245,6 +247,7 @@ export const ProjectSignDrawer = ({
           )}
           <TextareaField<SignDocumentFormValues>
             name="missingSignedCopyReason"
+            placeholder={tPh("missingSignedCopyReason")}
             label={t("missingSignedCopyReason")}
             rows={3}
           />

@@ -64,6 +64,7 @@ export const ProjectDocumentFilesPanel = ({
   onChanged: () => Promise<unknown> | void;
 }) => {
   const t = useTranslations("projects.dossier.files");
+  const tPh = useTranslations("placeholders");
   const { confirmDestructive } = useConfirm();
   const inputRef = useRef<HTMLInputElement>(null);
   const [selected, setSelected] = useState<File[]>([]);
@@ -285,7 +286,11 @@ export const ProjectDocumentFilesPanel = ({
                 options={roleOptions}
                 required
               />
-              <InputField<DocumentUploadFormValues> name="caption" label={t("caption")} />
+              <InputField<DocumentUploadFormValues>
+                name="caption"
+                placeholder={tPh("caption")}
+                label={t("caption")}
+              />
             </div>
 
             <AppButton

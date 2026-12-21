@@ -125,6 +125,7 @@ export const CustomerFormDrawer = ({
   redirectOnCreate = true,
 }: CustomerFormDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -389,6 +390,7 @@ export const CustomerFormDrawer = ({
           />
           <InputField
             name="code"
+            placeholder={tPh("customerCode")}
             label={t("customers.fields.code")}
             required
             helperText={t("customers.fields.codeHint")}
@@ -400,6 +402,7 @@ export const CustomerFormDrawer = ({
           {isDigitalTransformation && (
             <SelectField
               name="provinceId"
+              tooltip={t("tooltips.customerProvince")}
               label={t("customers.fields.province")}
               searchable
               required
@@ -412,11 +415,21 @@ export const CustomerFormDrawer = ({
               ]}
             />
           )}
-          <InputField name="name" label={t("customers.fields.name")} required />
+          <InputField
+            name="name"
+            placeholder={tPh("customerName")}
+            label={t("customers.fields.name")}
+            required
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField name="taxCode" label={t("customers.fields.taxCode")} />
+            <InputField
+              name="taxCode"
+              placeholder={tPh("taxCode")}
+              label={t("customers.fields.taxCode")}
+            />
             <SelectField
               name="status"
+              tooltip={t("tooltips.customerStatus")}
               label={t("customers.fields.status")}
               required
               options={[
@@ -429,15 +442,29 @@ export const CustomerFormDrawer = ({
             />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InputField name="contactName" label={t("leads.fields.contactName")} />
-            <InputField name="phone" label={t("leads.fields.phone")} />
+            <InputField
+              name="contactName"
+              placeholder={tPh("personName")}
+              label={t("leads.fields.contactName")}
+            />
+            <InputField name="phone" placeholder={tPh("phone")} label={t("leads.fields.phone")} />
           </div>
-          <InputField name="email" label={t("leads.fields.email")} type="email" />
-          <InputField name="address" label={t("customers.fields.address")} />
+          <InputField
+            name="email"
+            placeholder={tPh("email")}
+            label={t("leads.fields.email")}
+            type="email"
+          />
+          <InputField
+            name="address"
+            placeholder={tPh("address")}
+            label={t("customers.fields.address")}
+          />
           <DatePickerField name="onboardedDate" label={t("customers.fields.onboardedDate")} />
           {industries.length > 0 && (
             <MultiSelectField<CustomerFormValues>
               name="industryIds"
+              tooltip={t("tooltips.customerIndustry")}
               showSelectAll
               label={t("leads.fields.industry")}
               options={industries.map((item) => ({ value: item.id, label: item.label }))}
@@ -450,6 +477,7 @@ export const CustomerFormDrawer = ({
           {owners.length > 0 && (
             <SelectField
               name="ownerUserId"
+              tooltip={t("tooltips.owner")}
               label={t("leads.fields.owner")}
               searchable
               options={[
@@ -458,7 +486,12 @@ export const CustomerFormDrawer = ({
               ]}
             />
           )}
-          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+          <TextareaField
+            name="notes"
+            placeholder={tPh("notes")}
+            label={t("leads.fields.notes")}
+            rows={3}
+          />
         </form>
       </FormProvider>
     </FormDrawer>

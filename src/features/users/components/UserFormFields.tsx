@@ -28,6 +28,7 @@ export const UserFormFields = ({
   systemUser = false,
 }: UserFormFieldsProps) => {
   const t = useTranslations("users");
+  const tTip = useTranslations("fieldTooltips");
 
   return (
     <div className="space-y-5">
@@ -41,6 +42,7 @@ export const UserFormFields = ({
             <InputField
               name="email"
               label={t("fields.email")}
+              required
               placeholder={t("placeholders.email")}
               type="email"
               autoComplete="off"
@@ -61,6 +63,7 @@ export const UserFormFields = ({
           <InputField
             name="firstName"
             label={t("fields.firstName")}
+            required
             placeholder={t("placeholders.firstName")}
           />
           <InputField
@@ -75,6 +78,7 @@ export const UserFormFields = ({
               <InputField
                 name="password"
                 label={t("fields.password")}
+                required
                 placeholder={t("placeholders.password")}
                 type="password"
                 autoComplete="new-password"
@@ -83,6 +87,7 @@ export const UserFormFields = ({
               <InputField
                 name="confirmPassword"
                 label={t("fields.confirmPassword")}
+                required
                 placeholder={t("placeholders.confirmPassword")}
                 type="password"
                 autoComplete="new-password"
@@ -102,6 +107,7 @@ export const UserFormFields = ({
             {canPickRole ? (
               <SelectField
                 name="roleId"
+                tooltip={tTip("catalog.userRole")}
                 label={t("fields.role")}
                 options={roleOptions}
                 placeholder={t("placeholders.role")}

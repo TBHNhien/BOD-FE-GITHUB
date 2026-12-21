@@ -53,7 +53,9 @@ const FolderFormBody = ({
   onPendingChange,
 }: FormBodyProps) => {
   const t = useTranslations("documents.manage");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   // Tên và vị trí của thư mục SharePoint do lần đồng bộ quyết định (§4.1e).
@@ -170,6 +172,8 @@ const FolderFormBody = ({
         </div>
         <InputField<DocumentFolderFormValues>
           name="sortOrder"
+          tooltip={tTip("catalog.sortOrder")}
+          placeholder={tPh("sortOrder")}
           label={t("fields.sortOrder")}
           inputMode="numeric"
         />

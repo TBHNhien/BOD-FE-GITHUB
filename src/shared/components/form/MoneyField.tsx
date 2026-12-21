@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { formatVndReadable } from "@/shared/utils/format.utils";
 import { NumericInput } from "./NumericInput";
 
@@ -14,6 +14,8 @@ export interface MoneyFieldProps<TValues extends FieldValues> {
   /** Mã tiền tệ ISO; VND hiển thị `đ` và gợi ý đọc nhanh (tỷ/triệu). */
   currency?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   allowNegative?: boolean;
   /** Mặc định: VND 0 (đồng không có phần lẻ), loại tiền khác 2. */
@@ -32,6 +34,7 @@ export const MoneyField = <TValues extends FieldValues>({
   label,
   currency = "VND",
   required = false,
+  tooltip,
   disabled,
   allowNegative = false,
   maxFractionDigits,
@@ -57,10 +60,7 @@ export const MoneyField = <TValues extends FieldValues>({
         return (
           <div className="space-y-1.5" data-field={name}>
             <div className="flex flex-wrap items-center gap-2">
-              <Label htmlFor={name} className="text-foreground text-sm font-medium">
-                {label}
-                {required && <span className="text-destructive ml-0.5">*</span>}
-              </Label>
+              <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
               {labelAddon}
             </div>
             <NumericInput

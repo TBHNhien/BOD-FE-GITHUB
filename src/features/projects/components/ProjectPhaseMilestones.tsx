@@ -236,15 +236,18 @@ export const ProjectPhaseMilestones = ({
                           <SelectField<MilestoneFormValues>
                             name={`milestones.${index}.status`}
                             label={t("status")}
+                            tooltip={t("tooltips.status")}
                             options={statusOptions}
                           />
                           <DatePickerField<MilestoneFormValues>
                             name={`milestones.${index}.plannedDate`}
                             label={t("planned")}
+                            tooltip={t("tooltips.planned")}
                           />
                           <DatePickerField<MilestoneFormValues>
                             name={`milestones.${index}.actualDate`}
                             label={t("actual")}
+                            tooltip={t("tooltips.actual")}
                           />
                         </div>
                       </div>

@@ -39,6 +39,7 @@ const CategoryFormBody = ({
   onPendingChange: (pending: boolean) => void;
 }) => {
   const t = useTranslations("accountingDocuments.categories");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
@@ -106,6 +107,7 @@ const CategoryFormBody = ({
         />
         <InputField<AccountingCategoryFormValues>
           name="sortOrder"
+          placeholder={tPh("sortOrder")}
           label={t("fields.sortOrder")}
           inputMode="numeric"
           helperText={t("hints.sortOrder")}

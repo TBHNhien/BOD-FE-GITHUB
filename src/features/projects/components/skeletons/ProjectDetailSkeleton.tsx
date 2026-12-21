@@ -3,9 +3,9 @@ import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/c
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
-    <div className="mb-5 flex items-start gap-3">
+    <div className="mb-5 flex items-center gap-3">
       <Skeleton className="size-10 shrink-0 rounded-full" />
-      <Skeleton className="mt-2.5 h-5 w-44" />
+      <Skeleton className="h-5 w-44" />
     </div>
     <div className="min-w-0 space-y-4">{children}</div>
   </div>
@@ -59,6 +59,14 @@ const ProjectFormBody = () => (
     <FormSectionSkeleton>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Fields count={3} />
+      </div>
+    </FormSectionSkeleton>
+
+    {/* Cơ cấu chi phí (ProjectFinancialDetailsSection): dòng tổng + lưới 2 cột 4 ô */}
+    <FormSectionSkeleton>
+      <Skeleton className="h-4 w-56 max-w-full" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Fields count={4} />
       </div>
     </FormSectionSkeleton>
   </div>

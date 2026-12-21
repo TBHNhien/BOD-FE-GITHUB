@@ -1,13 +1,15 @@
 "use client";
 
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { MonthInput } from "./MonthInput";
 
 export interface MonthPickerFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
   label: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   /** Chặn chọn tháng ngoài khoảng (`YYYY-MM`). */
   minMonth?: string;
@@ -18,6 +20,7 @@ export const MonthPickerField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
+  tooltip,
   disabled,
   minMonth,
   maxMonth,
@@ -34,10 +37,7 @@ export const MonthPickerField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             <MonthInput
               id={name}
               name={field.name}

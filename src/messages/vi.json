@@ -1,4 +1,106 @@
 {
+  "placeholders": {
+    "acceptanceCriteriaText": "VD: Chạy ổn định, không còn lỗi mức nghiêm trọng",
+    "acceptanceName": "VD: Biên bản nghiệm thu giai đoạn 1",
+    "acceptanceNumber": "VD: NT-01/2026",
+    "acceptedContent": "VD: Hoàn thành module quản lý khách hàng",
+    "addendumName": "VD: Phụ lục gia hạn thời gian",
+    "addendumNumber": "VD: PL-01/2026",
+    "addendumReason": "VD: Khách hàng yêu cầu bổ sung hạng mục",
+    "address": "VD: 123 Nguyễn Huệ, Quận 1, TP.HCM",
+    "allocationReason": "VD: Phân bổ theo tỷ lệ khối lượng hoàn thành",
+    "caption": "VD: Bản scan hợp đồng có chữ ký",
+    "changeSummary": "VD: Gia hạn thời gian thực hiện thêm 2 tháng",
+    "companyName": "VD: Công ty Cổ phần XYZ",
+    "confirmationDescription": "VD: Khách hàng xác nhận qua email ngày 15/12",
+    "contractName": "VD: Hợp đồng triển khai phần mềm",
+    "contractNumber": "VD: HD-2026/001",
+    "correctionReason": "VD: Nhập sai giá trị hợp đồng ban đầu",
+    "costNote": "VD: Chi phí hạ tầng tháng 12",
+    "currency": "VD: VND",
+    "customerCode": "VD: KH-0001",
+    "customerName": "VD: Công ty TNHH ABC",
+    "customerResponsibilitiesText": "VD: Cung cấp dữ liệu và người đầu mối kiểm thử",
+    "deliverablesText": "VD: Mã nguồn, tài liệu hướng dẫn, môi trường triển khai",
+    "documentName": "VD: Tài liệu hướng dẫn sử dụng",
+    "documentName2": "VD: Giấy phép kinh doanh",
+    "email": "VD: ten@congty.vn",
+    "itemName": "VD: Chi phí triển khai",
+    "lifecycleReason": "VD: Khách hàng yêu cầu tạm dừng dự án",
+    "lostReason": "VD: Khách hàng chọn nhà cung cấp khác",
+    "missingSignedCopyReason": "VD: Chưa nhận được bản ký từ khách hàng",
+    "money": "VD: 500.000.000",
+    "monthlyBudget": "VD: 500",
+    "notes": "VD: Khách hàng ưu tiên liên hệ buổi sáng",
+    "opportunityName": "VD: Triển khai MebiCRM cho Công ty ABC",
+    "outOfScopeText": "VD: Tích hợp hệ thống kế toán của bên thứ ba",
+    "paymentTerms": "VD: Thanh toán 3 đợt: 30% – 40% – 30%",
+    "personName": "VD: Nguyễn Văn A",
+    "phaseName": "VD: Giai đoạn 1 – Khảo sát",
+    "phone": "VD: 0901 234 567",
+    "probability": "VD: 50",
+    "projectDescription": "VD: Triển khai hệ thống quản lý khách hàng",
+    "projectName": "VD: Nền tảng MebiCRM",
+    "quantity": "VD: 3",
+    "remainingIssues": "VD: Còn 2 lỗi giao diện nhỏ cần chỉnh",
+    "reopenReason": "VD: Khách hàng yêu cầu bổ sung hạng mục",
+    "resultSummary": "VD: Hoàn thành 100% hạng mục giai đoạn 1",
+    "scheduleTitle": "VD: Đợt 1 – Thanh toán đợt đầu",
+    "scopeText": "VD: Xây dựng chức năng quản lý khách hàng, cơ hội và báo cáo",
+    "signerTitle": "VD: Giám đốc",
+    "sortOrder": "VD: 1",
+    "sowName": "VD: SOW giai đoạn 1",
+    "sowSummary": "VD: Phát triển module quản lý khách hàng",
+    "taxCode": "VD: 0312345678",
+    "unitCost": "VD: 30.000.000",
+    "validDays": "VD: 30",
+    "valueDelta": "VD: 50.000.000",
+    "year": "VD: 2026"
+  },
+  "fieldTooltips": {
+    "subscription": {
+      "partner": "Khách hàng CRM thuê bao. Dùng cho khối Tình Trạng Khách Hàng trên màn MebiOS.",
+      "product": "Sản phẩm MebiOS khách thuê. Dùng cho khối Doanh Thu Theo SubSystem & Số Lượng Khách Hàng.",
+      "startDate": "Từ ngày này thuê bao được tính là đang chạy và MRR được cộng vào doanh thu MebiOS.",
+      "endDate": "Ngày thuê bao hết hạn. Nhóm Cần gia hạn trên màn MebiOS tính theo ngày này.",
+      "status": "Chỉ thuê bao Mới, Đang hoạt động hoặc Đã gia hạn, trong khoảng Ngày bắt đầu – Ngày kết thúc, mới được tính là đang chạy. Đã huỷ hoặc Ngừng hoạt động không được tính.",
+      "renewedAt": "Ngày gia hạn gần nhất, chỉ lưu để tra cứu. Nhóm Cần gia hạn tính theo Ngày kết thúc, không dùng ô này.",
+      "package": "Gói khách mua. Để trống MRR / chu kỳ thì hệ thống tự tính theo gói hoặc giá trị chốt."
+    },
+    "saasFinance": {
+      "dueDate": "Ngày khách phải thanh toán kỳ phải thu này.",
+      "receivedDate": "Ngày thực nhận tiền của khách.",
+      "serviceFrom": "Ngày bắt đầu khoảng dịch vụ của kỳ phải thu. Chỉ lưu để tra cứu.",
+      "serviceTo": "Ngày kết thúc khoảng dịch vụ của kỳ phải thu. Chỉ lưu để tra cứu.",
+      "contractValue": "Giá trị hợp đồng MebiOS, dùng cho khối Tổng Quan Tài Chính trên màn MebiOS."
+    },
+    "project": {
+      "customer": "Khách hàng chính của dự án, dùng cho khối Khách Hàng và Customer 360°. Khách Chuyển Đổi Số (có tỉnh) đưa doanh thu dự án vào mảng Chuyển đổi số.",
+      "status": "Trạng thái vòng đời dự án, dùng cho khối Tình Trạng trên màn Dự Án.",
+      "startDate": "Ngày khởi động dự án, dùng cho khối Phân Bổ Khách Hàng Theo Mảng.",
+      "plannedEndDate": "Phải sau hoặc bằng Ngày khởi động.",
+      "phaseContractValue": "Giá trị hợp đồng của giai đoạn (chưa VAT), hiện ở khối Giai Đoạn Dự Án.",
+      "receivedAmount": "Tiền đã thu của giai đoạn (chưa VAT). Doanh thu = tổng Thực thu của các giai đoạn có Ngày nghiệm thu / nhận tiền trong kỳ. Dự án có giai đoạn chưa nhập Thực thu sẽ bị bỏ qua trên biểu đồ Doanh Thu.",
+      "acceptedDate": "Quyết định Thực thu của giai đoạn được tính vào tháng nào trên các báo cáo doanh thu.",
+      "contractValue": "Giá trị hợp đồng chưa thuế. Đây là số của hợp đồng được dùng để tính trên các màn BOD.",
+      "signedDate": "Ngày ký hợp đồng chính, dùng cho khối Phân Bổ Khách Hàng Theo Mảng.",
+      "valueDelta": "Số tiền làm tăng (+) hoặc giảm (−) giá trị hợp đồng.",
+      "progressPercent": "% hoàn thành thực tế, hiện trên thanh tiến độ ở Danh Sách Dự Án.",
+      "scheduleStatus": "Tình trạng so với kế hoạch, dùng cho khối Tình Trạng trên màn Dự Án.",
+      "personnelCost": "Không nhập tay: hệ thống tự tính = Σ Số lượng × Chi phí mặc định của từng vai trò trong Cơ Cấu Nhân Sự.",
+      "otherCost": "Chi phí khác của dự án, cộng vào tổng Cơ Cấu Chi Phí."
+    },
+    "catalog": {
+      "resourceRoleCost": "Chi phí một người của vai trò. Đổi số này thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
+      "packagePrice": "Giá của gói theo Chu kỳ thanh toán, hiện trên thẻ gói ở mục Gói Dịch Vụ.",
+      "packageBillingCycle": "Chu kỳ áp dụng cho Giá niêm yết của gói.",
+      "orgHeadcount": "Số nhân sự của riêng đơn vị này (không cộng đơn vị con), hiện trên Sơ Đồ Tổ Chức.",
+      "orgParent": "Đơn vị cấp trên trong Sơ Đồ Tổ Chức. Chọn Không có nếu là đơn vị gốc.",
+      "expensePeriodType": "Theo tháng: khoản chi gắn với một tháng. Chỉ ghi nhận theo năm: khoản chi cho cả năm, không gắn với tháng nào.",
+      "userRole": "Vai trò quyết định người dùng xem và thao tác được những màn hình nào.",
+      "sortOrder": "Số nhỏ hiển thị trước."
+    }
+  },
   "common": {
     "brandSubtitle": "Minh Bạch • Chuyên Nghiệp • Hiệu Quả",
     "searchPlaceholder": "Tìm kiếm theo mã hoặc tên...",
@@ -539,7 +641,6 @@
       "inProgress": "Đang triển khai"
     },
     "fields": {
-      "code": "Mã dự án",
       "name": "Tên dự án",
       "domain": "Lĩnh vực triển khai",
       "pmName": "Giám đốc dự án (PM)",
@@ -631,6 +732,12 @@
       "planTitle": "Lịch Trình Và Cấu Hình",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
+    "tooltips": {
+      "customerRepresentative": "Tên người đại diện phía khách hàng làm việc với dự án (không bắt buộc).",
+      "sales": "Chọn một hoặc nhiều Sales chịu trách nhiệm dự án; dùng để gán doanh thu và báo cáo theo Sales.",
+      "industry": "Lĩnh vực của dự án, dùng để thống kê theo ngành trên dashboard.",
+      "headcount": "Mặc định 0. Chỉ nhập số người cho vai trò dự án sử dụng. Vai trò để 0 sẽ không được lưu vào dự án. Chi phí nhân sự tạm tính = số lượng × chi phí mặc định của vai trò."
+    },
     "staffing": {
       "title": "Cơ Cấu Nhân Sự",
       "total": "Tổng {count} người",
@@ -645,6 +752,11 @@
       "status": "Trạng Thái",
       "planned": "Dự Kiến",
       "actual": "Thực Tế",
+      "tooltips": {
+        "status": "Chọn thủ công cho từng mốc: Chưa Bắt Đầu, Đang Thực Hiện hoặc Hoàn Thành. Nhập ngày không làm đổi trạng thái. Màu vòng số và viền thẻ đổi theo trạng thái đang chọn.",
+        "planned": "Ngày dự kiến của mốc này theo kế hoạch.",
+        "actual": "Ngày thực tế của mốc này. Nhập ngày không tự đổi Trạng Thái."
+      },
       "saved": "Đã lưu tiến trình dự án.",
       "steps": {
         "kickoff": "KickOff",
@@ -2799,6 +2911,31 @@
       "title": "Không Tìm Thấy Bản Ghi",
       "description": "Dữ liệu bạn yêu cầu không tồn tại hoặc đã bị xóa."
     },
+    "tooltips": {
+      "billingCycle": "Chu kỳ khách thanh toán thuê bao MebiOS. Chọn \"Theo Gói / Tự Tính\" để hệ thống tự tính theo gói đã chọn.",
+      "closedAt": "Ngày cơ hội kết thúc. Với Chốt thắng, chi phí triển khai được tính vào ngày này.",
+      "convertPartner": "Để trống để giữ khách hàng hiện tại của Lead. Khách đang Nháp chuyển sang Đang hoạt động khi cơ hội được Chốt thắng.",
+      "customerIndustry": "Ngành nghề của khách hàng, dùng cho khối Khách Hàng Theo Ngành Kinh Doanh trên màn MebiOS.",
+      "customerProvince": "Tỉnh/thành của khách hàng Chuyển Đổi Số, dùng cho các khối Doanh Thu Theo Tỉnh và Số Lượng Dự Án Theo Tỉnh.",
+      "customerStatus": "Nháp: khách tự tạo từ Lead, chuyển sang Đang hoạt động khi cơ hội được Chốt thắng.",
+      "expectedValue": "Giá trị hợp đồng ước tính nếu cơ hội thành công. Kết hợp với Xác Suất để tính Giá Trị Kỳ Vọng.",
+      "finalValue": "Giá trị hợp đồng thực tế khi chốt thắng, có thể khác Giá Trị Dự Kiến ban đầu.",
+      "implementationCost": "Chi phí triển khai cho khách MebiOS này, tính vào Chi phí trên màn MebiOS theo ngày chốt thắng.",
+      "leadIndustry": "Ngành nghề của khách hàng tiềm năng. Nếu Lead tạo khách hàng mới (Nháp), lĩnh vực đầu tiên được gán cho khách hàng đó.",
+      "leadNeed": "Nhu cầu của khách: Dự Án, MebiOS, Chuyển Đổi Số hoặc Khác. Chọn Chuyển Đổi Số cho khách hàng mới kèm tỉnh/thành để tự tạo khách hàng Nhà nước (Nháp).",
+      "leadPartner": "Chọn khách hàng đã có trong CRM. Để trống thì hệ thống tạo khách hàng mới ở trạng thái Nháp từ tên công ty.",
+      "leadProvince": "Dùng cho nhu cầu Chuyển Đổi Số: hệ thống tạo khách hàng Nhà nước (Nháp) theo tỉnh/thành đã chọn.",
+      "leadStatus": "Trạng thái xử lý Lead, dùng cho khối Cơ Cấu Lead trên màn Đối Tác & Khách Hàng.",
+      "mrr": "MRR: doanh thu thuê bao thu về mỗi tháng (Monthly Recurring Revenue).",
+      "needDescription": "Nhu cầu của khách: Dự Án, MebiOS, Chuyển Đổi Số hoặc Khác.",
+      "oppPartner": "Khách hàng của cơ hội, phải là khách hàng đã tạo trong CRM.",
+      "opportunityType": "Khách Mới: bán cho khách hàng chưa từng mua. Bán Chéo: bán thêm sản phẩm/dịch vụ khác cho khách hàng hiện có. Nâng Cấp: nâng gói hoặc mở rộng dịch vụ khách đang dùng.",
+      "owner": "Người chịu trách nhiệm theo dõi bản ghi này.",
+      "priority": "Mức ưu tiên xử lý Lead: Cao, Trung Bình hoặc Thấp. Lead mức Cao hiện ở khối Khách Hàng Tiềm Năng Ưu Tiên.",
+      "probability": "Khả năng chốt thành công, số nguyên từ 0 đến 100 (%). Giá Trị Kỳ Vọng = Giá Trị Dự Kiến × Xác Suất.",
+      "source": "Kênh mà Lead này đến từ: Website, Giới Thiệu, Sự Kiện, Import, OCR…",
+      "stage": "Tiến trình bán hàng: Xác Định Nhu Cầu → Đề Xuất Giải Pháp → Gửi Báo Giá → Đàm Phán. Kết quả cuối (Chốt Thắng / Không Thành Công) được chọn ở bước chốt cơ hội."
+    },
     "enums": {
       "leadSource": {
         "WEBSITE": "Website",
@@ -3028,7 +3165,7 @@
         "partnerNoAccess": "Không có quyền đọc danh mục khách hàng — không tạo được Lead.",
         "needDescription": "Nên nhập rõ để phân biệt nhiều Lead cùng một khách hàng.",
         "inheritFromCustomer": "Tuỳ chọn — để trống thì hệ thống lấy từ khách hàng đã chọn.",
-        "industryPlaceholder": "Chọn một hoặc nhiều lĩnh vực",
+        "industryPlaceholder": "Chọn lĩnh vực",
         "industrySearch": "Tìm lĩnh vực...",
         "industryEmpty": "Danh mục lĩnh vực đang trống.",
         "industryInheritFromCustomer": "Để trống thì hệ thống lấy toàn bộ lĩnh vực của khách hàng đã chọn. Lĩnh vực đầu tiên là lĩnh vực chính.",
@@ -3550,6 +3687,12 @@
         "taxAmount": "Thuế TNDN thực nộp",
         "notes": "Ghi chú nguồn thu khác"
       },
+      "tooltips": {
+        "taxAmount": "Thuế TNDN đã nộp trong tháng. Nếu cả kỳ không nhập, hệ thống tự tính 20% của (Doanh thu − Chi phí).",
+        "revTraining": "Doanh thu từ đào tạo trong tháng, cộng vào mảng Đào tạo của khối Doanh Thu.",
+        "revOther": "Doanh thu ngoài các mảng chính, cộng vào mảng Khác của khối Doanh Thu. Có số ở ô này thì phải điền Ghi chú nguồn thu khác.",
+        "notes": "Bắt buộc khi có Doanh thu khác. Chỉ lưu để tra cứu, không hiện trên màn BOD."
+      },
       "placeholders": {
         "notes": "Bắt buộc khi có Doanh thu khác — VD: thanh lý tài sản, phí tư vấn ngắn hạn..."
       },
@@ -3586,6 +3729,17 @@
         "cashOnHand": "Tiền mặt tại quỹ",
         "fundLoan": "Cho mượn quỹ"
       },
+      "tooltips": {
+        "currentAssets": "Số dư cuối tháng theo Bảng cân đối kế toán. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
+        "nonCurrentAssets": "Số dư cuối tháng theo Bảng cân đối kế toán. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
+        "currentLiabilities": "Số dư cuối tháng theo Bảng cân đối kế toán. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
+        "longTermLiabilities": "Số dư cuối tháng theo Bảng cân đối kế toán. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
+        "equity": "Số dư cuối tháng theo Bảng cân đối kế toán, có thể âm. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
+        "closingStatus": "Tình trạng chốt sổ kế toán của tháng.",
+        "bankBalance": "Số dư tiền gửi ngân hàng cuối tháng. Chưa hiển thị trên màn BOD.",
+        "cashOnHand": "Số dư tiền mặt tại quỹ cuối tháng. Chưa hiển thị trên màn BOD.",
+        "fundLoan": "Số tiền quỹ đang cho mượn tính đến cuối tháng. Chưa hiển thị trên màn BOD."
+      },
       "kpi": {
         "totalAssets": "Tổng tài sản",
         "totalLiabilities": "Tổng nợ phải trả",
@@ -3621,6 +3775,26 @@
         "bonusAllowance": "Thưởng & phụ cấp",
         "insuranceWelfare": "BHXH & phúc lợi",
         "trainingRecruiting": "Đào tạo & tuyển dụng"
+      },
+      "tooltips": {
+        "headcount": "Tổng quân số cuối tháng. Là số ở tâm biểu đồ Nhân Sự (lấy tháng mới nhất có nhập).",
+        "existingHeadcount": "Số nhân sự đã có từ trước tháng này. Để trống thì hệ thống lấy Quân số tham chiếu − Tuyển mới.",
+        "hires": "Số người mới vào làm trong tháng. Khi xem theo kỳ, hệ thống cộng các tháng trong kỳ.",
+        "leavers": "Số người nghỉ việc trong tháng. Khi xem theo kỳ, hệ thống cộng các tháng; hiện riêng ở chú giải biểu đồ Nhân Sự.",
+        "tenureUnder3Months": "Số nhân sự làm dưới 3 tháng. Biểu đồ Thâm Niên hiện chỉ vẽ mốc > 6 tháng và > 1 năm.",
+        "tenure3To6Months": "Số nhân sự làm từ 3 đến dưới 6 tháng. Biểu đồ Thâm Niên hiện chỉ vẽ mốc > 6 tháng và > 1 năm.",
+        "tenure6To12Months": "Số nhân sự làm từ 6 đến dưới 12 tháng, hiện ở lát > 6 tháng của biểu đồ Thâm Niên (lấy tháng mới nhất có nhập).",
+        "tenureOver1Year": "Số nhân sự làm từ 1 năm trở lên, hiện ở lát > 1 năm của biểu đồ Thâm Niên (lấy tháng mới nhất có nhập).",
+        "levelExecutive": "Số nhân sự thuộc Ban điều hành. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "levelManager": "Số nhân sự cấp Leader / quản lý. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "levelStaff": "Số nhân viên (Member). Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "levelContractor": "Số cộng tác viên. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "levelIntern": "Số thực tập sinh. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "baseSalary": "Lương trung bình một người trong tháng. Xem theo năm thì lấy tổng các tháng chia 12.",
+        "bonusAllowance": "Tổng thưởng và phụ cấp trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "insuranceWelfare": "Tổng BHXH và phúc lợi trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "trainingRecruiting": "Tổng chi phí đào tạo và tuyển dụng trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "department": "Quân số cuối tháng của phòng ban. Khối Phòng Ban ưu tiên số này (tháng mới nhất có nhập) và tự cập nhật sang Sơ đồ tổ chức."
       },
       "units": {
         "people": "người"

@@ -114,9 +114,11 @@ export const OpportunityCloseDrawer = ({
   opportunity,
 }: OpportunityCloseDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const tFinance = useTranslations("crm.opportunities.saasCostForm");
   const tBilling = useTranslations("saasCategories.billingCycle");
+  const tTip = useTranslations("fieldTooltips");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
@@ -427,8 +429,19 @@ export const OpportunityCloseDrawer = ({
             }}
             className="space-y-4"
           >
-            <MoneyField name="finalValue" label={t("opportunities.fields.finalValue")} required />
-            <DatePickerField name="closedAt" label={t("opportunities.fields.closedAt")} required />
+            <MoneyField
+              name="finalValue"
+              tooltip={t("tooltips.finalValue")}
+              placeholder={tPh("money")}
+              label={t("opportunities.fields.finalValue")}
+              required
+            />
+            <DatePickerField
+              name="closedAt"
+              tooltip={t("tooltips.closedAt")}
+              label={t("opportunities.fields.closedAt")}
+              required
+            />
             <p className="text-muted-foreground text-xs">
               {t("opportunities.hints.closeWonCustomer", {
                 name: opportunity.partnerName ?? opportunity.leadCompanyName ?? "—",
@@ -465,11 +478,13 @@ export const OpportunityCloseDrawer = ({
                   <>
                     <InputField
                       name="projectName"
+                      placeholder={tPh("projectName")}
                       label={t("opportunities.fields.projectName")}
                       helperText={t("opportunities.hints.projectNameDefault")}
                     />
                     <TextareaField
                       name="projectDescription"
+                      placeholder={tPh("projectDescription")}
                       label={t("opportunities.fields.projectDescription")}
                       rows={3}
                     />
@@ -527,6 +542,7 @@ export const OpportunityCloseDrawer = ({
                 />
                 <SelectField
                   name="saasCategoryId"
+                  tooltip={tTip("subscription.package")}
                   label={t("opportunities.fields.saasCategory")}
                   options={[
                     { value: NONE_VALUE, label: t("opportunities.placeholders.saasCategory") },
@@ -539,6 +555,7 @@ export const OpportunityCloseDrawer = ({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <SelectField
                     name="billingCycle"
+                    tooltip={t("tooltips.billingCycle")}
                     label={t("opportunities.fields.billingCycle")}
                     options={[
                       { value: NONE_VALUE, label: t("opportunities.placeholders.billingCycle") },
@@ -548,20 +565,28 @@ export const OpportunityCloseDrawer = ({
                       })),
                     ]}
                   />
-                  <MoneyField name="mrr" label={t("opportunities.fields.mrr")} />
+                  <MoneyField
+                    name="mrr"
+                    tooltip={t("tooltips.mrr")}
+                    placeholder={tPh("money")}
+                    label={t("opportunities.fields.mrr")}
+                  />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <DatePickerField
                     name="saasStartDate"
+                    tooltip={tTip("subscription.startDate")}
                     label={t("opportunities.fields.saasStartDate")}
                   />
                   <DatePickerField
                     name="saasEndDate"
+                    tooltip={tTip("subscription.endDate")}
                     label={t("opportunities.fields.saasEndDate")}
                   />
                 </div>
                 <SelectField
                   name="saasStatus"
+                  tooltip={tTip("subscription.status")}
                   label={t("opportunities.fields.saasStatus")}
                   options={CRM_CLOSE_WON_SAAS_STATUSES.map((status) => ({
                     value: status,
@@ -569,9 +594,15 @@ export const OpportunityCloseDrawer = ({
                   }))}
                 />
                 <div className="border-border space-y-4 border-t pt-4">
-                  <MoneyField<CloseWonValues> name="cost" label={tFinance("amount")} />
+                  <MoneyField<CloseWonValues>
+                    name="cost"
+                    tooltip={t("tooltips.implementationCost")}
+                    placeholder={tPh("money")}
+                    label={tFinance("amount")}
+                  />
                   <TextareaField<CloseWonValues>
                     name="costNote"
+                    placeholder={tPh("costNote")}
                     label={tFinance("note")}
                     rows={3}
                   />
@@ -580,7 +611,12 @@ export const OpportunityCloseDrawer = ({
               </>
             ) : null}
 
-            <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+            <TextareaField
+              name="notes"
+              placeholder={tPh("notes")}
+              label={t("leads.fields.notes")}
+              rows={3}
+            />
           </form>
         </FormProvider>
       </FormDrawer>
@@ -625,11 +661,17 @@ export const OpportunityCloseDrawer = ({
           >
             <TextareaField
               name="lostReason"
+              placeholder={tPh("lostReason")}
               label={t("opportunities.fields.lostReason")}
               required
               rows={4}
             />
-            <DatePickerField name="closedAt" label={t("opportunities.fields.closedAt")} required />
+            <DatePickerField
+              name="closedAt"
+              tooltip={t("tooltips.closedAt")}
+              label={t("opportunities.fields.closedAt")}
+              required
+            />
           </form>
         </FormProvider>
       </FormDrawer>

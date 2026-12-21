@@ -36,6 +36,7 @@ const BudgetFormBody = ({
   onPendingChange: (pending: boolean) => void;
 }) => {
   const t = useTranslations("ai.budgetForm");
+  const tPh = useTranslations("placeholders");
   const tActions = useTranslations("ai.overBudgetActions");
   const queryClient = useQueryClient();
 
@@ -76,6 +77,7 @@ const BudgetFormBody = ({
         </p>
         <InputField<AiProductBudgetFormValues>
           name="monthlyBudget"
+          placeholder={tPh("monthlyBudget")}
           label={t("monthlyBudget")}
           type="number"
           min={0}

@@ -101,6 +101,7 @@ interface LeadFormDrawerProps {
 
 export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDrawerProps) => {
   const t = useTranslations("crm");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
@@ -403,6 +404,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
             <SelectField
               name="needDescription"
+              tooltip={t("tooltips.leadNeed")}
               label={t("leads.fields.needDescription")}
               options={[
                 { value: NONE_VALUE, label: t("common.noneOption") },
@@ -416,6 +418,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <SelectField
                 name="source"
+                tooltip={t("tooltips.source")}
                 label={t("leads.fields.source")}
                 required
                 options={CRM_LEAD_SOURCES.map((value) => ({
@@ -425,6 +428,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               />
               <SelectField
                 name="priority"
+                tooltip={t("tooltips.priority")}
                 label={t("leads.fields.priority")}
                 required
                 options={CRM_LEAD_PRIORITIES.map((value) => ({
@@ -437,6 +441,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             {isEdit && (
               <SelectField
                 name="status"
+                tooltip={t("tooltips.leadStatus")}
                 label={t("leads.fields.status")}
                 required
                 options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
@@ -456,7 +461,12 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               />
             )}
 
-            <TextareaField name="notes" label={t("leads.fields.notes")} rows={2} />
+            <TextareaField
+              name="notes"
+              placeholder={tPh("notes")}
+              label={t("leads.fields.notes")}
+              rows={2}
+            />
           </section>
 
           {/* Vùng 2: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
@@ -491,6 +501,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               <div className="space-y-1.5">
                 <SelectField
                   name="partnerId"
+                  tooltip={t("tooltips.leadPartner")}
                   label={t("leads.fields.partner")}
                   searchable
                   options={partnerOptions}
@@ -511,6 +522,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
               <div className="space-y-1.5">
                 <SelectField
                   name="provinceId"
+                  tooltip={t("tooltips.leadProvince")}
                   label={t("customers.fields.province")}
                   searchable
                   options={[
@@ -527,6 +539,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
             <InputField
               name="companyName"
+              placeholder={tPh("companyName")}
               label={t("leads.fields.companyName")}
               required={isNewCustomer && !hasProvinceSelected}
               helperText={
@@ -540,17 +553,24 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <InputField
                 name="contactName"
+                placeholder={tPh("personName")}
                 label={t("leads.fields.contactName")}
                 helperText={!isNewCustomer ? t("leads.hints.inheritFromCustomer") : undefined}
               />
-              <InputField name="phone" label={t("leads.fields.phone")} />
+              <InputField name="phone" placeholder={tPh("phone")} label={t("leads.fields.phone")} />
             </div>
-            <InputField name="email" label={t("leads.fields.email")} type="email" />
+            <InputField
+              name="email"
+              placeholder={tPh("email")}
+              label={t("leads.fields.email")}
+              type="email"
+            />
             {(industries.length > 0 || owners.length > 0) && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {industries.length > 0 && (
                   <MultiSelectField<LeadFormValues>
                     name="industryIds"
+                    tooltip={t("tooltips.leadIndustry")}
                     showSelectAll
                     label={t("leads.fields.industry")}
                     options={industries.map((item) => ({ value: item.id, label: item.label }))}
@@ -567,6 +587,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                 {owners.length > 0 && (
                   <SelectField
                     name="ownerUserId"
+                    tooltip={t("tooltips.owner")}
                     label={t("leads.fields.owner")}
                     searchable
                     options={[

@@ -43,6 +43,8 @@ export const ProjectGeneralSection = ({
   const tCommon = useTranslations("common");
   const tFields = useTranslations("projects.fields");
   const tHints = useTranslations("projects.hints");
+  const tTips = useTranslations("projects.tooltips");
+  const tTip = useTranslations("fieldTooltips");
   const { can } = usePermissions();
   // `/api/projects/lookups` cần Project.ReadAll; thiếu quyền thì dùng dữ liệu đã có trong chi tiết dự án.
   const { isDx, isDigitalTransformation } = useProjectScope();
@@ -174,15 +176,6 @@ export const ProjectGeneralSection = ({
       </div>
       {/* Lưới 1 → 2 → 3 cột: ô ngắn đứng cạnh nhau để không bỏ trống nửa hàng. */}
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {/* Mã dự án chỉ nhập khi tạo (BE bắt buộc); màn sửa không hiện. */}
-        {!project && (
-          <InputField<ProjectFormValues>
-            name="code"
-            label={tFields("code")}
-            placeholder="VD: BOD-2026-01"
-            required
-          />
-        )}
         <InputField<ProjectFormValues>
           name="name"
           label={tFields("name")}
@@ -192,6 +185,7 @@ export const ProjectGeneralSection = ({
         {Boolean(project) && (
           <SelectField<ProjectFormValues>
             name="status"
+            tooltip={tTip("project.status")}
             label={tFields("lifecycleStatus")}
             options={PROJECT_LIFECYCLE_LIST.map((status) => ({
               value: status,
@@ -202,6 +196,7 @@ export const ProjectGeneralSection = ({
         )}
         <SelectField<ProjectFormValues>
           name="customerPartnerId"
+          tooltip={tTip("project.customer")}
           label={isDx ? tFields("dxCustomer") : tFields("customer")}
           options={customerOptions}
           disabled={isReadOnly}
@@ -210,12 +205,14 @@ export const ProjectGeneralSection = ({
         <InputField<ProjectFormValues>
           name="customerRepresentativeName"
           label={tFields("customerRepresentative")}
+          tooltip={tTips("customerRepresentative")}
           placeholder={tHints("customerRepresentativePlaceholder")}
           maxLength={200}
         />
         <MultiSelectField<ProjectFormValues>
           name="salesUserIds"
           label={tFields("sales")}
+          tooltip={tTips("sales")}
           options={(lookups.data?.salesAccounts ?? []).map((account) => ({
             value: account.id,
             label: account.name,
@@ -229,6 +226,7 @@ export const ProjectGeneralSection = ({
           <SelectField<ProjectFormValues>
             name="industryId"
             label={tFields("industries")}
+            tooltip={tTips("industry")}
             placeholder={tHints("industryPlaceholder")}
             disabled={isReadOnly || lookups.isLoading}
             options={[

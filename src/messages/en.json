@@ -1,4 +1,106 @@
 {
+  "placeholders": {
+    "acceptanceCriteriaText": "e.g. Runs stably with no critical defects",
+    "acceptanceName": "e.g. Phase 1 acceptance record",
+    "acceptanceNumber": "e.g. NT-01/2026",
+    "acceptedContent": "e.g. Customer management module completed",
+    "addendumName": "e.g. Schedule extension addendum",
+    "addendumNumber": "e.g. PL-01/2026",
+    "addendumReason": "e.g. Customer requested additional scope",
+    "address": "e.g. 123 Nguyen Hue, District 1, HCMC",
+    "allocationReason": "e.g. Allocated by completed workload ratio",
+    "caption": "e.g. Signed contract scan",
+    "changeSummary": "e.g. Extend delivery time by 2 months",
+    "companyName": "e.g. XYZ Joint Stock Company",
+    "confirmationDescription": "e.g. Customer confirmed by email on 15/12",
+    "contractName": "e.g. Software implementation contract",
+    "contractNumber": "e.g. HD-2026/001",
+    "correctionReason": "e.g. Initial contract value was entered incorrectly",
+    "costNote": "e.g. December infrastructure cost",
+    "currency": "e.g. VND",
+    "customerCode": "e.g. KH-0001",
+    "customerName": "e.g. ABC Co., Ltd",
+    "customerResponsibilitiesText": "e.g. Provide data and a testing contact",
+    "deliverablesText": "e.g. Source code, user guide, deployment environment",
+    "documentName": "e.g. User guide",
+    "documentName2": "e.g. Business license",
+    "email": "e.g. name@company.com",
+    "itemName": "e.g. Implementation cost",
+    "lifecycleReason": "e.g. Customer asked to pause the project",
+    "lostReason": "e.g. Customer chose another vendor",
+    "missingSignedCopyReason": "e.g. Signed copy not yet received from customer",
+    "money": "e.g. 500,000,000",
+    "monthlyBudget": "e.g. 500",
+    "notes": "e.g. Customer prefers to be contacted in the morning",
+    "opportunityName": "e.g. MebiCRM rollout for ABC Company",
+    "outOfScopeText": "e.g. Integration with third-party accounting systems",
+    "paymentTerms": "e.g. 3 installments: 30% – 40% – 30%",
+    "personName": "e.g. John Smith",
+    "phaseName": "e.g. Phase 1 – Discovery",
+    "phone": "e.g. 0901 234 567",
+    "probability": "e.g. 50",
+    "projectDescription": "e.g. Customer management system rollout",
+    "projectName": "e.g. MebiCRM platform",
+    "quantity": "e.g. 3",
+    "remainingIssues": "e.g. 2 minor UI issues remaining",
+    "reopenReason": "e.g. Customer requested additional scope",
+    "resultSummary": "e.g. Phase 1 scope fully completed",
+    "scheduleTitle": "e.g. Installment 1 – Initial payment",
+    "scopeText": "e.g. Build customer, opportunity and reporting features",
+    "signerTitle": "e.g. Director",
+    "sortOrder": "e.g. 1",
+    "sowName": "e.g. Phase 1 SOW",
+    "sowSummary": "e.g. Customer management module development",
+    "taxCode": "e.g. 0312345678",
+    "unitCost": "e.g. 30,000,000",
+    "validDays": "e.g. 30",
+    "valueDelta": "e.g. 50,000,000",
+    "year": "e.g. 2026"
+  },
+  "fieldTooltips": {
+    "subscription": {
+      "partner": "CRM customer of the subscription. Used by the Customer Status block on the MebiOS screen.",
+      "product": "MebiOS product the customer subscribes to. Used by the Revenue by SubSystem & Customer Count block.",
+      "startDate": "From this date the subscription counts as running and its MRR is added to MebiOS revenue.",
+      "endDate": "Subscription expiry date. The Needs renewal group on the MebiOS screen uses this date.",
+      "status": "Only New, Active or Renewed subscriptions between Start date and End date count as running. Canceled or Inactive ones are not counted.",
+      "renewedAt": "Most recent renewal date, kept for reference only. The Needs renewal group uses End date, not this field.",
+      "package": "Plan the customer bought. Leave MRR / cycle empty to let the system calculate them from the plan or the closed value."
+    },
+    "saasFinance": {
+      "dueDate": "Date the customer must pay this receivable.",
+      "receivedDate": "Date the money was actually received.",
+      "serviceFrom": "Start of the service period of this receivable. Kept for reference only.",
+      "serviceTo": "End of the service period of this receivable. Kept for reference only.",
+      "contractValue": "MebiOS contract value, used by the Financial Overview block on the MebiOS screen."
+    },
+    "project": {
+      "customer": "Main customer of the project, used by the Customer block and Customer 360°. A Digital Transformation customer (with a province) puts the project revenue in the Digital Transformation segment.",
+      "status": "Project lifecycle status, used by the Status block on the Projects screen.",
+      "startDate": "Project kick-off date, used by the Customer Allocation by Segment block.",
+      "plannedEndDate": "Must be on or after the kick-off date.",
+      "phaseContractValue": "Contract value of the phase (excl. VAT), shown in the Project Phases block.",
+      "receivedAmount": "Money collected for the phase (excl. VAT). Revenue = sum of Collected of phases whose Acceptance / payment date falls in the period. A project with any phase missing Collected is skipped in the Revenue chart.",
+      "acceptedDate": "Decides which month the phase's Collected amount is counted in on revenue reports.",
+      "contractValue": "Contract value excl. tax. This is the contract figure used for calculations on BOD screens.",
+      "signedDate": "Signing date of the main contract, used by the Customer Allocation by Segment block.",
+      "valueDelta": "Amount that increases (+) or decreases (−) the contract value.",
+      "progressPercent": "Actual completion %, shown on the progress bar in the Project List.",
+      "scheduleStatus": "Status against plan, used by the Status block on the Projects screen.",
+      "personnelCost": "Not typed in: the system calculates Σ Quantity × Default cost of each role in Staffing.",
+      "otherCost": "Other project costs, added to the Cost Breakdown total."
+    },
+    "catalog": {
+      "resourceRoleCost": "Cost of one member in this role. Changing it updates the Personnel cost of every project using the role.",
+      "packagePrice": "Plan price per billing cycle, shown on the plan card in Service Plans.",
+      "packageBillingCycle": "Cycle that the plan's list price applies to.",
+      "orgHeadcount": "Headcount of this unit only (child units not included), shown on the Org Chart.",
+      "orgParent": "Parent unit in the Org Chart. Choose None for the root unit.",
+      "expensePeriodType": "Monthly: the expense belongs to one month. Yearly only: the expense covers the whole year, not tied to a month.",
+      "userRole": "The role decides which screens the user can see and act on.",
+      "sortOrder": "Lower numbers are shown first."
+    }
+  },
   "common": {
     "brandSubtitle": "Transparent • Professional • Effective",
     "searchPlaceholder": "Quick search by code or name...",
@@ -539,7 +641,6 @@
       "inProgress": "In progress"
     },
     "fields": {
-      "code": "Project code",
       "name": "Project name",
       "domain": "Industry domain",
       "pmName": "Project Manager (PM)",
@@ -631,6 +732,12 @@
       "planTitle": "Schedule And Settings",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
+    "tooltips": {
+      "customerRepresentative": "Name of the customer's representative working on this project (optional).",
+      "sales": "Pick one or more Sales owners; used to attribute revenue and Sales reports.",
+      "industry": "Project industry, used for industry statistics on the dashboard.",
+      "headcount": "Defaults to 0. Only enter headcount for roles the project uses. Roles left at 0 are not saved to the project. Estimated staffing cost = quantity × the role's default cost."
+    },
     "staffing": {
       "title": "Staffing",
       "total": "Total {count} people",
@@ -645,6 +752,11 @@
       "status": "Status",
       "planned": "Planned",
       "actual": "Actual",
+      "tooltips": {
+        "status": "Chosen manually for each milestone: Not Started, In Progress or Completed. Entering a date does not change the status. The number ring and card border change colour with the selected status.",
+        "planned": "Planned date of this milestone according to the plan.",
+        "actual": "Actual date of this milestone. Entering a date does not change the Status automatically."
+      },
       "saved": "Project progress saved.",
       "steps": {
         "kickoff": "KickOff",
@@ -2799,6 +2911,31 @@
       "title": "Record Not Found",
       "description": "The requested record does not exist or has been deleted."
     },
+    "tooltips": {
+      "billingCycle": "How often the customer pays for the MebiOS subscription. Choose \"From plan / auto\" to let the system calculate it from the selected plan.",
+      "closedAt": "Date the opportunity ended. For Closed Won, the implementation cost is counted on this date.",
+      "convertPartner": "Leave empty to keep the lead's current customer. A Draft customer becomes Active when the opportunity is Closed Won.",
+      "customerIndustry": "Customer industry, used by the Customers by Industry block on the MebiOS screen.",
+      "customerProvince": "Province of a Digital Transformation customer, used by the Revenue by Province and Projects by Province blocks.",
+      "customerStatus": "Draft: created automatically from a lead; becomes Active when the opportunity is Closed Won.",
+      "expectedValue": "Estimated contract value if the opportunity succeeds. Combined with Probability to compute the Weighted Value.",
+      "finalValue": "Actual contract value when the deal is won; may differ from the original Expected Value.",
+      "implementationCost": "Implementation cost for this MebiOS customer, counted in Cost on the MebiOS screen on the close-won date.",
+      "leadIndustry": "Industry of the lead. If the lead creates a new (Draft) customer, the first industry is assigned to that customer.",
+      "leadNeed": "Customer need: Project, MebiOS, Digital transformation or Other. For a new customer, choosing Digital transformation with a province auto-creates a State customer (Draft).",
+      "leadPartner": "Pick an existing CRM customer. Leave empty to create a new Draft customer from the company name.",
+      "leadProvince": "Used for the Digital Transformation need: the system creates a State customer (Draft) for the selected province.",
+      "leadStatus": "Lead handling status, used by the Lead Mix block on the Partners & Customers screen.",
+      "mrr": "MRR: subscription revenue collected each month (Monthly Recurring Revenue).",
+      "needDescription": "Customer need: Project, MebiOS, Digital transformation or Other.",
+      "oppPartner": "Customer of the opportunity; must be an existing CRM customer.",
+      "opportunityType": "New business: selling to a customer who has never bought. Cross-sell: selling another product/service to an existing customer. Upsell: upgrading or expanding what the customer already uses.",
+      "owner": "Person responsible for following up this record.",
+      "priority": "Handling priority of the Lead: High, Medium or Low. High-priority leads appear in the Priority Leads block.",
+      "probability": "Likelihood of winning, an integer from 0 to 100 (%). Weighted Value = Expected Value × Probability.",
+      "source": "Channel the Lead came from: Website, Referral, Event, Import, OCR…",
+      "stage": "Sales progress: Needs Discovery → Solution Proposal → Quotation Sent → Negotiation. The final result (Closed Won / Closed Lost) is chosen when closing the opportunity."
+    },
     "enums": {
       "leadSource": {
         "WEBSITE": "Website",
@@ -3028,7 +3165,7 @@
         "partnerNoAccess": "No CRM customer access — cannot create leads.",
         "needDescription": "Describe the need clearly when one customer has multiple leads.",
         "inheritFromCustomer": "Optional — leave blank to inherit from the selected customer.",
-        "industryPlaceholder": "Select one or more industries",
+        "industryPlaceholder": "Select industries",
         "industrySearch": "Search industries...",
         "industryEmpty": "The industry catalog is empty.",
         "industryInheritFromCustomer": "Leave blank to inherit all industries of the selected customer. The first one is the primary industry.",
@@ -3550,6 +3687,12 @@
         "taxAmount": "Actual CIT paid",
         "notes": "Other revenue note"
       },
+      "tooltips": {
+        "taxAmount": "Corporate income tax paid in the month. If none is entered for the whole period, the system uses 20% of (Revenue − Cost).",
+        "revTraining": "Training revenue of the month, added to the Training segment of the Revenue block.",
+        "revOther": "Revenue outside the main segments, added to the Other segment of the Revenue block. When filled, the Other revenue note is required.",
+        "notes": "Required when there is Other revenue. Kept for reference, not shown on BOD screens."
+      },
       "placeholders": {
         "notes": "Required when there is other revenue — e.g. asset disposal, short-term consulting fees..."
       },
@@ -3586,6 +3729,17 @@
         "cashOnHand": "Cash on hand",
         "fundLoan": "Fund lent out"
       },
+      "tooltips": {
+        "currentAssets": "Month-end balance from the balance sheet. Used to check Total assets = Total liabilities + Equity right on the form.",
+        "nonCurrentAssets": "Month-end balance from the balance sheet. Used to check Total assets = Total liabilities + Equity right on the form.",
+        "currentLiabilities": "Month-end balance from the balance sheet. Used to check Total assets = Total liabilities + Equity right on the form.",
+        "longTermLiabilities": "Month-end balance from the balance sheet. Used to check Total assets = Total liabilities + Equity right on the form.",
+        "equity": "Month-end balance from the balance sheet, may be negative. Used to check Total assets = Total liabilities + Equity right on the form.",
+        "closingStatus": "Accounting close status of the month.",
+        "bankBalance": "Bank deposit balance at month end. Not shown on BOD screens yet.",
+        "cashOnHand": "Cash on hand at month end. Not shown on BOD screens yet.",
+        "fundLoan": "Amount of the fund on loan at month end. Not shown on BOD screens yet."
+      },
       "kpi": {
         "totalAssets": "Total assets",
         "totalLiabilities": "Total liabilities",
@@ -3621,6 +3775,26 @@
         "bonusAllowance": "Bonus & allowance",
         "insuranceWelfare": "Insurance & welfare",
         "trainingRecruiting": "Training & recruiting"
+      },
+      "tooltips": {
+        "headcount": "Total headcount at month end. It is the number in the centre of the Workforce chart (latest month with data).",
+        "existingHeadcount": "Staff already on board before this month. Left empty, the system uses Reference headcount − New hires.",
+        "hires": "People who joined in the month. When viewing a period, the system sums the months.",
+        "leavers": "People who left in the month. When viewing a period, the system sums the months; shown separately in the Workforce chart legend.",
+        "tenureUnder3Months": "Staff with under 3 months of tenure. The Tenure chart currently draws only the > 6 months and > 1 year buckets.",
+        "tenure3To6Months": "Staff with 3 to under 6 months of tenure. The Tenure chart currently draws only the > 6 months and > 1 year buckets.",
+        "tenure6To12Months": "Staff with 6 to under 12 months of tenure, shown as the > 6 months slice of the Tenure chart (latest month with data).",
+        "tenureOver1Year": "Staff with 1 year or more of tenure, shown as the > 1 year slice of the Tenure chart (latest month with data).",
+        "levelExecutive": "Executive board headcount. Kept for reference, not shown on BOD screens yet.",
+        "levelManager": "Leader / manager headcount. Kept for reference, not shown on BOD screens yet.",
+        "levelStaff": "Staff (Member) headcount. Kept for reference, not shown on BOD screens yet.",
+        "levelContractor": "Contractor headcount. Kept for reference, not shown on BOD screens yet.",
+        "levelIntern": "Intern headcount. Kept for reference, not shown on BOD screens yet.",
+        "baseSalary": "Average salary per person in the month. Viewed by year, it is the sum of the months divided by 12.",
+        "bonusAllowance": "Total bonuses and allowances in the month. Kept for reference, not shown on BOD screens yet.",
+        "insuranceWelfare": "Total social insurance and welfare in the month. Kept for reference, not shown on BOD screens yet.",
+        "trainingRecruiting": "Total training and recruiting cost in the month. Kept for reference, not shown on BOD screens yet.",
+        "department": "Department headcount at month end. The Departments block uses this first (latest month with data) and syncs it to the Org Chart."
       },
       "units": {
         "people": "people"

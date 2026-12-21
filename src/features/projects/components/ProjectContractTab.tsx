@@ -45,9 +45,11 @@ export const ProjectContractTab = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.contract");
+  const tPh = useTranslations("placeholders");
   const tStatus = useTranslations("projects.contractStatus");
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const { can } = usePermissions();
   const queryClient = useQueryClient();
   const projectId = String(project.id);
@@ -172,21 +174,30 @@ export const ProjectContractTab = ({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <InputField<ContractFormValues>
                 name="contractNumber"
+                placeholder={tPh("contractNumber")}
                 label={t("fields.contractNumber")}
                 required
               />
-              <InputField<ContractFormValues> name="name" label={t("fields.name")} required />
+              <InputField<ContractFormValues>
+                name="name"
+                placeholder={tPh("contractName")}
+                label={t("fields.name")}
+                required
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <MoneyField<ContractFormValues>
                 name="contractValue"
+                tooltip={tTip("project.contractValue")}
+                placeholder={tPh("money")}
                 label={t("fields.contractValue")}
                 currency={currency || "VND"}
                 required
               />
               <InputField<ContractFormValues>
                 name="currency"
+                placeholder={tPh("currency")}
                 label={t("fields.currency")}
                 disabled={currencyLocked || !canEdit}
                 required
@@ -203,6 +214,7 @@ export const ProjectContractTab = ({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <DatePickerField<ContractFormValues>
                 name="signedDate"
+                tooltip={tTip("project.signedDate")}
                 label={t("fields.signedDate")}
                 required={status !== "DRAFT"}
               />

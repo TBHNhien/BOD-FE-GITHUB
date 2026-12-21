@@ -50,7 +50,9 @@ const DocumentFormBody = ({
   onPendingChange,
 }: FormBodyProps) => {
   const t = useTranslations("documents.manage");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
   const isEdit = record !== null;
@@ -146,6 +148,8 @@ const DocumentFormBody = ({
           />
           <InputField<DocumentFormValues>
             name="sortOrder"
+            tooltip={tTip("catalog.sortOrder")}
+            placeholder={tPh("sortOrder")}
             label={t("fields.sortOrder")}
             inputMode="numeric"
           />

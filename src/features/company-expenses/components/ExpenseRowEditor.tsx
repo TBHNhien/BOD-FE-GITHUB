@@ -31,7 +31,9 @@ interface ExpenseRowEditorProps {
 /** Legacy dòng nhập đơn — giữ để compile; màn chính dùng lưới năm. */
 export const ExpenseRowEditor = ({ record, categories, onClose }: ExpenseRowEditorProps) => {
   const t = useTranslations("companyExpenses");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
 
@@ -74,6 +76,7 @@ export const ExpenseRowEditor = ({ record, categories, onClose }: ExpenseRowEdit
         <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-[9rem_7rem_8.5rem_11rem_11rem_minmax(0,1fr)]">
           <SelectField<CompanyExpenseFormValues>
             name="periodType"
+            tooltip={tTip("catalog.expensePeriodType")}
             label={t("fields.periodType")}
             required
             options={[
@@ -103,7 +106,11 @@ export const ExpenseRowEditor = ({ record, categories, onClose }: ExpenseRowEdit
             required
             options={categories.map((c) => ({ value: String(c.id), label: c.name }))}
           />
-          <MoneyField<CompanyExpenseFormValues> name="amount" label={t("fields.amount")} />
+          <MoneyField<CompanyExpenseFormValues>
+            name="amount"
+            placeholder={tPh("money")}
+            label={t("fields.amount")}
+          />
           <div className="col-span-2 md:col-span-1">
             <InputField<CompanyExpenseFormValues>
               name="notes"

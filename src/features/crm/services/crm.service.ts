@@ -82,6 +82,17 @@ export const crmService = {
       options,
     ),
 
+  getPriorityTopLeads: (
+    limit: number,
+    options?: { signal?: AbortSignal },
+  ): Promise<ApiResponse<PaginatedData<CrmLeadListItem>>> =>
+    callApi<PaginatedData<CrmLeadListItem>>(
+      `${ApiRouters.CRM.LEADS_PRIORITY_TOP}${toQueryString({ limit })}`,
+      undefined,
+      "get",
+      options,
+    ),
+
   getLeadDetail: (
     id: string | number,
     options?: { signal?: AbortSignal },

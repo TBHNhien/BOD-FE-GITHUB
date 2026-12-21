@@ -93,6 +93,7 @@ const FormBox = ({
 
 export const ProposalStepEditor = ({ process }: StepEditorProps) => {
   const t = useTranslations("approvalWorkflows");
+  const tPh = useTranslations("placeholders");
   const canEdit = useCanEdit();
   const form = useForm<ProposalFormValues>({
     resolver: zodResolver(proposalSchema),
@@ -125,9 +126,17 @@ export const ProposalStepEditor = ({ process }: StepEditorProps) => {
               label={t("fields.receivedDate")}
               required
             />
-            <InputField<ProposalFormValues> name="owner" label={t("fields.owner")} />
+            <InputField<ProposalFormValues>
+              name="owner"
+              placeholder={tPh("personName")}
+              label={t("fields.owner")}
+            />
           </div>
-          <InputField<ProposalFormValues> name="contactPerson" label={t("fields.contactPerson")} />
+          <InputField<ProposalFormValues>
+            name="contactPerson"
+            placeholder={tPh("personName")}
+            label={t("fields.contactPerson")}
+          />
           <TextareaField<ProposalFormValues>
             name="requirement"
             label={t("fields.requirement")}
@@ -193,6 +202,7 @@ const DocumentsSummary = ({ form }: { form: DocumentsForm }) => {
 
 export const DocumentsStepEditor = ({ process }: StepEditorProps) => {
   const t = useTranslations("approvalWorkflows");
+  const tPh = useTranslations("placeholders");
   const canEdit = useCanEdit();
   const form = useForm<DocumentsFormValues>({
     resolver: zodResolver(documentsSchema),
@@ -235,6 +245,7 @@ export const DocumentsStepEditor = ({ process }: StepEditorProps) => {
               <DocStatusIcon form={form} index={index} />
               <InputField<DocumentsFormValues>
                 name={`documents.${index}.name`}
+                placeholder={tPh("documentName2")}
                 label={t("fields.documentName")}
               />
               <SelectField<DocumentsFormValues>
@@ -318,6 +329,7 @@ const QuotationSummary = ({ form }: { form: ReturnType<typeof useForm<QuotationF
 };
 
 export const QuotationStepEditor = ({ process }: StepEditorProps) => {
+  const tPh = useTranslations("placeholders");
   const t = useTranslations("approvalWorkflows");
   const tCategory = useTranslations("companyExpenses.category");
   const canEdit = useCanEdit();
@@ -357,6 +369,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
             >
               <InputField<QuotationFormValues>
                 name={`items.${index}.name`}
+                placeholder={tPh("itemName")}
                 label={t("fields.itemName")}
               />
               <SelectField<QuotationFormValues>
@@ -366,6 +379,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
               />
               <InputField<QuotationFormValues>
                 name={`items.${index}.amount`}
+                placeholder={tPh("money")}
                 type="number"
                 unit="đ"
                 label={t("fields.itemAmount")}
@@ -403,6 +417,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
             />
             <InputField<QuotationFormValues>
               name="validDays"
+              placeholder={tPh("validDays")}
               type="number"
               unit={t("dayUnit")}
               label={t("fields.validDays")}
@@ -466,6 +481,7 @@ const ApprovalTrack = ({
 };
 
 export const ContractStepEditor = ({ process }: StepEditorProps) => {
+  const tPh = useTranslations("placeholders");
   const t = useTranslations("approvalWorkflows");
   const canEdit = useCanEdit();
   const form = useForm<ContractFormValues>({
@@ -501,9 +517,17 @@ export const ContractStepEditor = ({ process }: StepEditorProps) => {
             {formatVndCurrency(quotationTotal(process.quotation.items))}
           </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <InputField<ContractFormValues> name="contractNo" label={t("fields.contractNo")} />
+            <InputField<ContractFormValues>
+              name="contractNo"
+              placeholder={tPh("contractNumber")}
+              label={t("fields.contractNo")}
+            />
             <DatePickerField<ContractFormValues> name="signedDate" label={t("fields.signedDate")} />
-            <InputField<ContractFormValues> name="approver" label={t("fields.approver")} />
+            <InputField<ContractFormValues>
+              name="approver"
+              placeholder={tPh("personName")}
+              label={t("fields.approver")}
+            />
           </div>
           <ApprovalTrack form={form} disabled={!canEdit} />
         </FormBox>
@@ -550,6 +574,7 @@ const DeploymentTimeline = ({
 };
 
 export const DeploymentStepEditor = ({ process }: StepEditorProps) => {
+  const tPh = useTranslations("placeholders");
   const t = useTranslations("approvalWorkflows");
   const canEdit = useCanEdit();
   const form = useForm<DeploymentFormValues>({
@@ -579,8 +604,16 @@ export const DeploymentStepEditor = ({ process }: StepEditorProps) => {
         <FormBox id="step-deployment" onSubmit={step.save}>
           <DeploymentTimeline form={form} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <InputField<DeploymentFormValues> name="projectName" label={t("fields.projectName")} />
-            <InputField<DeploymentFormValues> name="manager" label={t("fields.manager")} />
+            <InputField<DeploymentFormValues>
+              name="projectName"
+              placeholder={tPh("projectName")}
+              label={t("fields.projectName")}
+            />
+            <InputField<DeploymentFormValues>
+              name="manager"
+              placeholder={tPh("personName")}
+              label={t("fields.manager")}
+            />
             <DatePickerField<DeploymentFormValues> name="startDate" label={t("fields.startDate")} />
             <DatePickerField<DeploymentFormValues>
               name="plannedEndDate"

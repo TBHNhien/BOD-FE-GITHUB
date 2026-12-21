@@ -541,9 +541,9 @@ const AiAguiChatSurface = ({
                 )}
 
                 {content && (
-                  <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+                  <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
                     <AiInlineBold text={content} />
-                  </p>
+                  </div>
                 )}
 
                 {genUiTools.length > 0 && (

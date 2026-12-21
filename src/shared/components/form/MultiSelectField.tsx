@@ -5,7 +5,7 @@ import { Check, ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { cn } from "@/shared/utils/cn";
 import { AppButton } from "../data-display/AppButton";
@@ -29,6 +29,8 @@ export interface MultiSelectFieldProps<TValues extends FieldValues> {
   inactiveLabel?: string;
   helperText?: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   disabled?: boolean;
   loading?: boolean;
   /** Hiện nút "Chọn tất cả". Mặc định tắt: chỉ bật cho danh mục chọn hết là hợp lý (vd. lĩnh vực), không bật cho căn cứ pháp lý, phiên bản SOW, nhân sự phụ trách. Chỉ chọn những mục đang có trong `options`, nên chỉ bật khi `options` là toàn bộ danh mục (endpoint không phân trang). */
@@ -54,6 +56,7 @@ export const MultiSelectField = <TValues extends FieldValues>({
   inactiveLabel,
   helperText,
   required = false,
+  tooltip,
   disabled,
   loading = false,
   showSelectAll = false,
@@ -96,10 +99,7 @@ export const MultiSelectField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
 
             <Popover
               open={open}
@@ -131,7 +131,7 @@ export const MultiSelectField = <TValues extends FieldValues>({
                 >
                   <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                     {selected.length === 0 && (
-                      <span className="text-muted-foreground px-1">
+                      <span className="text-muted-foreground truncate px-1">
                         {placeholder ?? t("selectPlaceholder")}
                       </span>
                     )}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
+import { FieldLabel } from "./FieldLabel";
 import { Slider } from "@/shared/ui/slider";
 import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
 import { NumericInput } from "./NumericInput";
@@ -11,6 +11,8 @@ export interface SliderFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
   label: string;
   required?: boolean;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   helperText?: string;
   disabled?: boolean;
   min?: number;
@@ -31,6 +33,7 @@ export const SliderField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
+  tooltip,
   helperText,
   disabled,
   min = 0,
@@ -53,10 +56,7 @@ export const SliderField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            <FieldLabel htmlFor={name} label={label} required={required} tooltip={tooltip} />
             <div className="flex items-center gap-4">
               <Slider
                 aria-label={label}

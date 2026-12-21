@@ -51,7 +51,9 @@ export const ProjectAddendumFormDrawer = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.addenda");
+  const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const projectId = String(project.id);
   const refresh = useProjectDossierRefresh(projectId);
   const isEdit = addendumId !== null;
@@ -160,17 +162,29 @@ export const ProjectAddendumFormDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField<AddendumFormValues>
               name="number"
+              placeholder={tPh("addendumNumber")}
               label={t("fields.addendumNumber")}
               required
             />
-            <InputField<AddendumFormValues> name="name" label={t("fields.title")} required />
+            <InputField<AddendumFormValues>
+              name="name"
+              placeholder={tPh("addendumName")}
+              label={t("fields.title")}
+              required
+            />
           </div>
           <TextareaField<AddendumFormValues>
             name="changeSummary"
+            placeholder={tPh("changeSummary")}
             label={t("fields.description")}
             rows={3}
           />
-          <TextareaField<AddendumFormValues> name="summary" label={t("fields.reason")} rows={2} />
+          <TextareaField<AddendumFormValues>
+            name="summary"
+            placeholder={tPh("addendumReason")}
+            label={t("fields.reason")}
+            rows={2}
+          />
           <SwitchField<AddendumFormValues>
             name="affectsValue"
             label={t("fields.affectsValue")}
@@ -179,6 +193,8 @@ export const ProjectAddendumFormDrawer = ({
           {affectsValue && (
             <MoneyField<AddendumFormValues>
               name="valueDelta"
+              tooltip={tTip("project.valueDelta")}
+              placeholder={tPh("valueDelta")}
               label={t("fields.valueDelta")}
               currency={currency}
               allowNegative

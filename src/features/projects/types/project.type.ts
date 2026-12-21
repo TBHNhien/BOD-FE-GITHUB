@@ -271,7 +271,6 @@ export interface SaveProjectFinancialDetailsPayload {
 }
 
 export interface ProjectCreatePayload extends ProjectProfileWriteFields {
-  code: string;
   /** Không bắt buộc: `null` = tạo dự án chưa có khách hàng, gán sau khi sửa dự án. */
   customerPartnerId: number | null;
   configuration: ProjectConfiguration;
@@ -280,7 +279,6 @@ export interface ProjectCreatePayload extends ProjectProfileWriteFields {
 }
 
 export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
-  code: string;
   expectedProjectRevision: number;
   /** Luôn gửi khi lưu form — `null` = bỏ gắn khách hàng chính. */
   customerPartnerId: number | null;

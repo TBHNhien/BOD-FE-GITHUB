@@ -49,6 +49,8 @@ export const SaasFinanceFormDrawer = ({
   initialReceipt,
 }: SaasFinanceFormDrawerProps) => {
   const t = useTranslations("dataEntry.saasFinance");
+  const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
   const formId = useId();
   const queryClient = useQueryClient();
   const form = useForm<SaasFinanceValues>({
@@ -255,12 +257,39 @@ export const SaasFinanceFormDrawer = ({
             )}
             {isSchedule && (
               <>
-                <InputField<SaasFinanceValues> name="title" label={t("scheduleTitle")} required />
-                <MoneyField<SaasFinanceValues> name="amount" label={t("scheduleAmount")} required />
-                <DatePickerField<SaasFinanceValues> name="dueDate" label={t("dueDate")} required />
-                <DatePickerField<SaasFinanceValues> name="serviceFrom" label={t("serviceFrom")} />
-                <DatePickerField<SaasFinanceValues> name="serviceTo" label={t("serviceTo")} />
-                <TextareaField<SaasFinanceValues> name="notes" label={t("notes")} />
+                <InputField<SaasFinanceValues>
+                  name="title"
+                  placeholder={tPh("scheduleTitle")}
+                  label={t("scheduleTitle")}
+                  required
+                />
+                <MoneyField<SaasFinanceValues>
+                  name="amount"
+                  placeholder={tPh("money")}
+                  label={t("scheduleAmount")}
+                  required
+                />
+                <DatePickerField<SaasFinanceValues>
+                  name="dueDate"
+                  tooltip={tTip("saasFinance.dueDate")}
+                  label={t("dueDate")}
+                  required
+                />
+                <DatePickerField<SaasFinanceValues>
+                  name="serviceFrom"
+                  tooltip={tTip("saasFinance.serviceFrom")}
+                  label={t("serviceFrom")}
+                />
+                <DatePickerField<SaasFinanceValues>
+                  name="serviceTo"
+                  tooltip={tTip("saasFinance.serviceTo")}
+                  label={t("serviceTo")}
+                />
+                <TextareaField<SaasFinanceValues>
+                  name="notes"
+                  placeholder={tPh("notes")}
+                  label={t("notes")}
+                />
               </>
             )}
             {isReceipt && (
@@ -311,9 +340,15 @@ export const SaasFinanceFormDrawer = ({
                     onRetry={() => void schedulesQuery.refetch()}
                   />
                 )}
-                <MoneyField<SaasFinanceValues> name="amount" label={t("amount")} required />
+                <MoneyField<SaasFinanceValues>
+                  name="amount"
+                  placeholder={tPh("money")}
+                  label={t("amount")}
+                  required
+                />
                 <DatePickerField<SaasFinanceValues>
                   name="receivedDate"
+                  tooltip={tTip("saasFinance.receivedDate")}
                   label={t("receivedDate")}
                   required
                 />
@@ -323,6 +358,8 @@ export const SaasFinanceFormDrawer = ({
               <>
                 <MoneyField<SaasFinanceValues>
                   name="contractValue"
+                  tooltip={tTip("saasFinance.contractValue")}
+                  placeholder={tPh("money")}
                   label={t("contractValue")}
                   required
                 />
@@ -333,6 +370,7 @@ export const SaasFinanceFormDrawer = ({
                 />
                 <SelectField<SaasFinanceValues>
                   name="billingCycle"
+                  tooltip={tTip("catalog.packageBillingCycle")}
                   label={t("billingCycle")}
                   options={SAAS_BILLING_CYCLES.map((cycle) => ({
                     value: cycle,

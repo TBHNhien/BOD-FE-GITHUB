@@ -58,6 +58,7 @@ const ExpenseCategoryFormBody = ({
 }) => {
   const t = useTranslations("companyExpenses.categories");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
   const { can } = usePermissions();
@@ -135,6 +136,7 @@ const ExpenseCategoryFormBody = ({
         />
         <InputField<CompanyExpenseCategoryFormValues>
           name="sortOrder"
+          tooltip={tTip("catalog.sortOrder")}
           label={t("fields.sortOrder")}
           placeholder="0"
         />

@@ -1,5 +1,6 @@
 "use client";
 
+import { SHOW_NOTIFICATION_BELL } from "@/shared/config/ui-flags";
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
@@ -16,7 +17,7 @@ export const MobileTopbar = () => {
         <BrandMark width={116} />
       </div>
       <div className="flex items-center gap-2">
-        <NotificationBell />
+        {SHOW_NOTIFICATION_BELL && <NotificationBell />}
         <ThemeToggle />
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>

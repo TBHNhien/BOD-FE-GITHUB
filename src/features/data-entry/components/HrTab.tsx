@@ -212,6 +212,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
       key={key}
       name={key}
       label={t(`hr.fields.${key}`)}
+      tooltip={t(`hr.tooltips.${key}`)}
       mode="number"
       unit={t("hr.units.people")}
       maxFractionDigits={0}
@@ -314,6 +315,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                     key={field.path}
                     name={field.path}
                     label={field.label}
+                    tooltip={t("hr.tooltips.department")}
                     mode="number"
                     unit={t("hr.units.people")}
                     maxFractionDigits={0}
@@ -341,6 +343,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                   key={key}
                   name={key}
                   label={t(`hr.fields.${key}`)}
+                  tooltip={t(`hr.tooltips.${key}`)}
                 />
               ))}
             </div>

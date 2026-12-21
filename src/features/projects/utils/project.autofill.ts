@@ -1,7 +1,12 @@
 import dayjs from "dayjs";
 import { URL_DATE_FORMAT } from "@/shared/utils/date.utils";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import { PROJECT_FORM_DEFAULTS, type ProjectFormValues } from "../schemas/project.schema";
+import {
+  PROJECT_FORM_DEFAULTS,
+  resourceFormKey,
+  type ProjectFormValues,
+} from "../schemas/project.schema";
+import type { ProjectResourceRoleOption } from "../types/project.type";
 
 const PROJECT_THEMES = [
   "MebiChain Supply Hub",
@@ -12,7 +17,23 @@ const PROJECT_THEMES = [
   "Green Energy Telemetry",
 ] as const;
 
-export const buildProjectAutofillValues = (): ProjectFormValues => {
+/** Mỗi vai trò đang dùng nhận 0–3 người; đảm bảo ít nhất một vai trò có người để thấy chi phí tạm tính. */
+const buildResourcesAutofill = (
+  roles: readonly ProjectResourceRoleOption[],
+): ProjectFormValues["resources"] => {
+  const quantities: number[] = roles.map(() => randomInt(0, 3));
+  if (roles.length > 0 && !quantities.some((quantity) => quantity > 0)) quantities[0] = 2;
+  return Object.fromEntries(
+    roles.map((role, index) => [
+      resourceFormKey(role.id),
+      { quantity: quantities[index], unitCostOverride: null, notes: null },
+    ]),
+  );
+};
+
+export const buildProjectAutofillValues = (
+  roles: readonly ProjectResourceRoleOption[] = [],
+): ProjectFormValues => {
   const suffix = uniqueSuffix();
   const theme = getRandomItem(PROJECT_THEMES);
   const headcount = randomInt(3, 8);
@@ -20,7 +41,6 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
   const start = dayjs().startOf("month");
 
   return {
-    code: `PRJ-${suffix}`,
     name: `${theme} ${suffix.slice(0, 2)}`,
     description: "Bản ghi mẫu để kiểm tra biểu mẫu trên máy local.",
     customerPartnerId: "none",
@@ -28,8 +48,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     industryId: "none",
     customerRepresentativeName: "Nguyễn Văn An",
     salesUserIds: [],
-    // Vai trò nhân sự là danh mục động (lookups) — để trống, người dùng nhập ở khối Cơ cấu nhân sự.
-    resources: {},
+    resources: buildResourcesAutofill(roles),
     architectureType: PROJECT_FORM_DEFAULTS.architectureType,
     technologyStack: PROJECT_FORM_DEFAULTS.technologyStack,
     objective: PROJECT_FORM_DEFAULTS.objective,

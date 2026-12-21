@@ -1955,24 +1955,28 @@
               "title": "Khách Hàng Tiềm Năng Ưu Tiên",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý CRM → Lead → Độ ưu tiên = Cao",
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Lead → Độ ưu tiên (Cao / Trung bình / Thấp) và Trạng thái",
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Opty của Lead đó → Giá trị dự kiến"
               ],
-              "formula": "5 Lead ưu tiên Cao có tổng giá trị dự kiến lớn nhất",
+              "formula": "5 Lead còn đang theo dõi, xếp theo Độ ưu tiên (Cao → Trung bình → Thấp), rồi tổng giá trị dự kiến lớn nhất",
               "calc": [
-                "Chỉ lấy Lead có Độ ưu tiên = Cao.",
-                "Sắp theo tổng Giá trị dự kiến của các Opty thuộc Lead đó, lớn nhất trước.",
+                "Chỉ lấy Lead còn đang theo dõi (Mới, Đã liên hệ, Đủ điều kiện); bỏ Đã chuyển đổi và Không phù hợp.",
+                "Lấy Lead Độ ưu tiên = Cao trước. Chưa đủ 5 thì lấy tiếp Trung bình, rồi Thấp.",
+                "Trong cùng một mức: tổng Giá trị dự kiến của các Opty thuộc Lead đó lớn hơn xếp trước; bằng nhau thì Lead mới tạo hơn xếp trước.",
                 "Danh sách này không theo bộ lọc của màn Tổng Quan."
               ],
               "example": {
                 "inputs": [
                   ["Lead Công ty A (ưu tiên Cao)", "Opty 2 tỷ + 1 tỷ"],
-                  ["Lead Công ty B (ưu tiên Cao)", "Opty 1,5 tỷ"]
+                  ["Lead Công ty B (ưu tiên Cao)", "Opty 1,5 tỷ"],
+                  ["Lead Công ty C (Trung bình)", "Opty 5 tỷ"]
                 ],
                 "outputs": [
                   ["Công ty A", "3 tỷ", 3],
-                  ["Công ty B", "1,5 tỷ", 1.5]
-                ]
+                  ["Công ty B", "1,5 tỷ", 1.5],
+                  ["Công ty C", "5 tỷ", 5]
+                ],
+                "result": "Công ty C đứng sau A và B vì Độ ưu tiên thấp hơn, dù giá trị lớn hơn; chỉ lên trước nếu chưa đủ Lead mức Cao."
               }
             },
             {

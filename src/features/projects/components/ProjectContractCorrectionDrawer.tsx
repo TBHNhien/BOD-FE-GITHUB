@@ -42,8 +42,10 @@ export const ProjectContractCorrectionDrawer = ({
   contract: ProjectContract;
 }) => {
   const t = useTranslations("projects.dossier.contractCorrection");
+  const tPh = useTranslations("placeholders");
   const tContract = useTranslations("projects.contract");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const refresh = useProjectDossierRefresh(projectId);
 
   const original = useMemo(() => toContractCorrectionDefaults(contract), [contract]);
@@ -112,6 +114,7 @@ export const ProjectContractCorrectionDrawer = ({
         >
           <TextareaField<ContractCorrectionFormValues>
             name="reason"
+            placeholder={tPh("correctionReason")}
             label={t("reason")}
             rows={3}
             required
@@ -123,11 +126,13 @@ export const ProjectContractCorrectionDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField<ContractCorrectionFormValues>
               name="contractNumber"
+              placeholder={tPh("contractNumber")}
               label={tContract("fields.contractNumber")}
               required
             />
             <InputField<ContractCorrectionFormValues>
               name="name"
+              placeholder={tPh("contractName")}
               label={tContract("fields.name")}
               required
             />
@@ -135,12 +140,15 @@ export const ProjectContractCorrectionDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <MoneyField<ContractCorrectionFormValues>
               name="contractValue"
+              tooltip={tTip("project.contractValue")}
+              placeholder={tPh("money")}
               label={t("baselineContractValue")}
               currency={currency}
               required
             />
             <MoneyField<ContractCorrectionFormValues>
               name="taxAmount"
+              placeholder={tPh("money")}
               label={tContract("fields.taxAmount")}
               currency={currency}
             />
@@ -148,6 +156,7 @@ export const ProjectContractCorrectionDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <DatePickerField<ContractCorrectionFormValues>
               name="signedDate"
+              tooltip={tTip("project.signedDate")}
               label={tContract("fields.signedDate")}
             />
             <DatePickerField<ContractCorrectionFormValues>
@@ -161,24 +170,29 @@ export const ProjectContractCorrectionDrawer = ({
           </div>
           <TextareaField<ContractCorrectionFormValues>
             name="paymentTerms"
+            placeholder={tPh("paymentTerms")}
             label={tContract("fields.paymentTerms")}
             rows={2}
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField<ContractCorrectionFormValues>
               name="ourSignerName"
+              placeholder={tPh("personName")}
               label={t("ourSignerName")}
             />
             <InputField<ContractCorrectionFormValues>
               name="ourSignerTitle"
+              placeholder={tPh("signerTitle")}
               label={t("ourSignerTitle")}
             />
             <InputField<ContractCorrectionFormValues>
               name="customerSignerName"
+              placeholder={tPh("personName")}
               label={t("customerSignerName")}
             />
             <InputField<ContractCorrectionFormValues>
               name="customerSignerTitle"
+              placeholder={tPh("signerTitle")}
               label={t("customerSignerTitle")}
             />
           </div>

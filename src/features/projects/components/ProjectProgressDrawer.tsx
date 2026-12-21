@@ -54,6 +54,7 @@ export const ProjectProgressDrawer = ({
   const t = useTranslations("projects.progressHistory");
   const tSchedule = useTranslations("projects.schedule");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
 
   const form = useForm<ProgressFormValues>({
@@ -148,6 +149,7 @@ export const ProjectProgressDrawer = ({
         >
           <SliderField<ProgressFormValues>
             name="progressPercent"
+            tooltip={tTip("project.progressPercent")}
             label={t("percentLabel")}
             min={0}
             max={100}
@@ -166,6 +168,7 @@ export const ProjectProgressDrawer = ({
             />
             <SelectField<ProgressFormValues>
               name="scheduleStatus"
+              tooltip={tTip("project.scheduleStatus")}
               label={t("scheduleLabel")}
               options={scheduleOptions}
               required
