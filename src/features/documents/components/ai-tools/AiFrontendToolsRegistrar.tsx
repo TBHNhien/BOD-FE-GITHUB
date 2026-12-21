@@ -1,18 +1,16 @@
 "use client";
 
-import { useRequestApprovalTool } from "./AiApprovalTool";
+import { useGenUiTools } from "../genui/useGenUiTools";
 import { useBackendDocumentToolRenderers } from "./AiBackendDocumentTools";
-import { useRenderChartTool } from "./AiChartTool";
 import { useRenderFileCardTool } from "./AiFileCardTool";
 
 /**
- * Component không render DOM — chỉ mount toàn bộ Frontend Tools (GenUI)
- * và read-only renderers cho 2 backend tools (`list_documents`, `get_document_file`) vào `<CopilotKitProvider>`.
+ * Component không render DOM — mount bộ GenUI `ui_*` (theo Diwus), tool `render_file_card`
+ * và read-only renderers cho các backend tools vào `<CopilotKitProvider>`.
  */
 export const AiFrontendToolsRegistrar = ({ agentId }: { agentId?: string }) => {
+  useGenUiTools(agentId);
   useRenderFileCardTool(agentId);
-  useRequestApprovalTool(agentId);
-  useRenderChartTool(agentId);
   useBackendDocumentToolRenderers(agentId);
   return null;
 };

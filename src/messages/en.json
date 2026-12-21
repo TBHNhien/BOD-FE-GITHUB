@@ -3924,26 +3924,20 @@
           "openFile": "Open file",
           "readingUser": "Checking your account details...",
           "identifiedUser": "Identified: {name}",
-          "identifiedUserAnonymous": "Checked your account details"
-        },
-        "approval": {
-          "defaultTitle": "Action confirmation required",
-          "notePlaceholder": "Add a note for the assistant (optional)...",
-          "approve": "Approve",
-          "reject": "Reject",
-          "approvedStatus": "Approved",
-          "rejectedStatus": "Rejected",
-          "notePrefix": "Note",
-          "risk": {
-            "low": "Low risk",
-            "medium": "Approval required",
-            "high": "High risk"
-          }
-        },
-        "chart": {
-          "defaultTitle": "Summary Chart",
-          "unit": "Unit: {unit}",
-          "noData": "No chart data available."
+          "identifiedUserAnonymous": "Checked your account details",
+          "readingRevenue": "Collecting revenue figures...",
+          "readRevenue": "Revenue figures retrieved",
+          "searchingUsers": "Searching users...",
+          "foundUsers": "Found {count} users",
+          "searchingCustomers": "Searching customers...",
+          "foundCustomers": "Found {count} customers and leads",
+          "readingCustomer": "Reading the customer profile...",
+          "readCustomer": "Read profile: {name}",
+          "readCustomerAnonymous": "Read the customer profile",
+          "readingCatalog": "Reading the solution catalog...",
+          "readCatalog": "Read the solution catalog ({count} documents)",
+          "searchingKnowledge": "Searching solution documents...",
+          "foundKnowledge": "Found {count} relevant passages"
         }
       },
       "composerHint": "Press Enter to send, Shift + Enter for a new line.",
@@ -3974,6 +3968,106 @@
         "size": "File is larger than {mb} MB: {names}",
         "count": "You can attach at most {max} files per question.",
         "total": "Attachments exceed {mb} MB in total: {names}"
+      },
+      "genui": {
+        "invalid": "The {name} component could not be shown because its data is invalid.",
+        "yes": "Yes",
+        "no": "No",
+        "rowCount": "{count} rows",
+        "noRows": "No data.",
+        "select": "Select",
+        "selectRow": "Select row {index}",
+        "selectedCount": "{count} selected",
+        "actionChosen": "Chosen: {action}",
+        "submit": "Submit",
+        "selectionSent": "Sent {count} selections",
+        "onlyDifferences": "Only differences",
+        "showAll": "Show all",
+        "recommended": "Recommended",
+        "choose": "Choose",
+        "chosen": "Chosen: {name}",
+        "open": "Open",
+        "progress": "Progress",
+        "priority": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "urgent": "Urgent"
+        },
+        "reviews": "({count} reviews)",
+        "inStock": "In stock",
+        "outOfStock": "Out of stock",
+        "stepStatus": {
+          "pending": "Pending",
+          "active": "In progress",
+          "done": "Done",
+          "failed": "Failed",
+          "skipped": "Skipped"
+        },
+        "doneCount": "{done} of {total} done",
+        "stage": "Stage {n}",
+        "waitsFor": "Waits for: {steps}",
+        "axisX": "Horizontal axis: {label}",
+        "axisY": "Vertical axis: {label}",
+        "unit": "Unit: {unit}",
+        "chartAsTable": "The {type} chart is shown as a table.",
+        "chartTable": {
+          "series": "Group",
+          "label": "Label",
+          "date": "Date",
+          "task": "Task",
+          "start": "Start",
+          "end": "End"
+        },
+        "risk": {
+          "low": "Low risk",
+          "medium": "Approval required",
+          "high": "High risk"
+        },
+        "commentPlaceholder": "Add a note for the assistant (optional)...",
+        "approve": "Approve",
+        "reject": "Reject",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "commentPrefix": "Note: {comment}",
+        "decline": "Skip",
+        "submitted": "Details sent",
+        "declined": "Skipped",
+        "required": "Please fill in this field.",
+        "plan": {
+          "title": "Consulting plan: {customer}",
+          "scenario": {
+            "upsell": "Upsell",
+            "roadmap": "Digital roadmap"
+          },
+          "currentSystems": "Systems in use",
+          "needs": "Needs",
+          "solutions": "Proposed solutions",
+          "roadmap": "Roadmap",
+          "questions": "Discovery questions",
+          "attachments": "Documents to send",
+          "nextStep": "Next step",
+          "package": "Package: {name}",
+          "openDocument": "Open document {title}",
+          "priority": {
+            "high": "High priority",
+            "medium": "Medium priority",
+            "low": "Low priority"
+          },
+          "attachmentKind": {
+            "solution": "Solution",
+            "profile": "Company profile",
+            "document": "Document",
+            "quote": "Quote"
+          }
+        }
+      },
+      "voiceStart": "Dictate your question",
+      "voiceStop": "Stop dictation",
+      "voiceListening": "Listening… say your question, press the mic again to stop",
+      "voiceErrors": {
+        "denied": "The browser has not allowed microphone access",
+        "failed": "Could not recognise speech, please try again"
       }
     }
   },

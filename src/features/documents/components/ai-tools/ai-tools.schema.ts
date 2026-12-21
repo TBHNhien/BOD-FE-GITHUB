@@ -1,24 +1,43 @@
 import { z } from "zod";
+import { ApiRouters } from "@/shared/api/api-routes";
 
 /**
- * Tên chuẩn của 3 Frontend Tools (GenUI) đăng ký qua CopilotKit / AG-UI.
- * Khi FE gọi `/api/ai/copilotkit`, CopilotKit tự gửi kèm schema các tool này trong `RunAgentInput.tools[]`.
+ * Frontend tool riêng của BOD (ngoài bộ GenUI `ui_*` của Diwus trong `../genui`).
+ * CopilotKit tự gửi kèm schema trong `RunAgentInput.tools[]`.
  */
 export const AI_FRONTEND_TOOL_NAMES = {
   RENDER_FILE_CARD: "render_file_card",
-  REQUEST_APPROVAL: "request_approval",
-  RENDER_CHART: "render_chart",
 } as const;
 
-/** Tên 3 backend tools do `bod-api` thực thi & phát `TOOL_CALL_RESULT` (FE chỉ render trạng thái read-only). */
+/**
+ * Backend tools do `bod-api` thực thi & phát `TOOL_CALL_RESULT` (FE chỉ render trạng thái read-only).
+ * `send_email` / `send_emails` không có ở đây: BE thay chúng bằng thẻ duyệt `ui_confirm` (HITL).
+ */
 export const AI_BACKEND_TOOL_NAMES = {
   GET_CURRENT_USER: "get_current_user",
   LIST_DOCUMENTS: "list_documents",
   GET_DOCUMENT_FILE: "get_document_file",
+  GET_REVENUE: "get_revenue",
+  SEARCH_USERS: "search_users",
+  SEARCH_CUSTOMERS: "search_customers",
+  GET_CUSTOMER_PROFILE: "get_customer_profile",
+  GET_SOLUTION_CATALOG: "get_solution_catalog",
+  SEARCH_KNOWLEDGE: "search_knowledge",
 } as const;
 
 export const AI_DOCUMENT_SOURCES = ["company", "accounting", "project"] as const;
 export type AiDocumentSource = (typeof AI_DOCUMENT_SOURCES)[number];
+
+/** File route of a document the backend tools return as `{ source, documentId }` (project files have none). */
+export const resolveBackendDocUrl = (
+  source: string | undefined,
+  documentId: number | undefined,
+) => {
+  if (!documentId || documentId <= 0) return undefined;
+  if (source === "company") return ApiRouters.DOCUMENTS.FILE(documentId);
+  if (source === "accounting") return ApiRouters.ACCOUNTING_DOCUMENTS.FILE(documentId);
+  return undefined;
+};
 
 export const listDocumentsArgsSchema = z.object({
   source: z.string().optional(),
@@ -87,114 +106,6 @@ export const renderFileCardSchema = z.object({
 });
 
 export type RenderFileCardArgs = z.infer<typeof renderFileCardSchema>;
-
-export const AI_APPROVAL_RISK_LEVELS = ["low", "medium", "high"] as const;
-export type AiApprovalRiskLevel = (typeof AI_APPROVAL_RISK_LEVELS)[number];
-
-export const requestApprovalSchema = z.object({
-  title: z.string().min(1).describe("Short action title shown in the confirmation card header"),
-  actionDescription: z
-    .string()
-    .min(1)
-    .describe("Clear explanation of what will happen if the user approves"),
-  targetUrl: z
-    .string()
-    .optional()
-    .describe("Optional external URL or target endpoint involved in the action"),
-  riskLevel: z
-    .enum(AI_APPROVAL_RISK_LEVELS)
-    .optional()
-    .describe("Risk level: low, medium, or high"),
-});
-
-export type RequestApprovalArgs = z.infer<typeof requestApprovalSchema>;
-
-export interface ApprovalToolDecision {
-  approved: boolean;
-  note?: string;
-}
-
-export const AI_CHART_TYPES = ["donut", "bar", "line"] as const;
-export type AiChartType = (typeof AI_CHART_TYPES)[number];
-
-export const AI_CHART_X_AXES = ["month", "year", "count", "none"] as const;
-export const AI_CHART_Y_AXES = [
-  "billionVnd",
-  "millionVnd",
-  "count",
-  "people",
-  "percent",
-  "progress",
-  "none",
-] as const;
-
-export const renderChartSchema = z.object({
-  title: z.string().min(1).describe("Chart card title"),
-  chartType: z
-    .enum(AI_CHART_TYPES)
-    .describe("Chart type: donut for share/composition, bar for comparisons, line for trends"),
-  unit: z
-    .string()
-    .optional()
-    .describe("Optional display unit suffix, e.g. 'tỷ', 'triệu', 'dự án', '%'"),
-  xAxisKind: z
-    .enum(AI_CHART_X_AXES)
-    .optional()
-    .describe("Horizontal axis unit label for bar/line charts"),
-  yAxisKind: z
-    .enum(AI_CHART_Y_AXES)
-    .optional()
-    .describe("Vertical axis unit label for bar/line charts"),
-  centerValue: z
-    .string()
-    .optional()
-    .describe("Pre-formatted main center value for donut chart computed by BE, e.g. '64,3 tỷ'"),
-  centerLabel: z
-    .string()
-    .optional()
-    .describe("Short subtitle below centerValue in donut chart, e.g. 'Tổng Doanh Thu'"),
-  items: z
-    .array(
-      z.object({
-        label: z.string().min(1),
-        value: z.number(),
-        formattedValue: z
-          .string()
-          .optional()
-          .describe("Pre-formatted value text from BE, e.g. '12,4 tỷ (42%)'"),
-        color: z.string().optional().describe("Optional hex color or CSS chart token"),
-      }),
-    )
-    .optional()
-    .describe("Segments for donut charts"),
-  labels: z
-    .array(z.string())
-    .optional()
-    .describe("X-axis labels for bar or line charts, e.g. ['T1', 'T2', 'T3']"),
-  series: z
-    .array(
-      z.object({
-        label: z.string().min(1),
-        values: z.array(z.number().nullable()),
-        color: z.string().optional().describe("Optional hex color or CSS chart token"),
-        dashed: z.boolean().optional().describe("Use dashed stroke for line series"),
-      }),
-    )
-    .optional()
-    .describe("Data series for bar or line charts"),
-});
-
-export type RenderChartArgs = z.infer<typeof renderChartSchema>;
-
-const SAFE_CSS_COLOR_RE =
-  /^(#[0-9a-fA-F]{3,8}|var\(--[a-zA-Z0-9_-]+\)|oklch\([^)]+\)|rgb\([^)]+\)|hsl\([^)]+\))$/;
-
-/** Chặn injection CSS khi agent truyền màu tuỳ chỉnh cho lát/chuỗi biểu đồ. */
-export const sanitizeChartColor = (color: string | undefined, fallback: string): string => {
-  const trimmed = color?.trim();
-  if (!trimmed || !SAFE_CSS_COLOR_RE.test(trimmed)) return fallback;
-  return trimmed;
-};
 
 /**
  * Chỉ chấp nhận đường dẫn tương đối an toàn (`/api/...`) hoặc HTTPS (và localhost khi dev),

@@ -14,14 +14,15 @@ import {
   type ToolMessage,
 } from "@copilotkit/react-core/v2";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Copy, Paperclip, SendHorizontal, Sparkles, Square } from "lucide-react";
+import { Copy, Mic, MicOff, Paperclip, SendHorizontal, Sparkles, Square } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { AppButton, ErrorState, LoadMoreButton, Page, toast } from "@/shared/components";
 import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { useSpeechDictation } from "../hooks/use-speech-dictation";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
 import {
   AI_CHAT_FILE_ACCEPT,
@@ -262,6 +263,17 @@ const AiAguiChatSurface = ({
   const isRunning = agent.isRunning;
   const isBusy = isRunning || encodingImages;
 
+  const locale = useLocale();
+  const dictation = useSpeechDictation({
+    lang: locale === "en" ? "en-US" : "vi-VN",
+    onText: (text) =>
+      setInput((current) => {
+        const separator = current && !/\s$/.test(current) ? " " : "";
+        return `${current}${separator}${text}`.slice(0, MESSAGE_MAX_LENGTH);
+      }),
+    onError: (error) => toast.error(tAi(`voiceErrors.${error}`)),
+  });
+
   const toolMessagesByCallId = useMemo(() => {
     const map = new Map<string, ToolMessage>();
     for (const msg of messages) {
@@ -342,6 +354,7 @@ const AiAguiChatSurface = ({
   const handleSend = async () => {
     const trimmed = input.trim();
     if (!trimmed || isBusy) return;
+    dictation.cancel();
 
     const sentAttachments = attachments;
     let content: string | InputContent[] = trimmed;
@@ -638,6 +651,24 @@ const AiAguiChatSurface = ({
                 onClick={() => fileInputRef.current?.click()}
                 leftIcon={<Paperclip className="size-4" />}
               />
+              {dictation.supported && (
+                <AppButton
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={dictation.listening ? tAi("voiceStop") : tAi("voiceStart")}
+                  aria-pressed={dictation.listening}
+                  title={dictation.listening ? tAi("voiceStop") : tAi("voiceStart")}
+                  onClick={dictation.toggle}
+                  leftIcon={
+                    dictation.listening ? (
+                      <MicOff className="text-destructive size-4" />
+                    ) : (
+                      <Mic className="size-4" />
+                    )
+                  }
+                />
+              )}
               <textarea
                 ref={inputRef}
                 rows={1}
@@ -678,10 +709,12 @@ const AiAguiChatSurface = ({
             </div>
           </form>
           <p className="text-muted-foreground mx-auto mt-1.5 flex max-w-3xl justify-between gap-3 text-xs">
-            <span>
-              {attachments.length > 0
-                ? tAi("fileHint", { max: AI_CHAT_FILE_MAX_COUNT, mb: AI_CHAT_FILE_MAX_MB })
-                : tAi("composerHint")}
+            <span aria-live="polite">
+              {dictation.listening && tAi("voiceListening")}
+              {!dictation.listening &&
+                (attachments.length > 0
+                  ? tAi("fileHint", { max: AI_CHAT_FILE_MAX_COUNT, mb: AI_CHAT_FILE_MAX_MB })
+                  : tAi("composerHint"))}
             </span>
             <span className="tabular-nums">
               {input.length}/{MESSAGE_MAX_LENGTH}

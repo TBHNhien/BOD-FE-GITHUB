@@ -3,6 +3,7 @@
 import { useRenderTool } from "@copilotkit/react-core/v2";
 import {
   AlertCircle,
+  CheckCircle2,
   ExternalLink,
   FileCheck2,
   FileSearch,
@@ -11,13 +12,13 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
-import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton, StatusBadge } from "@/shared/components";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import {
   AI_BACKEND_TOOL_NAMES,
   getDocumentFileArgsSchema,
   listDocumentsArgsSchema,
+  resolveBackendDocUrl,
   type GetDocumentFileArgs,
   type ListDocumentsArgs,
 } from "./ai-tools.schema";
@@ -53,13 +54,6 @@ const safeParseJson = <T,>(raw: string | undefined): T | null => {
   } catch {
     return null;
   }
-};
-
-const resolveBackendDocUrl = (source: string | undefined, documentId: number | undefined) => {
-  if (!documentId || documentId <= 0) return null;
-  if (source === "company") return ApiRouters.DOCUMENTS.FILE(documentId);
-  if (source === "accounting") return ApiRouters.ACCOUNTING_DOCUMENTS.FILE(documentId);
-  return null;
 };
 
 const ListDocumentsStatusCard = ({
@@ -272,7 +266,185 @@ const CurrentUserStatusCard = ({
  * Đăng ký read-only renderers (`useRenderTool`) cho 3 backend tools do `bod-api` tự thực thi:
  * `get_current_user`, `list_documents` và `get_document_file`. Không gửi các tool này trong `RunAgentInput.tools[]`.
  */
+/** Status chip for a backend tool whose result the agent turns into GenUI itself (revenue, users). */
+const BackendStatusChip = ({
+  status,
+  result,
+  runningLabel,
+  doneLabel,
+}: {
+  status: "inProgress" | "executing" | "complete";
+  result: string | undefined;
+  runningLabel: string;
+  doneLabel: string;
+}) => {
+  const error =
+    status === "complete" ? safeParseJson<{ error?: string }>(result)?.error : undefined;
+  if (error) {
+    return (
+      <div className="border-destructive/40 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
+        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
+        <span className="text-destructive">{error}</span>
+      </div>
+    );
+  }
+  return (
+    <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
+      {status === "complete" ? (
+        <CheckCircle2 className="text-success size-3.5" aria-hidden />
+      ) : (
+        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
+      )}
+      <span className="text-muted-foreground">
+        {status === "complete" ? doneLabel : runningLabel}
+      </span>
+    </div>
+  );
+};
+
+const RevenueStatusCard = (props: {
+  status: "inProgress" | "executing" | "complete";
+  result: string | undefined;
+}) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  return (
+    <BackendStatusChip {...props} runningLabel={t("readingRevenue")} doneLabel={t("readRevenue")} />
+  );
+};
+
+const UsersStatusCard = (props: {
+  status: "inProgress" | "executing" | "complete";
+  result: string | undefined;
+}) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  const count = safeParseJson<{ totalReturned?: number }>(props.result)?.totalReturned ?? 0;
+  return (
+    <BackendStatusChip
+      {...props}
+      runningLabel={t("searchingUsers")}
+      doneLabel={t("foundUsers", { count })}
+    />
+  );
+};
+
+type BackendToolStatusProps = {
+  status: "inProgress" | "executing" | "complete";
+  result: string | undefined;
+};
+
+const CustomersStatusCard = (props: BackendToolStatusProps) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  const parsed = safeParseJson<{ customers?: unknown[] | null; leads?: unknown[] | null }>(
+    props.result,
+  );
+  const count = (parsed?.customers?.length ?? 0) + (parsed?.leads?.length ?? 0);
+  return (
+    <BackendStatusChip
+      {...props}
+      runningLabel={t("searchingCustomers")}
+      doneLabel={t("foundCustomers", { count })}
+    />
+  );
+};
+
+const CustomerProfileStatusCard = (props: BackendToolStatusProps) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  const parsed = safeParseJson<{ companyName?: string; name?: string }>(props.result);
+  const name = parsed?.companyName || parsed?.name;
+  return (
+    <BackendStatusChip
+      {...props}
+      runningLabel={t("readingCustomer")}
+      doneLabel={name ? t("readCustomer", { name }) : t("readCustomerAnonymous")}
+    />
+  );
+};
+
+const SolutionCatalogStatusCard = (props: BackendToolStatusProps) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  const count = safeParseJson<{ documentsListed?: number }>(props.result)?.documentsListed ?? 0;
+  return (
+    <BackendStatusChip
+      {...props}
+      runningLabel={t("readingCatalog")}
+      doneLabel={t("readCatalog", { count })}
+    />
+  );
+};
+
+const KnowledgeStatusCard = (props: BackendToolStatusProps) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  const count = safeParseJson<{ totalReturned?: number }>(props.result)?.totalReturned ?? 0;
+  return (
+    <BackendStatusChip
+      {...props}
+      runningLabel={t("searchingKnowledge")}
+      doneLabel={t("foundKnowledge", { count })}
+    />
+  );
+};
+
 export const useBackendDocumentToolRenderers = (agentId?: string) => {
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.SEARCH_CUSTOMERS,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <CustomersStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.GET_CUSTOMER_PROFILE,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <CustomerProfileStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.GET_SOLUTION_CATALOG,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <SolutionCatalogStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.SEARCH_KNOWLEDGE,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <KnowledgeStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.GET_REVENUE,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <RevenueStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.SEARCH_USERS,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <UsersStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
   useRenderTool(
     {
       name: AI_BACKEND_TOOL_NAMES.GET_CURRENT_USER,

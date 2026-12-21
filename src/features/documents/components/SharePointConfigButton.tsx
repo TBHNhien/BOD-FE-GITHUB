@@ -7,7 +7,7 @@ import { AppButton } from "@/shared/components";
 import { SharePointConfigDrawer } from "./SharePointConfigDrawer";
 
 /** Nút "Cấu hình SharePoint" + drawer; chỉ render ở nơi đã kiểm quyền `Document.Sync`. */
-export const SharePointConfigButton = ({ size }: { size?: "sm" }) => {
+export const SharePointConfigButton = () => {
   const t = useTranslations("documents.library.sharePointConfig");
   const [open, setOpen] = useState(false);
 
@@ -15,7 +15,6 @@ export const SharePointConfigButton = ({ size }: { size?: "sm" }) => {
     <>
       <AppButton
         variant="outline"
-        size={size}
         leftIcon={<Settings className="size-4" />}
         onClick={() => setOpen(true)}
       >

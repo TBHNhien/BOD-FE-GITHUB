@@ -1,0 +1,213 @@
+"use client";
+
+import type { ComponentType } from "react";
+import { ToolCallStatus, useHumanInTheLoop } from "@copilotkit/react-core/v2";
+import type { z } from "zod";
+import { GenUiChartView } from "./GenUiChartView";
+import { GenUiCompareView, GenUiListView, GenUiTableView } from "./GenUiDataViews";
+import { GenUiStepsView, GenUiTimelineView, GenUiWorkflowView } from "./GenUiFlowViews";
+import { GenUiInvalid, GenUiSkeleton } from "./GenUiFrame";
+import { GenUiConfirmView, GenUiFormView } from "./GenUiInteractiveViews";
+import {
+  GenUiCardView,
+  GenUiMarkdownView,
+  GenUiProductCardView,
+  GenUiStatsView,
+} from "./GenUiRecordViews";
+import { GenUiConsultationPlanView } from "./GenUiSalesViews";
+import {
+  cardSchema,
+  chartSchema,
+  compareSchema,
+  confirmSchema,
+  consultationPlanSchema,
+  formSchema,
+  GENUI_TOOL_NAMES,
+  listSchema,
+  markdownSchema,
+  productCardSchema,
+  statsSchema,
+  stepsSchema,
+  tableSchema,
+  timelineSchema,
+  workflowSchema,
+  type GenUiViewProps,
+} from "./genui.schema";
+
+interface GenUiComponent<A extends Record<string, unknown>> {
+  name: string;
+  description: string;
+  schema: z.ZodType<A>;
+  View: ComponentType<GenUiViewProps<A>>;
+}
+
+const GenUiRenderer = <A extends Record<string, unknown>>({
+  component,
+  status,
+  args,
+  respond,
+  result,
+}: {
+  component: GenUiComponent<A>;
+  status: ToolCallStatus;
+  args: unknown;
+  respond?: (result: unknown) => Promise<void>;
+  result?: string;
+}) => {
+  const parsed = component.schema.safeParse(args);
+  const { View } = component;
+  if (status === ToolCallStatus.InProgress) {
+    return parsed.success ? <View args={parsed.data} /> : <GenUiSkeleton />;
+  }
+  if (!parsed.success) return <GenUiInvalid name={component.name} />;
+  return (
+    <View
+      args={parsed.data}
+      respond={status === ToolCallStatus.Executing ? respond : undefined}
+      result={status === ToolCallStatus.Complete ? result : undefined}
+    />
+  );
+};
+
+/**
+ * Every GenUI component is registered as a human-in-the-loop tool so interactive ones get `respond`.
+ * `bod-api` answers render-only calls itself (`{displayed:true}`), so CopilotKit never waits on them.
+ */
+const useGenUiTool = <A extends Record<string, unknown>>(
+  component: GenUiComponent<A>,
+  agentId: string | undefined,
+) => {
+  useHumanInTheLoop(
+    {
+      name: component.name,
+      agentId,
+      description: component.description,
+      parameters: component.schema,
+      render: (props) => (
+        <GenUiRenderer
+          component={component}
+          status={props.status}
+          args={props.args}
+          respond={props.respond}
+          result={props.result}
+        />
+      ),
+    },
+    [agentId],
+  );
+};
+
+const TABLE: GenUiComponent<z.infer<typeof tableSchema>> = {
+  name: GENUI_TOOL_NAMES.TABLE,
+  description:
+    "Show rows in a table. Add actions to let the user pick rows and an action; the answer is {action, row_ids}. Without actions it only displays.",
+  schema: tableSchema,
+  View: GenUiTableView,
+};
+const LIST: GenUiComponent<z.infer<typeof listSchema>> = {
+  name: GENUI_TOOL_NAMES.LIST,
+  description:
+    "Show a list of items. select single or multi asks the user to choose; the answer is {selected:[ids]}. select none only displays.",
+  schema: listSchema,
+  View: GenUiListView,
+};
+const CONFIRM: GenUiComponent<z.infer<typeof confirmSchema>> = {
+  name: GENUI_TOOL_NAMES.CONFIRM,
+  description:
+    "Ask the user to approve or reject before you continue. The answer is {approved, comment?}. Not needed for send_email: its approval is automatic.",
+  schema: confirmSchema,
+  View: GenUiConfirmView,
+};
+const FORM: GenUiComponent<z.infer<typeof formSchema>> = {
+  name: GENUI_TOOL_NAMES.FORM,
+  description:
+    "Ask the user to fill in fields, e.g. missing details for a document or email. The answer is {values:{key:value}} or {declined:true}.",
+  schema: formSchema,
+  View: GenUiFormView,
+};
+const MARKDOWN: GenUiComponent<z.infer<typeof markdownSchema>> = {
+  name: GENUI_TOOL_NAMES.MARKDOWN,
+  description:
+    "Show formatted Markdown, e.g. a drafted document, proposal or summary. Display only.",
+  schema: markdownSchema,
+  View: GenUiMarkdownView,
+};
+const CARD: GenUiComponent<z.infer<typeof cardSchema>> = {
+  name: GENUI_TOOL_NAMES.CARD,
+  description:
+    "Show one record (person, company, project, lead, task) as a card. Actions make it interactive: the answer is {action, id, tool?}, then make that tool call.",
+  schema: cardSchema,
+  View: GenUiCardView,
+};
+const PRODUCT_CARD: GenUiComponent<z.infer<typeof productCardSchema>> = {
+  name: GENUI_TOOL_NAMES.PRODUCT_CARD,
+  description:
+    "Show a product or service with its price, rating and stock. Actions work as on ui_card.",
+  schema: productCardSchema,
+  View: GenUiProductCardView,
+};
+const CHART: GenUiComponent<z.infer<typeof chartSchema>> = {
+  name: GENUI_TOOL_NAMES.CHART,
+  description:
+    "Draw a chart from numbers you already have: bar, line, area, combo, pie, donut, funnel (other kinds show as a table). One value per label per series. Set format currency and currency VND for money. Display only.",
+  schema: chartSchema,
+  View: GenUiChartView,
+};
+const STATS: GenUiComponent<z.infer<typeof statsSchema>> = {
+  name: GENUI_TOOL_NAMES.STATS,
+  description:
+    "Show 1 to 8 KPI tiles, each with an optional change against an earlier period. Display only.",
+  schema: statsSchema,
+  View: GenUiStatsView,
+};
+const COMPARE: GenUiComponent<z.infer<typeof compareSchema>> = {
+  name: GENUI_TOOL_NAMES.COMPARE,
+  description:
+    "Compare 2 to 4 options side by side, marking the best value per row. select single lets the user choose one: the answer is {selected:[id]}.",
+  schema: compareSchema,
+  View: GenUiCompareView,
+};
+const STEPS: GenUiComponent<z.infer<typeof stepsSchema>> = {
+  name: GENUI_TOOL_NAMES.STEPS,
+  description: "Show a checklist of steps with their status. Display only.",
+  schema: stepsSchema,
+  View: GenUiStepsView,
+};
+const TIMELINE: GenUiComponent<z.infer<typeof timelineSchema>> = {
+  name: GENUI_TOOL_NAMES.TIMELINE,
+  description: "Show dated events in order. Display only.",
+  schema: timelineSchema,
+  View: GenUiTimelineView,
+};
+const WORKFLOW: GenUiComponent<z.infer<typeof workflowSchema>> = {
+  name: GENUI_TOOL_NAMES.WORKFLOW,
+  description: "Show a plan as stages of steps, with the steps each one waits for. Display only.",
+  schema: workflowSchema,
+  View: GenUiWorkflowView,
+};
+
+const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof consultationPlanSchema>> = {
+  name: GENUI_TOOL_NAMES.CONSULTATION_PLAN,
+  description:
+    "Show one customer's sales consulting plan: needs, proposed solutions by level (L1 solution group, L2 subsystem, L3 feature or document), an optional roadmap, the questions to ask first and the documents to send. Use after get_customer_profile and get_solution_catalog or search_knowledge. Display only.",
+  schema: consultationPlanSchema,
+  View: GenUiConsultationPlanView,
+};
+
+/** Registers the Diwus GenUI component set (13 `ui_*` tools) and BOD's `ui_consultation_plan` for the BOD chat. */
+export const useGenUiTools = (agentId?: string) => {
+  useGenUiTool(TABLE, agentId);
+  useGenUiTool(LIST, agentId);
+  useGenUiTool(CONFIRM, agentId);
+  useGenUiTool(FORM, agentId);
+  useGenUiTool(MARKDOWN, agentId);
+  useGenUiTool(CARD, agentId);
+  useGenUiTool(PRODUCT_CARD, agentId);
+  useGenUiTool(CHART, agentId);
+  useGenUiTool(STATS, agentId);
+  useGenUiTool(COMPARE, agentId);
+  useGenUiTool(STEPS, agentId);
+  useGenUiTool(TIMELINE, agentId);
+  useGenUiTool(WORKFLOW, agentId);
+  useGenUiTool(CONSULTATION_PLAN, agentId);
+};

@@ -3924,26 +3924,20 @@
           "openFile": "Mở tài liệu",
           "readingUser": "Đang xem thông tin tài khoản của bạn...",
           "identifiedUser": "Đã nhận diện: {name}",
-          "identifiedUserAnonymous": "Đã xem thông tin tài khoản"
-        },
-        "approval": {
-          "defaultTitle": "Yêu cầu xác nhận thao tác",
-          "notePlaceholder": "Ghi chú thêm cho trợ lý (tuỳ chọn)...",
-          "approve": "Đồng ý",
-          "reject": "Từ chối",
-          "approvedStatus": "Đã đồng ý",
-          "rejectedStatus": "Đã từ chối",
-          "notePrefix": "Ghi chú",
-          "risk": {
-            "low": "Mức thấp",
-            "medium": "Cần xác nhận",
-            "high": "Rủi ro cao"
-          }
-        },
-        "chart": {
-          "defaultTitle": "Biểu đồ minh hoạ",
-          "unit": "Đơn vị: {unit}",
-          "noData": "Chưa có dữ liệu để vẽ biểu đồ."
+          "identifiedUserAnonymous": "Đã xem thông tin tài khoản",
+          "readingRevenue": "Đang tổng hợp doanh thu...",
+          "readRevenue": "Đã lấy số liệu doanh thu",
+          "searchingUsers": "Đang tìm người dùng...",
+          "foundUsers": "Tìm thấy {count} người dùng",
+          "searchingCustomers": "Đang tìm khách hàng...",
+          "foundCustomers": "Tìm thấy {count} khách hàng và Lead",
+          "readingCustomer": "Đang xem hồ sơ khách hàng...",
+          "readCustomer": "Đã xem hồ sơ: {name}",
+          "readCustomerAnonymous": "Đã xem hồ sơ khách hàng",
+          "readingCatalog": "Đang đọc danh mục giải pháp...",
+          "readCatalog": "Đã đọc danh mục giải pháp ({count} tài liệu)",
+          "searchingKnowledge": "Đang tra cứu tài liệu giải pháp...",
+          "foundKnowledge": "Tìm thấy {count} đoạn tài liệu liên quan"
         }
       },
       "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng.",
@@ -3974,6 +3968,106 @@
         "size": "Tệp vượt quá {mb} MB: {names}",
         "count": "Mỗi câu hỏi chỉ đính kèm tối đa {max} tệp.",
         "total": "Tổng dung lượng tệp đính kèm vượt quá {mb} MB: {names}"
+      },
+      "genui": {
+        "invalid": "Không hiển thị được thành phần {name} vì dữ liệu không hợp lệ.",
+        "yes": "Có",
+        "no": "Không",
+        "rowCount": "{count} dòng",
+        "noRows": "Không có dữ liệu.",
+        "select": "Chọn",
+        "selectRow": "Chọn dòng {index}",
+        "selectedCount": "Đã chọn {count}",
+        "actionChosen": "Đã chọn: {action}",
+        "submit": "Gửi",
+        "selectionSent": "Đã gửi {count} lựa chọn",
+        "onlyDifferences": "Chỉ xem khác biệt",
+        "showAll": "Xem tất cả",
+        "recommended": "Đề xuất",
+        "choose": "Chọn",
+        "chosen": "Đã chọn: {name}",
+        "open": "Mở",
+        "progress": "Tiến độ",
+        "priority": {
+          "low": "Thấp",
+          "medium": "Trung bình",
+          "high": "Cao",
+          "urgent": "Khẩn cấp"
+        },
+        "reviews": "({count} đánh giá)",
+        "inStock": "Còn hàng",
+        "outOfStock": "Hết hàng",
+        "stepStatus": {
+          "pending": "Chưa làm",
+          "active": "Đang làm",
+          "done": "Hoàn thành",
+          "failed": "Lỗi",
+          "skipped": "Bỏ qua"
+        },
+        "doneCount": "{done}/{total} hoàn thành",
+        "stage": "Giai đoạn {n}",
+        "waitsFor": "Chờ: {steps}",
+        "axisX": "Trục ngang: {label}",
+        "axisY": "Trục đứng: {label}",
+        "unit": "Đơn vị: {unit}",
+        "chartAsTable": "Biểu đồ dạng {type} đang hiển thị dưới dạng bảng.",
+        "chartTable": {
+          "series": "Nhóm",
+          "label": "Nhãn",
+          "date": "Ngày",
+          "task": "Công việc",
+          "start": "Bắt đầu",
+          "end": "Kết thúc"
+        },
+        "risk": {
+          "low": "Rủi ro thấp",
+          "medium": "Cần duyệt",
+          "high": "Rủi ro cao"
+        },
+        "commentPlaceholder": "Thêm ghi chú cho trợ lý (không bắt buộc)...",
+        "approve": "Duyệt",
+        "reject": "Từ chối",
+        "approved": "Đã duyệt",
+        "rejected": "Đã từ chối",
+        "commentPrefix": "Ghi chú: {comment}",
+        "decline": "Bỏ qua",
+        "submitted": "Đã gửi thông tin",
+        "declined": "Đã bỏ qua",
+        "required": "Vui lòng nhập trường này.",
+        "plan": {
+          "title": "Phương án tư vấn: {customer}",
+          "scenario": {
+            "upsell": "Bán thêm",
+            "roadmap": "Lộ trình chuyển đổi số"
+          },
+          "currentSystems": "Hệ thống đang dùng",
+          "needs": "Nhu cầu",
+          "solutions": "Giải pháp đề xuất",
+          "roadmap": "Lộ trình",
+          "questions": "Câu hỏi khảo sát",
+          "attachments": "Tài liệu gửi kèm",
+          "nextStep": "Bước tiếp theo",
+          "package": "Gói: {name}",
+          "openDocument": "Mở tài liệu {title}",
+          "priority": {
+            "high": "Ưu tiên cao",
+            "medium": "Ưu tiên vừa",
+            "low": "Ưu tiên thấp"
+          },
+          "attachmentKind": {
+            "solution": "Giải pháp",
+            "profile": "Hồ sơ năng lực",
+            "document": "Tài liệu",
+            "quote": "Báo giá"
+          }
+        }
+      },
+      "voiceStart": "Nói để nhập câu hỏi",
+      "voiceStop": "Dừng nhập bằng giọng nói",
+      "voiceListening": "Đang nghe… nói câu hỏi của bạn, bấm micro lần nữa để dừng",
+      "voiceErrors": {
+        "denied": "Trình duyệt chưa cho phép dùng micro",
+        "failed": "Không nhận được giọng nói, hãy thử lại"
       }
     }
   },
