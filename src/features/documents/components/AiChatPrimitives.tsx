@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Download } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { AppButton } from "@/shared/components";
 import { AI_FILE_MARKER_RE } from "@/shared/config/ai-agent";
@@ -79,6 +80,18 @@ const AiFileMarkers = ({ text }: { text: string }) => {
   }
   nodes.push(<BoldText key={`t-${cursor}`} text={text.slice(cursor)} />);
   return <>{nodes}</>;
+};
+
+/** Câu trả lời đã lưu; trống khi lượt đó AI chỉ hiện thẻ hoặc biểu mẫu (không lưu lại được). */
+export const AiSavedReply = ({ text }: { text: string }) => {
+  const t = useTranslations("documents.ai");
+  return text ? (
+    <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+      <AiInlineBold text={text} />
+    </p>
+  ) : (
+    <p className="text-muted-foreground text-sm">{t("noTextReply")}</p>
+  );
 };
 
 export const AiUserBubble = ({ text, children }: { text: string; children?: ReactNode }) => (

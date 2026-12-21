@@ -19,11 +19,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
-import { AppButton, ErrorState, LoadMoreButton, Page, toast } from "@/shared/components";
+import { AppButton, ErrorState, LoadMoreButton, toast } from "@/shared/components";
 import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { useSpeechDictation } from "../hooks/use-speech-dictation";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
+import type { AiChatThreadProps } from "../types/ai-chat.type";
 import {
   AI_CHAT_FILE_ACCEPT,
   AI_CHAT_FILE_MAX_COUNT,
@@ -39,7 +40,7 @@ import {
   AiChatLocalImage,
   AiChatStoredImage,
 } from "./AiChatImages";
-import { AiInlineBold, AiUserBubble } from "./AiChatPrimitives";
+import { AiInlineBold, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
 import { AI_BACKEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
 import { AiChatThreadSkeleton } from "./skeletons/AiChatSkeleton";
@@ -49,8 +50,6 @@ const BACKEND_STATUS_TOOL_SET = new Set<string>(Object.values(AI_BACKEND_TOOL_NA
 const MESSAGE_MAX_LENGTH = 8000;
 const ASK_PARAM = "ask";
 const LOAD_OLDER_THRESHOLD_PX = 80;
-const RECENT_HISTORY_CONTEXT_TURNS = 6;
-const RECENT_HISTORY_TURN_MAX_CHARS = 500;
 
 /** `previewUrl` chỉ có với ảnh; tài liệu hiện dạng thẻ tên file. */
 interface LocalAttachment {
@@ -64,6 +63,7 @@ const RUN_ERROR_MESSAGE_KEYS = {
   RATE_LIMITED: "errors.rateLimited",
   GATEWAY_TIMEOUT: "errors.timeout",
   SERVICE_UNAVAILABLE: "errors.unavailable",
+  CONVERSATION_NOT_FOUND: "errors.conversationNotFound",
 } as const;
 
 const runErrorMessageKey = (code: string | undefined) =>
@@ -127,17 +127,15 @@ const extractUserMessageParts = (
   return { text: texts.join("\n"), imageDataUrls, documentNames };
 };
 
-const clipText = (text: string, maxChars: number): string =>
-  text.length <= maxChars ? text : `${text.slice(0, maxChars)}…`;
-
 /**
  * Phiên chat AG-UI + SSE + GenUI (CopilotKit v2) cho màn 5.2 Tương Tác AI.
  * Kết nối qua BFF `/api/ai/copilotkit` → BE `POST /api/ai/chat/stream`.
- * Được kích hoạt khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`.
+ * Được kích hoạt khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`. `threadId` là id cuộc trò chuyện: BE dùng nó để chọn đúng
+ * luồng bên Diwus. Gắn `key` theo cuộc trò chuyện để không giữ lại tin nhắn của cuộc trước.
  */
-export const AiAguiChatThread = ({ userId }: { userId: string }) => {
-  const threadId = `bod-sales-${userId}`;
-  const localAgentId = `bod-sales-thread-${userId}`;
+export const AiAguiChatThread = (props: AiChatThreadProps) => {
+  const threadId = props.conversationId;
+  const localAgentId = `bod-sales-thread-${threadId}`;
 
   return (
     <CopilotKitProvider
@@ -148,7 +146,7 @@ export const AiAguiChatThread = ({ userId }: { userId: string }) => {
     >
       <CopilotChatConfigurationProvider agentId={localAgentId} threadId={threadId}>
         <AiFrontendToolsRegistrar />
-        <AiAguiChatSurface userId={userId} localAgentId={localAgentId} threadId={threadId} />
+        <AiAguiChatSurface {...props} localAgentId={localAgentId} />
       </CopilotChatConfigurationProvider>
     </CopilotKitProvider>
   );
@@ -156,21 +154,17 @@ export const AiAguiChatThread = ({ userId }: { userId: string }) => {
 
 const AiAguiChatSurface = ({
   userId,
+  conversationId,
+  onBusyChange,
   localAgentId,
-  threadId,
-}: {
-  userId: string;
-  localAgentId: string;
-  threadId: string;
-}) => {
-  const t = useTranslations("documents");
+}: AiChatThreadProps & { localAgentId: string }) => {
   const tAi = useTranslations("documents.ai");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const userRole = useAuthStore((s) => s.user?.roleName);
 
-  const history = useInfiniteQuery(aiChatQueries.history(userId));
+  const history = useInfiniteQuery(aiChatQueries.history(userId, conversationId));
   const persistedThread = useMemo(() => toThread(history.data), [history.data]);
   const historyPageCount = history.data?.pages.length ?? 0;
 
@@ -178,7 +172,7 @@ const AiAguiChatSurface = ({
   const { agent } = useAgent({
     agentId: localAgentId,
     runtimeAgentId: BOD_AI_AGENT_ID,
-    threadId,
+    threadId: conversationId,
     updates: [UseAgentUpdate.OnMessagesChanged, UseAgentUpdate.OnRunStatusChanged],
   });
   const renderToolCall = useRenderToolCall();
@@ -195,22 +189,6 @@ const AiAguiChatSurface = ({
       route: pathname,
       role: userRole ?? "BOD User",
     },
-  });
-
-  // Cung cấp tóm tắt vài lượt hội thoại gần nhất trước khi reload để AI không bị mất mạch ngữ cảnh.
-  const recentHistoryContext = useMemo(
-    () =>
-      persistedThread.slice(-RECENT_HISTORY_CONTEXT_TURNS).map((turn) => ({
-        user: clipText(turn.message, RECENT_HISTORY_TURN_MAX_CHARS),
-        assistant: clipText(turn.reply, RECENT_HISTORY_TURN_MAX_CHARS),
-      })),
-    [persistedThread],
-  );
-
-  useAgentContext({
-    description:
-      "Recent persisted conversation turns from earlier sessions (reference only if relevant to the current question)",
-    value: recentHistoryContext,
   });
 
   const [input, setInput] = useState(() =>
@@ -262,6 +240,11 @@ const AiAguiChatSurface = ({
   const messages = agent.messages;
   const isRunning = agent.isRunning;
   const isBusy = isRunning || encodingImages;
+
+  useEffect(() => {
+    onBusyChange(isBusy);
+    return () => onBusyChange(false);
+  }, [isBusy, onBusyChange]);
 
   const locale = useLocale();
   const dictation = useSpeechDictation({
@@ -463,19 +446,19 @@ const AiAguiChatSurface = ({
                     {formatDisplayDateTime(exchange.createdAt)}
                   </span>
                 </div>
-                <AppButton
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  leftIcon={<Copy className="size-3.5" />}
-                  onClick={() => void handleCopy(exchange.reply)}
-                >
-                  {tAi("copy")}
-                </AppButton>
+                {exchange.reply && (
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    leftIcon={<Copy className="size-3.5" />}
+                    onClick={() => void handleCopy(exchange.reply)}
+                  >
+                    {tAi("copy")}
+                  </AppButton>
+                )}
               </div>
-              <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-                <AiInlineBold text={exchange.reply} />
-              </p>
+              <AiSavedReply text={exchange.reply} />
             </div>
           </div>
         ))}
@@ -588,7 +571,7 @@ const AiAguiChatSurface = ({
   };
 
   return (
-    <Page title={t("aiTitle")} titleIcon={Sparkles}>
+    <>
       <div className="border-border bg-card flex h-[calc(100dvh-14.5rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs">
         <div
           ref={scrollRef}
@@ -722,6 +705,6 @@ const AiAguiChatSurface = ({
           </p>
         </div>
       </div>
-    </Page>
+    </>
   );
 };

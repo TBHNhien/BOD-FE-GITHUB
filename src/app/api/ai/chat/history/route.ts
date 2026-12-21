@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-const ALLOWED = ["beforeId", "pageSize"] as const;
+const ALLOWED = ["conversationId", "beforeId", "pageSize"] as const;
 
 const buildQuery = (sp: URLSearchParams): string => {
   const out = new URLSearchParams();

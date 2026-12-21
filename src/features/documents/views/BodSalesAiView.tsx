@@ -2,7 +2,14 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Paperclip, SendHorizontal, Sparkles } from "lucide-react";
+import {
+  Copy,
+  History,
+  MessageSquarePlus,
+  Paperclip,
+  SendHorizontal,
+  Sparkles,
+} from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
@@ -17,9 +24,14 @@ import {
 } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
-import { aiChatQueries, prependSentExchange, toThread } from "../queries/ai-chat.queries";
+import {
+  aiChatKeys,
+  aiChatQueries,
+  prependSentExchange,
+  toThread,
+} from "../queries/ai-chat.queries";
 import { sendAiChat } from "../services/ai-chat.service";
-import type { AiChatExchange } from "../types/ai-chat.type";
+import type { AiChatExchange, AiChatThreadProps } from "../types/ai-chat.type";
 import {
   AI_CHAT_IMAGE_ACCEPT,
   AI_CHAT_IMAGE_MAX_COUNT,
@@ -28,7 +40,8 @@ import {
 } from "../utils/ai-chat-images.utils";
 import { AiAguiChatThread } from "../components/AiAguiChatThread";
 import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
-import { AiInlineBold, AiUserBubble } from "../components/AiChatPrimitives";
+import { AiSavedReply, AiUserBubble } from "../components/AiChatPrimitives";
+import { AiConversationSheet } from "../components/AiConversationSheet";
 import { AiChatSkeleton, AiChatThreadSkeleton } from "../components/skeletons/AiChatSkeleton";
 
 const MESSAGE_MAX_LENGTH = 8000;
@@ -41,9 +54,10 @@ const LOAD_OLDER_THRESHOLD_PX = 80;
 const SEND_ERROR_KEY: Partial<
   Record<
     number,
-    `errors.${"rateLimited" | "failed" | "unavailable" | "timeout" | "imageTooLarge" | "imageUnsupported"}`
+    `errors.${"rateLimited" | "failed" | "unavailable" | "timeout" | "imageTooLarge" | "imageUnsupported" | "conversationNotFound"}`
   >
 > = {
+  404: "errors.conversationNotFound",
   413: "errors.imageTooLarge",
   415: "errors.imageUnsupported",
   429: "errors.rateLimited",
@@ -60,7 +74,7 @@ interface Attachment {
 }
 
 /**
- * 5.2 Tương Tác AI — BOD Sales: one chat thread per account (`Ai.Chat`).
+ * 5.2 Tương Tác AI — BOD Sales: the account's own conversations (`Ai.Chat`). Opens the one used last.
  * - Khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`: dùng CopilotKit (AG-UI + SSE + GenUI Frontend Tools).
  * - Mặc định (`false`): giữ luồng REST `/api/ai/chat` hoạt động ổn định trong lúc BE triển khai endpoint AG-UI.
  */
@@ -68,20 +82,112 @@ export const BodSalesAiView = () => {
   const userId = useAuthStore((s) => s.user?.id);
   if (!userId) {
     return (
-      <PageSkeleton withIcon>
+      <PageSkeleton withIcon actions={2}>
         <AiChatSkeleton />
       </PageSkeleton>
     );
   }
-  if (ENV.AI_AGUI_ENABLED) {
-    return <AiAguiChatThread key={userId} userId={userId} />;
-  }
-  // Remount per account so the draft, pending message and scroll state never leak across logins.
-  return <AiChatThread key={userId} userId={userId} />;
+  // Remount per account so the open conversation and its draft never leak across logins.
+  return <AiConversationLoader key={userId} userId={userId} />;
 };
 
-const AiChatThread = ({ userId }: { userId: string }) => {
+const AiConversationLoader = ({ userId }: { userId: string }) => {
   const t = useTranslations("documents");
+  const conversations = useInfiniteQuery(aiChatQueries.conversations(userId));
+
+  if (conversations.data) {
+    return (
+      <AiConversationWorkspace
+        userId={userId}
+        latestId={conversations.data.pages[0]?.items[0]?.id}
+      />
+    );
+  }
+  if (conversations.isError) {
+    return (
+      <Page title={t("aiTitle")} titleIcon={Sparkles}>
+        <ErrorState error={conversations.error} onRetry={() => void conversations.refetch()} />
+      </Page>
+    );
+  }
+  return (
+    <PageSkeleton withIcon actions={2}>
+      <AiChatSkeleton />
+    </PageSkeleton>
+  );
+};
+
+const AiConversationWorkspace = ({ userId, latestId }: { userId: string; latestId?: string }) => {
+  const t = useTranslations("documents");
+  const tAi = useTranslations("documents.ai");
+  const queryClient = useQueryClient();
+  // Chỉ lấy cuộc gần nhất lúc mở trang; danh sách tải lại sau đó không được tự đổi cuộc đang mở.
+  const [conversationId, setConversationId] = useState(() => latestId ?? crypto.randomUUID());
+  const [busy, setBusy] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const Thread = ENV.AI_AGUI_ENABLED ? AiAguiChatThread : AiChatThread;
+
+  // BE lưu cuộc trò chuyện khi có câu trả lời đầu tiên, nên cuộc mới chưa gửi gì không để lại dòng trống nào.
+  const startNew = () => setConversationId(crypto.randomUUID());
+
+  const openList = () => {
+    void queryClient.invalidateQueries({ queryKey: aiChatKeys.conversations(userId) });
+    setListOpen(true);
+  };
+
+  return (
+    <Page
+      title={t("aiTitle")}
+      titleIcon={Sparkles}
+      actions={
+        <div data-actions-row className="flex gap-2">
+          <AppButton
+            type="button"
+            variant="outline"
+            className="max-sm:flex-1"
+            leftIcon={<History className="size-4" />}
+            onClick={openList}
+          >
+            {tAi("conversations.open")}
+          </AppButton>
+          <AppButton
+            type="button"
+            className="max-sm:flex-1"
+            leftIcon={<MessageSquarePlus className="size-4" />}
+            disabled={busy}
+            title={busy ? tAi("conversations.busyHint") : undefined}
+            onClick={startNew}
+          >
+            {tAi("conversations.new")}
+          </AppButton>
+        </div>
+      }
+    >
+      <Thread
+        key={conversationId}
+        userId={userId}
+        conversationId={conversationId}
+        onBusyChange={setBusy}
+      />
+      <AiConversationSheet
+        userId={userId}
+        open={listOpen}
+        onOpenChange={setListOpen}
+        activeId={conversationId}
+        busy={busy}
+        onSelect={(id) => {
+          setConversationId(id);
+          setListOpen(false);
+        }}
+        onDeleted={(id) => {
+          if (id === conversationId) startNew();
+        }}
+      />
+    </Page>
+  );
+};
+
+const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProps) => {
   const tAi = useTranslations("documents.ai");
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -121,13 +227,18 @@ const AiChatThread = ({ userId }: { userId: string }) => {
   /** Scroll height before an older page is prepended, to keep the reader on the same message. */
   const prependAnchorRef = useRef<number | null>(null);
 
-  const historyQuery = aiChatQueries.history(userId);
+  const historyQuery = aiChatQueries.history(userId, conversationId);
   const history = useInfiniteQuery(historyQuery);
   const thread = useMemo(() => toThread(history.data), [history.data]);
   const lastId = thread.at(-1)?.id;
   const pageCount = history.data?.pages.length ?? 0;
 
   const send = useMutation({ mutationFn: sendAiChat });
+
+  useEffect(() => {
+    onBusyChange(send.isPending);
+    return () => onBusyChange(false);
+  }, [send.isPending, onBusyChange]);
 
   // Older page prepended → keep the same message under the reader's eyes.
   useLayoutEffect(() => {
@@ -196,6 +307,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
     setInput("");
     try {
       const res = await send.mutateAsync({
+        conversationId,
         message,
         images: sentAttachments.map((item) => item.file),
       });
@@ -283,19 +395,19 @@ const AiChatThread = ({ userId }: { userId: string }) => {
                     {formatDisplayDateTime(exchange.createdAt)}
                   </span>
                 </div>
-                <AppButton
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  leftIcon={<Copy className="size-3.5" />}
-                  onClick={() => void handleCopy(exchange)}
-                >
-                  {tAi("copy")}
-                </AppButton>
+                {exchange.reply && (
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    leftIcon={<Copy className="size-3.5" />}
+                    onClick={() => void handleCopy(exchange)}
+                  >
+                    {tAi("copy")}
+                  </AppButton>
+                )}
               </div>
-              <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-                <AiInlineBold text={exchange.reply} />
-              </p>
+              <AiSavedReply text={exchange.reply} />
             </div>
           </div>
         ))}
@@ -322,7 +434,7 @@ const AiChatThread = ({ userId }: { userId: string }) => {
   };
 
   return (
-    <Page title={t("aiTitle")} titleIcon={Sparkles}>
+    <>
       <div className="border-border bg-card flex h-[calc(100dvh-14.5rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs">
         <div
           ref={scrollRef}
@@ -417,6 +529,6 @@ const AiChatThread = ({ userId }: { userId: string }) => {
           </p>
         </div>
       </div>
-    </Page>
+    </>
   );
 };

@@ -3906,6 +3906,23 @@
     },
     "ai": {
       "assistantName": "Trợ lý BOD Sales",
+      "noTextReply": "Trợ lý đã hiện thẻ hoặc biểu mẫu ở lượt này, không có câu trả lời bằng chữ.",
+      "conversations": {
+        "open": "Cuộc trò chuyện",
+        "new": "Trò chuyện mới",
+        "title": "Cuộc trò chuyện của bạn",
+        "untitled": "Chưa đặt tên",
+        "empty": "Chưa có cuộc trò chuyện nào",
+        "emptyDescription": "Cuộc trò chuyện xuất hiện ở đây sau câu trả lời đầu tiên.",
+        "busyHint": "Chờ trợ lý trả lời xong hoặc bấm Dừng rồi mới đổi cuộc trò chuyện.",
+        "rename": "Đổi tên",
+        "nameLabel": "Tên cuộc trò chuyện",
+        "nameRequired": "Hãy nhập tên cuộc trò chuyện.",
+        "renamed": "Đã đổi tên cuộc trò chuyện.",
+        "deleteTitle": "Xoá “{title}”?",
+        "deleteDescription": "Cuộc trò chuyện sẽ biến mất khỏi danh sách và không mở lại được.",
+        "deleted": "Đã xoá cuộc trò chuyện."
+      },
       "welcomeTitle": "Bạn cần trợ lý hỗ trợ gì hôm nay?",
       "welcomeShort": "Hỏi về dự án, sản phẩm hoặc khách hàng — lịch sử trò chuyện được lưu riêng cho tài khoản của bạn.",
       "copy": "Sao chép",
@@ -3964,6 +3981,7 @@
       },
       "errors": {
         "rateLimited": "Dịch vụ AI đang giới hạn lượt gọi. Vui lòng thử lại sau ít phút.",
+        "conversationNotFound": "Cuộc trò chuyện này không còn nữa. Hãy bấm Trò chuyện mới để tiếp tục.",
         "failed": "Dịch vụ AI gặp lỗi. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
         "unavailable": "Dịch vụ AI tạm chưa sẵn sàng. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
         "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",

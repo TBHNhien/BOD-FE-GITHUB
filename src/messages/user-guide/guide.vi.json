@@ -1786,7 +1786,7 @@
               "calc": [
                 "Không có ô nhập số liệu. Câu trả lời do dịch vụ AI sinh ra.",
                 "Tài liệu mới đồng bộ từ SharePoint mặc định bật “AI được đọc”.",
-                "Mỗi tài khoản có một luồng trò chuyện riêng và được lưu lại.",
+                "Mỗi tài khoản có các cuộc trò chuyện riêng và được lưu lại. Mở trang sẽ vào cuộc dùng gần nhất. Bấm “Trò chuyện mới” để bắt đầu cuộc khác: AI không mang nội dung cuộc trước sang. Bấm “Cuộc trò chuyện” để mở lại, đổi tên hoặc xoá; cuộc đã xoá không mở lại được. Khi AI đang trả lời, chờ xong hoặc bấm “Dừng” rồi mới đổi cuộc trò chuyện.",
                 "Đính kèm tối đa 5 tệp: ảnh (JPEG, PNG, WebP) hoặc tài liệu (PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), tổng dung lượng không quá 20 MB. Câu hỏi tối đa 8.000 ký tự.",
                 "Nhập bằng giọng nói: bấm biểu tượng micro cạnh nút đính kèm, nói câu hỏi rồi bấm lần nữa để dừng. Chữ nhận được thêm vào ô nhập (trong giới hạn 8.000 ký tự) để bạn sửa trước khi gửi. Trình duyệt nhận dạng giọng nói theo ngôn ngữ đang chọn (tiếng Việt hoặc tiếng Anh); nút chỉ hiện trên trình duyệt hỗ trợ (như Chrome, Edge, Safari) và cần cho phép dùng micro.",
                 "Khi AI tạo file (Word, Excel, PowerPoint, PDF), câu trả lời có nút mang tên file để tải về. Chỉ người hỏi tải được file đó.",

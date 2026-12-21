@@ -261,6 +261,8 @@ export const ApiRouters = {
   AI_CHAT: {
     ROOT: "/api/ai/chat",
     HISTORY: "/api/ai/chat/history",
+    CONVERSATIONS: "/api/ai/chat/conversations",
+    CONVERSATION: (id: string) => `/api/ai/chat/conversations/${encodeURIComponent(id)}`,
     /** multipart: `message` + 1–5 file `image` (JPEG/PNG/WebP). */
     WITH_IMAGE: "/api/ai/chat/with-image",
     /** CopilotKit Runtime BFF (AG-UI + SSE + GenUI Frontend Tools). */
@@ -582,6 +584,8 @@ export const BackendApiPaths = {
   AI_CHAT: {
     ROOT: "/api/ai/chat",
     HISTORY: "/api/ai/chat/history",
+    CONVERSATIONS: "/api/ai/chat/conversations",
+    CONVERSATION: (id: string) => `/api/ai/chat/conversations/${encodeURIComponent(id)}`,
     WITH_IMAGE: "/api/ai/chat/with-image",
     /** Endpoint AG-UI SSE trên `bod-api` (`POST /api/ai/chat/stream`). */
     STREAM: "/api/ai/chat/stream",

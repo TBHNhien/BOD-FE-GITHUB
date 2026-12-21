@@ -9,7 +9,7 @@ export default function DocumentsAiPage() {
     <PolicyGuard policies={[buildPolicy("Ai", "Chat")]}>
       <Suspense
         fallback={
-          <PageSkeleton withIcon>
+          <PageSkeleton withIcon actions={2}>
             <AiChatSkeleton />
           </PageSkeleton>
         }

@@ -3906,6 +3906,23 @@
     },
     "ai": {
       "assistantName": "BOD Sales Assistant",
+      "noTextReply": "The assistant showed a card or form here, without a text reply.",
+      "conversations": {
+        "open": "Conversations",
+        "new": "New chat",
+        "title": "Your Conversations",
+        "untitled": "Untitled",
+        "empty": "No conversations yet",
+        "emptyDescription": "A conversation appears here after its first reply.",
+        "busyHint": "Wait for the reply or press Stop before changing conversations.",
+        "rename": "Rename",
+        "nameLabel": "Conversation name",
+        "nameRequired": "Enter a name for the conversation.",
+        "renamed": "Conversation renamed.",
+        "deleteTitle": "Delete “{title}”?",
+        "deleteDescription": "The conversation disappears from your list and cannot be reopened.",
+        "deleted": "Conversation deleted."
+      },
       "welcomeTitle": "How can the assistant help you today?",
       "welcomeShort": "Ask about projects, products or clients — your chat history is saved to your own account.",
       "copy": "Copy",
@@ -3964,6 +3981,7 @@
       },
       "errors": {
         "rateLimited": "The AI service is rate limiting requests. Please try again in a few minutes.",
+        "conversationNotFound": "This conversation no longer exists. Press New chat to continue.",
         "failed": "The AI service failed. Your message is still in the input box so you can resend it.",
         "unavailable": "The AI service is temporarily unavailable. Your message is still in the input box so you can resend it.",
         "timeout": "The AI assistant took too long to reply. Your message is still in the input box so you can resend it.",

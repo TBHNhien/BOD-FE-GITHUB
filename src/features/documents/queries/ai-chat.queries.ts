@@ -1,14 +1,21 @@
 import { infiniteQueryOptions, queryOptions, type InfiniteData } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
-import { getAiChatHistory, getAiChatImage } from "../services/ai-chat.service";
-import type { AiChatExchange, AiChatHistory } from "../types/ai-chat.type";
+import {
+  getAiChatConversations,
+  getAiChatHistory,
+  getAiChatImage,
+} from "../services/ai-chat.service";
+import type { AiChatConversationPage, AiChatExchange, AiChatHistory } from "../types/ai-chat.type";
 
 const HISTORY_PAGE_SIZE = 20;
+const CONVERSATION_PAGE_SIZE = 20;
 
 export const aiChatKeys = {
   all: ["ai-chat"] as const,
   // Keyed by user: history is per account, so another login never sees this cache.
-  history: (userId: string) => [...aiChatKeys.all, "history", userId] as const,
+  history: (userId: string, conversationId: string) =>
+    [...aiChatKeys.all, "history", userId, conversationId] as const,
+  conversations: (userId: string) => [...aiChatKeys.all, "conversations", userId] as const,
   image: (url: string) => [...aiChatKeys.all, "image", url] as const,
 };
 
@@ -20,17 +27,39 @@ export const aiChatQueries = {
       queryFn: ({ signal }) => getAiChatImage(url, { signal }),
       staleTime: Infinity,
     }),
-  history: (userId: string) =>
+  // Not kept after leaving the page: the next visit must open the conversation used last.
+  conversations: (userId: string) =>
     infiniteQueryOptions({
-      queryKey: aiChatKeys.history(userId),
+      queryKey: aiChatKeys.conversations(userId),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getAiChatConversations(
+            { page: pageParam, pageSize: CONVERSATION_PAGE_SIZE },
+            { signal },
+          ),
+        ),
+      getNextPageParam: (last: AiChatConversationPage, _pages, lastPage) =>
+        last.hasNext ? lastPage + 1 : undefined,
+      gcTime: 0,
+    }),
+  // Loaded once per opened conversation and never refetched under it: turns sent since then are already on screen,
+  // so a refetch would show them twice. Reopening the conversation loads it again.
+  history: (userId: string, conversationId: string) =>
+    infiniteQueryOptions({
+      queryKey: aiChatKeys.history(userId, conversationId),
       initialPageParam: undefined as number | undefined,
       queryFn: async ({ pageParam, signal }) =>
         unwrapApiResult(
-          await getAiChatHistory({ beforeId: pageParam, pageSize: HISTORY_PAGE_SIZE }, { signal }),
+          await getAiChatHistory(
+            { conversationId, beforeId: pageParam, pageSize: HISTORY_PAGE_SIZE },
+            { signal },
+          ),
         ),
       getNextPageParam: (last: AiChatHistory) =>
         last.hasNext && last.nextBeforeId !== null ? last.nextBeforeId : undefined,
-      staleTime: 60_000,
+      staleTime: Infinity,
+      gcTime: 0,
     }),
 };
 
