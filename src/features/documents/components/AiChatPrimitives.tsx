@@ -86,9 +86,9 @@ const AiFileMarkers = ({ text }: { text: string }) => {
 export const AiSavedReply = ({ text }: { text: string }) => {
   const t = useTranslations("documents.ai");
   return text ? (
-    <p className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+    <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
       <AiInlineBold text={text} />
-    </p>
+    </div>
   ) : (
     <p className="text-muted-foreground text-sm">{t("noTextReply")}</p>
   );
