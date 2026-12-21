@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-/** PUT kiểm tra kết nối Graph và có thể đồng bộ ngay nên lâu hơn mức 20s mặc định. */
+/** PUT kiểm tra kết nối Graph và có thể đồng bộ ngay nên lâu hơn mức 28s mặc định. */
 const WRITE_TIMEOUT_MS = 75_000;
 
 export async function GET(request: NextRequest) {

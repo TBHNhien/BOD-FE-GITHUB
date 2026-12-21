@@ -4,7 +4,7 @@ import { readJson } from "@/app/api/_bff/read-json";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
 // BE waits up to `AiChat:TimeoutSeconds` (60s) for the AI service, then answers 504 itself.
-// Cutting at the default 20s would drop an answer the BE still saves to history.
+// Cutting at the default 28s would drop an answer the BE still saves to history.
 const UPSTREAM_TIMEOUT_MS = 75_000;
 
 export async function POST(request: NextRequest) {

@@ -17,6 +17,8 @@ export interface UseFormActionOptions<TValues extends FieldValues, TResult = unk
   action: (values: TValues) => Promise<ApiResponse<TResult>>;
   successMessage?: string;
   successDescription?: string;
+  /** `false` khi `onSuccess` tự hiện toast riêng, tránh toast kép với `message` thô của BE. */
+  showSuccess?: boolean;
   fieldMapping?: Record<string, Path<TValues>>;
   skipHighlightFields?: string[];
   onSuccess?: (data: TResult) => void;
@@ -42,6 +44,7 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
   action,
   successMessage,
   successDescription,
+  showSuccess,
   fieldMapping,
   skipHighlightFields,
   onSuccess,
@@ -53,6 +56,7 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
         form,
         successMessage,
         successDescription,
+        showSuccess,
         fieldMapping,
         skipHighlightFields,
       });

@@ -50,7 +50,7 @@ export const RowActionsMenu = ({
     >
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="Row actions">
+          <Button variant="ghost" size="icon-sm" aria-label={t("rowActions")}>
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>

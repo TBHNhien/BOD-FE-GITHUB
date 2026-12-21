@@ -107,6 +107,8 @@ export interface CrmLeadListItem extends CrmHasIndustries {
   createdAt: string;
   /** Ngày chuyển sang Cơ hội — `null` khi Lead chưa `CONVERTED`. */
   convertedAt?: string | null;
+  /** Stage của Opty đại diện (BE ưu tiên CLOSED_WON → Opty đang mở mới nhất → CLOSED_LOST); `null` khi chưa có Opty. */
+  convertedOpportunityStage?: CrmPipelineStage | null;
   updatedAt: string;
 }
 

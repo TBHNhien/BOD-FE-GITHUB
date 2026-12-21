@@ -116,6 +116,8 @@ export interface SharePointConfigResponse {
   updatedAt: string | null;
   updatedByUserId: number | null;
   syncResult: DocumentSyncResult | null;
+  /** Lý do BE không chạy được đồng bộ khi lưu link kèm `syncImmediately`. */
+  syncSkippedReason?: string | null;
 }
 
 export interface UpdateSharePointConfigRequest {

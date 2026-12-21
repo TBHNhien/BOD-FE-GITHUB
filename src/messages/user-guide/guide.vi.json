@@ -613,7 +613,7 @@
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
                 "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
                 "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
-                "Một dự án thiếu số thì điểm tổng của tháng đó để trống. Tháng chưa tới để trống, không vẽ thành 0. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
+                "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
@@ -801,14 +801,14 @@
               "title": "Finance 360° — Cơ Cấu Chi Phí",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) — để trống Hạ tầng & Cloud / Vận hành để dùng chi phí đề xuất",
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
-                "Ô để trống = dùng chi phí đề xuất (hiện nhãn “Đang dùng đề xuất”, số đề xuất ở dòng gợi ý dưới ô) và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Nhập số (kể cả 0) = dùng số đã nhập; bấm “Dùng đề xuất” để điền số đề xuất (làm tròn đồng) vào ô — sau khi Lưu đó là số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp; muốn tự cập nhật thì xoá trắng ô. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
+                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
                 "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0.",
                 "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."
@@ -1442,7 +1442,7 @@
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
                 "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
                 "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
-                "Một dự án thiếu số thì điểm tổng của tháng đó để trống. Tháng chưa tới để trống, không vẽ thành 0. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
+                "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
@@ -1635,14 +1635,14 @@
               "chart": "donut",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu — để trống Hạ tầng & Cloud / Vận hành để dùng chi phí đề xuất",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
-                "Ô để trống = dùng chi phí đề xuất (hiện nhãn “Đang dùng đề xuất”, số đề xuất ở dòng gợi ý dưới ô) và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Nhập số (kể cả 0) = dùng số đã nhập; bấm “Dùng đề xuất” để điền số đề xuất (làm tròn đồng) vào ô — sau khi Lưu đó là số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp; muốn tự cập nhật thì xoá trắng ô. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
+                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
                 "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó.",
                 "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."

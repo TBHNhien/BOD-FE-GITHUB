@@ -23,6 +23,7 @@ import {
 } from "@/shared/components";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { projectKeys } from "@/features/projects";
+import { EMAIL_PATTERN } from "@/shared/config/input-pattern";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { buildRandomCustomerForm } from "../crm.autofill";
@@ -35,7 +36,7 @@ const CODE_MAX_LENGTH = 100;
 
 const customerFormSchema = z
   .object({
-    code: z.string().max(CODE_MAX_LENGTH),
+    code: z.string(),
     name: z.string().trim(),
     isDigitalTransformation: z.boolean(),
     provinceId: z.string(),
@@ -51,6 +52,18 @@ const customerFormSchema = z
     ownerUserId: z.string(),
   })
   .superRefine((values, ctx) => {
+    // Gom mọi lỗi trong một lượt để người dùng thấy hết các ô thiếu/sai cùng lúc.
+    if (values.code.trim().length === 0) {
+      ctx.addIssue({ code: "custom", path: ["code"], message: "Vui lòng nhập mã khách hàng." });
+    } else if (values.code.trim().length > CODE_MAX_LENGTH) {
+      ctx.addIssue({ code: "custom", path: ["code"], message: "Mã tối đa 100 ký tự." });
+    }
+    const email = values.email?.trim() ?? "";
+    if (email.length > 254) {
+      ctx.addIssue({ code: "custom", path: ["email"], message: "Email tối đa 254 ký tự." });
+    } else if (email.length > 0 && !EMAIL_PATTERN.test(email)) {
+      ctx.addIssue({ code: "custom", path: ["email"], message: "Email không hợp lệ." });
+    }
     if (values.isDigitalTransformation) {
       if (!values.provinceId || values.provinceId === NONE_VALUE) {
         ctx.addIssue({
@@ -351,6 +364,7 @@ export const CustomerFormDrawer = ({
       <FormProvider {...form}>
         <form
           id={formId}
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             submitForm();

@@ -36,7 +36,6 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
-  CRM_LEAD_STATUS_TONE,
   CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_TONE,
@@ -46,6 +45,7 @@ import {
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
+import { LeadStatusBadge } from "../components/LeadStatusBadge";
 import { CrossSellDrawer } from "../components/CrossSellDrawer";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
 import { CustomerSaasSubscriptionsTab } from "../components/CustomerSaasSubscriptionsTab";
@@ -425,9 +425,10 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                           })()}
                         </p>
                       </div>
-                      <StatusBadge tone={CRM_LEAD_STATUS_TONE[lead.status]}>
-                        {t(`enums.leadStatus.${lead.status}`)}
-                      </StatusBadge>
+                      <LeadStatusBadge
+                        status={lead.status}
+                        convertedOpportunityStage={lead.convertedOpportunityStage}
+                      />
                     </li>
                   ))}
                 </ul>

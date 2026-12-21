@@ -14,7 +14,8 @@ import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME } from "@/shared/auth/auth.typ
 import { getServerEnv } from "@/shared/config/env";
 import type { ApiResponse } from "@/shared/types/api.type";
 
-const UPSTREAM_TIMEOUT_MS = 20_000;
+// Below the client's 30s ky timeout so the BFF always answers first (upload file nặng cần > 20s).
+const UPSTREAM_TIMEOUT_MS = 28_000;
 
 export interface ForwardBackendOptions<TRaw = unknown, TOut = TRaw> {
   request: Request;
@@ -26,7 +27,7 @@ export interface ForwardBackendOptions<TRaw = unknown, TOut = TRaw> {
   /** Thông báo thay cho message gốc khi BE trả 409 (BE có thể trả tiếng Anh). */
   conflictMessage?: string;
   transformData?: (rawData: TRaw) => TOut;
-  /** Ghi đè timeout gọi BE (mặc định 20s) — cho API chờ dịch vụ ngoài lâu như AI chat. */
+  /** Ghi đè timeout gọi BE (mặc định 28s) — cho API chờ dịch vụ ngoài lâu như AI chat. */
   timeoutMs?: number;
 }
 

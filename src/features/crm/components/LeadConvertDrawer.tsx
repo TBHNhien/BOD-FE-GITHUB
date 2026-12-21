@@ -109,6 +109,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
 
   const { submitForm, isPending } = useFormAction<ConvertValues, CrmLeadConvertResult>({
     form,
+    showSuccess: false,
     action: async (values) => {
       if (!lead) {
         return {

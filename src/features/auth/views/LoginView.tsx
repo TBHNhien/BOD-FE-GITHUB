@@ -175,6 +175,7 @@ export const LoginView = () => {
 
                 <FormProvider {...loginForm}>
                   <form
+                    noValidate
                     onSubmit={(event) => {
                       event.preventDefault();
                       submitLogin();

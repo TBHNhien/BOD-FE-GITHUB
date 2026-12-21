@@ -270,6 +270,7 @@ export const OpportunityCloseDrawer = ({
 
   const wonAction = useFormAction<CloseWonValues, CrmCloseWonResult>({
     form: wonForm,
+    showSuccess: false,
     action: (values) => {
       const base: CrmCloseWonPayload = {
         finalValue: Number(values.finalValue) || 0,

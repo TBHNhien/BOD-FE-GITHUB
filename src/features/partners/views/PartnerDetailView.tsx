@@ -134,6 +134,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
 
           <FormProvider {...form}>
             <form
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
               }}

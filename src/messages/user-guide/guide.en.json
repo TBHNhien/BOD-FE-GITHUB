@@ -609,7 +609,7 @@
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
                 "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
                 "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
-                "If any project is missing a figure, that month's total is left empty. Future months stay empty, never drawn as 0. With several currencies, pick one currency to see the chart."
+                "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
@@ -799,14 +799,14 @@
               "title": "Finance 360° — Cost Structure",
               "chart": "donut",
               "input": [
-                "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) — leave Infrastructure & Cloud / Operations empty to use the suggested cost",
+                "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
-                "An empty field = uses the suggested cost (shows the “Using suggestion” tag, the suggestion is in the hint under the field) and updates itself when Company Expenses or the number of active projects change. A typed number (even 0) = uses that number; press “Use suggestion” to fill the suggested amount (rounded to the dong) into the field — once saved it is a typed amount and no longer follows Company Expenses; clear the field to make it follow again. A month with no Company Expenses entered has no suggestion.",
+                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "Uses the latest entry of the 4 groups.",
                 "The chart shows only when all 4 groups are entered and the total is above 0.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”."
@@ -1439,7 +1439,7 @@
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
                 "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
                 "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
-                "If any project is missing a figure, that month's total is left empty. Future months stay empty, never drawn as 0. With several currencies, pick one currency to see the chart."
+                "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
@@ -1634,14 +1634,14 @@
               "chart": "donut",
               "input": [
                 "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
-                "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save — leave Infrastructure & Cloud / Operations empty to use the suggested cost",
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
-                "An empty field = uses the suggested cost (shows the “Using suggestion” tag, the suggestion is in the hint under the field) and updates itself when Company Expenses or the number of active projects change. A typed number (even 0) = uses that number; press “Use suggestion” to fill the suggested amount (rounded to the dong) into the field — once saved it is a typed amount and no longer follows Company Expenses; clear the field to make it follow again. A month with no Company Expenses entered has no suggestion.",
+                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
                 "When viewing a past period, only a cost entry saved by the end of that period counts.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”."

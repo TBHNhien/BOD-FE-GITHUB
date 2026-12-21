@@ -139,6 +139,7 @@ export const UserCreateView = () => {
 
       <FormProvider {...form}>
         <form
+          noValidate
           onSubmit={(event) => {
             event.preventDefault();
             submitForm();

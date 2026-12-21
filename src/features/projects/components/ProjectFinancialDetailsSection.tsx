@@ -7,11 +7,11 @@ import { CircleDollarSign, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { AppButton, InputField, MoneyField, SectionCard, StatusBadge } from "@/shared/components";
+import { AppButton, InputField, MoneyField, SectionCard } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { randomInt } from "@/shared/utils/autofill.utils";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { PROJECT_COST_CATEGORIES } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { saveProjectFinancialDetails } from "../services/project.service";
@@ -60,6 +60,10 @@ const toNullableNumber = (value: number | string | null | undefined): number | n
 
 const toMoneyText = (value: number | null): string => (value === null ? "" : String(value));
 
+/** Ô VND không có phần lẻ: số đề xuất (BE trả tới 2 số lẻ) làm tròn đồng khi điền vào ô. */
+const toSuggestedText = (value: number | null): string | null =>
+  value === null ? null : String(Math.round(value));
+
 /** `"2026-12-01"` → `"12/2026"`. */
 const toMonthLabel = (periodStart: string | null | undefined): string | null => {
   const match = periodStart ? /^(\d{4})-(\d{2})/.exec(periodStart) : null;
@@ -68,9 +72,9 @@ const toMonthLabel = (periodStart: string | null | undefined): string | null => 
 
 /**
  * Cơ cấu chi phí cấp dự án (tab Thông tin chung) — FE_PROJECT_SUGGESTED_COST_CONTRACT.md.
- * - Ô nhập nạp từ `configuredAmount` (số người dùng tự nhập), KHÔNG từ `amount` / `suggestedAmount`: nạp số đề xuất
- *   vào ô rồi Lưu sẽ biến nó thành số nhập tay và mất khả năng tự cập nhật theo chi phí doanh nghiệp.
- * - Hạ tầng & Cloud / Vận hành để trống → gửi `amount: null` → BE áp dụng chi phí đề xuất của tháng; nhập `0` → gửi `0`.
+ * - Hạ tầng & Cloud / Vận hành nạp `configuredAmount` (số đã tự nhập); chưa tự nhập thì nạp sẵn số đề xuất
+ *   (`suggestedAmount`, làm tròn đồng) để BOD sửa được trước khi Lưu (BOD 21/12/2026). Lưu → số này thành số nhập tay,
+ *   không tự đổi theo Chi phí doanh nghiệp nữa; xoá trắng ô rồi Lưu → gửi `amount: null` → BE quay về dùng đề xuất.
  * - Thiết bị & IoT / Thuê ngoài không hiện trên form: gửi lại số đang lưu (chưa có thì `0`).
  * - Nhân sự gửi lại đúng số đang lưu; `null` để BE tự tính từ phân bổ nhân sự.
  */
@@ -102,13 +106,17 @@ export const ProjectFinancialDetailsSection = ({
 
   useEffect(() => {
     const items = detailsQuery.data?.costBreakdown?.items ?? [];
-    const configured = (category: string) =>
-      toNullableNumber(items.find((item) => item.category === category)?.configuredAmount);
+    const item = (category: string) => items.find((row) => row.category === category);
+    const configured = (category: string) => toNullableNumber(item(category)?.configuredAmount);
+    // Chưa tự nhập → nạp sẵn số đề xuất vào ô (vẫn sửa được trước khi gửi).
+    const withSuggestion = (category: SuggestedCategory) =>
+      toMoneyText(configured(category)) ||
+      (toSuggestedText(toNullableNumber(item(category)?.suggestedAmount)) ?? "");
     costForm.reset(
       {
         PERSONNEL: configured("PERSONNEL") ?? 0,
-        INFRA_CLOUD: toMoneyText(configured("INFRA_CLOUD")),
-        OPERATIONS: toMoneyText(configured("OPERATIONS")),
+        INFRA_CLOUD: withSuggestion("INFRA_CLOUD"),
+        OPERATIONS: withSuggestion("OPERATIONS"),
         OTHER: configured("OTHER") ?? 0,
       },
       { keepDirtyValues: true },
@@ -191,10 +199,7 @@ export const ProjectFinancialDetailsSection = ({
 
   const suggestedField = (category: SuggestedCategory) => {
     const suggested = suggestedOf(category);
-    const isEmpty = !costValues[category];
-    const usingSuggestion = isEmpty && suggested !== null;
-    // Ô VND không có phần lẻ: làm tròn số đề xuất (BE trả tới 2 số lẻ) khi điền vào ô.
-    const suggestedText = suggested !== null ? String(Math.round(suggested)) : null;
+    const suggestedText = toSuggestedText(suggested);
     let helperText: string | undefined;
     if (monthLabel && suggested !== null) {
       helperText = t("suggestedHint", {
@@ -215,15 +220,19 @@ export const ProjectFinancialDetailsSection = ({
         helperText={helperText}
         labelAddon={
           <>
-            {usingSuggestion && <StatusBadge tone="info">{t("usingSuggested")}</StatusBadge>}
+            {suggestedText !== null && (
+              // Số tiền đề xuất đầy đủ (làm tròn đồng) cạnh nhãn, thay cho tag "Đang dùng đề xuất" (BOD 21/12/2026).
+              <span className="text-muted-foreground text-xs font-medium tabular-nums">
+                {t("suggestedAmount", { value: `${formatNumber(Number(suggestedText))} đ` })}
+              </span>
+            )}
             {canUpdate && suggestedText !== null && costValues[category] !== suggestedText && (
               <AppButton
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() =>
-                  // Điền luôn số đề xuất vào ô (theo yêu cầu): sau khi Lưu là số nhập tay, không tự đổi theo
-                  // Chi phí doanh nghiệp nữa — muốn tự cập nhật thì xoá trắng ô.
+                  // Đưa ô về lại số đề xuất sau khi đã sửa; Lưu thì thành số nhập tay.
                   costForm.setValue(category, suggestedText, {
                     shouldDirty: true,
                     shouldValidate: true,

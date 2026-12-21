@@ -74,9 +74,12 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
     }
   }, [config, form, open]);
 
-  const afterChange = async (data: SharePointConfigResponse) => {
+  const afterChange = async (data: SharePointConfigResponse, expectSync = false) => {
     const stats = data.syncResult;
-    if (stats?.status === "FAILED") {
+    if (!stats && expectSync) {
+      // BE vẫn lưu link khi không chạy được đồng bộ (đang có lượt đồng bộ khác, chưa cấu hình đủ…) nên phải báo rõ.
+      toast.error(data.syncSkippedReason || t("syncNotRun"));
+    } else if (stats?.status === "FAILED") {
       toast.error(stats.errorMessage || t("syncFailed"));
     } else if (stats) {
       toast.success(
@@ -103,7 +106,7 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
       }),
     successMessage: tc("saved"),
     onSuccess: (data) => {
-      void afterChange(data);
+      void afterChange(data, form.getValues("syncImmediately"));
       onOpenChange(false);
     },
   });

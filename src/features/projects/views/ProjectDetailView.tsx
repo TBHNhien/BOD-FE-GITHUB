@@ -19,6 +19,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
+import { scrollToFieldInDom } from "@/shared/api/server-field-errors";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
@@ -92,6 +93,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         if (isClosedLifecycleStatus(current.status) && !reason) {
           const message = tProjects("hints.statusChangeReasonRequired");
           form.setError("statusChangeReason", { type: "manual", message });
+          scrollToFieldInDom("statusChangeReason");
           return { result: false, statusCode: 400, message, data: null };
         }
         const statusRes = await updateProjectStatus(id, {
@@ -128,7 +130,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     }
   };
 
-  const showHeaderSave = canUpdate && activeTab === "info";
+  const showHeaderSave = canUpdate && activeTab === "info" && !query.error;
 
   return (
     <Page

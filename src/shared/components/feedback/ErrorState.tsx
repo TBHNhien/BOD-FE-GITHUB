@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Lock, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { isForbiddenError } from "@/shared/api/errors";
+import { isForbiddenError, isNotFoundError } from "@/shared/api/errors";
 import { AppButton } from "@/shared/components/data-display/AppButton";
 
 interface ErrorStateProps {
@@ -23,6 +23,7 @@ export const ErrorState = ({
   const t = useTranslations("common");
   const actualError = errorSource ?? error;
   const forbidden = isForbiddenError(actualError);
+  const notFound = !forbidden && isNotFoundError(actualError);
 
   if (forbidden) {
     return (
@@ -41,11 +42,13 @@ export const ErrorState = ({
       <div className="bg-destructive/10 text-destructive mb-3 flex size-12 items-center justify-center rounded-xl">
         <AlertTriangle className="size-6" />
       </div>
-      <h3 className="text-foreground text-base font-semibold">{title ?? t("errorTitle")}</h3>
+      <h3 className="text-foreground text-base font-semibold">
+        {title ?? t(notFound ? "notFoundTitle" : "errorTitle")}
+      </h3>
       <p className="text-muted-foreground mt-1 max-w-md text-sm">
-        {description ?? t("errorDescription")}
+        {description ?? t(notFound ? "notFoundDescription" : "errorDescription")}
       </p>
-      {Boolean(onRetry) && (
+      {Boolean(onRetry) && !notFound && (
         <div className="mt-4">
           <AppButton
             variant="outline"

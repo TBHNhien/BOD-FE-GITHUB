@@ -12,6 +12,7 @@
     "createSubmit": "Tạo mới",
     "cancel": "Huỷ",
     "close": "Đóng",
+    "rowActions": "Thao tác",
     "back": "Quay lại",
     "edit": "Chỉnh sửa",
     "delete": "Xoá",
@@ -26,6 +27,8 @@
     "errorDescription": "Đã xảy ra sự cố khi kết nối máy chủ. Vui lòng thử lại sau.",
     "forbiddenTitle": "Bạn Không Có Quyền Truy Cập",
     "forbiddenDescription": "Tài khoản của bạn chưa được cấp quyền xem dữ liệu này. Vui lòng liên hệ quản trị viên hệ thống.",
+    "notFoundTitle": "Không tìm thấy dữ liệu",
+    "notFoundDescription": "Bản ghi này không tồn tại hoặc đã bị xoá. Vui lòng quay lại danh sách và chọn bản ghi khác.",
     "confirmDeleteTitle": "Xác Nhận Xoá Bản Ghi",
     "confirmDeleteDescription": "Thao tác này không thể hoàn tác. Bạn có chắc chắn muốn tiếp tục?",
     "confirmOk": "Xoá vĩnh viễn",
@@ -675,9 +678,9 @@
       "arReadOnlyHint": "Chỉ đọc: BE tổng hợp từ công nợ các giai đoạn (Giá trị HĐ − Thực thu chưa VAT), không gồm dòng chung chưa phân bổ. Nhập ở tab Hợp đồng & Giai đoạn.",
       "arPartial": "Mới có số của {known}/{total} giai đoạn nên chưa tính được tổng.",
       "breakdownTotalIncomplete": "Tổng cơ cấu (chưa đủ số liệu các nhóm) {value}",
-      "usingSuggested": "Đang dùng đề xuất",
+      "suggestedAmount": "(Số tiền đề xuất: {value})",
       "useSuggested": "Dùng đề xuất",
-      "suggestedHint": "Đề xuất T{month}: {value} (chia đều cho {count} dự án/CĐS hoạt động). Để trống để dùng số này.",
+      "suggestedHint": "Đề xuất T{month}: {value} (chia đều cho {count} dự án/CĐS hoạt động).",
       "suggestedMissing": "Chưa có chi phí doanh nghiệp tháng {month}."
     },
     "documents": {
@@ -2816,6 +2819,11 @@
         "CONVERTED": "Đã Chuyển Đổi",
         "DISQUALIFIED": "Không Phù Hợp"
       },
+      "leadConversion": {
+        "opty": "Chuyển Opty",
+        "won": "Chuyển Won",
+        "lost": "Opty · Thất Bại"
+      },
       "leadNeed": {
         "PROJECT": "Dự Án",
         "SAAS": "MebiOS",
@@ -3743,6 +3751,7 @@
       "synced": "Đã đồng bộ SharePoint.",
       "syncedDetail": "Thư mục cập nhật: {folders} · Tài liệu mới: {created} · cập nhật: {updated} · gỡ: {deleted}.",
       "syncFailed": "Đồng bộ SharePoint thất bại. Vui lòng thử lại.",
+      "syncNotRun": "Đã lưu link mới nhưng chưa đồng bộ được tài liệu (có thể đang có lượt đồng bộ khác). Vui lòng bấm Đồng bộ SharePoint sau ít phút.",
       "fileType": "Định dạng",
       "allFileTypes": "Mọi định dạng",
       "openSharePoint": "SharePoint",

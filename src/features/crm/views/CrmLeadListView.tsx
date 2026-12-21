@@ -29,13 +29,13 @@ import {
   CRM_LEAD_PRIORITIES,
   CRM_LEAD_SOURCES,
   CRM_LEAD_STATUSES,
-  CRM_LEAD_STATUS_TONE,
   CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
   formatIndustryNames,
   normalizeLeadNeedType,
   resolveCustomerStatusTone,
 } from "../constants/crm.constants";
+import { LeadStatusBadge } from "../components/LeadStatusBadge";
 import { CrmKpiCard } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import {
@@ -301,24 +301,22 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                       )}
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      {Boolean(lead.partnerStatus) && (
+                      {/* Khách hàng Nháp được tạo kèm mọi Lead mới, badge này không mang thông tin nên ẩn. */}
+                      {Boolean(lead.partnerStatus) && lead.partnerStatus !== "DRAFT" && (
                         <StatusBadge
                           tone={resolveCustomerStatusTone(lead.partnerStatus!)}
                           className="whitespace-nowrap"
                         >
-                          {lead.partnerStatus === "ACTIVE" ||
-                          lead.partnerStatus === "DRAFT" ||
-                          lead.partnerStatus === "INACTIVE"
+                          {lead.partnerStatus === "ACTIVE" || lead.partnerStatus === "INACTIVE"
                             ? t(`customers.statusOptions.${lead.partnerStatus}`)
                             : lead.partnerStatus}
                         </StatusBadge>
                       )}
-                      <StatusBadge
-                        tone={CRM_LEAD_STATUS_TONE[lead.status]}
+                      <LeadStatusBadge
+                        status={lead.status}
+                        convertedOpportunityStage={lead.convertedOpportunityStage}
                         className="whitespace-nowrap"
-                      >
-                        {t(`enums.leadStatus.${lead.status}`)}
-                      </StatusBadge>
+                      />
                     </div>
                   </div>
 

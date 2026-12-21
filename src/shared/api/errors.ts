@@ -24,6 +24,16 @@ interface StatusBearingError {
 const isStatusBearingError = (value: unknown): value is StatusBearingError =>
   typeof value === "object" && value !== null && ("statusCode" in value || "errorCode" in value);
 
+export const isNotFoundError = (error: unknown): boolean => {
+  if (error instanceof ApiResultError) {
+    return error.statusCode === 404 || error.errorCode === "NOT_FOUND";
+  }
+  if (isStatusBearingError(error)) {
+    return error.statusCode === 404 || error.errorCode === "NOT_FOUND";
+  }
+  return false;
+};
+
 export const isForbiddenError = (error: unknown): boolean => {
   if (error instanceof ApiResultError) {
     return error.statusCode === 403 || error.errorCode === "FORBIDDEN";

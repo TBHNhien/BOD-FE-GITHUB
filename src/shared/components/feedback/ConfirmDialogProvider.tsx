@@ -30,10 +30,12 @@ const ConfirmContext = createContext<ConfirmContextValue | null>(null);
 export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
   const t = useTranslations("common");
   const [dialogOptions, setDialogOptions] = useState<ConfirmDestructiveOptions | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
   const confirmDestructive = useCallback((options: ConfirmDestructiveOptions) => {
     setDialogOptions(options);
+    setIsOpen(true);
   }, []);
 
   const handleConfirm = async () => {
@@ -41,7 +43,7 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
     setIsPending(true);
     try {
       await dialogOptions.onConfirm();
-      setDialogOptions(null);
+      setIsOpen(false);
     } finally {
       setIsPending(false);
     }
@@ -51,10 +53,10 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
     <ConfirmContext.Provider value={{ confirmDestructive }}>
       {children}
       <AlertDialog
-        open={Boolean(dialogOptions)}
+        open={isOpen}
         onOpenChange={(open) => {
           if (!open && !isPending) {
-            setDialogOptions(null);
+            setIsOpen(false);
           }
         }}
       >

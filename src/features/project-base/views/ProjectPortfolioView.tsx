@@ -176,12 +176,17 @@ export const ProjectPortfolioView = () => {
     financeGroups.push(...(financial.byCurrency.length > 0 ? financial.byCurrency : [financial]));
   }
   const isMultiCurrency = financial?.currency === "MULTI";
+  // BE (từ 21/12/2026) tính dự án chưa nhập số là 0 → tháng chưa có số trả 0 thay vì null.
+  // Theo BOD: giá trị bằng 0 thì ẩn (coi như chưa có số, không vẽ cột / điểm). Khi BE trả null cho tháng chưa có số
+  // thì bỏ bước này.
+  const hideZero = (amount: number | null): number | null =>
+    amount === 0 ? null : toBillionOrNull(amount);
   const trend = (data?.financialTrend ?? []).map((point) => ({
     // Nhãn BE trả (T11/2026); ComboChart tự rút gọn về T11 khi cùng một năm.
     label: point.label,
-    revenue: toBillionOrNull(point.revenue),
-    cost: toBillionOrNull(point.cost),
-    profit: toBillionOrNull(point.profit),
+    revenue: hideZero(point.revenue),
+    cost: hideZero(point.cost),
+    profit: hideZero(point.profit),
   }));
   // BE trả số lũy kế (`isCumulative`) → nhãn "… Lũy Kế" và bỏ dòng ghi chú "chưa có chi phí theo tháng".
   const isCumulativeTrend = (data?.financialTrend ?? []).some((point) => point.isCumulative);

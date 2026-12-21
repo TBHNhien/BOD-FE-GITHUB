@@ -250,6 +250,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     CrmLeadCreatedResult | CrmLeadDetail | null
   >({
     form,
+    showSuccess: false,
     fieldMapping: {
       Name: "name",
       name: "name",
@@ -378,6 +379,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       <FormProvider {...form}>
         <form
           id={formId}
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             submitForm();

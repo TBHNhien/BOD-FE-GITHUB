@@ -12,6 +12,7 @@
     "createSubmit": "Create",
     "cancel": "Cancel",
     "close": "Close",
+    "rowActions": "Row actions",
     "back": "Go back",
     "edit": "Edit",
     "delete": "Delete",
@@ -26,6 +27,8 @@
     "errorDescription": "An error occurred while reaching the server. Please try again.",
     "forbiddenTitle": "Access Denied",
     "forbiddenDescription": "Your account does not have permission to view this resource. Please contact your administrator.",
+    "notFoundTitle": "Record not found",
+    "notFoundDescription": "This record does not exist or has been deleted. Go back to the list and pick another record.",
     "confirmDeleteTitle": "Confirm Deletion",
     "confirmDeleteDescription": "This action cannot be undone. Are you sure you want to proceed?",
     "confirmOk": "Delete permanently",
@@ -675,9 +678,9 @@
       "arReadOnlyHint": "Read only: the server sums the phase receivables (contract value − net received), excluding the unallocated general line. Enter them on the Contract & Phases tab.",
       "arPartial": "Only {known}/{total} phases have figures, so the total cannot be calculated yet.",
       "breakdownTotalIncomplete": "Breakdown total (some groups missing) {value}",
-      "usingSuggested": "Using suggestion",
+      "suggestedAmount": "(Suggested amount: {value})",
       "useSuggested": "Use suggestion",
-      "suggestedHint": "Suggested for {month}: {value} (split evenly across {count} active projects/DX). Leave empty to use it.",
+      "suggestedHint": "Suggested for {month}: {value} (split evenly across {count} active projects/DX).",
       "suggestedMissing": "No company expense entered for {month} yet."
     },
     "documents": {
@@ -778,7 +781,7 @@
       "noForecast": "No forecast yet",
       "costUsageUnknown": "Budget usage: undetermined",
       "noContract": "No contract yet",
-      "phaseCounts": "{total} phases · {inProgress} in progress · {accepted} accepted"
+      "phaseCounts": "{total} {total, plural, one {phase} other {phases}} · {inProgress} in progress · {accepted} accepted"
     },
     "progressHistory": {
       "percent": "{value}%",
@@ -2816,6 +2819,11 @@
         "CONVERTED": "Converted",
         "DISQUALIFIED": "Disqualified"
       },
+      "leadConversion": {
+        "opty": "To Opty",
+        "won": "To Won",
+        "lost": "Opty · Lost"
+      },
       "leadNeed": {
         "PROJECT": "Project",
         "SAAS": "MebiOS",
@@ -3743,6 +3751,7 @@
       "synced": "SharePoint synced.",
       "syncedDetail": "Folders updated: {folders} · Documents new: {created} · updated: {updated} · removed: {deleted}.",
       "syncFailed": "SharePoint sync failed. Please try again.",
+      "syncNotRun": "The new link was saved but documents were not synced (another sync may be running). Please press Sync SharePoint in a few minutes.",
       "fileType": "File type",
       "allFileTypes": "All file types",
       "openSharePoint": "SharePoint",

@@ -29,7 +29,6 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
-  CRM_LEAD_STATUS_TONE,
   CRM_NEED_TYPE_TONE,
   CRM_PRIORITY_TONE,
   CRM_STAGE_TONE,
@@ -41,6 +40,7 @@ import {
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadDatesDrawer } from "../components/LeadDatesDrawer";
+import { LeadStatusBadge } from "../components/LeadStatusBadge";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import { CrmLeadDetailPageSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
@@ -267,12 +267,11 @@ export const CrmLeadDetailView = ({
                 {
                   label: t("leads.fields.status"),
                   value: (
-                    <StatusBadge
-                      tone={CRM_LEAD_STATUS_TONE[lead.status]}
+                    <LeadStatusBadge
+                      status={lead.status}
+                      convertedOpportunityStage={lead.convertedOpportunityStage}
                       className="whitespace-nowrap"
-                    >
-                      {t(`enums.leadStatus.${lead.status}`)}
-                    </StatusBadge>
+                    />
                   ),
                 },
                 {

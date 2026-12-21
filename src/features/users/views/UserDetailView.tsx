@@ -238,6 +238,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
 
       <FormProvider {...form}>
         <form
+          noValidate
           onSubmit={(event) => {
             event.preventDefault();
             handleSave();

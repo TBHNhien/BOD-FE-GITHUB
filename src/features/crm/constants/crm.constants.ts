@@ -142,6 +142,18 @@ export const CRM_LEAD_STATUS_TONE: Record<CrmLeadStatus, StatusTone> = {
   DISQUALIFIED: "neutral",
 };
 
+export type CrmLeadConversionKey = "opty" | "won" | "lost";
+
+/** Lead đã chuyển đổi thành gì, theo stage Opty BE trả về; `null` → giữ nhãn chung "Đã Chuyển Đổi". */
+export const resolveLeadConversion = (
+  stage: CrmPipelineStage | null | undefined,
+): { key: CrmLeadConversionKey; tone: StatusTone } | null => {
+  if (!stage) return null;
+  if (stage === "CLOSED_WON") return { key: "won", tone: "success" };
+  if (stage === "CLOSED_LOST") return { key: "lost", tone: "danger" };
+  return { key: "opty", tone: "info" };
+};
+
 export const CRM_STAGE_TONE: Record<CrmPipelineStage, StatusTone> = {
   DISCOVERY: "info",
   PROPOSAL: "warning",
