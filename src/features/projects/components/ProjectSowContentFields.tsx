@@ -54,6 +54,7 @@ export const ProjectSowContentFields = ({
       <TextareaField<SowVersionFormValues> name="summary" label={t("fields.summary")} rows={2} />
       <MultiSelectField<SowVersionFormValues>
         name="phaseIds"
+        showSelectAll
         label={t("fields.phaseIds")}
         options={phaseOptions}
         emptyText={t("fields.phaseIdsEmpty")}

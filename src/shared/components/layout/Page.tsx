@@ -17,11 +17,19 @@ export interface PageProps {
   /** Không còn hiển thị (mô tả phụ đã bỏ theo yêu cầu) — giữ prop để các màn hiện có không phải sửa. */
   subtitle?: string;
   breadcrumb?: readonly BreadcrumbItem[];
+  wrapBreadcrumb?: boolean;
   actions?: ReactNode;
   children: ReactNode;
 }
 
-export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, children }: PageProps) => (
+export const Page = ({
+  title,
+  titleIcon: TitleIcon,
+  breadcrumb,
+  wrapBreadcrumb = false,
+  actions,
+  children,
+}: PageProps) => (
   <div className="group/page min-w-0 space-y-6">
     {Boolean(breadcrumb && breadcrumb.length > 0) && (
       <nav
@@ -39,7 +47,14 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
                 {item.label}
               </Link>
             ) : (
-              <span className="text-foreground min-w-0 font-medium">{item.label}</span>
+              <span
+                className={cn(
+                  "text-foreground min-w-0 font-medium",
+                  wrapBreadcrumb && "wrap-anywhere",
+                )}
+              >
+                {item.label}
+              </span>
             )}
           </span>
         ))}

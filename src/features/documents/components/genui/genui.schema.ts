@@ -324,7 +324,10 @@ const solutionLevel = z
   .enum(["L1", "L2", "L3"])
   .describe("L1 solution group (top folder), L2 subsystem (subfolder), L3 feature or document");
 
-/** BOD's own sales consulting card (not a Diwus component). */
+/**
+ * BOD's own sales consulting card (not a Diwus component). The model sometimes makes up a value for the optional labels
+ * (`priority`, `level`, `kind`): `.catch` drops or replaces that label instead of rejecting the whole plan.
+ */
 export const consultationPlanSchema = z.object({
   customer: z.string().describe("Customer or lead name"),
   industry: z.string().optional(),
@@ -344,7 +347,7 @@ export const consultationPlanSchema = z.object({
       z.object({
         title: z.string(),
         detail: z.string().optional(),
-        priority: z.enum(["high", "medium", "low"]).optional(),
+        priority: z.enum(["high", "medium", "low"]).optional().catch(undefined),
       }),
     )
     .min(1)
@@ -353,7 +356,7 @@ export const consultationPlanSchema = z.object({
     .array(
       z.object({
         name: z.string(),
-        level: solutionLevel.optional(),
+        level: solutionLevel.optional().catch(undefined),
         reason: z.string().describe("Why it fits this customer's needs"),
         package: z.string().optional().describe("Subscription package name, if any"),
       }),
@@ -364,7 +367,7 @@ export const consultationPlanSchema = z.object({
     .array(
       z.object({
         title: z.string(),
-        level: solutionLevel.optional(),
+        level: solutionLevel.optional().catch(undefined),
         timeframe: z.string().optional(),
         items: z.array(z.string()).max(10).optional(),
       }),
@@ -380,7 +383,7 @@ export const consultationPlanSchema = z.object({
     .array(
       z.object({
         title: z.string(),
-        kind: z.enum(["solution", "profile", "document", "quote"]).optional(),
+        kind: z.enum(["solution", "profile", "document", "quote"]).optional().catch("document"),
         source: z.string().optional().describe("Document source from the tools, e.g. company"),
         document_id: z.number().int().optional().describe("documentId from the tools"),
         href: z.string().optional().describe("Link, only when there is no document_id"),

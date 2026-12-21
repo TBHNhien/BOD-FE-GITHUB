@@ -31,6 +31,8 @@ export interface MultiSelectFieldProps<TValues extends FieldValues> {
   required?: boolean;
   disabled?: boolean;
   loading?: boolean;
+  /** Hiện nút "Chọn tất cả". Mặc định tắt: chỉ bật cho danh mục chọn hết là hợp lý (vd. lĩnh vực), không bật cho căn cứ pháp lý, phiên bản SOW, nhân sự phụ trách. Chỉ chọn những mục đang có trong `options`, nên chỉ bật khi `options` là toàn bộ danh mục (endpoint không phân trang). */
+  showSelectAll?: boolean;
 }
 
 const toIdList = (value: unknown): number[] =>
@@ -54,6 +56,7 @@ export const MultiSelectField = <TValues extends FieldValues>({
   required = false,
   disabled,
   loading = false,
+  showSelectAll = false,
 }: MultiSelectFieldProps<TValues>) => {
   const t = useTranslations("common");
   const { control } = useFormContext<TValues>();
@@ -224,14 +227,40 @@ export const MultiSelectField = <TValues extends FieldValues>({
                     );
                   })}
                 </div>
-                {selectedIds.length > 0 && (
-                  <div className="border-border flex items-center justify-between border-t px-3 py-2">
+                {((showSelectAll && filtered.length > 0) || selectedIds.length > 0) && (
+                  <div className="border-border flex items-center justify-between gap-2 border-t px-3 py-2">
                     <span className="text-muted-foreground text-xs">
-                      {t("selectedCount", { count: selectedIds.length })}
+                      {selectedIds.length > 0 && t("selectedCount", { count: selectedIds.length })}
                     </span>
-                    <AppButton type="button" size="xs" variant="outline" onClick={() => commit([])}>
-                      {t("clearSelection")}
-                    </AppButton>
+                    <div className="flex items-center gap-2">
+                      {showSelectAll && filtered.length > 0 && (
+                        <AppButton
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          onClick={() =>
+                            commit([
+                              ...new Set([
+                                ...selectedIds,
+                                ...filtered.map((option) => option.value),
+                              ]),
+                            ])
+                          }
+                        >
+                          {t("selectAll")}
+                        </AppButton>
+                      )}
+                      {selectedIds.length > 0 && (
+                        <AppButton
+                          type="button"
+                          size="xs"
+                          variant="outline"
+                          onClick={() => commit([])}
+                        >
+                          {t("clearSelection")}
+                        </AppButton>
+                      )}
+                    </div>
                   </div>
                 )}
               </PopoverContent>

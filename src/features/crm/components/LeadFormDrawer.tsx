@@ -551,6 +551,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                 {industries.length > 0 && (
                   <MultiSelectField<LeadFormValues>
                     name="industryIds"
+                    showSelectAll
                     label={t("leads.fields.industry")}
                     options={industries.map((item) => ({ value: item.id, label: item.label }))}
                     placeholder={t("leads.hints.industryPlaceholder")}

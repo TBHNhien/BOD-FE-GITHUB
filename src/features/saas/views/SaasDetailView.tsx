@@ -28,7 +28,10 @@ import {
   SaasPnlSection,
   SaasProduct360Section,
 } from "../components/SaasDetailSections";
-import { SaasDetailSkeleton } from "../components/skeletons/SaasDetailSkeleton";
+import {
+  SaasDetailSkeleton,
+  SaasProduct360Skeleton,
+} from "../components/skeletons/SaasDetailSkeleton";
 import { saasQueries } from "../queries/saas.queries";
 
 /**
@@ -114,6 +117,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     <Page
       title={overview?.product.name ?? switcherOptions[activeIndex]?.label ?? t("detail.pageTitle")}
       titleIcon={Layers}
+      wrapBreadcrumb
       breadcrumb={[
         { label: t("detail.backToPortfolio"), href: PATHS.SAAS.ROOT },
         { label: overview?.product.name ?? id },
@@ -129,6 +133,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 icon={Layers}
                 label={t("detail.productPicker")}
                 value={currentSelectValue}
+                selectedLabel={switcherOptions[activeIndex]?.label}
                 options={switcherOptions}
                 onChange={(nextId) => {
                   if (nextId && nextId !== currentSelectValue) {
@@ -139,7 +144,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               <div className="inline-flex shrink-0 items-center gap-1.5">
                 <AppButton
                   variant="outline"
-                  size="icon"
+                  size="icon-lg"
                   aria-label={t("detail.prev")}
                   disabled={activeIndex <= 0}
                   onClick={() => goSibling(-1)}
@@ -148,7 +153,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 </AppButton>
                 <AppButton
                   variant="outline"
-                  size="icon"
+                  size="icon-lg"
                   aria-label={t("detail.next")}
                   disabled={activeIndex < 0 || activeIndex >= switcherOptions.length - 1}
                   onClick={() => goSibling(1)}
@@ -197,7 +202,11 @@ export const SaasDetailView = ({ id }: { id: string }) => {
       {!isLoading && !activeError && Boolean(overview) && (
         <div className="space-y-7">
           <OverviewGroup title={t("detail.sections.product360")} icon={Layers} tier="primary">
-            <SaasProduct360Section overview={overview!} />
+            {overviewQuery.isPlaceholderData ? (
+              <SaasProduct360Skeleton showPackages={can("SaasCategory.ReadAll")} />
+            ) : (
+              <SaasProduct360Section overview={overview!} />
+            )}
           </OverviewGroup>
 
           <OverviewGroup title={t("detail.sections.customer360")} icon={Users} tier="primary">

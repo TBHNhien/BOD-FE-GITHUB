@@ -17,6 +17,8 @@ interface SectionCardProps {
   titlePill?: TitlePillTone | false;
   /** Icon đặt trước tiêu đề card. */
   titleIcon?: LucideIcon;
+  /** Cho tiêu đề dài ngắt dòng với icon căn theo dòng đầu. */
+  wrapTitle?: boolean;
   /** Slot phải của tiêu đề (tab chọn chế độ, bộ lọc năm, chú giải…). */
   headerRight?: ReactNode;
   /** Link điều hướng "Xem chi tiết" (chỉ để điều hướng, không phải hành động). */
@@ -37,6 +39,7 @@ export const SectionCard = ({
   mock = false,
   titlePill = "primary",
   titleIcon: TitleIcon,
+  wrapTitle = false,
   headerRight,
   viewAllHref,
   viewAllLabel,
@@ -59,32 +62,40 @@ export const SectionCard = ({
     >
       <div className="border-border -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 pb-3">
         <div className="min-w-0">
-          <h2 className="text-foreground inline-flex items-center gap-2 text-sm leading-snug font-semibold tracking-tight">
+          <h2
+            className={cn(
+              "text-foreground inline-flex gap-2 text-sm leading-snug font-semibold tracking-tight",
+              wrapTitle ? "items-start" : "items-center",
+            )}
+          >
             {TitleIcon && (
               <TitleIcon
                 aria-hidden
                 className={cn(
                   "size-4 shrink-0",
+                  wrapTitle && "mt-0.5",
                   titlePill === "warning" ? "text-warning" : "text-primary",
                 )}
               />
             )}
-            {title}
+            {wrapTitle ? <span className="min-w-0 wrap-anywhere">{title}</span> : title}
           </h2>
         </div>
         {/* `max-w-full min-w-0`: nội dung phải (VD thanh tab dài) tự cuộn ngang trong thẻ, không đẩy tràn trang trên mobile. */}
-        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">
-          {headerRight}
-          {Boolean(viewAllHref) && (
-            <Link
-              href={viewAllHref!}
-              className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
-            >
-              {viewAllLabel ?? tCommon("view")}
-              <ArrowRight className="size-3.5" />
-            </Link>
-          )}
-        </div>
+        {(!wrapTitle || Boolean(headerRight) || Boolean(viewAllHref)) && (
+          <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">
+            {headerRight}
+            {Boolean(viewAllHref) && (
+              <Link
+                href={viewAllHref!}
+                className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
+              >
+                {viewAllLabel ?? tCommon("view")}
+                <ArrowRight className="size-3.5" />
+              </Link>
+            )}
+          </div>
+        )}
       </div>
       <div
         className={cn(

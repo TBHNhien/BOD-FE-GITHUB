@@ -11,7 +11,7 @@ import { formatCurrency, formatNumber } from "@/shared/utils/format.utils";
 import { SaasProductPackagesSkeleton } from "./skeletons/SaasProductPackagesSkeleton";
 
 const wideColumns = [
-  "xl:@min-[25rem]:grid-cols-1",
+  "grid-cols-1",
   "xl:@min-[25rem]:grid-cols-2",
   "xl:@min-[25rem]:grid-cols-3",
   "xl:@min-[25rem]:grid-cols-4",
@@ -56,8 +56,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
           key={productId}
           aria-label={title}
           className={cn(
-            "grid min-w-0 grid-cols-1 items-stretch gap-3",
-            packages.length > 1 && "md:grid-cols-2",
+            "grid min-w-0 grid-cols-2 items-stretch gap-3",
             wideColumns[Math.min(packages.length, wideColumns.length) - 1],
           )}
         >
@@ -65,7 +64,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
             <li
               key={pkg.id}
               className={cn(
-                "bg-muted/50 @container/plan flex min-w-0 flex-col gap-3 overflow-visible rounded-xl p-3",
+                "bg-muted/50 @container/plan flex min-w-0 flex-col gap-3 rounded-xl p-3",
                 packages.length >= 4 && "xl:@min-[25rem]:@max-[32rem]:px-1",
               )}
             >
@@ -77,7 +76,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
                 <div className="min-w-0">
                   <dt className="sr-only">{tCategory("fields.price")}</dt>
                   <dd className="space-y-1">
-                    <span className="text-foreground block text-[length:clamp(12px,1.1vw,15px)] leading-snug font-bold tracking-tight whitespace-nowrap tabular-nums @max-[7rem]/plan:text-sm @max-[6rem]/plan:text-xs">
+                    <span className="text-foreground block text-xs leading-snug font-bold tracking-tight whitespace-nowrap tabular-nums @min-[7rem]/plan:text-sm">
                       {pkg.price == null ? "—" : formatCurrency(pkg.price).replace("₫", "đ")}
                     </span>
                     {!allMonthly && pkg.price != null && pkg.price > 0 && (
@@ -88,7 +87,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
                     )}
                   </dd>
                 </div>
-                <div className="border-border mt-auto flex min-w-0 items-center justify-between gap-1 border-t pt-3">
+                <div className="border-border mt-auto flex min-w-0 flex-wrap items-center justify-between gap-1 border-t pt-3">
                   <dt className="text-muted-foreground min-w-0 text-xs whitespace-nowrap">
                     <AppTooltip content={t("activeAccounts")}>
                       <span tabIndex={0} aria-label={t("activeAccounts")}>

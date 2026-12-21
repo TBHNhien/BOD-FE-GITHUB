@@ -15,6 +15,8 @@ export interface FilterPillSelectProps {
   /** Nhãn hiển thị trước giá trị, VD "Đơn vị" → "Đơn vị: Toàn Mebisoft". */
   label: string;
   value: string;
+  /** Nhãn hiển thị do màn hình cung cấp khi cần hiện giá trị ngay từ HTML ban đầu. */
+  selectedLabel?: string;
   options: readonly FilterPillOption[];
   /** Bỏ trống khi bộ lọc chưa có tham số phía BE (pill chỉ hiển thị giá trị mặc định). */
   onChange?: (nextValue: string) => void;
@@ -27,6 +29,7 @@ export const FilterPillSelect = ({
   icon: Icon,
   label,
   value,
+  selectedLabel,
   options,
   onChange,
   compact = false,
@@ -44,7 +47,7 @@ export const FilterPillSelect = ({
         <span className="text-muted-foreground shrink-0 font-medium">{label}:</span>
       )}
       <span className="text-foreground min-w-0 truncate font-semibold">
-        <SelectValue />
+        <SelectValue>{selectedLabel}</SelectValue>
       </span>
     </SelectTrigger>
     <SelectContent position="popper" className="max-w-[calc(100vw-2rem)]">

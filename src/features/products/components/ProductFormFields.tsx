@@ -241,6 +241,7 @@ export const ProductFormFields = ({
         <div className="space-y-2">
           <MultiSelectField<ProductFormValues>
             name="industryIds"
+            showSelectAll
             label={tFields("industries")}
             options={industryOptions}
             loading={useLookups ? lookupsLoading : industriesQuery.isLoading}

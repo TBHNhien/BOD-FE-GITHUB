@@ -29,29 +29,32 @@ export const SkeletonStatus = ({
 export const PageHeaderSkeleton = ({
   withIcon = false,
   actions = 0,
+  actionPlaceholder,
 }: {
   withIcon?: boolean;
   /** Số nút hành động bên phải. */
   actions?: number;
+  actionPlaceholder?: ReactNode;
 }) => (
   <div
     className={cn(
       "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between",
       // `Page` thêm `sm:py-2` cho thanh hành động dính khi có nút.
-      actions > 0 && "sm:py-2",
+      (actions > 0 || Boolean(actionPlaceholder)) && "sm:py-2",
     )}
   >
     <div className="flex min-w-60 flex-1 items-center gap-3">
       {withIcon && <Skeleton className="size-8 shrink-0 rounded-lg" />}
       <Skeleton className="h-8 w-56 max-w-full" />
     </div>
-    {actions > 0 && (
-      <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
-        {Array.from({ length: actions }).map((_, idx) => (
-          <Skeleton key={idx} className="h-9 w-full rounded-full sm:w-28" />
-        ))}
-      </div>
-    )}
+    {actionPlaceholder ??
+      (actions > 0 && (
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+          {Array.from({ length: actions }).map((_, idx) => (
+            <Skeleton key={idx} className="h-9 w-full rounded-full sm:w-28" />
+          ))}
+        </div>
+      ))}
   </div>
 );
 
@@ -60,17 +63,23 @@ export const PageSkeleton = ({
   withIcon,
   actions,
   breadcrumb = false,
+  actionPlaceholder,
   children,
 }: {
   withIcon?: boolean;
   actions?: number;
   /** Màn chi tiết có dòng breadcrumb phía trên tiêu đề. */
   breadcrumb?: boolean;
+  actionPlaceholder?: ReactNode;
   children: ReactNode;
 }) => (
   <div className="min-w-0 space-y-6">
     {breadcrumb && <Skeleton className="h-4 w-48 max-w-full" />}
-    <PageHeaderSkeleton withIcon={withIcon} actions={actions} />
+    <PageHeaderSkeleton
+      withIcon={withIcon}
+      actions={actions}
+      actionPlaceholder={actionPlaceholder}
+    />
     <div className="min-w-0">{children}</div>
   </div>
 );

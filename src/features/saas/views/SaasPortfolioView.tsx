@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
+import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -75,40 +75,24 @@ const normalizeSearch = (raw: string): string =>
     .replace(/Đ/g, "D")
     .toLowerCase();
 
-const buildDonutRows = (
-  entries: readonly { label: string; value: number; sharePercent: number }[],
-  otherLabel: string,
-  formatVal: (value: number) => string,
-): LegendRow[] => {
-  const positive = [...entries].filter((e) => e.value > 0).sort((a, b) => b.value - a.value);
-  if (positive.length === 0) return [];
-
-  const TOP_LIMIT = 18;
-  const hasRest = positive.length > TOP_LIMIT;
-  const top = positive.slice(0, TOP_LIMIT);
-  const rest = positive.slice(TOP_LIMIT);
-
-  return [
-    ...top.map((item, index) => ({
-      label: item.label,
-      value: item.value,
-      color: CHART_PALETTE[index % CHART_PALETTE.length],
-      text: formatVal(item.value),
-      share: formatDonutShare(item.sharePercent),
-    })),
-    ...(hasRest
-      ? [
-          {
-            label: otherLabel,
-            value: rest.reduce((s, e) => s + e.value, 0),
-            color: CHART_OTHER_COLOR,
-            text: formatVal(rest.reduce((s, e) => s + e.value, 0)),
-            share: formatDonutShare(rest.reduce((s, e) => s + e.sharePercent, 0)),
-          },
-        ]
-      : []),
-  ];
-};
+const buildSubsystemDonutRows = (
+  entries: readonly {
+    id: number;
+    name: string;
+    value: number | null;
+    sharePercent: number | null;
+  }[],
+  formatValue: (value: number) => string,
+): LegendRow[] =>
+  [...entries]
+    .sort((a, b) => (b.value ?? 0) - (a.value ?? 0))
+    .map(({ id, name, value, sharePercent }) => ({
+      key: String(id),
+      label: name,
+      value: value ?? 0,
+      text: value == null ? "—" : formatValue(value),
+      share: formatDonutShare(sharePercent ?? (value === 0 ? 0 : null)) ?? null,
+    }));
 
 /**
  * 3.1 SaaS Portfolio — đồng bộ cấu trúc 3 tầng với Dự Án & Chuyển Đổi Số (chốt họp BOD 10/12/2026):
@@ -216,30 +200,30 @@ export const SaasPortfolioView = () => {
 
   const revenueRows = useMemo(
     () =>
-      buildDonutRows(
-        allProducts.map((p) => ({
-          label: p.name,
-          value: p.revenue ?? 0,
-          sharePercent: p.revenueSharePercent ?? 0,
+      buildSubsystemDonutRows(
+        allProducts.map(({ id, name, revenue, revenueSharePercent }) => ({
+          id,
+          name,
+          value: revenue,
+          sharePercent: revenueSharePercent,
         })),
-        t("other"),
-        (v) => formatBillionVnd(v / BILLION),
+        (value) => formatBillionVnd(value / BILLION),
       ),
-    [allProducts, t],
+    [allProducts],
   );
 
   const customerRows = useMemo(
     () =>
-      buildDonutRows(
-        allProducts.map((p) => ({
-          label: p.name,
-          value: p.customers ?? 0,
-          sharePercent: p.customerSharePercent ?? 0,
+      buildSubsystemDonutRows(
+        allProducts.map(({ id, name, customers, customerSharePercent }) => ({
+          id,
+          name,
+          value: customers,
+          sharePercent: customerSharePercent,
         })),
-        t("other"),
-        (v) => formatNumber(v),
+        formatNumber,
       ),
-    [allProducts, t],
+    [allProducts],
   );
 
   const monthlyLabels = useMemo(

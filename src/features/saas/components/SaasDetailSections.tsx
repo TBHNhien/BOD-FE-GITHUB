@@ -77,10 +77,16 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
   const statusKey = mapSaasProductStatus(product.status);
   const packageRows = toMixRows(packageMix, "amount", formatSaasFinancialAmount);
   const industryRows = toMixRows(industryMix, "count", formatNumber);
+  const emptyMessage = t("detail.mixEmpty", { year: overview.year });
 
   return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-      <SectionCard className="xl:col-span-5" title={t("detail.product360")} titleIcon={Layers}>
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+      <SectionCard
+        className="md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0 xl:col-span-5"
+        wrapTitle
+        title={t("detail.product360")}
+        titleIcon={Layers}
+      >
         <div className="space-y-4">
           <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-xl px-3.5 py-3">
             <div className="flex min-w-0 items-center gap-3">
@@ -102,11 +108,14 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
         </div>
       </SectionCard>
 
-      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:col-span-7">
+      <div className="contents xl:col-span-7 xl:row-span-2 xl:grid xl:grid-cols-2 xl:grid-rows-subgrid xl:gap-x-5">
         <LegendDonutCard
+          wrapTitle
           title={t("detail.packageTitle")}
           titleIcon={PieChart}
           ariaLabel={t("detail.packageTitle")}
+          className="md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0"
+          emptyMessage={packageRows.length === 0 ? emptyMessage : undefined}
           rows={packageRows}
           legendLayout="below-split"
           compactLegend
@@ -120,9 +129,12 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
           }
         />
         <LegendDonutCard
+          wrapTitle
           title={t("detail.industryTitle")}
           titleIcon={Building2}
           ariaLabel={t("detail.industryTitle")}
+          className="md:col-span-2 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0 xl:col-span-1"
+          emptyMessage={industryRows.length === 0 ? emptyMessage : undefined}
           rows={industryRows}
           legendLayout="below-split"
           compactLegend

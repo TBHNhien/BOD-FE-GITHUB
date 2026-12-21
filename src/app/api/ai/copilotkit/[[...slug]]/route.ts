@@ -94,7 +94,8 @@ const adaptAgUiImagesForBackend = (
  */
 const handleCopilotRequest = async (request: Request): Promise<Response> => {
   const cookieStore = await cookies();
-  const locale = resolveAuthLocale(cookieStore, request);
+  // Không truyền `request`: thẻ duyệt do BE soạn phải cùng ngôn ngữ với trang (cookie), không theo ngôn ngữ trình duyệt.
+  const locale = resolveAuthLocale(cookieStore);
   const isHttps = isHttpsRequest(request);
   const { BACKEND_API_URL, AI_AGUI_UPSTREAM_URL } = getServerEnv();
 

@@ -1041,17 +1041,21 @@
               ],
               "formula": "Tỷ trọng sản phẩm = số của sản phẩm ÷ tổng các sản phẩm",
               "calc": [
-                "Cơ cấu doanh thu: chia theo doanh thu của từng sản phẩm.",
-                "Cơ cấu khách hàng: chia theo số khách đang dùng từng sản phẩm.",
-                "Hiện tối đa 18 sản phẩm, còn lại gộp Khác."
+                "Cơ cấu doanh thu: chú giải hiển thị từng SubSystem có trong danh mục MebiOS do hệ thống trả về, kể cả SubSystem có doanh thu bằng 0.",
+                "Số Lượng Khách Hàng: chú giải hiển thị số khách đang dùng từng SubSystem, kể cả SubSystem có số khách bằng 0."
               ],
               "example": {
-                "inputs": [["Doanh thu CRM / DAT / HRM", "600 / 480 / 120 triệu"]],
+                "inputs": [
+                  ["Doanh thu CRM / DAT / HRM / DMS", "600 / 480 / 120 / 0 triệu"],
+                  ["Số khách CRM / DAT / HRM / DMS", "6 / 3 / 1 / 0"]
+                ],
                 "outputs": [
-                  ["CRM", "600 triệu", 600],
-                  ["DAT", "480 triệu", 480],
-                  ["HRM", "120 triệu", 120]
-                ]
+                  ["CRM", "0,6 tỷ (50,0%)", 600],
+                  ["DAT", "0,48 tỷ (40,0%)", 480],
+                  ["HRM", "0,12 tỷ (10,0%)", 120],
+                  ["DMS", "0 tỷ (0,0%)", 0]
+                ],
+                "result": "DMS hiện 0 tỷ (0,0%) ở chú giải doanh thu và 0 (0,0%) ở chú giải số khách. CRM có 6 trên tổng 10 khách, nên hiện 6 (60,0%)."
               }
             },
             {
@@ -1166,7 +1170,8 @@
               "formula": "BE tính tỷ trọng theo doanh thu trong kỳ của từng gói. Khi tổng doanh thu bằng 0, BE dùng tỷ trọng số thuê bao.",
               "calc": [
                 "Tâm vòng và doanh thu từng gói trong chú giải đều dùng đơn vị tỷ đồng, tối đa 3 chữ số thập phân; ví dụ 40.000.000 đồng hiển thị 0,04 tỷ. Tỷ trọng giữ nguyên từ API, ví dụ 0,04 tỷ (100,0%). Doanh thu bằng 0 hiển thị 0 tỷ; dữ liệu thiếu hiển thị —.",
-                "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS."
+                "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS.",
+                "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
               "example": {
                 "inputs": [
@@ -1187,7 +1192,8 @@
               "formula": "Nhóm khách hàng theo ngành kinh doanh của khách hàng, dùng tỷ trọng industryMix do API trả.",
               "calc": [
                 "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện — cùng tỷ lệ.",
-                "Khách hàng chọn nhiều lĩnh vực chỉ được tính vào lĩnh vực chính (lĩnh vực đầu tiên trong danh sách chọn), nên tổng luôn là 100%."
+                "Khách hàng chọn nhiều lĩnh vực chỉ được tính vào lĩnh vực chính (lĩnh vực đầu tiên trong danh sách chọn), nên tổng luôn là 100%.",
+                "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
               "example": {
                 "inputs": [

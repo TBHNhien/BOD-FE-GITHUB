@@ -28,8 +28,10 @@ export interface LegendRow {
 interface LegendDonutCardProps {
   title: string;
   titleIcon?: LucideIcon;
+  wrapTitle?: boolean;
   rows: readonly LegendRow[];
   center: ReactNode;
+  emptyMessage?: string;
   ariaLabel: string;
   className?: string;
   mock?: boolean;
@@ -52,8 +54,10 @@ const splitShare = (text: string) => {
 export const LegendDonutCard = ({
   title,
   titleIcon,
+  wrapTitle,
   rows,
   center,
+  emptyMessage,
   ariaLabel,
   className,
   mock = false,
@@ -96,6 +100,7 @@ export const LegendDonutCard = ({
       mock={mock}
       title={title}
       titleIcon={titleIcon}
+      wrapTitle={wrapTitle}
       className={cn("h-full", className)}
     >
       <div className="@container">
@@ -126,7 +131,7 @@ export const LegendDonutCard = ({
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
               segments={colored.filter((row) => !row.legendOnly)}
-              center={center}
+              center={emptyMessage ? undefined : center}
             />
           </div>
           <div
@@ -137,14 +142,18 @@ export const LegendDonutCard = ({
                 : useTwoColLegend && "@min-[28rem]:col-span-6",
             )}
           >
-            <DonutLegend
-              columns={isBelowSplit ? 2 : undefined}
-              compactSplit={compactLegend}
-              className={isBelowSplit ? undefined : "w-full grid-cols-[minmax(0,1fr)_auto]"}
-              hoveredLabel={hoveredLabel}
-              onHoverChange={setHoveredLabel}
-              items={legendItems}
-            />
+            {emptyMessage ? (
+              <p className="text-muted-foreground text-center text-sm">{emptyMessage}</p>
+            ) : (
+              <DonutLegend
+                columns={isBelowSplit ? 2 : undefined}
+                compactSplit={compactLegend}
+                className={isBelowSplit ? undefined : "w-full grid-cols-[minmax(0,1fr)_auto]"}
+                hoveredLabel={hoveredLabel}
+                onHoverChange={setHoveredLabel}
+                items={legendItems}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -1035,17 +1035,21 @@
               ],
               "formula": "Product share = product figure ÷ total of all products",
               "calc": [
-                "Revenue mix: split by each product's revenue.",
-                "Customer mix: split by customers using each product.",
-                "Shows up to 18 products, the rest merged into Other."
+                "Revenue mix: the legend lists every subsystem returned by the MebiOS portfolio, including subsystems with zero revenue.",
+                "Customer count: the legend shows the number of customers using each subsystem, including subsystems with zero customers."
               ],
               "example": {
-                "inputs": [["Revenue CRM / DAT / HRM", "600 / 480 / 120 m"]],
+                "inputs": [
+                  ["Revenue CRM / DAT / HRM / DMS", "600 / 480 / 120 / 0 m"],
+                  ["Customer count CRM / DAT / HRM / DMS", "6 / 3 / 1 / 0"]
+                ],
                 "outputs": [
-                  ["CRM", "600 m", 600],
-                  ["DAT", "480 m", 480],
-                  ["HRM", "120 m", 120]
-                ]
+                  ["CRM", "600 m (50%)", 600],
+                  ["DAT", "480 m (40%)", 480],
+                  ["HRM", "120 m (10%)", 120],
+                  ["DMS", "0 VND (0%)", 0]
+                ],
+                "result": "DMS appears as 0 VND (0%) in the revenue legend and 0 (0%) in the customer legend. CRM has 6 of the 10 customers, so it appears as 6 (60%)."
               }
             },
             {
@@ -1163,7 +1167,8 @@
               "formula": "The API uses each package’s share of revenue in the period. When total revenue is zero, it uses the share of subscriptions.",
               "calc": [
                 "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue displays as 0 tỷ; missing data displays as —.",
-                "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts."
+                "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts.",
+                "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
               ],
               "example": {
                 "inputs": [
@@ -1184,7 +1189,8 @@
               "formula": "Groups customers by the customer’s business industry using the shares returned in industryMix.",
               "calc": [
                 "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays — alongside the share.",
-                "A customer with several industries is counted only under its primary industry (the first one in the selection), so the total always stays 100%."
+                "A customer with several industries is counted only under its primary industry (the first one in the selection), so the total always stays 100%.",
+                "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
               ],
               "example": {
                 "inputs": [
