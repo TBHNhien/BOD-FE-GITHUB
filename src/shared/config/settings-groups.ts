@@ -112,7 +112,8 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       {
         href: PATHS.DOCUMENT_LIBRARY.ROOT,
         labelKey: "documentLibrary",
-        policy: "Document.ReadAll",
+        // Tách khỏi BOD Sales (Document.ReadAll): chỉ role được tick Thư mục tài liệu mới thấy màn quản lý.
+        policy: "DocumentFolder.ReadAll",
       },
     ],
   },

@@ -299,6 +299,8 @@ Contract 360° chỉ hiển thị `INTRODUCTION` (Tài Liệu Sản Phẩm) và 
 | Đồng bộ SharePoint                                          | `POST /api/documents/sync-sharepoint`                                                               | `Document.Sync`                                                       | ẩn nút                                              |
 | Xem / đổi / khôi phục link SharePoint (Cấu hình SharePoint) | `GET`, `PUT`, `DELETE /api/documents/sharepoint-config`                                             | `Document.Sync`                                                       | ẩn nút Cấu hình SharePoint (chỉ ở Quản Lý Tài Liệu) |
 
+**Quản Lý Tài Liệu** (`/document-library`, Cấu Hình Hệ Thống → Nhập Số Liệu): menu và route cần `DocumentFolder.ReadAll`, không dùng `Document.ReadAll` để role chỉ có BOD Sales không thấy màn quản trị. Danh sách tài liệu trong màn vẫn cần thêm `Document.ReadAll` (`GET /api/documents`); cây thư mục nhận một trong hai quyền. Ở màn phân quyền, nhóm **Thư mục tài liệu** nằm dưới Cấu Hình Hệ Thống → Nhập Số Liệu; nhóm **Tài liệu** vẫn ở BOD Sales. Đây là chặn ở giao diện: người có `Document.ReadAll` vẫn đọc dữ liệu tài liệu qua API vì BOD Sales cần quyền đó.
+
 ## Đối Tác & Khách Hàng — CRM chỉ xem + Quản Lý CRM nhập liệu
 
 Menu **Đối Tác & Khách Hàng** mở Tổng Quan (`/crm`) và có đúng 3 mục con **Lead | Opty | Won** (`/crm/leads`, `/crm/opportunities`, `/crm/closed-won`). Bấm thẻ mở chi tiết chỉ đọc (`/crm/leads/{id}`, `/crm/opportunities/{id}`, `/crm/closed-won/{id}`), kể cả khi tài khoản có quyền ghi. Không có tạo, sửa, xoá, chuyển đổi, chốt thắng/thua hoặc kéo đổi giai đoạn trong luồng này. Menu và route danh sách cần `ReadAll`; thẻ/route chi tiết cần `Read` độc lập. Won luôn lọc `stage=CLOSED_WON`.

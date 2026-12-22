@@ -49,7 +49,7 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     key: "documents",
     icon: "file",
     screens: [
-      { key: "documents", modules: ["DocumentFolder", "Document"] },
+      { key: "documents", modules: ["Document"] },
       { key: "documentsAi", modules: ["Ai"] },
     ],
   },
@@ -78,6 +78,8 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
           "CompanyExpense",
           "SaasSubscription",
           "AccountingDocument",
+          // Mở màn Quản lý tài liệu (Nhập Số Liệu); BOD Sales chỉ cần Document.ReadAll.
+          "DocumentFolder",
         ],
       },
       // shortcut: BE chưa có Workflow.* — màn đang mở theo quyền Role.ReadAll.

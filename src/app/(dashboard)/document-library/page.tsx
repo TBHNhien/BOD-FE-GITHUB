@@ -7,7 +7,7 @@ export default function DocumentLibraryPage() {
   const fallback = <DocumentManagementPageSkeleton />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Document", "ReadAll")]} loadingFallback={fallback}>
+    <PolicyGuard policies={[buildPolicy("DocumentFolder", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <DocumentManagementView />
       </Suspense>
