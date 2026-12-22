@@ -38,7 +38,7 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import { formatIndustryNames, resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
@@ -254,7 +254,7 @@ export const CrmCustomerListView = () => {
               />
               <CrmKpiCard
                 label={t("customers.kpi.annualRevenue", { year: data!.year })}
-                value={formatVndCurrency(data!.annualRevenue)}
+                value={formatVndCompact(data!.annualRevenue)}
               />
               <CrmKpiCard
                 label={t("customers.kpi.openCrossSell")}
@@ -357,7 +357,7 @@ export const CrmCustomerListView = () => {
                             {t("customers.fields.totalRevenue")}
                           </span>
                           <span className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">
-                            {formatVndCurrency(customer.totalRevenue)}
+                            {formatVndCompact(customer.totalRevenue)}
                           </span>
                         </div>
 

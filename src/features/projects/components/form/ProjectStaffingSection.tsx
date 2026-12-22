@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { FormSection, InputField, StatusBadge } from "@/shared/components";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import { useProjectScope } from "../../context/project-scope";
 import { projectQueries } from "../../queries/project.queries";
 import { resourceFormKey, type ProjectFormValues } from "../../schemas/project.schema";
@@ -119,7 +119,7 @@ export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail })
       <p className="text-foreground text-sm font-semibold tabular-nums">
         {t("total", { count: formatNumber(total) })}
         {" · "}
-        {t("totalCost", { value: formatVndCurrency(totalCost) })}
+        {t("totalCost", { value: formatVndCompact(totalCost) })}
       </p>
       {rows.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t("noRoles")}</p>
@@ -133,7 +133,7 @@ export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail })
                   {row.inactive && <StatusBadge tone="neutral">{t("inactiveRole")}</StatusBadge>}
                 </p>
                 <p className="text-muted-foreground text-xs tabular-nums">
-                  {t("subtotal", { value: formatVndCurrency(subtotalOf(row)) })}
+                  {t("subtotal", { value: formatVndCompact(subtotalOf(row)) })}
                 </p>
               </div>
               <InputField<ProjectFormValues>

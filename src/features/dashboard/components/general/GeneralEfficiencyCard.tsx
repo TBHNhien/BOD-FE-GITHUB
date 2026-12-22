@@ -3,7 +3,7 @@
 import { ChartColumnIncreasing, Coins, Layers, RefreshCw, Target } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
-import { formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
 import type { ExecutiveOverviewData } from "../../types/dashboard.type";
 import type { GeneralMockData } from "../../types/general.type";
 
@@ -57,7 +57,7 @@ export const GeneralEfficiencyCard = ({
       icon: Layers,
       value:
         efficiency.avgRevenuePerCustomerMillion !== null
-          ? t("million", { value: formatDecimal(efficiency.avgRevenuePerCustomerMillion) })
+          ? formatBillionVnd(efficiency.avgRevenuePerCustomerMillion / 1000)
           : "—",
     },
   ] as const;

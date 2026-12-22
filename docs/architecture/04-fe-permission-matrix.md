@@ -184,6 +184,8 @@ Nút **Xoá kỳ phải thu** dùng quyền `SaasSubscription.Delete` của tab 
 
 ### Thẻ Tổng Doanh Thu (trong tab Chi phí doanh nghiệp)
 
+> **Tạm ẩn từ 22/12/2026 (BOD):** `CompanyExpensesScreen` không còn truyền `renderTotals`, nên thẻ không hiển thị. `RevenueCostTotalsCard` và API vẫn giữ để bật lại.
+
 Tab riêng "Doanh thu – chi phí dự án" (`/project-revenue-costs`) đã bỏ 07/12/2026; số dự án nhập lại ở Nhập số liệu → Tài chính.
 Dòng "Tổng chi phí" nhập tay đã bỏ 07/12/2026: BE tự tính `costTotal` từng tháng = Giá vốn (Nhập số liệu → Tài chính) + Chi phí doanh nghiệp của tháng, trả trong feed `manual-entries` — người xem Điều Hành không cần quyền `CompanyExpense.*`.
 

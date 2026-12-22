@@ -21,7 +21,7 @@ import {
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, todayInBusinessZone } from "@/shared/utils/date.utils";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import {
   makeSaasFinanceSchema,
   SAAS_BILLING_CYCLES,
@@ -234,7 +234,7 @@ export const SaasFinanceFormDrawer = ({
                     label: t("contractOption", {
                       id: item.id,
                       date: formatDisplayDate(item.signedAt),
-                      amount: formatVndCurrency(item.contractValue),
+                      amount: formatVndCompact(item.contractValue),
                     }),
                   }))}
                   placeholder={contractsQuery.isLoading ? t("loading") : undefined}
@@ -302,7 +302,7 @@ export const SaasFinanceFormDrawer = ({
                     label: t("scheduleOption", {
                       title: item.title,
                       date: formatDisplayDate(item.dueDate),
-                      amount: formatVndCurrency(item.remainingAmount),
+                      amount: formatVndCompact(item.remainingAmount),
                     }),
                   }))}
                   placeholder={schedulesQuery.isLoading ? t("loading") : undefined}

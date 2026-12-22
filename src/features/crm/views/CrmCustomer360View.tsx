@@ -34,7 +34,7 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import {
   CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPE_TONE,
@@ -154,19 +154,19 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
         >
           <CrmKpiCard
             label={t("customers.revenue.total")}
-            value={formatVndCurrency(customer.revenueSummary.totalRevenue)}
+            value={formatVndCompact(customer.revenueSummary.totalRevenue)}
           />
           <CrmKpiCard
             label={t("customers.revenue.projectContract")}
-            value={formatVndCurrency(customer.revenueSummary.projectContractRevenue)}
+            value={formatVndCompact(customer.revenueSummary.projectContractRevenue)}
           />
           <CrmKpiCard
             label={t("customers.revenue.nonProjectWon")}
-            value={formatVndCurrency(customer.revenueSummary.nonProjectWonValue)}
+            value={formatVndCompact(customer.revenueSummary.nonProjectWonValue)}
           />
           <CrmKpiCard
             label={t("customers.revenue.openPipeline")}
-            value={formatVndCurrency(customer.revenueSummary.openPipelineValue)}
+            value={formatVndCompact(customer.revenueSummary.openPipelineValue)}
             meta={t("customers.revenue.crossSellCount", { count: crossSellOpportunities.length })}
             metaTone="success"
           />
@@ -287,7 +287,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-foreground text-sm font-extrabold tabular-nums">
-                            {formatVndCurrency(proj.contractRevenue)}
+                            {formatVndCompact(proj.contractRevenue)}
                           </span>
                           <StatusBadge tone="info">{proj.status}</StatusBadge>
                         </div>
@@ -356,7 +356,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-foreground text-sm font-extrabold tabular-nums">
-                          {formatVndCurrency(opty.expectedValue)}
+                          {formatVndCompact(opty.expectedValue)}
                         </span>
                         {(() => {
                           const need = normalizeLeadNeedType(opty.needDescription);

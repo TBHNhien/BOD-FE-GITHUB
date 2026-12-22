@@ -25,7 +25,7 @@
       "6 phân hệ đầu trên thanh bên là màn để BOD xem, không nhập được. Mọi số liệu nhập ở Cấu Hình Hệ Thống (mục cuối).",
       "Mỗi khối bên dưới kể theo 3 bước: (1) Bạn nhập ở đâu → (2) Hệ thống tính thế nào → (3) Màn hình hiện ra sao.",
       "Ô để trống nghĩa là chưa có số. Nhập 0 nghĩa là đã xác định bằng 0. Hai trường hợp này hệ thống xử lý khác nhau.",
-      "Tiền nhập theo đồng, gõ số liền: 1500000000 sẽ hiện 1.500.000.000. Trên biểu đồ, số được đổi sang tỷ hoặc triệu.",
+      "Tiền nhập theo đồng, gõ số liền: 1500000000 sẽ hiện 1.500.000.000. Trên các màn BOD, mọi số tiền được đổi sang tỷ, tối đa 3 chữ số thập phân (241.405.000 → 0,241 tỷ); chỉ khoản dưới 1 triệu mới hiện theo đồng. Các màn Cấu Hình Hệ Thống vẫn hiện tỷ hoặc triệu.",
       "Cuối mỗi tab có bảng “Có Nhập Nhưng Chưa Hiển Thị”: các ô đang nhập được nhưng chưa màn nào dùng."
     ]
   },
@@ -118,7 +118,7 @@
               "title": "Tổng Quan P&L",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu / Tổng cơ hội",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu / Tổng cơ hội (thẻ đang tạm ẩn từ 22/12/2026 theo yêu cầu BOD; số đã lưu trước đó vẫn được dùng nhưng chưa nhập thêm được)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Tài chính → Thuế TNDN thực nộp"
               ],
@@ -153,7 +153,7 @@
               "title": "Doanh Thu & Chi Phí (biểu đồ cột theo tháng)",
               "chart": "bars",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu (thẻ đang tạm ẩn từ 22/12/2026 theo yêu cầu BOD; số đã lưu trước đó vẫn được dùng nhưng chưa nhập thêm được)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm (các khoản theo tháng)"
               ],
               "formula": "Mỗi tháng 2 cột: Doanh thu gõ tay và Chi phí của tháng",
@@ -198,17 +198,20 @@
               ],
               "example": {
                 "inputs": [
-                  ["Danh mục", "Báo cáo tài chính (BCTC)"],
+                  ["Danh mục", "Báo Cáo Tài Chính"],
                   ["Tên hồ sơ", "Báo cáo tài chính Quý 4/2026"],
                   ["Năm hiển thị", "2026"]
                 ],
                 "outputs": [
-                  ["Báo cáo tài chính (BCTC)", "1 hồ sơ", 1],
+                  ["Báo Cáo Tài Chính", "1 hồ sơ", 1],
                   ["Thuế", "2 hồ sơ", 2]
                 ],
                 "result": "Bấm Xem PDF để mở file."
               },
-              "notes": ["Danh mục chưa có hồ sơ nào trong năm thì không hiện."]
+              "notes": [
+                "Danh mục chưa có hồ sơ nào trong năm thì không hiện.",
+                "Tên nhóm in đậm và bỏ phần viết tắt trong ngoặc ở cuối: danh mục \"Báo cáo tài chính (BCTC)\" hiện là \"Báo cáo tài chính\"."
+              ]
             }
           ]
         },
@@ -244,7 +247,7 @@
                   ["Hiện hữu", "43", 43],
                   ["Tuyển mới", "3", 3]
                 ],
-                "result": "Tâm vòng 46. Chú giải thêm Nghỉ việc: 1 và Lương TB: 20,4 triệu."
+                "result": "Tâm vòng 46. Chú giải thêm Nghỉ việc: 1 và Lương TB: 0,02 tỷ."
               },
               "notes": [
                 "Lọc theo Năm mà chỉ nhập lương vài tháng thì Lương TB vẫn chia cho 12, nên số sẽ thấp hơn thực tế."
@@ -385,10 +388,10 @@
                   ["DAT: 4 thuê bao × 10 triệu", "MRR 40 triệu"]
                 ],
                 "outputs": [
-                  ["CRM", "600 triệu", 600],
-                  ["DAT", "480 triệu", 480]
+                  ["CRM", "0,6 tỷ", 600],
+                  ["DAT", "0,48 tỷ", 480]
                 ],
-                "result": "Lọc Năm: CRM 50 × 12 = 600 triệu."
+                "result": "Lọc Năm: CRM 50 triệu × 12 = 600 triệu, hiện 0,6 tỷ."
               }
             },
             {
@@ -622,11 +625,11 @@
                   ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
-                  ["T10 Doanh Thu Lũy Kế", "300", 300],
-                  ["T11 Doanh Thu Lũy Kế", "480", 480],
-                  ["T11 Lợi Nhuận Lũy Kế", "280", 280]
+                  ["T10 Doanh Thu Lũy Kế", "0,3", 300],
+                  ["T11 Doanh Thu Lũy Kế", "0,48", 480],
+                  ["T11 Lợi Nhuận Lũy Kế", "0,28", 280]
                 ],
-                "result": "Đơn vị: triệu đồng. T11 = 300 + 180 = 480; lợi nhuận 480 − 200 = 280."
+                "result": "Đơn vị: tỷ đồng. T11 = 0,3 + 0,18 = 0,48; lợi nhuận 0,48 − 0,2 = 0,28."
               }
             },
             {
@@ -1457,11 +1460,11 @@
                   ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
-                  ["T10 Doanh Thu Lũy Kế", "300", 300],
-                  ["T11 Doanh Thu Lũy Kế", "480", 480],
-                  ["T11 Lợi Nhuận Lũy Kế", "280", 280]
+                  ["T10 Doanh Thu Lũy Kế", "0,3", 300],
+                  ["T11 Doanh Thu Lũy Kế", "0,48", 480],
+                  ["T11 Lợi Nhuận Lũy Kế", "0,28", 280]
                 ],
-                "result": "Đơn vị: triệu đồng. T11 = 300 + 180 = 480; lợi nhuận 480 − 200 = 280."
+                "result": "Đơn vị: tỷ đồng. T11 = 0,3 + 0,18 = 0,48; lợi nhuận 0,48 − 0,2 = 0,28."
               }
             },
             {
@@ -2025,7 +2028,7 @@
       "rows": [
         [
           "Biểu đồ Doanh Thu & Chi Phí trống hoặc thiếu tháng",
-          "Doanh thu: vào Nhập Số Liệu → Chi Phí Doanh Nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu Và Cơ Hội rồi bấm “Lưu tổng”. Chi phí: nhập ở lưới Chi phí năm."
+          "Doanh thu: thẻ Tổng Doanh Thu Và Cơ Hội ở Nhập Số Liệu → Chi Phí Doanh Nghiệp đang tạm ẩn (BOD 22/12/2026), nên tháng chưa có số sẽ chưa nhập được; liên hệ quản trị hệ thống. Chi phí: nhập ở lưới Chi phí năm."
         ],
         [
           "Doanh thu ở Tổng Quan P&L khác tổng của biểu đồ Doanh Thu",

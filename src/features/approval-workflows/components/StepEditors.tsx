@@ -33,7 +33,7 @@ import {
   SelectField,
   TextareaField,
 } from "@/shared/components";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import {
   CONTRACT_APPROVALS,
   DOCUMENT_STATUSES,
@@ -311,7 +311,7 @@ const QuotationSummary = ({ form }: { form: ReturnType<typeof useForm<QuotationF
         }))}
         center={
           <span className="text-foreground text-sm font-extrabold tabular-nums">
-            {formatVndCurrency(total)}
+            {formatVndCompact(total)}
           </span>
         }
       />
@@ -320,7 +320,7 @@ const QuotationSummary = ({ form }: { form: ReturnType<typeof useForm<QuotationF
           key: category,
           label: tCategory(category),
           color: EXPENSE_CATEGORY_COLORS[category],
-          value: formatVndCurrency(sub),
+          value: formatVndCompact(sub),
           share: calculateDonutShare(sub, total),
         }))}
       />
@@ -514,7 +514,7 @@ export const ContractStepEditor = ({ process }: StepEditorProps) => {
             className="bg-muted/50 text-foreground inline-flex items-center gap-2 rounded-full px-4 py-2 text-lg font-extrabold tabular-nums"
           >
             <HandCoins className="text-primary size-5" />
-            {formatVndCurrency(quotationTotal(process.quotation.items))}
+            {formatVndCompact(quotationTotal(process.quotation.items))}
           </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <InputField<ContractFormValues>

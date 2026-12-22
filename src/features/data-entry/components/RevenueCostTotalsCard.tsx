@@ -11,7 +11,7 @@ import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { ENV } from "@/shared/config/env";
 import { AppButton, ErrorState, NumericInput, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { TotalsGridSkeleton } from "./skeletons/DataEntrySkeleton";
 import { dataEntryKeys, dataEntryQueries } from "../queries/data-entry.queries";
 import { saveRevenueCostTotals } from "../services/data-entry.service";
@@ -239,7 +239,7 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
                         "bg-muted/20 min-w-32 px-3 py-1 text-right font-semibold tabular-nums",
                       )}
                     >
-                      {rowTotal(row) > 0 ? formatVndCurrency(rowTotal(row)) : "—"}
+                      {rowTotal(row) > 0 ? formatVndCompact(rowTotal(row)) : "—"}
                     </td>
                   </tr>
                 ))}

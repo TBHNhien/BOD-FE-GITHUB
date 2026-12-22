@@ -21,6 +21,9 @@ import { cn } from "@/shared/utils/cn";
  * Hồ Sơ Kế Toán (Section Kế toán — bên phải): đọc `GET /api/v1/dashboard/executive/accounting-documents`
  * theo năm đang lọc. Theo họp BOD 16/12 chỉ giữ 4 thông tin: Tên, Ngày Cập Nhật, Xem File (trước), Tải File (sau).
  */
+/** BOD 22/12: tên nhóm bỏ phần viết tắt trong ngoặc ở cuối ("Báo cáo tài chính (BCTC)" → "Báo cáo tài chính"). */
+const groupTitle = (name: string) => name.replace(/\s*\([^()]*\)\s*$/, "").trim() || name;
+
 export const AccountingDocumentsCard = ({
   year,
   className,
@@ -77,11 +80,15 @@ export const AccountingDocumentsCard = ({
               query.isPlaceholderData && "opacity-60",
             )}
           >
-            {/* BOD 17/12: tên nhóm cùng cỡ tiêu đề thẻ, không đậm, gạch 1 đường bên dưới; tên file cỡ chữ chú giải biểu đồ. */}
+            {/* BOD: tên nhóm cùng cỡ tiêu đề thẻ, in đậm (22/12), gạch 1 đường bên dưới; tên file cỡ chữ chú giải biểu đồ. */}
             {groups.map((group) => (
-              <section key={group.categoryId} aria-label={group.categoryName} className="space-y-2">
-                <h3 className="text-foreground border-border border-b pb-1.5 text-sm">
-                  {group.categoryName}
+              <section
+                key={group.categoryId}
+                aria-label={groupTitle(group.categoryName)}
+                className="space-y-2"
+              >
+                <h3 className="text-foreground border-border border-b pb-1.5 text-sm font-bold">
+                  {groupTitle(group.categoryName)}
                 </h3>
                 <ul className="divide-border/60 divide-y divide-dashed">
                   {group.documents.map((doc) => (

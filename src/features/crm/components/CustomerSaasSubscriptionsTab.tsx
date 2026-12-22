@@ -39,7 +39,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { crmKeys } from "../queries/crm.queries";
 import { formatCrmDate } from "./crm-ui";
 import { CrmLinkRowsSkeleton } from "./skeletons/CrmSkeletonParts";
@@ -243,7 +243,7 @@ const CustomerSaasSubscriptionDrawer = ({
         value: String(category.id),
         label:
           category.price != null
-            ? `${category.name} (${category.price === 0 ? tEntry("saas.freeShort") : formatVndCurrency(category.price)})`
+            ? `${category.name} (${category.price === 0 ? tEntry("saas.freeShort") : formatVndCompact(category.price)})`
             : category.name,
       })),
     ];
@@ -377,7 +377,7 @@ const CustomerSaasSubscriptionDrawer = ({
             helperText={
               selectedCategory?.monthlyEquivalentPrice != null
                 ? tEntry("saas.hints.mrrSuggested", {
-                    value: formatVndCurrency(selectedCategory.monthlyEquivalentPrice),
+                    value: formatVndCompact(selectedCategory.monthlyEquivalentPrice),
                   })
                 : undefined
             }
@@ -557,7 +557,7 @@ export const CustomerSaasSubscriptionsTab = ({
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <p className="text-foreground text-sm font-extrabold tabular-nums">
-                      {sub.mrr != null ? formatVndCurrency(sub.mrr) : "—"}
+                      {sub.mrr != null ? formatVndCompact(sub.mrr) : "—"}
                       {sub.mrr != null && (
                         <span className="text-muted-foreground ml-1 text-xs font-normal">
                           / {t("customers.saasAttach.monthUnit")}
@@ -566,7 +566,7 @@ export const CustomerSaasSubscriptionsTab = ({
                     </p>
                     {sub.mrr != null && (
                       <p className="text-muted-foreground text-[11px] tabular-nums">
-                        ARR: {formatVndCurrency(sub.mrr * 12)}
+                        ARR: {formatVndCompact(sub.mrr * 12)}
                       </p>
                     )}
                   </div>

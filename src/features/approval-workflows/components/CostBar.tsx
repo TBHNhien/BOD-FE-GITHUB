@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { EXPENSE_CATEGORY_COLORS } from "@/features/company-expenses";
 import { cn } from "@/shared/utils/cn";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { QUOTATION_CATEGORIES } from "../constants/workflow.constants";
 import type { QuotationItem } from "../types/workflow.type";
 import { quotationTotal } from "../utils/workflow.utils";
@@ -26,7 +26,7 @@ export const CostBar = ({
   return (
     <div
       role="img"
-      aria-label={`${t("quotationTotal")}: ${formatVndCurrency(total)}`}
+      aria-label={`${t("quotationTotal")}: ${formatVndCompact(total)}`}
       className={cn("flex h-2 gap-0.5 overflow-hidden rounded-full", className)}
     >
       {QUOTATION_CATEGORIES.map((category) => {

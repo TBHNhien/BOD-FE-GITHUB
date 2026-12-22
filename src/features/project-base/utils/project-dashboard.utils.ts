@@ -8,7 +8,7 @@ import {
 /** Hiển thị khi BE không trả số (khác với `0` là số thật). */
 export const NO_VALUE = "—";
 
-/** `null` → "—"; `0` vẫn là 0. VND hiện triệu/tỷ như các màn khác, tiền tệ khác hiện đủ số kèm mã. */
+/** `null` → "—"; `0` vẫn là 0. VND quy về tỷ (3 số lẻ) như các màn khác, tiền tệ khác hiện đủ số kèm mã. */
 export const formatProjectMoney = (value: number | null | undefined, currency: string): string => {
   if (value === null || value === undefined) return NO_VALUE;
   return currency === "VND" ? formatVndCurrency(value) : `${formatNumber(value)} ${currency}`;

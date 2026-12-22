@@ -54,8 +54,7 @@
     "customers": "Tăng trưởng khách hàng",
     "renewal": "Tỷ lệ gia hạn MebiOS",
     "conversion": "Tỷ lệ chuyển đổi Lead → KH",
-    "avg": "Doanh thu bình quân/khách hàng",
-    "million": "{value} triệu"
+    "avg": "Doanh thu bình quân/khách hàng"
   },
   "projectPillar": {
     "kpi": {

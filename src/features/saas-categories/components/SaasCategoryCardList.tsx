@@ -6,7 +6,7 @@ import {
   TruncatedText,
   type RowActionItem,
 } from "@/shared/components";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import type { SaasCategoryRecord } from "../types/saas-category.type";
 
 interface SaasCategoryCardListProps {
@@ -80,12 +80,12 @@ export const SaasCategoryCardList = ({
                 ? "—"
                 : isFree
                   ? freeLabel
-                  : `${formatVndCurrency(category.price)} / ${billingCycleLabel(category.billingCycle).toLowerCase()}`}
+                  : `${formatVndCompact(category.price)} / ${billingCycleLabel(category.billingCycle).toLowerCase()}`}
             </span>
             {!isFree &&
               category.billingCycle !== "MONTHLY" &&
               category.monthlyEquivalentPrice != null && (
-                <span>≈ {formatVndCurrency(category.monthlyEquivalentPrice)}/tháng</span>
+                <span>≈ {formatVndCompact(category.monthlyEquivalentPrice)}/tháng</span>
               )}
             <span>{sortLabel(category.sortOrder)}</span>
           </div>

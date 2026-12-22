@@ -19,7 +19,7 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { CostBar } from "../components/CostBar";
 import { PipelineSummary } from "../components/PipelineSummary";
 import { ProgressRing } from "../components/ProgressRing";
@@ -108,7 +108,7 @@ export const WorkflowListView = () => {
                 mock
                 icon={<HandCoins className="size-5" />}
                 label={t("kpi.totalValue")}
-                value={formatVndCurrency(totalValue)}
+                value={formatVndCompact(totalValue)}
               />
             </div>
             <PipelineSummary
@@ -188,7 +188,7 @@ export const WorkflowListView = () => {
                         {t(`steps.${step}.title`)}
                       </span>
                       <span className="text-foreground text-sm font-bold tabular-nums">
-                        {formatVndCurrency(quotationTotal(process.quotation.items))}
+                        {formatVndCompact(quotationTotal(process.quotation.items))}
                       </span>
                     </div>
                     <CostBar items={process.quotation.items} />

@@ -17,7 +17,7 @@ import {
 import { useTranslations } from "next-intl";
 import { TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { STEP_KEYS } from "../constants/workflow.constants";
 import type {
   ContractApproval,
@@ -87,7 +87,7 @@ const StepFacts = ({
       const total = quotationTotal(process.quotation.items);
       return (
         <>
-          <Fact icon={HandCoins} value={total > 0 ? formatVndCurrency(total) : ""} />
+          <Fact icon={HandCoins} value={total > 0 ? formatVndCompact(total) : ""} />
           <Fact icon={Send} value={shortDate(process.quotation.sentDate)} />
         </>
       );

@@ -5,7 +5,7 @@ import { LayoutGrid, MessageSquareText, Save, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, NumericInput, SectionCard, TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { MONTHS, resolveExpenseCategoryColor } from "../constants/company-expense.constants";
 import {
   cellKey,
@@ -286,7 +286,7 @@ export const ExpenseYearGrid = ({
                         "bg-muted/20 min-w-28 px-3 py-1 text-right font-semibold tabular-nums",
                       )}
                     >
-                      {rowTotal > 0 ? formatVndCurrency(rowTotal) : "—"}
+                      {rowTotal > 0 ? formatVndCompact(rowTotal) : "—"}
                     </td>
                   </tr>
                 );
@@ -312,7 +312,7 @@ export const ExpenseYearGrid = ({
                       "bg-muted min-w-36 px-1 py-1.5 text-center font-semibold tabular-nums",
                     )}
                   >
-                    {total > 0 ? formatVndCurrency(total) : "—"}
+                    {total > 0 ? formatVndCompact(total) : "—"}
                   </td>
                 ))}
                 <td
@@ -321,7 +321,7 @@ export const ExpenseYearGrid = ({
                     "bg-muted min-w-28 px-3 py-1.5 text-right text-sm font-bold tabular-nums",
                   )}
                 >
-                  {yearTotal > 0 ? formatVndCurrency(yearTotal) : "—"}
+                  {yearTotal > 0 ? formatVndCompact(yearTotal) : "—"}
                 </td>
               </tr>
             </tfoot>

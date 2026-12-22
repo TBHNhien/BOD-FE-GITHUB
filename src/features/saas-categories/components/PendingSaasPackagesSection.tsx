@@ -5,7 +5,7 @@ import { Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppButton } from "@/shared/components";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import type { SaasCategoryFormValues } from "../schemas/saas-category.schema";
 import { SaasCategoryFormDrawer } from "./SaasCategoryFormDrawer";
 
@@ -48,7 +48,7 @@ export const PendingSaasPackagesSection = ({
     if (values.price.trim() === "") return "—";
     const price = Number(values.price);
     if (price === 0) return t("freePlanLabel");
-    return `${formatVndCurrency(price)} / ${t(`billingCycle.${values.billingCycle}`).toLowerCase()}`;
+    return `${formatVndCompact(price)} / ${t(`billingCycle.${values.billingCycle}`).toLowerCase()}`;
   };
 
   return (

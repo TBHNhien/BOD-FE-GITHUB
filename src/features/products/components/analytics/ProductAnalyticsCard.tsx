@@ -11,7 +11,7 @@ import {
   formatCurrency,
   formatNumber,
   formatSignedPercent,
-  formatVndCurrency,
+  formatVndCompact,
 } from "@/shared/utils/format.utils";
 import type { ProductAnalyticsItem } from "../../types/product-analytics.type";
 import {
@@ -60,13 +60,13 @@ export const ProductAnalyticsCard = ({
   const periodRevenue = formatAnalyticsRevenue(
     item.contractRevenue,
     item.contractCurrency,
-    formatVndCurrency,
+    formatVndCompact,
     formatCurrency,
   );
   const allTimeRevenue = formatAnalyticsRevenue(
     item.totalContractRevenueAllTime,
     item.contractCurrency,
-    formatVndCurrency,
+    formatVndCompact,
     formatCurrency,
   );
   const revenuePositive = (item.contractRevenue ?? 0) > 0;

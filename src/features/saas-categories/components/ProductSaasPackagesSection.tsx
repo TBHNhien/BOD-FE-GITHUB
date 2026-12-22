@@ -17,7 +17,7 @@ import {
   useConfirm,
   type RowActionItem,
 } from "@/shared/components";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import {
   refreshSaasCategoryConsumers,
   saasCategoryQueries,
@@ -211,7 +211,7 @@ export const ProductSaasPackagesSection = ({
                         ? "—"
                         : isFree
                           ? t("freePlanLabel")
-                          : formatVndCurrency(pkg.price)}
+                          : formatVndCompact(pkg.price)}
                       {pkg.price != null && !isFree && (
                         <span className="text-muted-foreground ml-1 text-xs font-medium">
                           / {t(`billingCycle.${pkg.billingCycle}`).toLowerCase()}
@@ -223,7 +223,7 @@ export const ProductSaasPackagesSection = ({
                       pkg.monthlyEquivalentPrice != null && (
                         <p className="text-muted-foreground text-xs tabular-nums">
                           {t("hints.monthlyEquivalent", {
-                            value: formatVndCurrency(pkg.monthlyEquivalentPrice),
+                            value: formatVndCompact(pkg.monthlyEquivalentPrice),
                           })}
                         </p>
                       )}

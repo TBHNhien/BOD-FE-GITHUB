@@ -3,15 +3,15 @@ const viDecimalFormatter = new Intl.NumberFormat("vi-VN", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
-// Tiền (tỷ/triệu): bỏ ",0" thừa (42 triệu, không 42,0 triệu); vẫn giữ 1 số lẻ khi có (42,5 triệu).
-const viMoneyFormatter = new Intl.NumberFormat("vi-VN", {
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 1,
-});
 // Đơn vị Tỷ chuẩn họp BOD 16/12: tối đa 3 chữ số thập phân (biểu diễn tới hàng triệu: 0,24 · 0,245 · 0,012).
 const viBillionFormatter = new Intl.NumberFormat("vi-VN", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 3,
+});
+// Tiền rút gọn ở Cấu Hình Hệ Thống: bỏ ",0" thừa (42 triệu, không 42,0 triệu); vẫn giữ 1 số lẻ khi có (42,5 triệu).
+const viMoneyFormatter = new Intl.NumberFormat("vi-VN", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 1,
 });
 const viCurrencyFormatter = new Intl.NumberFormat("vi-VN", {
   style: "currency",
@@ -92,11 +92,21 @@ const BILLION = 1_000_000_000;
 const MILLION = 1_000_000;
 
 /**
- * VND thô từ BE (số nguyên đồng) → "X,XXX tỷ" / "X,X triệu" / "X đ".
- * Phần tỷ dùng cùng độ chính xác với `formatBillionVnd` (tối đa 3 chữ số thập phân, chỉ đạo BOD 16/12)
- * để số ở biểu đồ và ô KPI không lệch nhau (2,67 tỷ không bị làm tròn thành 2,7 tỷ).
+ * Màn hiển thị BOD (6 phân hệ, không gồm Cấu Hình Hệ Thống): VND thô (số nguyên đồng) → luôn quy về Tỷ,
+ * tối đa 3 chữ số thập phân (CEO 22/12: 241.405.000 → "0,241 tỷ"). Cùng độ chính xác với `formatBillionVnd`.
+ * Dưới 1 triệu (sẽ làm tròn thành 0 tỷ) mới hiện đồng để không biến khoản nhỏ thành "0 tỷ".
  */
 export const formatVndCurrency = (amount: number | null | undefined): string => {
+  if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
+  if (Math.abs(amount) >= MILLION) return `${viBillionFormatter.format(amount / BILLION)} tỷ`;
+  return `${viNumberFormatter.format(amount)} đ`;
+};
+
+/**
+ * Màn Cấu Hình Hệ Thống (nhập liệu, danh mục): VND thô → "X,XXX tỷ" / "X,X triệu" / "X đ".
+ * Luật tỷ của màn BOD không áp dụng ở đây (CEO 22/12).
+ */
+export const formatVndCompact = (amount: number | null | undefined): string => {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
   const abs = Math.abs(amount);
   if (abs >= BILLION) return `${viBillionFormatter.format(amount / BILLION)} tỷ`;
@@ -106,7 +116,7 @@ export const formatVndCurrency = (amount: number | null | undefined): string => 
 
 const viReadableFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
-/** Chuỗi VND chuẩn → cách đọc nhanh "20,35 tỷ đồng" / "512 triệu đồng". Dưới 1 triệu trả null. */
+/** Chuỗi VND chuẩn → cách đọc nhanh dưới ô nhập "20,35 tỷ đồng" / "512 triệu đồng". Dưới 1 triệu trả null. */
 export const formatVndReadable = (canonical: string | null | undefined): string | null => {
   const value = Number(canonical);
   if (!canonical || !Number.isFinite(value)) return null;

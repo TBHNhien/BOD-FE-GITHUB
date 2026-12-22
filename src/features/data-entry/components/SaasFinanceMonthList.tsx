@@ -4,7 +4,7 @@ import { Banknote, CalendarDays, Coins, ReceiptText, Wallet } from "lucide-react
 import { useTranslations } from "next-intl";
 import { AppButton, CardMetricGrid, StatusBadge } from "@/shared/components";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import type { SaasPaymentSchedule } from "../services/saas-finance.service";
 import { selectSaasFinanceMonth, type SaasContractSchedules } from "../utils/saas-finance-month";
 
@@ -57,17 +57,17 @@ export const SaasFinanceMonthList = ({ data, month, canCreate, onRecord, onDelet
                     {
                       icon: Coins,
                       label: t("scheduleAmount"),
-                      value: formatVndCurrency(schedule.amount),
+                      value: formatVndCompact(schedule.amount),
                     },
                     {
                       icon: Banknote,
                       label: t("schedulePaid"),
-                      value: formatVndCurrency(schedule.paidAmount),
+                      value: formatVndCompact(schedule.paidAmount),
                     },
                     {
                       icon: Wallet,
                       label: t("scheduleRemaining"),
-                      value: formatVndCurrency(schedule.remainingAmount),
+                      value: formatVndCompact(schedule.remainingAmount),
                     },
                   ]}
                 />
@@ -137,7 +137,7 @@ export const SaasFinanceMonthList = ({ data, month, canCreate, onRecord, onDelet
                 </p>
               </div>
               <span className="text-foreground text-sm font-semibold tabular-nums">
-                {formatVndCurrency(receipt.amount)}
+                {formatVndCompact(receipt.amount)}
               </span>
             </div>
           ))}

@@ -25,7 +25,7 @@
       "The first 6 modules on the sidebar are view-only board screens. All data is entered under System Settings (last menu).",
       "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
       "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently.",
-      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. Charts convert to billions or millions.",
+      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. System Settings screens still show billions or millions.",
       "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
     ]
   },
@@ -116,7 +116,7 @@
               "title": "P&L Overview",
               "chart": "donut",
               "input": [
-                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue / Total opportunities rows",
+                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue / Total opportunities rows (card temporarily hidden since 22/12/2026 at BOD request; previously saved figures are still used but no new figures can be entered)",
                 "System Settings → Data Entry → Company Expenses → yearly expense grid",
                 "System Settings → Data Entry → Finance tab → Corporate income tax paid"
               ],
@@ -151,7 +151,7 @@
               "title": "Revenue & Cost (monthly bars)",
               "chart": "bars",
               "input": [
-                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row",
+                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue row (card temporarily hidden since 22/12/2026 at BOD request; previously saved figures are still used but no new figures can be entered)",
                 "System Settings → Data Entry → Company Expenses → yearly expense grid (monthly entries)"
               ],
               "formula": "Two bars per month: typed Revenue and that month's Cost",
@@ -206,7 +206,10 @@
                 ],
                 "result": "Press View PDF to open the file."
               },
-              "notes": ["A category with no document in the year is hidden."]
+              "notes": [
+                "A category with no document in the year is hidden.",
+                "Group names are bold and drop a trailing abbreviation in brackets: the category \"Financial statements (FS)\" shows as \"Financial statements\"."
+              ]
             }
           ]
         },
@@ -242,7 +245,7 @@
                   ["Existing", "43", 43],
                   ["Hires", "3", 3]
                 ],
-                "result": "Centre 46. The legend adds Leavers: 1 and Average salary: 20.4 m."
+                "result": "Centre 46. The legend adds Leavers: 1 and Average salary: 0.02 bn."
               },
               "notes": [
                 "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality."
@@ -383,10 +386,10 @@
                   ["DAT: 4 subscriptions × 10 m", "MRR 40 m"]
                 ],
                 "outputs": [
-                  ["CRM", "600 m", 600],
-                  ["DAT", "480 m", 480]
+                  ["CRM", "0.6 bn", 600],
+                  ["DAT", "0.48 bn", 480]
                 ],
-                "result": "Year filter: CRM 50 × 12 = 600 m."
+                "result": "Year filter: CRM 50 m × 12 = 600 m, shown as 0.6 bn."
               }
             },
             {
@@ -618,11 +621,11 @@
                   ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
-                  ["Oct Cumulative Revenue", "300", 300],
-                  ["Nov Cumulative Revenue", "480", 480],
-                  ["Nov Cumulative Profit", "280", 280]
+                  ["Oct Cumulative Revenue", "0.3", 300],
+                  ["Nov Cumulative Revenue", "0.48", 480],
+                  ["Nov Cumulative Profit", "0.28", 280]
                 ],
-                "result": "Unit: million VND. Nov = 300 + 180 = 480; profit 480 − 200 = 280."
+                "result": "Unit: billion VND. Nov = 0.3 + 0.18 = 0.48; profit 0.48 − 0.2 = 0.28."
               }
             },
             {
@@ -1044,9 +1047,9 @@
                   ["Customer count CRM / DAT / HRM / DMS", "6 / 3 / 1 / 0"]
                 ],
                 "outputs": [
-                  ["CRM", "600 m (50%)", 600],
-                  ["DAT", "480 m (40%)", 480],
-                  ["HRM", "120 m (10%)", 120],
+                  ["CRM", "0.6 bn (50%)", 600],
+                  ["DAT", "0.48 bn (40%)", 480],
+                  ["HRM", "0.12 bn (10%)", 120],
                   ["DMS", "0 VND (0%)", 0]
                 ],
                 "result": "DMS appears as 0 VND (0%) in the revenue legend and 0 (0%) in the customer legend. CRM has 6 of the 10 customers, so it appears as 6 (60%)."
@@ -1454,11 +1457,11 @@
                   ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
-                  ["Oct Cumulative Revenue", "300", 300],
-                  ["Nov Cumulative Revenue", "480", 480],
-                  ["Nov Cumulative Profit", "280", 280]
+                  ["Oct Cumulative Revenue", "0.3", 300],
+                  ["Nov Cumulative Revenue", "0.48", 480],
+                  ["Nov Cumulative Profit", "0.28", 280]
                 ],
-                "result": "Unit: million VND. Nov = 300 + 180 = 480; profit 480 − 200 = 280."
+                "result": "Unit: billion VND. Nov = 0.3 + 0.18 = 0.48; profit 0.48 − 0.2 = 0.28."
               }
             },
             {
@@ -2026,7 +2029,7 @@
       "rows": [
         [
           "Revenue & Cost chart is empty or missing months",
-          "Revenue: go to Data Entry → Company Expenses, pick the right year, fill the Total Revenue And Opportunities card and press “Save totals”. Cost: enter it in the yearly expense grid."
+          "Revenue: the Total Revenue And Opportunities card under Data Entry → Company Expenses is temporarily hidden (BOD 22/12/2026), so months without a figure cannot be filled yet; contact the system administrator. Cost: enter it in the yearly expense grid."
         ],
         [
           "Revenue in P&L Overview differs from the Revenue chart total",

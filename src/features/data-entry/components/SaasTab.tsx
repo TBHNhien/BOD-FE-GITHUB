@@ -48,7 +48,7 @@ import {
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import {
   SaasFinanceSectionSkeleton,
   SaasSubscriptionListSkeleton,
@@ -325,7 +325,7 @@ const SubscriptionRowEditor = ({
         value: String(category.id),
         label:
           category.price != null
-            ? `${category.name} (${category.price === 0 ? t("saas.freeShort") : formatVndCurrency(category.price)})`
+            ? `${category.name} (${category.price === 0 ? t("saas.freeShort") : formatVndCompact(category.price)})`
             : category.name,
       })),
     ],
@@ -435,7 +435,7 @@ const SubscriptionRowEditor = ({
               helperText={
                 selectedCategory?.monthlyEquivalentPrice != null
                   ? t("saas.hints.mrrSuggested", {
-                      value: formatVndCurrency(selectedCategory.monthlyEquivalentPrice),
+                      value: formatVndCompact(selectedCategory.monthlyEquivalentPrice),
                     })
                   : undefined
               }
@@ -706,13 +706,13 @@ export const SaasTab = ({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiTile
           label={t("saas.kpi.activeMrr")}
-          value={formatVndCurrency(subKpis.activeMrr)}
+          value={formatVndCompact(subKpis.activeMrr)}
           icon={<Repeat />}
           iconTone="primary"
         />
         <KpiTile
           label={t("saas.kpi.activeArr")}
-          value={formatVndCurrency(subKpis.activeArr)}
+          value={formatVndCompact(subKpis.activeArr)}
           icon={<Coins />}
           iconTone="success"
         />
@@ -887,16 +887,16 @@ export const SaasTab = ({
                   <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end">
                     <div className="text-right tabular-nums">
                       <p className="text-foreground text-base font-bold">
-                        {record.mrr === null ? t("notEntered") : formatVndCurrency(record.mrr)}
+                        {record.mrr === null ? t("notEntered") : formatVndCompact(record.mrr)}
                       </p>
                       {record.mrr !== null && (
                         <p className="text-muted-foreground text-xs">
-                          ARR: {formatVndCurrency(record.mrr * 12)}
+                          ARR: {formatVndCompact(record.mrr * 12)}
                         </p>
                       )}
                       {record.listPrice != null && (
                         <p className="text-muted-foreground text-xs">
-                          {t("saas.fields.listPrice")}: {formatVndCurrency(record.listPrice)}
+                          {t("saas.fields.listPrice")}: {formatVndCompact(record.listPrice)}
                         </p>
                       )}
                     </div>

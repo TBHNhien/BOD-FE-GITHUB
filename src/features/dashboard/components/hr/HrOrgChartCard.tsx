@@ -137,7 +137,7 @@ const resolveNodeTitle = (node: OrgChartNode, locale: string) => {
     : { title: label, subtitle: null };
 };
 
-/** Thẻ đơn vị: dải màu trên đầu, icon + tên, dòng phụ và nhãn số thành viên. Tầng ≥ 3 xếp ngang (icon trái). */
+/** Thẻ đơn vị: dải màu trên đầu, icon nhỏ + tên, dòng phụ và nhãn số thành viên — cùng một kiểu cho mọi tầng. */
 const OrgNodeCard = ({
   node,
   tier,
@@ -183,37 +183,21 @@ const OrgNodeCard = ({
       )}
     >
       <span aria-hidden className={cn("h-1 w-full shrink-0", style.strip)} />
-      {isLeafTier ? (
-        <div className="flex flex-1 items-center justify-center gap-3 px-3.5 py-3 text-center">
-          {/* Ô nền nhạt sau icon: theo mẫu BOD duyệt 17/12 (ngoại lệ của No Icon Circle Background Rule). */}
-          <span
-            aria-hidden
-            className="bg-warning-soft flex size-9 shrink-0 items-center justify-center rounded-lg"
-          >
-            <Icon className={cn("size-4", style.iconClass)} />
-          </span>
-          <div className="flex min-w-0 flex-col items-center gap-1">
-            <span className="text-foreground text-sm leading-snug font-bold uppercase">
-              {title}
-            </span>
-            {Boolean(subtitle) && (
-              <span className="text-muted-foreground text-xs leading-snug">{subtitle}</span>
-            )}
-            {memberPill}
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-1 flex-col items-center gap-1 px-4 py-3 text-center">
-          <span className="text-foreground inline-flex items-center gap-2 text-sm leading-snug font-bold">
-            <Icon aria-hidden className={cn("size-4 shrink-0", style.iconClass)} />
-            {title}
-          </span>
-          {Boolean(subtitle) && (
-            <span className="text-muted-foreground text-xs leading-snug">{subtitle}</span>
+      <div className="flex flex-1 flex-col items-center gap-1 px-4 py-3 text-center">
+        <span
+          className={cn(
+            "text-foreground inline-flex items-center gap-2 text-sm leading-snug font-bold",
+            isLeafTier && "uppercase",
           )}
-          {memberPill}
-        </div>
-      )}
+        >
+          <Icon aria-hidden className={cn("size-4 shrink-0", style.iconClass)} />
+          {title}
+        </span>
+        {Boolean(subtitle) && (
+          <span className="text-muted-foreground text-xs leading-snug">{subtitle}</span>
+        )}
+        {memberPill}
+      </div>
     </div>
   );
 };

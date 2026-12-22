@@ -1,5 +1,5 @@
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDecimal, formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import type { GenUiValueFormat } from "./genui.schema";
 
 const isVnd = ({ format, currency }: GenUiValueFormat) =>
@@ -16,7 +16,7 @@ export const formatGenUiValue = (value: number, fmt: GenUiValueFormat, compact =
   } else if (fmt.format === "percent") {
     text = `${formatDecimal(value)}%`;
   } else if (isVnd(fmt)) {
-    text = formatVndCurrency(value);
+    text = formatVndCompact(value);
   } else if (fmt.format === "currency" || fmt.currency) {
     try {
       text = new Intl.NumberFormat("vi-VN", {

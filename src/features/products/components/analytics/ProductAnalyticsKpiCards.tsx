@@ -8,7 +8,7 @@ import {
   formatCurrency,
   formatNumber,
   formatSignedPercent,
-  formatVndCurrency,
+  formatVndCompact,
 } from "@/shared/utils/format.utils";
 import type { ProductAnalyticsSummary } from "../../types/product-analytics.type";
 
@@ -69,7 +69,7 @@ export const ProductAnalyticsKpiCards = ({ summary }: ProductAnalyticsKpiCardsPr
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-2">
             <p className="text-foreground text-2xl leading-tight font-bold tabular-nums">
-              {formatVndCurrency(summary.totalContractRevenue)}
+              {formatVndCompact(summary.totalContractRevenue)}
             </p>
             <GrowthBadge value={summary.revenueGrowthPercent} />
           </div>

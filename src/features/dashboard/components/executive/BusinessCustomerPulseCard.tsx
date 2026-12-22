@@ -11,7 +11,12 @@ import {
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
+import {
+  formatBillionVnd,
+  formatDecimal,
+  formatNumber,
+  formatSignedPercent,
+} from "@/shared/utils/format.utils";
 import type { GeneralMockData } from "../../types/general.type";
 
 interface BusinessCustomerPulseCardProps {
@@ -154,7 +159,7 @@ export const BusinessCustomerPulseCard = ({
         <span className="text-muted-foreground">{t("avgRevenue")}</span>
         <span className="text-foreground font-semibold tabular-nums">
           {data.efficiency.avgRevenuePerCustomerMillion !== null
-            ? t("million", { value: formatDecimal(data.efficiency.avgRevenuePerCustomerMillion) })
+            ? formatBillionVnd(data.efficiency.avgRevenuePerCustomerMillion / 1000)
             : "—"}
         </span>
       </div>

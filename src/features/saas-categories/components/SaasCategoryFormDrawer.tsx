@@ -22,7 +22,7 @@ import {
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { randomInt } from "@/shared/utils/autofill.utils";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { SAAS_BILLING_CYCLES } from "../constants/saas-category.constants";
 import {
   refreshSaasCategoryConsumers,
@@ -322,7 +322,7 @@ const SaasCategoryFormBody = ({
           <p className="text-muted-foreground -mt-2 text-xs tabular-nums">
             {monthlyPreview === 0
               ? t("freePlanLabel")
-              : t("hints.monthlyEquivalent", { value: formatVndCurrency(monthlyPreview) })}
+              : t("hints.monthlyEquivalent", { value: formatVndCompact(monthlyPreview) })}
           </p>
         )}
 

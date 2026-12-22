@@ -1,9 +1,10 @@
 "use client";
 
 import { CompanyExpenseListView } from "@/features/company-expenses";
-import { RevenueCostTotalsCard } from "@/features/data-entry";
 
-/** Ghép lưới Tổng doanh thu (data-entry) vào tab Chi phí doanh nghiệp ở tầng app, tránh vòng import feature. */
-export const CompanyExpensesScreen = () => (
-  <CompanyExpenseListView renderTotals={({ year }) => <RevenueCostTotalsCard year={year} />} />
-);
+/**
+ * Tab Chi phí doanh nghiệp. Thẻ "Tổng Doanh Thu Và Cơ Hội" (`RevenueCostTotalsCard` của data-entry) tạm ẩn
+ * theo yêu cầu BOD 22/12/2026 — doanh thu đã tính từ Dự án / MebiOS / CĐS. Muốn hiện lại: truyền
+ * `renderTotals={({ year }) => <RevenueCostTotalsCard year={year} />}`.
+ */
+export const CompanyExpensesScreen = () => <CompanyExpenseListView />;

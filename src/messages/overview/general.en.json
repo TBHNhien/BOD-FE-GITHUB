@@ -54,8 +54,7 @@
     "customers": "Customer growth",
     "renewal": "MebiOS renewal rate",
     "conversion": "Lead → customer conversion",
-    "avg": "Average revenue per customer",
-    "million": "{value} million"
+    "avg": "Average revenue per customer"
   },
   "projectPillar": {
     "kpi": {

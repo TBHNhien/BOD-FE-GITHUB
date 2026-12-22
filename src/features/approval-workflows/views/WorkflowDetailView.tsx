@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { parseAsString, useQueryStates } from "nuqs";
 import { ErrorState, PageLoading, SettingsSectionPage } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import {
   ContractStepEditor,
   DeploymentStepEditor,
@@ -84,7 +84,7 @@ export const WorkflowDetailView = ({ id }: { id: string }) => {
               </div>
               <div className="w-full space-y-2 sm:w-72">
                 <p className="text-foreground text-right text-2xl font-extrabold tabular-nums">
-                  {formatVndCurrency(quotationTotal(process.quotation.items))}
+                  {formatVndCompact(quotationTotal(process.quotation.items))}
                 </p>
                 <CostBar items={process.quotation.items} className="h-2.5" />
               </div>

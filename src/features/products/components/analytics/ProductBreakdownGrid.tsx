@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { AppTooltip } from "@/shared/components";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import type {
   ProductIndustryBreakdownItem,
   ProductStatusBreakdownItem,
@@ -47,7 +47,7 @@ export const ProductBreakdownGrid = ({
                       <p className="text-muted-foreground">
                         {t("productCount", { count: formatNumber(item.productCount) })}
                       </p>
-                      <p>{formatVndCurrency(item.contractRevenue)}</p>
+                      <p>{formatVndCompact(item.contractRevenue)}</p>
                     </div>
                   }
                 >
@@ -65,7 +65,7 @@ export const ProductBreakdownGrid = ({
                       />
                     </div>
                     <div className="text-muted-foreground text-xs tabular-nums">
-                      {formatVndCurrency(item.contractRevenue)}
+                      {formatVndCompact(item.contractRevenue)}
                     </div>
                   </li>
                 </AppTooltip>

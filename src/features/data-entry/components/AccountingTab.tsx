@@ -17,7 +17,7 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { ErrorState, KpiTile, SectionCard, SelectField, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDecimal, formatVndCompact } from "@/shared/utils/format.utils";
 import { AccountingTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { CLOSING_STATUSES } from "../constants/data-entry.constants";
 import { dataEntryQueries, refreshAccountingMonth } from "../queries/data-entry.queries";
@@ -58,7 +58,7 @@ const BALANCE_KEYS = [
 ] as const;
 
 const formatCurrencyOrDash = (value: number | null): string =>
-  value === null ? "—" : formatVndCurrency(value);
+  value === null ? "—" : formatVndCompact(value);
 
 export const AccountingTab = ({ month, canWrite, onRegisterController }: AccountingTabProps) => {
   const t = useTranslations("dataEntry");
@@ -275,9 +275,9 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
             <AlertTriangle aria-hidden className="text-warning mt-0.5 size-4 shrink-0" />
             <span className="tabular-nums">
               {t("accounting.imbalanceWarning", {
-                assets: formatVndCurrency(live.totalAssets),
-                diff: formatVndCurrency(Math.abs(live.diff)),
-                rhs: formatVndCurrency(live.rhs),
+                assets: formatVndCompact(live.totalAssets),
+                diff: formatVndCompact(Math.abs(live.diff)),
+                rhs: formatVndCompact(live.rhs),
               })}
             </span>
           </div>

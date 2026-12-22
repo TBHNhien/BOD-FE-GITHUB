@@ -8,7 +8,7 @@ import {
   TruncatedText,
   type RowActionItem,
 } from "@/shared/components";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import type { ResourceRole } from "../types/resource-role.type";
 
 interface ResourceRoleCardListProps {
@@ -69,7 +69,7 @@ export const ResourceRoleCardList = ({
             <div>
               <p className="text-muted-foreground text-xs">{t("fields.defaultUnitCost")}</p>
               <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
-                {formatVndCurrency(role.defaultUnitCost)}
+                {formatVndCompact(role.defaultUnitCost)}
               </p>
             </div>
 

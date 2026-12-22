@@ -7,7 +7,7 @@ import { saasCategoryQueries } from "@/features/saas-categories";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppTooltip, ErrorState, TitlePill } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatCurrency, formatNumber } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { SaasProductPackagesSkeleton } from "./skeletons/SaasProductPackagesSkeleton";
 
 const wideColumns = [
@@ -77,7 +77,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
                   <dt className="sr-only">{tCategory("fields.price")}</dt>
                   <dd className="space-y-1">
                     <span className="text-foreground block text-xs leading-snug font-bold tracking-tight whitespace-nowrap tabular-nums @min-[7rem]/plan:text-sm">
-                      {pkg.price == null ? "—" : formatCurrency(pkg.price).replace("₫", "đ")}
+                      {pkg.price == null ? "—" : formatVndCurrency(pkg.price)}
                     </span>
                     {!allMonthly && pkg.price != null && pkg.price > 0 && (
                       <span className="text-muted-foreground block text-xs font-medium">

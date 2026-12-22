@@ -24,7 +24,7 @@ import {
   TabsTrigger,
   toast,
 } from "@/shared/components";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 import { ExpenseCategoryCatalogPanel } from "../components/ExpenseCategoryCatalogPanel";
 import { ExpenseYearGrid } from "../components/ExpenseYearGrid";
 import {
@@ -263,7 +263,7 @@ export const CompanyExpenseListView = ({
                       center={
                         <>
                           <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                            {formatVndCurrency(total)}
+                            {formatVndCompact(total)}
                           </span>
                           <span className="text-muted-foreground text-xs">{t("totalLabel")}</span>
                         </>
@@ -275,7 +275,7 @@ export const CompanyExpenseListView = ({
                         key: String(c.categoryId),
                         label: c.categoryName,
                         color: resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
-                        value: formatVndCurrency(toAmountNumber(c.totals.totalAmount)),
+                        value: formatVndCompact(toAmountNumber(c.totals.totalAmount)),
                         share: formatDonutShare(c.sharePercent),
                       }))}
                     />

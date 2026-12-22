@@ -124,7 +124,6 @@
     "recurringRevenue": "Recurring revenue",
     "leadConversion": "Lead → Customer conversion",
     "avgRevenue": "Avg revenue / customer",
-    "million": "{value}M",
     "pointsUnit": "pts"
   },
   "financialTrend": {

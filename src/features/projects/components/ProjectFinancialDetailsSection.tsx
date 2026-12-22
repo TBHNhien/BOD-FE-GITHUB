@@ -11,7 +11,7 @@ import { AppButton, FormSection, InputField, MoneyField } from "@/shared/compone
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { randomInt } from "@/shared/utils/autofill.utils";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import { PROJECT_COST_CATEGORIES } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { saveProjectFinancialDetails } from "../services/project.service";
@@ -206,7 +206,7 @@ export const ProjectFinancialDetailsSection = ({
     if (monthLabel && suggested !== null) {
       helperText = t("suggestedHint", {
         month: monthLabel,
-        value: formatVndCurrency(suggested),
+        value: formatVndCompact(suggested),
         count: activeCount,
       });
     } else if (monthLabel) {
@@ -218,7 +218,7 @@ export const ProjectFinancialDetailsSection = ({
         key={category}
         name={category}
         label={t(`categories.${category}`)}
-        placeholder={suggested !== null ? formatVndCurrency(suggested) : undefined}
+        placeholder={suggested !== null ? formatVndCompact(suggested) : undefined}
         helperText={helperText}
         labelAddon={
           <>
@@ -284,7 +284,7 @@ export const ProjectFinancialDetailsSection = ({
         >
           <p className="text-muted-foreground text-xs">
             {t(totalIncomplete ? "breakdownTotalIncomplete" : "breakdownTotal", {
-              value: formatVndCurrency(shownTotal),
+              value: formatVndCompact(shownTotal),
             })}
           </p>
           {/* Hàng nhãn cao bằng nút "Dùng đề xuất" (h-8) để các ô nhập cùng hàng thẳng nhau. */}
