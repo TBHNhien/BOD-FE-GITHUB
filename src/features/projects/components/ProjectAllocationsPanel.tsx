@@ -173,14 +173,9 @@ export const ProjectAllocationsPanel = ({
               return (
                 <li key={field.id} className="bg-muted/40 space-y-3 rounded-xl p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0 space-y-0.5">
-                      <p className="text-muted-foreground font-mono text-xs font-semibold">
-                        {meta?.code ?? meta?.phaseCode}
-                      </p>
-                      <p className="text-foreground text-sm font-semibold">
-                        {meta?.name ?? meta?.phaseName}
-                      </p>
-                    </div>
+                    <p className="text-foreground min-w-0 text-sm font-semibold">
+                      {meta?.name ?? meta?.phaseName}
+                    </p>
                     {meta && (
                       <StatusBadge tone="neutral" className="whitespace-nowrap">
                         {tStatus(meta.status)}

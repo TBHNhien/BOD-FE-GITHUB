@@ -466,7 +466,7 @@ export const OpportunityCloseDrawer = ({
                       { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
                       ...projects.map((item) => ({
                         value: String(item.id),
-                        label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                        label: item.label,
                       })),
                     ]}
                   />
@@ -536,7 +536,7 @@ export const OpportunityCloseDrawer = ({
                     { value: NONE_VALUE, label: t("opportunities.placeholders.saasProduct") },
                     ...products.map((item) => ({
                       value: String(item.id),
-                      label: `${item.name} (${item.code})`,
+                      label: item.name,
                     })),
                   ]}
                 />

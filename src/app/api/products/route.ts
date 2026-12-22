@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.PRODUCTS.ROOT,
     method: "POST",
     body,
-    conflictField: "code",
+    conflictField: "name",
     successMessage: "Khởi tạo sản phẩm thành công!",
   });
 }

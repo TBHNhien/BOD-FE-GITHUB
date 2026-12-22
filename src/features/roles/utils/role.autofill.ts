@@ -18,7 +18,6 @@ const ROLE_NAME_EN = [
 export const buildRoleAutofillValues = (policyIds: number[]): RoleFormValues => {
   const index = randomInt(0, ROLE_NAME_VI.length - 1);
   return {
-    code: "",
     name: ROLE_NAME_VI[index] ?? "Vai trò mẫu",
     nameEn: ROLE_NAME_EN[index] ?? "Sample Role",
     description: "Vai trò mẫu tạo bằng autofill local — chỉ dùng trên môi trường phát triển.",

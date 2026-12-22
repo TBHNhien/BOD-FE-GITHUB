@@ -197,7 +197,7 @@ const resourcesOf = (values: ProjectFormValues): ProjectResourcesPayload => ({
     .map(([key, row]) => ({
       resourceRoleId: Number(key.slice(1)),
       quantity: row.quantity,
-      // Không dùng đơn giá riêng: mọi vai trò theo Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự.
+      // Không dùng đơn giá riêng: mọi vai trò theo Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án.
       unitCostOverride: null,
       notes: row.notes ?? null,
     })),

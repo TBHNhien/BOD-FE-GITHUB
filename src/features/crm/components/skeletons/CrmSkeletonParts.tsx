@@ -64,8 +64,14 @@ export const CrmKeyValueRowsSkeleton = ({ rows }: { rows: number }) => (
   </div>
 );
 
-/** Dòng liên kết trong card (cơ hội / lead của một bản ghi): tên + mã bên trái, số tiền + nhãn bên phải. */
-export const CrmLinkRowsSkeleton = ({ rows }: { rows: number }) => (
+/** Dòng liên kết trong card: tên (kèm dòng phụ khi `withSubtitle`) bên trái, số tiền + nhãn bên phải. */
+export const CrmLinkRowsSkeleton = ({
+  rows,
+  withSubtitle = false,
+}: {
+  rows: number;
+  withSubtitle?: boolean;
+}) => (
   <div className="divide-border divide-y">
     {times(rows).map((idx) => (
       <div
@@ -74,7 +80,7 @@ export const CrmLinkRowsSkeleton = ({ rows }: { rows: number }) => (
       >
         <div className="min-w-0 space-y-0.5">
           <Skeleton className="h-5 w-44 max-w-full" />
-          <Skeleton className="h-4 w-24" />
+          {withSubtitle && <Skeleton className="h-4 w-24" />}
         </div>
         <div className="flex items-center gap-3">
           <Skeleton className="h-5 w-24" />

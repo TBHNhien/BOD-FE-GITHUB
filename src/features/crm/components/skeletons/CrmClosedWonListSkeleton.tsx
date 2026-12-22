@@ -11,7 +11,6 @@ export const CrmClosedWonCardsSkeleton = () => (
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1">
-              <Skeleton className="h-4 w-20" />
               <Skeleton className="h-5.5 w-48 max-w-full" />
               <Skeleton className="h-4 w-40 max-w-full" />
               <Skeleton className="h-4 w-32 max-w-full" />

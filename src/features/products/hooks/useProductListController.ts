@@ -143,7 +143,7 @@ export const useProductListController = () => {
   const columns = useMemo(
     () =>
       buildProductColumns({
-        tFields: (k) => tFields(k as "code"),
+        tFields: (k) => tFields(k as "name"),
         tStatus: (st) => tStatus(st),
         tPricing: (pm) => tPricing(pm),
         tActions: (act) => tProducts(act),

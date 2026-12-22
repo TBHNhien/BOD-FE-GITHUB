@@ -60,7 +60,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
 
   const roleOptions = filterAssignableRoles(roleCatalog).map((role) => ({
     value: String(role.id),
-    label: `${role.name} (${role.code})`,
+    label: role.name,
   }));
 
   let roleHint: "ambiguous" | "unmatched" | "noPermission" | null = null;

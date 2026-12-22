@@ -77,7 +77,7 @@ export const CrmLeadDetailView = ({
   const breadcrumb = [
     ...(canReadList ? [{ label: t("leads.title"), href: listHref }] : []),
     {
-      label: lead ? (canManage ? `${lead.code} — ${leadDisplayName}` : leadDisplayName) : id,
+      label: leadDisplayName,
     },
   ];
 
@@ -134,13 +134,7 @@ export const CrmLeadDetailView = ({
   const needLabel = normalizedNeed
     ? t(`enums.leadNeed.${normalizedNeed}`)
     : lead.needDescriptionLabel || null;
-  const pageSubtitle = canManage
-    ? lead.name
-      ? `${lead.code} · ${lead.companyName}`
-      : lead.code
-    : lead.name && lead.name !== lead.companyName
-      ? lead.companyName
-      : undefined;
+  const pageSubtitle = lead.name && lead.name !== lead.companyName ? lead.companyName : undefined;
 
   return (
     <Page
@@ -211,7 +205,6 @@ export const CrmLeadDetailView = ({
           <SectionCard title={t("leads.infoSection")} titleIcon={UserPlus}>
             <CrmKeyValueList
               rows={[
-                ...(canManage ? [{ label: t("leads.fields.code"), value: lead.code }] : []),
                 { label: t("leads.fields.name"), value: lead.name || "—" },
                 { label: t("leads.fields.companyName"), value: lead.companyName || "—" },
                 { label: t("leads.fields.contactName"), value: lead.contactName || "—" },
@@ -342,9 +335,6 @@ export const CrmLeadDetailView = ({
                         </Link>
                       ) : (
                         <p className="text-foreground text-sm font-semibold">{opty.name}</p>
-                      )}
-                      {canManage && (
-                        <p className="text-muted-foreground font-mono text-xs">{opty.code}</p>
                       )}
                     </div>
                     <div className="flex items-center gap-3">

@@ -54,7 +54,6 @@ const QUICK_TIER_PRESETS = [
 export interface LockedSaasProduct {
   id: number;
   name: string;
-  code?: string;
 }
 
 export interface SaasCategoryFormDrawerProps {
@@ -142,7 +141,7 @@ const SaasCategoryFormBody = ({
       { value: SAAS_PACKAGE_PRODUCT_NONE, label: t("placeholders.product") },
       ...(productsQuery.data?.items ?? []).map((product) => ({
         value: String(product.id),
-        label: product.code ? `${product.name} (${product.code})` : product.name,
+        label: product.name,
       })),
     ];
     if (
@@ -236,14 +235,7 @@ const SaasCategoryFormBody = ({
             </span>
             <div className="min-w-0">
               <p className="text-muted-foreground text-[11px] font-medium">{t("fields.product")}</p>
-              <p className="text-foreground truncate text-sm font-semibold">
-                {lockedProduct.name}
-                {lockedProduct.code ? (
-                  <span className="text-muted-foreground ml-1.5 font-mono text-xs font-normal">
-                    ({lockedProduct.code})
-                  </span>
-                ) : null}
-              </p>
+              <p className="text-foreground truncate text-sm font-semibold">{lockedProduct.name}</p>
             </div>
           </div>
         ) : canReadProducts ? (
@@ -333,22 +325,12 @@ const SaasCategoryFormBody = ({
           rows={3}
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <InputField<SaasCategoryFormValues>
-            name="sortOrder"
-            tooltip={tTip("catalog.sortOrder")}
-            label={t("fields.sortOrder")}
-            placeholder={t("placeholders.sortOrder")}
-          />
-          {isEdit && (
-            <div className="space-y-1.5">
-              <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
-              <p className="border-border bg-muted/40 text-muted-foreground flex h-9 items-center rounded-xl border px-3 font-mono text-xs">
-                {record.code}
-              </p>
-            </div>
-          )}
-        </div>
+        <InputField<SaasCategoryFormValues>
+          name="sortOrder"
+          tooltip={tTip("catalog.sortOrder")}
+          label={t("fields.sortOrder")}
+          placeholder={t("placeholders.sortOrder")}
+        />
 
         <SwitchField<SaasCategoryFormValues>
           name="isActive"
@@ -383,7 +365,7 @@ export const SaasCategoryFormDrawer = ({
       title={isEdit ? t("editTitle") : t("createTitle")}
       description={
         isEdit
-          ? record.code
+          ? undefined
           : lockedProduct
             ? t("createForProductDescription", { product: lockedProduct.name })
             : t("createDescription")

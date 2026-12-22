@@ -115,7 +115,7 @@ export const ProjectKanbanCard = ({
       </h4>
       <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
         {[
-          project.customer?.code?.trim(),
+          project.customer?.name?.trim(),
           industryLabel(project.industries),
           project.managerName?.trim(),
         ]

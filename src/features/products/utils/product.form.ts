@@ -3,7 +3,6 @@ import type { ProductFormValues } from "../schemas/product.schema";
 import type { ProductRecord, ProductUpsertPayload } from "../types/product.type";
 
 export const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
-  code: "",
   name: "",
   status: PRODUCT_STATUS.ACTIVE,
   pricingModel: NONE_SELECT_VALUE,
@@ -15,7 +14,6 @@ export const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
 };
 
 export const toProductFormValues = (record: ProductRecord): ProductFormValues => ({
-  code: record.code,
   name: record.name,
   status: record.status,
   pricingModel: record.pricingModel || NONE_SELECT_VALUE,
@@ -28,7 +26,7 @@ export const toProductFormValues = (record: ProductRecord): ProductFormValues =>
 
 export const toProductUpsertPayload = (
   values: ProductFormValues,
-  options?: { includePartners?: boolean; includeCode?: boolean },
+  options?: { includePartners?: boolean },
 ): ProductUpsertPayload => {
   const pricingTrimmed = values.pricingModel.trim();
   const pricingModel =
@@ -41,10 +39,7 @@ export const toProductUpsertPayload = (
   const demoTrimmed = values.demoUrl.trim();
   const descTrimmed = values.description.trim();
 
-  const codeTrimmed = values.code.trim();
-
   return {
-    ...(options?.includeCode && codeTrimmed ? { code: codeTrimmed } : {}),
     name: values.name.trim(),
     status: values.status.trim(),
     pricingModel,

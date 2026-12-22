@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.PARTNERS.ROOT,
     method: "POST",
     body: await readJson(request),
-    conflictField: "code",
+    conflictField: "name",
     successMessage: "Khởi tạo đối tác thành công!",
   });
 }

@@ -23,14 +23,14 @@ const FieldSkeleton = ({ tall = false }: { tall?: boolean }) => (
 );
 
 /**
- * Khớp `ProductFormFields`: bản tạo có ô chi phí ban đầu, bản chi tiết có dải tóm tắt. `summary` thêm dải 4 ô
- * mã / trạng thái / ngày tạo / ngày sửa của màn chi tiết.
+ * Khớp `ProductFormFields`: bản tạo có ô chi phí ban đầu, bản chi tiết có dải tóm tắt. `summary` thêm dải 3 ô
+ * trạng thái / ngày tạo / ngày sửa của màn chi tiết.
  */
 export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) => (
   <SkeletonStatus label="Đang tải thông tin sản phẩm..." className="space-y-4">
     {summary && (
-      <div className="border-border bg-card grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-4 sm:gap-0">
-        {Array.from({ length: 4 }).map((_, idx) => (
+      <div className="border-border bg-card grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-3 sm:gap-0">
+        {Array.from({ length: 3 }).map((_, idx) => (
           <div key={idx} className="space-y-2 sm:px-5 sm:first:pl-0 sm:last:pr-0">
             <Skeleton className="h-3 w-20" />
             <Skeleton className="h-5 w-24" />
@@ -44,10 +44,7 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       <Skeleton className="h-16 w-full rounded-xl" />
     </div>
     <FormSectionSkeleton>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <FieldSkeleton />
-        <FieldSkeleton />
-      </div>
+      <FieldSkeleton />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <FieldSkeleton />
         <FieldSkeleton />

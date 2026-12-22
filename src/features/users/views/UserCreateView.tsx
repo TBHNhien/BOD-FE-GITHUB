@@ -42,7 +42,7 @@ export const UserCreateView = () => {
 
   const roleOptions = filterAssignableRoles(rolesQuery.data?.items ?? []).map((role) => ({
     value: String(role.id),
-    label: `${role.name} (${role.code})`,
+    label: role.name,
   }));
 
   const form = useForm<UserCreateFormValues>({

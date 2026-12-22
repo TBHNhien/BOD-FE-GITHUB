@@ -14,9 +14,6 @@ interface PartnerFilterFieldsProps {
 }
 
 const toOptions = (items: readonly PartnerFilterOption[] | undefined) =>
-  (items ?? []).map((item) => ({ value: String(item.id), label: `${item.code} · ${item.name}` }));
-
-const toProjectOptions = (items: readonly PartnerFilterOption[] | undefined) =>
   (items ?? []).map((item) => ({ value: String(item.id), label: item.name }));
 
 /**
@@ -79,7 +76,7 @@ export const PartnerFilterFields = ({ values, onChange }: PartnerFilterFieldsPro
           label={tFilters("project")}
           value={values.projectId}
           onChange={(projectId) => onChange({ projectId })}
-          options={toProjectOptions(projects.data)}
+          options={toOptions(projects.data)}
           placeholder={tFilters("project")}
           allLabel={tFilters("allProjects")}
         />

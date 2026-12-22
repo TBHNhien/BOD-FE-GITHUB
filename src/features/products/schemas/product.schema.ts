@@ -23,7 +23,6 @@ export const productSchema = z.object({
     .string()
     .regex(/^\d{0,15}$/)
     .optional(),
-  code: z.string().trim().max(100, "Mã sản phẩm tối đa 100 ký tự."),
   name: z
     .string()
     .trim()

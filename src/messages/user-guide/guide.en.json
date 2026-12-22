@@ -88,7 +88,7 @@
               "input": ["System Settings → Data Entry → Company Expenses → yearly expense grid"],
               "formula": "Each slice = total amount of that expense group in the period",
               "calc": [
-                "The system sums every expense in the period and groups it into 5 slices by group code: Personnel, Infrastructure, Operations, Commission, Other.",
+                "The system sums every expense in the period and groups it into 5 slices by expense group: Personnel, Infrastructure, Operations, Commission, Other.",
                 "Expense groups you create yourself are merged into Other.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
                 "Slice % = slice divided by total cost.",
@@ -691,12 +691,12 @@
               "title": "Project 360° — Project Staffing Structure",
               "chart": "donut",
               "input": [
-                "System Settings → Project Management → Resource Role Costs → Add role / edit (Role name, Default cost per member, Display order, Active)",
+                "System Settings → Project Management → Project Staffing Setup → Add role / edit (Role name, Default cost per member, Display order, Active)",
                 "Project Management → open a project → General & Finance → Staffing → Headcount per role"
               ],
               "formula": "Each slice = headcount of one role",
               "calc": [
-                "Roles come from the Resource Role Costs catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
+                "Roles come from the Project Staffing Setup catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
                 "Inactive roles cannot be picked for new projects, but projects that already use them keep them and still show them on the chart.",
                 "The chart shows only when the system reports the staffing as complete and the total headcount is above 0."
               ],
@@ -807,7 +807,7 @@
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
               "calc": [
-                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
+                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
                 "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "Uses the latest entry of the 4 groups.",
@@ -1534,12 +1534,12 @@
               "title": "Project 360° — Project Team Structure",
               "chart": "donut",
               "input": [
-                "System Settings → Project Management → Resource Role Costs → Add role / edit (Role name, Default cost per member, Display order, Active)",
+                "System Settings → Project Management → Project Staffing Setup → Add role / edit (Role name, Default cost per member, Display order, Active)",
                 "Project Management → Digital Transformation → open a project → General & Finance → Staffing → Headcount per role"
               ],
               "formula": "Each slice = headcount of one role",
               "calc": [
-                "Roles come from the Resource Role Costs catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
+                "Roles come from the Project Staffing Setup catalog (default DEV, BA, QA, Implementation, Support & ops, PMO; admins can add new roles). Slice name = role name.",
                 "Inactive roles cannot be picked for new projects, but projects that already use them keep them and still show them on the chart.",
                 "The chart shows only when the system reports the staffing as complete and the total headcount is above 0."
               ],
@@ -1648,7 +1648,7 @@
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
               "calc": [
-                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Resource Role Costs (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
+                "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
                 "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",

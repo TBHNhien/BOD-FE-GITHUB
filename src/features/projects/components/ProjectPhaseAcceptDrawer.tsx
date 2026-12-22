@@ -109,7 +109,7 @@ export const ProjectPhaseAcceptDrawer = ({
       open={open}
       onOpenChange={handleOpenChange}
       title={t("title")}
-      description={phase ? `${phase.code} · ${phase.name}` : undefined}
+      description={phase?.name}
       icon={<BadgeCheck className="size-4" />}
       footer={
         <>

@@ -16,13 +16,16 @@ import { AppButton, ErrorState, SectionCard, Skeleton, toast } from "@/shared/co
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { saveBlobAsFile } from "@/shared/utils/download.utils";
 import { cn } from "@/shared/utils/cn";
+import { toTitleCase } from "@/shared/utils/label.utils";
 
 /**
  * Hồ Sơ Kế Toán (Section Kế toán — bên phải): đọc `GET /api/v1/dashboard/executive/accounting-documents`
  * theo năm đang lọc. Theo họp BOD 16/12 chỉ giữ 4 thông tin: Tên, Ngày Cập Nhật, Xem File (trước), Tải File (sau).
  */
 /** BOD 22/12: tên nhóm bỏ phần viết tắt trong ngoặc ở cuối ("Báo cáo tài chính (BCTC)" → "Báo cáo tài chính"). */
-const groupTitle = (name: string) => name.replace(/\s*\([^()]*\)\s*$/, "").trim() || name;
+/** BOD 22/12: tên nhóm viết hoa chữ cái đầu mỗi từ như các tiêu đề khác ("Báo cáo tài chính" → "Báo Cáo Tài Chính"). */
+const groupTitle = (name: string) =>
+  toTitleCase(name.replace(/\s*\([^()]*\)\s*$/, "").trim() || name);
 
 export const AccountingDocumentsCard = ({
   year,

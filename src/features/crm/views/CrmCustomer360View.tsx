@@ -90,7 +90,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
     ...(canReadList ? [{ label: t("subNav.customers"), href: PATHS.CRM.CUSTOMERS }] : []),
-    { label: customer ? `${customer.code} — ${customer.name}` : id },
+    { label: customer?.name ?? id },
   ];
 
   if (detailQuery.isLoading) {
@@ -127,7 +127,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
   return (
     <Page
       title={customer.name}
-      subtitle={`${customer.code} · ${formatIndustryNames(customer) || "—"}`}
+      subtitle={formatIndustryNames(customer) || undefined}
       titleIcon={Building2}
       breadcrumb={breadcrumb}
       actions={
@@ -213,13 +213,11 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                   />
                   <div className="min-w-0">
                     <p className="text-foreground truncate text-sm font-bold">{customer.name}</p>
-                    <p className="text-muted-foreground font-mono text-xs">{customer.code}</p>
                   </div>
                 </div>
               )}
               <CrmKeyValueList
                 rows={[
-                  { label: t("leads.fields.code"), value: customer.code },
                   {
                     label: t("customers.fields.status"),
                     value: (
@@ -311,11 +309,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
           </TabsContent>
 
           <TabsContent value="saas" className="mt-6">
-            <CustomerSaasSubscriptionsTab
-              customerId={customer.id}
-              customerName={customer.name}
-              customerCode={customer.code}
-            />
+            <CustomerSaasSubscriptionsTab customerId={customer.id} customerName={customer.name} />
           </TabsContent>
 
           <TabsContent value="opportunities" className="mt-6">
@@ -352,7 +346,6 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                         ) : (
                           <p className="text-foreground text-sm font-bold">{opty.name}</p>
                         )}
-                        <p className="text-muted-foreground font-mono text-xs">{opty.code}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-foreground text-sm font-extrabold tabular-nums">
@@ -414,7 +407,6 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                           </p>
                         )}
                         <p className="text-muted-foreground text-xs">
-                          {lead.code} ·{" "}
                           {(() => {
                             const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
                             return (

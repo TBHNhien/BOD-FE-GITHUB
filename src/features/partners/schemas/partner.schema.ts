@@ -4,7 +4,6 @@ import { EMAIL_PATTERN } from "@/shared/config/input-pattern";
 const optionalText = (max: number, message: string) => z.string().trim().max(max, message);
 
 export const partnerSchema = z.object({
-  code: z.string().trim().max(100, "Mã đối tác tối đa 100 ký tự."),
   name: z
     .string()
     .trim()

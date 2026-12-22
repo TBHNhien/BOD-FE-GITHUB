@@ -250,14 +250,14 @@ export const crmService = {
     ),
 
   getIndustryOptions: async (options?: { signal?: AbortSignal }): Promise<CrmLookupOption[]> => {
-    const res = await callApi<{ id: number; name: string; code?: string }[]>(
+    const res = await callApi<{ id: number; name: string }[]>(
       ApiRouters.INDUSTRIES.ROOT,
       undefined,
       "get",
       options,
     );
     if (!res.result || !Array.isArray(res.data)) return [];
-    return res.data.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
+    return res.data.map((item) => ({ id: item.id, label: item.name }));
   },
 
   getOwnerOptions: async (options?: { signal?: AbortSignal }): Promise<CrmLookupOption[]> => {
@@ -281,14 +281,14 @@ export const crmService = {
       isCustomer: options?.isCustomer,
       status: options?.status,
     });
-    const res = await callApi<{ id: number; code: string; name: string }[]>(
+    const res = await callApi<{ id: number; name: string }[]>(
       `${ApiRouters.PARTNERS.ALL}${qs}`,
       undefined,
       "get",
       { signal: options?.signal },
     );
     if (!res.result || !Array.isArray(res.data)) return [];
-    return res.data.map((item) => ({ id: item.id, label: item.name, sublabel: item.code }));
+    return res.data.map((item) => ({ id: item.id, label: item.name }));
   },
 
   getProjectOptions: async (options?: {

@@ -67,7 +67,6 @@ export const buildProductColumns = ({
       header: () => tFields("productCol"),
       cell: ({ row }) => (
         <div className="max-w-72 min-w-44 space-y-0.5 whitespace-normal">
-          <div className="text-primary font-mono text-xs font-semibold">{row.original.code}</div>
           <div className="text-foreground font-semibold">{row.original.name}</div>
           {Boolean(row.original.description) && (
             <TruncatedText

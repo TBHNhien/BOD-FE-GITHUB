@@ -52,10 +52,10 @@ export const WorkflowDetailView = ({ id }: { id: string }) => {
 
   return (
     <SettingsSectionPage
-      subtitle={process ? `${process.code} · ${process.customerName}` : undefined}
+      subtitle={process?.customerName}
       breadcrumb={[
         { label: tNav("workflows"), href: PATHS.APPROVAL_WORKFLOWS.ROOT },
-        { label: process?.code ?? id },
+        { label: process?.title ?? id },
       ]}
     >
       {query.isLoading && <PageLoading variant="table" />}

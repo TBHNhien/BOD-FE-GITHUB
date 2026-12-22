@@ -152,11 +152,6 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          {canManage && (
-                            <p className="text-muted-foreground font-mono text-xs font-medium">
-                              {item.code}
-                            </p>
-                          )}
                           <TruncatedText
                             text={item.name}
                             lines={1}

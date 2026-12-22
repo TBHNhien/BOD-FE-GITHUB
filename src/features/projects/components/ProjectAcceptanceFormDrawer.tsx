@@ -151,7 +151,7 @@ export const ProjectAcceptanceFormDrawer = ({
 
   const phaseOptions = [...phases]
     .sort((a, b) => a.sequence - b.sequence)
-    .map((phase) => ({ value: String(phase.id), label: `${phase.code} · ${phase.name}` }));
+    .map((phase) => ({ value: String(phase.id), label: phase.name }));
   const valueKindOptions = [
     { value: "MONETARY", label: t("fields.valueKindMonetary") },
     { value: "TECHNICAL_ONLY", label: t("fields.valueKindTechnicalOnly") },

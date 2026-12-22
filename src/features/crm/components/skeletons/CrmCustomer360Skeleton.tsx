@@ -16,7 +16,7 @@ export const CrmCustomer360Skeleton = () => (
         ))}
       </div>
       <SectionCardSkeleton className="mt-6">
-        <CrmKeyValueRowsSkeleton rows={11} />
+        <CrmKeyValueRowsSkeleton rows={10} />
       </SectionCardSkeleton>
     </div>
   </SkeletonStatus>

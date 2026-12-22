@@ -12,10 +12,7 @@ export const SaasCategoryListSkeleton = () => (
         className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 space-y-2">
-            <Skeleton className="h-5 w-40 max-w-full" />
-            <Skeleton className="h-3 w-24" />
-          </div>
+          <Skeleton className="h-5 w-40 max-w-full" />
           <div className="flex shrink-0 items-center gap-1.5">
             <Skeleton className="h-6 w-20 rounded-full" />
             <Skeleton className="size-8 rounded-full" />

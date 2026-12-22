@@ -161,7 +161,6 @@ export const WorkflowListView = () => {
                       </span>
                     </ProgressRing>
                     <div className="min-w-0 flex-1 space-y-1">
-                      <p className="text-muted-foreground text-xs font-semibold">{process.code}</p>
                       <h3 className="text-foreground text-base leading-snug font-bold">
                         {process.title}
                       </h3>

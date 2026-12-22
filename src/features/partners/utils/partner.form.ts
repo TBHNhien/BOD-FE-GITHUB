@@ -3,7 +3,6 @@ import type { PartnerFormValues } from "../schemas/partner.schema";
 import type { PartnerDetail, PartnerUpsertPayload } from "../types/partner.type";
 
 export const PARTNER_FORM_DEFAULTS: PartnerFormValues = {
-  code: "",
   name: "",
   partnerType: PARTNER_TYPE.CUSTOMER,
   status: PARTNER_STATUS.ACTIVE,
@@ -15,7 +14,6 @@ export const PARTNER_FORM_DEFAULTS: PartnerFormValues = {
 };
 
 export const toPartnerFormValues = (record: PartnerDetail): PartnerFormValues => ({
-  code: record.code,
   name: record.name,
   partnerType: record.partnerType,
   status: record.status,
@@ -33,7 +31,7 @@ const toNullable = (value: string): string | null => {
 
 /**
  * PUT thay toàn bộ trường mutable — trống gửi `null`.
- * `code` do BE sinh / bất biến — không gửi trên create hay update.
+ * `code` do BE sinh / bất biến — không có trên form, không gửi lên.
  */
 export const toPartnerUpsertPayload = (values: PartnerFormValues): PartnerUpsertPayload => ({
   name: values.name.trim(),

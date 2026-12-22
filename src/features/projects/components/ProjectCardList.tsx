@@ -60,11 +60,11 @@ export const ProjectCardList = ({
         const figures = readProjectFigures(project);
         const usage = figures.budgetUsagePercent;
         const industry = industryLabel(project.industries);
-        const customerCode = project.customer?.code?.trim() ?? "";
+        const customerName = project.customer?.name?.trim() ?? "";
         const subtitle =
-          customerCode && industry !== EM_DASH
-            ? `${customerCode} · ${industry}`
-            : customerCode || industry;
+          customerName && industry !== EM_DASH
+            ? `${customerName} · ${industry}`
+            : customerName || industry;
         const endLabel = formatDisplayDate(
           project.plannedAcceptanceDate || project.plannedEndDate || "",
         );

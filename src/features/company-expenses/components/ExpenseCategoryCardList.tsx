@@ -74,7 +74,6 @@ export const ExpenseCategoryCardList = ({
                     {category.name}
                   </h3>
                 </div>
-                <p className="text-muted-foreground font-mono text-xs">{category.code}</p>
               </div>
               <div
                 className="flex shrink-0 items-center gap-1"

@@ -106,8 +106,8 @@ export const ProjectPhaseArrowTimeline = ({
                 }}
                 type="button"
                 aria-expanded={isOpen}
-                aria-label={isOpen ? undefined : `${order}. ${phase.name || phase.code}`}
-                title={isOpen ? undefined : phase.name || phase.code}
+                aria-label={isOpen ? undefined : `${order}. ${phase.name}`}
+                title={isOpen ? undefined : phase.name}
                 aria-controls={isOpen ? openPanelIds : undefined}
                 onClick={() => onSelect(phase.id)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
@@ -129,7 +129,7 @@ export const ProjectPhaseArrowTimeline = ({
                   <TruncatedText
                     as="span"
                     lines={1}
-                    text={phase.name || phase.code}
+                    text={phase.name}
                     className={cn(
                       "text-sm leading-snug font-semibold",
                       !isOpen && "text-foreground",

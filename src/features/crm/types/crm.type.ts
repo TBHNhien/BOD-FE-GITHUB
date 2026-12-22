@@ -500,7 +500,6 @@ export interface CrmCustomerListItem extends CrmHasIndustries {
 
 export interface CrmCreateCustomerPayload {
   name: string;
-  /** Mã khách hàng — BE nhận khi tạo mới; trống thì BE có thể tự sinh. */
   code?: string | null;
   isDigitalTransformation?: boolean;
   provinceId?: number | null;

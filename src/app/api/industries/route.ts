@@ -19,8 +19,8 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.INDUSTRIES.ROOT,
     method: "POST",
     body: await readJson(request),
-    conflictField: "code",
-    conflictMessage: "Mã lĩnh vực đã tồn tại (kể cả mã của lĩnh vực đã xoá).",
+    conflictField: "name",
+    conflictMessage: "Lĩnh vực này đã tồn tại (kể cả lĩnh vực đã xoá).",
     successMessage: "Đã thêm lĩnh vực.",
   });
 }

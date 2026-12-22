@@ -65,7 +65,7 @@ export const ProjectPhaseReopenDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("title")}
-      description={phase ? `${phase.code} · ${phase.name}` : undefined}
+      description={phase?.name}
       icon={<Undo2 className="size-4" />}
       footer={
         <>

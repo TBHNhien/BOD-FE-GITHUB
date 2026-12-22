@@ -136,7 +136,6 @@ interface ProductOption {
 interface PartnerOption {
   id: number;
   name: string;
-  code?: string;
 }
 
 interface SubscriptionRowEditorProps {
@@ -302,7 +301,7 @@ const SubscriptionRowEditor = ({
       { value: SAAS_PARTNER_NONE, label: t("saas.placeholders.customerName") },
       ...partners.map((partner) => ({
         value: String(partner.id),
-        label: partner.code ? `${partner.name} (${partner.code})` : partner.name,
+        label: partner.name,
       })),
     ],
     record?.partnerId ? String(record.partnerId) : null,
@@ -332,7 +331,7 @@ const SubscriptionRowEditor = ({
     record?.saasCategoryId && numericProductId === record.productId
       ? String(record.saasCategoryId)
       : null,
-    record?.saasCategoryName ?? record?.saasCategoryCode,
+    record?.saasCategoryName,
     (name) => t("saas.categoryRetired", { name }),
   );
 
@@ -620,7 +619,6 @@ export const SaasTab = ({
     return [...new Map(items.map((partner) => [partner.id, partner])).values()].map((partner) => ({
       id: partner.id,
       name: partner.name,
-      code: partner.code,
     }));
   }, [partnersQuery.data]);
   const loadMorePartners = useCallback(() => {

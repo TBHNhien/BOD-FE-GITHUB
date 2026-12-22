@@ -332,7 +332,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       { value: NONE_VALUE, label: t("leads.placeholders.partnerNewDraft") },
       ...activeCustomers.map((item) => ({
         value: String(item.id),
-        label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+        label: item.label,
       })),
     ];
     if (lead?.partnerId != null && !activeCustomers.some((item) => item.id === lead.partnerId)) {
@@ -358,7 +358,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("leads.editTitle") : t("leads.createTitle")}
-      description={isEdit ? lead?.code : t("leads.createDescription")}
+      description={isEdit ? undefined : t("leads.createDescription")}
       icon={<UserPlus className="size-4" aria-hidden />}
       footer={
         <>

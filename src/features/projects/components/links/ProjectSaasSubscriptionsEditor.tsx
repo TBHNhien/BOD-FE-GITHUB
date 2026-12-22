@@ -27,7 +27,7 @@ export const useSubscriptionRow = () => {
 
   return (sub: ProjectSaasSubscription): LinkRow => ({
     key: String(sub.id),
-    code: sub.saasCategoryName ?? (sub.planTier ? tTier(sub.planTier) : t("noPlan")),
+    planLabel: sub.saasCategoryName ?? (sub.planTier ? tTier(sub.planTier) : t("noPlan")),
     name: sub.productName,
     relationLabel: t("period", {
       start: formatDisplayDate(sub.startDate),
@@ -159,7 +159,7 @@ export const ProjectSaasSubscriptionsEditor = ({
                     onChange={() => toggle(sub.id)}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-primary font-mono text-xs font-semibold">{row.code}</p>
+                    <p className="text-primary font-mono text-xs font-semibold">{row.planLabel}</p>
                     <p className="text-foreground text-sm leading-snug font-semibold">{row.name}</p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">

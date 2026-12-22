@@ -38,7 +38,7 @@ export const CrmOpportunityDetailSkeleton = ({ readOnly = false }: { readOnly?: 
 
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <SectionCardSkeleton>
-        <CrmKeyValueRowsSkeleton rows={13} />
+        <CrmKeyValueRowsSkeleton rows={12} />
       </SectionCardSkeleton>
 
       <SectionCardSkeleton>

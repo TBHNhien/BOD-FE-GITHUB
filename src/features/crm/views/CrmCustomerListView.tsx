@@ -292,9 +292,6 @@ export const CrmCustomerListView = () => {
                             className="mt-0.5"
                           />
                           <div className="min-w-0 flex-1 space-y-0.5">
-                            <p className="text-muted-foreground font-mono text-xs font-medium">
-                              {customer.code}
-                            </p>
                             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
                               {customer.name}
                             </h3>

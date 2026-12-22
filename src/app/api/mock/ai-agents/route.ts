@@ -11,7 +11,6 @@ export async function GET(request: NextRequest) {
     if (
       q &&
       !item.name.toLowerCase().includes(q) &&
-      !item.code.toLowerCase().includes(q) &&
       !item.organizationUnit.toLowerCase().includes(q)
     ) {
       return false;

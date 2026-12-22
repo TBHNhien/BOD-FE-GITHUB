@@ -55,7 +55,6 @@ export const PartnerLinksSection = ({
         <LinkList
           rows={links.map((link) => ({
             key: `${link.partnerId}|${link.relationType}`,
-            code: link.partnerCode,
             name: link.partnerName,
             relationLabel: isPartnerRelation(link.relationType)
               ? tRelations(link.relationType)

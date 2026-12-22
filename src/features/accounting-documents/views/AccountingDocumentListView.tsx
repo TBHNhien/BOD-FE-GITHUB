@@ -305,7 +305,6 @@ export const AccountingDocumentListView = () => {
                     {cat.name}
                   </p>
                   <p className="text-muted-foreground flex flex-wrap gap-x-3 text-xs tabular-nums">
-                    <span>{cat.code}</span>
                     <span>{t("categories.sortLabel", { value: cat.sortOrder })}</span>
                   </p>
                 </div>

@@ -419,7 +419,6 @@ export const DocumentManagementView = () => {
                     {node.name}
                   </p>
                   <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                    <span>{node.code}</span>
                     <span>{t("folders.documentCount", { count: node.totalDocumentCount })}</span>
                     <span>{t("folders.sortLabel", { value: node.sortOrder })}</span>
                   </p>

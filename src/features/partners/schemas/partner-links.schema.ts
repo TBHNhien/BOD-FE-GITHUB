@@ -2,7 +2,6 @@ import { z } from "zod";
 
 const linkSchema = z.object({
   partnerId: z.number().int().positive(),
-  partnerCode: z.string(),
   partnerName: z.string(),
   relationType: z
     .string()

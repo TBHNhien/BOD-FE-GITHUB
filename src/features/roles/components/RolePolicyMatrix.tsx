@@ -263,7 +263,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                                 return (
                                   <label
                                     key={policy.id}
-                                    title={`${name} · ${policy.code} · ${formatPolicyDescription(policy.description)}`}
+                                    title={`${name} · ${formatPolicyDescription(policy.description)}`}
                                     className={cn(
                                       "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
                                       checked

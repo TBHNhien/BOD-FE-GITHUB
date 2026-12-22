@@ -5,11 +5,6 @@ import type { IndustryRecord, IndustryUpsertPayload } from "../types/industry.ty
 const NULL_CHAR = /\0/;
 
 export const industrySchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .max(100, "Mã lĩnh vực tối đa 100 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mã chứa ký tự không hợp lệ."),
   name: z
     .string()
     .trim()
@@ -27,27 +22,24 @@ export const industrySchema = z.object({
 export type IndustryFormValues = z.infer<typeof industrySchema>;
 
 export const INDUSTRY_FORM_DEFAULTS: IndustryFormValues = {
-  code: "",
   name: "",
   description: "",
   isActive: true,
 };
 
 export const INDUSTRY_FORM_FIELD_MAP: Record<string, Path<IndustryFormValues>> = {
-  Code: "code",
   Name: "name",
   Description: "description",
   IsActive: "isActive",
 };
 
 export const toIndustryFormValues = (record: IndustryRecord): IndustryFormValues => ({
-  code: record.code,
   name: record.name,
   description: record.description ?? "",
   isActive: record.isActive,
 });
 
-/** `code` do BE sinh / bất biến — không gửi trên create hay update. */
+/** `code` do BE sinh / bất biến — không có trên form, không gửi lên. */
 export const toIndustryUpsert = (values: IndustryFormValues): IndustryUpsertPayload => ({
   name: values.name.trim(),
   description: values.description.trim() || null,

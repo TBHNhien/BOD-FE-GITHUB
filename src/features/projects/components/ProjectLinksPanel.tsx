@@ -64,7 +64,6 @@ export const ProjectLinksPanel = ({
           <LinkList
             rows={legacyProducts.map((item) => ({
               key: `${item.productId}|${item.relationType}`,
-              code: item.productCode,
               name: item.productName,
               relationLabel: t("unknownSubscription"),
               href: canOpenProduct ? PATHS.PRODUCTS.DETAIL(item.productId) : undefined,

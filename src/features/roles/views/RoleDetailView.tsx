@@ -178,7 +178,6 @@ export const RoleDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       title={role.name}
-      subtitle={t("detailSubtitle", { code: role.code })}
       breadcrumb={[
         { label: t("title"), href: canList ? PATHS.ROLES.ROOT : undefined },
         { label: role.name },

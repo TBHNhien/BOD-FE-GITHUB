@@ -207,7 +207,7 @@ export const OpportunityFormDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("opportunities.editTitle") : t("opportunities.createTitle")}
-      description={isEdit ? opportunity?.code : t("opportunities.createDescription")}
+      description={isEdit ? undefined : t("opportunities.createDescription")}
       icon={<BriefcaseBusiness className="size-4" aria-hidden />}
       footer={
         <>
@@ -330,7 +330,7 @@ export const OpportunityFormDrawer = ({
                   : []),
                 ...customers.map((item) => ({
                   value: String(item.id),
-                  label: `${item.name} (${item.code})`,
+                  label: item.name,
                 })),
               ]}
             />

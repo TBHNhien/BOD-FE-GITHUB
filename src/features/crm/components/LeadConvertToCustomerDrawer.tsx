@@ -252,7 +252,7 @@ export const LeadConvertToCustomerDrawer = ({
                   { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
                   ...activeCustomers.map((item) => ({
                     value: String(item.id),
-                    label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                    label: item.label,
                   })),
                 ]}
               />
@@ -272,7 +272,7 @@ export const LeadConvertToCustomerDrawer = ({
                 { value: NONE_VALUE, label: t("common.noneOption") },
                 ...projects.map((item) => ({
                   value: String(item.id),
-                  label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                  label: item.label,
                 })),
               ]}
             />

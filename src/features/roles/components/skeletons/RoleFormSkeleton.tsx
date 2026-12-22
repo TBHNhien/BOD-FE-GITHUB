@@ -27,8 +27,6 @@ export const RoleFormSkeleton = () => (
     <FormSectionSkeleton>
       <div className="grid gap-4 md:grid-cols-2">
         <FieldSkeleton />
-        <div />
-        <FieldSkeleton />
         <FieldSkeleton />
         <div className="md:col-span-2">
           <FieldSkeleton tall />

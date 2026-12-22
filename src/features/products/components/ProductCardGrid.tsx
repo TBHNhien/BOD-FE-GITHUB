@@ -79,7 +79,6 @@ export const ProductCardGrid = ({
                     <Package className="size-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-primary font-mono text-xs font-semibold">{prd.code}</div>
                     <h3 className="text-foreground text-base font-bold">{prd.name}</h3>
                   </div>
                 </div>

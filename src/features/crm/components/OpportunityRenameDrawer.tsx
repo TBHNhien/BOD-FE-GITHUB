@@ -76,7 +76,6 @@ export const OpportunityRenameDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("opportunities.renameTitle")}
-      description={opportunity.code}
       icon={<BriefcaseBusiness className="size-4" aria-hidden />}
       footer={
         <>

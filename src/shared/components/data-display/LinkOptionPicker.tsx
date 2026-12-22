@@ -10,7 +10,6 @@ import { LoadMoreButton } from "./LoadMoreButton";
 
 export interface LinkOption {
   id: number;
-  code: string;
   name: string;
 }
 
@@ -90,7 +89,6 @@ export const LinkOptionPicker = ({
           {options.map((option) => (
             <li key={option.id} className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-primary font-mono text-xs font-semibold">{option.code}</p>
                 <p className="text-foreground text-sm leading-snug font-medium">{option.name}</p>
               </div>
               <AppButton

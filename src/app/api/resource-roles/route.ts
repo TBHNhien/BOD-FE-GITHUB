@@ -28,8 +28,8 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.RESOURCE_ROLES.ROOT,
     method: "POST",
     body: await readJson(request),
-    conflictField: "code",
-    conflictMessage: "Mã vai trò đã tồn tại (kể cả mã của vai trò đã xoá).",
+    conflictField: "name",
+    conflictMessage: "Vai trò này đã tồn tại (kể cả vai trò đã xoá).",
     successMessage: "Đã thêm vai trò nhân sự.",
   });
 }

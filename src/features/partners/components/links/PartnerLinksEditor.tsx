@@ -28,7 +28,6 @@ export interface PartnerLinksEditorProps {
 const toFormValues = (links: readonly PartnerLink[]): PartnerLinksFormValues => ({
   items: links.map((link) => ({
     partnerId: link.partnerId,
-    partnerCode: link.partnerCode,
     partnerName: link.partnerName,
     relationType: link.relationType,
     notes: link.notes ?? "",
@@ -86,7 +85,6 @@ export const PartnerLinksEditor = ({
   const handlePick = (partner: PartnerListItem) => {
     append({
       partnerId: partner.id,
-      partnerCode: partner.code,
       partnerName: partner.name,
       relationType: isPartnerRelation(partner.partnerType) ? partner.partnerType : "",
       notes: "",
@@ -114,9 +112,6 @@ export const PartnerLinksEditor = ({
                 className="grid grid-cols-1 gap-3 py-3 md:grid-cols-[minmax(0,1fr)_12rem_minmax(0,1.2fr)_auto] md:items-start"
               >
                 <div className="min-w-0 md:pt-7">
-                  <p className="text-primary font-mono text-xs font-semibold">
-                    {field.partnerCode}
-                  </p>
                   <p className="text-foreground text-sm leading-snug font-semibold">
                     {field.partnerName}
                   </p>

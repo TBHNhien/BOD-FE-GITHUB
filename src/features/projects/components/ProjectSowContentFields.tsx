@@ -39,7 +39,7 @@ export const ProjectSowContentFields = ({
 
   const phaseOptions = [...phases]
     .sort((a, b) => a.sequence - b.sequence)
-    .map((phase) => ({ value: phase.id, label: `${phase.code} · ${phase.name}` }));
+    .map((phase) => ({ value: phase.id, label: phase.name }));
 
   const basisOptions = [
     { value: SOW_NO_BASIS_ADDENDUM, label: t("fields.noBasisAddendum") },

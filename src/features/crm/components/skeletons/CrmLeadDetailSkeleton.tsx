@@ -13,7 +13,7 @@ export const CrmLeadDetailSkeleton = () => (
   <SkeletonStatus label="Đang tải chi tiết tiềm năng..." className="space-y-6">
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <SectionCardSkeleton>
-        <CrmKeyValueRowsSkeleton rows={14} />
+        <CrmKeyValueRowsSkeleton rows={13} />
       </SectionCardSkeleton>
 
       <SectionCardSkeleton>

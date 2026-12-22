@@ -22,3 +22,13 @@ export const shortCompanyName = (name: string): string => {
   short = short.replace(LEGAL_SUFFIX, "").trim();
   return short || name.trim();
 };
+
+/**
+ * Viết hoa chữ cái đầu mỗi từ theo quy ước tiêu đề của hệ thống ("Báo cáo tài chính" → "Báo Cáo Tài Chính").
+ * Phần còn lại của từ giữ nguyên để không làm hỏng chữ viết tắt (BCTC, BHXH).
+ */
+export const toTitleCase = (text: string): string =>
+  text.replace(
+    /(^|[\s/(\-])(\p{Ll})/gu,
+    (_, lead: string, first: string) => lead + first.toLocaleUpperCase("vi"),
+  );

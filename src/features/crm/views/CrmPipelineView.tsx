@@ -510,9 +510,6 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                           onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
                           className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
                         >
-                          {canManage && (
-                            <p className="text-muted-foreground font-mono text-xs">{item.code}</p>
-                          )}
                           <TruncatedText
                             text={item.name}
                             lines={1}

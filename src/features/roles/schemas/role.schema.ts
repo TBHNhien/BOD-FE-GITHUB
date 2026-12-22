@@ -5,7 +5,6 @@ import type { RoleCreatePayload, RoleDetail, RoleUpdatePayload } from "../types/
 const NULL_CHAR = /\0/;
 
 export const roleSchema = z.object({
-  code: z.string().trim().max(20, "Mã vai trò tối đa 20 ký tự."),
   name: z
     .string()
     .trim()
@@ -30,7 +29,6 @@ export const roleSchema = z.object({
 export type RoleFormValues = z.infer<typeof roleSchema>;
 
 export const ROLE_FORM_DEFAULTS: RoleFormValues = {
-  code: "",
   name: "",
   nameEn: "",
   description: "",
@@ -39,7 +37,6 @@ export const ROLE_FORM_DEFAULTS: RoleFormValues = {
 };
 
 export const ROLE_FORM_FIELD_MAP: Record<string, Path<RoleFormValues>> = {
-  Code: "code",
   Name: "name",
   NameEn: "nameEn",
   Description: "description",
@@ -51,7 +48,6 @@ export const toRoleFormValues = (
   record: RoleDetail,
   selectedPolicyIds: number[],
 ): RoleFormValues => ({
-  code: record.code,
   name: record.name,
   nameEn: record.nameEn,
   description: record.description ?? "",

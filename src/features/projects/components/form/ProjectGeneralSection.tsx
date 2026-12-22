@@ -110,9 +110,7 @@ export const ProjectGeneralSection = ({
   const catalogCustomers = (lookups.data?.customers ?? []).map((customer) => ({
     value: String(customer.id),
     label:
-      isDx && customer.provinceName
-        ? `${customer.name} — ${customer.provinceName}`
-        : `${customer.code} — ${customer.name}`,
+      isDx && customer.provinceName ? `${customer.name} — ${customer.provinceName}` : customer.name,
   }));
   const hasLinkedCustomer =
     project?.customerPartnerId != null &&
@@ -122,7 +120,7 @@ export const ProjectGeneralSection = ({
     if (project.customer) {
       return {
         value: String(project.customerPartnerId),
-        label: `${project.customer.code} — ${project.customer.name}`,
+        label: project.customer.name,
       };
     }
     return {

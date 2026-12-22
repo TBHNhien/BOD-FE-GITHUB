@@ -88,12 +88,7 @@ export const AiAgentListView = () => {
                       <BrainCircuit className="size-5.5" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-foreground font-bold">{agent.name}</h3>
-                        <span className="text-muted-foreground font-mono text-xs">
-                          {agent.code}
-                        </span>
-                      </div>
+                      <h3 className="text-foreground font-bold">{agent.name}</h3>
                       <p className="text-muted-foreground text-xs">{agent.organizationUnit}</p>
                     </div>
                   </div>

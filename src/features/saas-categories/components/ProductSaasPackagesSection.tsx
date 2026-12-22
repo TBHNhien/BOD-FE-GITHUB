@@ -30,7 +30,6 @@ import { SaasCategoryFormDrawer } from "./SaasCategoryFormDrawer";
 interface ProductSaasPackagesSectionProps {
   productId: number;
   productName: string;
-  productCode?: string;
 }
 
 /**
@@ -39,7 +38,6 @@ interface ProductSaasPackagesSectionProps {
 export const ProductSaasPackagesSection = ({
   productId,
   productName,
-  productCode,
 }: ProductSaasPackagesSectionProps) => {
   const t = useTranslations("saasCategories");
   const queryClient = useQueryClient();
@@ -180,9 +178,6 @@ export const ProductSaasPackagesSection = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="text-foreground truncate text-sm font-bold">{pkg.name}</h3>
-                      <p className="text-muted-foreground mt-0.5 font-mono text-[11px]">
-                        {pkg.code}
-                      </p>
                     </div>
                     <div
                       className="flex shrink-0 items-center gap-1"
@@ -247,7 +242,7 @@ export const ProductSaasPackagesSection = ({
         open={drawer.open}
         onOpenChange={(open) => setDrawer((prev) => ({ ...prev, open }))}
         record={drawer.record}
-        lockedProduct={{ id: productId, name: productName, code: productCode }}
+        lockedProduct={{ id: productId, name: productName }}
         defaultSortOrder={nextSortOrder}
       />
     </>

@@ -40,12 +40,11 @@ export const PartnerDetailSkeleton = () => (
 
     <div className="space-y-4">
       <FormSectionShape>
-        {times(2).map((row) => (
-          <div key={row} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FieldShape />
-            <FieldShape />
-          </div>
-        ))}
+        <FieldShape />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <FieldShape />
+          <FieldShape />
+        </div>
       </FormSectionShape>
 
       <FormSectionShape>
@@ -66,10 +65,7 @@ export const PartnerDetailSkeleton = () => (
           <div className="divide-border mt-2 divide-y">
             {times(2).map((row) => (
               <div key={row} className="flex items-center justify-between gap-3 py-3">
-                <div className="min-w-0 flex-1 space-y-1">
-                  <Skeleton className="h-4 w-16" />
-                  <Skeleton className="h-5 w-40 max-w-full" />
-                </div>
+                <Skeleton className="h-5 w-40 max-w-full" />
                 <div className="flex shrink-0 flex-col items-end gap-1">
                   <Skeleton className="h-4 w-16" />
                   <Skeleton className="h-6 w-20 rounded-full" />

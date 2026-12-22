@@ -90,7 +90,7 @@
               ],
               "formula": "Mỗi lát = tổng số tiền của nhóm chi phí đó trong kỳ",
               "calc": [
-                "Hệ thống cộng mọi khoản chi trong kỳ đang lọc rồi gom thành 5 lát theo mã nhóm: Nhân sự, Hạ tầng, Vận hành, Hoa hồng, Khác.",
+                "Hệ thống cộng mọi khoản chi trong kỳ đang lọc rồi gom thành 5 lát theo nhóm chi phí: Nhân sự, Hạ tầng, Vận hành, Hoa hồng, Khác.",
                 "Nhóm chi phí bạn tự tạo thêm sẽ được gộp vào lát Khác.",
                 "Lọc theo Năm thì cộng cả các khoản nhập theo năm. Lọc theo Tháng thì chỉ cộng khoản của tháng đó.",
                 "Tỷ lệ % = lát đó chia tổng chi phí.",
@@ -693,12 +693,12 @@
               "title": "Project 360° — Cơ Cấu Nhân Sự Dự Án",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chi Phí Vai Trò Nhân Sự → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Cấu Hình Nhân Sự Cho Dự Án → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
                 "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò"
               ],
               "formula": "Mỗi lát = số người của một vai trò",
               "calc": [
-                "Vai trò lấy từ danh mục Chi Phí Vai Trò Nhân Sự (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
+                "Vai trò lấy từ danh mục Cấu Hình Nhân Sự Cho Dự Án (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
                 "Vai trò ngừng sử dụng không chọn được cho dự án mới, nhưng dự án đã gán vẫn giữ và vẫn hiện trên biểu đồ.",
                 "Chỉ vẽ biểu đồ khi hệ thống báo đã nhập đủ cơ cấu và tổng số người lớn hơn 0."
               ],
@@ -809,7 +809,7 @@
               ],
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
-                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
+                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
                 "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
@@ -1535,12 +1535,12 @@
               "title": "Project 360° — Cơ Cấu Nhân Sự Dự Án",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chi Phí Vai Trò Nhân Sự → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Cấu Hình Nhân Sự Cho Dự Án → Thêm vai trò / sửa (Tên vai trò, Chi phí mặc định / thành viên, Thứ tự hiển thị, Đang sử dụng)",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò"
               ],
               "formula": "Mỗi lát = số người của một vai trò",
               "calc": [
-                "Vai trò lấy từ danh mục Chi Phí Vai Trò Nhân Sự (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
+                "Vai trò lấy từ danh mục Cấu Hình Nhân Sự Cho Dự Án (mặc định DEV, BA, QA, Triển khai, Hỗ trợ & vận hành, PMO; Admin thêm được vai trò mới). Tên lát = tên vai trò.",
                 "Vai trò ngừng sử dụng không chọn được cho dự án mới, nhưng dự án đã gán vẫn giữ và vẫn hiện trên biểu đồ.",
                 "Chỉ vẽ biểu đồ khi hệ thống báo đã nhập đủ cơ cấu và tổng số người lớn hơn 0."
               ],
@@ -1649,7 +1649,7 @@
               ],
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
               "calc": [
-                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Chi Phí Vai Trò Nhân Sự (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
+                "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
                 "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",

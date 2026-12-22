@@ -66,7 +66,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateProduct(id, toProductUpsertPayload(values, { includeCode: true })),
+    action: (values) => updateProduct(id, toProductUpsertPayload(values)),
     successMessage: tProducts("updatedSuccess"),
     onSuccess: async () => {
       form.reset(form.getValues());
@@ -110,11 +110,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
 
       <ProductDocumentsSection key={id} productId={id} />
 
-      <ProductSaasPackagesSection
-        productId={product.id}
-        productName={product.name}
-        productCode={product.code}
-      />
+      <ProductSaasPackagesSection productId={product.id} productName={product.name} />
 
       <PartnerLinksSection
         links={product.partners ?? []}
@@ -133,7 +129,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
       titleIcon={Package}
       breadcrumb={[
         { label: tProducts("title"), href: canList ? PATHS.PRODUCTS.ROOT : undefined },
-        { label: product?.code ?? id },
+        { label: product?.name ?? id },
       ]}
       actions={
         <>
@@ -197,14 +193,8 @@ export const ProductDetailView = ({ id }: { id: string }) => {
             </div>
           )}
 
-          <div className="border-border bg-card divide-border grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-4 sm:gap-0 sm:divide-x">
+          <div className="border-border bg-card divide-border grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-3 sm:gap-0 sm:divide-x">
             <div className="sm:pr-5">
-              <div className="text-muted-foreground text-xs font-medium">{tFields("code")}</div>
-              <div className="text-primary mt-1 font-mono text-sm font-semibold">
-                {product!.code}
-              </div>
-            </div>
-            <div className="sm:px-5">
               <div className="text-muted-foreground text-xs font-medium">{tFields("status")}</div>
               <div className="mt-1">
                 <StatusBadge tone={resolveProductStatusTone(product!.status)}>

@@ -32,7 +32,6 @@ export const buildProductAutofillValues = (
     availableOwnerIds.length > 0 ? String(getRandomItem(availableOwnerIds)) : NONE_SELECT_VALUE;
 
   return {
-    code: "",
     name: `${baseName} ${suffix.slice(0, 2)}`,
     status: getRandomItem(PRODUCT_STATUS_PRESETS),
     pricingModel: getRandomItem(PRODUCT_PRICING_MODEL_PRESETS),

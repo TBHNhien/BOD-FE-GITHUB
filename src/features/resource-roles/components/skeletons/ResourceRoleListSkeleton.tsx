@@ -6,7 +6,7 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-/** Khớp `ResourceRoleCardList`: tên + mã, chi phí mặc định, dòng số dự án / thứ tự. Không phân trang. */
+/** Khớp `ResourceRoleCardList`: tên, chi phí mặc định, dòng số dự án / thứ tự. Không phân trang. */
 export const ResourceRoleListSkeleton = () => (
   <SkeletonStatus label="Đang tải vai trò nhân sự..." className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -16,10 +16,7 @@ export const ResourceRoleListSkeleton = () => (
           className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1.5">
-              <Skeleton className="h-5 w-32 max-w-full" />
-              <Skeleton className="h-3 w-16" />
-            </div>
+            <Skeleton className="h-5 w-32 max-w-full" />
             <div className="flex shrink-0 items-center gap-1">
               <Skeleton className="h-6 w-20 rounded-full" />
               <Skeleton className="size-8 rounded-full" />

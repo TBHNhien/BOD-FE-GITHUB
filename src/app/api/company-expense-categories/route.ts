@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.COMPANY_EXPENSE_CATEGORIES.ROOT,
     method: "POST",
     body: await readJson(request),
-    conflictMessage: "Không thể cấp mã nhóm chi phí duy nhất.",
+    conflictMessage: "Nhóm chi phí này đã tồn tại.",
     successMessage: "Đã thêm nhóm chi phí.",
   });
 }

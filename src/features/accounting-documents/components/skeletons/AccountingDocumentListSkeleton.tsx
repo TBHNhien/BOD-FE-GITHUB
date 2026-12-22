@@ -34,7 +34,7 @@ export const AccountingDocumentGridSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Khớp lưới thẻ ở tab "Danh mục": icon + tên/mã + trạng thái + menu trên một hàng. */
+/** Khớp lưới thẻ ở tab "Danh mục": icon + tên/thứ tự + trạng thái + menu trên một hàng. */
 export const AccountingCategoryGridSkeleton = () => (
   <SkeletonStatus label="Đang tải danh mục hồ sơ..." className={GRID_CLASS}>
     {Array.from({ length: 4 }).map((_, idx) => (

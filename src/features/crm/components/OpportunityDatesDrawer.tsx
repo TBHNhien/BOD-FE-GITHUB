@@ -108,7 +108,6 @@ export const OpportunityDatesDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("opportunities.datesTitle")}
-      description={opportunity.code}
       icon={<CalendarClock className="size-4" aria-hidden />}
       footer={
         <>

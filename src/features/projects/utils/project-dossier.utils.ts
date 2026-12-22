@@ -48,7 +48,7 @@ export const moneyOrDash = (
 ): string => formatProjectMoney(raw, currency, options) ?? EM_DASH;
 
 export const phaseLabelMap = (phases: readonly ProjectPhase[]): Map<number, string> =>
-  new Map(phases.map((phase) => [phase.id, phase.code]));
+  new Map(phases.map((phase) => [phase.id, phase.name]));
 
 export const DOCUMENT_FILE_ROLE_LIST: readonly DocumentFileRole[] = [
   "DRAFT",
@@ -151,9 +151,7 @@ export const sowScopeLabel = (
   if (!version) return EM_DASH;
   const phases = version.phases ?? [];
   if (phases.length === 0) return wholeProjectLabel;
-  return phases
-    .map((phase) => phaseLabels.get(phase.phaseId) ?? phase.phaseCode ?? `#${phase.phaseId}`)
-    .join(", ");
+  return phases.map((phase) => phaseLabels.get(phase.phaseId) ?? `#${phase.phaseId}`).join(", ");
 };
 
 const isVersionOfPhase = (version: SowVersion, phaseId: number): boolean => {

@@ -30,7 +30,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PRODUCTS.DETAIL(id),
     method: "PUT",
     body,
-    conflictField: "code",
+    conflictField: "name",
     successMessage: "Cập nhật sản phẩm thành công!",
   });
 }

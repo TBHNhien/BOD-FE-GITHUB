@@ -92,7 +92,6 @@ interface SubscriptionDrawerProps {
   onOpenChange: (open: boolean) => void;
   customerId: number;
   customerName: string;
-  customerCode?: string;
   record: SaasSubscriptionRecord | null;
 }
 
@@ -101,7 +100,6 @@ const CustomerSaasSubscriptionDrawer = ({
   onOpenChange,
   customerId,
   customerName,
-  customerCode,
   record,
 }: SubscriptionDrawerProps) => {
   const t = useTranslations("crm");
@@ -213,7 +211,7 @@ const CustomerSaasSubscriptionDrawer = ({
       { value: NONE_VALUE, label: tEntry("saas.placeholders.product") },
       ...products.map((product) => ({
         value: String(product.id),
-        label: product.code ? `${product.name} (${product.code})` : product.name,
+        label: product.name,
       })),
     ];
     if (
@@ -254,7 +252,7 @@ const CustomerSaasSubscriptionDrawer = ({
     ) {
       base.splice(1, 0, {
         value: String(record.saasCategoryId),
-        label: record.saasCategoryName ?? record.saasCategoryCode ?? `#${record.saasCategoryId}`,
+        label: record.saasCategoryName ?? `#${record.saasCategoryId}`,
       });
     }
     return base;
@@ -341,14 +339,7 @@ const CustomerSaasSubscriptionDrawer = ({
               <p className="text-muted-foreground text-[11px] font-medium">
                 {tEntry("saas.fields.customerName")}
               </p>
-              <p className="text-foreground truncate text-sm font-semibold">
-                {customerName}
-                {customerCode ? (
-                  <span className="text-muted-foreground ml-1.5 font-mono text-xs font-normal">
-                    ({customerCode})
-                  </span>
-                ) : null}
-              </p>
+              <p className="text-foreground truncate text-sm font-semibold">{customerName}</p>
             </div>
           </div>
 
@@ -429,13 +420,11 @@ const CustomerSaasSubscriptionDrawer = ({
 interface CustomerSaasSubscriptionsTabProps {
   customerId: number;
   customerName: string;
-  customerCode?: string;
 }
 
 export const CustomerSaasSubscriptionsTab = ({
   customerId,
   customerName,
-  customerCode,
 }: CustomerSaasSubscriptionsTabProps) => {
   const t = useTranslations("crm");
   const tEntry = useTranslations("dataEntry");
@@ -498,7 +487,7 @@ export const CustomerSaasSubscriptionsTab = ({
           <p className="text-muted-foreground text-sm">{t("customers.saasAttach.noAccess")}</p>
         ) : subsQuery.isLoading ? (
           <SkeletonStatus label="Đang tải gói MebiOS của khách hàng...">
-            <CrmLinkRowsSkeleton rows={3} />
+            <CrmLinkRowsSkeleton rows={3} withSubtitle />
           </SkeletonStatus>
         ) : subsQuery.error ? (
           <ErrorState error={subsQuery.error} onRetry={() => void subsQuery.refetch()} />
@@ -589,7 +578,6 @@ export const CustomerSaasSubscriptionsTab = ({
         onOpenChange={(open) => setDrawer((prev) => ({ ...prev, open }))}
         customerId={customerId}
         customerName={customerName}
-        customerCode={customerCode}
         record={drawer.record}
       />
     </>

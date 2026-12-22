@@ -32,11 +32,9 @@ import { crmService } from "../services/crm.service";
 import type { CrmCustomer360Data, CrmCustomerCreatedResult } from "../types/crm.type";
 
 const NONE_VALUE = "__none__";
-const CODE_MAX_LENGTH = 100;
 
 const customerFormSchema = z
   .object({
-    code: z.string(),
     name: z.string().trim(),
     isDigitalTransformation: z.boolean(),
     provinceId: z.string(),
@@ -53,11 +51,6 @@ const customerFormSchema = z
   })
   .superRefine((values, ctx) => {
     // Gom mọi lỗi trong một lượt để người dùng thấy hết các ô thiếu/sai cùng lúc.
-    if (values.code.trim().length === 0) {
-      ctx.addIssue({ code: "custom", path: ["code"], message: "Vui lòng nhập mã khách hàng." });
-    } else if (values.code.trim().length > CODE_MAX_LENGTH) {
-      ctx.addIssue({ code: "custom", path: ["code"], message: "Mã tối đa 100 ký tự." });
-    }
     const email = values.email?.trim() ?? "";
     if (email.length > 254) {
       ctx.addIssue({ code: "custom", path: ["email"], message: "Email tối đa 254 ký tự." });
@@ -92,7 +85,6 @@ const toOptionalNumber = (value: string): number | null => {
 };
 
 const emptyValues = (): CustomerFormValues => ({
-  code: "",
   name: "",
   isDigitalTransformation: false,
   provinceId: NONE_VALUE,
@@ -170,7 +162,6 @@ export const CustomerFormDrawer = ({
     if (!open) return;
     if (customer) {
       form.reset({
-        code: customer.code,
         name: customer.name,
         isDigitalTransformation: Boolean(customer.isDigitalTransformation),
         provinceId: customer.provinceId ? String(customer.provinceId) : NONE_VALUE,
@@ -248,33 +239,10 @@ export const CustomerFormDrawer = ({
       ProvinceId: "provinceId",
       provinceId: "provinceId",
       Name: "name",
-      Code: "code",
-      code: "code",
     },
     action: async (values) => {
-      const code = values.code.trim();
-      if (code.length === 0 || values.code.includes("\0")) {
-        return {
-          result: false,
-          data: null,
-          message: t("customers.codeRequired"),
-          statusCode: 400,
-          errors: [{ field: "code", message: t("customers.codeRequired") }],
-        };
-      }
-      if (code.length > CODE_MAX_LENGTH) {
-        return {
-          result: false,
-          data: null,
-          message: t("customers.codeMax"),
-          statusCode: 400,
-          errors: [{ field: "code", message: t("customers.codeMax") }],
-        };
-      }
-
       const base = {
         name: values.name.trim(),
-        code,
         isDigitalTransformation: values.isDigitalTransformation,
         provinceId: toOptionalNumber(values.provinceId),
         taxCode: values.taxCode?.trim() || null,
@@ -298,7 +266,7 @@ export const CustomerFormDrawer = ({
         });
         return {
           ...res,
-          data: res.result ? { id: customer.id, code } : null,
+          data: res.result ? { id: customer.id, code: customer.code } : null,
         };
       }
 
@@ -387,13 +355,6 @@ export const CustomerFormDrawer = ({
             tooLargeMessage={tCommon("logo.tooLarge")}
             onSelectFile={handleSelectLogo}
             onRemove={handleRemoveLogo}
-          />
-          <InputField
-            name="code"
-            placeholder={tPh("customerCode")}
-            label={t("customers.fields.code")}
-            required
-            helperText={t("customers.fields.codeHint")}
           />
           <SwitchField
             name="isDigitalTransformation"

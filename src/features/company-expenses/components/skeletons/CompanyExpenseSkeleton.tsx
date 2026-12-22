@@ -74,12 +74,9 @@ export const ExpenseCategoryGridSkeleton = () => (
         className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 space-y-2">
-            <div className="flex items-center gap-2">
-              <Skeleton className="size-2.5 shrink-0 rounded-xs" />
-              <Skeleton className="h-5 w-40 max-w-full" />
-            </div>
-            <Skeleton className="h-3 w-24" />
+          <div className="flex items-center gap-2">
+            <Skeleton className="size-2.5 shrink-0 rounded-xs" />
+            <Skeleton className="h-5 w-40 max-w-full" />
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <Skeleton className="h-6 w-20 rounded-full" />

@@ -190,7 +190,7 @@ export const SaasPortfolioView = () => {
         if (tier === "key" && custCount < 20) return false;
         if (tier === "growing" && custCount >= 20) return false;
         if (normalizedQuery) {
-          const hay = normalizeSearch(`${item.name} ${item.code} ${item.description ?? ""}`);
+          const hay = normalizeSearch(`${item.name} ${item.description ?? ""}`);
           if (!hay.includes(normalizedQuery)) return false;
         }
         return true;

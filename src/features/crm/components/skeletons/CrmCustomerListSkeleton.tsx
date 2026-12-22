@@ -24,7 +24,6 @@ const PortfolioShape = () => (
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <Skeleton className="mt-0.5 size-10 shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <Skeleton className="h-4 w-20" />
                   <Skeleton className="h-5.5 w-44 max-w-full" />
                   <Skeleton className="h-4 w-36 max-w-full" />
                 </div>

@@ -43,7 +43,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PARTNERS.DETAIL(id),
     method: "PUT",
     body: await readJson(request),
-    conflictField: "code",
+    conflictField: "name",
     successMessage: "Cập nhật đối tác thành công!",
   });
 }

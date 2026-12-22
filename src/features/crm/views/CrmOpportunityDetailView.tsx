@@ -93,7 +93,7 @@ export const CrmOpportunityDetailView = ({
           },
         ]
       : []),
-    { label: opty ? (canManage ? `${opty.code} — ${opty.name}` : opty.name) : id },
+    { label: opty?.name ?? id },
   ];
 
   const stageMutation = useMutation({
@@ -181,7 +181,7 @@ export const CrmOpportunityDetailView = ({
   return (
     <Page
       title={opty.name}
-      subtitle={canManage ? opty.code : opty.partnerName || opty.leadCompanyName || undefined}
+      subtitle={opty.partnerName || opty.leadCompanyName || undefined}
       titleIcon={BriefcaseBusiness}
       breadcrumb={breadcrumb}
       actions={
@@ -362,7 +362,6 @@ export const CrmOpportunityDetailView = ({
           <SectionCard title={t("opportunities.infoSection")} titleIcon={FileText}>
             <CrmKeyValueList
               rows={[
-                ...(canManage ? [{ label: t("leads.fields.code"), value: opty.code }] : []),
                 {
                   label: t("opportunities.fields.stage"),
                   value: (

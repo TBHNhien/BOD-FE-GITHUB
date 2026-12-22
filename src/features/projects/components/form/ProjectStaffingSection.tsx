@@ -16,7 +16,6 @@ import type { ProjectDetail, ProjectResourceRoleOption } from "../../types/proje
 interface StaffingRow {
   key: string;
   name: string;
-  code: string;
   /** Đơn giá cấu hình của vai trò; `null` khi không đọc được danh mục. */
   defaultUnitCost: number | null;
   /** Vai trò đã gán cho dự án nhưng nay ngừng sử dụng — vẫn hiện để không mất dữ liệu. */
@@ -37,7 +36,6 @@ const buildRows = (
     .map((role) => ({
       key: resourceFormKey(role.id),
       name: role.name,
-      code: role.code,
       defaultUnitCost: role.defaultUnitCost,
       inactive: false,
     }));
@@ -50,7 +48,6 @@ const buildRows = (
     rows.push({
       key,
       name: item.roleName || item.role,
-      code: item.role,
       defaultUnitCost: item.defaultUnitCost ?? null,
       inactive: catalogLoaded,
     });

@@ -86,7 +86,6 @@ export const LeadDatesDrawer = ({ open, onOpenChange, lead }: LeadDatesDrawerPro
       open={open}
       onOpenChange={onOpenChange}
       title={t("leads.datesTitle")}
-      description={lead.code}
       icon={<CalendarClock className="size-4" aria-hidden />}
       footer={
         <>

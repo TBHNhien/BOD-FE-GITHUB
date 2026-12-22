@@ -276,8 +276,8 @@ export const ProjectPhaseInlineCard = ({
             <div className="flex flex-wrap items-center gap-2.5">
               <Layers className="text-primary size-4 shrink-0" aria-hidden />
               {isEdit ? (
-                <span className="text-foreground font-mono text-sm font-bold">
-                  {phase.code} · #{phase.sequence}
+                <span className="text-foreground text-sm font-bold">
+                  #{phase.sequence} · {phase.name}
                 </span>
               ) : (
                 <span className="text-foreground text-sm font-bold">{t("createTitle")}</span>

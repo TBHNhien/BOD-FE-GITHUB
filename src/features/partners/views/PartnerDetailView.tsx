@@ -89,11 +89,10 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       title={partner?.name ?? tPartners("title")}
-      subtitle={partner ? tPartners("detailSubtitle", { code: partner.code }) : undefined}
       breadcrumb={[
         ...(canList ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
         { label: tCrm("subNav.partners"), href: canList ? listHref : undefined },
-        { label: partner?.code ?? id },
+        { label: partner?.name ?? id },
       ]}
       actions={
         <>
@@ -139,7 +138,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
                 e.preventDefault();
               }}
             >
-              <PartnerFormFields mode="edit" />
+              <PartnerFormFields />
             </form>
           </FormProvider>
 

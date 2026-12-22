@@ -231,7 +231,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
                   { value: NONE_VALUE, label: t("leads.placeholders.keepCurrentPartner") },
                   ...activeCustomers.map((item) => ({
                     value: String(item.id),
-                    label: item.sublabel ? `${item.label} (${item.sublabel})` : item.label,
+                    label: item.label,
                   })),
                 ]}
               />
