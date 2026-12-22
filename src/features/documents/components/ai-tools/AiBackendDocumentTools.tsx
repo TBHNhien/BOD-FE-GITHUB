@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRenderTool } from "@copilotkit/react-core/v2";
 import {
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   ExternalLink,
   FileCheck2,
@@ -14,6 +15,7 @@ import {
 import { z } from "zod";
 import { useTranslations } from "next-intl";
 import { AppButton, StatusBadge } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { collectAiDocuments } from "../../utils/ai-document-rows.utils";
 import {
@@ -38,9 +40,20 @@ interface GetDocumentFileResult {
   documentId?: number;
   fileName?: string;
   sizeBytes?: number;
+  deliveryMode?: string;
   truncated?: boolean;
   error?: string;
+  errorCode?: string;
 }
+
+/** `errorCode` của `get_document_file` → lý do hiển thị; mã lạ hoặc câu trả lời cũ chỉ hiện tiêu đề. */
+const READ_ERROR_REASONS: Partial<
+  Record<string, "fileMissing" | "fileReadFailed" | "documentNotFound">
+> = {
+  file_missing: "fileMissing",
+  read_failed: "fileReadFailed",
+  not_found: "documentNotFound",
+};
 
 const safeParseJson = <T,>(raw: string | undefined): T | null => {
   if (!raw) return null;
@@ -167,17 +180,29 @@ const GetDocumentFileStatusCard = ({
   }
 
   const parsed = safeParseJson<GetDocumentFileResult>(result);
+  const source = parsed?.source ?? parameters.source;
+  const documentId = parsed?.documentId ?? parameters.documentId;
+  const name = parsed?.fileName || (documentId ? `#${documentId}` : "");
+
   if (parsed?.error) {
+    const reason = READ_ERROR_REASONS[parsed.errorCode ?? ""];
     return (
-      <div className="border-destructive/30 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
-        <span className="text-destructive">{parsed.error}</span>
+      <div className="border-destructive/50 bg-destructive/5 my-1.5 flex w-fit max-w-full items-start gap-2 rounded-xl border px-3 py-2 text-xs">
+        <AlertCircle className="text-destructive mt-0.5 size-3.5 shrink-0" aria-hidden />
+        <div className="min-w-0 space-y-1">
+          <p className="text-destructive font-medium wrap-break-word">
+            {name ? t("unreadDocumentNamed", { name }) : t("unreadDocument")}
+          </p>
+          {reason && <p className="text-foreground">{t(reason)}</p>}
+        </div>
       </div>
     );
   }
 
-  const source = parsed?.source ?? parameters.source;
-  const documentId = parsed?.documentId ?? parameters.documentId;
+  const tooLarge = parsed?.deliveryMode === "too_large";
+  const readLabel = parsed?.fileName
+    ? t("readDocumentNamed", { name: parsed.fileName })
+    : t("readDocument");
   const fileUrl = resolveBackendDocUrl(source, documentId);
   const formattedSize =
     typeof parsed?.sizeBytes === "number" && parsed.sizeBytes > 0
@@ -185,11 +210,20 @@ const GetDocumentFileStatusCard = ({
       : null;
 
   return (
-    <div className="border-border/80 bg-muted/35 my-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs">
+    <div
+      className={cn(
+        "my-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
+        tooLarge ? "border-warning/50 bg-warning-soft" : "border-border/80 bg-muted/35",
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2">
-        <FileCheck2 className="text-primary size-3.5 shrink-0" aria-hidden />
-        <span className="text-foreground truncate font-medium">
-          {parsed?.fileName ? t("readDocumentNamed", { name: parsed.fileName }) : t("readDocument")}
+        {tooLarge ? (
+          <AlertTriangle className="text-warning size-3.5 shrink-0" aria-hidden />
+        ) : (
+          <FileCheck2 className="text-primary size-3.5 shrink-0" aria-hidden />
+        )}
+        <span className="text-foreground min-w-0 font-medium wrap-break-word">
+          {tooLarge ? t("documentTooLarge", { name }) : readLabel}
         </span>
         {formattedSize && (
           <span className="text-muted-foreground shrink-0 tabular-nums">· {formattedSize}</span>

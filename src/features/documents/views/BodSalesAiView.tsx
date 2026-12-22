@@ -442,7 +442,8 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
             if (event.currentTarget.scrollTop < LOAD_OLDER_THRESHOLD_PX) loadOlder();
           }}
           data-diagram-bounds
-          className="flex-1 overflow-y-auto px-4 py-6 sm:px-8"
+          // `relative`: ô ẩn của Select/Switch trong thẻ form là `absolute`; thiếu nó thì chúng thoát khung cuộn, kéo dài cả trang.
+          className="relative flex-1 overflow-y-auto px-4 py-6 sm:px-8"
         >
           {renderThread()}
         </div>
