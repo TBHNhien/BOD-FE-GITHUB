@@ -50,7 +50,9 @@ export const tableSchema = z.object({
     .min(1),
   rows: z
     .array(z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])))
-    .describe("One object per row keyed by column key; include `id` to identify rows for actions"),
+    .describe(
+      "One object per row keyed by column key; include `id` to identify rows for actions. When a row is a document from the tools, also copy its `source` and `documentId` into the row, without columns for them: the UI then links the name to the file and adds a download button",
+    ),
   actions: z.array(action).max(4).optional().describe("Row actions; makes the table interactive"),
   currency: z.string().optional(),
 });

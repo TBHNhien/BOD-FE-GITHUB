@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { AppButton, KpiTile, ProgressBar, StatusBadge, type StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { AiFlowDiagram } from "../AiFlowDiagram";
 import { formatGenUiDelta, formatGenUiValue, formatGenUiWhen } from "./genui-format";
 import {
   parseToolResult,
@@ -338,10 +339,15 @@ const renderMarkdown = (content: string): ReactNode[] => {
       continue;
     }
     if (line.startsWith("```")) {
+      const isMermaid = line.slice(3).trim() === "mermaid";
       const code: string[] = [];
       i += 1;
       while (i < lines.length && !lines[i].startsWith("```")) code.push(lines[(i += 1) - 1]);
       i += 1;
+      if (isMermaid) {
+        blocks.push(<AiFlowDiagram key={key} code={code.join("\n")} />);
+        continue;
+      }
       blocks.push(
         <pre key={key} className="bg-muted overflow-x-auto rounded-xl p-3 font-mono text-xs">
           {code.join("\n")}
@@ -463,6 +469,8 @@ const renderMarkdown = (content: string): ReactNode[] => {
 
 export const GenUiMarkdownView = ({ args }: GenUiViewProps<MarkdownArgs>) => (
   <GenUiFrame icon={FileText} title={args.title}>
-    <div className="space-y-2.5">{renderMarkdown(args.content)}</div>
+    <div data-diagram-bounds className="space-y-2.5">
+      {renderMarkdown(args.content)}
+    </div>
   </GenUiFrame>
 );

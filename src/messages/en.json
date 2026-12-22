@@ -1419,8 +1419,8 @@
       "saved": "Product logo updated.",
       "deleteTitle": "Remove product logo?"
     },
-    "retryAssets": "Retry file uploads",
-    "assetsIncomplete": "The product has been created. Some files have not been saved; select Retry file uploads to continue on this product. Keep this page open to retain selected files."
+    "retryAssets": "Retry remaining",
+    "assetsIncomplete": "The product has been created. Some files or service packages were not saved yet; click Retry remaining to continue on this product. Keep this page open to keep what you entered."
   },
   "ai": {
     "title": "AI",
@@ -1910,6 +1910,8 @@
     "productSectionTitle": "MebiOS Plans ({count})",
     "productEmptyTitle": "No plans yet",
     "productEmptyDescription": "Add plans (e.g. Free, Basic, Pro, Plus, Enterprise) to select them when recording MebiOS subscriptions for this product.",
+    "pendingHint": "Add packages here; they are created together with the product.",
+    "newProductName": "New product",
     "fields": {
       "code": "Plan code",
       "product": "MebiOS product",
@@ -4081,6 +4083,10 @@
     "ai": {
       "assistantName": "BOD Sales Assistant",
       "noTextReply": "The assistant showed a card or form here, without a text reply.",
+      "unansweredCard": "This card was not answered and is now view-only. Ask again if you still need it.",
+      "diagram": {
+        "label": "Diagram"
+      },
       "conversations": {
         "open": "Conversations",
         "new": "New chat",
@@ -4120,6 +4126,7 @@
           "searchingWithQuery": "Searching documents for “{query}”...",
           "foundDocuments": "Found {count} matching documents",
           "moreDocuments": "+{count} more",
+          "collapseDocuments": "Show less",
           "readingDocument": "Reading document contents...",
           "readDocument": "Finished reading document",
           "readDocumentNamed": "Read document: {name}",
@@ -4178,6 +4185,8 @@
         "no": "No",
         "rowCount": "{count} rows",
         "noRows": "No data.",
+        "download": "Download",
+        "downloadNamed": "Download {name}",
         "select": "Select",
         "selectRow": "Select row {index}",
         "selectedCount": "{count} selected",

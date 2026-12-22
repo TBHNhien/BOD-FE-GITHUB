@@ -20,11 +20,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { AppButton, ErrorState, LoadMoreButton, toast } from "@/shared/components";
-import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
+import {
+  AI_ATTACHMENT_ID_IN_TEXT_RE,
+  BOD_AI_AGENT_ID,
+  withoutFileMarkers,
+} from "@/shared/config/ai-agent";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { useSpeechDictation } from "../hooks/use-speech-dictation";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
 import type { AiChatThreadProps } from "../types/ai-chat.type";
+import { collectAiDocuments } from "../utils/ai-document-rows.utils";
+import { toSavedReplyMessages } from "../utils/ai-saved-reply.utils";
 import {
   AI_CHAT_FILE_ACCEPT,
   AI_CHAT_FILE_MAX_COUNT,
@@ -42,7 +48,8 @@ import {
 } from "./AiChatImages";
 import { AiInlineBold, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
-import { AI_BACKEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
+import { AiThreadDocumentsContext } from "./ai-tools/ai-thread-documents";
+import { AI_BACKEND_TOOL_NAMES, AI_FRONTEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
 import { AiChatThreadSkeleton } from "./skeletons/AiChatSkeleton";
 
 const BACKEND_STATUS_TOOL_SET = new Set<string>(Object.values(AI_BACKEND_TOOL_NAMES));
@@ -127,6 +134,133 @@ const extractUserMessageParts = (
   return { text: texts.join("\n"), imageDataUrls, documentNames };
 };
 
+const textContentsOf = (toolMessages: ReadonlyMap<string, ToolMessage> | undefined): string[] =>
+  [...(toolMessages?.values() ?? [])].flatMap(({ content }) =>
+    typeof content === "string" ? [content] : [],
+  );
+
+/** Tên trợ lý và nút sao chép: một dòng cho mỗi câu trả lời. */
+const AiReplyHeader = ({ copyText, savedAt }: { copyText: string; savedAt?: string }) => {
+  const tAi = useTranslations("documents.ai");
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      toast.success(tAi("copiedAnswer"));
+    } catch {
+      toast.error(tAi("copyFailed"));
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-center gap-2">
+        <Sparkles className="text-primary size-4" aria-hidden />
+        <span className="text-foreground text-sm font-bold">{tAi("assistantName")}</span>
+        {savedAt && (
+          <span className="text-muted-foreground text-xs tabular-nums">
+            {formatDisplayDateTime(savedAt)}
+          </span>
+        )}
+      </div>
+      {copyText && (
+        <AppButton
+          type="button"
+          variant="outline"
+          size="sm"
+          leftIcon={<Copy className="size-3.5" />}
+          onClick={() => void handleCopy()}
+        >
+          {tAi("copy")}
+        </AppButton>
+      )}
+    </div>
+  );
+};
+
+/** Một câu trả lời gồm nhiều bước. Tin đang chạy và tin đã lưu dùng chung, nên tải lại trang vẫn thấy như cũ. */
+const AiReply = ({
+  messages,
+  toolMessages,
+  cardFileIds,
+  unansweredCardIds,
+  savedAt,
+}: {
+  messages: readonly Message[];
+  toolMessages: ReadonlyMap<string, ToolMessage>;
+  cardFileIds: ReadonlySet<string>;
+  /** Chỉ có với tin đã lưu. */
+  unansweredCardIds?: ReadonlySet<string>;
+  savedAt?: string;
+}) => {
+  const tAi = useTranslations("documents.ai");
+  const renderToolCall = useRenderToolCall();
+
+  const steps = messages.flatMap((step) => {
+    if (step.role !== "assistant") return [];
+    const content = withoutFileMarkers(step.content ?? "", cardFileIds);
+    const tools = (step.toolCalls ?? [])
+      .map((toolCall) => ({
+        id: toolCall.id,
+        isBackendStatus: BACKEND_STATUS_TOOL_SET.has(toolCall.function.name),
+        node: renderToolCall({ toolCall, toolMessage: toolMessages.get(toolCall.id) }),
+      }))
+      .filter((item) => item.node !== null);
+    if (!content && tools.length === 0) return [];
+    return [
+      {
+        id: step.id,
+        content,
+        statusTools: tools.filter((item) => item.isBackendStatus),
+        genUiTools: tools.filter((item) => !item.isBackendStatus),
+      },
+    ];
+  });
+  if (steps.length === 0) return null;
+
+  const replyText = steps
+    .map((step) => step.content.trim())
+    .filter(Boolean)
+    .join("\n\n");
+
+  return (
+    <div className="space-y-3">
+      <AiReplyHeader copyText={replyText} savedAt={savedAt} />
+
+      {steps.map((step) => (
+        <div key={step.id} className="space-y-3">
+          {step.statusTools.length > 0 && (
+            <div className="space-y-1">
+              {step.statusTools.map((item) => (
+                <div key={item.id}>{item.node}</div>
+              ))}
+            </div>
+          )}
+
+          {step.content && (
+            <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
+              <AiInlineBold text={step.content} />
+            </div>
+          )}
+
+          {step.genUiTools.length > 0 && (
+            <div className="space-y-2">
+              {step.genUiTools.map((item) => (
+                <div key={item.id}>
+                  {item.node}
+                  {unansweredCardIds?.has(item.id) && (
+                    <p className="text-muted-foreground mt-1.5 text-xs">{tAi("unansweredCard")}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 /**
  * Phiên chat AG-UI + SSE + GenUI (CopilotKit v2) cho màn 5.2 Tương Tác AI.
  * Kết nối qua BFF `/api/ai/copilotkit` → BE `POST /api/ai/chat/stream`.
@@ -166,6 +300,11 @@ const AiAguiChatSurface = ({
 
   const history = useInfiniteQuery(aiChatQueries.history(userId, conversationId));
   const persistedThread = useMemo(() => toThread(history.data), [history.data]);
+  const savedThread = useMemo(
+    () =>
+      persistedThread.map((exchange) => ({ exchange, savedReply: toSavedReplyMessages(exchange) })),
+    [persistedThread],
+  );
   const historyPageCount = history.data?.pages.length ?? 0;
 
   const { copilotkit } = useCopilotKit();
@@ -175,7 +314,6 @@ const AiAguiChatSurface = ({
     threadId: conversationId,
     updates: [UseAgentUpdate.OnMessagesChanged, UseAgentUpdate.OnRunStatusChanged],
   });
-  const renderToolCall = useRenderToolCall();
 
   // pnpm tách 2 bản peer `@ag-ui/client@1.0.5` theo zod@3 (@copilotkit/core) và zod@4 (@copilotkit/react-core).
   // Hai bản cùng runtime class nhưng TS phân biệt nominal private `_threadId`.
@@ -267,9 +405,43 @@ const AiAguiChatSurface = ({
     return map;
   }, [messages]);
 
+  const savedDocuments = useMemo(
+    () =>
+      collectAiDocuments(
+        savedThread.flatMap(({ savedReply }) => textContentsOf(savedReply?.toolMessages)),
+      ),
+    [savedThread],
+  );
+  const threadDocuments = useMemo(
+    () => collectAiDocuments(textContentsOf(toolMessagesByCallId), savedDocuments),
+    [savedDocuments, toolMessagesByCallId],
+  );
+
   const visibleMessages = useMemo(
     () => messages.filter((msg) => msg.role === "user" || msg.role === "assistant"),
     [messages],
+  );
+
+  // Mỗi bước (gọi công cụ, vẽ thẻ, viết chữ) là một tin nhắn riêng: gom lại để một câu trả lời chỉ có một tên trợ lý.
+  const messageGroups = useMemo(() => {
+    const groups: Message[][] = [];
+    for (const msg of visibleMessages) {
+      const current = groups.at(-1);
+      if (msg.role === "assistant" && current?.[0].role === "assistant") current.push(msg);
+      else groups.push([msg]);
+    }
+    return groups;
+  }, [visibleMessages]);
+
+  const cardFileIds = useMemo(
+    () =>
+      new Set(
+        [...savedThread.flatMap(({ savedReply }) => savedReply?.messages ?? []), ...visibleMessages]
+          .flatMap((msg) => (msg.role === "assistant" ? (msg.toolCalls ?? []) : []))
+          .filter((call) => call.function.name === AI_FRONTEND_TOOL_NAMES.FILE_CARD)
+          .flatMap((call) => call.function.arguments.match(AI_ATTACHMENT_ID_IN_TEXT_RE) ?? []),
+      ),
+    [savedThread, visibleMessages],
   );
 
   // Giữ vị trí đọc khi nạp thêm trang lịch sử cũ ở phía trên.
@@ -387,15 +559,6 @@ const AiAguiChatSurface = ({
     copilotkit.stopAgent({ agent: coreAgent });
   };
 
-  const handleCopy = async (content: string) => {
-    try {
-      await navigator.clipboard.writeText(content);
-      toast.success(tAi("copiedAnswer"));
-    } catch {
-      toast.error(tAi("copyFailed"));
-    }
-  };
-
   const renderBody = () => {
     if (history.isLoading && visibleMessages.length === 0) {
       return <AiChatThreadSkeleton />;
@@ -424,7 +587,7 @@ const AiAguiChatSurface = ({
           onLoadMore={loadOlder}
         />
 
-        {persistedThread.map((exchange) => (
+        {savedThread.map(({ exchange, savedReply }) => (
           <div key={`history-${exchange.id}`} className="space-y-4">
             <AiUserBubble text={exchange.message}>
               {exchange.images && exchange.images.length > 0 && (
@@ -437,33 +600,19 @@ const AiAguiChatSurface = ({
                 </AiChatImageStrip>
               )}
             </AiUserBubble>
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="text-primary size-4" aria-hidden />
-                  <span className="text-foreground text-sm font-bold">{tAi("assistantName")}</span>
-                  <span className="text-muted-foreground text-xs tabular-nums">
-                    {formatDisplayDateTime(exchange.createdAt)}
-                  </span>
-                </div>
-                {exchange.reply && (
-                  <AppButton
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    leftIcon={<Copy className="size-3.5" />}
-                    onClick={() => void handleCopy(exchange.reply)}
-                  >
-                    {tAi("copy")}
-                  </AppButton>
-                )}
+            {savedReply ? (
+              <AiReply {...savedReply} cardFileIds={cardFileIds} savedAt={exchange.createdAt} />
+            ) : (
+              <div className="space-y-3">
+                <AiReplyHeader copyText={exchange.reply} savedAt={exchange.createdAt} />
+                <AiSavedReply text={exchange.reply} />
               </div>
-              <AiSavedReply text={exchange.reply} />
-            </div>
+            )}
           </div>
         ))}
 
-        {visibleMessages.map((msg) => {
+        {messageGroups.map((group) => {
+          const [msg] = group;
           if (msg.role === "user") {
             const { text, imageDataUrls, documentNames } = extractUserMessageParts(msg);
             if (!text && imageDataUrls.length === 0 && documentNames.length === 0) return null;
@@ -491,73 +640,14 @@ const AiAguiChatSurface = ({
             );
           }
 
-          if (msg.role === "assistant") {
-            const content = msg.content ?? "";
-            const toolCalls = msg.toolCalls ?? [];
-            const renderedTools = toolCalls
-              .map((toolCall) => ({
-                id: toolCall.id,
-                isBackendStatus: BACKEND_STATUS_TOOL_SET.has(toolCall.function.name),
-                node: renderToolCall({
-                  toolCall,
-                  toolMessage: toolMessagesByCallId.get(toolCall.id),
-                }),
-              }))
-              .filter((item) => item.node !== null);
-
-            const statusTools = renderedTools.filter((item) => item.isBackendStatus);
-            const genUiTools = renderedTools.filter((item) => !item.isBackendStatus);
-
-            if (!content && renderedTools.length === 0) return null;
-
-            return (
-              <div key={msg.id} className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="text-primary size-4" aria-hidden />
-                    <span className="text-foreground text-sm font-bold">
-                      {tAi("assistantName")}
-                    </span>
-                  </div>
-                  {content && (
-                    <AppButton
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      leftIcon={<Copy className="size-3.5" />}
-                      onClick={() => void handleCopy(content)}
-                    >
-                      {tAi("copy")}
-                    </AppButton>
-                  )}
-                </div>
-
-                {statusTools.length > 0 && (
-                  <div className="space-y-1">
-                    {statusTools.map((item) => (
-                      <div key={item.id}>{item.node}</div>
-                    ))}
-                  </div>
-                )}
-
-                {content && (
-                  <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-                    <AiInlineBold text={content} />
-                  </div>
-                )}
-
-                {genUiTools.length > 0 && (
-                  <div className="space-y-2">
-                    {genUiTools.map((item) => (
-                      <div key={item.id}>{item.node}</div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          }
-
-          return null;
+          return (
+            <AiReply
+              key={msg.id}
+              messages={group}
+              toolMessages={toolMessagesByCallId}
+              cardFileIds={cardFileIds}
+            />
+          );
         })}
 
         {isRunning && (
@@ -578,9 +668,12 @@ const AiAguiChatSurface = ({
           onScroll={(event) => {
             if (event.currentTarget.scrollTop < LOAD_OLDER_THRESHOLD_PX) loadOlder();
           }}
+          data-diagram-bounds
           className="flex-1 overflow-y-auto px-4 py-6 sm:px-8"
         >
-          {renderBody()}
+          <AiThreadDocumentsContext.Provider value={threadDocuments}>
+            {renderBody()}
+          </AiThreadDocumentsContext.Provider>
         </div>
 
         <div className="border-border bg-card/90 border-t px-4 py-3.5 sm:px-8">

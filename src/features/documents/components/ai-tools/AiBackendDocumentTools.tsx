@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRenderTool } from "@copilotkit/react-core/v2";
 import {
   AlertCircle,
@@ -14,8 +15,10 @@ import { z } from "zod";
 import { useTranslations } from "next-intl";
 import { AppButton, StatusBadge } from "@/shared/components";
 import { formatFileSize } from "@/shared/utils/download.utils";
+import { collectAiDocuments } from "../../utils/ai-document-rows.utils";
 import {
   AI_BACKEND_TOOL_NAMES,
+  documentOpenUrl,
   getDocumentFileArgsSchema,
   listDocumentsArgsSchema,
   resolveBackendDocUrl,
@@ -23,18 +26,10 @@ import {
   type ListDocumentsArgs,
 } from "./ai-tools.schema";
 
-interface ListedDocumentSummary {
-  source?: string;
-  documentId?: number;
-  title?: string;
-  fileName?: string;
-  fileType?: string;
-  sizeBytes?: number;
-}
+const PREVIEW_DOCUMENT_COUNT = 4;
 
 interface ListDocumentsResult {
   totalReturned?: number;
-  documents?: ListedDocumentSummary[];
   error?: string;
 }
 
@@ -66,6 +61,7 @@ const ListDocumentsStatusCard = ({
   result: string | undefined;
 }) => {
   const t = useTranslations("documents.ai.tools.backend");
+  const [expanded, setExpanded] = useState(false);
 
   if (status !== "complete") {
     return (
@@ -90,8 +86,9 @@ const ListDocumentsStatusCard = ({
     );
   }
 
-  const count = parsed?.totalReturned ?? parsed?.documents?.length ?? 0;
-  const previewDocs = (parsed?.documents ?? []).slice(0, 4);
+  const documents = collectAiDocuments(result ? [result] : []);
+  const count = parsed?.totalReturned ?? documents.length;
+  const shownDocuments = expanded ? documents : documents.slice(0, PREVIEW_DOCUMENT_COUNT);
 
   return (
     <div className="border-border/80 bg-muted/35 my-1.5 space-y-2 rounded-xl border px-3 py-2 text-xs">
@@ -105,14 +102,14 @@ const ListDocumentsStatusCard = ({
         )}
       </div>
 
-      {previewDocs.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {previewDocs.map((doc, index) => {
-            const url = resolveBackendDocUrl(doc.source, doc.documentId);
-            const label = doc.title || doc.fileName || `#${doc.documentId ?? index + 1}`;
+      {documents.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {shownDocuments.map((doc) => {
+            const url = documentOpenUrl(doc);
+            const label = doc.title || doc.fileName || `#${doc.documentId}`;
             return url ? (
               <a
-                key={`${doc.source ?? "doc"}-${doc.documentId ?? index}`}
+                key={`${doc.source}-${doc.documentId}`}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -123,17 +120,25 @@ const ListDocumentsStatusCard = ({
               </a>
             ) : (
               <span
-                key={`${doc.source ?? "doc"}-${doc.documentId ?? index}`}
+                key={`${doc.source}-${doc.documentId}`}
                 className="border-border bg-card text-muted-foreground inline-flex max-w-64 items-center rounded-full border px-2.5 py-0.5 text-[11px]"
               >
                 <span className="truncate">{label}</span>
               </span>
             );
           })}
-          {count > previewDocs.length && (
-            <span className="text-muted-foreground self-center text-[11px]">
-              {t("moreDocuments", { count: count - previewDocs.length })}
-            </span>
+          {documents.length > PREVIEW_DOCUMENT_COUNT && (
+            <AppButton
+              type="button"
+              variant="outline"
+              size="xs"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((current) => !current)}
+            >
+              {expanded
+                ? t("collapseDocuments")
+                : t("moreDocuments", { count: documents.length - PREVIEW_DOCUMENT_COUNT })}
+            </AppButton>
           )}
         </div>
       )}

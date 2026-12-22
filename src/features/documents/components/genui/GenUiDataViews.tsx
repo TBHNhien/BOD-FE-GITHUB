@@ -1,10 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Check, Columns3, List, Table2 } from "lucide-react";
+import { useContext, useMemo, useState } from "react";
+import { Check, Columns3, Download, List, Table2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { saveUrlAsFile } from "@/shared/utils/download.utils";
+import { findRowDocument } from "../../utils/ai-document-rows.utils";
+import { AiThreadDocumentsContext } from "../ai-tools/ai-thread-documents";
+import { documentDownloadUrl, documentOpenUrl } from "../ai-tools/ai-tools.schema";
 import { formatGenUiCell, formatGenUiValue } from "./genui-format";
 import {
   parseToolResult,
@@ -36,6 +40,22 @@ export const GenUiTableView = ({ args, respond, result }: GenUiViewProps<TableAr
   const canAct = Boolean(args.actions?.length && respond && !answered);
   const labels = { yes: t("yes"), no: t("no") };
   const rowId = (row: TableArgs["rows"][number], index: number) => String(row.id ?? index);
+
+  const documents = useContext(AiThreadDocumentsContext);
+  const rowFiles = useMemo(() => {
+    const columnKeys = args.columns.map((column) => column.key);
+    return args.rows.map((row) => {
+      const match = findRowDocument(row, columnKeys, documents);
+      if (!match) return null;
+      return {
+        columnKey: match.columnKey,
+        fileName: match.document.fileName,
+        openUrl: documentOpenUrl(match.document),
+        downloadUrl: documentDownloadUrl(match.document),
+      };
+    });
+  }, [args.columns, args.rows, documents]);
+  const hasDownloads = rowFiles.some((file) => file?.downloadUrl);
 
   const toggle = (id: string) =>
     setSelected((current) =>
@@ -116,11 +136,14 @@ export const GenUiTableView = ({ args, respond, result }: GenUiViewProps<TableAr
                     {column.label}
                   </th>
                 ))}
+                {hasDownloads && <th className="w-7 py-2" aria-label={t("download")} />}
               </tr>
             </thead>
             <tbody className="divide-border divide-y">
               {args.rows.map((row, index) => {
                 const id = rowId(row, index);
+                const file = rowFiles[index];
+                const downloadUrl = file?.downloadUrl;
                 return (
                   <tr key={id}>
                     {canAct && (
@@ -136,6 +159,8 @@ export const GenUiTableView = ({ args, respond, result }: GenUiViewProps<TableAr
                     )}
                     {args.columns.map((column) => {
                       const value = row[column.key];
+                      const text = formatGenUiCell(value, column.type, args.currency, labels);
+                      const openUrl = file?.columnKey === column.key ? file.openUrl : undefined;
                       return (
                         <td
                           key={column.key}
@@ -144,16 +169,43 @@ export const GenUiTableView = ({ args, respond, result }: GenUiViewProps<TableAr
                             NUMERIC_TYPES.has(column.type ?? "") && "text-right",
                           )}
                         >
-                          {column.type === "badge" && value !== null && value !== undefined ? (
+                          {openUrl ? (
+                            <a
+                              href={openUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-primary font-medium hover:underline"
+                            >
+                              {text}
+                            </a>
+                          ) : column.type === "badge" && value !== null && value !== undefined ? (
                             <StatusBadge tone="neutral" className="px-2 py-0 text-xs">
                               {String(value)}
                             </StatusBadge>
                           ) : (
-                            formatGenUiCell(value, column.type, args.currency, labels)
+                            text
                           )}
                         </td>
                       );
                     })}
+                    {hasDownloads && (
+                      <td className="py-1">
+                        {downloadUrl && (
+                          <AppButton
+                            type="button"
+                            variant="outline"
+                            size="icon-xs"
+                            title={t("download")}
+                            aria-label={t("downloadNamed", {
+                              name: file.fileName ?? String(row[file.columnKey]),
+                            })}
+                            onClick={() => saveUrlAsFile(downloadUrl, file.fileName)}
+                          >
+                            <Download aria-hidden />
+                          </AppButton>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}

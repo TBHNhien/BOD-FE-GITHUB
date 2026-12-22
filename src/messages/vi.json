@@ -1419,8 +1419,8 @@
       "saved": "Đã cập nhật logo sản phẩm.",
       "deleteTitle": "Xóa logo sản phẩm?"
     },
-    "retryAssets": "Thử lại tải tệp",
-    "assetsIncomplete": "Sản phẩm đã được tạo. Một số tệp chưa lưu xong; bấm Thử lại tải tệp để tiếp tục trên sản phẩm này. Giữ trang mở để giữ các tệp đã chọn."
+    "retryAssets": "Thử lại phần còn lại",
+    "assetsIncomplete": "Sản phẩm đã được tạo. Một số tệp hoặc gói dịch vụ chưa lưu xong; bấm Thử lại phần còn lại để tiếp tục trên sản phẩm này. Giữ trang mở để giữ dữ liệu đã nhập."
   },
   "ai": {
     "title": "AI",
@@ -1910,6 +1910,8 @@
     "productSectionTitle": "Gói Dịch Vụ MebiOS ({count})",
     "productEmptyTitle": "Chưa có gói dịch vụ nào",
     "productEmptyDescription": "Thêm các gói (VD: Free, Basic, Pro, Plus, Enterprise) để chọn nhanh khi tạo thuê bao MebiOS cho sản phẩm này.",
+    "pendingHint": "Thêm gói tại đây; các gói sẽ được tạo cùng lúc khi tạo sản phẩm.",
+    "newProductName": "Sản phẩm mới",
     "fields": {
       "code": "Mã gói",
       "product": "Sản phẩm MebiOS",
@@ -4081,6 +4083,10 @@
     "ai": {
       "assistantName": "Trợ lý BOD Sales",
       "noTextReply": "Trợ lý đã hiện thẻ hoặc biểu mẫu ở lượt này, không có câu trả lời bằng chữ.",
+      "unansweredCard": "Thẻ này chưa được trả lời và giờ chỉ còn để xem. Nhắn lại yêu cầu nếu bạn vẫn cần.",
+      "diagram": {
+        "label": "Sơ đồ"
+      },
       "conversations": {
         "open": "Cuộc trò chuyện",
         "new": "Trò chuyện mới",
@@ -4120,6 +4126,7 @@
           "searchingWithQuery": "Đang tìm tài liệu với từ khoá “{query}”...",
           "foundDocuments": "Đã tìm thấy {count} tài liệu liên quan",
           "moreDocuments": "+{count} tài liệu khác",
+          "collapseDocuments": "Thu gọn",
           "readingDocument": "Đang đọc nội dung tài liệu...",
           "readDocument": "Đã đọc xong tài liệu",
           "readDocumentNamed": "Đã đọc tài liệu: {name}",
@@ -4178,6 +4185,8 @@
         "no": "Không",
         "rowCount": "{count} dòng",
         "noRows": "Không có dữ liệu.",
+        "download": "Tải về",
+        "downloadNamed": "Tải về {name}",
         "select": "Chọn",
         "selectRow": "Chọn dòng {index}",
         "selectedCount": "Đã chọn {count}",

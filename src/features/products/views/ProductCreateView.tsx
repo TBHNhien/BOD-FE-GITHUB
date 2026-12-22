@@ -6,7 +6,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Package, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
+import {
+  createSaasCategory,
+  PendingSaasPackagesSection,
+  toSaasCategoryWrite,
+  type PendingSaasPackage,
+} from "@/features/saas-categories";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppButton, LogoUploadField, Page } from "@/shared/components";
@@ -45,10 +51,12 @@ export const ProductCreateView = () => {
   const tLogo = useTranslations("products.logo");
   const [pendingLogo, setPendingLogo] = useState<File | null>(null);
   const [documents, setDocuments] = useState<PendingProductDocument[]>([]);
+  const [packages, setPackages] = useState<PendingSaasPackage[]>([]);
   const [createdId, setCreatedId] = useState<number | null>(null);
   const progress = useRef<ProductCreateProgress>({ documents: {} });
   const { can } = usePermissions();
   const canUpload = can("Product.Update");
+  const canCreatePackages = can("SaasCategory.Create");
   const canReadLookups = can("Product.ReadAll");
   const lookupsQuery = useQuery({ ...productQueries.lookups(), enabled: canReadLookups });
 
@@ -56,6 +64,7 @@ export const ProductCreateView = () => {
     resolver: zodResolver(productSchema),
     defaultValues: PRODUCT_FORM_DEFAULTS,
   });
+  const productName = useWatch({ control: form.control, name: "name" });
 
   const { submitForm, isPending } = useFormAction({
     form,
@@ -71,11 +80,18 @@ export const ProductCreateView = () => {
         },
         logo: canUpload ? pendingLogo : null,
         documents: canUpload ? documents : [],
+        packages: canCreatePackages
+          ? packages.map(({ key, values }) => {
+              const { productId: _productId, ...payload } = toSaasCategoryWrite(values);
+              return { key, payload };
+            })
+          : [],
         api: {
           create: createProduct,
           logo: uploadProductLogo,
           upload: uploadProductDocumentFiles,
           document: createProductDocument,
+          package: createSaasCategory,
         },
         onCreated: () => {
           setCreatedId(progress.current.productId ?? null);
@@ -93,6 +109,7 @@ export const ProductCreateView = () => {
         form.reset(PRODUCT_FORM_DEFAULTS);
         setPendingLogo(null);
         setDocuments([]);
+        setPackages([]);
         setCreatedId(null);
         setCompleted(false);
         progress.current = { documents: {} };
@@ -201,6 +218,12 @@ export const ProductCreateView = () => {
             </fieldset>
           </form>
         </FormProvider>
+        <PendingSaasPackagesSection
+          items={packages}
+          onChange={setPackages}
+          disabled={isPending || createdId != null}
+          productName={productName}
+        />
         {canUpload && (
           <ProductPendingDocuments
             items={documents}

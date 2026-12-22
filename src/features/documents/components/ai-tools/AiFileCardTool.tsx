@@ -16,7 +16,7 @@ import { AppButton, Skeleton, StatusBadge, type StatusTone } from "@/shared/comp
 import { AI_ATTACHMENT_ID_RE } from "@/shared/config/ai-agent";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { formatFileSize } from "@/shared/utils/download.utils";
+import { formatFileSize, saveUrlAsFile } from "@/shared/utils/download.utils";
 import {
   AI_FRONTEND_TOOL_NAMES,
   inferAiFileType,
@@ -101,7 +101,8 @@ export const resolveBodFileCardTarget = (
 
 interface AiFileCardProps {
   args: Partial<RenderFileCardArgs>;
-  status: ToolCallStatus;
+  /** Không có khi thẻ dựng từ dấu file trong câu trả lời. */
+  status?: ToolCallStatus;
 }
 
 export const AiFileCard = ({ args, status }: AiFileCardProps) => {
@@ -137,13 +138,7 @@ export const AiFileCard = ({ args, status }: AiFileCardProps) => {
   const openFile = (asDownload: boolean) => {
     if (!safeUrl) return;
     if (asDownload && isDirectFile) {
-      const link = document.createElement("a");
-      link.href = safeUrl;
-      if (args.fileName) link.download = args.fileName;
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      saveUrlAsFile(safeUrl, args.fileName);
       return;
     }
     window.open(safeUrl, "_blank", "noopener,noreferrer");
@@ -213,18 +208,17 @@ export const AiFileCard = ({ args, status }: AiFileCardProps) => {
 };
 
 /**
- * Đăng ký Frontend Tool `render_file_card` với CopilotKit.
+ * Đăng ký Frontend Tool `ui_file_card` với CopilotKit. `bod-api` tự xác nhận thẻ đã hiện, nên AI viết tiếp phần tóm tắt.
  * Hỗ trợ cả file mới xuất (`downloadUrl`) lẫn tài liệu nội bộ BOD (`source` + `documentId` từ `list_documents`).
  */
 export const useRenderFileCardTool = (agentId?: string) => {
   useFrontendTool(
     {
-      name: AI_FRONTEND_TOOL_NAMES.RENDER_FILE_CARD,
+      name: AI_FRONTEND_TOOL_NAMES.FILE_CARD,
       agentId,
       description:
         "Display an interactive download and preview card in the chat whenever you generate, export, or cite a downloadable file (PDF, Word, Excel, PowerPoint, or image). Provide attachmentId (att_<uuid>) for a file you generated, or source + documentId returned by list_documents, or downloadUrl.",
       parameters: renderFileCardSchema,
-      followUp: false,
       handler: async (args) => {
         const target = resolveBodFileCardTarget(args);
         return {

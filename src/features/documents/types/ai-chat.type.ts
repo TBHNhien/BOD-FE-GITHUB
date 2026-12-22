@@ -35,6 +35,17 @@ export interface AiChatThreadProps {
   onBusyChange: (busy: boolean) => void;
 }
 
+/** One piece of a saved reply, in the order it was shown: a text or a tool call — `AiChatStep` on the BE. */
+export interface AiChatStep {
+  text?: string | null;
+  toolCallId?: string | null;
+  toolName?: string | null;
+  /** JSON text. */
+  arguments?: string | null;
+  /** JSON text; empty when the user never answered the card. */
+  result?: string | null;
+}
+
 /** One saved question/answer pair — `AiChatExchangeResponse` on the BE. */
 export interface AiChatExchange {
   id: number;
@@ -46,6 +57,8 @@ export interface AiChatExchange {
   /** Empty for text-only exchanges; may be absent on a BE older than the image guide V2. */
   images?: AiChatImage[];
   conversationId: string;
+  /** Texts and cards of the reply; absent on exchanges saved before the BE kept them. */
+  steps?: AiChatStep[] | null;
 }
 
 /** `GET /api/ai/chat/history` — `items` newest first; pass `nextBeforeId` as `beforeId` for older ones. */

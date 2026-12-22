@@ -1,12 +1,15 @@
 import { z } from "zod";
 import { ApiRouters } from "@/shared/api/api-routes";
+import type { AiDocumentRef } from "../../utils/ai-document-rows.utils";
+import { isOfficeFileType } from "../../utils/document-library.utils";
 
 /**
- * Frontend tool riêng của BOD (ngoài bộ GenUI `ui_*` của Diwus trong `../genui`).
+ * Frontend tool riêng của BOD, không thuộc bộ GenUI của Diwus trong `../genui`. Tên phải trùng với `bod-api`;
+ * tiền tố `ui_` cho `bod-api` biết thẻ chỉ để hiển thị, nên AI viết tiếp ngay.
  * CopilotKit tự gửi kèm schema trong `RunAgentInput.tools[]`.
  */
 export const AI_FRONTEND_TOOL_NAMES = {
-  RENDER_FILE_CARD: "render_file_card",
+  FILE_CARD: "ui_file_card",
 } as const;
 
 /**
@@ -37,6 +40,17 @@ export const resolveBackendDocUrl = (
   if (source === "company") return ApiRouters.DOCUMENTS.FILE(documentId);
   if (source === "accounting") return ApiRouters.ACCOUNTING_DOCUMENTS.FILE(documentId);
   return undefined;
+};
+
+/** Như trang thư viện: file Office mở trên SharePoint, file khác mở ngay trong trình duyệt. */
+export const documentOpenUrl = ({ source, documentId, fileType, webUrl }: AiDocumentRef) =>
+  webUrl?.startsWith("https://") && isOfficeFileType(fileType)
+    ? webUrl
+    : resolveBackendDocUrl(source, documentId);
+
+export const documentDownloadUrl = ({ source, documentId }: AiDocumentRef) => {
+  const url = resolveBackendDocUrl(source, documentId);
+  return url && `${url}?download=true`;
 };
 
 export const listDocumentsArgsSchema = z.object({

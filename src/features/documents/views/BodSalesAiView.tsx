@@ -441,6 +441,7 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
           onScroll={(event) => {
             if (event.currentTarget.scrollTop < LOAD_OLDER_THRESHOLD_PX) loadOlder();
           }}
+          data-diagram-bounds
           className="flex-1 overflow-y-auto px-4 py-6 sm:px-8"
         >
           {renderThread()}

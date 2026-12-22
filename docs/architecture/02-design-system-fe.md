@@ -182,6 +182,7 @@ Mọi biểu đồ phân loại (lát donut, cột, đường) lấy màu từ *
 
 - **Ngoại lệ màn 1.3 Kinh Doanh (BOD 15/12/2026):** 3 thẻ Doanh Thu (Dự Án, MebiOS, Chuyển Đổi Số Theo Tỉnh) dùng `StructureDonutCard legendLayout="below-split"` — vòng ở trên (`w-36 max-w-40`), chú giải bên dưới **chia 2 cột ngăn bởi vạch đứt dọc**, đọc theo hàng (1 | 2, 3 | 4, "Khác" cuối cột trái), nhãn 1 dòng (dài thì `…`, rê chuột xem đủ); hai cột dùng chung `DonutLegend columns={2}` trên cả desktop và mobile. Các màn khác giữ `side` (6:6), legend từ 6 mục chia hai cột.
 - `HrDonutCard` khác thiết kế có chủ đích; **không "đồng bộ" nó về bố cục dùng chung** và không sửa `DonutLegend` dùng chung để phục vụ riêng màn này.
+- **Sơ đồ luồng trong câu trả lời AI (`AiFlowDiagram`, màn 5.2 Tương Tác AI):** vẽ khối ` ```mermaid ` dạng `flowchart` bằng `@xyflow/react`, chỉ để xem (không kéo, chọn, phóng to). Ô thứ N lấy màu `CHART_PALETTE[N]`, từ ô thứ 8 dùng `CHART_OTHER_COLOR`; mũi tên mang màu của ô gửi đi. Ô chữ `text-sm`, nhãn mũi tên `text-xs`, không thu nhỏ: rộng quá cột chữ thì xoay ngang ↔ dọc, vẫn rộng thì khung nới ra hai bên tối đa bằng khung chat (phần tử `data-diagram-bounds` gần nhất), quá nữa mới cuộn ngang. Chữ và ô nhập vẫn giữ `max-w-3xl`.
 - Thêm bố cục biểu đồ riêng mới thì ghi vào bảng này để agent sau biết đó là ngoại lệ, không phải lỗi.
 
 ---

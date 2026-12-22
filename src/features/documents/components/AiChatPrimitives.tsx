@@ -1,42 +1,49 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Download } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ApiRouters } from "@/shared/api/api-routes";
-import { AppButton } from "@/shared/components";
 import { AI_FILE_MARKER_RE } from "@/shared/config/ai-agent";
-import { AiMermaidBlock } from "./AiMermaidBlock";
+import { AiFileCard } from "./ai-tools/AiFileCardTool";
+import { AiFlowDiagram } from "./AiFlowDiagram";
 
-const MERMAID_FENCE_RE = /```mermaid[ \t]*\r?\n([\s\S]*?)```/g;
+/** Nuốt luôn dòng trống quanh khối: khối đã có lề riêng, để lại sẽ thành khoảng trắng lớn. */
+const MERMAID_FENCE_RE = /\s*```mermaid[ \t]*\r?\n([\s\S]*?)```\s*/g;
+const INLINE_RE =
+  /(\*\*[^*]+\*\*|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"'()[\]*]*[^\s<>"'()[\]*.,;:!?])/g;
+const LINK_RE = /^(?:\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/\S+))$/;
 
-const BoldText = ({ text }: { text: string }) => (
+const InlineText = ({ text }: { text: string }) => (
   <>
-    {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={i} className="text-foreground font-semibold">
-          {part.slice(2, -2)}
-        </strong>
-      ) : (
-        <span key={i}>{part}</span>
-      ),
-    )}
+    {text.split(INLINE_RE).map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return (
+          <strong key={i} className="text-foreground font-semibold">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      const link = LINK_RE.exec(part);
+      if (link) {
+        return (
+          <a
+            key={i}
+            href={link[2] ?? link[3]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            {link[1] ?? link[3]}
+          </a>
+        );
+      }
+      return <span key={i}>{part}</span>;
+    })}
   </>
 );
 
-const downloadAiFile = (attachmentId: string, fileName: string) => {
-  const link = document.createElement("a");
-  link.href = ApiRouters.AI_CHAT.FILE(attachmentId);
-  link.download = fileName;
-  link.rel = "noopener noreferrer";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-};
-
 /**
- * Renders `**bold**` from an AI reply and turns `[file: name · attachment att_<uuid>]`
- * into a download button; everything else stays plain text (React escapes it).
+ * Renders `**bold**` and http(s) links from an AI reply and turns `[file: name · attachment att_<uuid>]`
+ * into a file card with a download button; everything else stays plain text (React escapes it).
  */
 export const AiInlineBold = ({ text }: { text: string }) => {
   // Chỉ bắt khối mermaid đã đóng đủ ```; khối đang stream dở vẫn hiện dạng chữ.
@@ -46,7 +53,7 @@ export const AiInlineBold = ({ text }: { text: string }) => {
       <>
         {segments.map((segment, i) =>
           i % 2 === 1 ? (
-            <AiMermaidBlock key={i} code={segment.trim()} />
+            <AiFlowDiagram key={i} code={segment.trim()} />
           ) : (
             <AiFileMarkers key={i} text={segment} />
           ),
@@ -62,27 +69,20 @@ const AiFileMarkers = ({ text }: { text: string }) => {
   let cursor = 0;
   for (const match of text.matchAll(AI_FILE_MARKER_RE)) {
     const [marker, fileName, attachmentId] = match;
-    nodes.push(<BoldText key={`t-${cursor}`} text={text.slice(cursor, match.index)} />);
+    nodes.push(<InlineText key={`t-${cursor}`} text={text.slice(cursor, match.index).trimEnd()} />);
     nodes.push(
-      <AppButton
-        key={`f-${match.index}`}
-        type="button"
-        variant="outline"
-        size="sm"
-        className="mx-0.5 my-1 h-auto max-w-full py-1 whitespace-normal"
-        leftIcon={<Download className="size-3.5" />}
-        onClick={() => downloadAiFile(attachmentId, fileName)}
-      >
-        <span className="break-all">{fileName}</span>
-      </AppButton>,
+      <div key={`f-${match.index}`} className="whitespace-normal">
+        <AiFileCard args={{ attachmentId, fileName }} />
+      </div>,
     );
     cursor = match.index + marker.length;
   }
-  nodes.push(<BoldText key={`t-${cursor}`} text={text.slice(cursor)} />);
+  const rest = text.slice(cursor);
+  nodes.push(<InlineText key={`t-${cursor}`} text={cursor > 0 ? rest.trimStart() : rest} />);
   return <>{nodes}</>;
 };
 
-/** Câu trả lời đã lưu; trống khi lượt đó AI chỉ hiện thẻ hoặc biểu mẫu (không lưu lại được). */
+/** Phần chữ của câu trả lời đã lưu, khi không có `steps` để vẽ lại; trống nếu lượt đó AI chỉ hiện thẻ hoặc biểu mẫu. */
 export const AiSavedReply = ({ text }: { text: string }) => {
   const t = useTranslations("documents.ai");
   return text ? (

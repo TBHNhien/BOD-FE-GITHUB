@@ -142,6 +142,13 @@ type FormValues = Record<string, string | number | boolean>;
 /** Field keys from the agent may contain dots; RHF reads dots as paths, so fields use `f<index>` names. */
 const fieldName = (index: number) => `f${index}`;
 
+const formAnswersSchema = z.object({
+  values: z.record(
+    z.string(),
+    z.union([z.string(), z.number(), z.boolean()]).nullish().catch(null),
+  ),
+});
+
 const optionList = (field: FormField) =>
   (field.options ?? []).map((option) =>
     typeof option === "string" ? { value: option, label: option } : option,
@@ -173,13 +180,15 @@ export const GenUiFormView = ({ args, respond, result }: GenUiViewProps<FormArgs
     return z.object(shape);
   }, [args.fields, t]);
 
+  // A reloaded chat mounts the form already answered: show what was sent.
   const defaultValues = useMemo(() => {
+    const answers = formAnswersSchema.safeParse(parseToolResult(result)).data?.values;
     const values: FormValues = {};
     args.fields.forEach((field, index) => {
-      values[fieldName(index)] = field.type === "boolean" ? false : "";
+      values[fieldName(index)] = answers?.[field.key] ?? (field.type === "boolean" ? false : "");
     });
     return values;
-  }, [args.fields]);
+  }, [args.fields, result]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema) as never,

@@ -69,6 +69,16 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       <FieldSkeleton />
       <FieldSkeleton tall />
     </FormSectionSkeleton>
+    {!summary && (
+      // Khối Gói Dịch Vụ lưu tạm của màn tạo: tiêu đề + nút Thêm gói + dòng gợi ý.
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Skeleton className="h-4 w-44" />
+          <Skeleton className="h-9 w-28 rounded-full" />
+        </div>
+        <Skeleton className="h-4 w-80 max-w-full" />
+      </div>
+    )}
     <ProductDocumentsSkeleton />
     {summary && (
       <>

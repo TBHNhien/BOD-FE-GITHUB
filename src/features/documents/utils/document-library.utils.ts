@@ -49,6 +49,9 @@ const OFFICE_FILE_TYPES: ReadonlySet<string> = new Set([
   "XLS",
 ]);
 
+export const isOfficeFileType = (fileType: string | undefined): boolean =>
+  OFFICE_FILE_TYPES.has(fileType?.toUpperCase() ?? "");
+
 /** Link SharePoint của tài liệu / thư mục, chỉ nhận `https://` để không mở link lạ từ dữ liệu đồng bộ. */
 export const sharePointUrlOf = (
   doc: Pick<CompanyDocument, "source" | "externalWebUrl">,
@@ -59,7 +62,7 @@ export const sharePointUrlOf = (
 
 /** File Office có link SharePoint: bấm mở SharePoint thay vì tải về. */
 export const opensOnSharePoint = (doc: CompanyDocument): boolean =>
-  sharePointUrlOf(doc) !== null && OFFICE_FILE_TYPES.has(doc.fileType.toUpperCase());
+  sharePointUrlOf(doc) !== null && isOfficeFileType(doc.fileType);
 
 /** Link sang chat AI kèm câu hỏi điền sẵn (`?ask=`); chat chỉ điền vào ô nhập, không tự gửi. */
 export const buildAskAiHref = (chatPath: string, prompt: string): string =>

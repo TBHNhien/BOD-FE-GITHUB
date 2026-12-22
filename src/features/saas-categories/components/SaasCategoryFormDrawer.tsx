@@ -66,6 +66,13 @@ export interface SaasCategoryFormDrawerProps {
   /** Thứ tự gợi ý cho gói mới (VD: số gói hiện tại + 1). */
   defaultSortOrder?: number;
   onSaved?: (record: SaasCategoryRecord | null) => void;
+  /** Chế độ lưu tạm (màn tạo sản phẩm): không gọi API, trả giá trị form cho nơi gọi. */
+  draft?: SaasCategoryDraftMode;
+}
+
+export interface SaasCategoryDraftMode {
+  values?: SaasCategoryFormValues;
+  onSave: (values: SaasCategoryFormValues) => void;
 }
 
 const SaasCategoryFormBody = ({
@@ -76,6 +83,7 @@ const SaasCategoryFormBody = ({
   onClose,
   onSaved,
   onPendingChange,
+  draft,
 }: {
   record: SaasCategoryRecord | null;
   lockedProduct?: LockedSaasProduct;
@@ -84,6 +92,7 @@ const SaasCategoryFormBody = ({
   onClose: () => void;
   onSaved?: (record: SaasCategoryRecord | null) => void;
   onPendingChange: (pending: boolean) => void;
+  draft?: SaasCategoryDraftMode;
 }) => {
   const t = useTranslations("saasCategories");
   const tPh = useTranslations("placeholders");
@@ -104,13 +113,15 @@ const SaasCategoryFormBody = ({
   });
   const source = detail.data ?? record;
 
-  const initialDefaults: SaasCategoryFormValues = source
-    ? toSaasCategoryFormValues(source)
-    : {
-        ...SAAS_CATEGORY_FORM_DEFAULTS,
-        productId: lockedProduct ? String(lockedProduct.id) : SAAS_PACKAGE_PRODUCT_NONE,
-        sortOrder: String(Math.max(0, defaultSortOrder)),
-      };
+  const initialDefaults: SaasCategoryFormValues = draft?.values
+    ? draft.values
+    : source
+      ? toSaasCategoryFormValues(source)
+      : {
+          ...SAAS_CATEGORY_FORM_DEFAULTS,
+          productId: lockedProduct ? String(lockedProduct.id) : SAAS_PACKAGE_PRODUCT_NONE,
+          sortOrder: String(Math.max(0, defaultSortOrder)),
+        };
 
   const form = useForm<SaasCategoryFormValues>({
     resolver: zodResolver(saasCategorySchema),
@@ -151,14 +162,19 @@ const SaasCategoryFormBody = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) =>
-      isEdit
+    action: async (values) => {
+      if (draft) {
+        draft.onSave(values);
+        return { result: true, statusCode: 200, message: "", data: null };
+      }
+      return isEdit
         ? updateSaasCategory(record.id, toSaasCategoryWrite(values))
-        : createSaasCategory(toSaasCategoryWrite(values)),
+        : createSaasCategory(toSaasCategoryWrite(values));
+    },
     fieldMapping: SAAS_CATEGORY_FORM_FIELD_MAP,
-    successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
+    successMessage: draft ? undefined : isEdit ? t("updatedSuccess") : t("createdSuccess"),
     onSuccess: async (saved) => {
-      await refreshSaasCategoryConsumers(queryClient);
+      if (!draft) await refreshSaasCategoryConsumers(queryClient);
       onSaved?.(saved ?? null);
       onClose();
     },
@@ -351,6 +367,7 @@ export const SaasCategoryFormDrawer = ({
   lockedProduct,
   defaultSortOrder = 0,
   onSaved,
+  draft,
 }: SaasCategoryFormDrawerProps) => {
   const t = useTranslations("saasCategories");
   const tCommon = useTranslations("common");
@@ -408,6 +425,7 @@ export const SaasCategoryFormDrawer = ({
           onClose={() => onOpenChange(false)}
           onSaved={onSaved}
           onPendingChange={setPending}
+          draft={draft}
         />
       )}
     </FormDrawer>
