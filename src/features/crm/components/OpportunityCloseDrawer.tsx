@@ -468,6 +468,7 @@ export const OpportunityCloseDrawer = ({
                 <div className="space-y-1.5">
                   <SelectField
                     name="projectId"
+                    tooltip={tTip("crm.closeWonProject")}
                     label={t("opportunities.fields.project")}
                     searchable
                     options={[
@@ -486,9 +487,9 @@ export const OpportunityCloseDrawer = ({
                   <>
                     <InputField
                       name="projectName"
+                      tooltip={tTip("crm.closeWonProjectName")}
                       placeholder={tPh("projectName")}
                       label={t("opportunities.fields.projectName")}
-                      helperText={t("opportunities.hints.projectNameDefault")}
                     />
                     <TextareaField
                       name="projectDescription"
@@ -498,11 +499,13 @@ export const OpportunityCloseDrawer = ({
                     />
                     <DatePickerField
                       name="projectStartDate"
+                      tooltip={tTip("crm.closeWonStartDate")}
                       label={t("opportunities.fields.projectStartDate")}
                     />
                     {owners.length > 0 ? (
                       <SelectField
                         name="managerUserId"
+                        tooltip={tTip("crm.closeWonManager")}
                         label={t("opportunities.fields.managerUserId")}
                         searchable
                         options={[
@@ -519,6 +522,7 @@ export const OpportunityCloseDrawer = ({
                 {partnerNeedsProvince ? (
                   <SelectField
                     name="provinceId"
+                    tooltip={tTip("crm.closeWonProvince")}
                     label={t("opportunities.fields.provinceId")}
                     searchable
                     required
@@ -538,6 +542,7 @@ export const OpportunityCloseDrawer = ({
               <>
                 <SelectField
                   name="productId"
+                  tooltip={tTip("subscription.closeWonProduct")}
                   label={t("opportunities.fields.saasProduct")}
                   required
                   options={[
@@ -610,6 +615,7 @@ export const OpportunityCloseDrawer = ({
                   />
                   <TextareaField<CloseWonValues>
                     name="costNote"
+                    tooltip={tTip("crm.costNote")}
                     placeholder={tPh("costNote")}
                     label={tFinance("note")}
                     rows={3}
@@ -675,6 +681,7 @@ export const OpportunityCloseDrawer = ({
           >
             <TextareaField
               name="lostReason"
+              tooltip={tTip("crm.lostReason")}
               placeholder={tPh("lostReason")}
               label={t("opportunities.fields.lostReason")}
               required

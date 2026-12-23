@@ -32,6 +32,15 @@ export const resolveExpenseCategoryColor = (categoryId: number, categoryCode?: s
   return FALLBACK_PALETTE[index] ?? FALLBACK_PALETTE[0];
 };
 
+/** Khoá `fieldTooltips.expense.*` theo mã nhóm; nhóm tự tạo dùng chung một giải thích. */
+export const expenseTooltipKey = (
+  categoryCode: string,
+): ExpenseCategorySeedCode | "COMMISSION" | "custom" => {
+  const code = categoryCode.toUpperCase();
+  if (isExpenseCategorySeedCode(code)) return code;
+  return code === "COMMISSION" || code === "HOA_HONG" ? "COMMISSION" : "custom";
+};
+
 export const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1));
 
 /** 6 năm: năm sau → 4 năm trước, cho ô chọn năm. */

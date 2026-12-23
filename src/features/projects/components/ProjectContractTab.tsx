@@ -197,6 +197,7 @@ export const ProjectContractTab = ({
               />
               <SelectField<ContractFormValues>
                 name="status"
+                tooltip={tTip("project.contractStatus")}
                 label={t("fields.status")}
                 options={statusOptions}
                 disabled={!canEdit}
@@ -213,6 +214,7 @@ export const ProjectContractTab = ({
               />
               <DatePickerField<ContractFormValues>
                 name="effectiveDate"
+                tooltip={tTip("project.contractEffectiveDate")}
                 label={t("fields.effectiveDate")}
                 required={status === "EFFECTIVE"}
               />

@@ -96,6 +96,7 @@ export const ProjectDocumentsTab = ({
   const t = useTranslations("projects.documents");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const { can } = usePermissions();
   // Lookup cần Project.ReadAll — thiếu quyền thì dùng danh sách mã FE đã biết.
   const lookupsQuery = useQuery({
@@ -369,6 +370,7 @@ export const ProjectDocumentsTab = ({
           >
             <SelectField<DocumentFormValues>
               name="type"
+              tooltip={tTip("project.documentType")}
               label={t("fields.type")}
               required
               options={typeOptions}
@@ -406,6 +408,7 @@ export const ProjectDocumentsTab = ({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <SelectField<DocumentFormValues>
                 name="documentStatus"
+                tooltip={tTip("project.documentStatus")}
                 label={t("fields.status")}
                 options={[
                   { value: NONE, label: t("statusUnset") },
@@ -420,6 +423,7 @@ export const ProjectDocumentsTab = ({
             {selectedType === "ACCEPTANCE" && (
               <SelectField<DocumentFormValues>
                 name="phaseId"
+                tooltip={tTip("project.documentPhase")}
                 label={t("fields.phase")}
                 options={[
                   { value: NONE, label: t("noPhase") },

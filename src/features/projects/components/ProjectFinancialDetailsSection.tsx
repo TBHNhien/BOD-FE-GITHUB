@@ -238,6 +238,9 @@ export const ProjectFinancialDetailsSection = ({
       <MoneyField<CostValues>
         key={category}
         name={category}
+        tooltip={tTip(
+          category === "INFRA_CLOUD" ? "project.infraCloudCost" : "project.operationsCost",
+        )}
         label={t(`categories.${category}`)}
         placeholder={suggested !== null ? formatVndCompact(suggested) : undefined}
         helperText={helperText}

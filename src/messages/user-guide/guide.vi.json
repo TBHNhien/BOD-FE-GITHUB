@@ -882,9 +882,14 @@
       ],
       "unused": [
         [
-          "Hợp đồng: Người ký hai bên, Ngày ký / hiệu lực",
+          "Trạng thái thanh toán giai đoạn",
+          "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → thẻ giai đoạn",
+          "Ô hiện trên thẻ giai đoạn nhưng bị khoá (chỉ xem, không sửa được); màn BOD không hiện, không dùng để tính Công nợ."
+        ],
+        [
+          "Hợp đồng: Người ký hai bên, Ngày hiệu lực",
           "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn",
-          "Chỉ Giá trị chưa thuế được dùng để tính."
+          "Chỉ Giá trị chưa thuế được dùng để tính. Ngày ký được dùng ở Phân Bổ Khách Hàng Theo Mảng khi dự án chưa có Ngày bắt đầu."
         ],
         [
           "Phụ lục, SoW, Nghiệm thu: các ô mô tả dạng chữ (Nội dung thay đổi, Phạm vi, Bàn giao, Tiêu chí, Kết quả chung…)",
@@ -1733,9 +1738,14 @@
       ],
       "unused": [
         [
-          "Hợp đồng: Ngày ký / hiệu lực",
+          "Trạng thái thanh toán giai đoạn",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn → thẻ giai đoạn",
+          "Ô hiện trên thẻ giai đoạn nhưng bị khoá (chỉ xem, không sửa được); màn BOD không hiện, không dùng để tính Công nợ."
+        ],
+        [
+          "Hợp đồng: Ngày hiệu lực",
           "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn",
-          "Chỉ Giá trị chưa thuế được dùng để tính."
+          "Chỉ Giá trị chưa thuế được dùng để tính. Ngày ký được dùng ở Phân Bổ Khách Hàng Theo Mảng khi dự án chưa có Ngày bắt đầu."
         ],
         [
           "Phụ lục, SoW, Nghiệm thu: các ô mô tả dạng chữ",

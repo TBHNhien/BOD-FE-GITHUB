@@ -41,6 +41,7 @@ const CategoryFormBody = ({
   const t = useTranslations("accountingDocuments.categories");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isEdit = record !== null;
 
@@ -101,10 +102,10 @@ const CategoryFormBody = ({
         />
         <InputField<AccountingCategoryFormValues>
           name="sortOrder"
+          tooltip={tTip("accounting.categorySortOrder")}
           placeholder={tPh("sortOrder")}
           label={t("fields.sortOrder")}
           inputMode="numeric"
-          helperText={t("hints.sortOrder")}
         />
         <SwitchField<AccountingCategoryFormValues>
           name="isActive"

@@ -38,6 +38,7 @@ const BudgetFormBody = ({
   const t = useTranslations("ai.budgetForm");
   const tPh = useTranslations("placeholders");
   const tActions = useTranslations("ai.overBudgetActions");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
 
   const form = useForm<AiProductBudgetFormValues>({
@@ -77,16 +78,17 @@ const BudgetFormBody = ({
         </p>
         <InputField<AiProductBudgetFormValues>
           name="monthlyBudget"
+          tooltip={tTip("ai.monthlyBudget")}
           placeholder={tPh("monthlyBudget")}
           label={t("monthlyBudget")}
           type="number"
           min={0}
           unit="USD"
-          helperText={t("monthlyBudgetHint")}
           required
         />
         <SelectField<AiProductBudgetFormValues>
           name="overBudgetAction"
+          tooltip={tTip("ai.overBudgetAction")}
           label={t("overBudgetAction")}
           options={AI_OVER_BUDGET_ACTIONS.map((action) => ({
             value: action,

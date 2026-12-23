@@ -154,9 +154,9 @@ const OrgUnitFormBody = ({
         ) : (
           <InputField<OrgUnitFormValues>
             name="code"
+            tooltip={tTip("catalog.orgCode")}
             label={t("fields.code")}
             placeholder={t("placeholders.code")}
-            helperText={t("hints.code")}
           />
         )}
         <InputField<OrgUnitFormValues>

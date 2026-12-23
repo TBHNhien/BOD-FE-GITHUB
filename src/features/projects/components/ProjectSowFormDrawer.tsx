@@ -35,6 +35,7 @@ export const ProjectSowFormDrawer = ({
 }) => {
   const t = useTranslations("projects.sows");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const projectId = String(project.id);
   const refresh = useProjectDossierRefresh(projectId);
 
@@ -102,9 +103,9 @@ export const ProjectSowFormDrawer = ({
         >
           <InputField<SowFormValues>
             name="number"
+            tooltip={tTip("sow.number")}
             label={t("fields.number")}
             placeholder={t("autoNumber")}
-            helperText={t("fields.numberHint")}
           />
           <ProjectSowContentFields projectId={projectId} open={open} phases={phases} />
         </form>

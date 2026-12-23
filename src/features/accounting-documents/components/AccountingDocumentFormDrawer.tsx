@@ -68,6 +68,7 @@ const AccountingDocumentFormBody = ({
   const t = useTranslations("accountingDocuments");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
   const isEdit = record !== null;
@@ -153,6 +154,7 @@ const AccountingDocumentFormBody = ({
         )}
         <SelectField<AccountingDocumentFormValues>
           name="categoryId"
+          tooltip={tTip("accounting.category")}
           label={t("fields.category")}
           disabled={Boolean(parent)}
           options={options}
@@ -168,6 +170,7 @@ const AccountingDocumentFormBody = ({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <InputField<AccountingDocumentFormValues>
             name="year"
+            tooltip={tTip("accounting.year")}
             placeholder={tPh("year")}
             label={t("fields.year")}
             inputMode="numeric"
@@ -175,16 +178,18 @@ const AccountingDocumentFormBody = ({
           />
           <InputField<AccountingDocumentFormValues>
             name="periodLabel"
+            tooltip={tTip("accounting.periodLabel")}
             label={t("fields.periodLabel")}
             placeholder={t("placeholders.periodLabel")}
           />
           <DatePickerField<AccountingDocumentFormValues>
             name="documentDate"
+            tooltip={tTip("accounting.documentDate")}
             label={t("fields.documentDate")}
-            helperText={isEdit ? undefined : t("hints.documentDate")}
           />
           <SelectField<AccountingDocumentFormValues>
             name="status"
+            tooltip={tTip("accounting.status")}
             label={t("fields.status")}
             options={ACCOUNTING_DOCUMENT_STATUSES.map((s) => ({
               value: s,

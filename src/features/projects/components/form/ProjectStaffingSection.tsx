@@ -20,6 +20,11 @@ interface StaffingRow {
   defaultUnitCost: number | null;
   /** Vai trò đã gán cho dự án nhưng nay ngừng sử dụng — vẫn hiện để không mất dữ liệu. */
   inactive: boolean;
+  /**
+   * Số người ô nhập tự điền khi form chưa có giá trị. Dự án cũ (BE trả `resourceRoleId = null`) lấy số đang lưu
+   * theo mã vai trò: ô nhập chạy trước effect ghép dữ liệu cũ bên dưới, điền 0 thì số cũ không bao giờ hiện.
+   */
+  initialQuantity: number;
 }
 
 /**
@@ -31,6 +36,11 @@ const buildRows = (
   project: ProjectDetail | undefined,
   catalogLoaded: boolean,
 ): StaffingRow[] => {
+  const legacyQuantityByCode = new Map(
+    (project?.resources?.items ?? [])
+      .filter((item) => typeof item.resourceRoleId !== "number")
+      .map((item) => [item.role, Math.max(0, item.quantity ?? item.count ?? 0)]),
+  );
   const rows: StaffingRow[] = [...catalog]
     .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))
     .map((role) => ({
@@ -38,6 +48,7 @@ const buildRows = (
       name: role.name,
       defaultUnitCost: role.defaultUnitCost,
       inactive: false,
+      initialQuantity: legacyQuantityByCode.get(role.code) ?? 0,
     }));
   const seen = new Set(rows.map((row) => row.key));
   for (const item of project?.resources?.items ?? []) {
@@ -50,6 +61,7 @@ const buildRows = (
       name: item.roleName || item.role,
       defaultUnitCost: item.defaultUnitCost ?? null,
       inactive: catalogLoaded,
+      initialQuantity: Math.max(0, item.quantity ?? item.count ?? 0),
     });
   }
   return rows;
@@ -140,7 +152,7 @@ export const ProjectStaffingSection = ({ project }: { project?: ProjectDetail })
                 tooltip={tTips("headcount")}
                 type="number"
                 min={0}
-                initialValue={0}
+                initialValue={row.initialQuantity}
               />
             </div>
           ))}

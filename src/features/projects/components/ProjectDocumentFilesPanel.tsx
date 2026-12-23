@@ -65,6 +65,7 @@ export const ProjectDocumentFilesPanel = ({
 }) => {
   const t = useTranslations("projects.dossier.files");
   const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
   const { confirmDestructive } = useConfirm();
   const inputRef = useRef<HTMLInputElement>(null);
   const [selected, setSelected] = useState<File[]>([]);
@@ -282,6 +283,7 @@ export const ProjectDocumentFilesPanel = ({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <SelectField<DocumentUploadFormValues>
                 name="fileRole"
+                tooltip={tTip("project.fileRole")}
                 label={t("role")}
                 options={roleOptions}
                 required

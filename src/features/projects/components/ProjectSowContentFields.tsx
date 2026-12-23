@@ -31,6 +31,7 @@ export const ProjectSowContentFields = ({
 }) => {
   const t = useTranslations("projects.sows");
   const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
 
   const addendaQuery = useQuery({
     ...projectQueries.addenda(projectId, { ...DOSSIER_LIST_PARAMS, status: "SIGNED" }),
@@ -65,43 +66,49 @@ export const ProjectSowContentFields = ({
       />
       <MultiSelectField<SowVersionFormValues>
         name="phaseIds"
+        tooltip={tTip("sow.phaseIds")}
         showSelectAll
         label={t("fields.phaseIds")}
         options={phaseOptions}
         emptyText={t("fields.phaseIdsEmpty")}
-        helperText={t("fields.phaseIdsHint")}
       />
       <SelectField<SowVersionFormValues>
         name="basisAddendumId"
+        tooltip={tTip("sow.basisAddendumId")}
         label={t("fields.basisAddendumId")}
         options={basisOptions}
       />
       <TextareaField<SowVersionFormValues>
         name="scopeText"
+        tooltip={tTip("sow.scopeText")}
         placeholder={tPh("scopeText")}
         label={t("fields.scopeText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="deliverablesText"
+        tooltip={tTip("sow.deliverablesText")}
         placeholder={tPh("deliverablesText")}
         label={t("fields.deliverablesText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="acceptanceCriteriaText"
+        tooltip={tTip("sow.acceptanceCriteriaText")}
         placeholder={tPh("acceptanceCriteriaText")}
         label={t("fields.acceptanceCriteriaText")}
         rows={4}
       />
       <TextareaField<SowVersionFormValues>
         name="outOfScopeText"
+        tooltip={tTip("sow.outOfScopeText")}
         placeholder={tPh("outOfScopeText")}
         label={t("fields.outOfScopeText")}
         rows={3}
       />
       <TextareaField<SowVersionFormValues>
         name="customerResponsibilitiesText"
+        tooltip={tTip("sow.customerResponsibilitiesText")}
         placeholder={tPh("customerResponsibilitiesText")}
         label={t("fields.customerResponsibilitiesText")}
         rows={3}

@@ -42,6 +42,7 @@ interface LeadDatesDrawerProps {
 export const LeadDatesDrawer = ({ open, onOpenChange, lead }: LeadDatesDrawerProps) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const isConverted = lead.status === "CONVERTED";
 
@@ -115,6 +116,7 @@ export const LeadDatesDrawer = ({ open, onOpenChange, lead }: LeadDatesDrawerPro
         >
           <DatePickerField
             name="createdAt"
+            tooltip={tTip("crm.leadCreatedAt")}
             label={t("leads.fields.createdAtLead")}
             required
             minDate={CRM_DATE_MIN}
@@ -123,6 +125,7 @@ export const LeadDatesDrawer = ({ open, onOpenChange, lead }: LeadDatesDrawerPro
           {isConverted && (
             <DatePickerField
               name="convertedAt"
+              tooltip={tTip("crm.leadConvertedAtEdit")}
               label={t("leads.fields.convertedAt")}
               minDate={CRM_DATE_MIN}
               maxDate={CRM_DATE_MAX}

@@ -66,6 +66,7 @@ export const ProjectAcceptanceFormDrawer = ({
   const tPh = useTranslations("placeholders");
   const tSows = useTranslations("projects.sows");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const projectId = String(project.id);
   const refresh = useProjectDossierRefresh(projectId);
   const isEdit = acceptanceId !== null;
@@ -244,11 +245,11 @@ export const ProjectAcceptanceFormDrawer = ({
           />
           <MultiSelectField<AcceptanceFormValues>
             name="basisAddendumIds"
+            tooltip={tTip("acceptance.basisAddendumIds")}
             label={t("fields.basisAddendumIds")}
             options={addendumOptions}
             loading={addendaQuery.isPending}
             emptyText={t("fields.basisAddendumIdsEmpty")}
-            helperText={t("fields.basisAddendumIdsHint")}
           />
 
           <div className="flex items-center justify-between gap-3">
@@ -286,6 +287,7 @@ export const ProjectAcceptanceFormDrawer = ({
                   />
                   <SelectField<AcceptanceFormValues>
                     name={`phases.${index}.valueKind`}
+                    tooltip={tTip("acceptance.valueKind")}
                     label={t("fields.valueKind")}
                     options={valueKindOptions}
                     required
@@ -293,6 +295,7 @@ export const ProjectAcceptanceFormDrawer = ({
                   {valueKind === "MONETARY" && (
                     <MoneyField<AcceptanceFormValues>
                       name={`phases.${index}.acceptedValue`}
+                      tooltip={tTip("acceptance.acceptedValue")}
                       placeholder={tPh("money")}
                       label={t("fields.acceptedValue")}
                       currency={currency}
@@ -301,25 +304,27 @@ export const ProjectAcceptanceFormDrawer = ({
                   )}
                   <MultiSelectField<AcceptanceFormValues>
                     name={`phases.${index}.sowVersionIds`}
+                    tooltip={tTip("acceptance.sowVersionIds")}
                     label={t("fields.sowVersionIds")}
                     options={versionOptionsFor(watchedPhases?.[index]?.phaseId ?? "")}
                     loading={sowsQuery.isPending}
                     emptyText={t("fields.sowVersionIdsEmpty")}
-                    helperText={t("fields.sowVersionIdsHint")}
                   />
                   <SwitchField<AcceptanceFormValues>
                     name={`phases.${index}.completesPhaseScope`}
+                    tooltip={tTip("acceptance.completesPhaseScope")}
                     label={t("fields.completesPhaseScope")}
-                    description={t("fields.completesPhaseScopeHint")}
                   />
                   <TextareaField<AcceptanceFormValues>
                     name={`phases.${index}.remainingIssues`}
+                    tooltip={tTip("acceptance.remainingIssues")}
                     placeholder={tPh("remainingIssues")}
                     label={t("fields.remainingIssues")}
                     rows={2}
                   />
                   <DatePickerField<AcceptanceFormValues>
                     name={`phases.${index}.issueDueDate`}
+                    tooltip={tTip("acceptance.issueDueDate")}
                     label={t("fields.issueDueDate")}
                   />
                   {editable && phaseLines.fields.length > 1 && (

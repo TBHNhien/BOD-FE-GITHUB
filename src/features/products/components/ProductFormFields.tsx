@@ -54,6 +54,7 @@ export const ProductFormFields = ({
   const tStatus = useTranslations("products.status");
   const tPricing = useTranslations("products.pricing");
   const tFinance = useTranslations("products.initialCostForm");
+  const tTip = useTranslations("fieldTooltips");
 
   const { can } = usePermissions();
   const queryClient = useQueryClient();
@@ -188,12 +189,14 @@ export const ProductFormFields = ({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <SelectField<ProductFormValues>
             name="status"
+            tooltip={tTip("product.status")}
             label={tFields("status")}
             options={statusOptions}
             required
           />
           <SelectField<ProductFormValues>
             name="pricingModel"
+            tooltip={tTip("product.pricingModel")}
             label={tFields("pricingModel")}
             options={pricingOptions}
           />
@@ -216,9 +219,9 @@ export const ProductFormFields = ({
           <div className="w-full max-w-sm">
             <MoneyField<ProductFormValues>
               name="initialCost"
+              tooltip={tTip("product.initialCost")}
               placeholder={tPh("money")}
               label={tFinance("amount")}
-              helperText={tFinance("dateHint")}
             />
           </div>
         )}
@@ -226,6 +229,7 @@ export const ProductFormFields = ({
         <div className="space-y-2">
           <MultiSelectField<ProductFormValues>
             name="industryIds"
+            tooltip={tTip("product.industryIds")}
             showSelectAll
             label={tFields("industries")}
             options={industryOptions}
@@ -262,6 +266,7 @@ export const ProductFormFields = ({
         {mode === "create" && (
           <MultiSelectField<ProductFormValues>
             name="partnerIds"
+            tooltip={tTip("product.partnerIds")}
             label={tFields("partners")}
             options={partnerOptions}
             loading={lookupsLoading}

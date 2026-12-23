@@ -65,14 +65,24 @@
       "endDate": "Subscription expiry date. The Needs renewal group on the MebiOS screen uses this date.",
       "status": "Only New, Active or Renewed subscriptions between Start date and End date count as running. Canceled or Inactive ones are not counted.",
       "renewedAt": "Most recent renewal date, kept for reference only. The Needs renewal group uses End date, not this field.",
-      "package": "Plan the customer bought. Leave MRR / cycle empty to let the system calculate them from the plan or the closed value."
+      "package": "Plan the customer bought. Leave MRR / cycle empty to let the system calculate them from the plan or the closed value.",
+      "category": "The plan the customer signed up for, from the selected product's plans. Its monthly price is used to suggest the MRR.",
+      "mrr": "Monthly subscription revenue after discounts. Added to MebiOS revenue for each month the subscription is running.",
+      "closeWonProduct": "The MebiOS product the customer bought. The plans below come from this product."
     },
     "saasFinance": {
       "dueDate": "Date the customer must pay this receivable.",
       "receivedDate": "Date the money was actually received.",
       "serviceFrom": "Start of the service period of this receivable. Kept for reference only.",
       "serviceTo": "End of the service period of this receivable. Kept for reference only.",
-      "contractValue": "MebiOS contract value, used by the Financial Overview block on the MebiOS screen."
+      "contractValue": "MebiOS contract value, used by the Financial Overview block on the MebiOS screen.",
+      "mode": "Create contract: the value the customer signed. Create payment schedule: what the customer will owe. Record receipt: money received. Do them in this order.",
+      "subscription": "The subscription to enter finances for. The contracts and schedules below belong to it.",
+      "contract": "Only confirmed contracts of the selected subscription are listed.",
+      "scheduleAmount": "The amount the customer owes for this schedule. It is not counted as collected until a receipt is recorded.",
+      "schedule": "The schedule this payment is for. Only schedules with an outstanding balance are listed.",
+      "receiptAmount": "The amount received this time. It can be less than the outstanding balance but not more. Added to Total Collected.",
+      "signedAt": "The contract signing date. Total Value on the MebiOS screen counts contracts by this date."
     },
     "project": {
       "customer": "Main customer of the project, used by the Customer block and Customer 360°. A Digital Transformation customer (with a province) puts the project revenue in the Digital Transformation segment.",
@@ -84,12 +94,27 @@
       "receivedAmount": "Money collected for the phase (excl. VAT). Revenue = sum of Collected of phases whose Acceptance / payment date falls in the period. A project with any phase missing Collected is skipped in the Revenue chart.",
       "acceptedDate": "Decides which month the phase's Collected amount is counted in on revenue reports.",
       "contractValue": "Contract value excl. tax. This is the contract figure used for calculations on BOD screens.",
-      "signedDate": "Signing date of the main contract, used by the Customer Allocation by Segment block.",
+      "signedDate": "Signing date of the main contract. Customers By Segment uses it when the project has no start date.",
       "valueDelta": "Amount that increases (+) or decreases (−) the contract value.",
       "progressPercent": "Actual completion %, shown on the progress bar in the Project List.",
       "scheduleStatus": "Status against plan, used by the Status block on the Projects screen.",
       "personnelCost": "Not typed in: the system calculates Σ Quantity × Default cost of each role in Staffing.",
-      "otherCost": "Other project costs, added to the Cost Breakdown total."
+      "otherCost": "Other project costs, added to the Cost Breakdown total.",
+      "infraCloudCost": "Infrastructure, server and cloud cost of the project. The suggestion = the month's Infrastructure & cloud item in Company expenses, split evenly across active projects/DX. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "operationsCost": "Operating cost allocated to the project. The suggestion = the month's Operations item in Company expenses, split evenly across active projects/DX. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "actualEndDate": "The date the project actually ended. When set, BOD screens show it instead of the planned end date.",
+      "description": "Short summary of the project's scope and context. BOD screens use it when the project objective is empty.",
+      "objective": "The outcome the project must achieve, shown in Project Information on the BOD screen. If empty, the description is shown.",
+      "contractStatus": "Status of the main contract. Anything other than Draft needs a signed date; Effective needs an effective date.",
+      "contractEffectiveDate": "The date the contract takes effect. Required when the status is Effective. For reference only, not used in calculations.",
+      "phaseAcceptanceStatus": "Accepted phases appear as a solid green line on the BOD screen; other statuses are dashed gray. This does not decide the month revenue is recorded.",
+      "plannedProgress": "The percentage that should have been reached by plan. Leave empty if there is no plan. BOD screens show only the actual percentage.",
+      "progressSummary": "Summary of work done in the reporting period. Kept in Progress History, not shown on BOD screens.",
+      "progressBlockers": "What is slowing the project down and what help is needed. Kept in Progress History, not shown on BOD screens.",
+      "documentType": "Decides the group on the BOD screen: SoW goes to the SOW group, all other types go to Contract Documents.",
+      "documentStatus": "Signing or reconciliation status of the document, used to track paperwork.",
+      "documentPhase": "The phase this acceptance record belongs to.",
+      "fileRole": "Draft: not signed yet. Signed copy: the document with signatures. Confirmation evidence: an email or other proof of agreement. Supporting: additional material."
     },
     "catalog": {
       "resourceRoleCost": "Cost of one member in this role. Changing it updates the Personnel cost of every project using the role.",
@@ -99,7 +124,109 @@
       "orgParent": "Parent unit in the Org Chart. Choose None for the root unit.",
       "expensePeriodType": "Monthly: the expense belongs to one month. Yearly only: the expense covers the whole year, not tied to a month.",
       "userRole": "The role decides which screens the user can see and act on.",
-      "sortOrder": "Lower numbers are shown first."
+      "sortOrder": "Lower numbers are shown first.",
+      "orgCode": "Short code of the unit, up to 50 characters, no spaces. Leave empty to generate it from the name.",
+      "packageProduct": "The product this plan belongs to. The plan can only be chosen for subscriptions of that product.",
+      "resourceRoleSortOrder": "Lower numbers come first in the project form."
+    },
+    "addendum": {
+      "affectsValue": "Turn on if the addendum increases or decreases the contract value, then enter the value adjustment.",
+      "effectiveDate": "The date the addendum takes effect. Required before recording its signature.",
+      "newExpiryDate": "The contract's new expiry date. Fill in only when the addendum extends or shortens the term."
+    },
+    "acceptance": {
+      "basisAddendumIds": "Signed addenda this acceptance record is based on. Leave empty if it relies only on the main contract.",
+      "valueKind": "Monetary: accepted together with an amount. Technical only: confirms requirements are met, with no amount.",
+      "acceptedValue": "The amount accepted for the phase in this record. It is not money received; enter that in the phase's received amount.",
+      "sowVersionIds": "SOW versions checked against during acceptance. Only confirmed versions of the phase can be selected.",
+      "completesPhaseScope": "Turn on if this acceptance completes the entire phase scope. Leave off for a partial acceptance.",
+      "remainingIssues": "Work still to be resolved after acceptance. Leave empty if there is none.",
+      "issueDueDate": "The date by which the remaining issues must be resolved."
+    },
+    "sow": {
+      "number": "Number of the SOW (statement of work). Leave empty to let the system generate it (SOW-01, SOW-02…).",
+      "phaseIds": "Phases covered by this SOW. At least one is needed before confirming.",
+      "basisAddendumId": "The addendum that created or changed this scope. Leave empty if the scope follows the main contract.",
+      "scopeText": "The work Mebisoft must do under this SOW.",
+      "deliverablesText": "Concrete items handed to the customer: software, documents, training sessions…",
+      "acceptanceCriteriaText": "Conditions for the customer to accept the work. Use criteria that can be measured or checked.",
+      "outOfScopeText": "Work not included in the SOW. State it clearly to avoid extra work outside the agreement.",
+      "customerResponsibilitiesText": "What the customer must provide or do: data, accounts, a contact person…"
+    },
+    "sign": {
+      "signedDate": "The date the parties signed, as written on the document.",
+      "confirmedDate": "The date the customer confirmed agreement with this content.",
+      "effectiveDate": "The date the signed content takes effect. It can differ from the signed date.",
+      "confirmationMethod": "How the customer confirmed. Signed document: also needs the document signed date. Other: needs a confirmation description.",
+      "documentSignedDate": "The date written on the signed confirmation document.",
+      "confirmationDescription": "Who confirmed, through which channel, and the key points. Required when the confirmation method is Other.",
+      "missingSignedCopyReason": "Fill in only if the signed copy cannot be attached yet. The document is recorded as missing its signed copy, with this reason."
+    },
+    "product": {
+      "status": "Operating status of the product, shown in Product Information.",
+      "pricingModel": "How the product is charged, used for grouping and filtering. Actual prices are set on each MebiOS plan.",
+      "initialCost": "Cost of building the product initially. Counted in Total Cost on the MebiOS screen by the product's creation date.",
+      "industryIds": "Industries the product serves. This is separate from the customer's industry, which is set in CRM.",
+      "partnerIds": "Partners involved in the product. Each partner's role can be changed after the product is created.",
+      "documentType": "Product introduction or contract template; decides which group the document appears in.",
+      "allowAiRead": "Turn on to let the AI assistant use this document's content in its answers."
+    },
+    "accounting": {
+      "category": "The record's group. The Accounting Documents block on the Executive screen groups records by it.",
+      "year": "The record appears on the Executive screen when this year is selected, regardless of the document date.",
+      "periodLabel": "A period name for easy recognition, e.g. Q1. Not shown on BOD screens.",
+      "documentDate": "The date on the document, used to list newer records first. When adding a record, leave empty to use today.",
+      "status": "Reconciling: figures are still being checked. Closed: figures are final. Not shown on BOD screens.",
+      "categorySortOrder": "Lower numbers come first on the Executive screen."
+    },
+    "expense": {
+      "PERSONNEL": "Salaries, bonuses, insurance and other staff costs for the whole company. Goes to the Personnel slice of the Cost chart.",
+      "INFRASTRUCTURE_CLOUD": "Servers, cloud, domains and shared software. Goes to the Infrastructure slice of the Cost chart, and is split evenly as the suggested cost of active projects/DX.",
+      "EQUIPMENT_IOT": "Equipment and IoT hardware. Goes to the Infrastructure slice of the Cost chart and is not split across projects.",
+      "OPERATIONS": "Company running costs such as office and utilities. Goes to the Operations slice of the Cost chart, and is split evenly as the suggested cost of active projects/DX.",
+      "COMMISSION": "Sales commission. Goes to the Commission slice of the Cost chart and is not split across projects.",
+      "OTHER": "Expenses that fit none of the groups above. Goes to the Other slice of the Cost chart. A note is required when there is an amount.",
+      "custom": "A custom expense group. Still added to total cost and merged into the Other slice of the Cost chart."
+    },
+    "crm": {
+      "digitalTransformation": "Turn on for a government customer in Digital Transformation, then pick the province. This customer's project revenue counts toward Digital Transformation.",
+      "onboardedDate": "The date the customer first bought, used to count new customers in a period. If empty, it is filled with the closed date when an opportunity is won.",
+      "expectedCloseDate": "The date the customer is expected to sign. Used to track and sort opportunities; it does not change the monthly charts.",
+      "leadCreatedAt": "The date the Lead came in; the Lead is counted in that month. When creating, leave empty for today, or pick the original date for a historical Lead.",
+      "leadConvertedAt": "The date the Lead became an opportunity; the opportunity is counted in that month. Leave empty for today. Cannot be before the Lead's created date.",
+      "leadConvertedAtEdit": "The date the Lead became an opportunity.",
+      "opportunityCreatedAt": "The date the opportunity started.",
+      "opportunityClosedAt": "The date the opportunity closed.",
+      "closeWonProject": "The project linked to this opportunity once it is won.",
+      "closeWonProjectName": "Name of the project to be created. Leave empty to use the opportunity name.",
+      "closeWonStartDate": "Start date of the new project, used to count customers by month in Customers By Segment.",
+      "closeWonManager": "The person responsible for delivering the new project. Can be left empty and assigned later.",
+      "closeWonProvince": "This Digital Transformation customer has no province yet, so one is required. Revenue by province uses this field.",
+      "costNote": "State what the implementation cost includes. For reference only.",
+      "lostReason": "The main reason the customer did not buy, e.g. price, a competitor, postponed budget. Kept for lessons learned."
+    },
+    "document": {
+      "parentId": "The folder that contains this one. A subfolder follows its parent's access level when the parent is stricter.",
+      "folderAccessLevel": "The lowest role that can see this folder and everything in it. If the parent folder is stricter, the parent's level applies.",
+      "accessLevel": "The lowest role that can see this document. If its folder is stricter, the folder's level applies.",
+      "sharePointUrl": "The SharePoint folder the system reads documents from.",
+      "syncImmediately": "Turn on to fetch documents from the new link as soon as you save. When off, only the link is saved, with no immediate sync."
+    },
+    "workflow": {
+      "documentStatus": "How far this document has been prepared.",
+      "itemCategory": "The quotation item's group, used to total costs by group.",
+      "sentDate": "The date the quotation was sent to the customer. Leave empty if not sent yet.",
+      "validDays": "How many days the quotation stays valid, counted from the sent date.",
+      "approver": "The person authorized to approve the contract before deployment."
+    },
+    "ai": {
+      "monthlyBudget": "Maximum AI spend per month for this product, in USD, the currency AI providers charge in.",
+      "overBudgetAction": "What happens when spend passes 100% of the budget: alert only, switch to a cheaper model, wait for BOD approval, or block new requests."
+    },
+    "partner": {
+      "type": "The partner's main group: customer, implementation, technology, reseller or supplier.",
+      "status": "Active: currently working together. Prospect: no formal cooperation yet. Inactive: no longer working together.",
+      "relationType": "The partner's role in this particular product or project. It can differ from the general partner type."
     }
   },
   "common": {
@@ -907,7 +1034,6 @@
       "historyTitle": "Progress History",
       "unknownAuthor": "Unknown",
       "plannedLabel": "Planned progress (%)",
-      "plannedHint": "Leave empty if there is no plan yet.",
       "updateButton": "Update progress",
       "summaryPlaceholder": "E.g. Reporting module done, integration testing in progress.",
       "blockersPlaceholder": "E.g. Waiting for the customer to provide data."
@@ -976,8 +1102,7 @@
           "EMAIL": "Email",
           "OTHER": "Other"
         },
-        "missingSignedCopyReason": "Reason for missing signed copy",
-        "missingSignedCopyHint": "Cannot attach the signed copy yet? State the reason so the document is recorded as missing its signed copy."
+        "missingSignedCopyReason": "Reason for missing signed copy"
       },
       "files": {
         "title": "Attachments",
@@ -1139,12 +1264,9 @@
         "description": "Change summary",
         "reason": "Reason",
         "affectsValue": "Changes contract value",
-        "affectsValueHint": "Turn on if the addendum increases or decreases the contract value.",
         "valueDelta": "Value adjustment (+/−)",
         "effectiveDate": "Effective date",
-        "effectiveDateHint": "Required before recording the addendum signature.",
-        "newExpiryDate": "New expiry date",
-        "newExpiryDateHint": "Fill if the addendum changes the contract schedule/expiry (affectsSchedule)."
+        "newExpiryDate": "New expiry date"
       }
     },
     "sows": {
@@ -1178,12 +1300,10 @@
       "autoNumber": "Auto-generated",
       "fields": {
         "number": "SOW number",
-        "numberHint": "Leave empty to let the system generate it (SOW-01, SOW-02…).",
         "name": "SOW name",
         "summary": "Summary",
         "phaseIds": "Phases covered",
         "phaseIdsEmpty": "No phases yet.",
-        "phaseIdsHint": "Pick every phase this scope applies to; at least one is needed before confirming.",
         "basisAddendumId": "Basis addendum",
         "noBasisAddendum": "No basis addendum",
         "scopeText": "Scope of work",
@@ -1227,15 +1347,12 @@
         "valueKindTechnicalOnly": "Technical only",
         "acceptedValue": "Accepted value",
         "completesPhaseScope": "Completes the phase scope",
-        "completesPhaseScopeHint": "Turn on if this acceptance completes the entire phase scope.",
         "sowVersionIds": "Related SOW versions",
         "sowVersionIdsEmpty": "No confirmed SOW version exists for this phase yet.",
-        "sowVersionIdsHint": "Only confirmed SOW versions of the phase can be selected.",
         "remainingIssues": "Remaining issues",
         "issueDueDate": "Issue due date",
         "basisAddendumIds": "Basis addenda",
-        "basisAddendumIdsEmpty": "No signed addendum yet.",
-        "basisAddendumIdsHint": "Select the signed addenda this acceptance record is based on."
+        "basisAddendumIdsEmpty": "No signed addendum yet."
       }
     },
     "dx": {
@@ -1246,8 +1363,7 @@
   },
   "products": {
     "initialCostForm": {
-      "amount": "Initial cost",
-      "dateHint": "The cost is recorded on the product creation date."
+      "amount": "Initial cost"
     },
     "title": "MebiOS Product Portfolio",
     "subtitle": "Manage software products, pricing models, product owners, and live demo environments",
@@ -1657,7 +1773,6 @@
       "savedSuccess": "AI budget saved.",
       "currentUsage": "Used {used} this month, month-end forecast {forecast}.",
       "monthlyBudget": "Monthly budget",
-      "monthlyBudgetHint": "In USD — the currency AI providers bill in.",
       "overBudgetAction": "When over budget",
       "actionHint": "80% and 100% alerts follow the Alert rules; the action above only applies past 100%."
     }
@@ -1860,7 +1975,6 @@
       "description": "Scope of work, how the rate is set..."
     },
     "hints": {
-      "sortOrder": "Lower numbers show first in the project form.",
       "isActive": "Turn off to hide from new projects. Projects already using it keep the role and cost."
     },
     "status": {
@@ -3151,8 +3265,6 @@
         "industryEmpty": "The industry catalog is empty.",
         "industryInheritFromCustomer": "Leave blank to inherit all industries of the selected customer. The first one is the primary industry.",
         "industryPrimary": "You can select several industries. The first one is the primary industry (used for charts).",
-        "createdAtOptional": "Leave empty to use today. Pick an earlier date when entering a historical Lead.",
-        "convertedAtOptional": "Leave empty to use today. Cannot be earlier than the Lead created date.",
         "convertedAtSync": "Changing this also updates the source Opportunity created date and the monthly charts."
       },
       "kpiAria": "Lead overview metrics",
@@ -3234,11 +3346,10 @@
       "hints": {
         "closeWonCustomer": "Customer: {name} — already linked on the opportunity.",
         "closeWonNeed": "Need type: {need}.",
-        "projectMode": "Creates a new project by default. Pick an existing one only to relink.",
-        "projectNameDefault": "Leave blank to use the opportunity name.",
         "saasMode": "Leave MRR / billing cycle blank for the BE to compute from the plan or final value.",
         "createdAtSync": "Changing this also updates the source Lead converted date and the monthly charts.",
-        "closedAtSync": "Changing the closed date updates the stage history and the SaaS contract signed date (if any)."
+        "closedAtSync": "Changing the closed date updates the stage history and the MebiOS contract signed date (if any).",
+        "projectMode": "Creates a new project by default. Pick an existing one only to relink."
       },
       "closeLostButton": "Close Lost",
       "closeLostTitle": "Close Opportunity As Lost",
@@ -3409,7 +3520,6 @@
       "parentId": "Select parent unit"
     },
     "hints": {
-      "code": "Max 50 characters, no spaces. Leave blank for BE to generate from the name.",
       "isActive": "Turn off to hide the unit from the view chart (still listed in configuration).",
       "headcountQuick": "Enter headcount for this unit only. Current subtree total: {subtree}."
     },
@@ -3519,9 +3629,6 @@
       "customerName": "e.g. ABC Company",
       "title": "e.g. Enterprise management rollout",
       "requirement": "Describe the customer's need, scope and expectations."
-    },
-    "hints": {
-      "sentDate": "Leave empty if the quotation has not been sent yet."
     },
     "blockers": {
       "previousNotDone": "Complete the previous step first.",
@@ -3922,7 +4029,6 @@
         "serverDisabled": "SharePoint sync is turned off on the server",
         "urlLabel": "SharePoint folder link",
         "urlPlaceholder": "https://tenant.sharepoint.com/sites/SiteName/Shared Documents/Folder",
-        "urlHint": "Open the folder in SharePoint and copy the link straight from the browser address bar (not the Copy link share button).",
         "syncImmediately": "Sync documents right after saving",
         "replaceWarning": "When you switch to another SharePoint folder, documents synced from the old one are replaced by the new folder. Manually uploaded documents are not affected.",
         "saved": "SharePoint settings saved.",
@@ -3940,7 +4046,8 @@
           "webhook": "Instant sync (Webhook)",
           "on": "On",
           "off": "Off"
-        }
+        },
+        "urlHint": "Open the folder in SharePoint and copy the link straight from the browser address bar (not the Copy link share button)."
       }
     },
     "manage": {
@@ -4036,7 +4143,6 @@
         "description": "What this folder holds"
       },
       "hints": {
-        "allowAiRead": "Turn on to let the AI assistant use this document when answering.",
         "documentActive": "When off, the document is hidden from Overview - Documents.",
         "folderActive": "When off, the folder is hidden from Overview - Documents.",
         "file": "Up to 20 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG images, TXT, MD.",
@@ -4338,7 +4444,6 @@
       "periodLabel": "e.g. Q4/2026, T11/2026"
     },
     "hints": {
-      "documentDate": "Leave empty to use today.",
       "file": "PDF, Word, Excel, PNG, JPG (.pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg), up to 20 MB."
     },
     "categories": {
@@ -4362,7 +4467,6 @@
         "name": "e.g. Audit report"
       },
       "hints": {
-        "sortOrder": "Lower numbers show first on the Executive screen.",
         "isActive": "When off, it cannot be picked for new documents; existing documents still show."
       }
     },

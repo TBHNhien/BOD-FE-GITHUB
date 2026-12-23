@@ -134,9 +134,9 @@ const ResourceRoleFormBody = ({
           />
           <InputField<ResourceRoleFormValues>
             name="sortOrder"
+            tooltip={tTip("catalog.resourceRoleSortOrder")}
             placeholder={tPh("sortOrder")}
             label={t("fields.sortOrder")}
-            helperText={t("hints.sortOrder")}
             type="number"
             min={0}
           />

@@ -48,6 +48,7 @@ export const OpportunityDatesDrawer = ({
 }: OpportunityDatesDrawerProps) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const stage = normalizeCrmStage(opportunity.stage);
   const isClosed = stage === "CLOSED_WON" || stage === "CLOSED_LOST";
@@ -137,6 +138,7 @@ export const OpportunityDatesDrawer = ({
         >
           <DatePickerField
             name="createdAt"
+            tooltip={tTip("crm.opportunityCreatedAt")}
             label={t("opportunities.fields.createdAtOpty")}
             required
             minDate={CRM_DATE_MIN}
@@ -145,6 +147,7 @@ export const OpportunityDatesDrawer = ({
           />
           <DatePickerField
             name="expectedCloseDate"
+            tooltip={tTip("crm.expectedCloseDate")}
             label={t("opportunities.fields.expectedCloseDate")}
             minDate={CRM_DATE_MIN}
             maxDate={CRM_DATE_MAX}
@@ -152,6 +155,7 @@ export const OpportunityDatesDrawer = ({
           {isClosed && (
             <DatePickerField
               name="closedAt"
+              tooltip={tTip("crm.opportunityClosedAt")}
               label={t("opportunities.fields.closedAt")}
               minDate={CRM_DATE_MIN}
               maxDate={CRM_DATE_MAX}

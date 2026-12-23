@@ -241,6 +241,7 @@ const SaasCategoryFormBody = ({
         ) : canReadProducts ? (
           <SelectField<SaasCategoryFormValues>
             name="productId"
+            tooltip={tTip("catalog.packageProduct")}
             label={t("fields.product")}
             required
             options={productOptions}

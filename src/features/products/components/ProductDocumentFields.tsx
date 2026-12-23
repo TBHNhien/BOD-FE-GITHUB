@@ -28,12 +28,14 @@ export const ProductDocumentFields = ({
 }) => {
   const t = useTranslations("products.documents");
   const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
   const input = useRef<HTMLInputElement>(null);
   const form = useFormContext<ProductDocumentFormValues>();
   return (
     <>
       <SelectField<ProductDocumentFormValues>
         name="type"
+        tooltip={tTip("product.documentType")}
         label={t("fields.type")}
         required
         options={PRODUCT_DOCUMENT_TYPES.map((type) => ({ value: type, label: t(`types.${type}`) }))}
@@ -50,7 +52,11 @@ export const ProductDocumentFields = ({
         placeholder={tPh("notes")}
         label={t("fields.notes")}
       />
-      <SwitchField<ProductDocumentFormValues> name="allowAiRead" label={t("fields.allowAiRead")} />
+      <SwitchField<ProductDocumentFormValues>
+        name="allowAiRead"
+        tooltip={tTip("product.allowAiRead")}
+        label={t("fields.allowAiRead")}
+      />
       <div className="space-y-2">
         <AppButton type="button" variant="outline" onClick={() => input.current?.click()}>
           {t("chooseFile")}

@@ -62,16 +62,19 @@ const NumberFieldInput = <TValues extends FieldValues>({
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "onChange" | "type" | "step" | "min"
 >) => {
-  const { setValue } = useFormContext<TValues>();
+  const { setValue, getValues } = useFormContext<TValues>();
   const [draft, setDraft] = useState<string | null>(null);
   const fieldValue = typeof field.value === "number" ? field.value : null;
   const missing = field.value === undefined || field.value === null;
 
   useEffect(() => {
-    if (missing && initialValue !== undefined) {
-      setValue(field.name, initialValue as never, { shouldDirty: false, shouldValidate: false });
-    }
-  }, [missing, initialValue, setValue, field.name]);
+    if (!missing || initialValue === undefined) return;
+    // Đọc giá trị hiện tại của form, không tin `missing` của lần render cũ: form cha có thể vừa `reset`
+    // nạp số thật (effect chạy lại trong StrictMode), ghi `initialValue` lúc đó sẽ đè mất số ấy.
+    const current: unknown = getValues(field.name);
+    if (current !== undefined && current !== null) return;
+    setValue(field.name, initialValue as never, { shouldDirty: false, shouldValidate: false });
+  }, [missing, initialValue, setValue, getValues, field.name]);
   const canonical = draft ?? numberToNumericText(fieldValue);
 
   return (

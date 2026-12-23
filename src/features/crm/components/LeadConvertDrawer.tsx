@@ -66,6 +66,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
   const t = useTranslations("crm");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -210,15 +211,16 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
             />
             <DatePickerField
               name="expectedCloseDate"
+              tooltip={tTip("crm.expectedCloseDate")}
               label={t("opportunities.fields.expectedCloseDate")}
             />
           </div>
           <DatePickerField
             name="convertedAt"
+            tooltip={tTip("crm.leadConvertedAt")}
             label={t("leads.fields.convertedAt")}
             minDate={lead ? toBusinessDate(lead.createdAt) : CRM_DATE_MIN}
             maxDate={CRM_DATE_MAX}
-            helperText={t("leads.hints.convertedAtOptional")}
           />
           {activeCustomers.length > 0 && (
             <div className="space-y-1.5">

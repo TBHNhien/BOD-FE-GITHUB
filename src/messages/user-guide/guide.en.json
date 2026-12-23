@@ -880,9 +880,14 @@
       ],
       "unused": [
         [
-          "Contract: Signatories, Signed / effective dates",
+          "Phase payment status",
+          "Project Management → Contract & Phases tab → phase card",
+          "Shown on the phase card but locked (view only, cannot be edited); no board screen shows it and it is not used to calculate Receivables."
+        ],
+        [
+          "Contract: Signatories, Effective date",
           "Project Management → Contract & Phases tab",
-          "Only Value before tax is used in calculations."
+          "Only Value before tax is used in calculations. The signed date is used in Customers By Segment when the project has no start date."
         ],
         [
           "Appendix, SoW, Acceptance: free-text fields (Changes, Scope, Deliverables, Criteria, Overall result…)",
@@ -1734,9 +1739,14 @@
       ],
       "unused": [
         [
-          "Contract: Signed / effective dates",
+          "Phase payment status",
+          "System Settings → Project Management → Digital Transformation → Contract & Phases → phase card",
+          "Shown on the phase card but locked (view only, cannot be edited); no board screen shows it and it is not used to calculate Receivables."
+        ],
+        [
+          "Contract: Effective date",
           "System Settings → Project Management → Digital Transformation → Contract & Phases",
-          "Only Value before tax is used in calculations."
+          "Only Value before tax is used in calculations. The signed date is used in Customers By Segment when the project has no start date."
         ],
         [
           "Appendix, SoW, Acceptance: free-text fields",

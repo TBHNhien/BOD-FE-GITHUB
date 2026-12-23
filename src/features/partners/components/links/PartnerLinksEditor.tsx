@@ -52,6 +52,7 @@ export const PartnerLinksEditor = ({
   const t = useTranslations("partners.links");
   const tRelations = useTranslations("partners.relations");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
 
   const form = useForm<PartnerLinksFormValues>({
     resolver: zodResolver(partnerLinksSchema),
@@ -118,6 +119,7 @@ export const PartnerLinksEditor = ({
                 </div>
                 <SelectField<PartnerLinksFormValues>
                   name={`items.${index}.relationType`}
+                  tooltip={tTip("partner.relationType")}
                   label={t("relation")}
                   options={relationOptions}
                   required

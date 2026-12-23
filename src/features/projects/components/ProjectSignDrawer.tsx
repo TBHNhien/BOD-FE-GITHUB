@@ -92,6 +92,7 @@ export const ProjectSignDrawer = ({
   const refresh = useProjectDossierRefresh(projectId);
 
   const tMethod = useTranslations("projects.dossier.sign.methods");
+  const tTip = useTranslations("fieldTooltips");
   const form = useForm<SignDocumentFormValues>({
     resolver: zodResolver(signDocumentSchema),
     defaultValues: toSignDocumentDefaults(todayInBusinessZone()),
@@ -210,12 +211,14 @@ export const ProjectSignDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <DatePickerField<SignDocumentFormValues>
               name="signedDate"
+              tooltip={tTip(isConfirm ? "sign.confirmedDate" : "sign.signedDate")}
               label={isConfirm ? t("confirmedDate") : t("signedDate")}
               required
             />
             {withEffectiveDate && (
               <DatePickerField<SignDocumentFormValues>
                 name="effectiveDate"
+                tooltip={tTip("sign.effectiveDate")}
                 label={t("effectiveDate")}
                 required
               />
@@ -225,6 +228,7 @@ export const ProjectSignDrawer = ({
             <>
               <SelectField<SignDocumentFormValues>
                 name="confirmationMethod"
+                tooltip={tTip("sign.confirmationMethod")}
                 label={t("confirmationMethod")}
                 options={methodOptions}
                 required
@@ -232,12 +236,14 @@ export const ProjectSignDrawer = ({
               {confirmationMethod === "SIGNED_DOCUMENT" && (
                 <DatePickerField<SignDocumentFormValues>
                   name="documentSignedDate"
+                  tooltip={tTip("sign.documentSignedDate")}
                   label={t("documentSignedDate")}
                   required
                 />
               )}
               <TextareaField<SignDocumentFormValues>
                 name="confirmationDescription"
+                tooltip={tTip("sign.confirmationDescription")}
                 placeholder={tPh("confirmationDescription")}
                 label={t("confirmationDescription")}
                 rows={3}
@@ -247,11 +253,11 @@ export const ProjectSignDrawer = ({
           )}
           <TextareaField<SignDocumentFormValues>
             name="missingSignedCopyReason"
+            tooltip={tTip("sign.missingSignedCopyReason")}
             placeholder={tPh("missingSignedCopyReason")}
             label={t("missingSignedCopyReason")}
             rows={3}
           />
-          <p className="text-muted-foreground text-xs">{t("missingSignedCopyHint")}</p>
         </form>
       </FormProvider>
 

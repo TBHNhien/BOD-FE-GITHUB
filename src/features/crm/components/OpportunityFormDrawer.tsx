@@ -90,6 +90,7 @@ export const OpportunityFormDrawer = ({
   const t = useTranslations("crm");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const isEdit = Boolean(opportunity);
@@ -302,6 +303,7 @@ export const OpportunityFormDrawer = ({
             />
             <DatePickerField
               name="expectedCloseDate"
+              tooltip={tTip("crm.expectedCloseDate")}
               label={t("opportunities.fields.expectedCloseDate")}
             />
           </div>

@@ -65,14 +65,24 @@
       "endDate": "Ngày thuê bao hết hạn. Nhóm Cần gia hạn trên màn MebiOS tính theo ngày này.",
       "status": "Chỉ thuê bao Mới, Đang hoạt động hoặc Đã gia hạn, trong khoảng Ngày bắt đầu – Ngày kết thúc, mới được tính là đang chạy. Đã huỷ hoặc Ngừng hoạt động không được tính.",
       "renewedAt": "Ngày gia hạn gần nhất, chỉ lưu để tra cứu. Nhóm Cần gia hạn tính theo Ngày kết thúc, không dùng ô này.",
-      "package": "Gói khách mua. Để trống MRR / chu kỳ thì hệ thống tự tính theo gói hoặc giá trị chốt."
+      "package": "Gói khách mua. Để trống MRR / chu kỳ thì hệ thống tự tính theo gói hoặc giá trị chốt.",
+      "category": "Gói khách đăng ký, lấy từ danh sách gói của sản phẩm đã chọn. Giá gói quy theo tháng dùng để gợi ý MRR.",
+      "mrr": "Doanh thu thuê bao mỗi tháng, đã trừ chiết khấu. Được cộng vào doanh thu MebiOS của từng tháng thuê bao đang chạy.",
+      "closeWonProduct": "Sản phẩm MebiOS khách mua. Danh sách gói bên dưới lấy theo sản phẩm này."
     },
     "saasFinance": {
       "dueDate": "Ngày khách phải thanh toán kỳ phải thu này.",
       "receivedDate": "Ngày thực nhận tiền của khách.",
       "serviceFrom": "Ngày bắt đầu khoảng dịch vụ của kỳ phải thu. Chỉ lưu để tra cứu.",
       "serviceTo": "Ngày kết thúc khoảng dịch vụ của kỳ phải thu. Chỉ lưu để tra cứu.",
-      "contractValue": "Giá trị hợp đồng MebiOS, dùng cho khối Tổng Quan Tài Chính trên màn MebiOS."
+      "contractValue": "Giá trị hợp đồng MebiOS, dùng cho khối Tổng Quan Tài Chính trên màn MebiOS.",
+      "mode": "Tạo hợp đồng: giá trị khách đã ký. Tạo kỳ phải thu: khoản khách sẽ phải trả. Ghi nhận thực thu: tiền đã nhận. Làm lần lượt theo thứ tự này.",
+      "subscription": "Thuê bao cần nhập tài chính. Hợp đồng và kỳ phải thu bên dưới lấy theo thuê bao này.",
+      "contract": "Chỉ hiện hợp đồng đã xác nhận của thuê bao đã chọn.",
+      "scheduleAmount": "Số tiền khách phải trả ở kỳ này. Chưa tính là đã thu cho tới khi ghi nhận thực thu.",
+      "schedule": "Kỳ mà khoản tiền này thanh toán. Chỉ hiện kỳ còn số phải thu.",
+      "receiptAmount": "Số tiền thực nhận lần này, có thể nhỏ hơn số còn phải thu nhưng không được vượt. Được cộng vào Tổng Đã Thu.",
+      "signedAt": "Ngày ký hợp đồng. Tổng Giá Trị trên màn MebiOS tính hợp đồng theo ngày này."
     },
     "project": {
       "customer": "Khách hàng chính của dự án, dùng cho khối Khách Hàng và Customer 360°. Khách Chuyển Đổi Số (có tỉnh) đưa doanh thu dự án vào mảng Chuyển đổi số.",
@@ -84,12 +94,27 @@
       "receivedAmount": "Tiền đã thu của giai đoạn (chưa VAT). Doanh thu = tổng Thực thu của các giai đoạn có Ngày nghiệm thu / nhận tiền trong kỳ. Dự án có giai đoạn chưa nhập Thực thu sẽ bị bỏ qua trên biểu đồ Doanh Thu.",
       "acceptedDate": "Quyết định Thực thu của giai đoạn được tính vào tháng nào trên các báo cáo doanh thu.",
       "contractValue": "Giá trị hợp đồng chưa thuế. Đây là số của hợp đồng được dùng để tính trên các màn BOD.",
-      "signedDate": "Ngày ký hợp đồng chính, dùng cho khối Phân Bổ Khách Hàng Theo Mảng.",
+      "signedDate": "Ngày ký hợp đồng chính. Khối Phân Bổ Khách Hàng Theo Mảng dùng ngày này khi dự án chưa có Ngày khởi động.",
       "valueDelta": "Số tiền làm tăng (+) hoặc giảm (−) giá trị hợp đồng.",
       "progressPercent": "% hoàn thành thực tế, hiện trên thanh tiến độ ở Danh Sách Dự Án.",
       "scheduleStatus": "Tình trạng so với kế hoạch, dùng cho khối Tình Trạng trên màn Dự Án.",
       "personnelCost": "Không nhập tay: hệ thống tự tính = Σ Số lượng × Chi phí mặc định của từng vai trò trong Cơ Cấu Nhân Sự.",
-      "otherCost": "Chi phí khác của dự án, cộng vào tổng Cơ Cấu Chi Phí."
+      "otherCost": "Chi phí khác của dự án, cộng vào tổng Cơ Cấu Chi Phí.",
+      "infraCloudCost": "Chi phí hạ tầng, máy chủ và dịch vụ cloud của dự án. Số đề xuất = khoản Hạ tầng & Cloud trong Chi phí doanh nghiệp của tháng, chia đều cho các dự án/CĐS đang hoạt động. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "operationsCost": "Chi phí vận hành phân bổ cho dự án. Số đề xuất = khoản Vận hành trong Chi phí doanh nghiệp của tháng, chia đều cho các dự án/CĐS đang hoạt động. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "actualEndDate": "Ngày dự án thực sự kết thúc. Khi có ngày này, màn BOD hiện nó thay cho Ngày kết thúc dự kiến.",
+      "description": "Tóm tắt phạm vi và bối cảnh dự án. Màn BOD dùng nội dung này khi Mục tiêu dự án để trống.",
+      "objective": "Kết quả dự án cần đạt, hiện ở Thông Tin Dự Án trên màn BOD. Để trống thì màn BOD lấy Mô tả.",
+      "contractStatus": "Tình trạng của hợp đồng chính. Khác Nháp thì phải có Ngày ký; Đang hiệu lực thì phải có Ngày hiệu lực.",
+      "contractEffectiveDate": "Ngày hợp đồng bắt đầu có hiệu lực. Bắt buộc khi trạng thái là Đang hiệu lực. Chỉ lưu để tra cứu, không dùng để tính số liệu.",
+      "phaseAcceptanceStatus": "Đã nghiệm thu thì giai đoạn hiện xanh nét liền trên màn BOD; các trạng thái khác hiện xám nét đứt. Ô này không quyết định tháng ghi nhận doanh thu.",
+      "plannedProgress": "Phần trăm đáng lẽ phải đạt theo kế hoạch. Để trống nếu chưa có kế hoạch. Màn BOD chỉ hiện phần trăm thực tế.",
+      "progressSummary": "Tóm tắt việc đã làm trong kỳ báo cáo. Lưu ở Lịch Sử Tiến Độ, không hiện trên màn BOD.",
+      "progressBlockers": "Khó khăn đang làm chậm dự án và cần hỗ trợ gì. Lưu ở Lịch Sử Tiến Độ, không hiện trên màn BOD.",
+      "documentType": "Quyết định nhóm hiển thị trên màn BOD: SoW vào nhóm SOW, các loại khác vào nhóm Tài Liệu Hợp Đồng.",
+      "documentStatus": "Tình trạng ký hoặc đối soát của tài liệu, dùng để theo dõi hồ sơ.",
+      "documentPhase": "Giai đoạn mà biên bản nghiệm thu này thuộc về.",
+      "fileRole": "Bản nháp: chưa ký. Bản đã ký: văn bản có chữ ký. Chứng cứ xác nhận: email hoặc bằng chứng đồng ý. Tài liệu kèm theo: tài liệu bổ sung."
     },
     "catalog": {
       "resourceRoleCost": "Chi phí một người của vai trò. Đổi số này thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
@@ -99,7 +124,109 @@
       "orgParent": "Đơn vị cấp trên trong Sơ Đồ Tổ Chức. Chọn Không có nếu là đơn vị gốc.",
       "expensePeriodType": "Theo tháng: khoản chi gắn với một tháng. Chỉ ghi nhận theo năm: khoản chi cho cả năm, không gắn với tháng nào.",
       "userRole": "Vai trò quyết định người dùng xem và thao tác được những màn hình nào.",
-      "sortOrder": "Số nhỏ hiển thị trước."
+      "sortOrder": "Số nhỏ hiển thị trước.",
+      "orgCode": "Mã viết tắt của đơn vị, tối đa 50 ký tự, không khoảng trắng. Để trống để hệ thống tự sinh từ tên.",
+      "packageProduct": "Sản phẩm mà gói này thuộc về. Gói chỉ chọn được khi thuê bao dùng đúng sản phẩm này.",
+      "resourceRoleSortOrder": "Số nhỏ hiện trước trong form dự án."
+    },
+    "addendum": {
+      "affectsValue": "Bật nếu phụ lục làm tăng hoặc giảm giá trị hợp đồng, sau đó nhập Giá trị điều chỉnh.",
+      "effectiveDate": "Ngày phụ lục bắt đầu có hiệu lực. Bắt buộc trước khi ghi nhận ký phụ lục.",
+      "newExpiryDate": "Ngày hết hạn mới của hợp đồng. Chỉ điền khi phụ lục gia hạn hoặc rút ngắn thời hạn."
+    },
+    "acceptance": {
+      "basisAddendumIds": "Các phụ lục đã ký làm căn cứ cho biên bản nghiệm thu này. Để trống nếu chỉ dựa trên hợp đồng chính.",
+      "valueKind": "Có giá trị tiền: nghiệm thu kèm số tiền. Chỉ kỹ thuật: chỉ xác nhận đạt yêu cầu, không ghi số tiền.",
+      "acceptedValue": "Số tiền được nghiệm thu cho giai đoạn ở biên bản này. Đây không phải tiền đã thu; tiền thu nhập ở Thực thu của giai đoạn.",
+      "sowVersionIds": "Phiên bản SOW dùng để đối chiếu khi nghiệm thu. Chỉ chọn được phiên bản đã xác nhận của giai đoạn.",
+      "completesPhaseScope": "Bật nếu lần nghiệm thu này hoàn tất toàn bộ phạm vi giai đoạn. Tắt nếu mới nghiệm thu một phần.",
+      "remainingIssues": "Các việc còn phải xử lý sau khi nghiệm thu. Để trống nếu không có.",
+      "issueDueDate": "Ngày phải xử lý xong các tồn đọng còn lại."
+    },
+    "sow": {
+      "number": "Mã số của SOW (bản mô tả phạm vi công việc). Để trống để hệ thống tự sinh (SOW-01, SOW-02…).",
+      "phaseIds": "Các giai đoạn thuộc phạm vi SOW này. Cần ít nhất một giai đoạn trước khi xác nhận.",
+      "basisAddendumId": "Phụ lục làm phát sinh hoặc thay đổi phạm vi này. Để trống nếu phạm vi theo hợp đồng chính.",
+      "scopeText": "Những việc Mebisoft phải làm trong SOW này.",
+      "deliverablesText": "Sản phẩm cụ thể giao cho khách hàng: phần mềm, tài liệu, buổi đào tạo…",
+      "acceptanceCriteriaText": "Điều kiện để khách hàng đồng ý nghiệm thu. Nên ghi tiêu chí đo hoặc kiểm tra được.",
+      "outOfScopeText": "Những việc không nằm trong SOW, ghi rõ để tránh phát sinh ngoài thoả thuận.",
+      "customerResponsibilitiesText": "Những gì khách hàng phải cung cấp hoặc thực hiện: dữ liệu, tài khoản, người phối hợp…"
+    },
+    "sign": {
+      "signedDate": "Ngày các bên ký chứng từ, ghi theo ngày trên văn bản.",
+      "confirmedDate": "Ngày khách hàng xác nhận đồng ý với nội dung này.",
+      "effectiveDate": "Ngày nội dung đã ký bắt đầu có hiệu lực, có thể khác Ngày ký.",
+      "confirmationMethod": "Cách khách hàng xác nhận. Văn bản ký: cần thêm Ngày ký văn bản. Khác: cần ghi Diễn giải xác nhận.",
+      "documentSignedDate": "Ngày ghi trên văn bản xác nhận đã ký.",
+      "confirmationDescription": "Ai xác nhận, qua kênh nào, nội dung chính. Bắt buộc khi Phương thức xác nhận là Khác.",
+      "missingSignedCopyReason": "Chỉ điền khi chưa đính kèm được bản ký. Hệ thống ghi nhận chứng từ đang thiếu bản ký kèm lý do này."
+    },
+    "product": {
+      "status": "Tình trạng vận hành của sản phẩm, hiện trong Thông Tin Sản Phẩm.",
+      "pricingModel": "Cách tính tiền của sản phẩm, dùng để phân loại và lọc. Giá bán thực tế nhập ở từng gói MebiOS.",
+      "initialCost": "Chi phí bỏ ra để xây dựng sản phẩm ban đầu. Tính vào Tổng Chi Phí trên màn MebiOS theo ngày tạo sản phẩm.",
+      "industryIds": "Các ngành mà sản phẩm phục vụ. Khác với lĩnh vực của khách hàng, nhập ở CRM.",
+      "partnerIds": "Đối tác cùng tham gia sản phẩm. Vai trò của từng đối tác sửa được sau khi tạo sản phẩm.",
+      "documentType": "Giới thiệu sản phẩm hoặc Hợp đồng mẫu; quyết định tài liệu nằm ở nhóm nào.",
+      "allowAiRead": "Bật để trợ lý AI được dùng nội dung tài liệu này khi trả lời."
+    },
+    "accounting": {
+      "category": "Nhóm của hồ sơ. Khối Hồ Sơ Kế Toán ở Quản Trị gom hồ sơ theo danh mục này.",
+      "year": "Hồ sơ hiện ở Quản Trị khi BOD lọc đúng năm này, không theo Ngày tài liệu.",
+      "periodLabel": "Tên kỳ để dễ nhận biết, VD: Quý 1. Không hiện trên màn BOD.",
+      "documentDate": "Ngày ghi trên tài liệu, dùng để xếp hồ sơ mới lên trước. Khi thêm mới, bỏ trống thì lấy ngày hôm nay.",
+      "status": "Đang đối soát: số liệu còn kiểm tra. Đã chốt sổ: số liệu cuối cùng. Không hiện trên màn BOD.",
+      "categorySortOrder": "Số nhỏ đứng trước ở Quản Trị."
+    },
+    "expense": {
+      "PERSONNEL": "Lương, thưởng, bảo hiểm và các khoản cho nhân sự toàn công ty. Vào lát Nhân sự của biểu đồ Chi Phí.",
+      "INFRASTRUCTURE_CLOUD": "Máy chủ, cloud, tên miền, phần mềm dùng chung. Vào lát Hạ tầng của biểu đồ Chi Phí và được chia đều làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
+      "EQUIPMENT_IOT": "Thiết bị và phần cứng IoT. Vào lát Hạ tầng của biểu đồ Chi Phí, không chia về dự án.",
+      "OPERATIONS": "Chi phí vận hành công ty như văn phòng, điện nước. Vào lát Vận hành của biểu đồ Chi Phí và được chia đều làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
+      "COMMISSION": "Hoa hồng bán hàng. Vào lát Hoa hồng của biểu đồ Chi Phí, không chia về dự án.",
+      "OTHER": "Khoản chi không thuộc nhóm nào ở trên. Vào lát Khác của biểu đồ Chi Phí. Có số thì phải điền ghi chú.",
+      "custom": "Nhóm chi phí tự tạo. Vẫn cộng vào tổng Chi phí và gộp vào lát Khác của biểu đồ Chi Phí."
+    },
+    "crm": {
+      "digitalTransformation": "Bật nếu là khách hàng Nhà nước thuộc mảng Chuyển Đổi Số, rồi chọn Tỉnh / Thành Phố. Doanh thu dự án của khách này tính vào mảng Chuyển đổi số.",
+      "onboardedDate": "Ngày khách chính thức mua hàng, dùng để đếm khách hàng mới trong kỳ. Để trống thì hệ thống điền Ngày Chốt khi có cơ hội Chốt thắng.",
+      "expectedCloseDate": "Ngày dự kiến khách ký. Dùng để theo dõi và sắp xếp cơ hội, không làm đổi biểu đồ theo tháng.",
+      "leadCreatedAt": "Ngày bắt đầu có Lead; Lead được đếm vào tháng của ngày này. Khi tạo mới, để trống thì lấy hôm nay; nhập lại Lead cũ thì chọn ngày cũ.",
+      "leadConvertedAt": "Ngày Lead thành cơ hội; cơ hội được đếm vào tháng của ngày này. Để trống thì lấy hôm nay. Không được trước ngày tạo Lead.",
+      "leadConvertedAtEdit": "Ngày Lead thành cơ hội.",
+      "opportunityCreatedAt": "Ngày bắt đầu có cơ hội.",
+      "opportunityClosedAt": "Ngày cơ hội kết thúc.",
+      "closeWonProject": "Dự án gắn với cơ hội này sau khi chốt thắng.",
+      "closeWonProjectName": "Tên của dự án sẽ được tạo. Để trống thì lấy Tên Cơ Hội.",
+      "closeWonStartDate": "Ngày khởi động của dự án mới, dùng để đếm khách hàng theo tháng ở Phân Bổ Khách Hàng Theo Mảng.",
+      "closeWonManager": "Người chịu trách nhiệm triển khai dự án mới. Có thể để trống và gán sau.",
+      "closeWonProvince": "Khách Chuyển Đổi Số chưa có tỉnh/thành nên cần chọn. Doanh thu theo tỉnh tính theo ô này.",
+      "costNote": "Ghi rõ chi phí triển khai gồm những khoản nào. Chỉ lưu để tra cứu.",
+      "lostReason": "Lý do chính khiến khách không mua, VD: giá, đối thủ, hoãn ngân sách. Lưu để rút kinh nghiệm."
+    },
+    "document": {
+      "parentId": "Thư mục chứa thư mục này. Thư mục con chịu cấp bảo mật của thư mục cha nếu thư mục cha chặt hơn.",
+      "folderAccessLevel": "Cấp thấp nhất được xem thư mục này và mọi nội dung bên trong. Nếu thư mục cha chặt hơn thì áp dụng theo thư mục cha.",
+      "accessLevel": "Cấp thấp nhất được xem tài liệu này. Nếu thư mục chứa chặt hơn thì áp dụng theo thư mục.",
+      "sharePointUrl": "Thư mục SharePoint dùng làm nguồn tài liệu của hệ thống.",
+      "syncImmediately": "Bật để lấy tài liệu từ link mới ngay khi lưu. Tắt thì chỉ lưu link, chưa đồng bộ ngay."
+    },
+    "workflow": {
+      "documentStatus": "Tài liệu này đã chuẩn bị tới đâu.",
+      "itemCategory": "Nhóm của hạng mục trong báo giá, dùng để cộng chi phí theo nhóm.",
+      "sentDate": "Ngày báo giá được gửi cho khách. Để trống nếu chưa gửi.",
+      "validDays": "Số ngày báo giá còn giá trị, tính từ ngày gửi.",
+      "approver": "Người có quyền duyệt hợp đồng trước khi triển khai."
+    },
+    "ai": {
+      "monthlyBudget": "Mức chi AI tối đa mỗi tháng cho sản phẩm này. Tính bằng USD, đơn vị nhà cung cấp AI tính phí.",
+      "overBudgetAction": "Việc hệ thống làm khi chi phí vượt 100% ngân sách: chỉ cảnh báo, chuyển sang model rẻ hơn, chờ BOD duyệt hoặc tạm chặn yêu cầu mới."
+    },
+    "partner": {
+      "type": "Nhóm chính của đối tác: khách hàng, triển khai, công nghệ, phân phối hoặc nhà cung cấp.",
+      "status": "Đang hợp tác: đang làm việc cùng. Tiềm năng: chưa hợp tác chính thức. Ngừng hợp tác: không còn làm việc.",
+      "relationType": "Vai trò của đối tác trong riêng sản phẩm hoặc dự án này, có thể khác Loại đối tác chung."
     }
   },
   "common": {
@@ -907,7 +1034,6 @@
       "historyTitle": "Lịch Sử Tiến Độ",
       "unknownAuthor": "Không có thông tin",
       "plannedLabel": "Tiến độ kế hoạch (%)",
-      "plannedHint": "Để trống nếu chưa có kế hoạch.",
       "updateButton": "Cập nhật tiến độ",
       "summaryPlaceholder": "VD: Hoàn thành phân hệ báo cáo, đang kiểm thử tích hợp.",
       "blockersPlaceholder": "VD: Chờ khách hàng cung cấp dữ liệu."
@@ -976,8 +1102,7 @@
           "EMAIL": "Email",
           "OTHER": "Khác"
         },
-        "missingSignedCopyReason": "Lý do chưa có bản ký",
-        "missingSignedCopyHint": "Chưa đính kèm được bản ký? Nêu lý do để hệ thống ghi nhận chứng từ đang thiếu bản ký."
+        "missingSignedCopyReason": "Lý do chưa có bản ký"
       },
       "files": {
         "title": "Tệp Đính Kèm",
@@ -1139,12 +1264,9 @@
         "description": "Tóm tắt thay đổi",
         "reason": "Lý do",
         "affectsValue": "Thay đổi giá trị hợp đồng",
-        "affectsValueHint": "Bật nếu phụ lục làm tăng hoặc giảm giá trị hợp đồng.",
         "valueDelta": "Giá trị điều chỉnh (+/−)",
         "effectiveDate": "Ngày hiệu lực",
-        "effectiveDateHint": "Bắt buộc trước khi ghi nhận ký phụ lục.",
-        "newExpiryDate": "Ngày hết hạn mới",
-        "newExpiryDateHint": "Điền nếu phụ lục đổi lịch/hết hạn hợp đồng (affectsSchedule)."
+        "newExpiryDate": "Ngày hết hạn mới"
       }
     },
     "sows": {
@@ -1178,12 +1300,10 @@
       "autoNumber": "Tự sinh",
       "fields": {
         "number": "Số SOW",
-        "numberHint": "Để trống để hệ thống tự sinh (SOW-01, SOW-02…).",
         "name": "Tên SOW",
         "summary": "Tóm tắt",
         "phaseIds": "Giai đoạn áp dụng",
         "phaseIdsEmpty": "Chưa có giai đoạn nào.",
-        "phaseIdsHint": "Chọn các giai đoạn thuộc phạm vi này; cần ít nhất một giai đoạn trước khi xác nhận.",
         "basisAddendumId": "Phụ lục căn cứ",
         "noBasisAddendum": "Không có phụ lục căn cứ",
         "scopeText": "Phạm vi thực hiện",
@@ -1227,15 +1347,12 @@
         "valueKindTechnicalOnly": "Chỉ kỹ thuật",
         "acceptedValue": "Giá trị nghiệm thu",
         "completesPhaseScope": "Hoàn tất phạm vi giai đoạn",
-        "completesPhaseScopeHint": "Bật nếu lần nghiệm thu này hoàn tất toàn bộ phạm vi giai đoạn.",
         "sowVersionIds": "Phiên bản SOW liên quan",
         "sowVersionIdsEmpty": "Giai đoạn này chưa có phiên bản SOW nào được xác nhận.",
-        "sowVersionIdsHint": "Chỉ chọn được các phiên bản SOW đã xác nhận của giai đoạn.",
         "remainingIssues": "Tồn đọng còn lại",
         "issueDueDate": "Hạn xử lý tồn đọng",
         "basisAddendumIds": "Phụ lục làm căn cứ",
-        "basisAddendumIdsEmpty": "Chưa có phụ lục nào đã ký.",
-        "basisAddendumIdsHint": "Chọn các phụ lục đã ký làm căn cứ cho biên bản nghiệm thu."
+        "basisAddendumIdsEmpty": "Chưa có phụ lục nào đã ký."
       }
     },
     "dx": {
@@ -1246,8 +1363,7 @@
   },
   "products": {
     "initialCostForm": {
-      "amount": "Chi phí ban đầu",
-      "dateHint": "Chi phí được ghi nhận vào ngày tạo sản phẩm."
+      "amount": "Chi phí ban đầu"
     },
     "title": "Danh Mục Sản Phẩm MebiOS",
     "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
@@ -1657,7 +1773,6 @@
       "savedSuccess": "Đã lưu ngân sách AI.",
       "currentUsage": "Tháng này đã dùng {used}, dự báo cuối tháng {forecast}.",
       "monthlyBudget": "Ngân sách tháng",
-      "monthlyBudgetHint": "Tính bằng USD — đơn vị nhà cung cấp AI tính phí.",
       "overBudgetAction": "Khi vượt ngân sách",
       "actionHint": "Cảnh báo ở mức 80% và 100% gửi theo Quy tắc cảnh báo; hành động trên chỉ áp dụng khi vượt 100%."
     }
@@ -1860,7 +1975,6 @@
       "description": "Phạm vi công việc, cách tính đơn giá..."
     },
     "hints": {
-      "sortOrder": "Số nhỏ hiện trước trong form dự án.",
       "isActive": "Tắt để ẩn khỏi dự án mới. Dự án đã gán vẫn giữ vai trò và chi phí."
     },
     "status": {
@@ -3151,8 +3265,6 @@
         "industryEmpty": "Danh mục lĩnh vực đang trống.",
         "industryInheritFromCustomer": "Để trống thì hệ thống lấy toàn bộ lĩnh vực của khách hàng đã chọn. Lĩnh vực đầu tiên là lĩnh vực chính.",
         "industryPrimary": "Có thể chọn nhiều lĩnh vực. Lĩnh vực đầu tiên là lĩnh vực chính (dùng cho biểu đồ).",
-        "createdAtOptional": "Để trống để lấy ngày hôm nay. Chọn ngày cũ nếu nhập lại Lead từ trước.",
-        "convertedAtOptional": "Để trống để lấy ngày hôm nay. Không được trước ngày tạo Lead.",
         "convertedAtSync": "Sửa ngày này sẽ tự cập nhật ngày tạo của Cơ hội gốc và biểu đồ theo tháng."
       },
       "kpiAria": "Chỉ Số Tổng Quan Lead",
@@ -3234,11 +3346,10 @@
       "hints": {
         "closeWonCustomer": "Khách hàng: {name} — đã gắn sẵn trên cơ hội.",
         "closeWonNeed": "Nhu cầu: {need}.",
-        "projectMode": "Mặc định tạo dự án mới. Chỉ chọn dự án có sẵn khi muốn gắn lại.",
-        "projectNameDefault": "Để trống thì BE lấy tên cơ hội.",
         "saasMode": "Để trống MRR / chu kỳ thì BE tự tính theo gói hoặc giá trị chốt.",
         "createdAtSync": "Sửa ngày này sẽ tự cập nhật ngày chuyển của Lead nguồn và biểu đồ theo tháng.",
-        "closedAtSync": "Sửa ngày chốt sẽ cập nhật lịch sử giai đoạn và ngày ký hợp đồng SaaS (nếu có)."
+        "closedAtSync": "Sửa ngày chốt sẽ cập nhật lịch sử giai đoạn và ngày ký hợp đồng MebiOS (nếu có).",
+        "projectMode": "Mặc định tạo dự án mới. Chỉ chọn dự án có sẵn khi muốn gắn lại."
       },
       "closeLostButton": "Không Thành Công",
       "closeLostTitle": "Đóng Cơ Hội Không Thành Công (Close Lost)",
@@ -3409,7 +3520,6 @@
       "parentId": "Chọn đơn vị cha"
     },
     "hints": {
-      "code": "Tối đa 50 ký tự, không khoảng trắng. Để trống để BE tự sinh từ tên.",
       "isActive": "Tắt để ẩn đơn vị khỏi sơ đồ xem (vẫn hiện trong cấu hình).",
       "headcountQuick": "Nhập số nhân sự trực tiếp của đơn vị này. Tổng cây hiện tại: {subtree}."
     },
@@ -3519,9 +3629,6 @@
       "customerName": "VD: Công ty ABC",
       "title": "VD: Triển khai hệ thống quản trị",
       "requirement": "Mô tả nhu cầu, phạm vi và kỳ vọng của khách hàng."
-    },
-    "hints": {
-      "sentDate": "Để trống nếu chưa gửi báo giá cho khách."
     },
     "blockers": {
       "previousNotDone": "Hoàn thành bước trước đó trước.",
@@ -3922,7 +4029,6 @@
         "serverDisabled": "Đồng bộ SharePoint đang tắt trên máy chủ",
         "urlLabel": "Link thư mục SharePoint",
         "urlPlaceholder": "https://tenant.sharepoint.com/sites/TenSite/Shared Documents/ThuMuc",
-        "urlHint": "Mở thư mục trên SharePoint và copy link trực tiếp trên thanh địa chỉ trình duyệt (không dùng nút Copy link chia sẻ).",
         "syncImmediately": "Đồng bộ tài liệu ngay sau khi lưu",
         "replaceWarning": "Khi đổi sang thư mục SharePoint khác, các tài liệu đồng bộ từ SharePoint cũ sẽ được thay bằng thư mục mới. Tài liệu upload thủ công không bị ảnh hưởng.",
         "saved": "Đã lưu cấu hình SharePoint.",
@@ -3940,7 +4046,8 @@
           "webhook": "Đồng bộ tức thì (Webhook)",
           "on": "Đang bật",
           "off": "Đang tắt"
-        }
+        },
+        "urlHint": "Mở thư mục trên SharePoint và copy link trực tiếp trên thanh địa chỉ trình duyệt (không dùng nút Copy link chia sẻ)."
       }
     },
     "manage": {
@@ -4036,7 +4143,6 @@
         "description": "Thư mục này chứa tài liệu gì"
       },
       "hints": {
-        "allowAiRead": "Bật để trợ lý AI được dùng nội dung tài liệu này khi trả lời.",
         "documentActive": "Tắt thì tài liệu không hiện ở màn Tổng Quan - Tài Liệu.",
         "folderActive": "Tắt thì thư mục không hiện ở màn Tổng Quan - Tài Liệu.",
         "file": "Tối đa 20 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG, TXT, MD.",
@@ -4338,7 +4444,6 @@
       "periodLabel": "VD: Q4/2026, T11/2026"
     },
     "hints": {
-      "documentDate": "Bỏ trống thì lấy ngày hôm nay.",
       "file": "Nhận PDF, Word, Excel, PNG, JPG (.pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg), tối đa 20 MB."
     },
     "categories": {
@@ -4362,7 +4467,6 @@
         "name": "VD: Báo cáo kiểm toán"
       },
       "hints": {
-        "sortOrder": "Số nhỏ đứng trước ở Quản Trị.",
         "isActive": "Tắt thì không chọn được khi thêm hồ sơ mới; hồ sơ cũ vẫn hiện."
       }
     },

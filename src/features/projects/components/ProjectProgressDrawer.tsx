@@ -161,10 +161,10 @@ export const ProjectProgressDrawer = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField<ProgressFormValues>
               name="plannedProgressPercent"
+              tooltip={tTip("project.plannedProgress")}
               label={t("plannedLabel")}
               inputMode="decimal"
               placeholder="0 – 100"
-              helperText={t("plannedHint")}
             />
             <SelectField<ProgressFormValues>
               name="scheduleStatus"
@@ -176,12 +176,14 @@ export const ProjectProgressDrawer = ({
           </div>
           <TextareaField<ProgressFormValues>
             name="summary"
+            tooltip={tTip("project.progressSummary")}
             label={t("summary")}
             rows={3}
             placeholder={t("summaryPlaceholder")}
           />
           <TextareaField<ProgressFormValues>
             name="blockers"
+            tooltip={tTip("project.progressBlockers")}
             label={t("blockers")}
             rows={3}
             placeholder={t("blockersPlaceholder")}

@@ -1,12 +1,14 @@
 "use client";
 
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Label } from "@/shared/ui/label";
 import { Switch } from "@/shared/ui/switch";
+import { FieldLabel } from "./FieldLabel";
 
 export interface SwitchFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
   label: string;
+  /** Giải thích ngắn hiện ở biểu tượng `?` cạnh nhãn. */
+  tooltip?: string;
   description?: string;
   disabled?: boolean;
 }
@@ -14,6 +16,7 @@ export interface SwitchFieldProps<TValues extends FieldValues> {
 export const SwitchField = <TValues extends FieldValues>({
   name,
   label,
+  tooltip,
   description,
   disabled,
 }: SwitchFieldProps<TValues>) => {
@@ -32,9 +35,7 @@ export const SwitchField = <TValues extends FieldValues>({
             className="border-border bg-background flex items-center justify-between gap-4 rounded-xl border p-3"
           >
             <div className="space-y-0.5">
-              <Label htmlFor={name} className="text-foreground text-sm font-medium">
-                {label}
-              </Label>
+              <FieldLabel htmlFor={name} label={label} tooltip={tooltip} />
               {Boolean(description) && (
                 <p className="text-muted-foreground text-xs">{description}</p>
               )}

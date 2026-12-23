@@ -195,6 +195,7 @@ export const SaasFinanceFormDrawer = ({
           <fieldset disabled={isPending} className="space-y-4">
             <SelectField<SaasFinanceValues>
               name="mode"
+              tooltip={tTip("saasFinance.mode")}
               label={t("entryType")}
               options={[
                 { value: "contract", label: t("createContract") },
@@ -214,6 +215,7 @@ export const SaasFinanceFormDrawer = ({
             />
             <SelectField<SaasFinanceValues>
               name="subscriptionId"
+              tooltip={tTip("saasFinance.subscription")}
               label={t("subscription")}
               options={subscriptions}
               searchable
@@ -228,6 +230,7 @@ export const SaasFinanceFormDrawer = ({
               <>
                 <SelectField<SaasFinanceValues>
                   name="contractId"
+                  tooltip={tTip("saasFinance.contract")}
                   label={t("contract")}
                   options={contracts.map((item) => ({
                     value: String(item.id),
@@ -265,6 +268,7 @@ export const SaasFinanceFormDrawer = ({
                 />
                 <MoneyField<SaasFinanceValues>
                   name="amount"
+                  tooltip={tTip("saasFinance.scheduleAmount")}
                   placeholder={tPh("money")}
                   label={t("scheduleAmount")}
                   required
@@ -296,6 +300,7 @@ export const SaasFinanceFormDrawer = ({
               <>
                 <SelectField<SaasFinanceValues>
                   name="scheduleId"
+                  tooltip={tTip("saasFinance.schedule")}
                   label={t("schedule")}
                   options={payableSchedules.map((item) => ({
                     value: String(item.id),
@@ -342,6 +347,7 @@ export const SaasFinanceFormDrawer = ({
                 )}
                 <MoneyField<SaasFinanceValues>
                   name="amount"
+                  tooltip={tTip("saasFinance.receiptAmount")}
                   placeholder={tPh("money")}
                   label={t("amount")}
                   required
@@ -365,6 +371,7 @@ export const SaasFinanceFormDrawer = ({
                 />
                 <DatePickerField<SaasFinanceValues>
                   name="signedAt"
+                  tooltip={tTip("saasFinance.signedAt")}
                   label={t("signedAt")}
                   required
                 />

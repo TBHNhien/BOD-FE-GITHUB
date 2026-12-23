@@ -29,6 +29,7 @@ export const ProjectPlanSection = () => {
         />
         <DatePickerField<ProjectFormValues>
           name="actualEndDate"
+          tooltip={tTip("project.actualEndDate")}
           label={tFields("actualEndDate")}
           minDate={startDate || undefined}
         />

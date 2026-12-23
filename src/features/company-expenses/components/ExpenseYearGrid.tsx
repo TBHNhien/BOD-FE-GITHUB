@@ -3,10 +3,20 @@
 import { useMemo, useState } from "react";
 import { LayoutGrid, MessageSquareText, Save, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppButton, NumericInput, SectionCard, TruncatedText } from "@/shared/components";
+import {
+  AppButton,
+  FieldTooltip,
+  NumericInput,
+  SectionCard,
+  TruncatedText,
+} from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCompact } from "@/shared/utils/format.utils";
-import { MONTHS, resolveExpenseCategoryColor } from "../constants/company-expense.constants";
+import {
+  expenseTooltipKey,
+  MONTHS,
+  resolveExpenseCategoryColor,
+} from "../constants/company-expense.constants";
 import {
   cellKey,
   otherNeedsNotes,
@@ -54,6 +64,7 @@ export const ExpenseYearGrid = ({
 }: ExpenseYearGridProps) => {
   const t = useTranslations("companyExpenses");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const [notesKey, setNotesKey] = useState<ExpenseGridCellKey | null>(null);
 
   const visibleRows = useMemo(
@@ -206,6 +217,9 @@ export const ExpenseYearGrid = ({
                           style={{ background: color }}
                         />
                         <TruncatedText text={row.categoryName} lines={1} />
+                        <FieldTooltip
+                          content={tTip(`expense.${expenseTooltipKey(row.categoryCode)}`)}
+                        />
                       </span>
                     </th>
                     {MONTHS.map((monthText) => {

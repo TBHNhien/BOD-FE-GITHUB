@@ -119,6 +119,7 @@ export const CustomerFormDrawer = ({
   const t = useTranslations("crm");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const router = useRouter();
   const queryClient = useQueryClient();
   const isEdit = Boolean(customer);
@@ -358,6 +359,7 @@ export const CustomerFormDrawer = ({
           />
           <SwitchField
             name="isDigitalTransformation"
+            tooltip={tTip("crm.digitalTransformation")}
             label={t("customers.fields.digitalTransformation")}
           />
           {isDigitalTransformation && (
@@ -421,7 +423,11 @@ export const CustomerFormDrawer = ({
             placeholder={tPh("address")}
             label={t("customers.fields.address")}
           />
-          <DatePickerField name="onboardedDate" label={t("customers.fields.onboardedDate")} />
+          <DatePickerField
+            name="onboardedDate"
+            tooltip={tTip("crm.onboardedDate")}
+            label={t("customers.fields.onboardedDate")}
+          />
           {industries.length > 0 && (
             <MultiSelectField<CustomerFormValues>
               name="industryIds"

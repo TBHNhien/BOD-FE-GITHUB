@@ -365,6 +365,7 @@ const CustomerSaasSubscriptionDrawer = ({
           {canReadCategories && (
             <SelectField<SubscriptionFormValues>
               name="saasCategoryId"
+              tooltip={tTip("subscription.category")}
               label={tEntry("saas.fields.category")}
               options={categoryOptions}
               disabled={numericProductId == null}

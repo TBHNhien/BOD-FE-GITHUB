@@ -187,8 +187,8 @@ export const ProjectAddendumFormDrawer = ({
           />
           <SwitchField<AddendumFormValues>
             name="affectsValue"
+            tooltip={tTip("addendum.affectsValue")}
             label={t("fields.affectsValue")}
-            description={t("fields.affectsValueHint")}
           />
           {affectsValue && (
             <MoneyField<AddendumFormValues>
@@ -203,14 +203,14 @@ export const ProjectAddendumFormDrawer = ({
           )}
           <DatePickerField<AddendumFormValues>
             name="effectiveDate"
+            tooltip={tTip("addendum.effectiveDate")}
             label={t("fields.effectiveDate")}
             required
-            helperText={t("fields.effectiveDateHint")}
           />
           <DatePickerField<AddendumFormValues>
             name="newExpiryDate"
+            tooltip={tTip("addendum.newExpiryDate")}
             label={t("fields.newExpiryDate")}
-            helperText={t("fields.newExpiryDateHint")}
           />
         </form>
       </FormProvider>

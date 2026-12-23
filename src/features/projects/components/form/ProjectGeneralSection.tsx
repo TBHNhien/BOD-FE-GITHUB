@@ -315,12 +315,14 @@ export const ProjectGeneralSection = ({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <TextareaField<ProjectFormValues>
           name="description"
+          tooltip={tTip("project.description")}
           label={tFields("description")}
           rows={3}
           placeholder={tHints("descriptionPlaceholder")}
         />
         <TextareaField<ProjectFormValues>
           name="objective"
+          tooltip={tTip("project.objective")}
           label={tFields("objective")}
           rows={3}
           placeholder={tHints("objectivePlaceholder")}

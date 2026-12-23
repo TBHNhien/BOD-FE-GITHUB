@@ -26,6 +26,7 @@ export const PartnerFormFields = () => {
   const tHints = useTranslations("partners.hints");
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");
+  const tTip = useTranslations("fieldTooltips");
 
   const storedType = useWatch<PartnerFormValues, "partnerType">({ name: "partnerType" });
   const storedStatus = useWatch<PartnerFormValues, "status">({ name: "status" });
@@ -64,12 +65,14 @@ export const PartnerFormFields = () => {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <SelectField<PartnerFormValues>
             name="partnerType"
+            tooltip={tTip("partner.type")}
             label={tFields("partnerType")}
             options={typeOptions}
             required
           />
           <SelectField<PartnerFormValues>
             name="status"
+            tooltip={tTip("partner.status")}
             label={tFields("status")}
             options={statusOptions}
             required

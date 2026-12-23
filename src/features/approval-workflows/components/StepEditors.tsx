@@ -203,6 +203,7 @@ const DocumentsSummary = ({ form }: { form: DocumentsForm }) => {
 export const DocumentsStepEditor = ({ process }: StepEditorProps) => {
   const t = useTranslations("approvalWorkflows");
   const tPh = useTranslations("placeholders");
+  const tTip = useTranslations("fieldTooltips");
   const canEdit = useCanEdit();
   const form = useForm<DocumentsFormValues>({
     resolver: zodResolver(documentsSchema),
@@ -250,6 +251,7 @@ export const DocumentsStepEditor = ({ process }: StepEditorProps) => {
               />
               <SelectField<DocumentsFormValues>
                 name={`documents.${index}.status`}
+                tooltip={tTip("workflow.documentStatus")}
                 label={t("fields.documentStatus")}
                 options={DOCUMENT_STATUSES.map((s) => ({
                   value: s,
@@ -332,6 +334,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
   const tPh = useTranslations("placeholders");
   const t = useTranslations("approvalWorkflows");
   const tCategory = useTranslations("companyExpenses.category");
+  const tTip = useTranslations("fieldTooltips");
   const canEdit = useCanEdit();
   const form = useForm<QuotationFormValues>({
     resolver: zodResolver(quotationSchema),
@@ -374,6 +377,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
               />
               <SelectField<QuotationFormValues>
                 name={`items.${index}.category`}
+                tooltip={tTip("workflow.itemCategory")}
                 label={t("fields.itemCategory")}
                 options={QUOTATION_CATEGORIES.map((c) => ({ value: c, label: tCategory(c) }))}
               />
@@ -412,11 +416,12 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <DatePickerField<QuotationFormValues>
               name="sentDate"
+              tooltip={tTip("workflow.sentDate")}
               label={t("fields.sentDate")}
-              helperText={t("hints.sentDate")}
             />
             <InputField<QuotationFormValues>
               name="validDays"
+              tooltip={tTip("workflow.validDays")}
               placeholder={tPh("validDays")}
               type="number"
               unit={t("dayUnit")}
@@ -483,6 +488,7 @@ const ApprovalTrack = ({
 export const ContractStepEditor = ({ process }: StepEditorProps) => {
   const tPh = useTranslations("placeholders");
   const t = useTranslations("approvalWorkflows");
+  const tTip = useTranslations("fieldTooltips");
   const canEdit = useCanEdit();
   const form = useForm<ContractFormValues>({
     resolver: zodResolver(contractSchema),
@@ -525,6 +531,7 @@ export const ContractStepEditor = ({ process }: StepEditorProps) => {
             <DatePickerField<ContractFormValues> name="signedDate" label={t("fields.signedDate")} />
             <InputField<ContractFormValues>
               name="approver"
+              tooltip={tTip("workflow.approver")}
               placeholder={tPh("personName")}
               label={t("fields.approver")}
             />

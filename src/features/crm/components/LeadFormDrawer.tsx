@@ -103,6 +103,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const t = useTranslations("crm");
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
   const { can } = usePermissions();
@@ -454,10 +455,10 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
             {!isEdit && (
               <DatePickerField
                 name="createdAt"
+                tooltip={tTip("crm.leadCreatedAt")}
                 label={t("leads.fields.createdAtLead")}
                 minDate={CRM_DATE_MIN}
                 maxDate={CRM_DATE_MAX}
-                helperText={t("leads.hints.createdAtOptional")}
               />
             )}
 

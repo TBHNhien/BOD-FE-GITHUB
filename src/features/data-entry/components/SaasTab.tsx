@@ -410,6 +410,7 @@ const SubscriptionRowEditor = ({
             {canPickCategory && (
               <SelectField<SaasSubscriptionFormValues>
                 name="saasCategoryId"
+                tooltip={tTip("subscription.category")}
                 label={t("saas.fields.category")}
                 options={categoryOptions}
                 disabled={numericProductId == null}
@@ -429,6 +430,7 @@ const SubscriptionRowEditor = ({
             )}
             <MoneyField<SaasSubscriptionFormValues>
               name="mrr"
+              tooltip={tTip("subscription.mrr")}
               label={t("saas.fields.mrr")}
               placeholder={t("notEnteredPlaceholder")}
               helperText={

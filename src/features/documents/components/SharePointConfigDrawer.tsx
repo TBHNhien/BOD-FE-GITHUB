@@ -57,6 +57,7 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
   const t = useTranslations("documents.library");
   const tc = useTranslations("documents.library.sharePointConfig");
   const tCommon = useTranslations("common");
+  const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
 
@@ -186,12 +187,17 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
             >
               <InputField
                 name="sharePointUrl"
+                helperText={tc("urlHint")}
+                tooltip={tTip("document.sharePointUrl")}
                 label={tc("urlLabel")}
                 placeholder={tc("urlPlaceholder")}
-                helperText={tc("urlHint")}
                 required
               />
-              <SwitchField<ConfigFormValues> name="syncImmediately" label={tc("syncImmediately")} />
+              <SwitchField<ConfigFormValues>
+                name="syncImmediately"
+                tooltip={tTip("document.syncImmediately")}
+                label={tc("syncImmediately")}
+              />
             </form>
           </FormProvider>
 

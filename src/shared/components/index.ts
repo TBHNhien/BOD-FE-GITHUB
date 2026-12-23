@@ -72,7 +72,7 @@ export { TruncatedText, type TruncatedTextProps } from "./data-display/Truncated
 export { AppTooltip, type AppTooltipProps } from "./data-display/AppTooltip";
 export { AppPopover, type AppPopoverProps } from "./data-display/AppPopover";
 
-export { FieldLabel, type FieldLabelProps } from "./form/FieldLabel";
+export { FieldLabel, FieldTooltip, type FieldLabelProps } from "./form/FieldLabel";
 export { InputField, type InputFieldProps } from "./form/InputField";
 export { MoneyField, type MoneyFieldProps } from "./form/MoneyField";
 export { NumericInput, type NumericInputProps } from "./form/NumericInput";
