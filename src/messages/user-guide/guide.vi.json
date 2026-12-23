@@ -805,7 +805,7 @@
               "title": "Finance 360° — Cơ Cấu Chi Phí",
               "chart": "donut",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) → nút Lưu thay đổi đầu trang — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
@@ -1645,7 +1645,7 @@
               "chart": "donut",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → Lưu — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → nút Lưu thay đổi đầu trang — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",

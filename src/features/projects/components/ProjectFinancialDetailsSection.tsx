@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useImperativeHandle, type Ref } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleDollarSign, Zap } from "lucide-react";
@@ -16,6 +16,12 @@ import { PROJECT_COST_CATEGORIES } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { saveProjectFinancialDetails } from "../services/project.service";
 import type { ProjectCostBreakdownItem } from "../types/project.type";
+
+/** Nút "Lưu thay đổi" đầu trang chi tiết dự án gọi qua handle này; khối không còn nút lưu riêng. */
+export interface ProjectCostSaveHandle {
+  isDirty: () => boolean;
+  save: () => Promise<boolean>;
+}
 
 /** 2 nhóm có chi phí đề xuất (chia từ Chi phí doanh nghiệp tháng) — ô nhập được để trống = dùng đề xuất. */
 const SUGGESTED_CATEGORIES = ["INFRA_CLOUD", "OPERATIONS"] as const;
@@ -79,10 +85,12 @@ const toMonthLabel = (periodStart: string | null | undefined): string | null => 
  * - Nhân sự gửi lại đúng số đang lưu; `null` để BE tự tính từ phân bổ nhân sự.
  */
 export const ProjectFinancialDetailsSection = ({
+  ref,
   projectId,
   projectRevision,
   canUpdate,
 }: {
+  ref?: Ref<ProjectCostSaveHandle>;
   projectId: string;
   projectRevision: number;
   canUpdate: boolean;
@@ -142,8 +150,13 @@ export const ProjectFinancialDetailsSection = ({
         }
       };
       const res = await saveProjectFinancialDetails(projectId, {
-        // Lưu hồ sơ / giai đoạn / hợp đồng cũng tăng revision: lấy số mới nhất đang có.
-        expectedProjectRevision: Math.max(detailsQuery.data?.projectRevision ?? 0, projectRevision),
+        // Lưu hồ sơ / giai đoạn / hợp đồng cũng tăng revision: đọc cache (vừa lưu hồ sơ ngay trước thì props còn cũ).
+        expectedProjectRevision: Math.max(
+          queryClient.getQueryData(projectQueries.financialDetails(projectId).queryKey)
+            ?.projectRevision ?? 0,
+          queryClient.getQueryData(projectQueries.detail(projectId).queryKey)?.projectRevision ?? 0,
+          projectRevision,
+        ),
         costBreakdown: {
           notes: breakdown?.notes ?? null,
           items: PROJECT_COST_CATEGORIES.map((category) => ({
@@ -176,13 +189,19 @@ export const ProjectFinancialDetailsSection = ({
     },
   });
 
+  const isDirty = costForm.formState.isDirty;
+  const { submitFormAsync } = costAction;
+  useImperativeHandle(ref, () => ({ isDirty: () => isDirty, save: submitFormAsync }), [
+    isDirty,
+    submitFormAsync,
+  ]);
+
   const costValues = useWatch({ control: costForm.control });
   const monthLabel = toMonthLabel(breakdown?.suggestedPeriodStart);
   const activeCount = breakdown?.activeProjectCount ?? 0;
 
   // Tổng cơ cấu: chưa sửa → số BE (`totalBreakdown`, thiếu nhóm thì `knownSubtotal`).
   // Đang sửa → XEM TRƯỚC trên FE = Σ (số đang nhập ?? số đề xuất); BE tính lại khi lưu.
-  const isDirty = costForm.formState.isDirty;
   const beTotal = toNullableNumber(breakdown?.totalBreakdown);
   const previewTotal =
     (costValues.PERSONNEL ?? 0) +
@@ -311,11 +330,6 @@ export const ProjectFinancialDetailsSection = ({
               unit="đ"
             />
           </div>
-          {canUpdate && (
-            <AppButton type="submit" loading={costAction.isPending}>
-              {tCommon("save")}
-            </AppButton>
-          )}
         </form>
       </FormProvider>
     </FormSection>

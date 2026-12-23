@@ -122,7 +122,6 @@ export const ProjectContractTab = ({
     label: tStatus.has(code) ? tStatus(code) : code,
   }));
 
-  const currencyLocked = Boolean(project.latestFinance);
   if (contractQuery.isPending) {
     return <Skeleton className="h-64 w-full rounded-2xl" />;
   }
@@ -186,20 +185,14 @@ export const ProjectContractTab = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {/* Ô "Loại tiền" ẩn theo yêu cầu BOD (23/12/2026): form vẫn giữ giá trị đang lưu (mặc định VND) và gửi lên BE. */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <MoneyField<ContractFormValues>
                 name="contractValue"
                 tooltip={tTip("project.contractValue")}
                 placeholder={tPh("money")}
                 label={t("fields.contractValue")}
                 currency={currency || "VND"}
-                required
-              />
-              <InputField<ContractFormValues>
-                name="currency"
-                placeholder={tPh("currency")}
-                label={t("fields.currency")}
-                disabled={currencyLocked || !canEdit}
                 required
               />
               <SelectField<ContractFormValues>

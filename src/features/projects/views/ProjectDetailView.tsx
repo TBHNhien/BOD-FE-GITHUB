@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,7 +23,10 @@ import { scrollToFieldInDom } from "@/shared/api/server-field-errors";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
-import { ProjectFinancialDetailsSection } from "../components/ProjectFinancialDetailsSection";
+import {
+  ProjectFinancialDetailsSection,
+  type ProjectCostSaveHandle,
+} from "../components/ProjectFinancialDetailsSection";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { useProjectScope } from "../context/project-scope";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
@@ -57,6 +60,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
   const [isSaving, setIsSaving] = useState(false);
+  const costSaveRef = useRef<ProjectCostSaveHandle>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -120,11 +124,24 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  /** Nút Lưu đầu trang lưu hồ sơ dự án; Tiến Trình, giai đoạn và hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn. */
+  const isProjectDirty = form.formState.isDirty;
+
+  /**
+   * Nút Lưu đầu trang lưu hồ sơ dự án và Cơ Cấu Chi Phí (chỉ khi khối này có sửa: lưu khi chưa sửa sẽ biến
+   * số đề xuất thành số nhập tay). Tiến Trình, giai đoạn và hợp đồng có nút lưu riêng ở tab Hợp đồng & Giai đoạn.
+   */
   const handleSave = async () => {
+    const cost = costSaveRef.current;
+    const costDirty = cost?.isDirty() ?? false;
     setIsSaving(true);
     try {
-      await submitFormAsync();
+      if (isProjectDirty || !costDirty) {
+        if (!(await submitFormAsync())) return;
+        if (!costDirty) return;
+        // Lưu hồ sơ làm tăng revision: lấy số mới trước khi lưu chi phí.
+        await queryClient.refetchQueries({ queryKey: projectKeys.detail(id), exact: true });
+      }
+      await cost?.save();
     } finally {
       setIsSaving(false);
     }
@@ -215,6 +232,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 </form>
               </FormProvider>
               <ProjectFinancialDetailsSection
+                ref={costSaveRef}
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}
                 canUpdate={canUpdate}

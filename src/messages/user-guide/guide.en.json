@@ -803,7 +803,7 @@
               "title": "Finance 360° — Cost Structure",
               "chart": "donut",
               "input": [
-                "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
+                "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
@@ -1644,7 +1644,7 @@
               "chart": "donut",
               "input": [
                 "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
-                "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
