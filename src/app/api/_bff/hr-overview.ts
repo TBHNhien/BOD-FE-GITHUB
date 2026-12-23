@@ -2,13 +2,11 @@ import type { HrDashboardData } from "@/features/dashboard";
 
 type HrKpi = HrDashboardData["kpis"][number];
 type HrDepartment = HrDashboardData["departments"][number];
-type HrMonthlyPoint = HrDashboardData["monthly"][number];
 type HrShare<T extends string> = { code: T; headcount: number };
 type HrTenureCode = HrDashboardData["tenures"][number]["code"];
 
 /** Phản hồi của BE `GET /api/v1/dashboard/executive/hr-overview` (chỉ các trường dùng cho màn 1.2). */
 export interface BackendHrOverview {
-  summary: { totalEmployees: number; newHiresInPeriod: number; resignationsInPeriod: number };
   departments: {
     code: string;
     name: string;
@@ -16,19 +14,28 @@ export interface BackendHrOverview {
     newHiresInPeriod: number;
     resignationsInPeriod: number;
   }[];
-  comparison: {
-    headcountAtPeriodEnd: number;
-    headcountAtComparePeriodEnd: number;
-    newHiresInComparePeriod: number;
-    resignationsInComparePeriod: number;
+  /** Số đã tính sẵn ở BE: kỳ có Nhập số liệu thì lấy số nhập, chưa nhập thì lấy HRM. */
+  workforce: {
+    isEntered: boolean;
+    headcount: number | null;
+    existingHeadcount: number | null;
+    newHires: number | null;
+    resignations: number | null;
+    attritionPercent: number | null;
+    previousNewHires: number | null;
+    previousResignations: number | null;
+    headcountDeltaPercent: number | null;
+    newHiresDeltaPercent: number | null;
+    resignationsDeltaPercent: number | null;
+    attritionDeltaPoints: number | null;
+    monthly: {
+      month: string;
+      headcount: number;
+      newHires: number;
+      resignations: number;
+      attritionPercent: number;
+    }[];
   };
-  monthly: {
-    month: string;
-    headcount: number;
-    newHires: number;
-    resignations: number;
-    attritionPercent: number;
-  }[];
   tenures: { code: string; employeeCount: number }[];
 }
 
@@ -39,59 +46,36 @@ const TENURE_CODES: Record<string, HrTenureCode> = {
   Over1Year: "over1y",
 };
 
-const round1 = (value: number): number => Math.round(value * 10) / 10;
-
-/** Chênh lệch phần trăm so với kỳ trước; kỳ trước bằng 0 thì không có phần trăm. */
-const deltaPercent = (current: number, previous: number): number | null =>
-  previous > 0 ? round1(((current - previous) / previous) * 100) : null;
-
-/** Tỷ lệ nghỉ việc = số nghỉ / quân số cuối kỳ (%). */
-const attrition = (leavers: number, headcount: number): number =>
-  headcount > 0 ? round1((leavers / headcount) * 100) : 0;
-
 /**
  * Dựng dữ liệu màn 1.2 từ số liệu nhân sự thật của BE. `personnelCost` do phần Nhập số liệu
  * bổ sung ở bước sau.
  */
 export const buildHrFromBackend = (
   be: BackendHrOverview,
-): Omit<HrDashboardData, "personnelCost" | "existingHeadcount" | "departmentHeadcounts"> => {
-  const { comparison, summary } = be;
-  const headcount = comparison.headcountAtPeriodEnd;
-  const hires = summary.newHiresInPeriod;
-  const leavers = summary.resignationsInPeriod;
-  const attritionCurrent = attrition(leavers, headcount);
-  const attritionPrevious = attrition(
-    comparison.resignationsInComparePeriod,
-    comparison.headcountAtComparePeriodEnd,
-  );
+): Omit<HrDashboardData, "personnelCost" | "departmentHeadcounts"> => {
+  const { workforce } = be;
+  const headcount = workforce.headcount ?? 0;
+  const hires = workforce.newHires ?? 0;
+  const leavers = workforce.resignations ?? 0;
 
   const kpis: HrKpi[] = [
     {
       key: "headcount",
       value: headcount,
-      delta: deltaPercent(headcount, comparison.headcountAtComparePeriodEnd),
+      delta: workforce.headcountDeltaPercent,
       deltaUnit: "percent",
     },
-    {
-      key: "hires",
-      value: hires,
-      delta: deltaPercent(hires, comparison.newHiresInComparePeriod),
-      deltaUnit: "percent",
-    },
+    { key: "hires", value: hires, delta: workforce.newHiresDeltaPercent, deltaUnit: "percent" },
     {
       key: "leavers",
       value: leavers,
-      delta: deltaPercent(leavers, comparison.resignationsInComparePeriod),
+      delta: workforce.resignationsDeltaPercent,
       deltaUnit: "percent",
     },
     {
       key: "attritionRate",
-      value: attritionCurrent,
-      delta:
-        comparison.headcountAtComparePeriodEnd > 0
-          ? round1(attritionCurrent - attritionPrevious)
-          : null,
+      value: workforce.attritionPercent ?? 0,
+      delta: workforce.attritionDeltaPoints,
       deltaUnit: "points",
     },
   ];
@@ -105,32 +89,32 @@ export const buildHrFromBackend = (
       delta: d.newHiresInPeriod - d.resignationsInPeriod,
     }));
 
-  const monthly: HrMonthlyPoint[] = be.monthly.map((m) => ({
-    label: `T${Number(m.month.slice(5, 7))}`,
-    headcount: m.headcount,
-    hires: m.newHires,
-    leavers: m.resignations,
-    attritionPercent: m.attritionPercent,
-  }));
-
   const tenures: HrShare<HrTenureCode>[] = be.tenures.flatMap((t) =>
     TENURE_CODES[t.code] ? [{ code: TENURE_CODES[t.code], headcount: t.employeeCount }] : [],
   );
 
   return {
-    hasData: headcount > 0 || hires > 0 || leavers > 0,
+    hasData: workforce.isEntered || headcount > 0 || hires > 0 || leavers > 0,
+    existingHeadcount: workforce.existingHeadcount ?? 0,
     kpis,
     hiresLeavers: {
-      hiresPrevious: comparison.newHiresInComparePeriod,
+      hiresPrevious: workforce.previousNewHires ?? 0,
       hiresCurrent: hires,
-      hiresDeltaPercent: deltaPercent(hires, comparison.newHiresInComparePeriod),
-      leaversPrevious: comparison.resignationsInComparePeriod,
+      hiresDeltaPercent: workforce.newHiresDeltaPercent,
+      leaversPrevious: workforce.previousResignations ?? 0,
       leaversCurrent: leavers,
-      leaversDeltaPercent: deltaPercent(leavers, comparison.resignationsInComparePeriod),
+      leaversDeltaPercent: workforce.resignationsDeltaPercent,
     },
     departments,
-    monthly,
-    tenures,
+    monthly: workforce.monthly.map((m) => ({
+      label: `T${Number(m.month.slice(5, 7))}`,
+      headcount: m.headcount,
+      hires: m.newHires,
+      leavers: m.resignations,
+      attritionPercent: m.attritionPercent,
+    })),
+    // Kỳ có nhập tay thì không trộn thâm niên của HRM; buildHrFromEntry điền số nhập.
+    tenures: workforce.isEntered ? [] : tenures,
     // BE hr-overview không có cấp bậc; buildHrFromEntry lấy từ Nhập số liệu.
     levels: [],
     costBreakdown: [],

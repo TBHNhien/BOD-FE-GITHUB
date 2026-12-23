@@ -226,19 +226,18 @@
               "title": "Nhân Sự (biểu đồ tròn quân số)",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Quân số tham chiếu, Nhân sự hiện hữu, Tuyển mới, Nghỉ việc, Lương trung bình"
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Nhân sự hiện hữu (không tính tuyển mới và người đã nghỉ), Tuyển mới, Nghỉ việc, Lương trung bình"
               ],
               "formula": "Quân số (tâm vòng) = Hiện hữu + Tuyển mới",
               "calc": [
-                "Tâm vòng = ô Quân số tham chiếu của tháng mới nhất có nhập.",
-                "Lát Hiện hữu = ô Nhân sự hiện hữu. Tháng chưa nhập ô này thì lấy Quân số − Tuyển mới.",
+                "Tâm vòng = Tổng quân số cuối tháng của tháng mới nhất có nhập, hệ thống tự tính = Nhân sự hiện hữu + Tuyển mới của tháng đó. Tháng cũ chỉ có Quân số nhập tay thì giữ số đó.",
+                "Lát Hiện hữu = Tâm vòng − Tuyển mới của kỳ. Lọc Tháng thì bằng đúng ô Nhân sự hiện hữu.",
                 "Tuyển mới và Nghỉ việc = cộng các tháng trong kỳ đang lọc.",
                 "Nghỉ việc không nằm trong vòng, hiện riêng ở chú giải.",
                 "Lương TB: lọc Tháng lấy đúng ô Lương trung bình của tháng; lọc Năm lấy tổng các tháng chia 12."
               ],
               "example": {
                 "inputs": [
-                  ["Quân số tham chiếu", "46"],
                   ["Nhân sự hiện hữu", "43"],
                   ["Tuyển mới / Nghỉ việc", "3 / 1"],
                   ["Lương trung bình", "20.400.000"]
@@ -247,7 +246,7 @@
                   ["Hiện hữu", "43", 43],
                   ["Tuyển mới", "3", 3]
                 ],
-                "result": "Tâm vòng 46. Chú giải thêm Nghỉ việc: 1 và Lương TB: 0,02 tỷ."
+                "result": "Tâm vòng 43 + 3 = 46. Chú giải thêm Nghỉ việc: 1 và Lương TB: 0,02 tỷ."
               },
               "notes": [
                 "Lọc theo Năm mà chỉ nhập lương vài tháng thì Lương TB vẫn chia cho 12, nên số sẽ thấp hơn thực tế."
@@ -305,7 +304,9 @@
                 ]
               },
               "notes": [
-                "Đã nhập quân số mà chưa nhập thâm niên thì thẻ này trống, không tự lấy từ HRM."
+                "Đã nhập quân số mà chưa nhập thâm niên thì thẻ này trống, không tự lấy từ HRM.",
+                "Nhập ô Intern (cấp bậc) thì ô Dưới 3T tự điền cùng số; sửa ô Dưới 3T thì giữ số đã sửa.",
+                "Tổng thâm niên, cấp bậc hoặc phòng ban khác tổng quân số thì tab Nhân sự nhắc đang thiếu hay dư bao nhiêu người; vẫn lưu được."
               ]
             },
             {

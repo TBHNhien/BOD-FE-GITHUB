@@ -60,24 +60,30 @@ export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValue
   const levelIntern = randomInt(3, 6);
   const headcount = levelExecutive + levelManager + levelStaff + levelContractor + levelIntern;
   const hires = randomInt(1, 4);
+  // Tổng thâm niên = tổng quân số; Intern nằm trong mốc Dưới 3T.
+  const tenure3To6Months = randomInt(4, 9);
+  const tenure6To12Months = randomInt(8, 14);
+  const perUnit = Math.floor(headcount / Math.max(1, orgUnitIds.length));
   return {
     hires: String(hires),
     existingHeadcount: String(headcount - hires),
     departments: Object.fromEntries(
-      orgUnitIds.map((id) => [toHrDepartmentField(id), String(randomInt(3, 30))]),
+      // Tổng phòng ban = tổng quân số, phần dư dồn vào phòng đầu.
+      orgUnitIds.map((id, index) => [
+        toHrDepartmentField(id),
+        String(index === 0 ? headcount - perUnit * (orgUnitIds.length - 1) : perUnit),
+      ]),
     ),
     leavers: String(randomInt(0, 3)),
-    tenureUnder3Months: String(randomInt(3, 7)),
-    tenure3To6Months: String(randomInt(4, 9)),
-    tenure6To12Months: String(randomInt(8, 14)),
-    tenureOver1Year: String(randomInt(50, 65)),
+    tenureUnder3Months: String(levelIntern),
+    tenure3To6Months: String(tenure3To6Months),
+    tenure6To12Months: String(tenure6To12Months),
+    tenureOver1Year: String(headcount - levelIntern - tenure3To6Months - tenure6To12Months),
     levelExecutive: String(levelExecutive),
     levelManager: String(levelManager),
     levelStaff: String(levelStaff),
     levelContractor: String(levelContractor),
     levelIntern: String(levelIntern),
-    // Khớp tổng cấp bậc để không bật cảnh báo lệch quân số.
-    headcount: String(headcount),
     baseSalary: String(randomInt(12, 16) * 100_000_000),
     bonusAllowance: String(randomInt(2, 4) * 100_000_000),
     insuranceWelfare: String(randomInt(2, 3) * 100_000_000),

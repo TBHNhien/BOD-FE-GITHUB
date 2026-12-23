@@ -13,7 +13,7 @@ import {
   resolveOrgNodeLabel,
 } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { ErrorState, SectionCard, useConfirm } from "@/shared/components";
+import { ErrorState, FieldLabel, SectionCard, useConfirm } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
 import { HrTabSkeleton } from "./skeletons/DataEntrySkeleton";
@@ -32,6 +32,7 @@ import { buildHrAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
   formatShortMonthLabel,
+  previewHeadcount,
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
@@ -46,7 +47,7 @@ interface HrTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
-const FLOW_KEYS = ["headcount", "existingHeadcount", "hires", "leavers"] as const;
+const FLOW_KEYS = ["existingHeadcount", "hires", "leavers"] as const;
 const TENURE_KEYS = [
   "tenureUnder3Months",
   "tenure3To6Months",
@@ -70,6 +71,31 @@ const COST_KEYS = [
 type HrScalarField = Exclude<keyof HrFormValues, "departments">;
 type HrDepartmentPath = `departments.${string}`;
 
+interface HeadcountMismatchNoteProps {
+  group: "level" | "tenure" | "department";
+  total: number | null;
+  headcount: number | null;
+}
+
+/** Nhắc số người thiếu / dư so với tổng quân số; chỉ hiện khi đã nhập cả hai phía, không chặn lưu. */
+const HeadcountMismatchNote = ({ group, total, headcount }: HeadcountMismatchNoteProps) => {
+  const t = useTranslations("dataEntry");
+  if (total === null || headcount === null || total === headcount) return null;
+
+  return (
+    <p role="status" className="text-warning flex items-start gap-2 text-xs">
+      <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+      {t("hr.headcountMismatch", {
+        group,
+        direction: total < headcount ? "missing" : "extra",
+        diff: formatNumber(Math.abs(headcount - total)),
+        total: formatNumber(total),
+        headcount: formatNumber(headcount),
+      })}
+    </p>
+  );
+};
+
 export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
@@ -91,6 +117,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
   const departmentFields = useMemo(
     () =>
       orgDepartmentNodes(orgTreeQuery.data ?? []).map((node) => ({
+        key: toHrDepartmentField(node.id),
         path: `departments.${toHrDepartmentField(node.id)}` as HrDepartmentPath,
         label: resolveOrgNodeLabel(node, locale),
       })),
@@ -130,15 +157,14 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
   const watched = useWatch({ control: form.control });
   const live = useMemo(() => {
     const num = (v: string | undefined) => canonicalToNullableNumber(v ?? "");
-    const headcount = num(watched.headcount);
+    const headcount = previewHeadcount(num(watched.existingHeadcount), num(watched.hires));
     const levelTotal = sumNullable(LEVEL_KEYS.map((key) => num(watched[key])));
-    return {
-      headcount,
-      levelTotal,
-      // Chỉ nhắc khi đã nhập cả hai phía; không chặn lưu (BE cho phép lệch).
-      levelMismatch: levelTotal !== null && headcount !== null && levelTotal !== headcount,
-    };
-  }, [watched]);
+    const departmentTotal = sumNullable(
+      departmentFields.map(({ key }) => num(watched.departments?.[key])),
+    );
+    const tenureTotal = sumNullable(TENURE_KEYS.map((key) => num(watched[key])));
+    return { headcount, levelTotal, tenureTotal, departmentTotal };
+  }, [departmentFields, watched]);
 
   const prevValues = useMemo(() => {
     if (!prev) return null;
@@ -207,6 +233,13 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     }
   };
 
+  // Intern mặc định thuộc mốc Dưới 3T; ô Dưới 3T đã sửa khác số Intern thì giữ số người dùng nhập.
+  const syncInternToTenure = (next: string, previous: string) => {
+    const current = form.getValues("tenureUnder3Months");
+    if (current !== "" && current !== previous) return;
+    form.setValue("tenureUnder3Months", next, { shouldDirty: true, shouldValidate: true });
+  };
+
   const peopleField = (key: HrScalarField) => (
     <DataEntryNumericField<HrFormValues>
       key={key}
@@ -217,6 +250,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
       unit={t("hr.units.people")}
       maxFractionDigits={0}
       maxIntegerDigits={7}
+      onUserChange={key === "levelIntern" ? syncInternToTenure : undefined}
     />
   );
 
@@ -245,24 +279,24 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
                 {FLOW_KEYS.map(peopleField)}
-              </div>
-            </div>
-          </SectionCard>
-          <SectionCard
-            titleIcon={Users}
-            title={t("hr.tenureCard")}
-            headerRight={
-              canWrite && (
-                <ClearCardButton
-                  title={t("hr.tenureCard")}
-                  onClear={() => clearFields(TENURE_KEYS)}
-                />
-              )
-            }
-          >
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {TENURE_KEYS.map(peopleField)}
+                <div className="space-y-1.5">
+                  <div className="flex min-h-5 items-center">
+                    <FieldLabel
+                      htmlFor="hr-total-headcount"
+                      label={t("hr.fields.headcount")}
+                      tooltip={t("hr.tooltips.headcount")}
+                    />
+                  </div>
+                  <output
+                    id="hr-total-headcount"
+                    className="border-border bg-muted/40 text-foreground flex h-9 items-center justify-end gap-2 rounded-xl border px-3 text-sm font-semibold tabular-nums"
+                  >
+                    {live.headcount === null ? "—" : formatNumber(live.headcount)}
+                    <span className="text-muted-foreground text-xs font-medium">
+                      {t("hr.units.people")}
+                    </span>
+                  </output>
+                </div>
               </div>
             </div>
           </SectionCard>
@@ -282,15 +316,34 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
                 {LEVEL_KEYS.map(peopleField)}
               </div>
-              {live.levelMismatch && (
-                <p role="status" className="text-warning flex items-start gap-2 text-xs">
-                  <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-                  {t("hr.levelMismatch", {
-                    total: formatNumber(live.levelTotal ?? 0),
-                    headcount: formatNumber(live.headcount ?? 0),
-                  })}
-                </p>
-              )}
+              <HeadcountMismatchNote
+                group="level"
+                total={live.levelTotal}
+                headcount={live.headcount}
+              />
+            </div>
+          </SectionCard>
+          <SectionCard
+            titleIcon={Users}
+            title={t("hr.tenureCard")}
+            headerRight={
+              canWrite && (
+                <ClearCardButton
+                  title={t("hr.tenureCard")}
+                  onClear={() => clearFields(TENURE_KEYS)}
+                />
+              )
+            }
+          >
+            <div className="@container space-y-3">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                {TENURE_KEYS.map(peopleField)}
+              </div>
+              <HeadcountMismatchNote
+                group="tenure"
+                total={live.tenureTotal}
+                headcount={live.headcount}
+              />
             </div>
           </SectionCard>
         </div>
@@ -308,7 +361,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
               )
             }
           >
-            <div className="@container">
+            <div className="@container space-y-3">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2 @min-[48rem]:grid-cols-3 @min-[68rem]:grid-cols-4">
                 {departmentFields.map((field) => (
                   <DataEntryNumericField<HrFormValues>
@@ -323,6 +376,11 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                   />
                 ))}
               </div>
+              <HeadcountMismatchNote
+                group="department"
+                total={live.departmentTotal}
+                headcount={live.headcount}
+              />
             </div>
           </SectionCard>
         )}

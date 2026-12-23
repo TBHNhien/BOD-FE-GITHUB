@@ -3727,11 +3727,11 @@
       "tenureCard": "Thâm Niên (Cuối Tháng)",
       "levelCard": "Cấp Bậc (Cuối Tháng)",
       "departmentCard": "Quân Số Theo Phòng Ban (Cuối Tháng)",
-      "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
+      "headcountMismatch": "Tổng {group, select, level {cấp bậc} tenure {thâm niên} other {phòng ban}} ({total} người) đang {direction, select, missing {thiếu} other {dư}} {diff} người so với tổng quân số cuối tháng ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
-        "headcount": "Quân số tham chiếu (người)",
+        "headcount": "Tổng quân số cuối tháng",
         "existingHeadcount": "Nhân sự hiện hữu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
@@ -3750,11 +3750,11 @@
         "trainingRecruiting": "Đào tạo & tuyển dụng"
       },
       "tooltips": {
-        "headcount": "Tổng quân số cuối tháng. Là số ở tâm biểu đồ Nhân Sự (lấy tháng mới nhất có nhập).",
-        "existingHeadcount": "Số nhân sự đã có từ trước tháng này. Để trống thì hệ thống lấy Quân số tham chiếu − Tuyển mới.",
+        "headcount": "Hệ thống tự tính = Nhân sự hiện hữu + Tuyển mới trong tháng. Là số ở tâm biểu đồ Nhân Sự (lấy tháng mới nhất có nhập).",
+        "existingHeadcount": "Số nhân sự cũ còn làm đến cuối tháng. Không tính người tuyển mới trong tháng và người đã nghỉ việc.",
         "hires": "Số người mới vào làm trong tháng. Khi xem theo kỳ, hệ thống cộng các tháng trong kỳ.",
         "leavers": "Số người nghỉ việc trong tháng. Khi xem theo kỳ, hệ thống cộng các tháng; hiện riêng ở chú giải biểu đồ Nhân Sự.",
-        "tenureUnder3Months": "Số nhân sự làm dưới 3 tháng. Biểu đồ Thâm Niên hiện chỉ vẽ mốc > 6 tháng và > 1 năm.",
+        "tenureUnder3Months": "Số nhân sự làm dưới 3 tháng. Biểu đồ Thâm Niên hiện chỉ vẽ mốc > 6 tháng và > 1 năm. Tự điền theo ô Intern, sửa được.",
         "tenure3To6Months": "Số nhân sự làm từ 3 đến dưới 6 tháng. Biểu đồ Thâm Niên hiện chỉ vẽ mốc > 6 tháng và > 1 năm.",
         "tenure6To12Months": "Số nhân sự làm từ 6 đến dưới 12 tháng, hiện ở lát > 6 tháng của biểu đồ Thâm Niên (lấy tháng mới nhất có nhập).",
         "tenureOver1Year": "Số nhân sự làm từ 1 năm trở lên, hiện ở lát > 1 năm của biểu đồ Thâm Niên (lấy tháng mới nhất có nhập).",

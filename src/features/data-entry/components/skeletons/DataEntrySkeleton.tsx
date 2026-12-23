@@ -81,7 +81,7 @@ export const HrTabSkeleton = () => (
   <SkeletonStatus label="Đang tải số liệu nhân sự..." className="space-y-5">
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
       <FieldCard count={4} gridClassName={TWO_COL} />
-      <FieldCard count={4} gridClassName={TWO_COL} />
+      <FieldCard count={5} gridClassName={TWO_COL} />
       <FieldCard count={4} gridClassName={TWO_COL} />
     </div>
     <FieldCard

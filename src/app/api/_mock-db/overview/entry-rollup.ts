@@ -642,16 +642,17 @@ export const rollupAccounting = (
 
 /* ── 5. HR rollup ── */
 
+/** Tổng quân số (BE đã tính) của tháng mới nhất trong kỳ có nhập. */
+const stockHeadcount = (state: DataEntryState, months: readonly string[]): number | null =>
+  pickStock(months, state.hrByMonth, (rec) => rec.metrics.headcount !== null).record?.metrics
+    .headcount ?? null;
+
 export const rollupHr = (
   state: DataEntryState,
   resolved: ResolvedPeriod,
 ): HrPersonnelCostSummary => {
   const curMonths = resolved.months;
-  const headcountCur = pickStock(
-    curMonths,
-    state.hrByMonth,
-    (rec) => rec.metrics.headcount !== null,
-  );
+  const headcountCur = stockHeadcount(state, curMonths);
 
   // Personnel cost rollup (4 categories)
   const salaryFlow = sumFlow(
@@ -687,7 +688,7 @@ export const rollupHr = (
       totalVnd: null,
       averageSalaryVnd: null,
       enteredMonths: 0,
-      headcount: headcountCur.record?.metrics.headcount ?? null,
+      headcount: headcountCur,
       breakdown: null,
     };
   } else {
@@ -719,7 +720,7 @@ export const rollupHr = (
       totalVnd,
       averageSalaryVnd,
       enteredMonths,
-      headcount: headcountCur.record?.metrics.headcount ?? null,
+      headcount: headcountCur,
       breakdown,
     };
   }
@@ -1055,7 +1056,7 @@ export const buildExecutiveFromEntry = (
   };
 };
 
-type HrBase = Omit<HrDashboardData, "personnelCost" | "existingHeadcount" | "departmentHeadcounts">;
+type HrBase = Omit<HrDashboardData, "personnelCost" | "departmentHeadcounts">;
 
 const HR_LEVEL_KEYS = [
   ["levelExecutive", "executive"],
@@ -1068,119 +1069,15 @@ const HR_LEVEL_KEYS = [
   HrDashboardData["levels"][number]["code"],
 ])[];
 
-/**
- * Quân số, tuyển/nghỉ, thâm niên, phòng ban nhập tay (mục HR_METRICS) thay cho số đồng bộ HRM khi kỳ
- * đang xem có nhập; chưa nhập gì thì giữ nguyên số của HRM.
- */
-const overlayHrWorkforce = (
-  state: DataEntryState,
-  resolved: ResolvedPeriod,
-  base: HrBase,
-): HrBase => {
-  const cur = resolved.months;
-  const prev = resolved.previous.months;
-  const metricsOf = (month: string) => state.hrByMonth[month]?.metrics;
-  const flow = (months: readonly string[], key: "hires" | "leavers") =>
-    sumFlow(months.map((m) => metricsOf(m)?.workforce[key] ?? null)).total;
-  // Chưa nhập Quân số nhưng có Nhân sự hiện hữu → Quân số = Hiện hữu + Tuyển mới của tháng đó (DASHBO-142).
-  const stockHeadcount = (months: readonly string[]) => {
-    const metrics = pickStock(
-      months,
-      state.hrByMonth,
-      (rec) => rec.metrics.headcount !== null || rec.metrics.existingHeadcount !== null,
-    ).record?.metrics;
-    if (!metrics) return null;
-    return metrics.headcount ?? (metrics.existingHeadcount ?? 0) + (metrics.workforce.hires ?? 0);
-  };
-
-  const hiresCur = flow(cur, "hires");
-  const leaversCur = flow(cur, "leavers");
-  const headcountCur = stockHeadcount(cur);
-  if (hiresCur === null && leaversCur === null && headcountCur === null) return base;
-
-  const hiresPrev = flow(prev, "hires");
-  const leaversPrev = flow(prev, "leavers");
-  const headcountPrev = stockHeadcount(prev);
-  const attrition = (leavers: number | null, headcount: number | null): number | null =>
-    leavers !== null && headcount !== null && headcount > 0
-      ? round1((leavers / headcount) * 100)
-      : null;
-  const attritionCur = attrition(leaversCur, headcountCur);
-
-  const lastWithWorkforce = (months: readonly string[], keys: readonly HrWorkforceKey[]) =>
-    pickStock(months, state.hrByMonth, (rec) => keys.some((k) => rec.metrics.workforce[k] !== null))
-      .record?.metrics.workforce ?? null;
-
-  const tenureKeys = [
-    "tenureUnder3Months",
-    "tenure3To6Months",
-    "tenure6To12Months",
-    "tenureOver1Year",
-  ] as const;
-  const tenureCodes: Record<
-    (typeof tenureKeys)[number],
-    HrDashboardData["tenures"][number]["code"]
-  > = {
-    tenureUnder3Months: "under3m",
-    tenure3To6Months: "from3to6m",
-    tenure6To12Months: "from6to12m",
-    tenureOver1Year: "over1y",
-  };
-  const tenureNow = lastWithWorkforce(cur, tenureKeys);
-
-  return {
-    ...base,
-    hasData: true,
-    kpis: [
-      {
-        key: "headcount",
-        value: headcountCur ?? 0,
-        delta: calcDeltaPercent(headcountCur, headcountPrev),
-        deltaUnit: "percent",
-      },
-      {
-        key: "hires",
-        value: hiresCur ?? 0,
-        delta: calcDeltaPercent(hiresCur, hiresPrev),
-        deltaUnit: "percent",
-      },
-      {
-        key: "leavers",
-        value: leaversCur ?? 0,
-        delta: calcDeltaPercent(leaversCur, leaversPrev),
-        deltaUnit: "percent",
-      },
-      {
-        key: "attritionRate",
-        value: attritionCur ?? 0,
-        delta: calcDeltaPoints(attritionCur, attrition(leaversPrev, headcountPrev)),
-        deltaUnit: "points",
-      },
-    ],
-    hiresLeavers: {
-      hiresPrevious: hiresPrev ?? 0,
-      hiresCurrent: hiresCur ?? 0,
-      hiresDeltaPercent: calcDeltaPercent(hiresCur, hiresPrev),
-      leaversPrevious: leaversPrev ?? 0,
-      leaversCurrent: leaversCur ?? 0,
-      leaversDeltaPercent: calcDeltaPercent(leaversCur, leaversPrev),
-    },
-    monthly: cur.map((m) => {
-      const headcount = stockHeadcount([m]) ?? 0;
-      const leavers = metricsOf(m)?.workforce.leavers ?? 0;
-      return {
-        label: `T${Number(m.slice(5, 7))}`,
-        headcount,
-        hires: metricsOf(m)?.workforce.hires ?? 0,
-        leavers,
-        attritionPercent: attrition(leavers, headcount) ?? 0,
-      };
-    }),
-    tenures: tenureNow
-      ? tenureKeys.map((key) => ({ code: tenureCodes[key], headcount: tenureNow[key] ?? 0 }))
-      : [],
-  };
-};
+const HR_TENURE_KEYS = [
+  ["tenureUnder3Months", "under3m"],
+  ["tenure3To6Months", "from3to6m"],
+  ["tenure6To12Months", "from6to12m"],
+  ["tenureOver1Year", "over1y"],
+] as const satisfies readonly (readonly [
+  HrWorkforceKey,
+  HrDashboardData["tenures"][number]["code"],
+])[];
 
 export const buildHrFromEntry = (
   state: DataEntryState,
@@ -1188,7 +1085,6 @@ export const buildHrFromEntry = (
   seed: HrBase,
 ): HrDashboardData => {
   const resolved = resolvePeriod(params);
-  const base = overlayHrWorkforce(state, resolved, seed);
   const personnelCost = rollupHr(state, resolved);
 
   // Cấp bậc là số tồn (Stock): lấy tháng mới nhất trong kỳ có nhập, không cộng dồn các tháng.
@@ -1196,10 +1092,12 @@ export const buildHrFromEntry = (
     HR_LEVEL_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
   ).record?.metrics.workforce;
 
-  // Nhân sự hiện hữu và quân số phòng ban cũng là số tồn: lấy tháng mới nhất trong kỳ có nhập.
-  const existingHeadcount =
-    pickStock(resolved.months, state.hrByMonth, (rec) => rec.metrics.existingHeadcount !== null)
-      .record?.metrics.existingHeadcount ?? null;
+  // Thâm niên nhập tay thay cho HRM khi kỳ có nhập.
+  const tenureNow = pickStock(resolved.months, state.hrByMonth, (rec) =>
+    HR_TENURE_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
+  ).record?.metrics.workforce;
+
+  // Quân số phòng ban cũng là số tồn: lấy tháng mới nhất trong kỳ có nhập.
   const departmentsNow =
     pickStock(resolved.months, state.hrByMonth, (rec) =>
       Object.values(rec.metrics.departments).some((value) => value !== null),
@@ -1209,11 +1107,13 @@ export const buildHrFromEntry = (
   );
 
   return {
-    ...base,
+    ...seed,
+    tenures: tenureNow
+      ? HR_TENURE_KEYS.map(([key, code]) => ({ code, headcount: tenureNow[key] ?? 0 }))
+      : seed.tenures,
     levels: levelNow
       ? HR_LEVEL_KEYS.map(([key, code]) => ({ code, headcount: levelNow[key] ?? 0 }))
       : [],
-    existingHeadcount,
     departmentHeadcounts,
     personnelCost,
   };

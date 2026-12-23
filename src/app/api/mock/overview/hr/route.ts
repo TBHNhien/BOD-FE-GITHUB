@@ -13,6 +13,7 @@ export async function GET(request: NextRequest) {
     PeriodType:
       params.period === "month" ? "Month" : params.period === "quarter" ? "Quarter" : "Year",
     Year: String(params.year),
+    CompareMode: "PreviousPeriod",
   });
   if (params.period === "month") query.set("Month", String(params.month ?? 1));
   if (params.period === "quarter") query.set("Quarter", String(params.quarter ?? 1));

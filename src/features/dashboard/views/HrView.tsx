@@ -165,8 +165,7 @@ export const HrView = () => {
     {
       code: "existing",
       label: t("headcountFlow.existing"),
-      // Có nhập Nhân sự hiện hữu thì dùng đúng số đó; tháng cũ chưa nhập thì lấy Quân số − Tuyển mới.
-      headcount: data?.existingHeadcount ?? Math.max(0, rawHeadcount - hiresNow),
+      headcount: data?.existingHeadcount ?? 0,
     },
     { code: "hires", label: t("headcountFlow.hires"), headcount: hiresNow },
   ];

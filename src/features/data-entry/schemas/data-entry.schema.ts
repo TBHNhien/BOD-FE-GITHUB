@@ -230,10 +230,6 @@ export const hrFormSchema = z.object({
   // Khoá `u{orgUnitId}` (có chữ đứng đầu để React Hook Form không hiểu nhầm thành chỉ số mảng).
   // Ô của đơn vị chưa từng nhập chưa có giá trị trong form (undefined) → coi như để trống.
   departments: z.record(z.string(), workforceField.optional()),
-  headcount: z
-    .string()
-    .trim()
-    .refine((v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v), "Quân số phải là số nguyên từ 0."),
   baseSalary: optionalMoneyString,
   bonusAllowance: optionalMoneyString,
   insuranceWelfare: optionalMoneyString,
@@ -246,19 +242,22 @@ export const EMPTY_HR_FORM: HrFormValues = {
   ...EMPTY_WORKFORCE_FORM,
   existingHeadcount: "",
   departments: {},
-  headcount: "",
   baseSalary: "",
   bonusAllowance: "",
   insuranceWelfare: "",
   trainingRecruiting: "",
 };
 
+/** Tháng cũ chỉ có Quân số nhập tay → điền Hiện hữu = Quân số − Tuyển mới, để lưu lại không mất tổng. */
+const existingHeadcountOf = ({ headcount, existingHeadcount, workforce }: HrMonthData["metrics"]) =>
+  existingHeadcount ??
+  (headcount === null ? null : Math.max(0, headcount - (workforce.hires ?? 0)));
+
 export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
   ...(Object.fromEntries(
     HR_WORKFORCE_KEYS.map((key) => [key, nullableNumberToCanonical(record.metrics.workforce[key])]),
   ) as Record<HrWorkforceKey, string>),
-  headcount: nullableNumberToCanonical(record.metrics.headcount),
-  existingHeadcount: nullableNumberToCanonical(record.metrics.existingHeadcount),
+  existingHeadcount: nullableNumberToCanonical(existingHeadcountOf(record.metrics)),
   departments: Object.fromEntries(
     Object.entries(record.metrics.departments).map(([orgUnitId, value]) => [
       toHrDepartmentField(orgUnitId),
@@ -274,7 +273,6 @@ export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
 export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthUpsertPayload => ({
   periodStart: toPeriodStart(month),
   metrics: {
-    headcount: canonicalToNullableNumber(values.headcount),
     existingHeadcount: canonicalToNullableNumber(values.existingHeadcount),
     departments: Object.fromEntries(
       Object.entries(values.departments).map(([field, value]) => [

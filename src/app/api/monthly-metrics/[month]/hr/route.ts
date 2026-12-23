@@ -60,7 +60,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const c = body.personnelCost;
 
   const metrics = {
-    headcount: normalizeNullableNonNegative(m?.headcount, "headcount", errors),
     existingHeadcount: normalizeNullableNonNegative(
       m?.existingHeadcount,
       "existingHeadcount",

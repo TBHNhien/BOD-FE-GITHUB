@@ -3727,11 +3727,11 @@
       "tenureCard": "Tenure (Month End)",
       "levelCard": "Levels (Month End)",
       "departmentCard": "Headcount By Department (Month End)",
-      "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
+      "headcountMismatch": "{group, select, level {Level} tenure {Tenure} other {Department}} total ({total} people) is {diff} {direction, select, missing {short of} other {over}} total headcount at month end ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
-        "headcount": "Reference headcount",
+        "headcount": "Total headcount at month end",
         "existingHeadcount": "Existing headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
@@ -3750,11 +3750,11 @@
         "trainingRecruiting": "Training & recruiting"
       },
       "tooltips": {
-        "headcount": "Total headcount at month end. It is the number in the centre of the Workforce chart (latest month with data).",
-        "existingHeadcount": "Staff already on board before this month. Left empty, the system uses Reference headcount − New hires.",
+        "headcount": "Calculated automatically = Existing headcount + New hires this month. It is the number in the centre of the Workforce chart (latest month with data).",
+        "existingHeadcount": "Earlier staff still employed at month end. Excludes new hires this month and people who have left.",
         "hires": "People who joined in the month. When viewing a period, the system sums the months.",
         "leavers": "People who left in the month. When viewing a period, the system sums the months; shown separately in the Workforce chart legend.",
-        "tenureUnder3Months": "Staff with under 3 months of tenure. The Tenure chart currently draws only the > 6 months and > 1 year buckets.",
+        "tenureUnder3Months": "Staff with under 3 months of tenure. The Tenure chart currently draws only the > 6 months and > 1 year buckets. Filled from Intern automatically; editable.",
         "tenure3To6Months": "Staff with 3 to under 6 months of tenure. The Tenure chart currently draws only the > 6 months and > 1 year buckets.",
         "tenure6To12Months": "Staff with 6 to under 12 months of tenure, shown as the > 6 months slice of the Tenure chart (latest month with data).",
         "tenureOver1Year": "Staff with 1 year or more of tenure, shown as the > 1 year slice of the Tenure chart (latest month with data).",

@@ -169,8 +169,9 @@ export type HrWorkforceKey =
 
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;
+  /** Tổng quân số cuối tháng, BE tính = Hiện hữu + Tuyển mới (tháng cũ: số nhập tay); chỉ đọc. */
   headcount: number | null;
-  /** Nhân sự hiện hữu (tồn cuối tháng, mã `existingHeadcount`). */
+  /** Nhân sự cũ còn làm đến cuối tháng, không gồm tuyển mới và người đã nghỉ (mã `existingHeadcount`). */
   existingHeadcount: number | null;
   /** Quân số từng đơn vị trên Sơ đồ tổ chức: khoá = `orgUnitId` (BE lưu thành mã `dept:{orgUnitId}`). */
   departments: Record<string, number | null>;
@@ -196,8 +197,10 @@ export interface HrMonthRecord extends HrMonthData, DataEntryAuditMeta {
   previousMonth: HrMonthData | null;
 }
 
-export interface HrMonthUpsertPayload extends HrMonthData {
+export interface HrMonthUpsertPayload {
   periodStart: string;
+  metrics: Omit<HrMetricsData, "headcount">;
+  personnelCost: PersonnelCostData;
 }
 
 /* ── 5. SaaS — thuê bao và chi phí sản phẩm (mục SAAS_COST) ── */

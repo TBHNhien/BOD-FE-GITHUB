@@ -224,20 +224,19 @@
               "title": "Headcount (donut)",
               "chart": "donut",
               "input": [
-                "System Settings → Data Entry → HR tab → Reference headcount, Existing staff, Hires, Leavers, Average salary"
+                "System Settings → Data Entry → HR tab → Existing headcount (excluding new hires and people who have left), New hires, Leavers, Average salary"
               ],
               "formula": "Headcount (centre) = Existing + Hires",
               "calc": [
-                "Centre = Reference headcount of the latest month that has an entry.",
-                "Existing slice = Existing staff. If that field is empty for the month, it uses Headcount − Hires.",
+                "Centre = Total headcount at month end of the latest month that has an entry, calculated automatically = Existing headcount + New hires of that month. Older months with only a typed headcount keep that figure.",
+                "Existing slice = Centre − Hires of the period. With a Month filter it equals the Existing headcount field.",
                 "Hires and Leavers = sum over the months in the period.",
                 "Leavers are not part of the ring; they appear in the legend.",
                 "Average salary: Month filter uses that month's field; Year filter uses the sum of the months divided by 12."
               ],
               "example": {
                 "inputs": [
-                  ["Reference headcount", "46"],
-                  ["Existing staff", "43"],
+                  ["Existing headcount", "43"],
                   ["Hires / Leavers", "3 / 1"],
                   ["Average salary", "20.400.000"]
                 ],
@@ -245,7 +244,7 @@
                   ["Existing", "43", 43],
                   ["Hires", "3", 3]
                 ],
-                "result": "Centre 46. The legend adds Leavers: 1 and Average salary: 0.02 bn."
+                "result": "Centre 43 + 3 = 46. The legend adds Leavers: 1 and Average salary: 0.02 bn."
               },
               "notes": [
                 "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality."
@@ -303,7 +302,9 @@
                 ]
               },
               "notes": [
-                "If headcount is entered but tenure is not, this card is empty; it does not fall back to HRM."
+                "If headcount is entered but tenure is not, this card is empty; it does not fall back to HRM.",
+                "Entering Intern (level) fills the Under 3M field with the same number; once you edit Under 3M, your number is kept.",
+                "When the tenure, level or department total differs from total headcount, the HR tab shows how many people are missing or extra; you can still save."
               ]
             },
             {

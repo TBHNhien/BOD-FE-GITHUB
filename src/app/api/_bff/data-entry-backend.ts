@@ -8,6 +8,7 @@ import type {
   FinanceMonthData,
   FinanceTotals,
   HrMonthData,
+  HrMonthUpsertPayload,
   SaasSubscriptionRecord,
 } from "@/features/data-entry";
 import { BackendApiPaths } from "@/shared/api/api-routes";
@@ -383,11 +384,14 @@ export const accountingSections = ({
   ];
 };
 
-export const hrSections = ({ metrics, personnelCost }: HrMonthData): SectionWrite[] => [
+export const hrSections = ({
+  metrics,
+  personnelCost,
+}: Omit<HrMonthUpsertPayload, "periodStart">): SectionWrite[] => [
   {
     section: "HR_METRICS",
     values: {
-      headcount: metrics.headcount,
+      // Tổng quân số (`headcount`) do BE tự tính, không gửi.
       // Chỉ gửi khi có số: PUT thay cả section nên bỏ khoá = để trống (BE cũ chưa có mã này sẽ từ chối khoá null).
       ...(metrics.existingHeadcount !== null && { existingHeadcount: metrics.existingHeadcount }),
       ...metrics.workforce,

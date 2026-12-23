@@ -70,6 +70,10 @@ export const sumNullable = (values: readonly (number | null)[]): number | null =
   return hasAny ? total : null;
 };
 
+/** Xem trước tổng quân số trên form = Hiện hữu + Tuyển mới; số lưu và hiển thị do BE tính. */
+export const previewHeadcount = (existing: number | null, hires: number | null): number | null =>
+  existing === null ? null : existing + (hires ?? 0);
+
 /** Giờ lưu ngắn `HH:mm` theo múi giờ Việt Nam. */
 export const formatSavedTime = (iso: string | null): string | null => {
   if (!iso) return null;
