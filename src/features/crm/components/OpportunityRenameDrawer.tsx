@@ -63,6 +63,7 @@ export const OpportunityRenameDrawer = ({
       }),
     successMessage: t("opportunities.updateSuccess"),
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
       onOpenChange(false);

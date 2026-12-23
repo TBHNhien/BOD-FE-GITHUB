@@ -21,7 +21,7 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { toBusinessDate } from "@/shared/utils/date.utils";
-import { CRM_OPPORTUNITY_TYPES, normalizeLeadNeedType } from "../constants/crm.constants";
+import { CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
@@ -30,7 +30,6 @@ import type { CrmLeadConvertResult, CrmLeadDetail, CrmLeadListItem } from "../ty
 const NONE_VALUE = "__none__";
 
 const convertSchema = z.object({
-  opportunityName: z.string().trim().optional(),
   opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
   expectedValue: z
     .string()
@@ -78,7 +77,6 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
   const form = useForm<ConvertValues>({
     resolver: zodResolver(convertSchema),
     defaultValues: {
-      opportunityName: "",
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
       probability: 20,
@@ -92,12 +90,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
 
   useEffect(() => {
     if (!open || !lead) return;
-    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
-    const needLabel =
-      lead.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
     form.reset({
-      opportunityName:
-        lead.name?.trim() || (needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName),
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
       probability: 20,
@@ -107,7 +100,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
       notes: lead.notes ?? "",
     });
-  }, [form, lead, open, t]);
+  }, [form, lead, open]);
 
   const { submitForm, isPending } = useFormAction<ConvertValues, CrmLeadConvertResult>({
     form,
@@ -122,7 +115,6 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
         };
       }
       return crmService.convertLead(lead.id, {
-        opportunityName: values.opportunityName?.trim() || null,
         opportunityType: values.opportunityType,
         expectedValue: Number(values.expectedValue) || 0,
         probability: values.probability,
@@ -156,7 +148,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       open={open}
       onOpenChange={onOpenChange}
       title={t("leads.convertTitle")}
-      description={lead?.companyName}
+      description={lead?.name || lead?.companyName}
       icon={<ArrowRightLeft className="size-4" aria-hidden />}
       footer={
         <>
@@ -178,11 +170,6 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
           }}
           className="space-y-4"
         >
-          <InputField
-            name="opportunityName"
-            placeholder={tPh("opportunityName")}
-            label={t("opportunities.fields.name")}
-          />
           <SelectField
             name="opportunityType"
             tooltip={t("tooltips.opportunityType")}

@@ -63,7 +63,9 @@ const subscriptionFormSchema = z.object({
       (value) => value !== "" && value !== NONE_VALUE && /^\d+$/.test(value),
       "Vui lòng chọn sản phẩm MebiOS.",
     ),
-  saasCategoryId: z.string(),
+  saasCategoryId: z
+    .string()
+    .refine((value) => /^\d+$/.test(value), "Vui lòng chọn gói dịch vụ MebiOS."),
   mrr: z
     .string()
     .trim()
@@ -367,6 +369,7 @@ const CustomerSaasSubscriptionDrawer = ({
               name="saasCategoryId"
               tooltip={tTip("subscription.category")}
               label={tEntry("saas.fields.category")}
+              required
               options={categoryOptions}
               disabled={numericProductId == null}
             />

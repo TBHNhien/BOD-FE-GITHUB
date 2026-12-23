@@ -313,6 +313,12 @@ export const OpportunityCloseDrawer = ({
           wonForm.setError("productId", { type: "manual", message });
           return Promise.resolve(validationFail(message));
         }
+        const saasCategoryId = toOptionalNumber(values.saasCategoryId);
+        if (!saasCategoryId) {
+          const message = t("opportunities.validation.saasCategoryRequired");
+          wonForm.setError("saasCategoryId", { type: "manual", message });
+          return Promise.resolve(validationFail(message));
+        }
         const billingCycle =
           values.billingCycle && values.billingCycle !== NONE_VALUE
             ? (values.billingCycle as CrmCloseWonBillingCycle)
@@ -324,7 +330,7 @@ export const OpportunityCloseDrawer = ({
         return crmService.closeWonOpportunity(opportunity.id, {
           ...base,
           productId,
-          saasCategoryId: toOptionalNumber(values.saasCategoryId),
+          saasCategoryId,
           billingCycle,
           mrr: toOptionalMoney(values.mrr),
           cost: toOptionalMoney(values.cost),
@@ -557,6 +563,7 @@ export const OpportunityCloseDrawer = ({
                   name="saasCategoryId"
                   tooltip={tTip("subscription.package")}
                   label={t("opportunities.fields.saasCategory")}
+                  required
                   options={[
                     { value: NONE_VALUE, label: t("opportunities.placeholders.saasCategory") },
                     ...categories.map((item) => ({

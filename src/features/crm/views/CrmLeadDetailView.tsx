@@ -42,6 +42,7 @@ import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadDatesDrawer } from "../components/LeadDatesDrawer";
 import { LeadStatusBadge } from "../components/LeadStatusBadge";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
+import { LeadRenameDrawer } from "../components/LeadRenameDrawer";
 import { CrmLeadDetailPageSkeleton } from "../components/skeletons/CrmLeadDetailSkeleton";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
@@ -106,8 +107,9 @@ export const CrmLeadDetailView = ({
 
   const isConverted = lead.status === "CONVERTED";
   const canConvert = lead.status !== "CONVERTED" && lead.status !== "DISQUALIFIED";
-  // BE `PATCH /dates` nhận CrmLead.Update HOẶC CrmLead.Convert và dùng được cả khi Lead đã CONVERTED.
-  const canEditDates = canManage && (can("CrmLead.Update") || can("CrmLead.Convert"));
+  // BE `PATCH /dates` nhận CrmLead.Update HOẶC CrmLead.Convert; Lead đã CONVERTED chỉ cho sửa tên nên ẩn.
+  const canEditDates =
+    canManage && !isConverted && (can("CrmLead.Update") || can("CrmLead.Convert"));
 
   const handleDelete = () => {
     confirmDestructive({
@@ -144,10 +146,9 @@ export const CrmLeadDetailView = ({
       breadcrumb={breadcrumb}
       actions={
         canManage &&
-        ((!isConverted &&
-          (can("CrmLead.Delete") ||
-            can("CrmLead.Update") ||
-            (canConvert && can("CrmLead.Convert")))) ||
+        (can("CrmLead.Update") ||
+          (!isConverted && can("CrmLead.Delete")) ||
+          (canConvert && can("CrmLead.Convert")) ||
           canEditDates) ? (
           <div className="flex flex-wrap items-center gap-2">
             {canEditDates && (
@@ -164,11 +165,11 @@ export const CrmLeadDetailView = ({
                 </AppButton>
               </Can>
             )}
-            {canManage && !isConverted && (
+            {canManage && (
               <Can policy="CrmLead.Update">
                 <AppButton variant="outline" onClick={() => setEditOpen(true)}>
                   <Pencil className="size-4" aria-hidden />
-                  {tCommon("edit")}
+                  {isConverted ? t("leads.renameButton") : tCommon("edit")}
                 </AppButton>
               </Can>
             )}
@@ -353,7 +354,10 @@ export const CrmLeadDetailView = ({
         </SectionCard>
       </div>
 
-      {canManage && (
+      {canManage && isConverted && (
+        <LeadRenameDrawer open={editOpen} onOpenChange={setEditOpen} lead={lead} />
+      )}
+      {canManage && !isConverted && (
         <LeadFormDrawer
           open={editOpen}
           onOpenChange={setEditOpen}

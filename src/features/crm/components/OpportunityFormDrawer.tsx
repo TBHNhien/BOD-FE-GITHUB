@@ -185,6 +185,7 @@ export const OpportunityFormDrawer = ({
     },
     successMessage: isEdit ? t("opportunities.updateSuccess") : t("opportunities.createSuccess"),
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
       onOpenChange(false);

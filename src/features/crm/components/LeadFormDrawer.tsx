@@ -30,10 +30,11 @@ import {
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { buildRandomLeadForm } from "../crm.autofill";
-import { crmKeys, useCrmLookups } from "../queries/crm.queries";
+import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
 import type {
+  CrmCustomer360Data,
   CrmLeadCreatedResult,
   CrmLeadDetail,
   CrmLeadListItem,
@@ -194,6 +195,33 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       createdAt: "",
     });
   }, [form, lead, open]);
+
+  const handlePartnerChange = async (value: string) => {
+    if (value === selectedPartnerId) return;
+    // Quay về khách đang gắn trên Lead → trả lại thông tin đã lưu của Lead.
+    const isLeadPartner = value === NONE_VALUE || value === String(lead?.partnerId);
+    const fill = (source?: CrmLeadListItem | CrmLeadDetail | CrmCustomer360Data | null) => {
+      const companyName = source && "companyName" in source ? source.companyName : source?.name;
+      form.setValue("companyName", companyName ?? "");
+      form.setValue("contactName", source?.contactName ?? "");
+      form.setValue("phone", source?.phone ?? "");
+      form.setValue("email", source?.email ?? "");
+      form.setValue(
+        "industryIds",
+        source?.industryIds ?? (source?.industryId ? [source.industryId] : []),
+      );
+      form.setValue("ownerUserId", source?.ownerUserId ? String(source.ownerUserId) : NONE_VALUE);
+      form.clearErrors(["companyName", "contactName", "phone", "email"]);
+    };
+
+    // Xoá ngay thông tin khách trước đó để không lưu nhầm sang khách vừa chọn.
+    fill(isLeadPartner ? lead : null);
+    if (isLeadPartner || !can("CrmCustomer.Read")) return;
+
+    // Tải lỗi thì để trống: BE vẫn tự lấy thông tin từ hồ sơ khách hàng.
+    const customer = await queryClient.fetchQuery(crmQueries.customer360(value)).catch(() => null);
+    if (customer && form.getValues("partnerId") === value) fill(customer);
+  };
 
   const buildCreatePayload = (values: LeadFormValues, allowDuplicate = false) => {
     const partnerId = toOptionalNumber(values.partnerId);
@@ -506,6 +534,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   label={t("leads.fields.partner")}
                   searchable
                   options={partnerOptions}
+                  onValueChange={(value) => void handlePartnerChange(value)}
                 />
                 {selectedCustomer ? (
                   <p className="text-muted-foreground text-xs">

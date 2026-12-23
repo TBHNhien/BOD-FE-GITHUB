@@ -2025,7 +2025,7 @@
               "formula": "Loại nhu cầu của cơ hội quyết định dữ liệu được tạo ở phân hệ nào",
               "calc": [
                 "Loại nhu cầu Dự án hoặc Chuyển đổi số: tạo (hoặc gắn) một dự án ở trạng thái Kế hoạch.",
-                "Loại nhu cầu MebiOS: tạo (hoặc gắn) một thuê bao. Bắt buộc chọn Sản phẩm.",
+                "Loại nhu cầu MebiOS: tạo (hoặc gắn) một thuê bao. Bắt buộc chọn Sản phẩm và Gói dịch vụ.",
                 "Khách hàng Bản nháp tự chuyển thành Đang hoạt động, Ngày onboard = ngày chốt.",
                 "Cơ hội chuyển sang giai đoạn Chốt thắng, Giá trị dự kiến = giá trị chốt."
               ],

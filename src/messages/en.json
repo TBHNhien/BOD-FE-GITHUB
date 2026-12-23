@@ -3205,7 +3205,9 @@
       "convertToCustomerTitle": "Convert Lead To Customer",
       "convertToCustomerSubmit": "Confirm convert to customer",
       "convertToCustomerSuccess": "Lead converted to customer successfully.",
-      "convertedLockedNotice": "This lead has already been converted to an opportunity and can no longer be edited or deleted.",
+      "convertedLockedNotice": "This lead has been converted to an opportunity, so only its name can be edited and it cannot be deleted. The opportunity name follows the lead name.",
+      "renameButton": "Rename",
+      "renameTitle": "Rename Lead",
       "createSuccess": "Lead created successfully.",
       "createSuccessWithDraft": "Lead created with a linked draft customer (DRAFT).",
       "updateSuccess": "Lead updated successfully.",
@@ -3240,7 +3242,7 @@
       "sections": {
         "customerInfo": "Customer Information",
         "customerInfoNewDesc": "These fields are saved to the draft Customer profile and activated when converted.",
-        "customerInfoExistingDesc": "Linked to an existing customer — blank fields inherit from the customer profile.",
+        "customerInfoExistingDesc": "Linked to an existing customer — details are filled in from the customer profile and stay editable.",
         "customerDraftBadge": "Saved to Customer",
         "customerLinkedBadge": "Existing customer",
         "leadInfo": "Lead Details"
@@ -3254,7 +3256,7 @@
       "partnerRetired": "{name} (Retired)",
       "hints": {
         "partnerRequired": "A CRM customer (isCustomer) must be selected first.",
-        "partnerSelected": "Selected: {name}. Leave company/contact blank to inherit from the customer.",
+        "partnerSelected": "Details come from the {name} profile. Edits here only change this lead, not the customer profile.",
         "partnerNewDraft": "A draft customer (DRAFT) will be created automatically and activated on conversion.",
         "partnerDraftSync": "Linked to a draft customer — updates on this lead sync automatically to the draft.",
         "provinceForDt": "Select a province for Digital Transformation to auto-create a government draft customer.",
@@ -3339,11 +3341,12 @@
       "placeholders": {
         "province": "Select province",
         "saasProduct": "Select MebiOS product",
-        "saasCategory": "Select plan (optional)",
+        "saasCategory": "Select plan",
         "billingCycle": "From plan / auto"
       },
       "validation": {
         "saasProductRequired": "Select a MebiOS product when closing a MebiOS opportunity.",
+        "saasCategoryRequired": "Select a MebiOS plan when closing a MebiOS opportunity.",
         "provinceRequired": "Select a province to enable Digital Transformation on the partner."
       },
       "hints": {

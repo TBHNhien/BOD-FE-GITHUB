@@ -3205,7 +3205,9 @@
       "convertToCustomerTitle": "Chuyển Lead Thành Khách Hàng",
       "convertToCustomerSubmit": "Xác Nhận Chuyển Thành Khách",
       "convertToCustomerSuccess": "Đã chuyển Lead thành Khách hàng thành công.",
-      "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên không thể chỉnh sửa hoặc xóa.",
+      "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên chỉ có thể sửa tên, không thể xóa. Tên Cơ hội sẽ đổi theo tên Lead.",
+      "renameButton": "Sửa Tên",
+      "renameTitle": "Sửa Tên Tiềm Năng",
       "createSuccess": "Đã tạo khách hàng tiềm năng thành công.",
       "createSuccessWithDraft": "Đã tạo Lead và khởi tạo khách hàng nháp (DRAFT).",
       "updateSuccess": "Đã cập nhật khách hàng tiềm năng.",
@@ -3240,7 +3242,7 @@
       "sections": {
         "customerInfo": "Thông Tin Khách Hàng",
         "customerInfoNewDesc": "Các thông tin này sẽ được lưu sang hồ sơ Khách hàng (Nháp) và kích hoạt chính thức khi chuyển đổi.",
-        "customerInfoExistingDesc": "Gắn với khách hàng đã có — để trống tên/liên hệ sẽ tự kế thừa từ hồ sơ khách hàng.",
+        "customerInfoExistingDesc": "Gắn với khách hàng đã có — hệ thống tự điền thông tin từ hồ sơ khách hàng, bạn vẫn sửa được.",
         "customerDraftBadge": "Lưu Sang Customer",
         "customerLinkedBadge": "Khách Hàng Cũ",
         "leadInfo": "Thông Tin Tiềm Năng"
@@ -3254,7 +3256,7 @@
       "partnerRetired": "{name} (Ngưng Sử Dụng)",
       "hints": {
         "partnerRequired": "Bắt buộc chọn khách hàng đã tạo trước (isCustomer).",
-        "partnerSelected": "Đã chọn: {name}. Để trống tên/liên hệ → BE kế thừa từ khách hàng.",
+        "partnerSelected": "Thông tin lấy theo hồ sơ {name}. Sửa ở đây chỉ đổi trên Lead này, không đổi hồ sơ khách hàng.",
         "partnerNewDraft": "Hệ thống sẽ tự tạo khách hàng Nháp (DRAFT) và kích hoạt chính thức khi chuyển đổi.",
         "partnerDraftSync": "Đang gắn khách hàng Nháp — chỉnh sửa thông tin Lead sẽ tự đồng bộ sang bản nháp.",
         "provinceForDt": "Chọn tỉnh/thành cho mảng Chuyển đổi số để tự tạo khách hàng Nhà nước (DRAFT).",
@@ -3339,11 +3341,12 @@
       "placeholders": {
         "province": "Chọn Tỉnh / Thành",
         "saasProduct": "Chọn Sản Phẩm MebiOS",
-        "saasCategory": "Chọn Gói Dịch Vụ (Tuỳ Chọn)",
+        "saasCategory": "Chọn Gói Dịch Vụ",
         "billingCycle": "Theo Gói / Tự Tính"
       },
       "validation": {
         "saasProductRequired": "Vui lòng chọn sản phẩm MebiOS khi chốt thắng cơ hội MebiOS.",
+        "saasCategoryRequired": "Vui lòng chọn gói dịch vụ MebiOS khi chốt thắng cơ hội MebiOS.",
         "provinceRequired": "Vui lòng chọn tỉnh / thành để bật cờ Chuyển đổi số."
       },
       "hints": {

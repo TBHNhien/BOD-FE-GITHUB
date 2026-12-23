@@ -20,7 +20,7 @@ import {
 import { projectKeys } from "@/features/projects";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { CRM_OPPORTUNITY_TYPES, normalizeLeadNeedType } from "../constants/crm.constants";
+import { CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
 import { buildRandomConvertToCustomerForm } from "../crm.autofill";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
@@ -36,7 +36,6 @@ const convertToCustomerSchema = z.object({
   customerName: z.string().trim().optional(),
   taxCode: z.string().trim().optional(),
   address: z.string().trim().optional(),
-  opportunityName: z.string().trim().optional(),
   opportunityType: z.enum(["NEW_BUSINESS", "CROSS_SELL", "UPSELL"]),
   finalValue: z.string().trim().optional(),
   closedAt: z.string().optional(),
@@ -83,7 +82,6 @@ export const LeadConvertToCustomerDrawer = ({
       customerName: "",
       taxCode: "",
       address: "",
-      opportunityName: "",
       opportunityType: "NEW_BUSINESS",
       finalValue: "0",
       closedAt: "",
@@ -96,15 +94,10 @@ export const LeadConvertToCustomerDrawer = ({
 
   useEffect(() => {
     if (!open || !lead) return;
-    const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
-    const needLabel =
-      lead.needDescriptionLabel || (normalizedNeed ? t(`enums.leadNeed.${normalizedNeed}`) : null);
     form.reset({
       customerName: lead.companyName,
       taxCode: "",
       address: "",
-      opportunityName:
-        lead.name?.trim() || (needLabel ? `${lead.companyName} - ${needLabel}` : lead.companyName),
       opportunityType: "NEW_BUSINESS",
       finalValue: "0",
       closedAt: new Date().toISOString().slice(0, 10),
@@ -113,7 +106,7 @@ export const LeadConvertToCustomerDrawer = ({
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
       notes: lead.notes ?? "",
     });
-  }, [form, lead, open, t]);
+  }, [form, lead, open]);
 
   const { submitForm, isPending } = useFormAction<
     ConvertToCustomerValues,
@@ -135,7 +128,6 @@ export const LeadConvertToCustomerDrawer = ({
         customerName: values.customerName?.trim() || null,
         taxCode: values.taxCode?.trim() || null,
         address: values.address?.trim() || null,
-        opportunityName: values.opportunityName?.trim() || null,
         opportunityType: values.opportunityType,
         finalValue: Number.isFinite(finalValue) && finalValue >= 0 ? finalValue : 0,
         closedAt: values.closedAt?.trim() || null,
@@ -167,7 +159,7 @@ export const LeadConvertToCustomerDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("leads.convertToCustomerTitle")}
-      description={lead?.companyName}
+      description={lead?.name || lead?.companyName}
       icon={<Building2 className="size-4" aria-hidden />}
       footer={
         <>
@@ -221,11 +213,6 @@ export const LeadConvertToCustomerDrawer = ({
             name="address"
             placeholder={tPh("address")}
             label={t("customers.fields.address")}
-          />
-          <InputField
-            name="opportunityName"
-            placeholder={tPh("opportunityName")}
-            label={t("opportunities.fields.name")}
           />
           <SelectField
             name="opportunityType"

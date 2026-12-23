@@ -2028,7 +2028,7 @@
               "formula": "The opty's demand type decides which module receives the new data",
               "calc": [
                 "Demand type Project or Digital transformation: creates (or links) a project in status Planned.",
-                "Demand type MebiOS: creates (or links) a subscription. A Product is required.",
+                "Demand type MebiOS: creates (or links) a subscription. A Product and a plan are required.",
                 "A Draft customer becomes Active, with Onboard date = close date.",
                 "The opty moves to stage Closed won, and Expected value = the closing value."
               ],

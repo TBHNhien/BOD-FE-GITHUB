@@ -181,7 +181,6 @@ export interface CrmLeadUpdatePayload extends Omit<
 }
 
 export interface CrmLeadConvertPayload {
-  opportunityName?: string | null;
   partnerId?: number | null;
   opportunityType: CrmOpportunityType;
   expectedValue: number;
@@ -230,7 +229,6 @@ export interface CrmConvertLeadToCustomerPayload {
   customerName?: string | null;
   taxCode?: string | null;
   address?: string | null;
-  opportunityName?: string | null;
   opportunityType?: CrmOpportunityType;
   finalValue?: number;
   closedAt?: string | null;

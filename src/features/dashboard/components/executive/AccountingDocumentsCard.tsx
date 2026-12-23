@@ -103,9 +103,9 @@ export const AccountingDocumentsCard = ({
                       <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
                         <FileText className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
                         <div className="min-w-0 flex-1">
-                          {/* 11px = cỡ chữ chú giải biểu đồ, theo yêu cầu BOD 17/12 (ngoại lệ của quy định <12px). */}
-                          <p className="text-foreground text-[11px] wrap-break-word">{doc.title}</p>
-                          <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
+                          {/* Tên file 12px, Ngày Cập Nhật 11px (ngoại lệ của quy định <12px, theo yêu cầu). */}
+                          <p className="text-foreground text-xs wrap-break-word">{doc.title}</p>
+                          <p className="text-muted-foreground mt-0.5 text-[11px] tabular-nums">
                             {t("updatedDateLabel")}:{" "}
                             {formatDisplayDate(doc.lastModifiedAt ?? doc.documentDate)}
                           </p>
