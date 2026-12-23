@@ -578,7 +578,7 @@ const AiAguiChatSurface = ({
     }
 
     return (
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="space-y-6">
         <LoadMoreButton
           hasMore={Boolean(history.hasNextPage)}
           isLoading={history.isFetchingNextPage}
@@ -664,7 +664,7 @@ const AiAguiChatSurface = ({
 
   return (
     <>
-      <div className="border-border bg-card flex h-[calc(100dvh-14.5rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs">
+      <div className="border-border bg-card flex h-[calc(100dvh-12.25rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs sm:h-[calc(100dvh-13.25rem)] lg:h-[calc(100dvh-10.75rem)]">
         <div
           ref={scrollRef}
           onScroll={(event) => {
@@ -685,7 +685,7 @@ const AiAguiChatSurface = ({
               event.preventDefault();
               void handleSend();
             }}
-            className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 mx-auto max-w-3xl rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
+            className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
           >
             {attachments.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1 pb-2.5">
@@ -787,7 +787,7 @@ const AiAguiChatSurface = ({
               )}
             </div>
           </form>
-          <p className="text-muted-foreground mx-auto mt-1.5 flex max-w-3xl justify-between gap-3 text-xs">
+          <p className="text-muted-foreground mt-1.5 flex justify-between gap-3 text-xs">
             <span aria-live="polite">
               {dictation.listening && tAi("voiceListening")}
               {!dictation.listening &&

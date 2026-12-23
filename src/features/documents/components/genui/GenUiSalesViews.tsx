@@ -50,7 +50,7 @@ const PriorityBadge = ({ priority }: { priority?: PlanNeed["priority"] }) => {
   );
 };
 
-/** Stages that still fit side by side in the chat column; a longer roadmap scrolls sideways instead. */
+/** Up to this many stages always share the row; a longer roadmap scrolls sideways when the card is too narrow for it. */
 const MAX_STAGES_IN_VIEW = 3;
 
 /** One block per stage, joined by arrows: stacked in a narrow card, a single row from 36rem. */
@@ -76,8 +76,8 @@ const PlanRoadmap = ({ stages, label }: { stages: PlanStage[]; label: string }) 
           )}
           <li
             className={cn(
-              "border-border bg-muted/40 min-w-0 space-y-1 rounded-xl border p-3 wrap-break-word",
-              scrolls ? "@min-[36rem]:w-64 @min-[36rem]:shrink-0" : "@min-[36rem]:flex-1",
+              "border-border bg-muted/40 min-w-0 space-y-1 rounded-xl border p-3 wrap-break-word @min-[36rem]:flex-1",
+              scrolls && "@min-[36rem]:min-w-64",
             )}
           >
             <div className="flex items-center gap-2">

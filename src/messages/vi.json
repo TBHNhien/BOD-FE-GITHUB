@@ -89,7 +89,7 @@
       "status": "Trạng thái vòng đời dự án, dùng cho khối Tình Trạng trên màn Dự Án.",
       "startDate": "Ngày khởi động dự án, dùng cho khối Phân Bổ Khách Hàng Theo Mảng.",
       "plannedEndDate": "Phải sau hoặc bằng Ngày khởi động.",
-      "commissionAmount": "Nhập khi đã chốt thắng với khách. Chỉ chi một lần: hệ thống ghi vào chi phí của tháng Ngày khởi động, cộng vào Cơ Cấu Chi Phí của dự án và khoản Hoa Hồng ở màn Quản Trị.",
+      "commissionAmount": "Nhập khi đã chốt thắng với khách. Chỉ chi một lần: hệ thống ghi vào chi phí của tháng Ngày khởi động, cộng vào Cơ Cấu Chi Phí của dự án và khoản Hoa Hồng ở màn Quản Trị. Nhập % hoặc số tiền, ô còn lại tự tính theo giá trị hợp đồng chưa thuế.",
       "phaseContractValue": "Giá trị hợp đồng của giai đoạn (chưa VAT), hiện ở khối Giai Đoạn Dự Án.",
       "receivedAmount": "Tiền đã thu của giai đoạn (chưa VAT). Doanh thu = tổng Thực thu của các giai đoạn có Ngày nghiệm thu / nhận tiền trong kỳ. Dự án có giai đoạn chưa nhập Thực thu sẽ bị bỏ qua trên biểu đồ Doanh Thu.",
       "acceptedDate": "Quyết định Thực thu của giai đoạn được tính vào tháng nào trên các báo cáo doanh thu.",
@@ -286,6 +286,12 @@
     "loadMore": "Xem thêm",
     "loadMoreError": "Không tải được trang tiếp theo.",
     "moneyReadable": "≈ {value}",
+    "commission": {
+      "percentLabel": "{label} – phần trăm",
+      "base": "% tính trên giá trị hợp đồng chưa thuế {value}",
+      "outdated": "{percent}% theo giá trị hợp đồng hiện tại = {value}",
+      "apply": "Áp dụng"
+    },
     "datePlaceholder": "dd/mm/yyyy",
     "pickDate": "Chọn ngày",
     "clearDate": "Xoá ngày",
@@ -996,7 +1002,8 @@
       "statusChangeReasonRequired": "Vui lòng nhập lý do điều chỉnh trạng thái.",
       "addIndustry": "Thêm lĩnh vực",
       "industryPlaceholder": "Chọn lĩnh vực triển khai",
-      "industrySearch": "Tìm lĩnh vực..."
+      "industrySearch": "Tìm lĩnh vực...",
+      "commissionNoContract": "Chưa có giá trị hợp đồng nên chưa nhập được %. Nhập ở tab Hợp đồng & Giai đoạn."
     },
     "listMeta": {
       "headcount": "{value} nhân sự",

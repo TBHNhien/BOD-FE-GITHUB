@@ -18,9 +18,9 @@ const PortfolioShape = () => (
         {times(6).map((idx) => (
           <div
             key={idx}
-            className="border-border bg-card space-y-3 rounded-2xl border p-5 shadow-2xs"
+            className="border-border bg-card @container space-y-3 rounded-2xl border p-5 shadow-2xs"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col gap-3 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <Skeleton className="mt-0.5 size-10 shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1 space-y-0.5">
@@ -28,7 +28,7 @@ const PortfolioShape = () => (
                   <Skeleton className="h-4 w-36 max-w-full" />
                 </div>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-2">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 @min-[28rem]:flex-col @min-[28rem]:items-end">
                 <Skeleton className="h-6 w-24 rounded-full" />
                 <div className="flex flex-wrap justify-end gap-2">
                   <Skeleton className="h-8 w-16 rounded-full" />

@@ -1,5 +1,6 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
+import { commissionPercentSchema, commissionPercentToApi } from "@/shared/utils/commission.utils";
 import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import {
   PHASE_PAYMENT_STATUS_NONE,
@@ -110,6 +111,8 @@ export const projectSchema = z
         const issue = value === "" ? null : checkMoneyInput(value, false);
         if (issue) ctx.addIssue({ code: "custom", message: MONEY_ISSUE_MESSAGE[issue] });
       }),
+    /** % hoa hồng trên giá trị hợp đồng chưa thuế; số tiền ở trên mới là số tính chi phí. */
+    commissionPercent: commissionPercentSchema,
     progressMethod: z
       .string()
       .trim()
@@ -168,6 +171,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   plannedAcceptanceDate: "",
   actualEndDate: "",
   commissionAmount: "",
+  commissionPercent: "",
   progressMethod: "MANUAL",
   delayWarningDays: 7,
   notificationEnabled: true,
@@ -195,6 +199,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   PlannedAcceptanceDate: "plannedAcceptanceDate",
   ActualEndDate: "actualEndDate",
   CommissionAmount: "commissionAmount",
+  CommissionPercent: "commissionPercent",
   "Configuration.ProgressMethod": "progressMethod",
   "Configuration.DelayWarningDays": "delayWarningDays",
   "Configuration.NotificationEnabled": "notificationEnabled",
@@ -264,6 +269,10 @@ const profileFieldsOf = (
   const representativeChanged =
     !current || representative !== (current.customerRepresentativeName ?? "").trim();
   const commissionChanged = values.commissionAmount !== apiMoneyToInput(current?.commissionAmount);
+  // BE từ chối trường lạ (400): chỉ gửi % khi BE đã trả `commissionPercent` trong chi tiết dự án.
+  const percentSupported = current?.commissionPercent !== undefined;
+  const commissionPercent = commissionPercentToApi(values.commissionPercent);
+  const percentChanged = commissionPercent !== (current?.commissionPercent ?? null);
   return {
     name: values.name,
     description: emptyToNull(values.description),
@@ -294,6 +303,7 @@ const profileFieldsOf = (
               : Number(inputMoneyToApi(values.commissionAmount) ?? "0"),
         }
       : {}),
+    ...(percentSupported && (commissionChanged || percentChanged) ? { commissionPercent } : {}),
   };
 };
 
@@ -315,6 +325,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   plannedAcceptanceDate: record.plannedAcceptanceDate ?? "",
   actualEndDate: record.actualEndDate ?? "",
   commissionAmount: apiMoneyToInput(record.commissionAmount),
+  commissionPercent: String(record.commissionPercent ?? ""),
   progressMethod: record.configuration?.progressMethod || PROJECT_FORM_DEFAULTS.progressMethod,
   delayWarningDays:
     record.configuration?.delayWarningDays ?? PROJECT_FORM_DEFAULTS.delayWarningDays,

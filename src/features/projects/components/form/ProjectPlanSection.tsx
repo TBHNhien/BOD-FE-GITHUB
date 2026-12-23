@@ -3,10 +3,16 @@
 import { CalendarClock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
-import { DatePickerField, FormSection, MoneyField } from "@/shared/components";
+import { DatePickerField, FormSection } from "@/shared/components";
 import type { ProjectFormValues } from "../../schemas/project.schema";
+import { cn } from "@/shared/utils/cn";
+import { ProjectCommissionField } from "./ProjectCommissionField";
 
-export const ProjectPlanSection = () => {
+/**
+ * Hoa hồng nhập ở khối Cơ Cấu Chi Phí của màn chi tiết; màn tạo mới không có khối đó nên nhập tại đây
+ * (`withCommission`), chưa có hợp đồng nên chỉ nhập được số tiền.
+ */
+export const ProjectPlanSection = ({ withCommission }: { withCommission: boolean }) => {
   const tSections = useTranslations("projects.sections");
   const tFields = useTranslations("projects.fields");
   const tTip = useTranslations("fieldTooltips");
@@ -15,7 +21,12 @@ export const ProjectPlanSection = () => {
 
   return (
     <FormSection title={tSections("planTitle")} icon={<CalendarClock className="size-5" />}>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-4",
+          withCommission ? "md:grid-cols-2" : "md:grid-cols-3",
+        )}
+      >
         <DatePickerField<ProjectFormValues>
           name="startDate"
           tooltip={tTip("project.startDate")}
@@ -33,11 +44,7 @@ export const ProjectPlanSection = () => {
           label={tFields("actualEndDate")}
           minDate={startDate || undefined}
         />
-        <MoneyField<ProjectFormValues>
-          name="commissionAmount"
-          tooltip={tTip("project.commissionAmount")}
-          label={tFields("commissionAmount")}
-        />
+        {withCommission && <ProjectCommissionField contractValue={null} />}
       </div>
     </FormSection>
   );

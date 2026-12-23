@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
@@ -19,8 +20,11 @@ const Fields = ({ count, tall = false }: { count: number; tall?: boolean }) =>
     </div>
   ));
 
-/** Ba thẻ của `ProjectFormFields`: Thông tin chung → Nhân sự → Lịch trình (cùng lớp lưới với form thật). */
-const ProjectFormBody = () => (
+/**
+ * Ba thẻ của `ProjectFormFields`: Thông tin chung → Nhân sự → Lịch trình (cùng lớp lưới với form thật).
+ * Màn tạo mới: ô hoa hồng nằm ở Lịch trình và không có khối Cơ cấu chi phí.
+ */
+const ProjectFormBody = ({ isCreate = false }: { isCreate?: boolean }) => (
   <div className="space-y-4">
     <FormSectionSkeleton>
       <div className="mb-4 flex items-center gap-4">
@@ -57,18 +61,20 @@ const ProjectFormBody = () => (
     </FormSectionSkeleton>
 
     <FormSectionSkeleton>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Fields count={4} />
+      <div className={cn("grid grid-cols-1 gap-4", isCreate ? "md:grid-cols-2" : "md:grid-cols-3")}>
+        <Fields count={isCreate ? 4 : 3} />
       </div>
     </FormSectionSkeleton>
 
-    {/* Cơ cấu chi phí (ProjectFinancialDetailsSection): dòng tổng + lưới 2 cột 4 ô */}
-    <FormSectionSkeleton>
-      <Skeleton className="h-4 w-56 max-w-full" />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Fields count={4} />
-      </div>
-    </FormSectionSkeleton>
+    {/* Cơ cấu chi phí (ProjectFinancialDetailsSection): dòng tổng + lưới 2 cột 5 ô (ô cuối là hoa hồng) */}
+    {!isCreate && (
+      <FormSectionSkeleton>
+        <Skeleton className="h-4 w-56 max-w-full" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Fields count={5} />
+        </div>
+      </FormSectionSkeleton>
+    )}
   </div>
 );
 
@@ -117,7 +123,7 @@ export const ProjectCreatePageSkeleton = () => (
     <Skeleton className="h-4 w-48" />
     <PageSkeleton actions={3}>
       <SkeletonStatus label="Đang tải biểu mẫu dự án...">
-        <ProjectFormBody />
+        <ProjectFormBody isCreate />
       </SkeletonStatus>
     </PageSkeleton>
   </div>

@@ -285,22 +285,23 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                   onClick={() => router.push(detailHref(lead.id))}
                   className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container flex w-full cursor-pointer flex-col justify-between gap-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  {/* Thẻ hẹp: nhãn xuống dưới tên để tên Lead không bị cắt cụt. */}
+                  <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <TruncatedText
                         text={lead.name || lead.companyName}
-                        lines={1}
+                        lines={2}
                         className="text-foreground text-base leading-snug font-bold tracking-tight"
                       />
                       {Boolean(lead.name) && lead.name !== lead.companyName && (
                         <TruncatedText
                           text={lead.companyName}
-                          lines={1}
+                          lines={2}
                           className="text-muted-foreground text-xs font-medium"
                         />
                       )}
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                       {/* Khách hàng Nháp được tạo kèm mọi Lead mới, badge này không mang thông tin nên ẩn. */}
                       {Boolean(lead.partnerStatus) && lead.partnerStatus !== "DRAFT" && (
                         <StatusBadge

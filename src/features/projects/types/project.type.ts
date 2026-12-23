@@ -130,6 +130,8 @@ export interface ProjectDetail extends ProjectListItem {
   salesUserIds?: number[];
   /** Hoa hồng chi một lần, BE ghi vào tháng khởi động; `null` = chưa nhập. */
   commissionAmount?: number | null;
+  /** % hoa hồng trên giá trị hợp đồng chưa thuế; `undefined` = BE chưa hỗ trợ. */
+  commissionPercent?: number | null;
   /** BE trả breakdown `items[]`; form map sang `resources` theo `r{resourceRoleId}` khi sửa. */
   resources?: ProjectResourceBreakdown | null;
 }
@@ -158,6 +160,7 @@ export interface ProjectProfileWriteFields {
   actualEndDate: string | null;
   /** Bỏ field = giữ nguyên; `null` = xoá. */
   commissionAmount?: number | null;
+  commissionPercent?: number | null;
 }
 
 /** Một dòng ghi nhân sự (DASHBO-186): `unitCostOverride: null` = theo đơn giá cấu hình của vai trò. */

@@ -9,14 +9,14 @@ export const SaasCategoryListSkeleton = () => (
     {Array.from({ length: 6 }).map((_, idx) => (
       <div
         key={idx}
-        className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
+        className="border-border bg-card @container flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
       >
-        <div className="flex items-start justify-between gap-3">
-          <Skeleton className="h-5 w-40 max-w-full" />
-          <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex items-start gap-3">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2 @min-[28rem]:flex-row @min-[28rem]:items-center @min-[28rem]:justify-between">
+            <Skeleton className="h-5 w-40 max-w-full" />
             <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="size-8 rounded-full" />
           </div>
+          <Skeleton className="size-8 shrink-0 rounded-full" />
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Skeleton className="h-3 w-32" />

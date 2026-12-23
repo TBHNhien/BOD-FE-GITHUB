@@ -247,11 +247,24 @@ export const GenUiProductCardView = ({
   );
 };
 
+/**
+ * Số thẻ mỗi hàng theo số lượng thẻ và bề rộng cột chat (tối đa 2 thẻ từ `26rem`).
+ * `basis-1/(n+1)` + `grow`: mỗi hàng tối đa n thẻ, hàng cuối tự giãn nên không bao giờ hở chỗ.
+ */
+const STAT_BASIS: Record<number, string> = {
+  3: "@min-[44rem]:basis-1/4",
+  4: "@min-[52rem]:basis-1/5",
+  5: "@min-[44rem]:basis-1/4 @min-[80rem]:basis-1/6",
+  6: "@min-[44rem]:basis-1/4 @min-[80rem]:basis-1/7",
+  7: "@min-[52rem]:basis-1/5",
+  8: "@min-[52rem]:basis-1/5",
+};
+
 export const GenUiStatsView = ({ args }: GenUiViewProps<StatsArgs>) => (
   <div className="my-2 space-y-2">
     {args.title && <h4 className="text-foreground text-sm font-semibold">{args.title}</h4>}
     <div className="@container">
-      <div className="grid grid-cols-1 gap-4 @min-[26rem]:grid-cols-2 @min-[44rem]:grid-cols-3">
+      <div className="flex flex-wrap gap-4">
         {args.stats.map((stat) => (
           <KpiTile
             key={stat.label}
@@ -267,6 +280,10 @@ export const GenUiStatsView = ({ args }: GenUiViewProps<StatsArgs>) => (
             deltaValue={stat.delta}
             invertDelta={stat.good === "down"}
             hint={stat.caption}
+            className={cn(
+              "min-w-0 grow basis-full wrap-break-word @min-[26rem]:basis-1/3",
+              STAT_BASIS[args.stats.length],
+            )}
           />
         ))}
       </div>

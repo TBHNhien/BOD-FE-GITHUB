@@ -212,9 +212,15 @@ const SidebarSubmenuList = ({
 interface AppSidebarContentProps {
   collapsed?: boolean;
   onNavigate?: () => void;
+  /** Ngăn kéo trên mobile: chân menu đứng yên ở đáy, chỉ danh sách menu cuộn. */
+  pinFooter?: boolean;
 }
 
-export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarContentProps) => {
+export const AppSidebarContent = ({
+  collapsed = false,
+  onNavigate,
+  pinFooter = false,
+}: AppSidebarContentProps) => {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
   const { can, canAny } = usePermissions();
@@ -273,11 +279,19 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   return (
     <div
       className={cn(
-        "bg-sidebar flex h-full flex-col justify-between py-5 transition-[padding] duration-500 ease-[var(--ease-macos)]",
+        "bg-sidebar flex flex-col justify-between py-5 transition-[padding] duration-500 ease-[var(--ease-macos)]",
         collapsed ? "items-center px-2.5" : "px-3",
+        pinFooter ? "min-h-0 flex-1 pt-0" : "h-full",
       )}
     >
-      <div className={cn("w-full space-y-6", collapsed && "flex flex-col items-center")}>
+      <div
+        className={cn(
+          "w-full space-y-6",
+          collapsed && "flex flex-col items-center",
+          pinFooter &&
+            "-mx-3 min-h-0 w-auto flex-1 [scrollbar-width:none] overflow-y-auto overscroll-contain px-3 py-5",
+        )}
+      >
         <nav
           aria-label={tNav("sectionOperations")}
           className={cn("w-full", !collapsed && "[contain:inline-size]")}
@@ -376,6 +390,8 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                         className={cn(
                           "overflow-hidden leading-snug whitespace-nowrap transition-[max-width,opacity] duration-400 ease-[var(--ease-macos)]",
                           collapsed ? "max-w-0 opacity-0" : "max-w-44 truncate opacity-100",
+                          // Ngăn kéo mobile không thu gọn: tên dài xuống dòng, không cắt "…".
+                          pinFooter && "max-w-none min-w-0 text-balance whitespace-normal",
                         )}
                       >
                         {itemLabel}
@@ -399,7 +415,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
         </nav>
       </div>
 
-      <div className={cn(collapsed ? "flex flex-col items-center" : "-mx-3 -mb-5")}>
+      <div className={cn("shrink-0", collapsed ? "flex flex-col items-center" : "-mx-3 -mb-5")}>
         <SidebarBrandFooter collapsed={collapsed} />
       </div>
     </div>

@@ -5,17 +5,20 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleDollarSign, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useFormState, useWatch, type UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import { AppButton, FormSection, InputField, MoneyField } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { randomInt } from "@/shared/utils/autofill.utils";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import { PROJECT_COST_CATEGORIES } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
+import type { ProjectFormValues } from "../schemas/project.schema";
 import { saveProjectFinancialDetails } from "../services/project.service";
 import type { ProjectCostBreakdownItem, ProjectSuggestedCostMonth } from "../types/project.type";
+import { ProjectCommissionField } from "./form/ProjectCommissionField";
 
 /** Nút "Lưu thay đổi" đầu trang chi tiết dự án gọi qua handle này; khối không còn nút lưu riêng. */
 export interface ProjectCostSaveHandle {
@@ -121,6 +124,7 @@ const groupSuggestedMonths = (
  *   (`suggestedAmount`, làm tròn đồng) để BOD sửa được trước khi Lưu (BOD 21/12/2026). Lưu → số này thành số nhập tay,
  *   không tự đổi theo Chi phí doanh nghiệp nữa; xoá trắng ô rồi Lưu → gửi `amount: null` → BE quay về dùng đề xuất.
  * - Thiết bị & IoT / Thuê ngoài không hiện trên form: gửi lại số đang lưu (chưa có thì `0`).
+ * - Hoa hồng thuộc hồ sơ dự án (`projectForm`), chỉ hiển thị trong khối này: lưu qua PUT dự án, không nằm trong `items`.
  * - Nhân sự gửi lại đúng số đang lưu; `null` để BE tự tính từ phân bổ nhân sự.
  */
 export const ProjectFinancialDetailsSection = ({
@@ -128,11 +132,19 @@ export const ProjectFinancialDetailsSection = ({
   projectId,
   projectRevision,
   canUpdate,
+  projectForm,
+  contractValue,
+  onSave,
 }: {
   ref?: Ref<ProjectCostSaveHandle>;
   projectId: string;
   projectRevision: number;
   canUpdate: boolean;
+  projectForm: UseFormReturn<ProjectFormValues>;
+  /** Giá trị hợp đồng chưa thuế, mốc tính % hoa hồng; `null` = chưa có hợp đồng. */
+  contractValue: string | null;
+  /** Lưu cả hồ sơ dự án và chi phí, giống nút Lưu đầu trang (nhấn Enter trong khối này). */
+  onSave: () => void;
 }) => {
   const t = useTranslations("projects.financialDetails");
   const tPh = useTranslations("placeholders");
@@ -241,6 +253,17 @@ export const ProjectFinancialDetailsSection = ({
   const suggestedMonths = breakdown?.suggestedMonthlyBreakdown ?? [];
   const activeCount = breakdown?.activeProjectCount ?? 0;
 
+  // Hoa hồng đang sửa: BE chỉ cộng vào tổng khi đã tới Ngày khởi động, bản xem trước theo đúng quy tắc đó.
+  const [commissionAmount, startDate] = useWatch({
+    control: projectForm.control,
+    name: ["commissionAmount", "startDate"],
+  });
+  const { dirtyFields } = useFormState({ control: projectForm.control });
+  const isCommissionDirty = Boolean(dirtyFields.commissionAmount);
+  const isCommissionDue = startDate !== "" && startDate <= todayInBusinessZone();
+  const typedCommission = isCommissionDue ? (toNullableNumber(commissionAmount) ?? 0) : 0;
+  const isPreview = isDirty || isCommissionDirty;
+
   // Tổng cơ cấu: chưa sửa → số BE (`totalBreakdown`, thiếu nhóm thì `knownSubtotal`).
   // Đang sửa → XEM TRƯỚC trên FE = Σ (số đang nhập ?? số đề xuất); BE tính lại khi lưu.
   const beTotal = toNullableNumber(breakdown?.totalBreakdown);
@@ -249,17 +272,16 @@ export const ProjectFinancialDetailsSection = ({
     (costValues.OTHER ?? 0) +
     (configuredOf("EQUIPMENT_IOT") ?? 0) +
     (configuredOf("OUTSOURCE") ?? 0) +
-    // Hoa hồng nhập ở Lịch trình của dự án, BE đã cộng vào tổng.
-    (configuredOf("COMMISSION") ?? 0) +
+    (isCommissionDirty ? typedCommission : (configuredOf("COMMISSION") ?? 0)) +
     SUGGESTED_CATEGORIES.reduce(
       (sum, category) =>
         sum + (toNullableNumber(costValues[category]) ?? suggestedOf(category) ?? 0),
       0,
     );
-  const shownTotal = isDirty
+  const shownTotal = isPreview
     ? previewTotal
     : (beTotal ?? toNullableNumber(breakdown?.knownSubtotal) ?? 0);
-  const totalIncomplete = !isDirty && beTotal === null;
+  const totalIncomplete = !isPreview && beTotal === null;
 
   // Cùng một năm thì chỉ ghi năm một lần: "01–12/2026"; khác năm thì ghi đủ "11/2025–02/2026".
   const isOneYear = monthLabel?.slice(-4) === endMonthLabel?.slice(-4);
@@ -376,7 +398,7 @@ export const ProjectFinancialDetailsSection = ({
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (canUpdate) costAction.submitForm();
+            if (canUpdate) onSave();
           }}
         >
           <p className="text-muted-foreground text-xs">
@@ -407,6 +429,9 @@ export const ProjectFinancialDetailsSection = ({
               min={0}
               unit="đ"
             />
+            <FormProvider {...projectForm}>
+              <ProjectCommissionField contractValue={contractValue} />
+            </FormProvider>
           </div>
         </form>
       </FormProvider>

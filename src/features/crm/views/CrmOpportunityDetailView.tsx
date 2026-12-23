@@ -249,8 +249,12 @@ export const CrmOpportunityDetailView = ({
             label={t("opportunities.fields.probability")}
             value={`${opty.probability}%`}
           />
-          <CrmKpiCard label={t("opportunities.fields.stage")} value={t(`enums.stage.${stage}`)} />
-          <CrmKpiCard label={t("leads.fields.owner")} value={opty.ownerName || "—"} />
+          <CrmKpiCard
+            label={t("opportunities.fields.stage")}
+            value={t(`enums.stage.${stage}`)}
+            textValue
+          />
+          <CrmKpiCard label={t("leads.fields.owner")} value={opty.ownerName || "—"} textValue />
         </div>
 
         <SectionCard title={t("opportunities.workflowTitle")} titleIcon={BriefcaseBusiness}>

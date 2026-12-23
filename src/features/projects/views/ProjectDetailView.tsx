@@ -239,6 +239,9 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}
                 canUpdate={canUpdate}
+                projectForm={form}
+                contractValue={query.data!.contract?.contractValue ?? null}
+                onSave={() => void handleSave()}
               />
             </TabsContent>
 

@@ -33,6 +33,7 @@ export const CrmKpiCard = ({
   icon: Icon,
   iconTone = "primary",
   valueTone = "default",
+  textValue = false,
 }: {
   icon?: LucideIcon;
   label: string;
@@ -42,6 +43,8 @@ export const CrmKpiCard = ({
   href?: string;
   iconTone?: KpiTileTone;
   valueTone?: "default" | "success";
+  /** Giá trị là chữ (tên người, giai đoạn): cỡ nhỏ hơn số liệu để không tràn thẻ hẹp. */
+  textValue?: boolean;
 }) => {
   const body = (
     <>
@@ -62,7 +65,8 @@ export const CrmKpiCard = ({
       </div>
       <p
         className={cn(
-          "mt-2 text-2xl leading-tight font-bold tracking-[-0.025em] wrap-break-word tabular-nums",
+          "mt-2 w-full leading-tight font-bold tracking-[-0.025em] wrap-break-word tabular-nums",
+          textValue ? "text-sm @min-[7.5rem]:text-lg" : "text-2xl",
           valueTone === "success" ? "text-success" : "text-foreground",
         )}
       >
@@ -84,12 +88,15 @@ export const CrmKpiCard = ({
     </>
   );
 
+  // Chỉ ô giá trị chữ mới cần đo bề rộng thẻ để hạ cỡ chữ.
+  const cardClass = cn(KPI_CARD_CLASS, textValue && "@container");
+
   if (href) {
     return (
       <Link
         href={href}
         className={cn(
-          KPI_CARD_CLASS,
+          cardClass,
           "hover:border-primary/40 focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
         )}
       >
@@ -98,7 +105,7 @@ export const CrmKpiCard = ({
     );
   }
 
-  return <div className={KPI_CARD_CLASS}>{body}</div>;
+  return <div className={cardClass}>{body}</div>;
 };
 
 export const CrmKeyValueList = ({
@@ -112,8 +119,8 @@ export const CrmKeyValueList = ({
         key={row.label}
         className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0"
       >
-        <dt className="text-muted-foreground shrink-0 text-sm">{row.label}</dt>
-        <dd className="text-foreground text-right text-sm font-semibold tabular-nums">
+        <dt className="text-muted-foreground min-w-0 flex-1 text-sm">{row.label}</dt>
+        <dd className="text-foreground max-w-3/5 shrink-0 text-right text-sm font-semibold wrap-break-word tabular-nums">
           {row.value}
         </dd>
       </div>

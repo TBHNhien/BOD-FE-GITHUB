@@ -89,7 +89,7 @@
       "status": "Project lifecycle status, used by the Status block on the Projects screen.",
       "startDate": "Project kick-off date, used by the Customer Allocation by Segment block.",
       "plannedEndDate": "Must be on or after the kick-off date.",
-      "commissionAmount": "Enter it once the deal is won. Paid once: the system books it in the month of the Start date, adds it to the project's Cost Structure and to Commission on the executive overview.",
+      "commissionAmount": "Enter it once the deal is won. Paid once: the system books it in the month of the Start date, adds it to the project's Cost Structure and to Commission on the executive overview. Enter either % or the amount; the other is calculated from the pre-tax contract value.",
       "phaseContractValue": "Contract value of the phase (excl. VAT), shown in the Project Phases block.",
       "receivedAmount": "Money collected for the phase (excl. VAT). Revenue = sum of Collected of phases whose Acceptance / payment date falls in the period. A project with any phase missing Collected is skipped in the Revenue chart.",
       "acceptedDate": "Decides which month the phase's Collected amount is counted in on revenue reports.",
@@ -286,6 +286,12 @@
     "loadMore": "Load more",
     "loadMoreError": "Could not load the next page.",
     "moneyReadable": "≈ {value}",
+    "commission": {
+      "percentLabel": "{label} – percent",
+      "base": "% is based on the pre-tax contract value {value}",
+      "outdated": "{percent}% of the current contract value = {value}",
+      "apply": "Apply"
+    },
     "datePlaceholder": "dd/mm/yyyy",
     "pickDate": "Pick a date",
     "clearDate": "Clear date",
@@ -996,7 +1002,8 @@
       "statusChangeReasonRequired": "Please enter a reason for the status change.",
       "addIndustry": "Add industry",
       "industryPlaceholder": "Select an industry",
-      "industrySearch": "Search industries..."
+      "industrySearch": "Search industries...",
+      "commissionNoContract": "No contract value yet, so % is unavailable. Enter it in the Contract & Phases tab."
     },
     "listMeta": {
       "headcount": "{value} people",

@@ -87,14 +87,14 @@
               "chart": "donut",
               "input": [
                 "System Settings → Data Entry → Company Expenses → yearly expense grid",
-                "Project Management → create / open a project or DX project → Schedule And Settings → Commission (one-off)",
+                "Project Management → open a project or DX project → General & Finance → Cost Structure → Commission (one-off). When creating, this field is in Schedule And Settings",
                 "MebiOS opportunity → Close Won → Commission (one-off)",
                 "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
               ],
               "formula": "Each slice = total amount of that expense group in the period",
               "calc": [
                 "The system sums every expense in the period and groups it into 5 slices by expense group: Personnel, Infrastructure, Operations, Commission, Other.",
-                "Commission is no longer typed per month: the system sums the “Commission (one-off)” field of every Project, DX project and MebiOS opportunity Closed Won and books it once, in the month of the Start date (for MebiOS, the subscription's). Subscriptions added by hand, without Close Won, have no commission field. Commission rows typed earlier are no longer counted.",
+                "Commission is no longer typed per month: the system sums the “Commission (one-off)” field of every Project, DX project and MebiOS opportunity Closed Won and books it once, in the month of the Start date (for MebiOS, the subscription's). Subscriptions added by hand, without Close Won, have no commission field. Commission rows typed earlier are no longer counted. Projects and DX projects can also be entered by %: Amount = pre-tax contract value × % ÷ 100 (rounded to the dong), and cost always uses the amount. MebiOS takes the amount only.",
                 "Cancelled projects / subscriptions still count their commission while the field has a value. Projects not in VND are not added here.",
                 "Expense groups you create yourself are merged into Other.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
@@ -579,7 +579,7 @@
               "input": [
                 "Project Management → open a project → Contract & Phases tab → Value excl. tax",
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Received (excl. VAT)",
-                "Project Management → open a project → General & Finance → Cost Structure (4 groups), and Schedule And Settings → Commission (one-off)"
+                "Project Management → open a project → General & Finance → Cost Structure (4 groups and Commission (one-off))"
               ],
               "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
@@ -614,7 +614,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date",
-                "Project Management → open a project → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
+                "Project Management → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
@@ -784,7 +784,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → Contract & Phases tab → Value excl. tax, Received (excl. VAT), acceptance / receipt date",
-                "Project Management → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
+                "Project Management → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Estimated Profit = Value − cumulative Cost",
               "calc": [
@@ -812,7 +812,7 @@
               "chart": "donut",
               "input": [
                 "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
-                "Project Management → create / open a project → Schedule And Settings → Commission (one-off)",
+                "Project Management → open a project → General & Finance → Cost Structure → Commission (one-off). When creating, this field is in Schedule And Settings",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other + Commission",
@@ -823,7 +823,7 @@
                 "Uses the latest entry of the 4 groups.",
                 "The chart shows only when all 4 groups are entered and the total is above 0.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”.",
-                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing."
+                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing. Enter either % or the amount and the other is calculated: Amount = pre-tax contract value × % ÷ 100 (rounded to the dong), e.g. 1 billion × 5% = 50 million. Cost always uses the amount. When the contract value changes the amount does not change by itself; press Apply to take the new figure. Without a contract value in the Contract & Phases tab, only the amount can be entered."
               ],
               "example": {
                 "inputs": [["Personnel / Infra / Operations / Other", "1.2 / 0.4 / 0.3 / 0.1 bn"]],
@@ -1437,7 +1437,7 @@
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)",
-                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
@@ -1467,7 +1467,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date",
-                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
@@ -1645,7 +1645,7 @@
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT), Acceptance / receipt date",
-                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Profit = Collected − Cost",
               "calc": [
@@ -1670,7 +1670,7 @@
               "input": [
                 "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
                 "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
-                "Project Management → Digital Transformation → create / open a project → Schedule And Settings → Commission (one-off)",
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure → Commission (one-off). When creating, this field is in Schedule And Settings",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other + Commission",
@@ -1681,7 +1681,7 @@
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
                 "When viewing a past period, only a cost entry saved by the end of that period counts.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”.",
-                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing."
+                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing. Enter either % or the amount and the other is calculated: Amount = pre-tax contract value × % ÷ 100 (rounded to the dong), e.g. 1 billion × 5% = 50 million. Cost always uses the amount. When the contract value changes the amount does not change by itself; press Apply to take the new figure. Without a contract value in the Contract & Phases tab, only the amount can be entered."
               ],
               "example": {
                 "inputs": [

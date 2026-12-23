@@ -49,27 +49,27 @@ export const SaasCategoryCardList = ({
               onOpenDetail(category);
             }
           }}
-          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
+          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary @container flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 space-y-1">
-              <h3 className="text-foreground text-base leading-snug font-bold">{category.name}</h3>
-            </div>
-            <div
-              className="flex shrink-0 items-center gap-1.5"
-              onClick={(event) => event.stopPropagation()}
-            >
-              {Boolean(category.productName) && (
-                <StatusBadge tone="info" className="whitespace-nowrap">
-                  {category.productName}
+          <div className="flex items-start gap-3">
+            {/* Thẻ hẹp: nhãn xuống dưới tên gói để tên không bị ép. */}
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-2 @min-[28rem]:flex-row @min-[28rem]:items-center @min-[28rem]:justify-between">
+              <h3 className="text-foreground min-w-0 text-base leading-snug font-bold">
+                {category.name}
+              </h3>
+              <div className="flex flex-wrap items-center gap-1.5 @min-[28rem]:justify-end">
+                {Boolean(category.productName) && (
+                  <StatusBadge tone="info">{category.productName}</StatusBadge>
+                )}
+                <StatusBadge
+                  tone={category.isActive ? "success" : "neutral"}
+                  className="whitespace-nowrap"
+                >
+                  {statusLabel(category.isActive)}
                 </StatusBadge>
-              )}
-              <StatusBadge
-                tone={category.isActive ? "success" : "neutral"}
-                className="whitespace-nowrap"
-              >
-                {statusLabel(category.isActive)}
-              </StatusBadge>
+              </div>
+            </div>
+            <div className="shrink-0" onClick={(event) => event.stopPropagation()}>
               <RowActionsMenu {...actions} />
             </div>
           </div>

@@ -276,9 +276,9 @@ export const CrmCustomerListView = () => {
                   {items.map((customer) => (
                     <div
                       key={customer.id}
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 space-y-3 rounded-2xl border p-5 shadow-2xs transition-colors"
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 @container space-y-3 rounded-2xl border p-5 shadow-2xs transition-colors"
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col gap-3 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between">
                         <button
                           type="button"
                           onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
@@ -310,7 +310,7 @@ export const CrmCustomerListView = () => {
                             />
                           </div>
                         </button>
-                        <div className="flex shrink-0 flex-col items-end gap-2">
+                        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 @min-[28rem]:flex-col @min-[28rem]:items-end">
                           <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
                             {customer.status === "ACTIVE" ||
                             customer.status === "DRAFT" ||

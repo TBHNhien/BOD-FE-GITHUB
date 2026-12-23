@@ -25,6 +25,6 @@ export const ProjectFormFields = ({
       onPendingLogoChange={onPendingLogoChange}
     />
     <ProjectStaffingSection project={project} />
-    <ProjectPlanSection />
+    <ProjectPlanSection withCommission={!project} />
   </div>
 );
