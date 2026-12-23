@@ -103,6 +103,7 @@ export const buildSaasSubscriptionAutofill = (
   saasCategoryId: options?.category ? String(options.category.id) : SAAS_CATEGORY_NONE,
   productId: options?.product ? String(options.product.id) : SAAS_PRODUCT_NONE,
   mrr: String(randomInt(15, 85) * 1_000_000),
+  commissionAmount: "",
   startDate,
   endDate: "",
   status: "ACTIVE",

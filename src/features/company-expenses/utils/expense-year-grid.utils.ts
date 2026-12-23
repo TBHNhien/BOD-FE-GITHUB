@@ -4,6 +4,7 @@ import type {
   CompanyExpenseRecord,
   CompanyExpenseUpsertPayload,
 } from "../types/company-expense.type";
+import { isCommissionCategory } from "./commission-category";
 
 export type ExpenseGridCellKey = `${number}:${string}`;
 
@@ -61,6 +62,7 @@ export const buildYearGridCells = (
   const byKey = new Map<ExpenseGridCellKey, CompanyExpenseRecord>();
   for (const record of records) {
     if (record.periodType !== "MONTH") continue;
+    if (isCommissionCategory({ code: record.categoryCode, name: record.categoryName })) continue;
     const [recordYear, recordMonth] = record.periodStart.split("-");
     if (Number(recordYear) !== year) continue;
     const month = Number(recordMonth);
@@ -69,7 +71,9 @@ export const buildYearGridCells = (
   }
 
   const activeIds = new Set(categories.map((c) => c.id));
-  const rows: ExpenseGridRowMeta[] = categories.map((c) => toRowMeta(c));
+  const rows: ExpenseGridRowMeta[] = categories
+    .filter((c) => !isCommissionCategory(c))
+    .map((c) => toRowMeta(c));
 
   const historyById = new Map<number, ExpenseGridRowMeta>();
   for (const record of byKey.values()) {

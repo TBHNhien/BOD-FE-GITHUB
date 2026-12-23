@@ -40,6 +40,7 @@ import {
 import { companyExpenseCategoryQueries } from "../queries/company-expense-category.queries";
 import { companyExpenseQueries, refreshCompanyExpenses } from "../queries/company-expense.queries";
 import { createCompanyExpense, updateCompanyExpense } from "../services/company-expense.service";
+import { isCommissionCategory } from "../utils/commission-category";
 import {
   buildYearGridCells,
   isCellDirty,
@@ -194,10 +195,9 @@ export const CompanyExpenseListView = ({
   const total = toAmountNumber(summary.data?.totals.totalAmount);
   const monthly = summary.data?.monthlyTrend ?? [];
   const canReadTotals = can("MonthlyMetric.ReadAll");
-  const categoryOptions = (categoriesQuery.data ?? []).map((c) => ({
-    value: String(c.id),
-    label: c.name,
-  }));
+  const categoryOptions = (categoriesQuery.data ?? [])
+    .filter((c) => !isCommissionCategory(c))
+    .map((c) => ({ value: String(c.id), label: c.name }));
 
   const saveAction = (
     <Can anyOf={["CompanyExpense.Create", "CompanyExpense.Update"]}>

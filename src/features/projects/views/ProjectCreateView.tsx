@@ -66,6 +66,9 @@ export const ProjectCreateView = () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: projectKeys.all }),
         queryClient.invalidateQueries({ queryKey: ["project-base"] }),
+        // Hoa hồng của dự án đi vào chi phí doanh nghiệp và màn Quản Trị.
+        queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+        queryClient.invalidateQueries({ queryKey: ["company-expenses"] }),
       ]);
       if (created && can("Project.Read")) {
         router.push(paths.DETAIL(created.id));

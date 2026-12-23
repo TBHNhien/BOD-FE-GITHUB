@@ -72,6 +72,10 @@ const closeWonSchema = z.object({
     .string()
     .regex(/^\d{0,15}$/)
     .optional(),
+  commissionAmount: z
+    .string()
+    .regex(/^\d{0,15}$/)
+    .optional(),
   costNote: z.string().trim().max(2000).optional(),
   saasStartDate: z.string().trim().optional(),
   saasEndDate: z.string().trim().optional(),
@@ -117,6 +121,7 @@ export const OpportunityCloseDrawer = ({
   const tPh = useTranslations("placeholders");
   const tCommon = useTranslations("common");
   const tFinance = useTranslations("crm.opportunities.saasCostForm");
+  const tSubscription = useTranslations("dataEntry.saas.fields");
   const tBilling = useTranslations("saasCategories.billingCycle");
   const tTip = useTranslations("fieldTooltips");
   const router = useRouter();
@@ -264,6 +269,8 @@ export const OpportunityCloseDrawer = ({
       void queryClient.invalidateQueries({ queryKey: saasCategoryKeys.all });
       void queryClient.invalidateQueries({ queryKey: ["saas"] });
       void queryClient.invalidateQueries({ queryKey: ["saas-contracts"] });
+      void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      void queryClient.invalidateQueries({ queryKey: ["company-expenses"] });
     }
     if (needBranch === "DIGITAL_TRANSFORMATION" && result?.projectCreated) {
       void queryClient.invalidateQueries({ queryKey: ["gov-dx"] });
@@ -322,6 +329,7 @@ export const OpportunityCloseDrawer = ({
           mrr: toOptionalMoney(values.mrr),
           cost: toOptionalMoney(values.cost),
           costNote: values.costNote?.trim() || null,
+          commissionAmount: toOptionalMoney(values.commissionAmount),
           saasStartDate: values.saasStartDate?.trim() || values.closedAt,
           saasEndDate: values.saasEndDate?.trim() || null,
           saasStatus,
@@ -605,6 +613,12 @@ export const OpportunityCloseDrawer = ({
                     placeholder={tPh("costNote")}
                     label={tFinance("note")}
                     rows={3}
+                  />
+                  <MoneyField<CloseWonValues>
+                    name="commissionAmount"
+                    tooltip={tTip("subscription.commissionAmount")}
+                    placeholder={tPh("money")}
+                    label={tSubscription("commissionAmount")}
                   />
                 </div>
                 <p className="text-muted-foreground text-xs">{t("opportunities.hints.saasMode")}</p>

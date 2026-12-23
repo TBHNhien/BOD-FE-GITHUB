@@ -247,6 +247,8 @@ const toSubscriptionRecord = (item: BackendSubscription): SaasSubscriptionRecord
   planTier: item.planTier ?? null,
   listPrice: item.listPrice ?? null,
   mrr: item.mrr,
+  commissionAmount: item.commissionAmount ?? null,
+  isClosedWon: Boolean(item.isClosedWon),
   currency: item.currency ?? "VND",
   startDate: item.startDate,
   endDate: item.endDate,

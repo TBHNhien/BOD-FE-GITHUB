@@ -439,6 +439,14 @@ const SubscriptionRowEditor = ({
                   : undefined
               }
             />
+            {Boolean(record?.isClosedWon || record?.commissionAmount) && (
+              <MoneyField<SaasSubscriptionFormValues>
+                name="commissionAmount"
+                tooltip={tTip("subscription.commissionAmount")}
+                label={t("saas.fields.commissionAmount")}
+                placeholder={t("notEnteredPlaceholder")}
+              />
+            )}
             <DatePickerField<SaasSubscriptionFormValues>
               name="startDate"
               tooltip={tTip("subscription.startDate")}

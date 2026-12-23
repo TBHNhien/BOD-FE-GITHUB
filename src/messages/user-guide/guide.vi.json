@@ -86,11 +86,16 @@
               "title": "Chi Phí (biểu đồ tròn)",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm"
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm",
+                "Quản Lý Dự Án → tạo / mở dự án hoặc CĐS → Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)",
+                "Cơ hội MebiOS → Chốt Thắng → Hoa hồng (chi 1 lần)",
+                "Sửa lại sau khi đã thắng: Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → sửa thuê bao → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Mỗi lát = tổng số tiền của nhóm chi phí đó trong kỳ",
               "calc": [
                 "Hệ thống cộng mọi khoản chi trong kỳ đang lọc rồi gom thành 5 lát theo nhóm chi phí: Nhân sự, Hạ tầng, Vận hành, Hoa hồng, Khác.",
+                "Hoa hồng không nhập theo tháng nữa: hệ thống cộng ô “Hoa hồng (chi 1 lần)” của mọi Dự án, CĐS và cơ hội MebiOS đã Chốt Thắng, ghi một lần vào tháng Ngày khởi động (dự án, CĐS) hoặc Ngày bắt đầu thuê bao (MebiOS). Thuê bao thêm tay, chưa qua Chốt Thắng, không có ô hoa hồng. Dòng Hoa Hồng nhập tay trước đây không còn được tính.",
+                "Dự án / thuê bao đã huỷ vẫn tính hoa hồng nếu ô này còn số. Dự án không dùng VND không được cộng vào đây.",
                 "Nhóm chi phí bạn tự tạo thêm sẽ được gộp vào lát Khác.",
                 "Lọc theo Năm thì cộng cả các khoản nhập theo năm. Lọc theo Tháng thì chỉ cộng khoản của tháng đó.",
                 "Tỷ lệ % = lát đó chia tổng chi phí.",
@@ -159,7 +164,7 @@
               "formula": "Mỗi tháng 2 cột: Doanh thu gõ tay và Chi phí của tháng",
               "calc": [
                 "Cột Doanh thu = đúng số Tổng doanh thu bạn gõ cho tháng đó, không cộng dồn.",
-                "Cột Chi phí = tổng các khoản chi nhập theo tháng của tháng đó. Khoản nhập theo năm không vào cột này.",
+                "Cột Chi phí = tổng các khoản chi nhập theo tháng của tháng đó + hoa hồng của các dự án, CĐS, thuê bao MebiOS bắt đầu trong tháng. Khoản nhập theo năm không vào cột này.",
                 "Lọc Năm hiện 12 tháng. Lọc Tháng chỉ hiện đúng tháng đó.",
                 "Tháng chưa nhập thì cột bằng 0."
               ],
@@ -575,14 +580,14 @@
               "input": [
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế",
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (4 nhóm)"
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (4 nhóm), và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
               "calc": [
                 "4 dòng theo thứ tự: Tổng Giá Trị, Tổng Chi Phí, Tổng Đã Thu, Tổng Lợi Nhuận.",
                 "Tổng Giá Trị = cộng Giá trị chưa thuế của các dự án.",
                 "Tổng Đã Thu = cộng Thực thu (chưa VAT) của mọi giai đoạn.",
-                "Tổng Chi Phí = cộng 4 nhóm trong Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác).",
+                "Tổng Chi Phí = cộng 4 nhóm trong Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) + Hoa hồng đã tới Ngày khởi động.",
                 "Số tiền hiện theo đơn vị tỷ, tối đa 3 chữ số thập phân (200 triệu → 0,2 tỷ).",
                 "Dự án thiếu số nào thì bị bỏ qua khi cộng số đó. Thẻ không hiện dòng cảnh báo, nên cần tự rà các dự án chưa nhập.",
                 "Nhiều loại tiền thì tách riêng từng loại, không cộng gộp."
@@ -610,7 +615,7 @@
               "chart": "bars",
               "input": [
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí, và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
@@ -778,7 +783,7 @@
               "chart": "bars",
               "input": [
                 "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế, Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền",
-                "Quản Lý Dự Án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+                "Quản Lý Dự Án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí, và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Lợi Nhuận Ước Tính = Giá Trị − Chi Phí lũy kế",
               "calc": [
@@ -806,16 +811,18 @@
               "chart": "donut",
               "input": [
                 "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Nhân sự, Hạ tầng & Cloud, Vận hành, Khác) → nút Lưu thay đổi đầu trang — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
+                "Quản Lý Dự Án → tạo / mở dự án → Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
-              "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
+              "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác + Hoa hồng",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
                 "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
                 "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0.",
-                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."
+                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”.",
+                "Hoa hồng chi một lần, tính từ Ngày khởi động. Có nhập và đã tới ngày này thì biểu đồ có thêm lát Hoa hồng; chưa nhập thì không có lát này và không làm thiếu số liệu."
               ],
               "example": {
                 "inputs": [
@@ -919,13 +926,16 @@
               "input": [
                 "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
                 "Tạo Sản Phẩm → Chi phí ban đầu",
-                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai",
+                "Cơ hội MebiOS → Chốt Thắng → Hoa hồng (chi 1 lần)",
+                "Sửa lại sau khi đã thắng: Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → sửa thuê bao → Hoa hồng (chi 1 lần)"
               ],
-              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng.",
+              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng + hoa hồng của các thuê bao.",
               "calc": [
                 "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
                 "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
                 "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
+                "Hoa hồng chỉ có khi cơ hội đã Chốt Thắng, tính một lần vào Ngày bắt đầu thuê bao, gia hạn không tính lại. Chưa nhập hoa hồng thì không bị coi là thiếu chi phí.",
                 "Tạo hợp đồng, Tạo kỳ phải thu và Ghi nhận thực thu dùng chung biểu mẫu. Để tạo kỳ, chọn thuê bao và hợp đồng đã xác nhận, nhập Tên kỳ phải thu, Số tiền phải thu, Ngày đến hạn; có thể nhập Dịch vụ từ ngày, Dịch vụ đến ngày và Ghi chú. Lưu xong chuyển sang Ghi nhận thực thu với kỳ vừa tạo. Khi ghi thu, chỉ chọn được kỳ còn dư. Chu kỳ Năm không tự đồng nghĩa với 12 kỳ thu tháng. Ví dụ: hợp đồng 48 triệu có thể tạo kỳ tháng 3 phải thu 4 triệu, đến hạn 05/03/2026; tạo kỳ chưa làm tăng Tổng Đã Thu. Chỉ sau khi ghi nhận thực thu 4 triệu ngày 05/03/2026, Tổng Đã Thu mới tăng 4 triệu."
               ],
               "example": {
@@ -993,7 +1003,9 @@
               "input": [
                 "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
                 "Tạo Sản Phẩm → Chi phí ban đầu",
-                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai",
+                "Cơ hội MebiOS → Chốt Thắng → Hoa hồng (chi 1 lần)",
+                "Sửa lại sau khi đã thắng: Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → sửa thuê bao → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Lợi Nhuận tháng = Đã Thu tháng − Chi Phí tháng.",
               "calc": [
@@ -1069,9 +1081,11 @@
               "input": [
                 "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
                 "Tạo Sản Phẩm → Chi phí ban đầu",
-                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai",
+                "Cơ hội MebiOS → Chốt Thắng → Hoa hồng (chi 1 lần)",
+                "Sửa lại sau khi đã thắng: Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → sửa thuê bao → Hoa hồng (chi 1 lần)"
               ],
-              "formula": "Lợi Nhuận = Đã Thu − Chi Phí. Chi Phí = chi phí ban đầu + chi phí triển khai.",
+              "formula": "Lợi Nhuận = Đã Thu − Chi Phí. Chi Phí = chi phí ban đầu + chi phí triển khai + hoa hồng.",
               "calc": [
                 "Thẻ hiển thị Giá Trị, Đã Thu, Chi Phí và Lợi Nhuận lũy kế của từng sản phẩm đến ngày chốt theo số liệu API. Chỉ số chưa có dữ liệu hiện —.",
                 "Bấm Xem chi tiết để mở trang của sản phẩm khi có quyền xem chi tiết.",
@@ -1081,7 +1095,7 @@
                 "inputs": [
                   ["Hợp đồng CRM đã xác nhận", "480 triệu"],
                   ["Thực thu hợp lệ", "240 triệu"],
-                  ["Chi phí ban đầu và triển khai", "120 triệu"]
+                  ["Chi phí ban đầu, triển khai và hoa hồng", "120 triệu"]
                 ],
                 "outputs": [
                   ["Giá Trị", "0,48 tỷ", 480],
@@ -1127,13 +1141,16 @@
               "input": [
                 "Nhập Số Liệu → MebiOS → Tài Chính MebiOS → Tạo hợp đồng và Ghi nhận thực thu",
                 "Tạo Sản Phẩm → Chi phí ban đầu",
-                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai"
+                "Cơ hội MebiOS → Chốt Thắng → Chi phí triển khai",
+                "Cơ hội MebiOS → Chốt Thắng → Hoa hồng (chi 1 lần)",
+                "Sửa lại sau khi đã thắng: Nhập Số Liệu → MebiOS → Danh Sách Thuê Bao MebiOS → sửa thuê bao → Hoa hồng (chi 1 lần)"
               ],
-              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng.",
+              "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng + hoa hồng của các thuê bao.",
               "calc": [
                 "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
                 "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
                 "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
+                "Hoa hồng chỉ có khi cơ hội đã Chốt Thắng, tính một lần vào Ngày bắt đầu thuê bao, gia hạn không tính lại. Chưa nhập hoa hồng thì không bị coi là thiếu chi phí.",
                 "Trang chi tiết chỉ tính số của sản phẩm đang xem."
               ],
               "example": {
@@ -1415,7 +1432,7 @@
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT)",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí, và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí",
               "calc": [
@@ -1445,7 +1462,7 @@
               "chart": "bars",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí, và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
@@ -1621,7 +1638,7 @@
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí, và Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)"
               ],
               "formula": "Lợi Nhuận = Đã Thu − Chi Phí",
               "calc": [
@@ -1646,16 +1663,18 @@
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Nhân Sự → Số lượng từng vai trò",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (Hạ tầng & Cloud, Vận hành, Chi phí khác) → nút Lưu thay đổi đầu trang — Hạ tầng & Cloud / Vận hành chưa tự nhập thì ô điền sẵn chi phí đề xuất, sửa được trước khi Lưu",
+                "Quản Lý Dự Án → Chuyển Đổi Số → tạo / mở dự án → Lịch Trình Và Cấu Hình → Hoa hồng (chi 1 lần)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm → khoản Hạ tầng & Cloud và Vận hành của từng tháng (nguồn chi phí đề xuất)"
               ],
-              "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác",
+              "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác + Hoa hồng",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
                 "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS đang hoạt động trong tháng đó (làm tròn 2 số lẻ). Tháng tính là tháng đang xem (mặc định tháng hiện tại).",
                 "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không có đề xuất.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
                 "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó.",
-                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”."
+                "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”.",
+                "Hoa hồng chi một lần, tính từ Ngày khởi động. Có nhập và đã tới ngày này thì biểu đồ có thêm lát Hoa hồng; chưa nhập thì không có lát này và không làm thiếu số liệu."
               ],
               "example": {
                 "inputs": [

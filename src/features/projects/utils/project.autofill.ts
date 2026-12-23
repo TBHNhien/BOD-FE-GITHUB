@@ -59,6 +59,7 @@ export const buildProjectAutofillValues = (
     plannedEndDate: start.add(durationMonths, "month").format(URL_DATE_FORMAT),
     plannedAcceptanceDate: start.add(durationMonths, "month").format(URL_DATE_FORMAT),
     actualEndDate: "",
+    commissionAmount: String(randomInt(5, 50) * 1_000_000),
     progressMethod: "MANUAL",
     delayWarningDays: 7,
     notificationEnabled: true,

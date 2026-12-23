@@ -70,6 +70,12 @@ const subscriptionFormSchema = z.object({
     .refine((value) => value === "" || (/^\d+(\.\d{1,2})?$/.test(value) && Number(value) >= 0), {
       message: "MRR không hợp lệ.",
     }),
+  commissionAmount: z
+    .string()
+    .trim()
+    .refine((value) => value === "" || /^\d{1,17}(\.\d{1,2})?$/.test(value), {
+      message: "Hoa hồng không hợp lệ.",
+    }),
   startDate: z.string().trim().min(1, "Vui lòng chọn ngày bắt đầu."),
   endDate: z.string().trim().optional(),
   status: z.enum(SAAS_SUBSCRIPTION_STATUSES),
@@ -131,6 +137,7 @@ const CustomerSaasSubscriptionDrawer = ({
       productId: NONE_VALUE,
       saasCategoryId: NONE_VALUE,
       mrr: "",
+      commissionAmount: "",
       startDate: todayIso(),
       endDate: "",
       status: "ACTIVE",
@@ -146,6 +153,7 @@ const CustomerSaasSubscriptionDrawer = ({
         productId: record.productId != null ? String(record.productId) : NONE_VALUE,
         saasCategoryId: record.saasCategoryId != null ? String(record.saasCategoryId) : NONE_VALUE,
         mrr: record.mrr != null ? String(record.mrr) : "",
+        commissionAmount: record.commissionAmount != null ? String(record.commissionAmount) : "",
         startDate: record.startDate || todayIso(),
         endDate: record.endDate ?? "",
         status: record.status,
@@ -158,6 +166,7 @@ const CustomerSaasSubscriptionDrawer = ({
       productId: NONE_VALUE,
       saasCategoryId: NONE_VALUE,
       mrr: "",
+      commissionAmount: "",
       startDate: todayIso(),
       endDate: "",
       status: "ACTIVE",
@@ -264,6 +273,7 @@ const CustomerSaasSubscriptionDrawer = ({
       ProductId: "productId",
       SaasCategoryId: "saasCategoryId",
       Mrr: "mrr",
+      CommissionAmount: "commissionAmount",
       StartDate: "startDate",
       EndDate: "endDate",
       Status: "status",
@@ -279,6 +289,7 @@ const CustomerSaasSubscriptionDrawer = ({
             ? Number(values.saasCategoryId)
             : null,
         mrr: mrrTrimmed === "" ? null : Number(mrrTrimmed),
+        commissionAmount: values.commissionAmount === "" ? null : Number(values.commissionAmount),
         startDate: values.startDate.trim(),
         endDate: values.endDate?.trim() || null,
         status: values.status,
@@ -373,6 +384,15 @@ const CustomerSaasSubscriptionDrawer = ({
                 : undefined
             }
           />
+
+          {Boolean(record?.isClosedWon || record?.commissionAmount) && (
+            <MoneyField<SubscriptionFormValues>
+              name="commissionAmount"
+              tooltip={tTip("subscription.commissionAmount")}
+              label={tEntry("saas.fields.commissionAmount")}
+              placeholder={tEntry("notEnteredPlaceholder")}
+            />
+          )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <DatePickerField<SubscriptionFormValues>

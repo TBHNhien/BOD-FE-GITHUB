@@ -128,6 +128,8 @@ export interface ProjectDetail extends ProjectListItem {
   saasSubscriptions?: ProjectSaasSubscription[];
   partners?: ProjectPartnerLink[];
   salesUserIds?: number[];
+  /** Hoa hồng chi một lần, BE ghi vào tháng khởi động; `null` = chưa nhập. */
+  commissionAmount?: number | null;
   /** BE trả breakdown `items[]`; form map sang `resources` theo `r{resourceRoleId}` khi sửa. */
   resources?: ProjectResourceBreakdown | null;
 }
@@ -154,6 +156,8 @@ export interface ProjectProfileWriteFields {
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
   actualEndDate: string | null;
+  /** Bỏ field = giữ nguyên; `null` = xoá. */
+  commissionAmount?: number | null;
 }
 
 /** Một dòng ghi nhân sự (DASHBO-186): `unitCostOverride: null` = theo đơn giá cấu hình của vai trò. */

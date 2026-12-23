@@ -120,6 +120,9 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: projectKeys.all }),
         queryClient.invalidateQueries({ queryKey: ["project-base"] }),
+        // Hoa hồng của dự án đi vào chi phí doanh nghiệp và màn Quản Trị.
+        queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+        queryClient.invalidateQueries({ queryKey: ["company-expenses"] }),
       ]);
     },
   });

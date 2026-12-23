@@ -85,10 +85,17 @@
               "key": "cost",
               "title": "Cost (donut)",
               "chart": "donut",
-              "input": ["System Settings → Data Entry → Company Expenses → yearly expense grid"],
+              "input": [
+                "System Settings → Data Entry → Company Expenses → yearly expense grid",
+                "Project Management → create / open a project or DX project → Schedule And Settings → Commission (one-off)",
+                "MebiOS opportunity → Close Won → Commission (one-off)",
+                "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
+              ],
               "formula": "Each slice = total amount of that expense group in the period",
               "calc": [
                 "The system sums every expense in the period and groups it into 5 slices by expense group: Personnel, Infrastructure, Operations, Commission, Other.",
+                "Commission is no longer typed per month: the system sums the “Commission (one-off)” field of every Project, DX project and MebiOS opportunity Closed Won and books it once, in the month of the Start date (for MebiOS, the subscription's). Subscriptions added by hand, without Close Won, have no commission field. Commission rows typed earlier are no longer counted.",
+                "Cancelled projects / subscriptions still count their commission while the field has a value. Projects not in VND are not added here.",
                 "Expense groups you create yourself are merged into Other.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
                 "Slice % = slice divided by total cost.",
@@ -157,7 +164,7 @@
               "formula": "Two bars per month: typed Revenue and that month's Cost",
               "calc": [
                 "Revenue bar = exactly the Total revenue typed for that month, not cumulative.",
-                "Cost bar = total of expenses entered per month for that month. Expenses entered per year are not included.",
+                "Cost bar = total of expenses entered per month for that month + commission of the projects, DX projects and MebiOS subscriptions starting in it. Expenses entered per year are not included.",
                 "Year filter shows 12 months. Month filter shows that month only.",
                 "A month with no entry is drawn as 0."
               ],
@@ -571,14 +578,14 @@
               "input": [
                 "Project Management → open a project → Contract & Phases tab → Value excl. tax",
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Received (excl. VAT)",
-                "Project Management → open a project → General & Finance → Cost Structure (4 groups)"
+                "Project Management → open a project → General & Finance → Cost Structure (4 groups), and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
                 "4 rows in order: Total Value, Total Cost, Total Collected, Total Profit.",
                 "Total Value = sum of the projects' value excl. tax.",
                 "Total Collected = sum of Received (excl. VAT) of every phase.",
-                "Total Cost = sum of the 4 Cost Structure groups (Personnel, Infrastructure & Cloud, Operations, Other).",
+                "Total Cost = sum of the 4 Cost Structure groups (Personnel, Infrastructure & Cloud, Operations, Other) + Commission once its Start date is reached.",
                 "Amounts show in billions, up to 3 decimals (200 million → 0.2 billion).",
                 "Projects missing a figure are skipped for that figure. The card shows no warning line, so review projects that are not entered yet.",
                 "With several currencies each one is shown separately, never mixed."
@@ -606,7 +613,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date",
-                "Project Management → open a project → General & Finance → Cost Structure"
+                "Project Management → open a project → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
@@ -776,7 +783,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → Contract & Phases tab → Value excl. tax, Received (excl. VAT), acceptance / receipt date",
-                "Project Management → General & Finance → Cost Structure"
+                "Project Management → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Estimated Profit = Value − cumulative Cost",
               "calc": [
@@ -804,16 +811,18 @@
               "chart": "donut",
               "input": [
                 "Project Management → open a project → General & Finance → Cost Breakdown (Personnel, Infrastructure & Cloud, Operations, Other) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
+                "Project Management → create / open a project → Schedule And Settings → Commission (one-off)",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
-              "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other",
+              "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other + Commission",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
                 "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "Uses the latest entry of the 4 groups.",
                 "The chart shows only when all 4 groups are entered and the total is above 0.",
-                "On the chart, a group using the suggested cost is marked “(suggested)”."
+                "On the chart, a group using the suggested cost is marked “(suggested)”.",
+                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing."
               ],
               "example": {
                 "inputs": [["Personnel / Infra / Operations / Other", "1.2 / 0.4 / 0.3 / 0.1 bn"]],
@@ -911,13 +920,16 @@
               "input": [
                 "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
                 "Create Product → Initial cost",
-                "MebiOS opportunity → Close Won → Implementation cost"
+                "MebiOS opportunity → Close Won → Implementation cost",
+                "MebiOS opportunity → Close Won → Commission (one-off)",
+                "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
               ],
-              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities.",
+              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities + subscription commissions.",
               "calc": [
                 "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
                 "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
                 "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
+                "Commission exists only once the opportunity is Closed Won and is counted once, on the subscription's Start date; renewals do not count it again. An empty commission does not count as a missing cost.",
                 "Use the same form to Create contract, Create payment schedule and Record receipt. To create a schedule, select a subscription and a confirmed contract, enter Schedule title, Amount due and Due date; Service start date, Service end date and Notes are optional. Saving switches to Record receipt with the new schedule selected. Only schedules with an outstanding balance can receive payments. A yearly billing cycle does not itself mean 12 monthly payment schedules. For example, a 48 million VND contract can have a March schedule for 4 million VND due on 05/03/2026. Creating the schedule does not increase Total Collected. Recording a 4 million VND receipt on 05/03/2026 increases Total Collected by that amount."
               ],
               "example": {
@@ -985,7 +997,9 @@
               "input": [
                 "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
                 "Create Product → Initial cost",
-                "MebiOS opportunity → Close Won → Implementation cost"
+                "MebiOS opportunity → Close Won → Implementation cost",
+                "MebiOS opportunity → Close Won → Commission (one-off)",
+                "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
               ],
               "formula": "Monthly Profit = Monthly Collections − Monthly Cost.",
               "calc": [
@@ -1063,9 +1077,11 @@
               "input": [
                 "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
                 "Create Product → Initial Cost",
-                "MebiOS Opportunity → Close Won → Implementation Cost"
+                "MebiOS Opportunity → Close Won → Implementation Cost",
+                "MebiOS opportunity → Close Won → Commission (one-off)",
+                "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
               ],
-              "formula": "Profit = Collected − Cost. Cost = initial cost + implementation cost.",
+              "formula": "Profit = Collected − Cost. Cost = initial cost + implementation cost + commission.",
               "calc": [
                 "The card shows cumulative Value, Collected, Cost and Profit per product through the cutoff date using API figures. Missing values show —.",
                 "Select View details to open the product page if you have permission to view product details.",
@@ -1075,7 +1091,7 @@
                 "inputs": [
                   ["Confirmed CRM contract", "VND 480 million"],
                   ["Valid receipts", "VND 240 million"],
-                  ["Initial and implementation costs", "VND 120 million"]
+                  ["Initial, implementation and commission costs", "VND 120 million"]
                 ],
                 "outputs": [
                   ["Value", "VND 0.48 billion", 480],
@@ -1124,13 +1140,16 @@
               "input": [
                 "Data Entry → MebiOS → MebiOS Financials → Create contract and Record receipt",
                 "Create Product → Initial cost",
-                "MebiOS opportunity → Close Won → Implementation cost"
+                "MebiOS opportunity → Close Won → Implementation cost",
+                "MebiOS opportunity → Close Won → Commission (one-off)",
+                "To correct it after winning: Data Entry → MebiOS → MebiOS Subscriptions → edit the subscription → Commission (one-off)"
               ],
-              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities.",
+              "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities + subscription commissions.",
               "calc": [
                 "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
                 "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
                 "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
+                "Commission exists only once the opportunity is Closed Won and is counted once, on the subscription's Start date; renewals do not count it again. An empty commission does not count as a missing cost.",
                 "The detail page only includes amounts for the selected product."
               ],
               "example": {
@@ -1412,7 +1431,7 @@
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT)",
-                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure"
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Total Profit = Total Collected − Total Cost",
               "calc": [
@@ -1442,7 +1461,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date",
-                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure"
+                "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
@@ -1620,7 +1639,7 @@
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT), Acceptance / receipt date",
-                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure"
+                "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure, and Schedule And Settings → Commission (one-off)"
               ],
               "formula": "Profit = Collected − Cost",
               "calc": [
@@ -1645,16 +1664,18 @@
               "input": [
                 "Project Management → Digital Transformation → open project → General Info & Finance → Staffing → Headcount per role",
                 "Project Management → Digital Transformation → open a project → General & Finance → Cost Breakdown (Infrastructure & Cloud, Operations, Other costs) → Save changes button at the top of the page — when Infrastructure & Cloud / Operations have not been typed, the fields are prefilled with the suggested cost and can be edited before saving",
+                "Project Management → Digital Transformation → create / open a project → Schedule And Settings → Commission (one-off)",
                 "System Settings → Data Entry → Company Expenses → yearly cost grid → the Infrastructure & Cloud and Operations lines of each month (source of the suggested cost)"
               ],
-              "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other",
+              "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other + Commission",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
                 "Infrastructure & Cloud and Operations have a suggested cost = that line in Company Expenses for the month ÷ number of Projects & DX active in that month (rounded to 2 decimals). The month is the month being viewed (current month by default).",
                 "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered has no suggestion.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
                 "When viewing a past period, only a cost entry saved by the end of that period counts.",
-                "On the chart, a group using the suggested cost is marked “(suggested)”."
+                "On the chart, a group using the suggested cost is marked “(suggested)”.",
+                "Commission is paid once and counts from the Start date. Once entered and that date is reached, the chart gains a Commission slice; when not entered there is no such slice and nothing counts as missing."
               ],
               "example": {
                 "inputs": [

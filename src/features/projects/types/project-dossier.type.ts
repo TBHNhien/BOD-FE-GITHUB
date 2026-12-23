@@ -188,7 +188,13 @@ export interface ProjectOverviewQuery {
 }
 
 export type ProjectCostCategory =
-  "PERSONNEL" | "INFRA_CLOUD" | "EQUIPMENT_IOT" | "OUTSOURCE" | "OPERATIONS" | "OTHER";
+  | "PERSONNEL"
+  | "INFRA_CLOUD"
+  | "EQUIPMENT_IOT"
+  | "OUTSOURCE"
+  | "OPERATIONS"
+  | "COMMISSION"
+  | "OTHER";
 /** Trạng thái thanh toán người dùng chọn trên Phase (`null` = chưa chọn); BE không còn tự tính. */
 export type ProjectPaymentStatus = NonNullable<ProjectPhase["paymentStatus"]>;
 export type ProjectOverviewWarning =

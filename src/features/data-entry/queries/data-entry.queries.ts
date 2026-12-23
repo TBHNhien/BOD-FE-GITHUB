@@ -72,6 +72,9 @@ export const refreshSaasSubscriptions = (queryClient: QueryClient) =>
     queryClient.invalidateQueries({ queryKey: saasCategoryKeys.all }),
     queryClient.invalidateQueries({ queryKey: ["crm", "customers"] }),
     queryClient.invalidateQueries({ queryKey: ["saas"] }),
+    // Hoa hồng của thuê bao đi vào chi phí doanh nghiệp và màn Quản Trị.
+    queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+    queryClient.invalidateQueries({ queryKey: ["company-expenses"] }),
     refreshDataEntryStatus(queryClient),
   ]);
 

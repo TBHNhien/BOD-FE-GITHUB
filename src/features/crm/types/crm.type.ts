@@ -439,6 +439,8 @@ export interface CrmCloseWonPayload {
   saasStatus?: CrmCloseWonSaasStatus | null;
   cost?: number | null;
   costNote?: string | null;
+  /** MebiOS: hoa hồng chi một lần, BE lưu vào thuê bao và ghi vào tháng của Ngày bắt đầu. */
+  commissionAmount?: number | null;
   notes?: string | null;
 }
 

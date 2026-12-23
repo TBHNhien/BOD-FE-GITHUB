@@ -208,6 +208,8 @@ export const ProjectFinancialDetailsSection = ({
     (costValues.OTHER ?? 0) +
     (configuredOf("EQUIPMENT_IOT") ?? 0) +
     (configuredOf("OUTSOURCE") ?? 0) +
+    // Hoa hồng nhập ở Lịch trình của dự án, BE đã cộng vào tổng.
+    (configuredOf("COMMISSION") ?? 0) +
     SUGGESTED_CATEGORIES.reduce(
       (sum, category) =>
         sum + (toNullableNumber(costValues[category]) ?? suggestedOf(category) ?? 0),

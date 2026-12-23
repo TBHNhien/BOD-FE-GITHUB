@@ -304,6 +304,7 @@ export const saasSubscriptionRowSchema = z
     saasCategoryId: z.string(),
     productId: z.string(),
     mrr: optionalMoneyString,
+    commissionAmount: optionalMoneyString,
     startDate: z
       .string()
       .trim()
@@ -364,6 +365,7 @@ export const toSaasSubscriptionFormValues = (
         saasCategoryId: record.saasCategoryId ? String(record.saasCategoryId) : SAAS_CATEGORY_NONE,
         productId: record.productId ? String(record.productId) : SAAS_PRODUCT_NONE,
         mrr: nullableNumberToCanonical(record.mrr),
+        commissionAmount: nullableNumberToCanonical(record.commissionAmount),
         startDate: record.startDate,
         endDate: record.endDate ?? "",
         status: record.status,
@@ -375,6 +377,7 @@ export const toSaasSubscriptionFormValues = (
         saasCategoryId: SAAS_CATEGORY_NONE,
         productId: SAAS_PRODUCT_NONE,
         mrr: "",
+        commissionAmount: "",
         startDate: defaultStartDate,
         endDate: "",
         status: "ACTIVE",
@@ -393,6 +396,7 @@ export const toSaasSubscriptionPayload = (
   productId:
     values.productId && values.productId !== SAAS_PRODUCT_NONE ? Number(values.productId) : null,
   mrr: canonicalToNullableNumber(values.mrr),
+  commissionAmount: canonicalToNullableNumber(values.commissionAmount),
   startDate: values.startDate,
   endDate: values.endDate.trim() || null,
   status: values.status,

@@ -31,6 +31,12 @@ import {
 
 const optionalDate = z.string();
 
+const MONEY_ISSUE_MESSAGE: Record<MoneyInputIssue, string> = {
+  invalid: "Số tiền không hợp lệ.",
+  negative: "Không được âm.",
+  precision: "Tối đa 17 chữ số phần nguyên và 2 chữ số thập phân.",
+};
+
 /** Key form của một vai trò: tiền tố `r` để RHF không hiểu `resources.12` là chỉ số mảng. */
 export const resourceFormKey = (resourceRoleId: number): string => `r${resourceRoleId}`;
 
@@ -96,6 +102,14 @@ export const projectSchema = z
     plannedEndDate: optionalDate,
     plannedAcceptanceDate: optionalDate,
     actualEndDate: optionalDate,
+    /** Hoa hồng chi một lần khi khởi động; `""` = chưa nhập. */
+    commissionAmount: z
+      .string()
+      .trim()
+      .superRefine((value, ctx) => {
+        const issue = value === "" ? null : checkMoneyInput(value, false);
+        if (issue) ctx.addIssue({ code: "custom", message: MONEY_ISSUE_MESSAGE[issue] });
+      }),
     progressMethod: z
       .string()
       .trim()
@@ -126,7 +140,11 @@ export const projectSchema = z
       message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
       path: ["plannedAcceptanceDate"],
     },
-  );
+  )
+  .refine((data) => !(Number(data.commissionAmount) > 0) || Boolean(data.startDate), {
+    message: "Nhập ngày khởi động để hệ thống ghi hoa hồng vào đúng tháng.",
+    path: ["startDate"],
+  });
 
 export type ProjectFormValues = z.infer<typeof projectSchema>;
 
@@ -149,6 +167,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   plannedEndDate: "",
   plannedAcceptanceDate: "",
   actualEndDate: "",
+  commissionAmount: "",
   progressMethod: "MANUAL",
   delayWarningDays: 7,
   notificationEnabled: true,
@@ -175,6 +194,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   PlannedEndDate: "plannedEndDate",
   PlannedAcceptanceDate: "plannedAcceptanceDate",
   ActualEndDate: "actualEndDate",
+  CommissionAmount: "commissionAmount",
   "Configuration.ProgressMethod": "progressMethod",
   "Configuration.DelayWarningDays": "delayWarningDays",
   "Configuration.NotificationEnabled": "notificationEnabled",
@@ -243,6 +263,7 @@ const profileFieldsOf = (
   const representative = values.customerRepresentativeName.trim();
   const representativeChanged =
     !current || representative !== (current.customerRepresentativeName ?? "").trim();
+  const commissionChanged = values.commissionAmount !== apiMoneyToInput(current?.commissionAmount);
   return {
     name: values.name,
     description: emptyToNull(values.description),
@@ -265,6 +286,14 @@ const profileFieldsOf = (
     plannedEndDate: emptyToNull(values.plannedEndDate),
     plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
     actualEndDate: emptyToNull(values.actualEndDate),
+    ...(commissionChanged
+      ? {
+          commissionAmount:
+            values.commissionAmount === ""
+              ? null
+              : Number(inputMoneyToApi(values.commissionAmount) ?? "0"),
+        }
+      : {}),
   };
 };
 
@@ -285,6 +314,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   plannedEndDate: record.plannedEndDate ?? "",
   plannedAcceptanceDate: record.plannedAcceptanceDate ?? "",
   actualEndDate: record.actualEndDate ?? "",
+  commissionAmount: apiMoneyToInput(record.commissionAmount),
   progressMethod: record.configuration?.progressMethod || PROJECT_FORM_DEFAULTS.progressMethod,
   delayWarningDays:
     record.configuration?.delayWarningDays ?? PROJECT_FORM_DEFAULTS.delayWarningDays,
@@ -336,12 +366,6 @@ export const toProjectUpdate = (
 
 /** @deprecated Dùng toProjectCreate / toProjectUpdate. */
 export const toProjectUpsert = toProjectCreate;
-
-const MONEY_ISSUE_MESSAGE: Record<MoneyInputIssue, string> = {
-  invalid: "Số tiền không hợp lệ.",
-  negative: "Không được âm.",
-  precision: "Tối đa 17 chữ số phần nguyên và 2 chữ số thập phân.",
-};
 
 const refineMoneyFields = <T extends Record<string, string>>(
   values: T,

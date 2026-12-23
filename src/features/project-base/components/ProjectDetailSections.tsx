@@ -89,13 +89,14 @@ const initials = (name: string): string => {
 
 const COST_KEY: Record<
   ProjectCostCategory,
-  "staff" | "infra" | "device" | "outsource" | "operation" | "other"
+  "staff" | "infra" | "device" | "outsource" | "operation" | "commission" | "other"
 > = {
   PERSONNEL: "staff",
   INFRA_CLOUD: "infra",
   EQUIPMENT_IOT: "device",
   OUTSOURCE: "outsource",
   OPERATIONS: "operation",
+  COMMISSION: "commission",
   OTHER: "other",
 };
 

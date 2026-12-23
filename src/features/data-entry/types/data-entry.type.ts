@@ -237,6 +237,10 @@ export interface SaasSubscriptionRecord extends DataEntryAuditMeta {
   planTier: SaasPlanTier | null;
   listPrice: number | null;
   mrr: number | null;
+  /** Hoa hồng chi một lần, BE ghi vào tháng của Ngày bắt đầu; `null` = chưa nhập. */
+  commissionAmount: number | null;
+  /** Thuê bao gắn với cơ hội đã Chốt Thắng — chỉ khi đó mới nhập / sửa được hoa hồng. */
+  isClosedWon: boolean;
   currency: string;
   startDate: string;
   endDate: string | null;
@@ -250,6 +254,8 @@ export interface SaasSubscriptionUpsertPayload {
   saasCategoryId: number | null;
   productId: number | null;
   mrr: number | null;
+  /** PUT ghi đè toàn bộ: luôn gửi, `null` = xoá. */
+  commissionAmount: number | null;
   startDate: string;
   endDate: string | null;
   status: SaasSubscriptionStatus;
