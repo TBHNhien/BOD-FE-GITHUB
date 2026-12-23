@@ -1,23 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRenderTool } from "@copilotkit/react-core/v2";
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  ExternalLink,
-  FileCheck2,
-  FileSearch,
-  Loader2,
-  UserCheck,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, FileCheck2, FileSearch, FileX2, UserCheck } from "lucide-react";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
-import { AppButton, StatusBadge } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { collectAiDocuments } from "../../utils/ai-document-rows.utils";
+import { AiWorkDocumentLink, AiWorkStep } from "../AiWorkLine";
 import {
   AI_BACKEND_TOOL_NAMES,
   documentOpenUrl,
@@ -78,84 +68,51 @@ const ListDocumentsStatusCard = ({
 
   if (status !== "complete") {
     return (
-      <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
-        <span className="text-muted-foreground">
-          {parameters.search
-            ? t("searchingWithQuery", { query: parameters.search })
-            : t("searchingDocuments")}
-        </span>
-      </div>
+      <AiWorkStep>
+        {parameters.search
+          ? t("searchingWithQuery", { query: parameters.search })
+          : t("searchingDocuments")}
+      </AiWorkStep>
     );
   }
 
   const parsed = safeParseJson<ListDocumentsResult>(result);
-  if (parsed?.error) {
-    return (
-      <div className="border-destructive/30 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
-        <span className="text-destructive">{parsed.error}</span>
-      </div>
-    );
-  }
+  if (parsed?.error) return <AiWorkStep icon={AlertCircle}>{parsed.error}</AiWorkStep>;
 
   const documents = collectAiDocuments(result ? [result] : []);
   const count = parsed?.totalReturned ?? documents.length;
   const shownDocuments = expanded ? documents : documents.slice(0, PREVIEW_DOCUMENT_COUNT);
 
   return (
-    <div className="border-border/80 bg-muted/35 my-1.5 space-y-2 rounded-xl border px-3 py-2 text-xs">
-      <div className="flex flex-wrap items-center gap-2">
-        <FileSearch className="text-primary size-3.5 shrink-0" aria-hidden />
-        <span className="text-foreground font-medium">{t("foundDocuments", { count })}</span>
-        {parameters.search && (
-          <StatusBadge tone="neutral" className="px-2 py-0 text-[11px]">
-            {parameters.search}
-          </StatusBadge>
-        )}
-      </div>
-
+    <AiWorkStep icon={FileSearch}>
+      {t("foundDocuments", { count })}
+      {parameters.search && ` “${parameters.search}”`}
       {documents.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {shownDocuments.map((doc) => {
-            const url = documentOpenUrl(doc);
-            const label = doc.title || doc.fileName || `#${doc.documentId}`;
-            return url ? (
-              <a
-                key={`${doc.source}-${doc.documentId}`}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-border bg-card text-foreground hover:border-primary/40 hover:text-primary inline-flex max-w-64 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] transition-colors"
-              >
-                <span className="truncate">{label}</span>
-                <ExternalLink className="size-2.5 shrink-0 opacity-70" aria-hidden />
-              </a>
-            ) : (
-              <span
-                key={`${doc.source}-${doc.documentId}`}
-                className="border-border bg-card text-muted-foreground inline-flex max-w-64 items-center rounded-full border px-2.5 py-0.5 text-[11px]"
-              >
-                <span className="truncate">{label}</span>
-              </span>
-            );
-          })}
+        <div className="mt-0.5 flex flex-wrap gap-x-3.5 gap-y-0.5">
+          {shownDocuments.map((doc) => (
+            <AiWorkDocumentLink
+              key={`${doc.source}-${doc.documentId}`}
+              url={documentOpenUrl(doc)}
+              title={t("openFile")}
+            >
+              {doc.title || doc.fileName || `#${doc.documentId}`}
+            </AiWorkDocumentLink>
+          ))}
           {documents.length > PREVIEW_DOCUMENT_COUNT && (
-            <AppButton
+            <button
               type="button"
-              variant="outline"
-              size="xs"
               aria-expanded={expanded}
               onClick={() => setExpanded((current) => !current)}
+              className="hover:text-foreground cursor-pointer font-medium"
             >
               {expanded
                 ? t("collapseDocuments")
                 : t("moreDocuments", { count: documents.length - PREVIEW_DOCUMENT_COUNT })}
-            </AppButton>
+            </button>
           )}
         </div>
       )}
-    </div>
+    </AiWorkStep>
   );
 };
 
@@ -170,14 +127,7 @@ const GetDocumentFileStatusCard = ({
 }) => {
   const t = useTranslations("documents.ai.tools.backend");
 
-  if (status !== "complete") {
-    return (
-      <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
-        <span className="text-muted-foreground">{t("readingDocument")}</span>
-      </div>
-    );
-  }
+  if (status !== "complete") return <AiWorkStep>{t("readingDocument")}</AiWorkStep>;
 
   const parsed = safeParseJson<GetDocumentFileResult>(result);
   const source = parsed?.source ?? parameters.source;
@@ -187,61 +137,31 @@ const GetDocumentFileStatusCard = ({
   if (parsed?.error) {
     const reason = READ_ERROR_REASONS[parsed.errorCode ?? ""];
     return (
-      <div className="border-destructive/50 bg-destructive/5 my-1.5 flex w-fit max-w-full items-start gap-2 rounded-xl border px-3 py-2 text-xs">
-        <AlertCircle className="text-destructive mt-0.5 size-3.5 shrink-0" aria-hidden />
-        <div className="min-w-0 space-y-1">
-          <p className="text-destructive font-medium wrap-break-word">
-            {name ? t("unreadDocumentNamed", { name }) : t("unreadDocument")}
-          </p>
-          {reason && <p className="text-foreground">{t(reason)}</p>}
-        </div>
-      </div>
+      <AiWorkStep icon={FileX2}>
+        {name ? t("unreadDocumentNamed", { name }) : t("unreadDocument")}
+        {reason && <p>{t(reason)}</p>}
+      </AiWorkStep>
     );
   }
 
   const tooLarge = parsed?.deliveryMode === "too_large";
-  const readLabel = parsed?.fileName
-    ? t("readDocumentNamed", { name: parsed.fileName })
-    : t("readDocument");
-  const fileUrl = resolveBackendDocUrl(source, documentId);
+  const doc = (chunks: ReactNode) => (
+    <AiWorkDocumentLink url={resolveBackendDocUrl(source, documentId)} title={t("openFile")}>
+      {chunks}
+    </AiWorkDocumentLink>
+  );
   const formattedSize =
     typeof parsed?.sizeBytes === "number" && parsed.sizeBytes > 0
       ? formatFileSize(parsed.sizeBytes)
       : null;
 
   return (
-    <div
-      className={cn(
-        "my-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
-        tooLarge ? "border-warning/50 bg-warning-soft" : "border-border/80 bg-muted/35",
-      )}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        {tooLarge ? (
-          <AlertTriangle className="text-warning size-3.5 shrink-0" aria-hidden />
-        ) : (
-          <FileCheck2 className="text-primary size-3.5 shrink-0" aria-hidden />
-        )}
-        <span className="text-foreground min-w-0 font-medium wrap-break-word">
-          {tooLarge ? t("documentTooLarge", { name }) : readLabel}
-        </span>
-        {formattedSize && (
-          <span className="text-muted-foreground shrink-0 tabular-nums">· {formattedSize}</span>
-        )}
-      </div>
-
-      {fileUrl && (
-        <AppButton
-          type="button"
-          variant="outline"
-          size="xs"
-          leftIcon={<ExternalLink className="size-3" />}
-          onClick={() => window.open(fileUrl, "_blank", "noopener,noreferrer")}
-        >
-          {t("openFile")}
-        </AppButton>
-      )}
-    </div>
+    <AiWorkStep icon={tooLarge ? FileX2 : FileCheck2}>
+      {name
+        ? t.rich(tooLarge ? "documentTooLarge" : "readDocumentNamed", { name, doc })
+        : t("readDocument")}
+      {formattedSize && <span className="whitespace-nowrap tabular-nums"> · {formattedSize}</span>}
+    </AiWorkStep>
   );
 };
 
@@ -261,24 +181,10 @@ const CurrentUserStatusCard = ({
 }) => {
   const t = useTranslations("documents.ai.tools.backend");
 
-  if (status !== "complete") {
-    return (
-      <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
-        <span className="text-muted-foreground">{t("readingUser")}</span>
-      </div>
-    );
-  }
+  if (status !== "complete") return <AiWorkStep>{t("readingUser")}</AiWorkStep>;
 
   const parsed = safeParseJson<CurrentUserResult>(result);
-  if (parsed?.error) {
-    return (
-      <div className="border-destructive/30 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
-        <span className="text-destructive">{parsed.error}</span>
-      </div>
-    );
-  }
+  if (parsed?.error) return <AiWorkStep icon={AlertCircle}>{parsed.error}</AiWorkStep>;
 
   const name = parsed?.fullName || parsed?.nickName;
   const roles = (parsed?.roles ?? [])
@@ -287,17 +193,10 @@ const CurrentUserStatusCard = ({
     .join(", ");
 
   return (
-    <div className="border-border/80 bg-muted/35 my-1.5 inline-flex flex-wrap items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-      <UserCheck className="text-primary size-3.5 shrink-0" aria-hidden />
-      <span className="text-foreground font-medium">
-        {name ? t("identifiedUser", { name }) : t("identifiedUserAnonymous")}
-      </span>
-      {roles && (
-        <StatusBadge tone="neutral" className="px-2 py-0 text-[11px]">
-          {roles}
-        </StatusBadge>
-      )}
-    </div>
+    <AiWorkStep icon={UserCheck}>
+      {name ? t("identifiedUser", { name }) : t("identifiedUserAnonymous")}
+      {roles && ` · ${roles}`}
+    </AiWorkStep>
   );
 };
 
@@ -305,8 +204,8 @@ const CurrentUserStatusCard = ({
  * Đăng ký read-only renderers (`useRenderTool`) cho 3 backend tools do `bod-api` tự thực thi:
  * `get_current_user`, `list_documents` và `get_document_file`. Không gửi các tool này trong `RunAgentInput.tools[]`.
  */
-/** Status chip for a backend tool whose result the agent turns into GenUI itself (revenue, users). */
-const BackendStatusChip = ({
+/** Status row for a backend tool whose result the agent turns into GenUI itself (revenue, users). */
+const BackendStatusRow = ({
   status,
   result,
   runningLabel,
@@ -319,26 +218,9 @@ const BackendStatusChip = ({
 }) => {
   const error =
     status === "complete" ? safeParseJson<{ error?: string }>(result)?.error : undefined;
-  if (error) {
-    return (
-      <div className="border-destructive/40 bg-destructive/5 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-        <AlertCircle className="text-destructive size-3.5 shrink-0" aria-hidden />
-        <span className="text-destructive">{error}</span>
-      </div>
-    );
-  }
-  return (
-    <div className="border-border/80 bg-muted/40 my-1.5 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs">
-      {status === "complete" ? (
-        <CheckCircle2 className="text-success size-3.5" aria-hidden />
-      ) : (
-        <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden />
-      )}
-      <span className="text-muted-foreground">
-        {status === "complete" ? doneLabel : runningLabel}
-      </span>
-    </div>
-  );
+  if (error) return <AiWorkStep icon={AlertCircle}>{error}</AiWorkStep>;
+  if (status !== "complete") return <AiWorkStep>{runningLabel}</AiWorkStep>;
+  return <AiWorkStep icon={CheckCircle2}>{doneLabel}</AiWorkStep>;
 };
 
 const RevenueStatusCard = (props: {
@@ -347,7 +229,7 @@ const RevenueStatusCard = (props: {
 }) => {
   const t = useTranslations("documents.ai.tools.backend");
   return (
-    <BackendStatusChip {...props} runningLabel={t("readingRevenue")} doneLabel={t("readRevenue")} />
+    <BackendStatusRow {...props} runningLabel={t("readingRevenue")} doneLabel={t("readRevenue")} />
   );
 };
 
@@ -358,7 +240,7 @@ const UsersStatusCard = (props: {
   const t = useTranslations("documents.ai.tools.backend");
   const count = safeParseJson<{ totalReturned?: number }>(props.result)?.totalReturned ?? 0;
   return (
-    <BackendStatusChip
+    <BackendStatusRow
       {...props}
       runningLabel={t("searchingUsers")}
       doneLabel={t("foundUsers", { count })}
@@ -378,7 +260,7 @@ const CustomersStatusCard = (props: BackendToolStatusProps) => {
   );
   const count = (parsed?.customers?.length ?? 0) + (parsed?.leads?.length ?? 0);
   return (
-    <BackendStatusChip
+    <BackendStatusRow
       {...props}
       runningLabel={t("searchingCustomers")}
       doneLabel={t("foundCustomers", { count })}
@@ -391,7 +273,7 @@ const CustomerProfileStatusCard = (props: BackendToolStatusProps) => {
   const parsed = safeParseJson<{ companyName?: string; name?: string }>(props.result);
   const name = parsed?.companyName || parsed?.name;
   return (
-    <BackendStatusChip
+    <BackendStatusRow
       {...props}
       runningLabel={t("readingCustomer")}
       doneLabel={name ? t("readCustomer", { name }) : t("readCustomerAnonymous")}
@@ -403,7 +285,7 @@ const SolutionCatalogStatusCard = (props: BackendToolStatusProps) => {
   const t = useTranslations("documents.ai.tools.backend");
   const count = safeParseJson<{ documentsListed?: number }>(props.result)?.documentsListed ?? 0;
   return (
-    <BackendStatusChip
+    <BackendStatusRow
       {...props}
       runningLabel={t("readingCatalog")}
       doneLabel={t("readCatalog", { count })}
@@ -415,7 +297,7 @@ const KnowledgeStatusCard = (props: BackendToolStatusProps) => {
   const t = useTranslations("documents.ai.tools.backend");
   const count = safeParseJson<{ totalReturned?: number }>(props.result)?.totalReturned ?? 0;
   return (
-    <BackendStatusChip
+    <BackendStatusRow
       {...props}
       runningLabel={t("searchingKnowledge")}
       doneLabel={t("foundKnowledge", { count })}

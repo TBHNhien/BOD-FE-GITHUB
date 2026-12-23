@@ -1,14 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { ExternalLink, FileText, Lightbulb } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
+import { ArrowRight, ExternalLink, FileText, Lightbulb } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge, type StatusTone } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import { resolveBackendDocUrl } from "../ai-tools/ai-tools.schema";
 import { safeHref, type ConsultationPlanArgs, type GenUiViewProps } from "./genui.schema";
 import { GenUiFrame } from "./GenUiFrame";
 
 type PlanNeed = ConsultationPlanArgs["needs"][number];
+type PlanStage = NonNullable<ConsultationPlanArgs["roadmap"]>[number];
 type PlanAttachment = NonNullable<ConsultationPlanArgs["attachments"]>[number];
 
 const PRIORITY_TONE: Record<NonNullable<PlanNeed["priority"]>, StatusTone> = {
@@ -45,6 +47,58 @@ const PriorityBadge = ({ priority }: { priority?: PlanNeed["priority"] }) => {
     <StatusBadge tone={PRIORITY_TONE[priority]} className="px-2 py-0 text-xs">
       {t(`priority.${priority}`)}
     </StatusBadge>
+  );
+};
+
+/** Stages that still fit side by side in the chat column; a longer roadmap scrolls sideways instead. */
+const MAX_STAGES_IN_VIEW = 3;
+
+/** One block per stage, joined by arrows: stacked in a narrow card, a single row from 36rem. */
+const PlanRoadmap = ({ stages, label }: { stages: PlanStage[]; label: string }) => {
+  const scrolls = stages.length > MAX_STAGES_IN_VIEW;
+
+  return (
+    <ol
+      aria-label={label}
+      tabIndex={scrolls ? 0 : undefined}
+      className={cn(
+        "flex flex-col gap-2 @min-[36rem]:flex-row",
+        scrolls &&
+          "focus-visible:ring-ring/50 rounded-xl focus-visible:ring-2 focus-visible:outline-none @min-[36rem]:overflow-x-auto @min-[36rem]:pb-2.5",
+      )}
+    >
+      {stages.map((stage, index) => (
+        <Fragment key={`${index}-${stage.title}`}>
+          {index > 0 && (
+            <li className="text-primary flex shrink-0 items-center justify-center" aria-hidden>
+              <ArrowRight className="size-4 rotate-90 @min-[36rem]:rotate-0" />
+            </li>
+          )}
+          <li
+            className={cn(
+              "border-border bg-muted/40 min-w-0 space-y-1 rounded-xl border p-3 wrap-break-word",
+              scrolls ? "@min-[36rem]:w-64 @min-[36rem]:shrink-0" : "@min-[36rem]:flex-1",
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-primary text-sm font-semibold tabular-nums">{index + 1}</span>
+              <LevelBadge level={stage.level} />
+            </div>
+            <p className="text-foreground text-sm font-medium">{stage.title}</p>
+            {Boolean(stage.timeframe) && (
+              <p className="text-muted-foreground text-xs">{stage.timeframe}</p>
+            )}
+            {Boolean(stage.items?.length) && (
+              <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs">
+                {stage.items?.map((item, itemIndex) => (
+                  <li key={`${itemIndex}-${item}`}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        </Fragment>
+      ))}
+    </ol>
   );
 };
 
@@ -130,33 +184,9 @@ export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationP
         </PlanSection>
       </div>
 
-      {Boolean(args.roadmap?.length) && (
+      {args.roadmap && args.roadmap.length > 0 && (
         <PlanSection title={t("roadmap")}>
-          <ol className="divide-border divide-y">
-            {args.roadmap?.map((stage, index) => (
-              <li key={`${index}-${stage.title}`} className="flex gap-3 py-2">
-                <span className="text-primary w-5 shrink-0 text-sm font-semibold tabular-nums">
-                  {index + 1}.
-                </span>
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <LevelBadge level={stage.level} />
-                    <span className="text-foreground text-sm font-medium">{stage.title}</span>
-                    {Boolean(stage.timeframe) && (
-                      <span className="text-muted-foreground text-xs">{stage.timeframe}</span>
-                    )}
-                  </div>
-                  {Boolean(stage.items?.length) && (
-                    <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs">
-                      {stage.items?.map((item, itemIndex) => (
-                        <li key={`${itemIndex}-${item}`}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <PlanRoadmap stages={args.roadmap} label={t("roadmap")} />
         </PlanSection>
       )}
 

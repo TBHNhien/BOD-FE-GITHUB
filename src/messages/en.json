@@ -100,8 +100,8 @@
       "scheduleStatus": "Status against plan, used by the Status block on the Projects screen.",
       "personnelCost": "Not typed in: the system calculates Σ Quantity × Default cost of each role in Staffing.",
       "otherCost": "Other project costs, added to the Cost Breakdown total.",
-      "infraCloudCost": "Infrastructure, server and cloud cost of the project. The suggestion = the month's Infrastructure & cloud item in Company expenses, split evenly across active projects/DX. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
-      "operationsCost": "Operating cost allocated to the project. The suggestion = the month's Operations item in Company expenses, split evenly across active projects/DX. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "infraCloudCost": "Infrastructure, server and cloud cost of the project. The suggestion = each month's Infrastructure & cloud item in Company expenses ÷ the projects/DX active that month, added up from the start month to the current month (or the actual end month). Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "operationsCost": "Operating cost allocated to the project. The suggestion = each month's Operations item in Company expenses ÷ the projects/DX active that month, added up from the start month to the current month (or the actual end month). Once saved, your number is kept; clear the field and save to go back to the suggestion.",
       "actualEndDate": "The date the project actually ended. When set, BOD screens show it instead of the planned end date.",
       "description": "Short summary of the project's scope and context. BOD screens use it when the project objective is empty.",
       "objective": "The outcome the project must achieve, shown in Project Information on the BOD screen. If empty, the description is shown.",
@@ -920,6 +920,9 @@
       "suggestedAmount": "(Suggested amount: {value})",
       "useSuggested": "Use suggestion",
       "suggestedHint": "Suggested for {month}: {value} (split evenly across {count} active projects/DX).",
+      "suggestedFormula": "Suggestion = company expenses ÷ number of projects, {months, plural, =1 {for {period}} other {added up over {period}}}:",
+      "suggestedFormulaMonth": "{period}: {expense} ÷ {count}{months, plural, =1 {} other { × # months}}",
+      "suggestedFormulaNoExpense": "{period}: not entered",
       "suggestedMissing": "No company expense entered for {month} yet."
     },
     "documents": {
@@ -4190,7 +4193,10 @@
       "copiedAnswer": "Copied response to clipboard.",
       "copyFailed": "Could not copy to clipboard.",
       "thinking": "The assistant is replying...",
-      "streaming": "The assistant is streaming a reply...",
+      "work": {
+        "working": "Working...",
+        "done": "Done · {count, plural, one {# step} other {# steps}}"
+      },
       "stop": "Stop",
       "inputPlaceholder": "Ask the AI assistant...",
       "send": "Send",
@@ -4210,8 +4216,8 @@
           "collapseDocuments": "Show less",
           "readingDocument": "Reading document contents...",
           "readDocument": "Finished reading document",
-          "readDocumentNamed": "Read document: {name}",
-          "documentTooLarge": "File too large, not read: {name}",
+          "readDocumentNamed": "Read document: <doc>{name}</doc>",
+          "documentTooLarge": "File too large, not read: <doc>{name}</doc>",
           "unreadDocument": "Could not read the document",
           "unreadDocumentNamed": "Could not read document: {name}",
           "fileMissing": "The file is missing from storage. Upload it again or tell an administrator.",

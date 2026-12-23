@@ -88,7 +88,7 @@ export const MoneyField = <TValues extends FieldValues>({
               </p>
             )}
             {!errorMessage && Boolean(helperText) && (
-              <p className="text-muted-foreground text-xs">{helperText}</p>
+              <p className="text-muted-foreground text-xs whitespace-pre-line">{helperText}</p>
             )}
           </div>
         );

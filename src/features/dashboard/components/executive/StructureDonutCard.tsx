@@ -60,6 +60,7 @@ export const StructureDonutCard = ({
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const formatValue = unitless ? formatBillionValue : formatBillionVnd;
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
+  const hasKnownValue = items.some((item) => item.valueBillion !== null);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
   const isBelowSplit = legendLayout === "below-split";
   const legendItems: DonutLegendItem[] = items.map((item, i) => ({
@@ -111,7 +112,7 @@ export const StructureDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasAnyValue ? <AnimatedNumber value={total} format={formatValue} /> : "—"}
+                    {hasKnownValue ? <AnimatedNumber value={total} format={formatValue} /> : "—"}
                   </span>
                   <span className="text-muted-foreground text-xs">{centerLabel}</span>
                 </>

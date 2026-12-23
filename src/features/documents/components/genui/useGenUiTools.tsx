@@ -194,6 +194,36 @@ const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof consultationPlanSchema>> 
   View: GenUiConsultationPlanView,
 };
 
+const SCHEMA_BY_TOOL_NAME = new Map<string, z.ZodType>(
+  [
+    TABLE,
+    LIST,
+    CONFIRM,
+    FORM,
+    MARKDOWN,
+    CARD,
+    PRODUCT_CARD,
+    CHART,
+    STATS,
+    COMPARE,
+    STEPS,
+    TIMELINE,
+    WORKFLOW,
+    CONSULTATION_PLAN,
+  ].map(({ name, schema }) => [name, schema]),
+);
+
+/** True once the call's arguments are complete JSON that the component cannot show, i.e. it renders `GenUiInvalid`. */
+export const isInvalidGenUiCall = (toolName: string, argumentsJson: string): boolean => {
+  const schema = SCHEMA_BY_TOOL_NAME.get(toolName);
+  if (!schema) return false;
+  try {
+    return !schema.safeParse(JSON.parse(argumentsJson)).success;
+  } catch {
+    return false;
+  }
+};
+
 /** Registers the Diwus GenUI component set (13 `ui_*` tools) and BOD's `ui_consultation_plan` for the BOD chat. */
 export const useGenUiTools = (agentId?: string) => {
   useGenUiTool(TABLE, agentId);

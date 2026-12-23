@@ -47,9 +47,11 @@ import {
   AiChatStoredImage,
 } from "./AiChatImages";
 import { AiInlineBold, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
+import { AiWorkLine, type AiWorkLineStep } from "./AiWorkLine";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
 import { AiThreadDocumentsContext } from "./ai-tools/ai-thread-documents";
 import { AI_BACKEND_TOOL_NAMES, AI_FRONTEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
+import { isInvalidGenUiCall } from "./genui/useGenUiTools";
 import { AiChatThreadSkeleton } from "./skeletons/AiChatSkeleton";
 
 const BACKEND_STATUS_TOOL_SET = new Set<string>(Object.values(AI_BACKEND_TOOL_NAMES));
@@ -185,6 +187,7 @@ const AiReply = ({
   cardFileIds,
   unansweredCardIds,
   savedAt,
+  isRunning = false,
 }: {
   messages: readonly Message[];
   toolMessages: ReadonlyMap<string, ToolMessage>;
@@ -192,31 +195,34 @@ const AiReply = ({
   /** Chỉ có với tin đã lưu. */
   unansweredCardIds?: ReadonlySet<string>;
   savedAt?: string;
+  isRunning?: boolean;
 }) => {
   const tAi = useTranslations("documents.ai");
   const renderToolCall = useRenderToolCall();
 
+  const workSteps: AiWorkLineStep[] = [];
   const steps = messages.flatMap((step) => {
     if (step.role !== "assistant") return [];
     const content = withoutFileMarkers(step.content ?? "", cardFileIds);
-    const tools = (step.toolCalls ?? [])
-      .map((toolCall) => ({
-        id: toolCall.id,
-        isBackendStatus: BACKEND_STATUS_TOOL_SET.has(toolCall.function.name),
-        node: renderToolCall({ toolCall, toolMessage: toolMessages.get(toolCall.id) }),
-      }))
-      .filter((item) => item.node !== null);
-    if (!content && tools.length === 0) return [];
-    return [
-      {
-        id: step.id,
-        content,
-        statusTools: tools.filter((item) => item.isBackendStatus),
-        genUiTools: tools.filter((item) => !item.isBackendStatus),
-      },
-    ];
+    const cards: AiWorkLineStep[] = [];
+    for (const toolCall of step.toolCalls ?? []) {
+      const { id } = toolCall;
+      const { name, arguments: args } = toolCall.function;
+      const toolMessage = toolMessages.get(id);
+      const isBackendStatus = BACKEND_STATUS_TOOL_SET.has(name);
+      // Người dùng bấm Dừng: bước chưa có kết quả bị bỏ, không để quay mãi.
+      if (isBackendStatus && !toolMessage && !isRunning) continue;
+      const node = renderToolCall({ toolCall, toolMessage });
+      if (node === null) continue;
+      // Thẻ hỏng mà AI còn chờ trả lời thì vẫn để ngoài, nếu không người dùng không biết vì sao câu trả lời dừng.
+      const isAnswered = Boolean(toolMessage) && !unansweredCardIds?.has(id);
+      const isWorkStep = isBackendStatus || (isAnswered && isInvalidGenUiCall(name, args));
+      (isWorkStep ? workSteps : cards).push({ id, node });
+    }
+    if (!content && cards.length === 0) return [];
+    return [{ id: step.id, content, cards }];
   });
-  if (steps.length === 0) return null;
+  if (steps.length === 0 && workSteps.length === 0 && !isRunning) return null;
 
   const replyText = steps
     .map((step) => step.content.trim())
@@ -226,26 +232,19 @@ const AiReply = ({
   return (
     <div className="space-y-3">
       <AiReplyHeader copyText={replyText} savedAt={savedAt} />
+      <AiWorkLine isRunning={isRunning} steps={workSteps} />
 
       {steps.map((step) => (
         <div key={step.id} className="space-y-3">
-          {step.statusTools.length > 0 && (
-            <div className="space-y-1">
-              {step.statusTools.map((item) => (
-                <div key={item.id}>{item.node}</div>
-              ))}
-            </div>
-          )}
-
           {step.content && (
             <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
               <AiInlineBold text={step.content} />
             </div>
           )}
 
-          {step.genUiTools.length > 0 && (
+          {step.cards.length > 0 && (
             <div className="space-y-2">
-              {step.genUiTools.map((item) => (
+              {step.cards.map((item) => (
                 <div key={item.id}>
                   {item.node}
                   {unansweredCardIds?.has(item.id) && (
@@ -611,7 +610,7 @@ const AiAguiChatSurface = ({
           </div>
         ))}
 
-        {messageGroups.map((group) => {
+        {messageGroups.map((group, index) => {
           const [msg] = group;
           if (msg.role === "user") {
             const { text, imageDataUrls, documentNames } = extractUserMessageParts(msg);
@@ -646,15 +645,18 @@ const AiAguiChatSurface = ({
               messages={group}
               toolMessages={toolMessagesByCallId}
               cardFileIds={cardFileIds}
+              isRunning={isRunning && index === messageGroups.length - 1}
             />
           );
         })}
 
-        {isRunning && (
-          <div className="flex items-center gap-2.5 py-2 text-xs" role="status">
-            <span className="bg-primary size-2 animate-pulse rounded-full" />
-            <span className="text-muted-foreground">{tAi("streaming")}</span>
-          </div>
+        {isRunning && messageGroups.at(-1)?.[0].role !== "assistant" && (
+          <AiReply
+            messages={[]}
+            toolMessages={toolMessagesByCallId}
+            cardFileIds={cardFileIds}
+            isRunning
+          />
         )}
       </div>
     );

@@ -227,10 +227,22 @@ export interface ProjectCostBreakdownItem {
   amount?: number | string | null;
   /** Số người dùng tự nhập — nguồn duy nhất để nạp ô nhập. `null` = để trống (dùng đề xuất), `0` = nhập 0. */
   configuredAmount?: number | string | null;
-  /** Đề xuất BE tính (chỉ INFRA_CLOUD / OPERATIONS) = chi phí doanh nghiệp tháng ÷ số dự án/CĐS hoạt động. */
+  /** Đề xuất BE tính (chỉ INFRA_CLOUD / OPERATIONS) = Σ từng tháng (chi phí doanh nghiệp ÷ số dự án/CĐS hoạt động). */
   suggestedAmount?: number | string | null;
   /** `true` khi đang áp dụng số đề xuất (`configuredAmount = null` và có `suggestedAmount`). */
   isSuggested?: boolean | null;
+}
+
+/** Một tháng trong chi phí đề xuất cộng dồn; BE tính sẵn, FE chỉ hiển thị công thức. */
+export interface ProjectSuggestedCostMonth {
+  periodStart: string;
+  /** Số Dự án & CĐS hoạt động trong tháng (mẫu số). */
+  activeProjectCount: number;
+  /** Chi phí doanh nghiệp của tháng (tử số); `null` = tháng chưa nhập. */
+  infraCloudCompanyExpense?: number | string | null;
+  operationsCompanyExpense?: number | string | null;
+  infraCloudSuggested?: number | string | null;
+  operationsSuggested?: number | string | null;
 }
 
 export interface ProjectFinancialDetails {
@@ -238,10 +250,12 @@ export interface ProjectFinancialDetails {
   costBreakdown?: {
     reportDate?: string | null;
     notes?: string | null;
-    /** Ngày đầu tháng dùng tính chi phí đề xuất (tháng của `asOfDate`, mặc định tháng hiện tại giờ VN). */
+    /** Tháng đầu / tháng cuối được cộng vào chi phí đề xuất (tháng khởi động → tháng hiện tại hoặc kết thúc thực tế). */
     suggestedPeriodStart?: string | null;
-    /** Số Dự án & CĐS đang hoạt động trong tháng đó — mẫu số chia chi phí doanh nghiệp. */
+    suggestedPeriodEnd?: string | null;
+    /** Số Dự án & CĐS đang hoạt động của tháng CUỐI; mẫu số từng tháng nằm ở `suggestedMonthlyBreakdown`. */
     activeProjectCount?: number | null;
+    suggestedMonthlyBreakdown?: ProjectSuggestedCostMonth[] | null;
     /** Tổng chi phí áp dụng đủ 6 nhóm; `null` khi còn nhóm chưa có giá trị (hoặc dự án chưa lưu cơ cấu lần nào). */
     totalBreakdown?: number | string | null;
     /** Tổng các nhóm đã có giá trị áp dụng (gồm cả số đề xuất). */

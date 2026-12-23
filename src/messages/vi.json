@@ -100,8 +100,8 @@
       "scheduleStatus": "Tình trạng so với kế hoạch, dùng cho khối Tình Trạng trên màn Dự Án.",
       "personnelCost": "Không nhập tay: hệ thống tự tính = Σ Số lượng × Chi phí mặc định của từng vai trò trong Cơ Cấu Nhân Sự.",
       "otherCost": "Chi phí khác của dự án, cộng vào tổng Cơ Cấu Chi Phí.",
-      "infraCloudCost": "Chi phí hạ tầng, máy chủ và dịch vụ cloud của dự án. Số đề xuất = khoản Hạ tầng & Cloud trong Chi phí doanh nghiệp của tháng, chia đều cho các dự án/CĐS đang hoạt động. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
-      "operationsCost": "Chi phí vận hành phân bổ cho dự án. Số đề xuất = khoản Vận hành trong Chi phí doanh nghiệp của tháng, chia đều cho các dự án/CĐS đang hoạt động. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "infraCloudCost": "Chi phí hạ tầng, máy chủ và dịch vụ cloud của dự án. Số đề xuất = khoản Hạ tầng & Cloud trong Chi phí doanh nghiệp của từng tháng ÷ số dự án/CĐS hoạt động tháng đó, cộng từ tháng khởi động đến tháng hiện tại (hoặc tháng kết thúc thực tế). Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "operationsCost": "Chi phí vận hành phân bổ cho dự án. Số đề xuất = khoản Vận hành trong Chi phí doanh nghiệp của từng tháng ÷ số dự án/CĐS hoạt động tháng đó, cộng từ tháng khởi động đến tháng hiện tại (hoặc tháng kết thúc thực tế). Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
       "actualEndDate": "Ngày dự án thực sự kết thúc. Khi có ngày này, màn BOD hiện nó thay cho Ngày kết thúc dự kiến.",
       "description": "Tóm tắt phạm vi và bối cảnh dự án. Màn BOD dùng nội dung này khi Mục tiêu dự án để trống.",
       "objective": "Kết quả dự án cần đạt, hiện ở Thông Tin Dự Án trên màn BOD. Để trống thì màn BOD lấy Mô tả.",
@@ -920,6 +920,9 @@
       "suggestedAmount": "(Số tiền đề xuất: {value})",
       "useSuggested": "Dùng đề xuất",
       "suggestedHint": "Đề xuất T{month}: {value} (chia đều cho {count} dự án/CĐS hoạt động).",
+      "suggestedFormula": "Đề xuất = chi phí doanh nghiệp ÷ số dự án, {months, plural, =1 {tháng {period}} other {cộng các tháng {period}}}:",
+      "suggestedFormulaMonth": "T{period}: {expense} ÷ {count}{months, plural, =1 {} other { × # tháng}}",
+      "suggestedFormulaNoExpense": "T{period}: chưa nhập",
       "suggestedMissing": "Chưa có chi phí doanh nghiệp tháng {month}."
     },
     "documents": {
@@ -4190,7 +4193,10 @@
       "copiedAnswer": "Đã sao chép nội dung trả lời.",
       "copyFailed": "Không thể sao chép vào bộ nhớ tạm.",
       "thinking": "Trợ lý đang trả lời...",
-      "streaming": "Trợ lý đang phản hồi...",
+      "work": {
+        "working": "Đang xử lý...",
+        "done": "Đã xử lý · {count} bước"
+      },
       "stop": "Dừng",
       "inputPlaceholder": "Nhập câu hỏi cho trợ lý AI...",
       "send": "Gửi",
@@ -4210,8 +4216,8 @@
           "collapseDocuments": "Thu gọn",
           "readingDocument": "Đang đọc nội dung tài liệu...",
           "readDocument": "Đã đọc xong tài liệu",
-          "readDocumentNamed": "Đã đọc tài liệu: {name}",
-          "documentTooLarge": "Tệp quá lớn, chưa đọc được: {name}",
+          "readDocumentNamed": "Đã đọc tài liệu: <doc>{name}</doc>",
+          "documentTooLarge": "Tệp quá lớn, chưa đọc được: <doc>{name}</doc>",
           "unreadDocument": "Không đọc được tài liệu",
           "unreadDocumentNamed": "Không đọc được tài liệu: {name}",
           "fileMissing": "Không tìm thấy tệp trong kho lưu trữ. Hãy tải tệp lên lại hoặc báo quản trị viên.",

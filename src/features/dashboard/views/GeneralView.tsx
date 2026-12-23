@@ -80,36 +80,24 @@ const buildProjectItems = (
 const buildSaasItems = (
   beProducts: readonly SaasProductItem[],
   entryProducts: readonly SaasTopProductEntry[],
-  otherLabel: string,
   scale: number,
 ): RevenueStructureItem[] => {
-  const bePositive = [...beProducts].filter((p) => p.arr > 0).sort((a, b) => b.arr - a.arr);
-  if (bePositive.length > 0) {
-    const top = bePositive.slice(0, 4);
-    const restVnd = bePositive.slice(4).reduce((sum, p) => sum + p.arr, 0);
-    const rows = top.map((p) => ({
-      key: String(p.id),
-      label: p.name,
-      valueBillion: (p.arr * scale) / BILLION,
-    }));
-    if (restVnd > 0) {
-      rows.push({
-        key: "other-saas",
-        label: otherLabel,
-        valueBillion: (restVnd * scale) / BILLION,
-      });
-    }
-    return toShareItems(rows);
-  }
+  // Giữ đủ subsystem, kể cả ARR = 0; chỉ dùng thuê bao đã nhập khi BE không trả danh mục.
+  const rows =
+    beProducts.length > 0
+      ? beProducts.map((p) => ({
+          key: String(p.id),
+          label: p.name,
+          valueBillion: (p.arr * scale) / BILLION,
+        }))
+      : entryProducts.map((p) => ({
+          key: p.id,
+          label: p.name,
+          valueBillion: (p.arrVnd * scale) / BILLION,
+        }));
 
-  // Không có ARR từ BE → dùng thuê bao đã nhập; cả hai rỗng → thẻ rỗng, không bù số mẫu.
-  return toShareItems(
-    entryProducts.slice(0, 5).map((p) => ({
-      key: p.id,
-      label: p.name,
-      valueBillion: (p.arrVnd * scale) / BILLION,
-    })),
-  );
+  // Thứ tự ID cố định giữ màu sản phẩm khi doanh thu thay đổi theo kỳ.
+  return toShareItems(rows.sort((a, b) => a.key.localeCompare(b.key, "en", { numeric: true })));
 };
 
 /**
@@ -187,12 +175,7 @@ export const GeneralView = () => {
     : [];
 
   const saasItems = hasData
-    ? buildSaasItems(
-        portfolio!.saasProducts,
-        mock!.saasPillar.portfolio.topProducts,
-        t("pillars.otherProducts"),
-        scale,
-      )
+    ? buildSaasItems(portfolio!.saasProducts, mock!.saasPillar.portfolio.topProducts, scale)
     : [];
 
   const provinceDonut = (() => {
