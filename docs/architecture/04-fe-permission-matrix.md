@@ -82,6 +82,8 @@ Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy
 | Nút **Thêm lĩnh vực** trong form                                                               | `POST /industries`                                                                                                                          | `Industry.Create` **và** form đang cho sửa  | ẩn                                                                                                                 |
 | Danh mục quản lý / lookups trong form chi tiết                                                 | `GET /projects/lookups`                                                                                                                     | `Project.ReadAll`                           | không gọi; dùng dữ liệu trong chi tiết (PM, lĩnh vực đang gắn)                                                     |
 
+**Lưu giai đoạn:** `PATCH` chỉ gửi ô đã sửa. Ô Ngày nhận tiền (`acceptedDate`) khoá khi thiếu `Project.FinanceUpdate` (trừ giai đoạn legacy). Ô Ngày nghiệm thu (`actualAcceptanceDate`) theo `Project.Update`; chưa được BE xác nhận có cần thêm quyền tài chính hay không.
+
 ## Sản phẩm — `/products`
 
 | Thao tác                                  | API                           | Policy                                     | Khi thiếu quyền                                           |

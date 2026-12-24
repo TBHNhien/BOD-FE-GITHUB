@@ -26,7 +26,7 @@ export interface ResolvedHrPersonnelCost {
  * Thứ tự ưu tiên chi phí nhân sự (mục 4.6 kế hoạch BE):
  * 1. `hr.personnelCost` đã nhập trong Nhập số liệu
  * 2. `CompanyExpense` nhóm `Code = PERSONNEL` từ BE thật
- * 3. Không có cả hai ⇒ `null` + `dataStatus: "none"` (hiển thị "—").
+ * 3. Không có cả hai ⇒ `null` + `dataStatus: "none"` (hiển thị 0).
  * KHÔNG cộng trùng cả hai.
  */
 export const resolveHrPersonnelCost = ({
@@ -84,7 +84,7 @@ export const resolveHrPersonnelCost = ({
  * Chi phí bình quân / nhân sự và cơ cấu đãi ngộ 4 mục:
  * - Nếu có `entered.breakdown` từ Nhập số liệu ⇒ dùng trực tiếp 4 khoản đã gộp (khớp 100% tay).
  * - Nếu chỉ có tổng `PERSONNEL` từ BE ⇒ chia tạm theo tỷ lệ tham chiếu (`dataStatus: "partial"`).
- * - Nếu chưa có dữ liệu ⇒ trả `null` + `dataStatus: "none"` (hiển thị "—").
+ * - Nếu chưa có dữ liệu ⇒ trả `null` + `dataStatus: "none"` (hiển thị 0).
  */
 export const deriveHrCostMetrics = (
   entered: HrPersonnelCostSummary | undefined,

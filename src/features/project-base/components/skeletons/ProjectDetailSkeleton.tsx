@@ -6,17 +6,6 @@ import {
 } from "@/shared/components";
 import { ComboChartSkeleton, LegendDonutCardSkeleton } from "./PortfolioSkeletonParts";
 
-/** Chuỗi mốc nối mũi tên (Tiến Trình / Giai Đoạn Dự Án). */
-const StepChainSkeleton = ({ count }: { count: number }) => (
-  <div className="@container">
-    <div className="flex flex-col items-stretch gap-1.5 @min-[34rem]:flex-row">
-      {Array.from({ length: count }).map((_, idx) => (
-        <Skeleton key={idx} className="h-24 rounded-xl @min-[34rem]:flex-1" />
-      ))}
-    </div>
-  </div>
-);
-
 /**
  * Khớp `ProjectPhaseArrowTimeline`: dải mũi tên giai đoạn (thu gọn `w-20`, chỉ số · đang mở giãn ra · thu gọn),
  * bên dưới là 5 thẻ mốc full chiều rộng thẻ, cuộn ngang khi thiếu chỗ; thẻ hẹp (< 40rem) xếp dọc như accordion.
@@ -126,7 +115,7 @@ export const ProjectDetailSkeleton = () => (
       </div>
     </OverviewGroupSkeleton>
 
-    {/* Contract 360: hồ sơ SOW | tài liệu hợp đồng · giai đoạn dự án */}
+    {/* Contract 360: hồ sơ SOW | tài liệu hợp đồng */}
     <OverviewGroupSkeleton>
       <div className="space-y-5">
         <SectionCardSkeleton bodyClassName="@container">
@@ -170,9 +159,6 @@ export const ProjectDetailSkeleton = () => (
               </div>
             ))}
           </div>
-        </SectionCardSkeleton>
-        <SectionCardSkeleton>
-          <StepChainSkeleton count={4} />
         </SectionCardSkeleton>
       </div>
     </OverviewGroupSkeleton>

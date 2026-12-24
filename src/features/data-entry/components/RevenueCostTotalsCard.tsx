@@ -239,7 +239,7 @@ export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
                         "bg-muted/20 min-w-32 px-3 py-1 text-right font-semibold tabular-nums",
                       )}
                     >
-                      {rowTotal(row) > 0 ? formatVndCompact(rowTotal(row)) : "—"}
+                      {formatVndCompact(rowTotal(row))}
                     </td>
                   </tr>
                 ))}

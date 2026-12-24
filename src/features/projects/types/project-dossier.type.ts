@@ -418,8 +418,10 @@ export interface ProjectOverview {
     isComplete: boolean;
     isReconciled?: boolean;
     canRenderDonut: boolean;
-    /** Tháng tính chi phí đề xuất Hạ tầng & Cloud / Vận hành (tháng của `asOfDate`). */
+    /** Tháng đầu / tháng cuối được cộng vào chi phí đề xuất Hạ tầng & Cloud / Vận hành. */
     suggestedPeriodStart?: string | null;
+    suggestedPeriodEnd?: string | null;
+    suggestedActiveMonthCount?: number | null;
     activeProjectCount?: number | null;
     items: {
       category: ProjectCostCategory;
@@ -472,6 +474,9 @@ export interface ProjectOverview {
       plannedEndDate?: string | null;
       expectedAcceptanceDate?: string | null;
       actualEndDate?: string | null;
+      /** Ngày nghiệm thu thực tế (tháng doanh thu). */
+      actualAcceptanceDate?: string | null;
+      /** Ngày nhận tiền (tháng thực thu), không phải ngày nghiệm thu. */
       acceptedDate: string | null;
     };
     collectibleAmount: Money;

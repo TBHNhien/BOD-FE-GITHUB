@@ -18,7 +18,7 @@ interface ProfitabilitySummaryCardProps {
   className?: string;
 }
 
-/** Biên gộp & Lợi nhuận trước / sau thuế — viền liền khi đã nhập đủ tháng kỳ (`dataStatus === "actual"`), chưa nhập hiện "—". */
+/** Biên gộp & Lợi nhuận trước / sau thuế — viền liền khi đã nhập đủ tháng kỳ (`dataStatus === "actual"`), chưa nhập hiện 0. */
 export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySummaryCardProps) => {
   const t = useTranslations("overview.executive.profitability");
   const tKpi = useTranslations("overview.executive.kpi");
@@ -27,8 +27,10 @@ export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySumma
   const gmDelta = data.grossMarginDeltaPoints;
   const gmSign = (gmDelta ?? 0) >= 0 ? "+" : "−";
 
-  const formatProfitBillion = (billion: number): string =>
-    Math.abs(billion) < 1 ? formatVndCurrency(billion * 1e9) : formatBillionVnd(billion);
+  const formatProfitBillion = (value: number | null): string => {
+    const billion = value ?? 0;
+    return Math.abs(billion) < 1 ? formatVndCurrency(billion * 1e9) : formatBillionVnd(billion);
+  };
 
   const metrics = [
     {
@@ -36,55 +38,42 @@ export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySumma
       icon: Percent,
       iconTone: "text-success",
       label: t("grossMargin"),
-      value: data.grossMarginPercent !== null ? `${formatDecimal(data.grossMarginPercent)}%` : "—",
+      value: `${formatDecimal(data.grossMarginPercent)}%`,
       deltaValue: gmDelta,
       deltaText:
         gmDelta !== null
           ? `${gmSign}${formatDecimal(Math.abs(gmDelta))} ${t("pointsUnit")} ${vsPrevious}`
           : null,
-      hint:
-        data.grossProfitBillion !== null
-          ? t("grossProfitHint", { value: formatProfitBillion(data.grossProfitBillion) })
-          : "—",
+      hint: t("grossProfitHint", { value: formatProfitBillion(data.grossProfitBillion) }),
     },
     {
       key: "profitBeforeTax",
       icon: Landmark,
       iconTone: "text-chart-4",
       label: t("profitBeforeTax"),
-      value:
-        data.profitBeforeTaxBillion !== null
-          ? formatProfitBillion(data.profitBeforeTaxBillion)
-          : "—",
+      value: formatProfitBillion(data.profitBeforeTaxBillion),
       deltaValue: data.profitBeforeTaxDeltaPercent,
       deltaText:
         data.profitBeforeTaxDeltaPercent !== null
           ? `${formatSignedPercent(data.profitBeforeTaxDeltaPercent)} ${vsPrevious}`
           : null,
-      hint:
-        data.profitBeforeTaxMarginPercent !== null
-          ? t("ebtMarginHint", { value: formatDecimal(data.profitBeforeTaxMarginPercent) })
-          : "—",
+      hint: t("ebtMarginHint", { value: formatDecimal(data.profitBeforeTaxMarginPercent) }),
     },
     {
       key: "profitAfterTax",
       icon: Receipt,
       iconTone: "text-primary",
       label: t("profitAfterTax"),
-      value:
-        data.profitAfterTaxBillion !== null ? formatProfitBillion(data.profitAfterTaxBillion) : "—",
+      value: formatProfitBillion(data.profitAfterTaxBillion),
       deltaValue: data.profitAfterTaxDeltaPercent,
       deltaText:
         data.profitAfterTaxDeltaPercent !== null
           ? `${formatSignedPercent(data.profitAfterTaxDeltaPercent)} ${vsPrevious}`
           : null,
-      hint:
-        data.taxRatePercent !== null && data.taxAmountBillion !== null
-          ? t("taxHint", {
-              rate: formatDecimal(data.taxRatePercent),
-              amount: formatProfitBillion(data.taxAmountBillion),
-            })
-          : "—",
+      hint: t("taxHint", {
+        rate: formatDecimal(data.taxRatePercent),
+        amount: formatProfitBillion(data.taxAmountBillion),
+      }),
     },
   ];
 

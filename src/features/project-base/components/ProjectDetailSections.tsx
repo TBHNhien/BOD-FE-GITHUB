@@ -8,7 +8,6 @@ import {
   CalendarDays,
   ChartColumnIncreasing,
   ChartPie,
-  ChevronRight,
   CircleDot,
   Coins,
   Download,
@@ -62,8 +61,7 @@ const num = (value: Money): number | null => {
 
 /** VND quy về đơn vị Tỷ (tối đa 3 số lẻ — biên bản BOD 16/12); tiền tệ khác hiện đủ số kèm mã. */
 const money = (value: Money, currency: string): string => {
-  const n = num(value);
-  if (n === null) return NO_VALUE;
+  const n = num(value) ?? 0;
   return currency === "VND" ? formatBillionVnd(n / BILLION) : `${formatNumber(n)} ${currency}`;
 };
 
@@ -137,112 +135,6 @@ const EmptyNote = ({ text }: { text: string }) => (
   <p className="text-muted-foreground py-6 text-center text-sm leading-relaxed">{text}</p>
 );
 
-/** `done` = Hoàn Thành · `current` = Đang Thực Hiện · `pending` = Chưa Bắt Đầu. */
-type StepState = "done" | "current" | "pending";
-
-const STEP_CARD_CLASS: Record<StepState, string> = {
-  done: "border-success/70 bg-success-soft/40 border-solid",
-  // Tông `info` (không dùng `warning` — `warning` mang nghĩa "Cần theo dõi" theo design system).
-  current: "border-chart-4/60 bg-chart-4/8 border-solid",
-  pending: "border-muted-foreground/40 border-dashed",
-};
-
-const STEP_TITLE_CLASS: Record<StepState, string> = {
-  done: "text-success",
-  current: "text-chart-4",
-  pending: "text-muted-foreground",
-};
-
-const STEP_BADGE_TONE: Record<StepState, StatusTone> = {
-  done: "success",
-  current: "info",
-  pending: "neutral",
-};
-
-/**
- * Một mốc trong chuỗi mũi tên (Tiến Trình / Giai Đoạn Dự Án): đã xong = xanh nét liền,
- * đang thực hiện = xanh dương nét liền, chưa bắt đầu = xám nét đứt (biên bản BOD 16/12).
- */
-const StepCard = ({
-  title,
-  lines,
-  state,
-  stateLabel,
-}: {
-  title: string;
-  lines: readonly string[];
-  state: StepState;
-  /** Nhãn trạng thái chữ — không để BOD đoán nghĩa chỉ qua màu. */
-  stateLabel?: string;
-}) => (
-  <div
-    className={cn(
-      "flex h-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border px-3 py-2.5 text-center",
-      STEP_CARD_CLASS[state],
-    )}
-  >
-    <p
-      className={cn("text-sm leading-snug font-semibold wrap-break-word", STEP_TITLE_CLASS[state])}
-    >
-      {title}
-    </p>
-    {Boolean(stateLabel) && (
-      <StatusBadge tone={STEP_BADGE_TONE[state]} className="mt-1 whitespace-nowrap">
-        {stateLabel}
-      </StatusBadge>
-    )}
-    {lines.map((line, i) => (
-      <p
-        key={`${i}-${line}`}
-        className="text-muted-foreground mt-0.5 text-xs leading-snug tabular-nums"
-      >
-        {line}
-      </p>
-    ))}
-  </div>
-);
-
-/** Chuỗi mốc nối mũi tên: hàng ngang khi thẻ đủ rộng, xếp dọc trên thẻ hẹp (điện thoại). */
-const StepChain = ({
-  steps,
-  ariaLabel,
-}: {
-  steps: readonly {
-    key: string;
-    title: string;
-    lines: readonly string[];
-    state: StepState;
-    stateLabel?: string;
-  }[];
-  ariaLabel: string;
-}) => (
-  <div className="@container">
-    {/* Xếp dọc: mọi ô rộng bằng ô dài nhất. Hàng ngang: các ô chia đều bề rộng và cao bằng nhau. */}
-    <ol
-      aria-label={ariaLabel}
-      className="mx-auto flex w-fit max-w-full min-w-44 flex-col items-stretch gap-1.5 @min-[34rem]:w-full @min-[34rem]:flex-row"
-    >
-      {steps.map((step, i) => (
-        <Fragment key={step.key}>
-          <li className="flex min-w-0 flex-col @min-[34rem]:flex-1">
-            <StepCard
-              title={step.title}
-              lines={step.lines}
-              state={step.state}
-              stateLabel={step.stateLabel}
-            />
-          </li>
-          {i < steps.length - 1 && (
-            <li aria-hidden className="flex shrink-0 items-center justify-center">
-              <ChevronRight className="text-muted-foreground size-4 rotate-90 @min-[34rem]:rotate-0" />
-            </li>
-          )}
-        </Fragment>
-      ))}
-    </ol>
-  </div>
-);
-
 const projectTone = (overview: ProjectOverview): StatusTone => {
   const { status, scheduleStatus } = overview.project;
   if (status === "ACCEPTED") return "info";
@@ -310,7 +202,7 @@ export const Project360Section = ({
     {
       icon: Coins,
       label: t("p360.value"),
-      value: contract ? money(contract.contractValue, contract.currency) : NO_VALUE,
+      value: money(contract?.contractValue, contract?.currency ?? "VND"),
     },
     {
       icon: CalendarDays,
@@ -417,7 +309,7 @@ export const Project360Section = ({
 /**
  * Customer 360°: Thông tin khách hàng · 4 tổng theo khách hàng · Dự án của khách hàng (donut).
  * 4 tổng lấy thẳng `customerPortfolio.byCurrency[]` (Giá Trị · Đã Thu · Chi Phí · Lợi Nhuận = Đã Thu − Chi Phí, BE tính);
- * nhiều loại tiền → mỗi loại một bộ 4 ô. `null` (thiếu số ở ít nhất 1 dự án) hiện "—".
+ * nhiều loại tiền → mỗi loại một bộ 4 ô. `null` (thiếu số ở ít nhất 1 dự án) hiện 0.
  */
 export const CustomerSection = ({
   overview,
@@ -777,13 +669,11 @@ const DocGroup = ({
 };
 
 /**
- * Contract 360: Hồ Sơ (SOW | Tài Liệu Hợp Đồng) · Giai Đoạn Dự Án (các đợt nghiệm thu / thanh toán).
- * Đợt đã nghiệm thu = xanh nét liền; còn lại = xám nét đứt.
+ * Contract 360: Hồ Sơ (SOW | Tài Liệu Hợp Đồng).
  */
 export const ProjectContractSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
   const [busyId, setBusyId] = useState<number | null>(null);
-  const cur = overview.finance.currency;
 
   const docs = [...overview.documents].sort((a, b) =>
     (b.documentDate ?? "").localeCompare(a.documentDate ?? ""),
@@ -805,18 +695,6 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
     void run(doc, () => openPdf(overview.projectId, doc.file.fileAttachmentId));
   const onDownload = (doc: ProjectDocumentItem) =>
     void run(doc, () => saveFile(overview.projectId, doc.file.fileAttachmentId, doc.file.fileName));
-
-  const phases = [...overview.phases].sort((a, b) => a.phase.sequence - b.phase.sequence);
-  const phaseSteps = phases.map((row, i) => {
-    const { phase } = row;
-    const date = phase.acceptedDate ?? phase.expectedAcceptanceDate ?? phase.plannedEndDate ?? null;
-    return {
-      key: String(phase.id),
-      title: t("contract.round", { index: i + 1 }),
-      lines: [phase.name, money(phase.contractValue, cur), formatDisplayDate(date)],
-      state: (phase.status === "ACCEPTED" ? "done" : "pending") as StepState,
-    };
-  });
 
   return (
     <div className="space-y-5">
@@ -842,14 +720,6 @@ export const ProjectContractSection = ({ overview }: { overview: ProjectOverview
             />
           </div>
         </div>
-      </SectionCard>
-
-      <SectionCard title={t("contract.phasesTitle")} titleIcon={ListChecks}>
-        {phaseSteps.length === 0 ? (
-          <EmptyNote text={t("contract.phasesEmpty")} />
-        ) : (
-          <StepChain steps={phaseSteps} ariaLabel={t("contract.phasesTitle")} />
-        )}
       </SectionCard>
     </div>
   );

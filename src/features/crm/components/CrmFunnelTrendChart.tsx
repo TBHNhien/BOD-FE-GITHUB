@@ -403,7 +403,7 @@ export const CrmFunnelTrendChart = ({
                     />
                   </strong>{" "}
                   <span className="text-muted-foreground">
-                    ({item.percent === null ? "—" : `${formatDecimal(item.percent)}%`})
+                    ({`${formatDecimal(item.percent)}%`})
                   </span>
                 </span>
               </li>

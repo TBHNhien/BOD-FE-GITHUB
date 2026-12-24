@@ -35,8 +35,7 @@ interface FinanceTabProps {
 }
 
 /** Số đầy đủ (vd 2.750.000.000 ₫) — không rút tỷ/triệu để copy khớp lưới tổng. */
-const formatCurrencyOrDash = (value: number | null): string =>
-  value === null ? "—" : `${formatNumber(value)} ₫`;
+const formatFullCurrency = (value: number | null): string => `${formatNumber(value)} ₫`;
 
 export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTabProps) => {
   const t = useTranslations("dataEntry");
@@ -157,7 +156,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         {/* Tổng doanh thu toàn công ty (nhập ở lưới Chi phí DN) — hiển thị tham chiếu. */}
         <KpiTile
           label={t("finance.kpi.companyRevenueTotal")}
-          value={formatCurrencyOrDash(record?.totals.revenue ?? null)}
+          value={formatFullCurrency(record?.totals.revenue ?? null)}
           icon={<TrendingUp />}
           iconTone="success"
         />

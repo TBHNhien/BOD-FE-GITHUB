@@ -57,9 +57,6 @@ const BALANCE_KEYS = [
   "equity",
 ] as const;
 
-const formatCurrencyOrDash = (value: number | null): string =>
-  value === null ? "—" : formatVndCompact(value);
-
 export const AccountingTab = ({ month, canWrite, onRegisterController }: AccountingTabProps) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
@@ -236,31 +233,31 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <KpiTile
             label={t("accounting.kpi.totalAssets")}
-            value={formatCurrencyOrDash(live.totalAssets)}
+            value={formatVndCompact(live.totalAssets)}
             icon={<Building2 />}
             iconTone="primary"
           />
           <KpiTile
             label={t("accounting.kpi.totalLiabilities")}
-            value={formatCurrencyOrDash(live.totalLiabilities)}
+            value={formatVndCompact(live.totalLiabilities)}
             icon={<Landmark />}
             iconTone="warning"
           />
           <KpiTile
             label={t("accounting.kpi.debtToAsset")}
-            value={live.debtToAsset === null ? "—" : `${formatDecimal(live.debtToAsset)}%`}
+            value={`${formatDecimal(live.debtToAsset)}%`}
             icon={<Percent />}
             iconTone={live.debtToAsset !== null && live.debtToAsset > 60 ? "warning" : "info"}
           />
           <KpiTile
             label={t("accounting.kpi.currentRatio")}
-            value={live.currentRatio === null ? "—" : `${formatDecimal(live.currentRatio)}x`}
+            value={`${formatDecimal(live.currentRatio)}x`}
             icon={<ShieldCheck />}
             iconTone={live.currentRatio !== null && live.currentRatio < 1 ? "danger" : "success"}
           />
           <KpiTile
             label={t("accounting.kpi.totalCash")}
-            value={formatCurrencyOrDash(live.totalCash)}
+            value={formatVndCompact(live.totalCash)}
             icon={<Wallet />}
             iconTone="success"
           />

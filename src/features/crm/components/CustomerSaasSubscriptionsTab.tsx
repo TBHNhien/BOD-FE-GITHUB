@@ -570,18 +570,14 @@ export const CustomerSaasSubscriptionsTab = ({
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <p className="text-foreground text-sm font-extrabold tabular-nums">
-                      {sub.mrr != null ? formatVndCompact(sub.mrr) : "—"}
-                      {sub.mrr != null && (
-                        <span className="text-muted-foreground ml-1 text-xs font-normal">
-                          / {t("customers.saasAttach.monthUnit")}
-                        </span>
-                      )}
+                      {formatVndCompact(sub.mrr)}
+                      <span className="text-muted-foreground ml-1 text-xs font-normal">
+                        / {t("customers.saasAttach.monthUnit")}
+                      </span>
                     </p>
-                    {sub.mrr != null && (
-                      <p className="text-muted-foreground text-[11px] tabular-nums">
-                        ARR: {formatVndCompact(sub.mrr * 12)}
-                      </p>
-                    )}
+                    <p className="text-muted-foreground text-[11px] tabular-nums">
+                      ARR: {formatVndCompact((sub.mrr ?? 0) * 12)}
+                    </p>
                   </div>
                   {(canUpdateSub || canDeleteSub) && (
                     <RowActionsMenu

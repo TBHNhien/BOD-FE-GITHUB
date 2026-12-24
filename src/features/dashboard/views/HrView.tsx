@@ -279,7 +279,7 @@ export const HrView = () => {
                     key: "avgSalary",
                     label: t("headcountFlow.avgCostLabel"),
                     icon: <Wallet className="text-primary size-3" />,
-                    value: avgCostVnd !== null ? formatVndCurrency(avgCostVnd) : "—",
+                    value: formatVndCurrency(avgCostVnd),
                   },
                 ]}
               />

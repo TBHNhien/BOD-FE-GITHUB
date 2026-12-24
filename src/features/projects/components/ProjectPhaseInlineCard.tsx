@@ -13,9 +13,11 @@ import {
   MoneyField,
   SelectField,
   StatusBadge,
+  toast,
 } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import {
   PHASE_PAYMENT_STATUS_NONE,
   PHASE_PAYMENT_STATUS_TONE,
@@ -32,8 +34,9 @@ import {
   PHASE_FORM_DEFAULTS,
   PHASE_FORM_FIELD_MAP,
   phaseSchema,
+  toPhaseCreate,
   toPhaseFormValues,
-  toPhaseWrite,
+  toPhaseUpdate,
   type PhaseFormValues,
 } from "../schemas/project.schema";
 import {
@@ -48,7 +51,8 @@ import type {
   ProjectPhase,
 } from "../types/project.type";
 import { buildPhaseAutofillValues } from "../utils/project-dossier.autofill";
-import { checkMoneyInput, formatProjectMoney, inputMoneyToApi } from "../utils/project.money";
+import { moneyOrZero } from "../utils/project-dossier.utils";
+import { checkMoneyInput, inputMoneyToApi } from "../utils/project.money";
 import { ProjectPhaseMilestones, type PhaseMilestonesBinding } from "./ProjectPhaseMilestones";
 
 export const PHASE_TONE: Record<
@@ -128,9 +132,12 @@ export const ProjectPhaseInlineCard = ({
     defaultValues: initialValues,
   });
 
-  const [watchedStatus, watchedContract, watchedReceived] = useWatch({
+  // Đọc lúc render để RHF theo dõi hai trạng thái này; đọc trong handler có thể ra giá trị cũ.
+  const { isDirty, dirtyFields } = form.formState;
+
+  const [watchedStatus, watchedContract, watchedReceived, watchedAcceptance] = useWatch({
     control: form.control,
-    name: ["status", "contractValue", "receivedAmount"],
+    name: ["status", "contractValue", "receivedAmount", "actualAcceptanceDate"],
   });
 
   const lookups = useQuery(projectQueries.lookups());
@@ -139,6 +146,10 @@ export const ProjectPhaseInlineCard = ({
   const currentStatus: ProjectPhaseStatus =
     watchedStatus ?? phase?.status ?? PROJECT_PHASE_STATUS.NOT_ACCEPTED;
   const contractValue = watchedContract ?? "";
+  // Trạng thái chỉ đọc từ `status`; thiếu ngày thì nhắc ở ô ngày, không đổi trạng thái.
+  const missingAcceptanceDate =
+    currentStatus === PROJECT_PHASE_STATUS.ACCEPTED && !watchedAcceptance;
+  const today = todayInBusinessZone();
 
   // Đồng bộ lại khi BE trả dữ liệu mới mà không làm mất ô người dùng đang gõ dở ở thẻ khác.
   useEffect(() => {
@@ -177,14 +188,14 @@ export const ProjectPhaseInlineCard = ({
     form,
     action: (values) => {
       const revision = project.projectRevision ?? 0;
-      const payload = toPhaseWrite(values, revision, {
-        includeMoney: canFinanceUpdate,
-        // Thực thu để trống ở Phase mới/legacy = chưa xác nhận: không gửi, không xoá, không đổi mô hình.
-        omitEmptyReceived: !isEdit || legacy,
-      });
+      const options = { includeMoney: canFinanceUpdate };
       return isEdit
-        ? updateProjectPhase(projectId, phase.id, payload)
-        : createProjectPhase(projectId, payload);
+        ? updateProjectPhase(
+            projectId,
+            phase.id,
+            toPhaseUpdate(values, dirtyFields, revision, options),
+          )
+        : createProjectPhase(projectId, toPhaseCreate(values, revision, options));
     },
     fieldMapping: PHASE_FORM_FIELD_MAP,
     successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
@@ -207,7 +218,7 @@ export const ProjectPhaseInlineCard = ({
     },
   });
 
-  // Nút "Lưu giai đoạn" cuối thẻ lưu giai đoạn (khi có sửa, hoặc khi không sửa gì như trước) rồi tới Tiến Trình (khi có sửa).
+  // Nút "Lưu giai đoạn" cuối thẻ lưu giai đoạn rồi tới Tiến Trình, mỗi phần chỉ khi có sửa.
   const milestonesRef = useRef<PhaseMilestonesBinding | null>(null);
   const bindMilestones = useCallback((binding: PhaseMilestonesBinding | null) => {
     milestonesRef.current = binding;
@@ -215,9 +226,13 @@ export const ProjectPhaseInlineCard = ({
   const [isSavingAll, setIsSavingAll] = useState(false);
   const saveAll = async () => {
     const milestones = milestonesRef.current;
+    if (!isDirty && !milestones?.isDirty) {
+      toast.info(t("noChanges"));
+      return;
+    }
     setIsSavingAll(true);
     try {
-      if (form.formState.isDirty || !milestones?.isDirty) {
+      if (isDirty) {
         const saved = await submitFormAsync();
         if (!saved) return;
       }
@@ -274,7 +289,9 @@ export const ProjectPhaseInlineCard = ({
           className="space-y-5"
           onSubmit={(event) => {
             event.preventDefault();
-            if (canUpdate) submitForm();
+            if (!canUpdate) return;
+            if (isEdit) void saveAll();
+            else submitForm();
           }}
         >
           {/* Header thẻ giai đoạn */}
@@ -360,7 +377,7 @@ export const ProjectPhaseInlineCard = ({
               />
             </div>
             <div className="md:col-span-6 xl:col-span-4">
-              {/* Chỉ xem (BOD 23/12/2026): khoá với mọi người; lưu giai đoạn vẫn gửi lại giá trị đang có. */}
+              {/* Chỉ xem (BOD 23/12/2026): khoá với mọi người; BE tự tính từ thực thu nên không gửi khi lưu. */}
               <SelectField<PhaseFormValues>
                 name="paymentStatus"
                 label={t("fields.paymentStatus")}
@@ -398,7 +415,7 @@ export const ProjectPhaseInlineCard = ({
                     <p className="text-foreground text-sm font-medium">{t("fields.receivable")}</p>
                     <div className="border-border bg-muted/40 flex min-h-10 items-center rounded-xl border px-3.5 py-2">
                       <span className="text-foreground text-sm font-bold tabular-nums">
-                        {formatProjectMoney(receivable, currency) ?? "—"}
+                        {moneyOrZero(receivable, currency)}
                       </span>
                     </div>
                   </div>
@@ -419,10 +436,10 @@ export const ProjectPhaseInlineCard = ({
                 <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
                   <dt className="text-muted-foreground font-medium">{t("fields.contractValue")}</dt>
                   <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
-                    {formatProjectMoney(
-                      phase?.contractValue ?? phase?.latestFinance?.allocatedValue ?? null,
+                    {moneyOrZero(
+                      phase?.contractValue ?? phase?.latestFinance?.allocatedValue,
                       currency,
-                    ) ?? t("noData")}
+                    )}
                   </dd>
                 </div>
                 <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
@@ -430,13 +447,13 @@ export const ProjectPhaseInlineCard = ({
                     {t("fields.receivedAmount")}
                   </dt>
                   <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
-                    {formatProjectMoney(phase?.receivedAmount ?? null, currency) ?? t("noData")}
+                    {moneyOrZero(phase?.receivedAmount, currency)}
                   </dd>
                 </div>
                 <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
                   <dt className="text-muted-foreground font-medium">{t("fields.receivable")}</dt>
                   <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
-                    {formatProjectMoney(phase?.phaseReceivableAmount ?? null, currency) ?? "—"}
+                    {moneyOrZero(phase?.phaseReceivableAmount, currency)}
                   </dd>
                 </div>
               </dl>
@@ -445,11 +462,21 @@ export const ProjectPhaseInlineCard = ({
 
           {/* 3. Ngày thực tế & Ghi chú */}
           <div className="space-y-3">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <DatePickerField<PhaseFormValues>
+                name="actualAcceptanceDate"
+                tooltip={tTip("project.actualAcceptanceDate")}
+                label={t("fields.actualAcceptanceDate")}
+                maxDate={today}
+                helperText={missingAcceptanceDate ? t("acceptanceDateMissing") : undefined}
+              />
               <DatePickerField<PhaseFormValues>
                 name="acceptedDate"
                 tooltip={tTip("project.acceptedDate")}
                 label={t("fields.acceptedDate")}
+                maxDate={today}
+                // BE đòi quyền tài chính khi ngày này gắn với thực thu (giai đoạn mới, không phải legacy).
+                disabled={!canFinanceUpdate && !legacy}
               />
             </div>
             <p className="text-muted-foreground text-xs">{t("datesHint")}</p>

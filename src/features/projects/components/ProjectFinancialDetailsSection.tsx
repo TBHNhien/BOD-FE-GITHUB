@@ -79,45 +79,6 @@ const toMonthLabel = (periodStart: string | null | undefined): string | null => 
   return match ? `${match[2]}/${match[1]}` : null;
 };
 
-interface SuggestedMonthGroup {
-  from: string;
-  to: string;
-  months: number;
-  expense: number | null;
-  count: number;
-}
-
-/** Gộp các tháng liền nhau có cùng chi phí và cùng số dự án thành một dòng công thức. */
-const groupSuggestedMonths = (
-  months: readonly ProjectSuggestedCostMonth[],
-  category: SuggestedCategory,
-): SuggestedMonthGroup[] => {
-  const groups: SuggestedMonthGroup[] = [];
-  for (const month of months) {
-    const isInfra = category === "INFRA_CLOUD";
-    const expense = toNullableNumber(
-      isInfra ? month.infraCloudCompanyExpense : month.operationsCompanyExpense,
-    );
-    const label = toMonthLabel(month.periodStart) ?? month.periodStart;
-    const last = groups.at(-1);
-    const sameAsLast =
-      last?.expense === expense && (expense === null || last.count === month.activeProjectCount);
-    if (last && sameAsLast) {
-      last.to = label;
-      last.months += 1;
-    } else {
-      groups.push({
-        from: label,
-        to: label,
-        months: 1,
-        expense,
-        count: month.activeProjectCount,
-      });
-    }
-  }
-  return groups;
-};
-
 /**
  * Cơ cấu chi phí cấp dự án (tab Thông tin chung) — FE_PROJECT_SUGGESTED_COST_CONTRACT.md.
  * - Hạ tầng & Cloud / Vận hành nạp `configuredAmount` (số đã tự nhập); chưa tự nhập thì nạp sẵn số đề xuất
@@ -283,41 +244,59 @@ export const ProjectFinancialDetailsSection = ({
     : (beTotal ?? toNullableNumber(breakdown?.knownSubtotal) ?? 0);
   const totalIncomplete = !isPreview && beTotal === null;
 
-  // Cùng một năm thì chỉ ghi năm một lần: "01–12/2026"; khác năm thì ghi đủ "11/2025–02/2026".
+  // Cùng một năm thì chỉ ghi năm một lần: "06–12/2026"; khác năm thì ghi đủ "11/2025–02/2026".
   const isOneYear = monthLabel?.slice(-4) === endMonthLabel?.slice(-4);
   const toPeriodText = (from: string, to: string) => {
     if (from === to) return from;
     return isOneYear ? `${from.slice(0, 2)}–${to}` : `${from}–${to}`;
   };
-  const toFormulaTerm = (group: SuggestedMonthGroup) => {
-    const period = toPeriodText(group.from, group.to);
+  /** Một dòng diễn giải cho MỘT tháng (không gộp tháng); mọi số đều do BE trả, FE chỉ ghép chữ. */
+  const toFormulaLine = (month: ProjectSuggestedCostMonth, category: SuggestedCategory) => {
+    const isInfra = category === "INFRA_CLOUD";
+    const expense = toNullableNumber(
+      isInfra ? month.infraCloudCompanyExpense : month.operationsCompanyExpense,
+    );
+    const label = toMonthLabel(month.periodStart) ?? month.periodStart;
+    const projectDays = month.projectActiveDays ?? null;
+    const totalDays = month.totalActiveDays ?? null;
     const values = {
-      period: isOneYear ? period.slice(0, -5) : period,
-      expense: formatVndCompact(group.expense),
-      count: group.count,
-      months: group.months,
+      period: isOneYear ? label.slice(0, 2) : label,
+      expense: formatVndCompact(expense),
+      count: month.activeProjectCount,
+      projectDays: projectDays ?? 0,
+      totalDays: totalDays ?? 0,
+      result: formatVndCompact(
+        toNullableNumber(isInfra ? month.infraCloudSuggested : month.operationsSuggested),
+      ),
     };
-    const term =
-      group.expense === null
-        ? t("suggestedFormulaNoExpense", values)
-        : t("suggestedFormulaMonth", values);
-    // Mỗi tháng là một cụm liền, chỉ xuống dòng ở dấu "·".
-    return term.replaceAll(" ", "\u00a0").replaceAll("–", "\u2060–\u2060");
+    if (expense === null) return t("suggestedFormulaNoExpense", values);
+    // BE bản cũ chưa trả cặp ngày: diễn giải chia theo số dự án cho khớp số đang hiện.
+    if (projectDays === null || totalDays === null)
+      return t("suggestedFormulaMonthByCount", values);
+    return t("suggestedFormulaMonth", values);
   };
 
   const suggestedField = (category: SuggestedCategory) => {
     const suggested = suggestedOf(category);
     const suggestedText = toSuggestedText(suggested);
     let helperText: string | undefined;
+    // Công thức từng tháng nằm trong phần giải thích (dấu ?) cạnh nhãn, viết đầy đủ (BOD 23/12/2026).
+    let formulaText: string | undefined;
     if (monthLabel && endMonthLabel && suggestedMonths.length > 0) {
       const period = toPeriodText(monthLabel, endMonthLabel);
-      helperText =
-        suggested === null
-          ? t("suggestedMissing", { month: period })
-          : [
-              t("suggestedFormula", { period, months: suggestedMonths.length }),
-              groupSuggestedMonths(suggestedMonths, category).map(toFormulaTerm).join(" · "),
-            ].join("\n");
+      // BE bản cũ chưa trả cặp ngày: giữ lời diễn giải chia theo số dự án cho khớp số đang hiện.
+      const byDays = suggestedMonths.some((month) => typeof month.projectActiveDays === "number");
+      if (suggested === null) {
+        helperText = t("suggestedMissing", { month: period });
+      } else {
+        formulaText = [
+          t(byDays ? "suggestedFormula" : "suggestedFormulaByCount", {
+            period,
+            months: suggestedMonths.length,
+          }),
+          ...suggestedMonths.map((month) => toFormulaLine(month, category)),
+        ].join("\n");
+      }
     } else if (monthLabel && suggested !== null) {
       // BE bản cũ chưa trả chi tiết từng tháng.
       helperText = t("suggestedHint", {
@@ -327,15 +306,20 @@ export const ProjectFinancialDetailsSection = ({
       });
     } else if (monthLabel) {
       helperText = t("suggestedMissing", { month: monthLabel });
+    } else if (startDate === "") {
+      helperText = t("suggestedNeedStartDate");
     }
 
     return (
       <MoneyField<CostValues>
         key={category}
         name={category}
-        tooltip={tTip(
-          category === "INFRA_CLOUD" ? "project.infraCloudCost" : "project.operationsCost",
-        )}
+        tooltip={[
+          tTip(category === "INFRA_CLOUD" ? "project.infraCloudCost" : "project.operationsCost"),
+          formulaText,
+        ]
+          .filter(Boolean)
+          .join("\n\n")}
         label={t(`categories.${category}`)}
         placeholder={suggested !== null ? formatVndCompact(suggested) : undefined}
         helperText={helperText}

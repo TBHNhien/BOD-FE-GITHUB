@@ -123,14 +123,7 @@ export const MebiOsSubsystemAccountLineCard = ({
         <span className="text-xs tabular-nums">
           <span className="text-muted-foreground">{t("totalLabel")}: </span>
           <strong className="text-foreground font-bold">
-            {totalAccounts > 0 ? (
-              <AnimatedNumber
-                value={totalAccounts}
-                format={(val) => formatNumber(Math.round(val))}
-              />
-            ) : (
-              "—"
-            )}
+            <AnimatedNumber value={totalAccounts} format={(val) => formatNumber(Math.round(val))} />
           </strong>
         </span>
       }
@@ -401,10 +394,8 @@ export const MebiOsSubsystemAccountLineCard = ({
                 key: s.key,
                 label: s.label,
                 color: s.color,
-                value: hasAnyPoint
-                  ? t("accountUnit", { count: formatNumber(s.currentCount) })
-                  : "—",
-                share: hasAnyPoint && s.percent !== undefined ? `${s.percent}%` : undefined,
+                value: t("accountUnit", { count: formatNumber(s.currentCount) }),
+                share: hasAnyPoint && s.percent === undefined ? undefined : `${s.percent ?? 0}%`,
               }))}
             />
           ) : (

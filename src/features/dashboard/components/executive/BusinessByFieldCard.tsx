@@ -38,7 +38,6 @@ export const BusinessByFieldCard = ({
   const beArrTotal = portfolio.saasProducts.reduce((sum, p) => sum + p.arr, 0);
   const hasEnteredSaas = extra.saasSummary.dataStatus !== "none";
   const effectiveArr = beArrTotal > 0 ? beArrTotal : (extra.saasSummary.arrVnd ?? 0);
-  const hasAnyArr = beArrTotal > 0 || extra.saasSummary.arrVnd !== null;
   const saasCustomers =
     hasEnteredSaas && extra.saasSummary.activeCustomers !== null
       ? extra.saasSummary.activeCustomers
@@ -74,12 +73,10 @@ export const BusinessByFieldCard = ({
       title: t("saas"),
       hint: t("saasHint", {
         products: formatNumber(overview.saasProductsKpi.totalCount),
-        customers: saasCustomers !== null ? formatNumber(saasCustomers) : "—",
+        customers: formatNumber(saasCustomers),
       }),
-      value: hasAnyArr ? formatVndCurrency(effectiveArr) : "—",
-      valueHint: hasAnyArr
-        ? `(${pillarSum > 0 ? Math.round((effectiveArr / pillarSum) * 100) : 0}%)`
-        : "—",
+      value: formatVndCurrency(effectiveArr),
+      valueHint: `(${pillarSum > 0 ? Math.round((effectiveArr / pillarSum) * 100) : 0}%)`,
     },
     {
       key: "customers",

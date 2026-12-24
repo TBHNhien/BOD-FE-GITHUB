@@ -147,7 +147,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                           : "text-muted-foreground",
                   )}
                 >
-                  {total === 0 ? "—" : `${selected}/${total}`}
+                  {`${selected}/${total}`}
                 </span>
               </button>
             );

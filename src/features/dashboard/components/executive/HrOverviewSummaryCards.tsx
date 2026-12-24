@@ -55,7 +55,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
       label: t("headcount"),
       value: formatNumber(headcount?.value ?? 0),
       delta: headcount?.delta ?? null,
-      deltaText: headcount?.delta == null ? "—" : formatSignedPercent(headcount.delta),
+      deltaText: formatSignedPercent(headcount?.delta),
       lowerIsBetter: false,
     },
     {
@@ -65,7 +65,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
       label: t("hires"),
       value: formatNumber(hires?.value ?? 0),
       delta: hires?.delta ?? null,
-      deltaText: hires?.delta == null ? "—" : formatSignedPercent(hires.delta),
+      deltaText: formatSignedPercent(hires?.delta),
       lowerIsBetter: false,
     },
     {
@@ -75,7 +75,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
       label: t("leavers"),
       value: formatNumber(leavers?.value ?? 0),
       delta: leavers?.delta ?? null,
-      deltaText: leavers?.delta == null ? "—" : formatSignedPercent(leavers.delta),
+      deltaText: formatSignedPercent(leavers?.delta),
       lowerIsBetter: true,
     },
     {
@@ -85,8 +85,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
       label: t("attritionRate"),
       value: `${formatDecimal(attrition?.value ?? 0)}%`,
       delta: attrition?.delta ?? null,
-      deltaText:
-        attrition?.delta == null ? "—" : `${signedDecimal(attrition.delta)} ${t("pointsUnit")}`,
+      deltaText: `${signedDecimal(attrition?.delta ?? 0)} ${t("pointsUnit")}`,
       lowerIsBetter: true,
     },
   ];
@@ -142,7 +141,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
         <span className="text-muted-foreground">
           {t("productivity")}:{" "}
           <span className="text-foreground font-semibold tabular-nums">
-            {productivityVnd !== null ? formatVndCurrency(productivityVnd) : "—"}
+            {formatVndCurrency(productivityVnd)}
           </span>
         </span>
       </div>
@@ -182,13 +181,11 @@ export const HrCostSummaryCard = ({
         <div>
           <p className="text-muted-foreground text-xs font-medium">{t("personnelCost")}</p>
           <p className="text-foreground mt-1 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
-            {amountVnd !== null ? formatVndCurrency(amountVnd) : "—"}
+            {formatVndCurrency(amountVnd)}
           </p>
         </div>
         <span className="text-foreground text-xs font-semibold tabular-nums">
-          {shareOfTotalCostPercent !== null
-            ? t("shareOfTotalCost", { value: formatDecimal(shareOfTotalCostPercent) })
-            : "—"}
+          {t("shareOfTotalCost", { value: formatDecimal(shareOfTotalCostPercent) })}
         </span>
       </div>
 
@@ -203,7 +200,7 @@ export const HrCostSummaryCard = ({
       <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
         <span className="text-muted-foreground">{t("shareOfRevenue")}</span>
         <span className="text-foreground font-semibold tabular-nums">
-          {shareOfRevenuePercent !== null ? `${formatDecimal(shareOfRevenuePercent)}%` : "—"}
+          {`${formatDecimal(shareOfRevenuePercent)}%`}
         </span>
       </div>
     </SectionCard>

@@ -41,6 +41,8 @@ interface StructureDonutCardProps {
   legendLayout?: "side" | "below-split";
   /** Bỏ chữ "tỷ" sau từng số khi đơn vị đã ghi trên tiêu đề nhóm (BOD 17/12, màn 1.1: "Tài Chính (đơn vị: tỷ VNĐ)"). */
   unitless?: boolean;
+  /** Đang tải, lỗi tải hoặc không có quyền xem: hiện "—" vì chưa biết số, không được ghi 0. */
+  unavailable?: boolean;
 }
 
 /** Cơ cấu doanh thu / chi phí theo hạng mục — chuẩn Card Biểu Đồ Tròn 2 cột (họp BOD 16/12). */
@@ -48,7 +50,7 @@ export const StructureDonutCard = ({
   title,
   centerLabel,
   titleIcon,
-  items,
+  items: sourceItems,
   colors,
   className,
   mock = false,
@@ -56,24 +58,29 @@ export const StructureDonutCard = ({
   onItemClick,
   legendLayout = "below-split",
   unitless = false,
+  unavailable = false,
 }: StructureDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const formatValue = unitless ? formatBillionValue : formatBillionVnd;
+  // Kỳ chưa có số liệu vẫn phải hiện 0, không để trống chú giải (BOD 23/12).
+  const isEmpty = sourceItems.length === 0;
+  const items: readonly RevenueStructureItem[] = isEmpty
+    ? [{ key: "empty", label: centerLabel, valueBillion: unavailable ? null : 0, percent: 0 }]
+    : sourceItems;
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
-  const hasKnownValue = items.some((item) => item.valueBillion !== null);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
   const isBelowSplit = legendLayout === "below-split";
   const legendItems: DonutLegendItem[] = items.map((item, i) => ({
     key: item.key,
     label: item.label,
     color: colors[i % colors.length],
-    value: item.valueBillion !== null ? formatValue(item.valueBillion) : "—",
-    share: item.valueBillion !== null ? formatDonutShare(item.percent) : undefined,
+    value: unavailable ? "—" : formatValue(item.valueBillion),
+    share: unavailable ? undefined : formatDonutShare(item.percent),
   }));
   const legendProps = {
     hoveredLabel,
     onHoverChange: setHoveredLabel,
-    onItemClick,
+    onItemClick: isEmpty ? undefined : onItemClick,
   };
 
   return (
@@ -112,7 +119,7 @@ export const StructureDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasKnownValue ? <AnimatedNumber value={total} format={formatValue} /> : "—"}
+                    {unavailable ? "—" : <AnimatedNumber value={total} format={formatValue} />}
                   </span>
                   <span className="text-muted-foreground text-xs">{centerLabel}</span>
                 </>

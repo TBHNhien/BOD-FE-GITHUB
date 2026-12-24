@@ -73,7 +73,7 @@ const buildProjectItems = (
     }
     return toShareItems(rows);
   }
-  // BE trả danh mục dự án nhưng chưa có doanh thu → thẻ rỗng, không bù số mẫu.
+  // BE trả danh mục dự án nhưng chưa có doanh thu → thẻ hiện 0, không bù số mẫu.
   return [];
 };
 
@@ -276,6 +276,7 @@ export const GeneralView = () => {
                   items={provinceDonut.items}
                   colors={DONUT_PALETTE}
                   mock={provinceDonut.mock}
+                  unavailable={!dxSummaryQuery.isSuccess}
                   legendLayout="below-split"
                   unitless
                   onItemClick={(key) => {

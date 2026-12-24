@@ -203,7 +203,7 @@ export const ProductSaasPackagesSection = ({
                   <div className="space-y-0.5">
                     <p className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                       {pkg.price == null
-                        ? "—"
+                        ? formatVndCompact(0)
                         : isFree
                           ? t("freePlanLabel")
                           : formatVndCompact(pkg.price)}

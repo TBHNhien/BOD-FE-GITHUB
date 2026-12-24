@@ -60,7 +60,7 @@ export const BusinessCustomerPulseCard = ({
       icon: UsersRound,
       iconTone: "text-chart-4",
       label: t("totalCustomers"),
-      value: data.customers.value !== null ? formatNumber(data.customers.value) : "—",
+      value: formatNumber(data.customers.value),
       delta: data.customers.deltaPercent,
       deltaText:
         data.customers.deltaPercent !== null
@@ -72,10 +72,7 @@ export const BusinessCustomerPulseCard = ({
       icon: RefreshCw,
       iconTone: "text-success",
       label: t("renewalRate"),
-      value:
-        data.efficiency.renewalRatePercent !== null
-          ? `${formatDecimal(data.efficiency.renewalRatePercent)}%`
-          : "—",
+      value: `${formatDecimal(data.efficiency.renewalRatePercent)}%`,
       delta: null,
       deltaText: null,
     },
@@ -84,7 +81,7 @@ export const BusinessCustomerPulseCard = ({
       icon: ChartColumnIncreasing,
       iconTone: "text-primary",
       label: t("recurringRevenue"),
-      value: recurringPercent !== null ? `${formatDecimal(recurringPercent)}%` : "—",
+      value: `${formatDecimal(recurringPercent)}%`,
       delta: recurringPoints,
       deltaText:
         recurringPoints !== null
@@ -96,10 +93,7 @@ export const BusinessCustomerPulseCard = ({
       icon: Target,
       iconTone: "text-warning",
       label: t("leadConversion"),
-      value:
-        data.efficiency.leadConversionPercent !== null
-          ? `${formatDecimal(data.efficiency.leadConversionPercent)}%`
-          : "—",
+      value: `${formatDecimal(data.efficiency.leadConversionPercent)}%`,
       delta: null,
       deltaText: null,
     },
@@ -158,9 +152,7 @@ export const BusinessCustomerPulseCard = ({
       <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
         <span className="text-muted-foreground">{t("avgRevenue")}</span>
         <span className="text-foreground font-semibold tabular-nums">
-          {data.efficiency.avgRevenuePerCustomerMillion !== null
-            ? formatBillionVnd(data.efficiency.avgRevenuePerCustomerMillion / 1000)
-            : "—"}
+          {formatBillionVnd((data.efficiency.avgRevenuePerCustomerMillion ?? 0) / 1000)}
         </span>
       </div>
     </SectionCard>

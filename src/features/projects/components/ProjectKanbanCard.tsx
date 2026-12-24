@@ -65,8 +65,7 @@ export const ProjectKanbanCard = ({
     ? PROJECT_LIFECYCLE.IN_PROGRESS
     : NEXT_LIFECYCLE[project.status];
   const figures = readProjectFigures(project);
-  const revenue =
-    figures.revenueBillion === null ? EM_DASH : formatBillionVnd(figures.revenueBillion);
+  const revenue = formatBillionVnd(figures.revenueBillion);
   const usage = figures.budgetUsagePercent;
 
   return (
@@ -137,7 +136,7 @@ export const ProjectKanbanCard = ({
               figures.isCostOverrun ? "text-warning font-semibold" : "text-muted-foreground",
             )}
           >
-            {usage === null ? EM_DASH : tMeta("costShort", { value: Math.round(usage) })}
+            {tMeta("costShort", { value: Math.round(usage ?? 0) })}
           </span>
         </div>
         <ProjectHealthBar
@@ -148,9 +147,7 @@ export const ProjectKanbanCard = ({
       </div>
       <p className="text-muted-foreground mt-2.5 text-xs tabular-nums">
         <span className={cn("font-semibold", getPnlToneClass(figures.plannedPnlBillion))}>
-          {figures.plannedPnlBillion === null
-            ? EM_DASH
-            : tMeta("pnl", { value: formatSignedBillionVnd(figures.plannedPnlBillion) })}
+          {tMeta("pnl", { value: formatSignedBillionVnd(figures.plannedPnlBillion) })}
         </span>
         {" • "}
         {tMeta("headcount", { value: project.headcount })}

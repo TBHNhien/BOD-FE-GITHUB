@@ -26,7 +26,7 @@ interface GeneralMixDonutCardProps {
   className?: string;
 }
 
-/** Vòng cơ cấu (doanh thu / giá trị hợp đồng) theo Dự án – SaaS – Dịch vụ khác; chưa có dữ liệu hiện "—". */
+/** Vòng cơ cấu (doanh thu / giá trị hợp đồng) theo Dự án – SaaS – Dịch vụ khác; chưa có dữ liệu hiện 0. */
 export const GeneralMixDonutCard = ({
   title,
   titleIcon,
@@ -65,7 +65,7 @@ export const GeneralMixDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
-                    {hasAnyValue ? <AnimatedNumber value={total} format={formatBillionVnd} /> : "—"}
+                    <AnimatedNumber value={total} format={formatBillionVnd} />
                   </span>
                   <span className="text-muted-foreground max-w-20 text-xs leading-tight">
                     {centerLabel}
@@ -81,7 +81,7 @@ export const GeneralMixDonutCard = ({
               key: i.code,
               label: labelOf(i.code),
               color: COLORS[i.code],
-              value: i.amountBillion !== null ? formatBillionVnd(i.amountBillion) : "—",
+              value: formatBillionVnd(i.amountBillion),
               share: hasCompleteValues ? calculateDonutShare(i.amountBillion, total) : undefined,
             }))}
           />

@@ -98,7 +98,7 @@ export const AiProductUsageDetailView = ({ productId }: { productId: string }) =
       {
         key: "success",
         label: t("productDetail.stats.successRate"),
-        value: product.successRate === null ? "—" : formatPercent(product.successRate),
+        value: formatPercent(product.successRate),
         hint: t("productDetail.stats.period", {
           from: formatIsoDate(data.periodStart),
           to: formatIsoDate(data.periodEnd),
@@ -108,8 +108,7 @@ export const AiProductUsageDetailView = ({ productId }: { productId: string }) =
       {
         key: "budget",
         label: t("productDetail.stats.monthBudget"),
-        value:
-          product.budgetUsedPercent === null ? "—" : formatWholePercent(product.budgetUsedPercent),
+        value: formatWholePercent(product.budgetUsedPercent),
         hint:
           product.monthlyBudget === null
             ? t("budgetStatus.noBudget")

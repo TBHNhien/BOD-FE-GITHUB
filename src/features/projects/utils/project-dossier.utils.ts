@@ -41,11 +41,12 @@ export const isOpenSowVersionStatus = (status: DossierDocumentStatus | null | un
   status === "PENDING_SIGNATURE" ||
   status === "PENDING_CONFIRMATION";
 
-export const moneyOrDash = (
+/** Thiếu số → 0 theo đúng loại tiền (BOD 23/12: không để trống số). */
+export const moneyOrZero = (
   raw: string | number | null | undefined,
   currency: string | null | undefined,
   options: { signed?: boolean } = {},
-): string => formatProjectMoney(raw, currency, options) ?? EM_DASH;
+): string => formatProjectMoney(raw, currency, options) ?? formatProjectMoney(0, currency) ?? "0";
 
 export const phaseLabelMap = (phases: readonly ProjectPhase[]): Map<number, string> =>
   new Map(phases.map((phase) => [phase.id, phase.name]));

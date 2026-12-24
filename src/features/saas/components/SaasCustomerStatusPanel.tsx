@@ -81,11 +81,7 @@ export const SaasCustomerStatusPanel = ({ status, className }: SaasCustomerStatu
       center={
         <>
           <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-            {totalActive == null ? (
-              "—"
-            ) : (
-              <AnimatedNumber value={totalActive} format={(n) => formatNumber(Math.round(n))} />
-            )}
+            <AnimatedNumber value={totalActive ?? 0} format={(n) => formatNumber(Math.round(n))} />
           </span>
           <span className="text-muted-foreground text-xs">{t("centerLabel")}</span>
         </>

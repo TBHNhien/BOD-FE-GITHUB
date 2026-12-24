@@ -39,8 +39,7 @@ const TIER_TONE = [
 const toPercentOfTop = (count: number, top: number): number | null =>
   top > 0 ? (count / top) * 100 : null;
 
-const formatRate = (rate: number | null): string =>
-  rate == null ? "—" : `${formatDecimal(rate)}%`;
+const formatRate = (rate: number | null): string => `${formatDecimal(rate)}%`;
 
 export const CrmConversionFunnel = ({
   leadCount,

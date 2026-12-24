@@ -31,7 +31,7 @@ export const AccountingFundsCard = ({ data, className }: AccountingFundsCardProp
         <div>
           <p className="text-muted-foreground text-xs font-medium">{t("totalLabel")}</p>
           <p className="text-foreground mt-1 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
-            {data.totalBillion !== null ? formatBillionVnd(data.totalBillion) : "—"}
+            {formatBillionVnd(data.totalBillion)}
           </p>
         </div>
         {hasGrowth && (
@@ -55,16 +55,8 @@ export const AccountingFundsCard = ({ data, className }: AccountingFundsCardProp
               {t("bank")}
             </span>
             <span className="text-foreground font-semibold tabular-nums">
-              {data.bankBillion !== null ? (
-                <>
-                  {formatBillionVnd(data.bankBillion)}{" "}
-                  <span className="text-muted-foreground font-medium">
-                    ({data.bankPercent ?? 0}%)
-                  </span>
-                </>
-              ) : (
-                "—"
-              )}
+              {formatBillionVnd(data.bankBillion)}{" "}
+              <span className="text-muted-foreground font-medium">({data.bankPercent ?? 0}%)</span>
             </span>
           </div>
           <ProgressBar value={data.bankPercent ?? 0} tone="success" ariaLabel={t("bankAria")} />
@@ -77,16 +69,8 @@ export const AccountingFundsCard = ({ data, className }: AccountingFundsCardProp
               {t("cash")}
             </span>
             <span className="text-foreground font-semibold tabular-nums">
-              {data.cashBillion !== null ? (
-                <>
-                  {formatBillionVnd(data.cashBillion)}{" "}
-                  <span className="text-muted-foreground font-medium">
-                    ({data.cashPercent ?? 0}%)
-                  </span>
-                </>
-              ) : (
-                "—"
-              )}
+              {formatBillionVnd(data.cashBillion)}{" "}
+              <span className="text-muted-foreground font-medium">({data.cashPercent ?? 0}%)</span>
             </span>
           </div>
           <ProgressBar value={data.cashPercent ?? 0} tone="info" ariaLabel={t("cashAria")} />

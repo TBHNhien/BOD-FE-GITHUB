@@ -23,7 +23,9 @@ const Dash = () => <span className="text-muted-foreground text-xs">—</span>;
 
 const CostDelta = ({ current, previous }: { current: number; previous: number }) => {
   const change = percentChange(current, previous);
-  if (change === null) return <Dash />;
+  if (change === null) {
+    return <span className="text-muted-foreground text-xs">{formatSignedPercent(change)}</span>;
+  }
   return (
     <span
       className={cn(
@@ -37,7 +39,6 @@ const CostDelta = ({ current, previous }: { current: number; previous: number })
 };
 
 const BudgetCell = ({ row, label }: { row: AiProductUsageRow; label: string }) => {
-  if (row.monthlyBudget === null || row.budgetUsedPercent === null) return <Dash />;
   return (
     <div className="w-44 space-y-1.5">
       <div className="flex justify-between gap-2 text-xs">
@@ -48,7 +49,7 @@ const BudgetCell = ({ row, label }: { row: AiProductUsageRow; label: string }) =
           {formatWholePercent(row.budgetUsedPercent)}
         </span>
       </div>
-      <BudgetMeter percent={row.budgetUsedPercent} label={label} />
+      <BudgetMeter percent={row.budgetUsedPercent ?? 0} label={label} />
     </div>
   );
 };
@@ -93,17 +94,11 @@ export const buildProductUsageColumns = ({
     }),
     productHelper.accessor("requests", {
       header: () => tCol("requests"),
-      cell: ({ row }) =>
-        row.original.budgetStatus === "unused" ? <Dash /> : formatNumber(row.original.requests),
+      cell: ({ getValue }) => formatNumber(getValue()),
     }),
     productHelper.accessor("tokensMillion", {
       header: () => tCol("tokens"),
-      cell: ({ row }) =>
-        row.original.budgetStatus === "unused" ? (
-          <Dash />
-        ) : (
-          formatDecimal(row.original.tokensMillion)
-        ),
+      cell: ({ getValue }) => formatDecimal(getValue()),
     }),
     productHelper.accessor("cost", {
       header: () => tCol("cost"),
@@ -114,14 +109,11 @@ export const buildProductUsageColumns = ({
     productHelper.display({
       id: "share",
       header: () => tCol("share"),
-      cell: ({ row }) =>
-        totalCost > 0 ? (
-          <span className="text-muted-foreground text-xs">
-            {formatPercent((row.original.cost / totalCost) * 100)}
-          </span>
-        ) : (
-          <Dash />
-        ),
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs">
+          {formatPercent(totalCost > 0 ? (row.original.cost / totalCost) * 100 : 0)}
+        </span>
+      ),
     }),
     productHelper.display({
       id: "change",
@@ -132,10 +124,7 @@ export const buildProductUsageColumns = ({
     }),
     productHelper.accessor("successRate", {
       header: () => tCol("successRate"),
-      cell: ({ getValue }) => {
-        const value = getValue();
-        return value === null ? <Dash /> : formatPercent(value);
-      },
+      cell: ({ getValue }) => formatPercent(getValue()),
     }),
     productHelper.display({
       id: "monthBudget",
@@ -339,10 +328,7 @@ export const buildProductBudgetColumns = ({
     }),
     budgetHelper.accessor("monthlyBudget", {
       header: () => tCol("monthlyBudget"),
-      cell: ({ getValue }) => {
-        const value = getValue();
-        return value === null ? <Dash /> : formatUsd(value);
-      },
+      cell: ({ getValue }) => formatUsd(getValue()),
     }),
     budgetHelper.accessor("monthToDateCost", {
       header: () => tCol("used"),
@@ -353,23 +339,19 @@ export const buildProductBudgetColumns = ({
     budgetHelper.display({
       id: "usage",
       header: () => tCol("usage"),
-      cell: ({ row }) =>
-        row.original.budgetUsedPercent === null ? (
-          <Dash />
-        ) : (
-          <div className="flex w-44 items-center gap-2.5">
-            <BudgetMeter percent={row.original.budgetUsedPercent} label={tCol("usage")} />
-            <span className="text-foreground w-11 text-right text-xs font-semibold">
-              {formatWholePercent(row.original.budgetUsedPercent)}
-            </span>
-          </div>
-        ),
+      cell: ({ row }) => (
+        <div className="flex w-44 items-center gap-2.5">
+          <BudgetMeter percent={row.original.budgetUsedPercent ?? 0} label={tCol("usage")} />
+          <span className="text-foreground w-11 text-right text-xs font-semibold">
+            {formatWholePercent(row.original.budgetUsedPercent)}
+          </span>
+        </div>
+      ),
     }),
     budgetHelper.accessor("forecastMonthCost", {
       header: () => tCol("forecast"),
       cell: ({ row }) => {
-        const { forecastMonthCost, monthlyBudget, budgetStatus } = row.original;
-        if (budgetStatus === "unused") return <Dash />;
+        const { forecastMonthCost, monthlyBudget } = row.original;
         const isOver = monthlyBudget !== null && forecastMonthCost > monthlyBudget;
         return (
           <span className={cn("font-semibold", isOver ? "text-destructive" : "text-foreground")}>

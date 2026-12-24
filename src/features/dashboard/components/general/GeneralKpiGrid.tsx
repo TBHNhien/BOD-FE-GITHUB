@@ -28,7 +28,7 @@ interface GeneralKpiGridProps {
 /**
  * 6 ô KPI một hàng (màn 1.3 Kinh doanh).
  * Kết hợp Dự án THẬT từ BE (`overview`/`portfolio`) + SaaS & doanh thu đã nhập từ Nhập số liệu;
- * chỉ số chưa có dữ liệu hiện "—" thay vì số mẫu mâu thuẫn.
+ * chỉ số chưa có dữ liệu hiện 0 thay vì số mẫu mâu thuẫn.
  */
 export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProps) => {
   const t = useTranslations("overview.general.kpi");
@@ -85,14 +85,14 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
         mock={!saasIsActual}
         iconTone="info"
         label={t("saasRevenue")}
-        value={saasRevenueVnd !== null ? formatVndCurrency(saasRevenueVnd) : "—"}
+        value={formatVndCurrency(saasRevenueVnd)}
         icon={<Monitor className="size-4" />}
       />
       <KpiTile
         mock={mock.customers.dataStatus !== "actual"}
         iconTone="info"
         label={t("customers")}
-        value={mock.customers.value !== null ? formatNumber(mock.customers.value) : "—"}
+        value={formatNumber(mock.customers.value)}
         icon={<UsersRound className="size-4" />}
         delta={
           mock.customers.deltaPercent !== null
@@ -111,7 +111,7 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
         mock={mock.recurringRevenue.dataStatus !== "actual"}
         iconTone="success"
         label={t("recurring")}
-        value={recurringPercent !== null ? `${formatDecimal(recurringPercent)}%` : "—"}
+        value={`${formatDecimal(recurringPercent)}%`}
         icon={<ChartColumnIncreasing className="size-4" />}
         delta={
           recurringPoints !== null

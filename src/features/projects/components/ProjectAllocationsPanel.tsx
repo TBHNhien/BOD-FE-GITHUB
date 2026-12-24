@@ -28,7 +28,7 @@ import {
 } from "../schemas/project-dossier.schema";
 import { putPhaseAllocations } from "../services/project-dossier.service";
 import type { ProjectDetail } from "../types/project.type";
-import { moneyOrDash } from "../utils/project-dossier.utils";
+import { moneyOrZero } from "../utils/project-dossier.utils";
 import { DEFAULT_CURRENCY, inputMoneyToApi } from "../utils/project.money";
 
 const toNumber = (input: string): number => Number(inputMoneyToApi(input) ?? "0");
@@ -134,19 +134,19 @@ export const ProjectAllocationsPanel = ({
             <div>
               <dt className="text-muted-foreground font-medium">{t("contractValue")}</dt>
               <dd className="text-foreground text-base font-bold tabular-nums">
-                {moneyOrDash(data.contractValue, currency)}
+                {moneyOrZero(data.contractValue, currency)}
               </dd>
             </div>
             <div>
               <dt className="text-muted-foreground font-medium">{t("allocatedTotal")}</dt>
               <dd className="text-foreground text-base font-bold tabular-nums">
-                {moneyOrDash(allocatedTotal, currency)}
+                {moneyOrZero(allocatedTotal, currency)}
               </dd>
             </div>
             <div>
               <dt className="text-muted-foreground font-medium">{t("unallocated")}</dt>
               <dd className="text-foreground text-base font-bold tabular-nums">
-                {moneyOrDash(unallocated, currency)}
+                {moneyOrZero(unallocated, currency)}
               </dd>
             </div>
             <div>
@@ -198,7 +198,7 @@ export const ProjectAllocationsPanel = ({
                   <p className="text-muted-foreground text-xs">
                     {t("acceptedAmount")}:{" "}
                     <span className="text-foreground font-semibold tabular-nums">
-                      {moneyOrDash(
+                      {moneyOrZero(
                         meta?.acceptedAmount ?? meta?.acceptedAmountCumulative ?? null,
                         currency,
                       )}

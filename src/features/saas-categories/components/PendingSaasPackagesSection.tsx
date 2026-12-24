@@ -45,7 +45,7 @@ export const PendingSaasPackagesSection = ({
   };
 
   const formatPrice = (values: SaasCategoryFormValues) => {
-    if (values.price.trim() === "") return "—";
+    if (values.price.trim() === "") return formatVndCompact(0);
     const price = Number(values.price);
     if (price === 0) return t("freePlanLabel");
     return `${formatVndCompact(price)} / ${t(`billingCycle.${values.billingCycle}`).toLowerCase()}`;

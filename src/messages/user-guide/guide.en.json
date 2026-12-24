@@ -24,7 +24,7 @@
     "items": [
       "The first 6 modules on the sidebar are view-only board screens. All data is entered under System Settings (last menu).",
       "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
-      "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently.",
+      "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently when calculating, but cards, legends and lists show 0 for both. A — is used only for empty text or dates, and for figures that could not be loaded.",
       "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. System Settings screens still show billions or millions.",
       "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
     ]
@@ -52,7 +52,7 @@
               ],
               "formula": "Revenue = Projects + MebiOS + Digital transformation + Training + Other",
               "calc": [
-                "Projects and Digital transformation: sum of Collected (excl. VAT) for phases whose acceptance / payment date falls in the filtered period.",
+                "Projects and Digital transformation: sum of Collected (excl. VAT) for phases whose Acceptance date falls in the filtered period.",
                 "A project whose main customer is a digital-transformation customer (with a province) counts under Digital transformation; all others under Projects.",
                 "MebiOS: for each month in the period, sum the MRR of subscriptions running in that month.",
                 "Training and Other: sum of the two hand-typed fields for the months in the period.",
@@ -99,7 +99,7 @@
                 "Expense groups you create yourself are merged into Other.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
                 "Slice % = slice divided by total cost.",
-                "Each month’s Infrastructure & Cloud and Operations amounts are also split evenly across the Projects & DX active that month, as the suggested cost in each project’s Cost Breakdown (for projects that leave these two fields empty)."
+                "Each month’s Infrastructure & Cloud and Operations amounts are also allocated to the Projects & DX active that month by each project’s active days, as the suggested cost in each project’s Cost Breakdown (for projects that leave these two fields empty)."
               ],
               "example": {
                 "inputs": [
@@ -540,6 +540,7 @@
               "calc": [
                 "Counts projects by the chosen industry.",
                 "Projects with no industry go to Unclassified.",
+                "Catalogue industries with no projects still show a 0 (0%) row.",
                 "Choose 1 industry per project so the total is exactly 100%."
               ],
               "example": {
@@ -613,20 +614,20 @@
               "title": "Revenue – Cost – Profit (monthly)",
               "chart": "bars",
               "input": [
-                "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance / payment date",
+                "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance date",
                 "Project Management → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
-                "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
+                "Revenue is recognised revenue; a phase's Acceptance date decides from which month the revenue counts. A phase with no Acceptance date has no recognised revenue yet.",
                 "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
                 "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
-                  ["Phase 1 receipt (15/10)", "300,000,000"],
-                  ["Phase 2 receipt (20/11)", "180,000,000"],
+                  ["Phase 1 received amount (accepted 15/10)", "300,000,000"],
+                  ["Phase 2 received amount (accepted 20/11)", "180,000,000"],
                   ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
@@ -768,7 +769,7 @@
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
                 "Customer Information: sector, head office, Contact Person, phone and email come from Partners & Customers (Contact Person differs from the Customer Representative entered per project).",
                 "Customer Totals: Total Value, Total Collected (cash received, not recognised revenue), Total Cost and Total Profit = Total Collected − Total Cost, summed over the customer's projects at the cutoff date.",
-                "If any of the customer's projects is missing a figure, that total shows —. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
+                "If any of the customer's projects is missing a figure, that total shows 0. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
               ],
               "example": {
                 "inputs": [["Company A has 2 projects", "contracts 6 bn and 4 bn"]],
@@ -783,7 +784,7 @@
               "title": "Finance 360° — Overview & Efficiency",
               "chart": "bars",
               "input": [
-                "Project Management → Contract & Phases tab → Value excl. tax, Received (excl. VAT), acceptance / receipt date",
+                "Project Management → Contract & Phases tab → Value excl. tax, Received (excl. VAT), Receipt date",
                 "Project Management → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Estimated Profit = Value − cumulative Cost",
@@ -791,7 +792,7 @@
                 "Overview: 4 figures Value, Collected, Cost, Profit.",
                 "Efficiency: a single cumulative stacked column per month, bottom to top: Cost (orange) → Collected (light green, its top = amount collected) → Estimated Profit (dark green); the top equals the project value (dashed line). If Collected has not passed Cost, it is a light green line inside the orange part.",
                 "When cumulative cost exceeds the project value (loss) the whole column is orange and rises above the value line.",
-                "Monthly Collected uses the month of the acceptance / receipt date.",
+                "Monthly Collected uses the month of the Receipt date.",
                 "Each bar is the cumulative figure to month end (the current month up to today): Cost uses cumulative cost, Collected uses cumulative cash received."
               ],
               "example": {
@@ -818,8 +819,8 @@
               "formula": "Project total cost = Personnel + Infrastructure & Cloud + Operations + Other + Commission",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
-                "Infrastructure & Cloud and Operations have a suggested cost = the sum over months of (that line in Company Expenses for the month ÷ number of Projects & DX active in that month, rounded to 2 decimals), from the start month to the month being viewed (current month by default) or the actual end month if earlier. Example: Jan 1 billion ÷ 2 projects = 500 million, Feb 2 billion ÷ 4 projects = 500 million → suggested 1 billion. The month-by-month formula is shown under each field. A project with no start date only counts the month being viewed; Planned or Cancelled projects have no suggestion.",
-                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered is not added; if no month has any, there is no suggestion.",
+                "Infrastructure & Cloud and Operations have a suggested cost = the sum over months of (that line in Company Expenses for the month × the project’s active days in the month ÷ total active days of all Projects & DX in that month, rounded to 2 decimals), from the start month to the month being viewed (current month by default) or the actual end month if earlier. Example: Nov 1 billion × 15/300 days = 50 million, Dec 1 billion × 31/310 days = 100 million → suggested 150 million. Hover or tap the ? next to the field name to see the full month-by-month formula. A project with no Start date has no suggestion, and a note under the field asks for the Start date; Planned or Cancelled projects have no suggestion.",
+                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the projects’ active days change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered is not added; if no month has any, there is no suggestion.",
                 "Uses the latest entry of the 4 groups.",
                 "The chart shows only when all 4 groups are entered and the total is above 0.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”.",
@@ -855,31 +856,16 @@
                   ["Contract Documents", "Contract 01-2026", 1]
                 ]
               }
-            },
-            {
-              "key": "phases",
-              "title": "Contract 360° — Project Phases",
-              "chart": "list",
-              "input": [
-                "Project Management → Contract & Phases tab → Edit phase → Phase contract value (excl. VAT), acceptance status, acceptance date"
-              ],
-              "formula": "Round 1 → Round 2 → … in phase order",
-              "calc": [
-                "Each round shows the phase name, amount and acceptance date.",
-                "Acceptance status Accepted shows green solid; others grey dashed."
-              ],
-              "example": {
-                "inputs": [["Phase 1 / Phase 2", "500.000.000 / 300.000.000"]],
-                "outputs": [
-                  ["Round 1", "0.5 billion", 0.5],
-                  ["Round 2", "0.3 billion", 0.3]
-                ]
-              }
             }
           ]
         }
       ],
       "unused": [
+        [
+          "Phase contract value (excl. VAT)",
+          "Project Management → Contract & Phases tab → Edit phase",
+          "Not shown on any BOD screen."
+        ],
         [
           "Phase payment status",
           "Project Management → Contract & Phases tab → phase card",
@@ -933,7 +919,7 @@
               "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities + subscription commissions.",
               "calc": [
                 "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
-                "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
+                "Amounts are cumulative through the cutoff date. Total Cost and Profit show 0 when costs are incomplete. An explicitly entered zero counts.",
                 "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
                 "Commission exists only once the opportunity is Closed Won and is counted once, on the subscription's Start date; renewals do not count it again. An empty commission does not count as a missing cost.",
                 "Use the same form to Create contract, Create payment schedule and Record receipt. To create a schedule, select a subscription and a confirmed contract, enter Schedule title, Amount due and Due date; Service start date, Service end date and Notes are optional. Saving switches to Record receipt with the new schedule selected. Only schedules with an outstanding balance can receive payments. A yearly billing cycle does not itself mean 12 monthly payment schedules. For example, a 48 million VND contract can have a March schedule for 4 million VND due on 05/03/2026. Creating the schedule does not increase Total Collected. Recording a 4 million VND receipt on 05/03/2026 increases Total Collected by that amount."
@@ -985,7 +971,7 @@
               "formula": "Portfolio MRR equals the sum of monthly MRR for subscriptions running as of the cutoff date.",
               "calc": [
                 "The MRR row in Financial Overview displays the portfolio MRR and cutoff date returned by the MebiOS Portfolio API for the selected period.",
-                "Amounts use billions of VND with up to 3 decimal places. The row displays — if the API has no MRR value."
+                "Amounts use billions of VND with up to 3 decimal places. The row displays 0 if the API has no MRR value."
               ],
               "example": {
                 "inputs": [
@@ -1089,7 +1075,7 @@
               ],
               "formula": "Profit = Collected − Cost. Cost = initial cost + implementation cost + commission.",
               "calc": [
-                "The card shows cumulative Value, Collected, Cost and Profit per product through the cutoff date using API figures. Missing values show —.",
+                "The card shows cumulative Value, Collected, Cost and Profit per product through the cutoff date using API figures. Missing values show 0.",
                 "Select View details to open the product page if you have permission to view product details.",
                 "Cards display the logo uploaded in Product Logo through the product’s private image endpoint; products without a logo show a default icon."
               ],
@@ -1126,7 +1112,7 @@
               "formula": "The backend sums account counts for subscriptions on the plan that are undeleted, have status NEW, ACTIVE, or RENEWED, and are in effect today.",
               "calc": [
                 "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the full price on one line and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
-                "Missing prices or account counts display as —. A zero returned by the API displays as 0."
+                "Missing prices or account counts display as 0."
               ],
               "example": {
                 "inputs": [
@@ -1153,7 +1139,7 @@
               "formula": "Profit = Total Collected − Total Cost. Total Cost = initial cost + implementation costs of won opportunities + subscription commissions.",
               "calc": [
                 "Total Contract Value sums confirmed contracts by signing date. Total Collected sums valid receipts by receipt date.",
-                "Amounts are cumulative through the cutoff date. Total Cost and Profit show — when costs are incomplete. An explicitly entered zero counts.",
+                "Amounts are cumulative through the cutoff date. Total Cost and Profit show 0 when costs are incomplete. An explicitly entered zero counts.",
                 "The product creation date in Vietnam time determines when initial cost is recorded. Implementation cost uses the closed-won date.",
                 "Commission exists only once the opportunity is Closed Won and is counted once, on the subscription's Start date; renewals do not count it again. An empty commission does not count as a missing cost.",
                 "The detail page only includes amounts for the selected product."
@@ -1177,7 +1163,7 @@
               ],
               "formula": "MRR and Revenue come directly from the API for each customer of the selected product.",
               "calc": [
-                "The All, Existing, New, Renewal Due and Churned tabs filter the list. Counts come from the API. Tabs with zero customers are disabled except the selected tab. Missing counts show —.",
+                "The All, Existing, New, Renewal Due and Churned tabs filter the list. Counts come from the API. Tabs with zero customers are disabled except the selected tab. Missing counts show 0.",
                 "Each card shows the name, status, industry, contact, plan and subscription dates. Missing values show —.",
                 "MRR and Revenue display in billions of VND. Clicking a card opens the customer detail when a valid ID and CrmCustomer.Read permission are available."
               ],
@@ -1195,7 +1181,7 @@
               ],
               "formula": "The API uses each package’s share of revenue in the period. When total revenue is zero, it uses the share of subscriptions.",
               "calc": [
-                "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue displays as 0 tỷ; missing data displays as —.",
+                "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue or missing data displays as 0 tỷ.",
                 "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts.",
                 "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
               ],
@@ -1217,7 +1203,7 @@
               "input": ["CRM customer → Industry and subscriptions for this product."],
               "formula": "Groups customers by the customer’s business industry using the shares returned in industryMix.",
               "calc": [
-                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays — alongside the share.",
+                "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays 0 alongside the share.",
                 "A customer with several industries is counted only under its primary industry (the first one in the selection), so the total always stays 100%.",
                 "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
               ],
@@ -1374,7 +1360,8 @@
               "calc": [
                 "The industry comes from the Industry field on each project.",
                 "Projects with no industry fall into Unassigned.",
-                "The centre is Total Revenue. % = industry revenue divided by total revenue."
+                "The centre is Total Revenue. % = industry revenue divided by total revenue.",
+                "The legend lists every industry in the catalog; an industry with no revenue shows 0 (0%) and no ring slice."
               ],
               "example": {
                 "inputs": [["Collected across 4 projects (no industry)", "10.000.000.000"]],
@@ -1393,8 +1380,8 @@
               "calc": [
                 "Cumulative project revenue is grouped by the main customer's province.",
                 "A project with any phase lacking Received is not added at all (enter 0 if nothing was collected).",
-                "% = province revenue divided by total revenue. Provinces with no revenue are not drawn.",
-                "Up to 18 provinces are shown, the rest merge into Other."
+                "% = province revenue divided by total revenue. The legend lists only provinces/cities that have projects; one with projects but no revenue shows 0 (0%).",
+                "When one province is selected in the filter, only that province is shown."
               ],
               "example": {
                 "inputs": [
@@ -1419,7 +1406,7 @@
               "formula": "Each slice = number of projects whose customer is in that province",
               "calc": [
                 "Every project in the period is counted, even with no money entered. The centre is Total Projects.",
-                "% = province projects divided by all projects. Up to 18 provinces, the rest merge into Other."
+                "% = province projects divided by all projects. The legend lists only provinces/cities that have projects."
               ],
               "example": {
                 "inputs": [["4 projects", "2 Dong Nai, 1 Binh Duong, 1 Tay Ninh"]],
@@ -1466,20 +1453,20 @@
               "title": "Revenue – Cost – Profit (monthly)",
               "chart": "bars",
               "input": [
-                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance / receipt date",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance date",
                 "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
               "calc": [
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
-                "Revenue is recognised revenue; a phase's acceptance / receipt date decides from which month the amount counts.",
+                "Revenue is recognised revenue; a phase's Acceptance date decides from which month the revenue counts. A phase with no Acceptance date has no recognised revenue yet.",
                 "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
                 "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [
-                  ["Phase 1 receipt (15/10)", "300,000,000"],
-                  ["Phase 2 receipt (20/11)", "180,000,000"],
+                  ["Phase 1 received amount (accepted 15/10)", "300,000,000"],
+                  ["Phase 2 received amount (accepted 20/11)", "180,000,000"],
                   ["Cumulative cost to 30/11", "200,000,000"]
                 ],
                 "outputs": [
@@ -1628,7 +1615,7 @@
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
                 "Customer Information shows Province instead of Sector.",
                 "Customer Totals: Total Value, Total Collected (cash received, not recognised revenue), Total Cost and Total Profit = Total Collected − Total Cost, summed over the customer's projects at the cutoff date.",
-                "If any of the customer's projects is missing a figure, that total shows —. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
+                "If any of the customer's projects is missing a figure, that total shows 0. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
               ],
               "example": {
                 "inputs": [["The department has 2 projects", "Contracts 6 bn and 4 bn"]],
@@ -1644,7 +1631,7 @@
               "chart": "bars",
               "input": [
                 "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
-                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT), Acceptance / receipt date",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT), Receipt date",
                 "Project Management → Digital Transformation → open project → General Info & Finance → Cost Structure (including Commission (one-off))"
               ],
               "formula": "Profit = Collected − Cost",
@@ -1676,8 +1663,8 @@
               "formula": "Total cost = Personnel + Infrastructure & cloud + Operations + Other + Commission",
               "calc": [
                 "Personnel is not typed: the system computes Σ Headcount × Rate per role. Rate = the Default cost in Project Staffing Setup (projects do not set their own rate). When an admin changes the Default cost, Personnel updates for every project using that role.",
-                "Infrastructure & Cloud and Operations have a suggested cost = the sum over months of (that line in Company Expenses for the month ÷ number of Projects & DX active in that month, rounded to 2 decimals), from the start month to the month being viewed (current month by default) or the actual end month if earlier. Example: Jan 1 billion ÷ 2 projects = 500 million, Feb 2 billion ÷ 4 projects = 500 million → suggested 1 billion. The month-by-month formula is shown under each field. A project with no start date only counts the month being viewed; Planned or Cancelled projects have no suggestion.",
-                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the number of active projects change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered is not added; if no month has any, there is no suggestion.",
+                "Infrastructure & Cloud and Operations have a suggested cost = the sum over months of (that line in Company Expenses for the month × the project’s active days in the month ÷ total active days of all Projects & DX in that month, rounded to 2 decimals), from the start month to the month being viewed (current month by default) or the actual end month if earlier. Example: Nov 1 billion × 15/300 days = 50 million, Dec 1 billion × 31/310 days = 100 million → suggested 150 million. Hover or tap the ? next to the field name to see the full month-by-month formula. A project with no Start date has no suggestion, and a note under the field asks for the Start date; Planned or Cancelled projects have no suggestion.",
+                "If Infrastructure & Cloud / Operations have not been typed for the project, the field is prefilled with the suggested amount (rounded to the dong); next to the field name “(Suggested amount: …)” is always shown; until saved, the system keeps using the suggestion and updates it when Company Expenses or the projects’ active days change. Editing the number (even to 0), or saving while the field holds a number, makes it a typed amount that no longer follows Company Expenses; “Use suggestion” puts the suggested amount back; to always follow the suggestion, clear the field and save. A month with no Company Expenses entered is not added; if no month has any, there is no suggestion.",
                 "The latest save is used. The donut is drawn only once the cost structure is saved and the total is above 0.",
                 "When viewing a past period, only a cost entry saved by the end of that period counts.",
                 "On the chart, a group using the suggested cost is marked “(suggested)”.",
@@ -1714,31 +1701,16 @@
                   ["Contract Documents", "Contract No. 01-2026", 1]
                 ]
               }
-            },
-            {
-              "key": "phases",
-              "title": "Contract 360° — Project Phases",
-              "chart": "list",
-              "input": [
-                "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Phase contract value (excl. VAT), Acceptance status, Acceptance / receipt date"
-              ],
-              "formula": "Round 1 → Round 2 → … in phase order",
-              "calc": [
-                "Each round shows the phase name, amount and date.",
-                "Accepted rounds are solid green; the rest are grey dashed."
-              ],
-              "example": {
-                "inputs": [["Phase 1 / Phase 2", "500.000.000 / 300.000.000"]],
-                "outputs": [
-                  ["Round 1", "0.5 bn", 0.5],
-                  ["Round 2", "0.3 bn", 0.3]
-                ]
-              }
             }
           ]
         }
       ],
       "unused": [
+        [
+          "Phase contract value (excl. VAT)",
+          "Project Management → Digital Transformation → Contract & Phases → Edit phase",
+          "Not shown on any BOD screen."
+        ],
         [
           "Phase payment status",
           "System Settings → Project Management → Digital Transformation → Contract & Phases → phase card",
@@ -2075,7 +2047,7 @@
         ],
         [
           "Project revenue lands in the wrong month",
-          "Check the phase's Acceptance / payment date. That date decides the month of the revenue."
+          "Check the phase's Acceptance date. That date decides the month of the revenue; the Receipt date only decides the collection month."
         ],
         [
           "Tenure card is empty although HRM has data",

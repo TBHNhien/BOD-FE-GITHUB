@@ -300,7 +300,7 @@ export const ExpenseYearGrid = ({
                         "bg-muted/20 min-w-28 px-3 py-1 text-right font-semibold tabular-nums",
                       )}
                     >
-                      {rowTotal > 0 ? formatVndCompact(rowTotal) : "—"}
+                      {formatVndCompact(rowTotal)}
                     </td>
                   </tr>
                 );
@@ -326,7 +326,7 @@ export const ExpenseYearGrid = ({
                       "bg-muted min-w-36 px-1 py-1.5 text-center font-semibold tabular-nums",
                     )}
                   >
-                    {total > 0 ? formatVndCompact(total) : "—"}
+                    {formatVndCompact(total)}
                   </td>
                 ))}
                 <td
@@ -335,7 +335,7 @@ export const ExpenseYearGrid = ({
                     "bg-muted min-w-28 px-3 py-1.5 text-right text-sm font-bold tabular-nums",
                   )}
                 >
-                  {yearTotal > 0 ? formatVndCompact(yearTotal) : "—"}
+                  {formatVndCompact(yearTotal)}
                 </td>
               </tr>
             </tfoot>

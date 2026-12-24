@@ -24,7 +24,7 @@
     "items": [
       "6 phân hệ đầu trên thanh bên là màn để BOD xem, không nhập được. Mọi số liệu nhập ở Cấu Hình Hệ Thống (mục cuối).",
       "Mỗi khối bên dưới kể theo 3 bước: (1) Bạn nhập ở đâu → (2) Hệ thống tính thế nào → (3) Màn hình hiện ra sao.",
-      "Ô để trống nghĩa là chưa có số. Nhập 0 nghĩa là đã xác định bằng 0. Hai trường hợp này hệ thống xử lý khác nhau.",
+      "Ô để trống nghĩa là chưa có số. Nhập 0 nghĩa là đã xác định bằng 0. Hai trường hợp này hệ thống xử lý khác nhau khi tính, nhưng trên thẻ số liệu, chú giải và danh sách đều hiện 0. Dấu — chỉ dùng cho chữ hoặc ngày chưa nhập, và cho số chưa tải được.",
       "Tiền nhập theo đồng, gõ số liền: 1500000000 sẽ hiện 1.500.000.000. Trên các màn BOD, mọi số tiền được đổi sang tỷ, tối đa 3 chữ số thập phân (241.405.000 → 0,241 tỷ); chỉ khoản dưới 1 triệu mới hiện theo đồng. Các màn Cấu Hình Hệ Thống vẫn hiện tỷ hoặc triệu.",
       "Cuối mỗi tab có bảng “Có Nhập Nhưng Chưa Hiển Thị”: các ô đang nhập được nhưng chưa màn nào dùng."
     ]
@@ -52,7 +52,7 @@
               ],
               "formula": "Doanh thu = Dự án + MebiOS + Chuyển đổi số + Đào tạo + Khác",
               "calc": [
-                "Dự án và Chuyển đổi số: cộng Thực thu (chưa VAT) của các giai đoạn có Ngày nghiệm thu / nhận tiền nằm trong kỳ đang lọc.",
+                "Dự án và Chuyển đổi số: cộng Thực thu (chưa VAT) của các giai đoạn có Ngày nghiệm thu nằm trong kỳ đang lọc.",
                 "Dự án có khách hàng chính là khách hàng chuyển đổi số (có tỉnh) thì tính vào mảng Chuyển đổi số, còn lại vào mảng Dự án.",
                 "MebiOS: với mỗi tháng trong kỳ, cộng MRR của các thuê bao đang chạy trong tháng đó.",
                 "Đào tạo và Khác: cộng 2 ô gõ tay của các tháng trong kỳ.",
@@ -99,7 +99,7 @@
                 "Nhóm chi phí bạn tự tạo thêm sẽ được gộp vào lát Khác.",
                 "Lọc theo Năm thì cộng cả các khoản nhập theo năm. Lọc theo Tháng thì chỉ cộng khoản của tháng đó.",
                 "Tỷ lệ % = lát đó chia tổng chi phí.",
-                "Khoản Hạ tầng & Cloud và Vận hành của mỗi tháng còn được chia đều cho các Dự án & CĐS đang hoạt động trong tháng đó, làm chi phí đề xuất ở Cơ Cấu Chi Phí của từng dự án (dự án để trống 2 ô này)."
+                "Khoản Hạ tầng & Cloud và Vận hành của mỗi tháng còn được phân bổ cho các Dự án & CĐS đang hoạt động trong tháng đó theo số ngày hoạt động của từng dự án, làm chi phí đề xuất ở Cơ Cấu Chi Phí của từng dự án (dự án để trống 2 ô này)."
               ],
               "example": {
                 "inputs": [
@@ -542,6 +542,7 @@
               "calc": [
                 "Đếm số dự án theo lĩnh vực đã chọn.",
                 "Dự án chưa chọn lĩnh vực vào nhóm Chưa phân loại.",
+                "Lĩnh vực trong danh mục chưa có dự án vẫn hiện một dòng 0 (0%).",
                 "Mỗi dự án chỉ nên chọn 1 lĩnh vực để tổng đúng 100%."
               ],
               "example": {
@@ -615,20 +616,20 @@
               "title": "Doanh Thu – Chi Phí – Lợi Nhuận (theo tháng)",
               "chart": "bars",
               "input": [
-                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu",
                 "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
               "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
-                "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
+                "Doanh thu là doanh thu ghi nhận; Ngày nghiệm thu của giai đoạn quyết định doanh thu được tính từ tháng nào. Giai đoạn chưa nhập Ngày nghiệm thu thì chưa được ghi nhận doanh thu.",
                 "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
                 "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
-                  ["Thu giai đoạn 1 (15/10)", "300.000.000"],
-                  ["Thu giai đoạn 2 (20/11)", "180.000.000"],
+                  ["Thực thu giai đoạn 1 (nghiệm thu 15/10)", "300.000.000"],
+                  ["Thực thu giai đoạn 2 (nghiệm thu 20/11)", "180.000.000"],
                   ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
@@ -768,7 +769,7 @@
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
                 "Thông Tin Khách Hàng: Lĩnh vực, Trụ sở, Người Liên Hệ, điện thoại, email lấy từ Đối Tác & Khách Hàng (Người Liên Hệ khác với Đại Diện Khách Hàng nhập ở từng dự án).",
                 "Tổng Theo Khách Hàng: Tổng Giá Trị, Tổng Đã Thu (tiền đã thu, không phải doanh thu ghi nhận), Tổng Chi Phí và Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí, cộng từ các dự án cùng khách tại ngày chốt.",
-                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện —. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
+                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện 0. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
               ],
               "example": {
                 "inputs": [["Công ty A có 2 dự án", "HĐ 6 tỷ và 4 tỷ"]],
@@ -783,7 +784,7 @@
               "title": "Finance 360° — Tổng Quan & Hiệu Quả",
               "chart": "bars",
               "input": [
-                "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế, Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế, Thực thu (chưa VAT), Ngày nhận tiền",
                 "Quản Lý Dự Án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
               "formula": "Lợi Nhuận Ước Tính = Giá Trị − Chi Phí lũy kế",
@@ -791,7 +792,7 @@
                 "Tổng Quan: 4 số Giá Trị, Đã Thu, Chi Phí, Lợi Nhuận.",
                 "Hiệu Quả: mỗi tháng một cột chồng lũy kế duy nhất, từ dưới lên: Chi Phí (cam) → Đã Thu (xanh nhạt, đỉnh = số đã thu) → Lợi Nhuận Ước Tính (xanh đậm), đỉnh cột bằng Giá trị dự án (vạch đứt). Nếu Đã Thu chưa vượt Chi Phí thì Đã Thu là vạch xanh nhạt nằm trong phần cam.",
                 "Chi phí lũy kế vượt giá trị dự án (lỗ) thì cả cột màu cam và cao vượt vạch Giá trị.",
-                "Đã Thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền.",
+                "Đã Thu theo tháng lấy tháng của Ngày nhận tiền.",
                 "Mỗi cột là số lũy kế tới cuối tháng (tháng hiện tại tính tới hôm nay): Chi Phí lấy chi phí lũy kế, Đã Thu lấy tiền đã thu lũy kế."
               ],
               "example": {
@@ -818,8 +819,8 @@
               "formula": "Tổng chi phí dự án = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác + Hoa hồng",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
-                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = cộng từng tháng (khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS hoạt động trong tháng đó, làm tròn 2 số lẻ), từ tháng khởi động đến tháng đang xem (mặc định tháng hiện tại) hoặc tháng kết thúc thực tế nếu sớm hơn. Ví dụ: T01 1 tỷ ÷ 2 dự án = 500 triệu, T02 2 tỷ ÷ 4 dự án = 500 triệu → đề xuất 1 tỷ. Dưới mỗi ô có ghi công thức từng tháng. Dự án chưa có ngày khởi động chỉ tính tháng đang xem; dự án Chưa triển khai hoặc Đã huỷ không có đề xuất.",
-                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không cộng; mọi tháng đều chưa nhập thì không có đề xuất.",
+                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = cộng từng tháng (khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng × số ngày dự án hoạt động trong tháng ÷ tổng số ngày hoạt động của mọi Dự án & CĐS trong tháng đó, làm tròn 2 số lẻ), từ tháng khởi động đến tháng đang xem (mặc định tháng hiện tại) hoặc tháng kết thúc thực tế nếu sớm hơn. Ví dụ: T11 1 tỷ × 15/300 ngày = 50 triệu, T12 1 tỷ × 31/310 ngày = 100 triệu → đề xuất 150 triệu. Rê hoặc chạm vào dấu ? cạnh tên ô để xem công thức đầy đủ của từng tháng. Dự án chưa có Ngày khởi động thì không có đề xuất, dưới ô nhắc nhập Ngày khởi động; dự án Chưa triển khai hoặc Đã huỷ không có đề xuất.",
+                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số ngày hoạt động của các dự án thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không cộng; mọi tháng đều chưa nhập thì không có đề xuất.",
                 "Lấy lần nhập mới nhất của 4 nhóm.",
                 "Chỉ vẽ biểu đồ khi nhập đủ 4 nhóm và tổng lớn hơn 0.",
                 "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”.",
@@ -857,31 +858,16 @@
                   ["Tài Liệu Hợp Đồng", "HĐ số 01-2026", 1]
                 ]
               }
-            },
-            {
-              "key": "phases",
-              "title": "Contract 360° — Giai Đoạn Dự Án",
-              "chart": "list",
-              "input": [
-                "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn (chưa VAT), Trạng thái nghiệm thu, Ngày nghiệm thu"
-              ],
-              "formula": "Đợt 1 → Đợt 2 → … theo thứ tự giai đoạn",
-              "calc": [
-                "Mỗi đợt hiện tên giai đoạn, số tiền và ngày nghiệm thu.",
-                "Trạng thái nghiệm thu = Đã nghiệm thu thì xanh nét liền; còn lại xám nét đứt."
-              ],
-              "example": {
-                "inputs": [["Giai đoạn 1 / Giai đoạn 2", "500.000.000 / 300.000.000"]],
-                "outputs": [
-                  ["Đợt 1", "0,5 tỷ", 0.5],
-                  ["Đợt 2", "0,3 tỷ", 0.3]
-                ]
-              }
             }
           ]
         }
       ],
       "unused": [
+        [
+          "Giá trị HĐ giai đoạn (chưa VAT)",
+          "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn",
+          "Màn BOD không hiện."
+        ],
         [
           "Trạng thái thanh toán giai đoạn",
           "Quản Lý Dự Án → tab Hợp đồng & Giai đoạn → thẻ giai đoạn",
@@ -939,7 +925,7 @@
               "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng + hoa hồng của các thuê bao.",
               "calc": [
                 "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
-                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
+                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện 0 nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
                 "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
                 "Hoa hồng chỉ có khi cơ hội đã Chốt Thắng, tính một lần vào Ngày bắt đầu thuê bao, gia hạn không tính lại. Chưa nhập hoa hồng thì không bị coi là thiếu chi phí.",
                 "Tạo hợp đồng, Tạo kỳ phải thu và Ghi nhận thực thu dùng chung biểu mẫu. Để tạo kỳ, chọn thuê bao và hợp đồng đã xác nhận, nhập Tên kỳ phải thu, Số tiền phải thu, Ngày đến hạn; có thể nhập Dịch vụ từ ngày, Dịch vụ đến ngày và Ghi chú. Lưu xong chuyển sang Ghi nhận thực thu với kỳ vừa tạo. Khi ghi thu, chỉ chọn được kỳ còn dư. Chu kỳ Năm không tự đồng nghĩa với 12 kỳ thu tháng. Ví dụ: hợp đồng 48 triệu có thể tạo kỳ tháng 3 phải thu 4 triệu, đến hạn 05/03/2026; tạo kỳ chưa làm tăng Tổng Đã Thu. Chỉ sau khi ghi nhận thực thu 4 triệu ngày 05/03/2026, Tổng Đã Thu mới tăng 4 triệu."
@@ -991,7 +977,7 @@
               "formula": "MRR toàn danh mục = tổng MRR / tháng của các thuê bao đang chạy tại ngày chốt.",
               "calc": [
                 "Dòng MRR trong thẻ Tổng Quan Tài Chính hiển thị MRR toàn danh mục và ngày chốt do API MebiOS Portfolio trả về theo kỳ đã chọn.",
-                "Hệ thống hiển thị theo đơn vị tỷ, tối đa 3 chữ số thập phân. Khi API chưa trả MRR, dòng này hiện —."
+                "Hệ thống hiển thị theo đơn vị tỷ, tối đa 3 chữ số thập phân. Khi API chưa trả MRR, dòng này hiện 0."
               ],
               "example": {
                 "inputs": [
@@ -1093,7 +1079,7 @@
               ],
               "formula": "Lợi Nhuận = Đã Thu − Chi Phí. Chi Phí = chi phí ban đầu + chi phí triển khai + hoa hồng.",
               "calc": [
-                "Thẻ hiển thị Giá Trị, Đã Thu, Chi Phí và Lợi Nhuận lũy kế của từng sản phẩm đến ngày chốt theo số liệu API. Chỉ số chưa có dữ liệu hiện —.",
+                "Thẻ hiển thị Giá Trị, Đã Thu, Chi Phí và Lợi Nhuận lũy kế của từng sản phẩm đến ngày chốt theo số liệu API. Chỉ số chưa có dữ liệu hiện 0.",
                 "Bấm Xem chi tiết để mở trang của sản phẩm khi có quyền xem chi tiết.",
                 "Thẻ lấy logo đã tải tại Logo Sản Phẩm qua endpoint ảnh private của sản phẩm; sản phẩm chưa có logo hiện biểu tượng mặc định."
               ],
@@ -1130,7 +1116,7 @@
               "formula": "BE cộng số lượng account của các thuê bao thuộc gói, chưa bị xóa, có trạng thái NEW, ACTIVE hoặc RENEWED và còn hiệu lực hôm nay.",
               "calc": [
                 "Trong Thông Tin Sản Phẩm, Gói Dịch Vụ chia cột theo số gói, tối đa bốn cột khi đủ rộng, hai cột ở cỡ vừa và một cột trên điện thoại. Mỗi thẻ hiển thị giá trên một dòng và nhãn Đang dùng cạnh số account. Khi tất cả gói tính theo tháng, tiêu đề Gói dịch vụ theo tháng nêu đơn vị chung. Nếu danh sách có gói tính theo quý hoặc năm, từng mức giá dương hiển thị chu kỳ thanh toán bên dưới. Nhãn đầy đủ Account đang sử dụng hiện khi rê chuột hoặc đặt tiêu điểm. Số tài khoản lấy từ API danh mục gói và phản ánh hiện tại, độc lập với kỳ báo cáo.",
-                "Giá hoặc số account bị thiếu hiển thị —. Số 0 do API trả về hiển thị 0."
+                "Giá hoặc số account bị thiếu hiển thị 0."
               ],
               "example": {
                 "inputs": [
@@ -1154,7 +1140,7 @@
               "formula": "Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí. Tổng Chi Phí = chi phí ban đầu + chi phí triển khai của các cơ hội đã thắng + hoa hồng của các thuê bao.",
               "calc": [
                 "Tổng Giá Trị cộng giá trị hợp đồng đã xác nhận theo ngày ký. Tổng Đã Thu cộng các lần thực thu hợp lệ theo ngày thực thu.",
-                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện — nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
+                "Các chỉ số lấy lũy kế đến ngày chốt. Tổng Chi Phí và Lợi Nhuận hiện 0 nếu chưa nhập đủ chi phí. Chi phí xác nhận bằng 0 vẫn được tính.",
                 "Chi phí ban đầu quy về ngày tạo sản phẩm theo giờ Việt Nam. Chi phí triển khai quy về ngày chốt thắng.",
                 "Hoa hồng chỉ có khi cơ hội đã Chốt Thắng, tính một lần vào Ngày bắt đầu thuê bao, gia hạn không tính lại. Chưa nhập hoa hồng thì không bị coi là thiếu chi phí.",
                 "Trang chi tiết chỉ tính số của sản phẩm đang xem."
@@ -1178,7 +1164,7 @@
               ],
               "formula": "MRR và Doanh thu lấy trực tiếp từ API theo từng khách hàng trong sản phẩm đang xem.",
               "calc": [
-                "Thanh tab Tất Cả, Hiện Có, Khách Mới, Cần Gia Hạn, Ngưng Sử Dụng lọc danh sách. Số lượng từng nhóm lấy từ API. Nhóm có 0 khách bị khóa trừ tab đang chọn. Số chưa có hiển thị —.",
+                "Thanh tab Tất Cả, Hiện Có, Khách Mới, Cần Gia Hạn, Ngưng Sử Dụng lọc danh sách. Số lượng từng nhóm lấy từ API. Nhóm có 0 khách bị khóa trừ tab đang chọn. Số chưa có hiển thị 0.",
                 "Mỗi thẻ hiển thị tên, trạng thái, lĩnh vực, người liên hệ, gói cước và thời gian hợp tác. Giá trị chưa có hiện —.",
                 "MRR và Doanh thu hiển thị theo đơn vị tỷ. Bấm thẻ mở trực tiếp chi tiết khách hàng khi có ID hợp lệ và quyền CrmCustomer.Read."
               ],
@@ -1196,7 +1182,7 @@
               ],
               "formula": "BE tính tỷ trọng theo doanh thu trong kỳ của từng gói. Khi tổng doanh thu bằng 0, BE dùng tỷ trọng số thuê bao.",
               "calc": [
-                "Tâm vòng và doanh thu từng gói trong chú giải đều dùng đơn vị tỷ đồng, tối đa 3 chữ số thập phân; ví dụ 40.000.000 đồng hiển thị 0,04 tỷ. Tỷ trọng giữ nguyên từ API, ví dụ 0,04 tỷ (100,0%). Doanh thu bằng 0 hiển thị 0 tỷ; dữ liệu thiếu hiển thị —.",
+                "Tâm vòng và doanh thu từng gói trong chú giải đều dùng đơn vị tỷ đồng, tối đa 3 chữ số thập phân; ví dụ 40.000.000 đồng hiển thị 0,04 tỷ. Tỷ trọng giữ nguyên từ API, ví dụ 0,04 tỷ (100,0%). Doanh thu bằng 0 hoặc thiếu dữ liệu hiển thị 0 tỷ.",
                 "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS.",
                 "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
@@ -1218,7 +1204,7 @@
               "input": ["Khách hàng CRM → Lĩnh vực và thuê bao của sản phẩm."],
               "formula": "Nhóm khách hàng theo ngành kinh doanh của khách hàng, dùng tỷ trọng industryMix do API trả.",
               "calc": [
-                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện — cùng tỷ lệ.",
+                "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện 0 cùng tỷ lệ.",
                 "Khách hàng chọn nhiều lĩnh vực chỉ được tính vào lĩnh vực chính (lĩnh vực đầu tiên trong danh sách chọn), nên tổng luôn là 100%.",
                 "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
@@ -1343,7 +1329,7 @@
               "chart": "list",
               "input": [
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm khách hàng → bật Chuyển đổi số → chọn Tỉnh/Thành phố",
-                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn Khách hàng chuyển đổi số"
+                "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Tạo dự án → chọn Khách Hàng Chuyển Đổi Số"
               ],
               "formula": "Khách hàng có bật Chuyển đổi số → dự án thuộc phân hệ 4",
               "calc": [
@@ -1375,7 +1361,8 @@
               "calc": [
                 "Lĩnh vực lấy từ ô Lĩnh vực triển khai của từng dự án.",
                 "Dự án chưa chọn lĩnh vực vào nhóm Chưa Phân Loại.",
-                "Giữa vòng là Tổng Doanh Thu. Tỷ lệ % = doanh thu lĩnh vực chia tổng doanh thu."
+                "Giữa vòng là Tổng Doanh Thu. Tỷ lệ % = doanh thu lĩnh vực chia tổng doanh thu.",
+                "Chú giải liệt kê đủ mọi lĩnh vực trong danh mục; lĩnh vực chưa có doanh thu hiện 0 tỷ (0%), không có phần vòng."
               ],
               "example": {
                 "inputs": [["Tổng Đã Thu của 4 dự án (chưa gắn lĩnh vực)", "10.000.000.000"]],
@@ -1394,8 +1381,8 @@
               "calc": [
                 "Gom doanh thu lũy kế của các dự án theo tỉnh của khách hàng chính.",
                 "Dự án có một giai đoạn chưa nhập Thực thu thì cả dự án không được cộng (chưa thu thì nhập 0).",
-                "Tỷ lệ % = doanh thu tỉnh chia tổng doanh thu. Tỉnh chưa có doanh thu không vẽ.",
-                "Hiện tối đa 18 tỉnh, còn lại gộp Khác."
+                "Tỷ lệ % = doanh thu tỉnh chia tổng doanh thu. Chú giải chỉ liệt kê các Tỉnh/Thành đã có dự án; tỉnh đã có dự án nhưng chưa có doanh thu hiện 0 tỷ (0%).",
+                "Đang lọc một Tỉnh/Thành thì chỉ hiện tỉnh đó."
               ],
               "example": {
                 "inputs": [
@@ -1420,7 +1407,7 @@
               "formula": "Mỗi lát = số dự án của khách hàng thuộc tỉnh đó",
               "calc": [
                 "Đếm mọi dự án trong kỳ, kể cả dự án chưa nhập tiền. Giữa vòng là Tổng Dự Án.",
-                "Tỷ lệ % = số dự án của tỉnh chia tổng số dự án. Hiện tối đa 18 tỉnh, còn lại gộp Khác."
+                "Tỷ lệ % = số dự án của tỉnh chia tổng số dự án. Chú giải chỉ liệt kê các Tỉnh/Thành đã có dự án."
               ],
               "example": {
                 "inputs": [["4 dự án", "2 Đồng Nai, 1 Bình Dương, 1 Tây Ninh"]],
@@ -1467,20 +1454,20 @@
               "title": "Doanh Thu – Chi Phí – Lợi Nhuận (theo tháng)",
               "chart": "bars",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
               "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
               "calc": [
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
-                "Doanh thu là doanh thu ghi nhận; ngày nghiệm thu / nhận tiền của giai đoạn quyết định số tiền được tính từ tháng nào.",
+                "Doanh thu là doanh thu ghi nhận; Ngày nghiệm thu của giai đoạn quyết định doanh thu được tính từ tháng nào. Giai đoạn chưa nhập Ngày nghiệm thu thì chưa được ghi nhận doanh thu.",
                 "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
                 "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [
-                  ["Thu giai đoạn 1 (15/10)", "300.000.000"],
-                  ["Thu giai đoạn 2 (20/11)", "180.000.000"],
+                  ["Thực thu giai đoạn 1 (nghiệm thu 15/10)", "300.000.000"],
+                  ["Thực thu giai đoạn 2 (nghiệm thu 20/11)", "180.000.000"],
                   ["Chi phí lũy kế tới 30/11", "200.000.000"]
                 ],
                 "outputs": [
@@ -1537,7 +1524,7 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách hàng chuyển đổi số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách Hàng Chuyển Đổi Số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế"
               ],
               "formula": "Hiện đúng thông tin đã nhập, không tính toán",
@@ -1627,7 +1614,7 @@
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
                 "Thông Tin Khách Hàng hiện Tỉnh/Thành thay cho Lĩnh vực.",
                 "Tổng Theo Khách Hàng: Tổng Giá Trị, Tổng Đã Thu (tiền đã thu, không phải doanh thu ghi nhận), Tổng Chi Phí và Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí, cộng từ các dự án cùng khách tại ngày chốt.",
-                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện —. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
+                "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện 0. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
               ],
               "example": {
                 "inputs": [["Sở có 2 dự án", "HĐ 6 tỷ và 4 tỷ"]],
@@ -1643,7 +1630,7 @@
               "chart": "bars",
               "input": [
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT), Ngày nhận tiền",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
               "formula": "Lợi Nhuận = Đã Thu − Chi Phí",
@@ -1675,8 +1662,8 @@
               "formula": "Tổng chi phí = Nhân sự + Hạ tầng & Cloud + Vận hành + Khác + Hoa hồng",
               "calc": [
                 "Ô Nhân sự không gõ tay: hệ thống tự tính = Σ Số lượng × Đơn giá của từng vai trò. Đơn giá = Chi phí mặc định ở Cấu Hình Nhân Sự Cho Dự Án (dự án không nhập đơn giá riêng). Admin đổi Chi phí mặc định thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
-                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = cộng từng tháng (khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng ÷ số Dự án & CĐS hoạt động trong tháng đó, làm tròn 2 số lẻ), từ tháng khởi động đến tháng đang xem (mặc định tháng hiện tại) hoặc tháng kết thúc thực tế nếu sớm hơn. Ví dụ: T01 1 tỷ ÷ 2 dự án = 500 triệu, T02 2 tỷ ÷ 4 dự án = 500 triệu → đề xuất 1 tỷ. Dưới mỗi ô có ghi công thức từng tháng. Dự án chưa có ngày khởi động chỉ tính tháng đang xem; dự án Chưa triển khai hoặc Đã huỷ không có đề xuất.",
-                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số dự án hoạt động thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không cộng; mọi tháng đều chưa nhập thì không có đề xuất.",
+                "Hạ tầng & Cloud và Vận hành có chi phí đề xuất = cộng từng tháng (khoản tương ứng trong Chi Phí Doanh Nghiệp của tháng × số ngày dự án hoạt động trong tháng ÷ tổng số ngày hoạt động của mọi Dự án & CĐS trong tháng đó, làm tròn 2 số lẻ), từ tháng khởi động đến tháng đang xem (mặc định tháng hiện tại) hoặc tháng kết thúc thực tế nếu sớm hơn. Ví dụ: T11 1 tỷ × 15/300 ngày = 50 triệu, T12 1 tỷ × 31/310 ngày = 100 triệu → đề xuất 150 triệu. Rê hoặc chạm vào dấu ? cạnh tên ô để xem công thức đầy đủ của từng tháng. Dự án chưa có Ngày khởi động thì không có đề xuất, dưới ô nhắc nhập Ngày khởi động; dự án Chưa triển khai hoặc Đã huỷ không có đề xuất.",
+                "Dự án chưa tự nhập Hạ tầng & Cloud / Vận hành: ô điền sẵn số đề xuất (làm tròn đồng); cạnh tên ô luôn hiện “(Số tiền đề xuất: …)”; khi chưa Lưu, hệ thống vẫn dùng đề xuất và tự cập nhật khi Chi Phí Doanh Nghiệp hoặc số ngày hoạt động của các dự án thay đổi. Sửa số (kể cả 0) hoặc bấm Lưu khi ô đang có số = số nhập tay, không tự đổi theo Chi Phí Doanh Nghiệp nữa; “Dùng đề xuất” đưa ô về lại số đề xuất; muốn luôn tự cập nhật thì xoá trắng ô rồi Lưu. Tháng chưa nhập Chi Phí Doanh Nghiệp thì không cộng; mọi tháng đều chưa nhập thì không có đề xuất.",
                 "Lấy lần lưu mới nhất. Chỉ vẽ biểu đồ khi đã lưu cơ cấu chi phí và tổng lớn hơn 0.",
                 "Khi xem một kỳ đã qua, chỉ tính bản chi phí lưu đến cuối kỳ đó.",
                 "Trên biểu đồ, nhóm đang dùng số đề xuất ghi thêm “(đề xuất)”.",
@@ -1713,31 +1700,16 @@
                   ["Tài Liệu Hợp Đồng", "HĐ số 01-2026", 1]
                 ]
               }
-            },
-            {
-              "key": "phases",
-              "title": "Contract 360° — Giai Đoạn Dự Án",
-              "chart": "list",
-              "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn (chưa VAT), Trạng thái nghiệm thu, Ngày nghiệm thu / nhận tiền"
-              ],
-              "formula": "Đợt 1 → Đợt 2 → … theo thứ tự giai đoạn",
-              "calc": [
-                "Mỗi đợt hiện tên giai đoạn, số tiền và ngày.",
-                "Đã nghiệm thu thì xanh nét liền; còn lại xám nét đứt."
-              ],
-              "example": {
-                "inputs": [["Giai đoạn 1 / Giai đoạn 2", "500.000.000 / 300.000.000"]],
-                "outputs": [
-                  ["Đợt 1", "0,5 tỷ", 0.5],
-                  ["Đợt 2", "0,3 tỷ", 0.3]
-                ]
-              }
             }
           ]
         }
       ],
       "unused": [
+        [
+          "Giá trị HĐ giai đoạn (chưa VAT)",
+          "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn → Sửa giai đoạn",
+          "Màn BOD không hiện."
+        ],
         [
           "Trạng thái thanh toán giai đoạn",
           "Cấu Hình Hệ Thống → Quản Lý Dự Án → Chuyển Đổi Số → Hợp đồng & Giai đoạn → thẻ giai đoạn",
@@ -2072,7 +2044,7 @@
         ],
         [
           "Doanh thu dự án rơi sai tháng",
-          "Kiểm tra Ngày nghiệm thu / nhận tiền của giai đoạn. Ngày này quyết định tháng ghi nhận doanh thu."
+          "Kiểm tra Ngày nghiệm thu của giai đoạn. Ngày này quyết định tháng ghi nhận doanh thu; Ngày nhận tiền chỉ quyết định tháng thực thu."
         ],
         [
           "Thẻ Thâm Niên trống dù HRM có dữ liệu",

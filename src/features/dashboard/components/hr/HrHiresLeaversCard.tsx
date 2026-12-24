@@ -29,7 +29,7 @@ const Pair = ({ label, previous, current, deltaPercent, lowerIsBetter, max }: Pa
           good ? "bg-success-soft text-success" : "bg-destructive/10 text-destructive",
         )}
       >
-        {deltaPercent === null ? "—" : formatSignedPercent(deltaPercent)}
+        {formatSignedPercent(deltaPercent)}
       </span>
       {/* Cung tròn có mũi tên từ cột kỳ trước sang cột kỳ này. */}
       <svg viewBox="0 0 80 18" aria-hidden className="text-muted-foreground -mb-1 h-4 w-20">

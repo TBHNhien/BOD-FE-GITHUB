@@ -4,11 +4,7 @@ import { ChartColumnIncreasing, Coins, Layers, Percent, type LucideIcon } from "
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import type { ProjectDashboardFinancialGroup } from "../types/project-dashboard.type";
-import {
-  formatPortfolioMoney,
-  formatProjectPercent,
-  NO_VALUE,
-} from "../utils/project-dashboard.utils";
+import { formatPortfolioMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
 
 export const PortfolioFinanceRow = ({
   icon: Icon,
@@ -46,10 +42,7 @@ export const PortfolioFinanceGroup = ({
 }) => {
   const t = useTranslations("projectBase.portfolio.financeCard");
   const money = (value: number | null) => formatPortfolioMoney(value, group.currency);
-  const profitText =
-    group.grossProfit === null && group.grossMarginPercent === null
-      ? NO_VALUE
-      : `${money(group.grossProfit)} (${formatProjectPercent(group.grossMarginPercent)})`;
+  const profitText = `${money(group.grossProfit)} (${formatProjectPercent(group.grossMarginPercent)})`;
 
   return (
     <div

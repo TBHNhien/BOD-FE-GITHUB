@@ -72,8 +72,8 @@ export const ExecutivePnlDonutCard = ({
     key: item.key,
     label: item.label,
     color: item.color,
-    value: hasData ? formatBillionValue(item.value) : "—",
-    share: hasData ? calculateDonutShare(item.value, revenueBillion) : undefined,
+    value: formatBillionValue(item.value),
+    share: calculateDonutShare(item.value, revenueBillion),
   }));
 
   // Doanh thu đã là số giữa vòng nên không lặp lại ở chú giải (BOD 17/12).
@@ -82,7 +82,7 @@ export const ExecutivePnlDonutCard = ({
       key: "opportunity",
       label: t("opportunity"),
       icon: <BriefcaseBusiness aria-hidden className="text-primary size-3" />,
-      value: opportunityBillion !== null ? formatBillionValue(opportunityBillion) : "—",
+      value: formatBillionValue(opportunityBillion),
     },
   ];
 
@@ -109,11 +109,7 @@ export const ExecutivePnlDonutCard = ({
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {hasData ? (
-                      <AnimatedNumber value={revenueBillion} format={formatBillionValue} />
-                    ) : (
-                      "—"
-                    )}
+                    <AnimatedNumber value={revenueBillion} format={formatBillionValue} />
                   </span>
                   <span className="text-muted-foreground text-xs">{t("revenue")}</span>
                 </>

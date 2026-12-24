@@ -14,7 +14,7 @@ export interface FieldLabelProps {
 
 /** Biểu tượng `?` mở phần giải thích, dùng chung cho nhãn ô nhập, công tắc và đầu dòng bảng nhập liệu. */
 export const FieldTooltip = ({ content }: { content: string }) => (
-  <AppTooltip content={content} side="top" align="start">
+  <AppTooltip content={content} side="top" align="start" className="whitespace-pre-line">
     <button
       type="button"
       aria-label={content}

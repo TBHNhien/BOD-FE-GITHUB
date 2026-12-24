@@ -57,7 +57,7 @@ const finiteNumbers = (values: readonly (number | null)[]): number[] =>
   values.filter((value): value is number => value !== null && Number.isFinite(value));
 
 const formatTipValue = (value: number | null | undefined, axis: ChartAxisKind) => {
-  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
+  if (value === null || value === undefined || !Number.isFinite(value)) return "0";
   if (axis === "billionVnd") return formatChartBillionValue(value);
   return formatNumber(Math.round(value * 100) / 100);
 };

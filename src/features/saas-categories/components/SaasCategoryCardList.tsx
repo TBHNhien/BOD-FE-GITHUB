@@ -76,7 +76,7 @@ export const SaasCategoryCardList = ({
           <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
             <span className="text-foreground font-semibold">
               {category.price == null
-                ? "—"
+                ? formatVndCompact(0)
                 : isFree
                   ? freeLabel
                   : `${formatVndCompact(category.price)} / ${billingCycleLabel(category.billingCycle).toLowerCase()}`}

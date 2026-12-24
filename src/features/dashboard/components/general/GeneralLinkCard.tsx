@@ -41,11 +41,9 @@ const Node = ({ icon: Icon, tint, label, amount, percent, style }: NodeProps) =>
     <Icon className="text-primary size-6" />
     <p className="text-foreground mt-0.5 text-xs font-bold sm:text-sm">{label}</p>
     <p className="text-foreground text-xs font-bold tabular-nums sm:text-sm">
-      {amount !== null ? formatBillionVnd(amount) : "—"}
+      {formatBillionVnd(amount)}
     </p>
-    <p className="text-muted-foreground text-xs tabular-nums">
-      {percent !== null ? `(${percent}%)` : "—"}
-    </p>
+    <p className="text-muted-foreground text-xs tabular-nums">{`(${percent ?? 0}%)`}</p>
   </div>
 );
 
@@ -138,7 +136,7 @@ export const GeneralLinkCard = ({
         >
           <UsersRound className="text-primary size-7" />
           <span className="text-foreground text-xl font-bold tabular-nums">
-            {mock.customers.value !== null ? formatNumber(mock.customers.value) : "—"}
+            {formatNumber(mock.customers.value)}
           </span>
           <span className="text-muted-foreground text-xs">{t("customers")}</span>
         </div>
@@ -153,9 +151,7 @@ export const GeneralLinkCard = ({
               {t("other")}
             </p>
             <p className="text-foreground text-xs tabular-nums">
-              {otherAmt !== null
-                ? `${formatBillionVnd(otherAmt)}${otherPct !== null ? ` (${otherPct}%)` : ""}`
-                : "—"}
+              {`${formatBillionVnd(otherAmt)} (${otherPct ?? 0}%)`}
             </p>
           </div>
         </div>

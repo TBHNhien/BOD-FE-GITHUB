@@ -90,9 +90,10 @@
       "startDate": "Project kick-off date, used by the Customer Allocation by Segment block.",
       "plannedEndDate": "Must be on or after the kick-off date.",
       "commissionAmount": "Enter it once the deal is won. Paid once: the system books it in the month of the Start date, adds it to the project's Cost Structure and to Commission on the executive overview. Enter either % or the amount; the other is calculated from the pre-tax contract value.",
-      "phaseContractValue": "Contract value of the phase (excl. VAT), shown in the Project Phases block.",
-      "receivedAmount": "Money collected for the phase (excl. VAT). Revenue = sum of Collected of phases whose Acceptance / payment date falls in the period. A project with any phase missing Collected is skipped in the Revenue chart.",
-      "acceptedDate": "Decides which month the phase's Collected amount is counted in on revenue reports.",
+      "phaseContractValue": "Contract value of the phase (excl. VAT).",
+      "receivedAmount": "Money collected for the phase (excl. VAT). Revenue = sum of Collected of phases whose Acceptance date falls in the period. A project with any phase missing Collected is skipped in the Revenue chart.",
+      "actualAcceptanceDate": "Decides which month the phase's revenue is recognised in. If empty, no revenue is recognised for the phase yet.",
+      "acceptedDate": "Decides which month the phase's Collected amount is counted in. It does not affect the revenue month.",
       "contractValue": "Contract value excl. tax. This is the contract figure used for calculations on BOD screens.",
       "signedDate": "Signing date of the main contract. Customers By Segment uses it when the project has no start date.",
       "valueDelta": "Amount that increases (+) or decreases (−) the contract value.",
@@ -100,8 +101,8 @@
       "scheduleStatus": "Status against plan, used by the Status block on the Projects screen.",
       "personnelCost": "Not typed in: the system calculates Σ Quantity × Default cost of each role in Staffing.",
       "otherCost": "Other project costs, added to the Cost Breakdown total.",
-      "infraCloudCost": "Infrastructure, server and cloud cost of the project. The suggestion = each month's Infrastructure & cloud item in Company expenses ÷ the projects/DX active that month, added up from the start month to the current month (or the actual end month). Once saved, your number is kept; clear the field and save to go back to the suggestion.",
-      "operationsCost": "Operating cost allocated to the project. The suggestion = each month's Operations item in Company expenses ÷ the projects/DX active that month, added up from the start month to the current month (or the actual end month). Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "infraCloudCost": "Infrastructure, server and cloud cost of the project. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
+      "operationsCost": "Operating cost allocated to the project. Once saved, your number is kept; clear the field and save to go back to the suggestion.",
       "actualEndDate": "The date the project actually ended. When set, BOD screens show it instead of the planned end date.",
       "description": "Short summary of the project's scope and context. BOD screens use it when the project objective is empty.",
       "objective": "The outcome the project must achieve, shown in Project Information on the BOD screen. If empty, the description is shown.",
@@ -181,9 +182,9 @@
     },
     "expense": {
       "PERSONNEL": "Salaries, bonuses, insurance and other staff costs for the whole company. Goes to the Personnel slice of the Cost chart.",
-      "INFRASTRUCTURE_CLOUD": "Servers, cloud, domains and shared software. Goes to the Infrastructure slice of the Cost chart, and is split evenly as the suggested cost of active projects/DX.",
+      "INFRASTRUCTURE_CLOUD": "Servers, cloud, domains and shared software. Goes to the Infrastructure slice of the Cost chart, and is allocated by active days as the suggested cost of active projects/DX.",
       "EQUIPMENT_IOT": "Equipment and IoT hardware. Goes to the Infrastructure slice of the Cost chart and is not split across projects.",
-      "OPERATIONS": "Company running costs such as office and utilities. Goes to the Operations slice of the Cost chart, and is split evenly as the suggested cost of active projects/DX.",
+      "OPERATIONS": "Company running costs such as office and utilities. Goes to the Operations slice of the Cost chart, and is allocated by active days as the suggested cost of active projects/DX.",
       "COMMISSION": "Sales commission. Goes to the Commission slice of the Cost chart and is not split across projects.",
       "OTHER": "Expenses that fit none of the groups above. Goes to the Other slice of the Cost chart. A note is required when there is an amount.",
       "custom": "A custom expense group. Still added to total cost and merged into the Other slice of the Cost chart."
@@ -738,13 +739,16 @@
         "plannedEndDate": "Planned end",
         "actualStartDate": "Start (reference)",
         "actualEndDate": "End (reference)",
-        "acceptedDate": "Acceptance / receipt date",
+        "actualAcceptanceDate": "Acceptance date",
+        "acceptedDate": "Receipt date",
         "contractValue": "Phase contract value (excl. VAT)",
         "receivable": "Phase receivable",
         "receivedAmount": "Received (excl. VAT)"
       },
+      "noChanges": "No changes to save.",
       "legacyNotice": "This phase still carries old finance figures (they may include VAT). The Received field is left empty; enter the net-of-VAT amount to move it to the new model. The old figures stay in history.",
-      "datesHint": "The acceptance / receipt date is when the whole received amount is booked and decides the revenue month; leave it empty and the amount counts only in the current total."
+      "acceptanceDateMissing": "Acceptance date not entered",
+      "datesHint": "The acceptance date decides the revenue month and the receipt date decides the collection month. The two dates are independent and optional."
     },
     "phaseStatus": {
       "PLANNED": "Planned (legacy)",
@@ -926,9 +930,12 @@
       "suggestedAmount": "(Suggested amount: {value})",
       "useSuggested": "Use suggestion",
       "suggestedHint": "Suggested for {month}: {value} (split evenly across {count} active projects/DX).",
-      "suggestedFormula": "Suggestion = company expenses ÷ number of projects, {months, plural, =1 {for {period}} other {added up over {period}}}:",
-      "suggestedFormulaMonth": "{period}: {expense} ÷ {count}{months, plural, =1 {} other { × # months}}",
-      "suggestedFormulaNoExpense": "{period}: not entered",
+      "suggestedFormula": "Suggestion = company expenses × the project's active days ÷ total active days, {months, plural, =1 {for {period}} other {added up over {period}}}:",
+      "suggestedFormulaMonth": "Month {period}: {expense} × {projectDays} active days of this project ÷ {totalDays} active days of all projects/DX = {result}",
+      "suggestedFormulaByCount": "Suggestion = company expenses ÷ number of projects, {months, plural, =1 {for {period}} other {added up over {period}}}:",
+      "suggestedFormulaMonthByCount": "Month {period}: {expense} ÷ {count} active projects/DX = {result}",
+      "suggestedNeedStartDate": "Enter the project's Start date to get a suggested cost.",
+      "suggestedFormulaNoExpense": "Month {period}: company expense not entered",
       "suggestedMissing": "No company expense entered for {month} yet."
     },
     "documents": {
@@ -2641,8 +2648,7 @@
       "provinceRevenueCard": {
         "title": "Revenue By Province",
         "aria": "Revenue By Province",
-        "center": "Revenue",
-        "other": "Other"
+        "center": "Revenue"
       },
       "dxIndustryRevenueCard": {
         "title": "Revenue By Industry",
@@ -2742,7 +2748,7 @@
         "costLegend": "Cost",
         "profitLegend": "Profit",
         "noData": "No cumulative finance figures for this year yet.",
-        "unassigned": "{count} {count, plural, one {phase has} other {phases have}} no acceptance / receipt date, so they count only in the current total and not in any month."
+        "unassigned": "{count} {count, plural, one {phase has} other {phases have}} no acceptance date or receipt date, so they count only in the current total and not in any month."
       },
       "costs": {
         "title": "Cost Structure",
@@ -2849,9 +2855,6 @@
         "viewFile": "View File",
         "downloadFile": "Download File",
         "groupEmpty": "No documents yet.",
-        "phasesTitle": "Project Phases",
-        "round": "Round {index}",
-        "phasesEmpty": "No acceptance / payment phases yet.",
         "kind": {
           "CONTRACT": "Contract",
           "ADDENDUM": "Contract Addendum",
@@ -3173,8 +3176,7 @@
           "CLOSED_WON": "Closed Won",
           "CLOSED_LOST": "Closed Lost"
         },
-        "customersCenter": "Customers",
-        "empty": "No data for the selected period."
+        "customersCenter": "Customers"
       }
     },
     "leads": {

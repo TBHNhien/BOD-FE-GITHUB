@@ -38,7 +38,7 @@ export const GeneralFieldGrowthCard = ({
                 />
               </span>
               <span className="text-foreground text-right text-xs font-bold tabular-nums">
-                {val !== null ? formatBillionVnd(val) : "—"}
+                {formatBillionVnd(val)}
               </span>
             </li>
           );

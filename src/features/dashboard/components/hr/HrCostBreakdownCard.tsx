@@ -38,7 +38,7 @@ interface HrCostBreakdownCardProps {
 
 /**
  * Chi phí bình quân / nhân sự và cơ cấu đãi ngộ 4 mục:
- * lấy trực tiếp từ `hr.personnelCost` đã nhập; thiếu thì fallback sang BE `PERSONNEL`, chưa có thì hiện "—".
+ * lấy trực tiếp từ `hr.personnelCost` đã nhập; thiếu thì fallback sang BE `PERSONNEL`, chưa có thì hiện 0.
  */
 export const HrCostBreakdownCard = ({
   entered,
@@ -72,17 +72,13 @@ export const HrCostBreakdownCard = ({
           <div className="flex flex-col items-start pb-3 @min-[22rem]:pr-4 @min-[22rem]:pb-0">
             <p className="text-muted-foreground text-xs font-medium">{t("perEmployeePeriod")}</p>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {derived.costPerEmployeePeriodVnd !== null
-                ? formatVndCurrency(derived.costPerEmployeePeriodVnd)
-                : "—"}
+              {formatVndCurrency(derived.costPerEmployeePeriodVnd)}
             </p>
           </div>
           <div className="flex flex-col items-start pt-3 @min-[22rem]:pt-0 @min-[22rem]:pl-4">
             <p className="text-muted-foreground text-xs font-medium">{t("perEmployeeMonthly")}</p>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {derived.costPerEmployeeMonthlyVnd !== null
-                ? formatVndCurrency(derived.costPerEmployeeMonthlyVnd)
-                : "—"}
+              {formatVndCurrency(derived.costPerEmployeeMonthlyVnd)}
             </p>
           </div>
         </div>
@@ -101,16 +97,10 @@ export const HrCostBreakdownCard = ({
                 <span>{t(`categories.${item.key}`)}</span>
               </span>
               <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                {item.amountVnd !== null ? (
-                  <>
-                    {formatVndCurrency(item.amountVnd)}{" "}
-                    <span className="text-muted-foreground font-medium">
-                      ({formatDecimal(item.percent ?? 0)}%)
-                    </span>
-                  </>
-                ) : (
-                  "—"
-                )}
+                {formatVndCurrency(item.amountVnd)}{" "}
+                <span className="text-muted-foreground font-medium">
+                  ({formatDecimal(item.percent ?? 0)}%)
+                </span>
               </span>
             </div>
             <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full" aria-hidden>

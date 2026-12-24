@@ -91,11 +91,7 @@ export const ExecutiveKpiGrid = ({
         mock={effectiveFinance.netCashflowStatus !== "actual"}
         iconTone="primary"
         label={t("netCashflow")}
-        value={
-          effectiveFinance.netCashflowVnd !== null
-            ? formatSignedVnd(effectiveFinance.netCashflowVnd)
-            : "—"
-        }
+        value={formatSignedVnd(effectiveFinance.netCashflowVnd ?? 0)}
         icon={<Banknote className="size-4" />}
       />
     </div>

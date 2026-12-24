@@ -31,7 +31,7 @@ interface SaasPortfolioSummaryCardProps {
   className?: string;
 }
 
-/** Danh mục sản phẩm SaaS: ưu tiên ARR thật từ BE → thuê bao đã nhập (MRR × 12, top sản phẩm); thiếu hiện "—". */
+/** Danh mục sản phẩm SaaS: ưu tiên ARR thật từ BE → thuê bao đã nhập (MRR × 12, top sản phẩm); thiếu hiện 0. */
 export const SaasPortfolioSummaryCard = ({
   overview,
   portfolio,
@@ -88,7 +88,7 @@ export const SaasPortfolioSummaryCard = ({
           <div className="flex flex-col items-start py-3 @min-[22rem]:px-3 @min-[22rem]:py-0">
             <span className="text-muted-foreground text-xs font-medium">{t("totalArr")}</span>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {totalArrVnd !== null ? formatVndCurrency(totalArrVnd) : "—"}
+              {formatVndCurrency(totalArrVnd)}
             </p>
           </div>
           <div className="flex flex-col items-start pt-3 @min-[22rem]:pt-0 @min-[22rem]:pl-3">
@@ -105,7 +105,7 @@ export const SaasPortfolioSummaryCard = ({
               </p>
             ) : (
               <p className="text-muted-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-                —
+                {formatSignedPercent(null)}
               </p>
             )}
           </div>
@@ -160,28 +160,28 @@ export const SaasCustomerGroupCard = ({ groups, className }: SaasCustomerGroupCa
     {
       key: "current",
       label: t("current"),
-      value: groups.current !== null ? formatNumber(groups.current) : "—",
+      value: formatNumber(groups.current),
       boxClass: "border-chart-4/50 bg-chart-4/8",
       labelClass: "text-chart-4",
     },
     {
       key: "new",
       label: t("new"),
-      value: groups.newCount !== null ? `+${formatNumber(groups.newCount)}` : "—",
+      value: `+${formatNumber(groups.newCount)}`,
       boxClass: "border-success/50 bg-success-soft/45",
       labelClass: "text-success",
     },
     {
       key: "renewed",
       label: t("renewed"),
-      value: groups.renewed !== null ? formatNumber(groups.renewed) : "—",
+      value: formatNumber(groups.renewed),
       boxClass: "border-warning/50 bg-warning-soft/70",
       labelClass: "text-warning",
     },
     {
       key: "churned",
       label: t("churned"),
-      value: groups.churned !== null ? formatNumber(groups.churned) : "—",
+      value: formatNumber(groups.churned),
       boxClass: "border-destructive/50 bg-destructive/8",
       labelClass: "text-destructive",
     },
@@ -215,15 +215,13 @@ export const SaasCustomerGroupCard = ({ groups, className }: SaasCustomerGroupCa
         <span className="text-muted-foreground">
           {t("activeTotal")}:{" "}
           <span className="text-foreground font-semibold tabular-nums">
-            {groups.current !== null ? formatNumber(groups.current) : "—"}
+            {formatNumber(groups.current)}
           </span>
         </span>
         <span className="text-muted-foreground">
           {t("nrr")}:{" "}
           <span className="text-success font-bold tabular-nums">
-            {groups.netRetentionPercent !== null
-              ? `${formatDecimal(groups.netRetentionPercent)}%`
-              : "—"}
+            {`${formatDecimal(groups.netRetentionPercent)}%`}
           </span>
         </span>
       </div>
@@ -238,7 +236,7 @@ interface SaasPnlPricingCardProps {
 
 /**
  * P&L sản phẩm SaaS (doanh thu = Σ MRR các tháng kỳ) & phân bổ gói bảng giá.
- * Khi chưa có dữ liệu nhập ⇒ hiện "—" (không dùng số mẫu mâu thuẫn).
+ * Khi chưa có dữ liệu nhập ⇒ hiện 0 (không dùng số mẫu mâu thuẫn).
  */
 export const SaasPnlPricingCard = ({ pillar, className }: SaasPnlPricingCardProps) => {
   const t = useTranslations("overview.general.saasPillar.pnlPricingCard");
@@ -252,13 +250,13 @@ export const SaasPnlPricingCard = ({ pillar, className }: SaasPnlPricingCardProp
           <div className="flex flex-col items-start pb-3 @min-[24rem]:pr-3 @min-[24rem]:pb-0">
             <span className="text-muted-foreground text-xs font-medium">{t("revenue")}</span>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {pnl.revenueVnd !== null ? formatVndCurrency(pnl.revenueVnd) : "—"}
+              {formatVndCurrency(pnl.revenueVnd)}
             </p>
           </div>
           <div className="flex flex-col items-start py-3 @min-[24rem]:px-3 @min-[24rem]:py-0">
             <span className="text-muted-foreground text-xs font-medium">{t("cost")}</span>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {pnl.costVnd !== null ? formatVndCurrency(pnl.costVnd) : "—"}
+              {formatVndCurrency(pnl.costVnd)}
             </p>
           </div>
           <div className="flex flex-col items-start pt-3 @min-[24rem]:pt-0 @min-[24rem]:pl-3">
@@ -269,12 +267,10 @@ export const SaasPnlPricingCard = ({ pillar, className }: SaasPnlPricingCardProp
                 pnl.profitVnd !== null && pnl.profitVnd < 0 ? "text-destructive" : "text-success",
               )}
             >
-              {pnl.profitVnd !== null ? formatVndCurrency(pnl.profitVnd) : "—"}
+              {formatVndCurrency(pnl.profitVnd)}
             </p>
             <span className="text-muted-foreground mt-0.5 text-xs tabular-nums">
-              {pnl.grossMarginPercent !== null
-                ? t("marginHint", { value: formatDecimal(pnl.grossMarginPercent) })
-                : "—"}
+              {t("marginHint", { value: formatDecimal(pnl.grossMarginPercent) })}
             </span>
           </div>
         </div>
@@ -295,16 +291,10 @@ export const SaasPnlPricingCard = ({ pillar, className }: SaasPnlPricingCardProp
                   <span>{t(`tiers.${tier.code}`)}</span>
                 </span>
                 <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                  {tier.customerCount !== null ? (
-                    <>
-                      {t("customersCount", { count: formatNumber(tier.customerCount) })}{" "}
-                      <span className="text-muted-foreground font-medium">
-                        ({tier.revenueSharePercent ?? 0}%)
-                      </span>
-                    </>
-                  ) : (
-                    "—"
-                  )}
+                  {t("customersCount", { count: formatNumber(tier.customerCount) })}{" "}
+                  <span className="text-muted-foreground font-medium">
+                    ({tier.revenueSharePercent ?? 0}%)
+                  </span>
                 </span>
               </div>
               <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full" aria-hidden>

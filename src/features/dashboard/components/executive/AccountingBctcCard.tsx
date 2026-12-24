@@ -44,14 +44,12 @@ export const AccountingBctcCard = ({ data, className }: AccountingBctcCardProps)
             <div className="min-w-0">
               <p className="text-foreground text-sm font-medium">{t("totalAssets")}</p>
               <p className="text-muted-foreground text-xs tabular-nums">
-                {data.currentAssetsBillion !== null
-                  ? t("currentAssetsHint", { value: formatBillionVnd(data.currentAssetsBillion) })
-                  : "—"}
+                {t("currentAssetsHint", { value: formatBillionVnd(data.currentAssetsBillion) })}
               </p>
             </div>
           </div>
           <span className="text-foreground shrink-0 text-lg font-bold tracking-tight tabular-nums">
-            {data.totalAssetsBillion !== null ? formatBillionVnd(data.totalAssetsBillion) : "—"}
+            {formatBillionVnd(data.totalAssetsBillion)}
           </span>
         </li>
 
@@ -61,16 +59,12 @@ export const AccountingBctcCard = ({ data, className }: AccountingBctcCardProps)
             <div className="min-w-0">
               <p className="text-foreground text-sm font-medium">{t("totalLiabilities")}</p>
               <p className="text-muted-foreground text-xs tabular-nums">
-                {data.debtToAssetPercent !== null
-                  ? t("debtRatioHint", { value: formatDecimal(data.debtToAssetPercent) })
-                  : "—"}
+                {t("debtRatioHint", { value: formatDecimal(data.debtToAssetPercent) })}
               </p>
             </div>
           </div>
           <span className="text-foreground shrink-0 text-lg font-bold tracking-tight tabular-nums">
-            {data.totalLiabilitiesBillion !== null
-              ? formatBillionVnd(data.totalLiabilitiesBillion)
-              : "—"}
+            {formatBillionVnd(data.totalLiabilitiesBillion)}
           </span>
         </li>
 
@@ -93,7 +87,7 @@ export const AccountingBctcCard = ({ data, className }: AccountingBctcCardProps)
             </div>
           </div>
           <span className="text-foreground shrink-0 text-lg font-bold tracking-tight tabular-nums">
-            {data.equityBillion !== null ? formatBillionVnd(data.equityBillion) : "—"}
+            {formatBillionVnd(data.equityBillion)}
           </span>
         </li>
       </ul>
@@ -105,9 +99,7 @@ export const AccountingBctcCard = ({ data, className }: AccountingBctcCardProps)
             : data.periodLabel}
         </span>
         <span className="text-foreground font-semibold tabular-nums">
-          {data.currentRatio !== null
-            ? t("currentRatio", { value: formatDecimal(data.currentRatio) })
-            : "—"}
+          {t("currentRatio", { value: formatDecimal(data.currentRatio) })}
         </span>
       </div>
     </SectionCard>

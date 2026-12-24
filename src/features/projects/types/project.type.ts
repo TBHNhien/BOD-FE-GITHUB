@@ -230,7 +230,7 @@ export interface ProjectCostBreakdownItem {
   amount?: number | string | null;
   /** Số người dùng tự nhập — nguồn duy nhất để nạp ô nhập. `null` = để trống (dùng đề xuất), `0` = nhập 0. */
   configuredAmount?: number | string | null;
-  /** Đề xuất BE tính (chỉ INFRA_CLOUD / OPERATIONS) = Σ từng tháng (chi phí doanh nghiệp ÷ số dự án/CĐS hoạt động). */
+  /** Đề xuất BE tính (chỉ INFRA_CLOUD / OPERATIONS) = Σ từng tháng (chi phí doanh nghiệp × số ngày dự án hoạt động ÷ tổng số ngày hoạt động của các Dự án & CĐS). */
   suggestedAmount?: number | string | null;
   /** `true` khi đang áp dụng số đề xuất (`configuredAmount = null` và có `suggestedAmount`). */
   isSuggested?: boolean | null;
@@ -239,8 +239,12 @@ export interface ProjectCostBreakdownItem {
 /** Một tháng trong chi phí đề xuất cộng dồn; BE tính sẵn, FE chỉ hiển thị công thức. */
 export interface ProjectSuggestedCostMonth {
   periodStart: string;
-  /** Số Dự án & CĐS hoạt động trong tháng (mẫu số). */
+  /** Số Dự án & CĐS hoạt động trong tháng (mẫu số của công thức cũ; BE mới chỉ còn để chú thích). */
   activeProjectCount: number;
+  /** Số ngày dự án này hoạt động trong tháng (tử số ngày); BE bản cũ chưa trả. */
+  projectActiveDays?: number | null;
+  /** Tổng số ngày hoạt động của mọi Dự án & CĐS trong tháng (mẫu số ngày); BE bản cũ chưa trả. */
+  totalActiveDays?: number | null;
   /** Chi phí doanh nghiệp của tháng (tử số); `null` = tháng chưa nhập. */
   infraCloudCompanyExpense?: number | string | null;
   operationsCompanyExpense?: number | string | null;
@@ -256,6 +260,8 @@ export interface ProjectFinancialDetails {
     /** Tháng đầu / tháng cuối được cộng vào chi phí đề xuất (tháng khởi động → tháng hiện tại hoặc kết thúc thực tế). */
     suggestedPeriodStart?: string | null;
     suggestedPeriodEnd?: string | null;
+    /** Số tháng được cộng vào chi phí đề xuất. */
+    suggestedActiveMonthCount?: number | null;
     /** Số Dự án & CĐS đang hoạt động của tháng CUỐI; mẫu số từng tháng nằm ở `suggestedMonthlyBreakdown`. */
     activeProjectCount?: number | null;
     suggestedMonthlyBreakdown?: ProjectSuggestedCostMonth[] | null;
@@ -491,6 +497,9 @@ export interface ProjectPhase {
   plannedEndDate: string | null;
   actualStartDate: string | null;
   actualEndDate: string | null;
+  /** Ngày nghiệm thu thực tế; quyết định tháng ghi nhận doanh thu. */
+  actualAcceptanceDate?: string | null;
+  /** Ngày NHẬN TIỀN (tên field của BE dễ nhầm với ngày nghiệm thu); quyết định tháng thực thu. */
   acceptedDate: string | null;
   notes: string | null;
   createdAt: string;
@@ -523,6 +532,7 @@ export interface ProjectPhase {
 
 /**
  * Một lần lưu giai đoạn (FE_PROJECT_RECEIPT_FINANCE_CONTRACT). Bỏ field = giữ nguyên, `null` = xoá giá trị.
+ * `paymentStatus` do BE tự tính từ thực thu, không gửi (POST có field này bị trả 400).
  * BE từ chối (không âm thầm bỏ qua) `revenue`, `actualCost`, `paidAmount`, `monthlyCash`, `% tiến độ`,
  * nên các field đó không còn trong payload.
  */
@@ -537,11 +547,11 @@ export interface ProjectPhaseWritePayload {
   /** Ngày bắt đầu / kết thúc chỉ để tham khảo, không phân bổ tài chính. */
   actualStartDate?: string | null;
   actualEndDate?: string | null;
-  /** Mốc nhận tiền của toàn bộ thực thu hiện hành; quyết định tháng của doanh thu/thực thu. */
+  /** Ngày nghiệm thu thực tế; quyết định tháng ghi nhận doanh thu. Độc lập với `acceptedDate`. */
+  actualAcceptanceDate?: string | null;
+  /** Ngày nhận tiền của toàn bộ thực thu hiện hành; quyết định tháng thực thu. */
   acceptedDate?: string | null;
   notes?: string | null;
-  /** Bỏ field = giữ lựa chọn cũ, `null` = xoá lựa chọn. Không gửi chuỗi rỗng (BE trả 400). */
-  paymentStatus?: ProjectPhasePaymentStatus | null;
 }
 
 export type ProjectPhaseCreatePayload = ProjectPhaseWritePayload;

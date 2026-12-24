@@ -25,6 +25,7 @@ import {
   type ProjectDetail,
   type ProjectPhase,
   type ProjectPhaseCreatePayload,
+  type ProjectPhaseUpdatePayload,
   type ProjectProgressWritePayload,
   type ProjectResourcesPayload,
   type ProjectUpdatePayload,
@@ -557,6 +558,7 @@ export const phaseSchema = z
     notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
     actualStartDate: optionalDate,
     actualEndDate: optionalDate,
+    actualAcceptanceDate: optionalDate,
     acceptedDate: optionalDate,
   })
   .superRefine((values, ctx) => {
@@ -568,7 +570,23 @@ export const phaseSchema = z
       ],
       ctx,
     );
-    // Ngày bắt đầu/kết thúc chỉ để tham khảo; ngày nghiệm thu/nhận tiền không bị ràng buộc với hai ngày này.
+    // Ngày nghiệm thu và ngày nhận tiền độc lập nhau, chỉ không được sau hôm nay (giờ Việt Nam).
+    const today = todayInBusinessZone();
+    if (values.actualAcceptanceDate > today) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày nghiệm thu không được sau hôm nay.",
+        path: ["actualAcceptanceDate"],
+      });
+    }
+    if (values.acceptedDate > today) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày nhận tiền không được sau hôm nay.",
+        path: ["acceptedDate"],
+      });
+    }
+    // Ngày bắt đầu/kết thúc chỉ để tham khảo.
     if (
       values.actualStartDate &&
       values.actualEndDate &&
@@ -593,6 +611,7 @@ export const PHASE_FORM_DEFAULTS: PhaseFormValues = {
   notes: "",
   actualStartDate: "",
   actualEndDate: "",
+  actualAcceptanceDate: "",
   acceptedDate: "",
 };
 
@@ -605,6 +624,7 @@ export const PHASE_FORM_FIELD_MAP: Record<string, Path<PhaseFormValues>> = {
   Notes: "notes",
   ActualStartDate: "actualStartDate",
   ActualEndDate: "actualEndDate",
+  ActualAcceptanceDate: "actualAcceptanceDate",
   AcceptedDate: "acceptedDate",
 };
 
@@ -632,32 +652,61 @@ export const toPhaseFormValues = (phase: ProjectPhase): PhaseFormValues => ({
   notes: phase.notes ?? "",
   actualStartDate: phase.actualStartDate ?? "",
   actualEndDate: phase.actualEndDate ?? "",
+  actualAcceptanceDate: phase.actualAcceptanceDate ?? "",
   acceptedDate: phase.acceptedDate ?? "",
 });
 
 /**
- * Bỏ field = giữ nguyên, `null` = xoá. Ô tiền để trống ⇒ `null` (không bao giờ tự gửi 0).
- * Riêng Thực thu của Phase legacy/Phase mới tạo: để trống thì BỎ field, để không xoá số cũ
- * và không chuyển Phase sang mô hình mới khi người dùng chưa xác nhận số tiền.
+ * Tạo giai đoạn. Thực thu để trống thì BỎ field (chưa xác nhận số tiền, không tự gửi 0).
+ * `acceptedDate` là ngày nhận tiền nên cần `Project.FinanceUpdate` như các ô tiền.
  */
-export const toPhaseWrite = (
+export const toPhaseCreate = (
   values: PhaseFormValues,
   expectedProjectRevision: number,
-  options: { includeMoney: boolean; omitEmptyReceived?: boolean },
+  options: { includeMoney: boolean },
 ): ProjectPhaseCreatePayload => {
   const payload: ProjectPhaseCreatePayload = {
     expectedProjectRevision,
     name: values.name.trim(),
     status: values.status,
-    paymentStatus: values.paymentStatus === PHASE_PAYMENT_STATUS_NONE ? null : values.paymentStatus,
     actualStartDate: emptyToNull(values.actualStartDate),
     actualEndDate: emptyToNull(values.actualEndDate),
-    acceptedDate: emptyToNull(values.acceptedDate),
+    actualAcceptanceDate: emptyToNull(values.actualAcceptanceDate),
     notes: emptyToNull(values.notes),
   };
   if (options.includeMoney) {
     payload.contractValue = toOptionalApiNumber(values.contractValue);
-    if (values.receivedAmount.length > 0 || !options.omitEmptyReceived) {
+    if (values.acceptedDate) payload.acceptedDate = values.acceptedDate;
+    if (values.receivedAmount) payload.receivedAmount = toOptionalApiNumber(values.receivedAmount);
+  }
+  return payload;
+};
+
+/**
+ * Sửa giai đoạn: chỉ gửi ô người dùng đã sửa. Bỏ field = giữ nguyên, `null` = xoá.
+ * Gửi thừa `acceptedDate` / `receivedAmount` làm BE đòi quyền tài chính và ghi thêm bản ghi thực thu.
+ */
+export const toPhaseUpdate = (
+  values: PhaseFormValues,
+  dirtyFields: Partial<Record<keyof PhaseFormValues, boolean>>,
+  expectedProjectRevision: number,
+  options: { includeMoney: boolean },
+): ProjectPhaseUpdatePayload => {
+  const payload: ProjectPhaseUpdatePayload = { expectedProjectRevision };
+  if (dirtyFields.name) payload.name = values.name.trim();
+  if (dirtyFields.status) payload.status = values.status;
+  if (dirtyFields.actualStartDate) payload.actualStartDate = emptyToNull(values.actualStartDate);
+  if (dirtyFields.actualEndDate) payload.actualEndDate = emptyToNull(values.actualEndDate);
+  if (dirtyFields.actualAcceptanceDate) {
+    payload.actualAcceptanceDate = emptyToNull(values.actualAcceptanceDate);
+  }
+  if (dirtyFields.acceptedDate) payload.acceptedDate = emptyToNull(values.acceptedDate);
+  if (dirtyFields.notes) payload.notes = emptyToNull(values.notes);
+  if (options.includeMoney) {
+    if (dirtyFields.contractValue) {
+      payload.contractValue = toOptionalApiNumber(values.contractValue);
+    }
+    if (dirtyFields.receivedAmount) {
       payload.receivedAmount = toOptionalApiNumber(values.receivedAmount);
     }
   }
@@ -738,6 +787,7 @@ export const canDeletePhase = (phase: ProjectPhase): boolean => {
     (phase.progressPercent == null || phase.progressPercent === 0) &&
     phase.actualStartDate === null &&
     phase.actualEndDate === null &&
+    phase.actualAcceptanceDate == null &&
     phase.acceptedDate === null &&
     !hasMoney
   );

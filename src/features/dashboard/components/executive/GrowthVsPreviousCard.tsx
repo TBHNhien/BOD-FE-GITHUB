@@ -30,10 +30,7 @@ export const GrowthVsPreviousCard = ({
       icon: Layers,
       label: t("revenue"),
       value: effectiveFinance.revenueGrowthPercent,
-      text:
-        effectiveFinance.revenueGrowthPercent !== null
-          ? formatSignedPercent(effectiveFinance.revenueGrowthPercent)
-          : "—",
+      text: formatSignedPercent(effectiveFinance.revenueGrowthPercent),
       badIfUp: false,
     },
     {
@@ -41,7 +38,7 @@ export const GrowthVsPreviousCard = ({
       icon: Layers,
       label: t("cost"),
       value: growth.costPercent,
-      text: growth.costPercent !== null ? formatSignedPercent(growth.costPercent) : "—",
+      text: formatSignedPercent(growth.costPercent),
       badIfUp: true,
     },
     {
@@ -49,10 +46,7 @@ export const GrowthVsPreviousCard = ({
       icon: ChartColumn,
       label: t("profit"),
       value: effectiveFinance.profitGrowthPercent,
-      text:
-        effectiveFinance.profitGrowthPercent !== null
-          ? formatSignedPercent(effectiveFinance.profitGrowthPercent)
-          : "—",
+      text: formatSignedPercent(effectiveFinance.profitGrowthPercent),
       badIfUp: false,
     },
     {
@@ -60,12 +54,9 @@ export const GrowthVsPreviousCard = ({
       icon: Percent,
       label: t("margin"),
       value: marginPoints,
-      text:
-        marginPoints !== null
-          ? t("points", {
-              value: `${marginPoints >= 0 ? "+" : "−"}${formatDecimal(Math.abs(marginPoints))}`,
-            })
-          : "—",
+      text: t("points", {
+        value: `${(marginPoints ?? 0) >= 0 ? "+" : "−"}${formatDecimal(Math.abs(marginPoints ?? 0))}`,
+      }),
       badIfUp: false,
     },
   ];

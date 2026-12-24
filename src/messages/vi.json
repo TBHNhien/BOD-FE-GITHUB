@@ -90,9 +90,10 @@
       "startDate": "Ngày khởi động dự án, dùng cho khối Phân Bổ Khách Hàng Theo Mảng.",
       "plannedEndDate": "Phải sau hoặc bằng Ngày khởi động.",
       "commissionAmount": "Nhập khi đã chốt thắng với khách. Chỉ chi một lần: hệ thống ghi vào chi phí của tháng Ngày khởi động, cộng vào Cơ Cấu Chi Phí của dự án và khoản Hoa Hồng ở màn Quản Trị. Nhập % hoặc số tiền, ô còn lại tự tính theo giá trị hợp đồng chưa thuế.",
-      "phaseContractValue": "Giá trị hợp đồng của giai đoạn (chưa VAT), hiện ở khối Giai Đoạn Dự Án.",
-      "receivedAmount": "Tiền đã thu của giai đoạn (chưa VAT). Doanh thu = tổng Thực thu của các giai đoạn có Ngày nghiệm thu / nhận tiền trong kỳ. Dự án có giai đoạn chưa nhập Thực thu sẽ bị bỏ qua trên biểu đồ Doanh Thu.",
-      "acceptedDate": "Quyết định Thực thu của giai đoạn được tính vào tháng nào trên các báo cáo doanh thu.",
+      "phaseContractValue": "Giá trị hợp đồng của giai đoạn (chưa VAT).",
+      "receivedAmount": "Tiền đã thu của giai đoạn (chưa VAT). Doanh thu = tổng Thực thu của các giai đoạn có Ngày nghiệm thu trong kỳ. Dự án có giai đoạn chưa nhập Thực thu sẽ bị bỏ qua trên biểu đồ Doanh Thu.",
+      "actualAcceptanceDate": "Quyết định doanh thu của giai đoạn được ghi nhận vào tháng nào. Để trống thì giai đoạn chưa được ghi nhận doanh thu.",
+      "acceptedDate": "Quyết định Thực thu của giai đoạn được tính vào tháng nào. Không ảnh hưởng tháng ghi nhận doanh thu.",
       "contractValue": "Giá trị hợp đồng chưa thuế. Đây là số của hợp đồng được dùng để tính trên các màn BOD.",
       "signedDate": "Ngày ký hợp đồng chính. Khối Phân Bổ Khách Hàng Theo Mảng dùng ngày này khi dự án chưa có Ngày khởi động.",
       "valueDelta": "Số tiền làm tăng (+) hoặc giảm (−) giá trị hợp đồng.",
@@ -100,8 +101,8 @@
       "scheduleStatus": "Tình trạng so với kế hoạch, dùng cho khối Tình Trạng trên màn Dự Án.",
       "personnelCost": "Không nhập tay: hệ thống tự tính = Σ Số lượng × Chi phí mặc định của từng vai trò trong Cơ Cấu Nhân Sự.",
       "otherCost": "Chi phí khác của dự án, cộng vào tổng Cơ Cấu Chi Phí.",
-      "infraCloudCost": "Chi phí hạ tầng, máy chủ và dịch vụ cloud của dự án. Số đề xuất = khoản Hạ tầng & Cloud trong Chi phí doanh nghiệp của từng tháng ÷ số dự án/CĐS hoạt động tháng đó, cộng từ tháng khởi động đến tháng hiện tại (hoặc tháng kết thúc thực tế). Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
-      "operationsCost": "Chi phí vận hành phân bổ cho dự án. Số đề xuất = khoản Vận hành trong Chi phí doanh nghiệp của từng tháng ÷ số dự án/CĐS hoạt động tháng đó, cộng từ tháng khởi động đến tháng hiện tại (hoặc tháng kết thúc thực tế). Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "infraCloudCost": "Chi phí hạ tầng, máy chủ và dịch vụ cloud của dự án. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
+      "operationsCost": "Chi phí vận hành phân bổ cho dự án. Đã lưu thì giữ số bạn nhập; xoá trắng rồi Lưu để quay về số đề xuất.",
       "actualEndDate": "Ngày dự án thực sự kết thúc. Khi có ngày này, màn BOD hiện nó thay cho Ngày kết thúc dự kiến.",
       "description": "Tóm tắt phạm vi và bối cảnh dự án. Màn BOD dùng nội dung này khi Mục tiêu dự án để trống.",
       "objective": "Kết quả dự án cần đạt, hiện ở Thông Tin Dự Án trên màn BOD. Để trống thì màn BOD lấy Mô tả.",
@@ -181,9 +182,9 @@
     },
     "expense": {
       "PERSONNEL": "Lương, thưởng, bảo hiểm và các khoản cho nhân sự toàn công ty. Vào lát Nhân sự của biểu đồ Chi Phí.",
-      "INFRASTRUCTURE_CLOUD": "Máy chủ, cloud, tên miền, phần mềm dùng chung. Vào lát Hạ tầng của biểu đồ Chi Phí và được chia đều làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
+      "INFRASTRUCTURE_CLOUD": "Máy chủ, cloud, tên miền, phần mềm dùng chung. Vào lát Hạ tầng của biểu đồ Chi Phí và được phân bổ theo số ngày hoạt động làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
       "EQUIPMENT_IOT": "Thiết bị và phần cứng IoT. Vào lát Hạ tầng của biểu đồ Chi Phí, không chia về dự án.",
-      "OPERATIONS": "Chi phí vận hành công ty như văn phòng, điện nước. Vào lát Vận hành của biểu đồ Chi Phí và được chia đều làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
+      "OPERATIONS": "Chi phí vận hành công ty như văn phòng, điện nước. Vào lát Vận hành của biểu đồ Chi Phí và được phân bổ theo số ngày hoạt động làm chi phí đề xuất cho các dự án/CĐS đang hoạt động.",
       "COMMISSION": "Hoa hồng bán hàng. Vào lát Hoa hồng của biểu đồ Chi Phí, không chia về dự án.",
       "OTHER": "Khoản chi không thuộc nhóm nào ở trên. Vào lát Khác của biểu đồ Chi Phí. Có số thì phải điền ghi chú.",
       "custom": "Nhóm chi phí tự tạo. Vẫn cộng vào tổng Chi phí và gộp vào lát Khác của biểu đồ Chi Phí."
@@ -738,13 +739,16 @@
         "plannedEndDate": "Kết thúc kế hoạch",
         "actualStartDate": "Bắt đầu (tham khảo)",
         "actualEndDate": "Kết thúc (tham khảo)",
-        "acceptedDate": "Ngày nghiệm thu / nhận tiền",
+        "actualAcceptanceDate": "Ngày nghiệm thu",
+        "acceptedDate": "Ngày nhận tiền",
         "contractValue": "Giá trị HĐ giai đoạn (chưa VAT)",
         "receivable": "Công nợ giai đoạn",
         "receivedAmount": "Thực thu (chưa VAT)"
       },
+      "noChanges": "Không có thay đổi để lưu.",
       "legacyNotice": "Giai đoạn này còn số tài chính cũ (có thể gồm VAT). Ô Thực thu để trống; nhập Thực thu chưa VAT để chuyển sang mô hình mới, số cũ vẫn được giữ trong lịch sử.",
-      "datesHint": "Ngày nghiệm thu / nhận tiền là mốc nhận toàn bộ Thực thu và quyết định tháng của doanh thu; để trống thì số chỉ nằm trong tổng hiện tại."
+      "acceptanceDateMissing": "Chưa nhập ngày nghiệm thu",
+      "datesHint": "Ngày nghiệm thu quyết định tháng ghi nhận doanh thu, Ngày nhận tiền quyết định tháng thực thu. Hai ngày nhập độc lập và có thể để trống."
     },
     "phaseStatus": {
       "PLANNED": "Lập kế hoạch (cũ)",
@@ -812,7 +816,7 @@
       "statusChangeReason": "Lý do điều chỉnh trạng thái",
       "customer": "Khách hàng",
       "customerRepresentative": "Đại diện khách hàng",
-      "dxCustomer": "Khách hàng chuyển đổi số"
+      "dxCustomer": "Khách Hàng Chuyển Đổi Số"
     },
     "status": {
       "on_track": "Đúng tiến độ",
@@ -925,10 +929,13 @@
       "breakdownTotalIncomplete": "Tổng cơ cấu (chưa đủ số liệu các nhóm) {value}",
       "suggestedAmount": "(Số tiền đề xuất: {value})",
       "useSuggested": "Dùng đề xuất",
-      "suggestedHint": "Đề xuất T{month}: {value} (chia đều cho {count} dự án/CĐS hoạt động).",
-      "suggestedFormula": "Đề xuất = chi phí doanh nghiệp ÷ số dự án, {months, plural, =1 {tháng {period}} other {cộng các tháng {period}}}:",
-      "suggestedFormulaMonth": "T{period}: {expense} ÷ {count}{months, plural, =1 {} other { × # tháng}}",
-      "suggestedFormulaNoExpense": "T{period}: chưa nhập",
+      "suggestedHint": "Đề xuất tháng {month}: {value} (chia đều cho {count} dự án/CĐS hoạt động).",
+      "suggestedFormula": "Đề xuất = chi phí doanh nghiệp × số ngày dự án hoạt động ÷ tổng số ngày hoạt động, {months, plural, =1 {tháng {period}} other {cộng các tháng {period}}}:",
+      "suggestedFormulaMonth": "Tháng {period}: {expense} × {projectDays} ngày dự án hoạt động ÷ {totalDays} ngày hoạt động của tất cả dự án/CĐS = {result}",
+      "suggestedFormulaByCount": "Đề xuất = chi phí doanh nghiệp ÷ số dự án, {months, plural, =1 {tháng {period}} other {cộng các tháng {period}}}:",
+      "suggestedFormulaMonthByCount": "Tháng {period}: {expense} ÷ {count} dự án/CĐS hoạt động = {result}",
+      "suggestedNeedStartDate": "Cần nhập Ngày khởi động của dự án để tính chi phí đề xuất.",
+      "suggestedFormulaNoExpense": "Tháng {period}: chưa nhập chi phí doanh nghiệp",
       "suggestedMissing": "Chưa có chi phí doanh nghiệp tháng {month}."
     },
     "documents": {
@@ -1366,7 +1373,7 @@
       }
     },
     "dx": {
-      "title": "Chuyển đổi số",
+      "title": "Chuyển Đổi Số",
       "subtitle": "Dự án Chuyển Đổi Số: cùng form, hợp đồng, giai đoạn và tài chính như Quản lý dự án. Khách hàng chính phải là khách hàng chuyển đổi số.",
       "customerRequired": "Chọn khách hàng chuyển đổi số cho dự án."
     }
@@ -2165,7 +2172,7 @@
         "CrmOpportunity": "Cơ hội CRM",
         "CrmCustomer": "Khách hàng CRM",
         "CrmAnalytics": "Phân tích CRM",
-        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số",
+        "DigitalTransformationRevenue": "Doanh Thu Chuyển Đổi Số",
         "AccountingDocument": "Hồ sơ kế toán",
         "Document": "Tài liệu",
         "DocumentFolder": "Thư mục tài liệu"
@@ -2181,7 +2188,7 @@
       "screens": {
         "dashboards": "Xem 3 màn tổng quan (Quản trị · Nhân sự · Kinh doanh)",
         "hr": "Nhân sự – dữ liệu HRM",
-        "general": "Kinh doanh – doanh thu chuyển đổi số",
+        "general": "Kinh Doanh – Doanh Thu Chuyển Đổi Số",
         "projects": "Dự án (Tổng quan · Chi tiết)",
         "products": "Sản phẩm MebiOS (Tổng quan · Chi tiết)",
         "aiAgents": "AI Agent",
@@ -2544,7 +2551,7 @@
       "delayed": "Chậm tiến độ"
     },
     "sectors": {
-      "digital": "Chuyển đổi số",
+      "digital": "Chuyển Đổi Số",
       "aiot": "AIoT / Thủy sản",
       "infra": "Hạ tầng / AIDC",
       "agri": "Nông nghiệp xanh",
@@ -2641,8 +2648,7 @@
       "provinceRevenueCard": {
         "title": "Doanh Thu Theo Tỉnh",
         "aria": "Doanh Thu Theo Tỉnh",
-        "center": "Doanh Thu",
-        "other": "Khác"
+        "center": "Doanh Thu"
       },
       "dxIndustryRevenueCard": {
         "title": "Doanh Thu Theo Lĩnh Vực",
@@ -2742,7 +2748,7 @@
         "costLegend": "Chi phí",
         "profitLegend": "Lợi nhuận",
         "noData": "Chưa có số tài chính lũy kế trong năm này.",
-        "unassigned": "{count} giai đoạn chưa có ngày nghiệm thu / nhận tiền nên chỉ nằm trong tổng hiện tại, chưa xếp vào tháng nào."
+        "unassigned": "{count} giai đoạn chưa có ngày nghiệm thu hoặc ngày nhận tiền nên chỉ nằm trong tổng hiện tại, chưa xếp vào tháng nào."
       },
       "costs": {
         "title": "Cơ Cấu Chi Phí",
@@ -2849,9 +2855,6 @@
         "viewFile": "Xem File",
         "downloadFile": "Tải File",
         "groupEmpty": "Chưa có hồ sơ.",
-        "phasesTitle": "Giai Đoạn Dự Án",
-        "round": "Đợt {index}",
-        "phasesEmpty": "Dự án chưa có giai đoạn nghiệm thu / thanh toán.",
         "kind": {
           "CONTRACT": "Hợp Đồng",
           "ADDENDUM": "Phụ Lục Hợp Đồng",
@@ -3173,8 +3176,7 @@
           "CLOSED_WON": "Chốt Thắng",
           "CLOSED_LOST": "Không Thành Công"
         },
-        "customersCenter": "Khách Hàng",
-        "empty": "Chưa có dữ liệu trong kỳ lọc."
+        "customersCenter": "Khách Hàng"
       }
     },
     "leads": {
@@ -3973,7 +3975,7 @@
     }
   },
   "digitalTransformRevenue": {
-    "title": "Doanh thu chuyển đổi số theo tỉnh",
+    "title": "Doanh Thu Chuyển Đổi Số Theo Tỉnh",
     "drillTitle": "Dự án của tỉnh",
     "emptyProjectsTitle": "Chưa có dự án",
     "emptyProjectsDescription": "Tỉnh này chưa có dự án chuyển đổi số trong kỳ.",

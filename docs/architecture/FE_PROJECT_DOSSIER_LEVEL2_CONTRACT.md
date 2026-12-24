@@ -104,7 +104,7 @@ Lấy `projectRevision` từ chi tiết Project hoặc hồ sơ vừa tải. Ch�
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Tiền trên response     | Hỗ trợ chuỗi thập phân lẫn JSON number. DTO HĐ/finance/PL có nhiều field ghi chuỗi; `terms`, preview, một số tổng/dòng BBNT có thể là number.                      |
 | Tiền gửi lên           | JSON number, tối đa hai chữ số thập phân. Số nhập tài chính không âm; chênh lệch PL có thể âm. Giới hạn tiền thông thường: 17 chữ số nguyên và 2 chữ số thập phân. |
-| Chưa có số liệu        | `null` → “Chưa cập nhật” hoặc `—`; không ép thành 0. `0` là số đã biết.                                                                                            |
+| Chưa có số liệu        | Hiển thị: `null` → `0` (BOD 23/12/2026). Dữ liệu và form: giữ `null`, không gửi `0` thay cho ô trống.                                                              |
 | Ngày nghiệp vụ         | `YYYY-MM-DD`; giữ ngày chọn, không chuyển date-only qua UTC rồi làm lệch ngày.                                                                                     |
 | Timestamp              | ISO 8601 UTC, chuyển sang giờ hiển thị. Kiểm tra ngày ký/xác nhận theo hôm nay ở Việt Nam.                                                                         |
 | PATCH metadata/finance | Bỏ key để giữ; `null` để xóa field tùy chọn; `0` là giá trị thực. Không gửi nguyên response có field server quản lý.                                               |

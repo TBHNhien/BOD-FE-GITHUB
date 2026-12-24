@@ -58,6 +58,7 @@ export const buildPhaseAutofillValues = (): PhaseFormValues => {
     notes: "Giai đoạn mẫu để kiểm tra thực thu chưa VAT.",
     actualStartDate: start.date(15).format(URL_DATE_FORMAT),
     actualEndDate: "",
+    actualAcceptanceDate: "",
     acceptedDate: todayInBusinessZone(),
   };
 };

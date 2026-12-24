@@ -22,7 +22,6 @@ export const ProductCostRanking = ({ products, totalCost }: ProductCostRankingPr
 
       <ul className="divide-border/70 border-border mt-4 divide-y border-t">
         {products.map((product) => {
-          const hasUsage = product.budgetStatus !== "unused";
           return (
             <li key={product.productId}>
               <Link
@@ -39,12 +38,10 @@ export const ProductCostRanking = ({ products, totalCost }: ProductCostRankingPr
                   />
                 </span>
                 <span className="text-foreground text-right font-semibold">
-                  {hasUsage ? formatUsd(product.cost) : "—"}
+                  {formatUsd(product.cost)}
                 </span>
                 <span className="text-muted-foreground text-right text-xs">
-                  {hasUsage && totalCost > 0
-                    ? formatWholePercent((product.cost / totalCost) * 100)
-                    : ""}
+                  {formatWholePercent(totalCost > 0 ? (product.cost / totalCost) * 100 : 0)}
                 </span>
               </Link>
             </li>

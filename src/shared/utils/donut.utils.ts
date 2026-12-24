@@ -6,12 +6,13 @@ export const formatDonutShare = (percentage: number | null | undefined): string 
     ? `${formatDecimal(percentage)}%`
     : undefined;
 
-/** FE fallback for chart sources without a percentage field; denominator must be known and positive. */
+/** FE fallback for chart sources without a percentage field; an empty total (0) reads as `0,0%`, never blank. */
 export const calculateDonutShare = (
   value: number | null | undefined,
   total: number,
 ): string | undefined => {
-  if (typeof value !== "number" || !Number.isFinite(value) || !Number.isFinite(total) || total <= 0)
+  if (typeof value !== "number" || !Number.isFinite(value) || !Number.isFinite(total))
     return undefined;
+  if (total <= 0) return formatDonutShare(0);
   return formatDonutShare((value / total) * 100);
 };

@@ -27,7 +27,7 @@ import {
   DOSSIER_LIST_PARAMS,
   DOSSIER_STATUS_TONE,
   isSignableStatus,
-  moneyOrDash,
+  moneyOrZero,
   phaseLabelMap,
 } from "../utils/project-dossier.utils";
 import { EM_DASH } from "../utils/project.metrics";
@@ -150,7 +150,7 @@ export const ProjectAddendaTab = ({
                       {t("valueDelta")}
                     </span>
                     <span className="text-foreground block font-semibold tabular-nums">
-                      {moneyOrDash(addendum.valueDelta, addendum.currency, { signed: true })}
+                      {moneyOrZero(addendum.valueDelta, addendum.currency, { signed: true })}
                     </span>
                   </span>
                   <span className="block">

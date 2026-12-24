@@ -17,7 +17,7 @@ import {
   DOSSIER_LIST_PARAMS,
   DOSSIER_STATUS_TONE,
   isSignableStatus,
-  moneyOrDash,
+  moneyOrZero,
   phaseLabelMap,
 } from "../utils/project-dossier.utils";
 import { EM_DASH } from "../utils/project.metrics";
@@ -120,7 +120,7 @@ export const ProjectAcceptancesTab = ({
                       {t("acceptedValueThisTime")}
                     </span>
                     <span className="text-foreground block text-lg font-bold tabular-nums">
-                      {moneyOrDash(acceptance.acceptedValueThisTime, acceptance.currency)}
+                      {moneyOrZero(acceptance.acceptedValueThisTime, acceptance.currency)}
                     </span>
                   </span>
                   <span className="block">

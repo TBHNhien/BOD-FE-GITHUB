@@ -59,7 +59,7 @@ const toMixRows = (
     .map((item) => ({
       label: item.label,
       value: item.value,
-      text: item[field] == null ? "—" : formatValue(item[field]),
+      text: formatValue(item[field] ?? 0),
       share: `${formatDecimal(item.value)}%`,
     }));
 
@@ -141,7 +141,7 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
           center={
             <>
               <span className="text-foreground text-lg font-extrabold tabular-nums">
-                {kpi.customers == null ? "—" : formatNumber(kpi.customers)}
+                {formatNumber(kpi.customers)}
               </span>
               <span className="text-muted-foreground text-xs">{t("chart.customerLabel")}</span>
             </>
@@ -213,9 +213,7 @@ export const SaasCustomer360Section = ({ overview }: { overview: SaasProductOver
             >
               {group.label}
               {group.key !== "all" && (
-                <span className="tabular-nums">
-                  ({group.count == null ? "—" : formatNumber(group.count)})
-                </span>
+                <span className="tabular-nums">({formatNumber(group.count)})</span>
               )}
             </TabsTrigger>
           ))}

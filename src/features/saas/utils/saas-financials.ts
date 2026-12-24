@@ -4,6 +4,5 @@ export const saasMoneyInBillions = (value: number | null | undefined): number | 
   value == null ? null : value / 1_000_000_000;
 
 export const formatSaasFinancialAmount = (value: number | null | undefined): string => {
-  const billions = saasMoneyInBillions(value);
-  return billions == null ? "—" : formatBillionVnd(billions);
+  return formatBillionVnd(saasMoneyInBillions(value));
 };

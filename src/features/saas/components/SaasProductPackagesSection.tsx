@@ -77,7 +77,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
                   <dt className="sr-only">{tCategory("fields.price")}</dt>
                   <dd className="space-y-1">
                     <span className="text-foreground block text-xs leading-snug font-bold tracking-tight whitespace-nowrap tabular-nums @min-[7rem]/plan:text-sm">
-                      {pkg.price == null ? "—" : formatVndCurrency(pkg.price)}
+                      {formatVndCurrency(pkg.price)}
                     </span>
                     {!allMonthly && pkg.price != null && pkg.price > 0 && (
                       <span className="text-muted-foreground block text-xs font-medium">
@@ -98,7 +98,7 @@ export const SaasProductPackagesSection = ({ productId }: { productId: number })
                   <dd
                     className={`min-w-0 text-right text-xs font-bold break-all tabular-nums ${(pkg.accountCount ?? 0) > 0 ? "text-primary" : "text-muted-foreground"}`}
                   >
-                    {pkg.accountCount == null ? "—" : formatNumber(pkg.accountCount)}
+                    {formatNumber(pkg.accountCount)}
                   </dd>
                 </div>
               </dl>

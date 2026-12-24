@@ -48,10 +48,8 @@ const StageDonutCard = ({
   error?: unknown;
   onRetry?: () => void;
 }) => {
-  const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
-  const hasData = total > 0;
   const forbidden = isForbiddenError(error);
 
   return (
@@ -69,10 +67,6 @@ const StageDonutCard = ({
             </AppButton>
           )}
         </div>
-      ) : !hasData ? (
-        <p className="text-muted-foreground py-6 text-center text-xs">
-          {t("overview.statusBreakdown.empty")}
-        </p>
       ) : (
         <div className="flex flex-col items-center gap-4">
           <div className="mx-auto w-40 shrink-0">

@@ -137,7 +137,7 @@ export const ProjectCardList = ({
                     figures.isCostOverrun ? "text-warning font-semibold" : "text-muted-foreground",
                   )}
                 >
-                  {usage === null ? EM_DASH : tMeta("costShort", { value: Math.round(usage) })}
+                  {tMeta("costShort", { value: Math.round(usage ?? 0) })}
                 </span>
               </div>
               <ProjectHealthBar
@@ -153,7 +153,7 @@ export const ProjectCardList = ({
               </ProjectMetric>
               <ProjectMetric label={tFields("revenueShort")}>
                 {figures.revenueBillion === null ? (
-                  <span className="text-muted-foreground">{EM_DASH}</span>
+                  <span className="text-muted-foreground">{formatBillionVnd(0)}</span>
                 ) : (
                   <>
                     {formatBillionVnd(figures.revenueBillion)}

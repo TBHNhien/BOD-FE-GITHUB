@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, OctagonX } from "lucide-react"
 import { useTranslations } from "next-intl";
 import { ErrorState, Skeleton } from "@/shared/components";
 import type { SignPreviewResult } from "../types/project-dossier.type";
-import { moneyOrDash } from "../utils/project-dossier.utils";
+import { moneyOrZero } from "../utils/project-dossier.utils";
 
 interface BeforeAfterRow {
   key: string;
@@ -129,9 +129,9 @@ export const ProjectSignPreviewPanel = ({
             >
               <dd className="text-muted-foreground font-medium">{row.label}</dd>
               <dd className="text-foreground flex items-center gap-2 font-semibold tabular-nums">
-                <span>{moneyOrDash(row.before, currency)}</span>
+                <span>{moneyOrZero(row.before, currency)}</span>
                 <ArrowRight className="text-muted-foreground size-3.5" aria-label={t("arrow")} />
-                <span>{moneyOrDash(row.after, currency)}</span>
+                <span>{moneyOrZero(row.after, currency)}</span>
               </dd>
             </div>
           ))}

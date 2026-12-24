@@ -47,7 +47,7 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioFinanceGroup } from "../components/PortfolioFinanceGroup";
@@ -59,6 +59,7 @@ import type {
   ProjectDashboardFilter,
   ProjectDashboardFinancialGroup,
 } from "../types/project-dashboard.type";
+import { appendMissingEntries } from "../utils/catalog-padding.utils";
 import { toBillionOrNull } from "../utils/project-dashboard.utils";
 
 const ITEMS_PER_PAGE = 9;
@@ -434,111 +435,98 @@ export const ProjectPortfolioView = () => {
 
   // Cơ cấu doanh thu theo tỉnh (Chuyển đổi số): lấy thẳng từ `projects/dashboard` (`provinceRevenueBreakdown`).
   // Nếu có nhiều loại tiền (`currency = "MULTI"`), ưu tiên lọc theo VND (hoặc đồng tiền đầu tiên) trước khi vẽ.
-  const PROVINCE_TOP = 18;
   const provinceCurrencyGroup = isMultiCurrency
     ? (financial?.byCurrency.find((group) => group.currency === "VND") ??
       financial?.byCurrency[0] ??
       null)
     : (financial ?? null);
-  const provinceTotalRevenue = provinceCurrencyGroup?.totalRecognizedRevenue ?? null;
-  const rawProvinceList = (data?.provinceRevenueBreakdown ?? [])
-    .map((item) => {
-      const scoped = isMultiCurrency
-        ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
-        : item;
-      return {
-        provinceId: item.provinceId,
-        provinceName: shortProvinceName(item.provinceName),
-        revenue: scoped?.revenue ?? null,
-        percentage: scoped?.percentage ?? null,
-      };
-    })
-    .filter((item) => item.revenue !== null && item.revenue > 0);
+  const provinceTotalRevenue = provinceCurrencyGroup?.totalRecognizedRevenue ?? 0;
+  const shareText = (share: number) => (share === 0 ? "0%" : `${formatDecimal(share)}%`);
+  const revenueRow = (revenue: number, percentage: number | null) => {
+    const amount = formatBillionVnd(revenue / 1_000_000_000);
+    const share = revenue === 0 ? 0 : percentage;
+    return {
+      value: revenue,
+      text: share === null ? amount : `${amount} (${shareText(share)})`,
+    };
+  };
 
-  const restProvinces = rawProvinceList.slice(PROVINCE_TOP);
-  const restProvinceRevenue = restProvinces.reduce((sum, p) => sum + (p.revenue ?? 0), 0);
-  const restProvincePercent = restProvinces.reduce((sum, p) => sum + (p.percentage ?? 0), 0);
-
-  const provinceRevenueRows = [
-    ...rawProvinceList.slice(0, PROVINCE_TOP).map((province) => ({
-      key: String(province.provinceId),
-      label: province.provinceName,
-      value: province.revenue ?? 0,
-      text:
-        province.percentage !== null
-          ? `${formatVndCurrency(province.revenue)} (${formatDecimal(province.percentage)}%)`
-          : formatVndCurrency(province.revenue),
-    })),
-    ...(restProvinces.length > 0
-      ? [
-          {
-            key: "other-provinces",
-            label: t("portfolio.provinceRevenueCard.other"),
-            value: restProvinceRevenue,
-            color: CHART_OTHER_COLOR,
-            text: `${formatVndCurrency(restProvinceRevenue)} (${formatDecimal(restProvincePercent)}%)`,
-          },
-        ]
-      : []),
-  ];
+  const provinceRevenueRows = (data?.provinceRevenueBreakdown ?? []).map((item) => {
+    const scoped = isMultiCurrency
+      ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
+      : item;
+    return {
+      key: String(item.provinceId),
+      label: shortProvinceName(item.provinceName),
+      ...revenueRow(scoped?.revenue ?? 0, scoped?.percentage ?? null),
+    };
+  });
 
   // Doanh thu theo lĩnh vực (Chuyển đổi số — chốt họp BOD 10/12 thay thế biểu đồ Tình Trạng).
-  const rawDxIndustryRevenueList = (data?.industryRevenueBreakdown ?? [])
-    .map((item) => {
-      const scoped = isMultiCurrency
-        ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
-        : item;
-      return {
-        industryId: item.industryId,
-        code: item.code,
-        name: item.name,
-        revenue: scoped?.revenue ?? null,
-        percentage: scoped?.percentage ?? null,
-      };
-    })
-    .filter((item) => item.revenue !== null && item.revenue > 0);
+  const dxIndustryRevenueRows = appendMissingEntries(
+    data?.industryRevenueBreakdown ?? [],
+    (item) => item.industryId,
+    lookups.data?.industries ?? [],
+    ({ id, name }) => ({
+      industryId: id,
+      code: String(id),
+      name,
+      projectCount: 0,
+      revenue: 0,
+      percentage: 0,
+      byCurrency: [],
+    }),
+  ).map((item) => {
+    const scoped = isMultiCurrency
+      ? item.byCurrency.find((c) => c.currency === provinceCurrencyGroup?.currency)
+      : item;
+    return {
+      key: item.industryId !== null ? String(item.industryId) : item.code,
+      // BE trả nhóm chưa gắn lĩnh vực với tên tiếng Anh "Uncategorized".
+      label: item.industryId === null ? t("portfolio.list.noIndustry") : item.name,
+      ...revenueRow(scoped?.revenue ?? 0, scoped?.percentage ?? null),
+      ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
+    };
+  });
 
-  const dxIndustryRevenueRows = rawDxIndustryRevenueList.map((item) => ({
+  // Lĩnh vực của Dự án (đếm dự án): giống Chuyển đổi số, lĩnh vực chưa có dự án vẫn ra một dòng 0%.
+  const sectorRows = appendMissingEntries(
+    data?.industryBreakdown ?? [],
+    (item) => item.industryId,
+    lookups.data?.industries ?? [],
+    ({ id, name }) => ({
+      industryId: id,
+      code: String(id),
+      name,
+      projectCount: 0,
+      percentage: 0,
+    }),
+  ).map((item) => ({
     key: item.industryId !== null ? String(item.industryId) : item.code,
     // BE trả nhóm chưa gắn lĩnh vực với tên tiếng Anh "Uncategorized".
     label: item.industryId === null ? t("portfolio.list.noIndustry") : item.name,
-    value: item.revenue ?? 0,
+    value: item.projectCount,
+    text: `${item.projectCount} (${shareText(item.percentage)})`,
     ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
-    text:
-      item.percentage !== null
-        ? `${formatVndCurrency(item.revenue)} (${formatDecimal(item.percentage)}%)`
-        : formatVndCurrency(item.revenue),
   }));
 
   // Số lượng dự án theo tỉnh (Chuyển đổi số — lấy thẳng projectCount & projectPercentage từ BE).
-  const provinceProjectList = [...(data?.provinceRevenueBreakdown ?? [])].sort(
-    (a, b) => b.projectCount - a.projectCount || a.provinceName.localeCompare(b.provinceName, "vi"),
-  );
-  const restProvinceProjects = provinceProjectList.slice(PROVINCE_TOP);
-  const restProvinceProjectCount = restProvinceProjects.reduce((sum, p) => sum + p.projectCount, 0);
-  const dxProvinceProjectRows = [
-    ...provinceProjectList.slice(0, PROVINCE_TOP).map((province) => {
+  const dxProvinceProjectRows = [...(data?.provinceRevenueBreakdown ?? [])]
+    .sort(
+      (a, b) =>
+        b.projectCount - a.projectCount || a.provinceName.localeCompare(b.provinceName, "vi"),
+    )
+    .map((province) => {
       const pct = province.projectPercentage ?? percentOfTotal(province.projectCount);
       return {
         key: `prov-cnt-${province.provinceId}`,
         label: shortProvinceName(province.provinceName),
         value: province.projectCount,
-        text: `${province.projectCount} (${formatDecimal(pct)}%)`,
+        text: `${province.projectCount} (${shareText(pct)})`,
       };
-    }),
-    ...(restProvinceProjectCount > 0
-      ? [
-          {
-            key: "other-province-projects",
-            label: t("portfolio.provinceRevenueCard.other"),
-            value: restProvinceProjectCount,
-            color: CHART_OTHER_COLOR,
-            text: `${restProvinceProjectCount} (${formatDecimal(percentOfTotal(restProvinceProjectCount))}%)`,
-          },
-        ]
-      : []),
-  ];
+    });
 
+  const formatTotalRevenue = (amount: number) => formatBillionVnd(amount / 1_000_000_000);
   const showProvinceRevenue = isDx;
 
   const totalCenter = (
@@ -624,11 +612,7 @@ export const ProjectPortfolioView = () => {
                   center={
                     <>
                       <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
-                        {provinceTotalRevenue !== null ? (
-                          <AnimatedNumber value={provinceTotalRevenue} format={formatVndCurrency} />
-                        ) : (
-                          t("portfolio.financeCard.noData")
-                        )}
+                        <AnimatedNumber value={provinceTotalRevenue} format={formatTotalRevenue} />
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {t("portfolio.provinceRevenueCard.center")}
@@ -655,11 +639,7 @@ export const ProjectPortfolioView = () => {
                   center={
                     <>
                       <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
-                        {provinceTotalRevenue !== null ? (
-                          <AnimatedNumber value={provinceTotalRevenue} format={formatVndCurrency} />
-                        ) : (
-                          t("portfolio.financeCard.noData")
-                        )}
+                        <AnimatedNumber value={provinceTotalRevenue} format={formatTotalRevenue} />
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {t("portfolio.provinceRevenueCard.center")}
@@ -674,12 +654,7 @@ export const ProjectPortfolioView = () => {
                   title={t("portfolio.sectorCard.title")}
                   titleIcon={ChartPie}
                   ariaLabel={t("portfolio.sectorCard.aria")}
-                  rows={data!.industryBreakdown.map((item) => ({
-                    label: item.name,
-                    value: item.projectCount,
-                    ...(item.industryId === null ? { color: CHART_OTHER_COLOR } : {}),
-                    text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
-                  }))}
+                  rows={sectorRows}
                   center={totalCenter}
                 />
               )}

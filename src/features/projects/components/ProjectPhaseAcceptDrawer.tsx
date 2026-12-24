@@ -20,7 +20,7 @@ import {
 import { acceptPhase } from "../services/project-dossier.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
 import type { ProjectAcceptance } from "../types/project-dossier.type";
-import { moneyOrDash } from "../utils/project-dossier.utils";
+import { moneyOrZero } from "../utils/project-dossier.utils";
 import { EM_DASH } from "../utils/project.metrics";
 
 const FORM_ID = "project-phase-accept-form";
@@ -186,7 +186,7 @@ export const ProjectPhaseAcceptDrawer = ({
                         {formatDisplayDate(acceptance.acceptanceDate) || EM_DASH}
                         {" · "}
                         {t("amount")}:{" "}
-                        {moneyOrDash(line?.acceptedValue ?? null, acceptance.currency)}
+                        {moneyOrZero(line?.acceptedValue ?? null, acceptance.currency)}
                       </span>
                     </button>
                   </li>

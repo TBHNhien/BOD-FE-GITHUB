@@ -291,7 +291,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                     id="hr-total-headcount"
                     className="border-border bg-muted/40 text-foreground flex h-9 items-center justify-end gap-2 rounded-xl border px-3 text-sm font-semibold tabular-nums"
                   >
-                    {live.headcount === null ? "—" : formatNumber(live.headcount)}
+                    {formatNumber(live.headcount)}
                     <span className="text-muted-foreground text-xs font-medium">
                       {t("hr.units.people")}
                     </span>

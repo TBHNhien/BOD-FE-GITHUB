@@ -62,10 +62,10 @@ export const formatAnalyticsRevenue = (
   formatVnd: (value: number) => string,
   formatMoney: (value: number, currency: string) => string,
 ): string => {
-  if (amount === null) return "—";
+  const value = amount ?? 0;
   const code = currency?.trim().toUpperCase();
-  if (!code || code === "VND" || code === "MULTI") return formatVnd(amount);
-  return formatMoney(amount, code);
+  if (!code || code === "VND" || code === "MULTI") return formatVnd(value);
+  return formatMoney(value, code);
 };
 
 export type AnalyticsInsightKey = "insightNotOperating";

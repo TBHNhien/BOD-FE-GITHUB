@@ -147,9 +147,19 @@ export const DashboardView = () => {
 
   // ── Section 1: 3 Biểu đồ tròn Tài chính ──
   let pnlFigures: PnlOverviewFigures | null = null;
-  let revenueItems: RevenueStructureItem[] = [];
-  let revenueColors: string[] = [];
-  let costItems: RevenueStructureItem[] = [];
+  // Kỳ chưa có số liệu vẫn hiện đủ các mảng / nhóm với giá trị 0 (BOD 23/12).
+  let revenueItems: RevenueStructureItem[] = Object.entries(REVENUE_SEGMENTS).map(
+    ([key, segment]) => ({ key, label: t(segment.labelKey), valueBillion: 0, percent: 0 }),
+  );
+  let revenueColors: string[] = Object.values(REVENUE_SEGMENTS).map((segment) => segment.color);
+  // Đang tải, lỗi hoặc không có quyền xem chi phí → chưa biết số, không ghi 0.
+  const costUnavailable = !expenseSummary.isSuccess;
+  let costItems: RevenueStructureItem[] = PRIMARY_COST_GROUPS.map(({ key }) => ({
+    key,
+    label: t(`costCategories.${key}`),
+    valueBillion: 0,
+    percent: 0,
+  }));
   let costColors: string[] = PRIMARY_COST_GROUPS.map((g) => g.color);
 
   if (overview && extra) {
@@ -212,7 +222,6 @@ export const DashboardView = () => {
       }));
       revenueColors = known.map((item) => REVENUE_SEGMENTS[item.key].color);
     }
-    // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
     // Biểu đồ 2: Cơ cấu chi phí theo 4 nhóm chuẩn họp BOD 16/12 (Nhân Sự · Vận Hành · Hạ Tầng · Hoa Hồng);
     // nếu BE có phát sinh danh mục ngoài 4 nhóm thì tự cộng thêm dòng "Khác" để không làm hụt tổng chi phí.
@@ -233,7 +242,6 @@ export const DashboardView = () => {
       });
       costColors = activeGroups.map((key) => COST_GROUP_COLOR[key]);
     }
-    // Chưa có khoản chi nào trong kỳ (hoặc không có quyền xem chi phí) → thẻ rỗng, không bù số mẫu.
   }
 
   // ── Section 3: Dòng tiền Thực thu & Thực chi theo tháng — xu hướng BE thật (tháng chưa có = 0) ──
@@ -294,6 +302,7 @@ export const DashboardView = () => {
                 items={costItems}
                 colors={costColors}
                 unitless
+                unavailable={costUnavailable}
               />
               <ExecutivePnlDonutCard figures={pnlFigures!} />
             </div>

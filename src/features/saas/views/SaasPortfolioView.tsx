@@ -90,8 +90,8 @@ const buildSubsystemDonutRows = (
       key: String(id),
       label: name,
       value: value ?? 0,
-      text: value == null ? "—" : formatValue(value),
-      share: formatDonutShare(sharePercent ?? (value === 0 ? 0 : null)) ?? null,
+      text: formatValue(value ?? 0),
+      share: formatDonutShare(sharePercent ?? (value ? null : 0)) ?? null,
     }));
 
 /**
@@ -381,7 +381,7 @@ export const SaasPortfolioView = () => {
                   <PortfolioFinanceRow
                     icon={Repeat}
                     label={t("pnl.portfolioMrr")}
-                    value={mrr == null ? "—" : formatBillionVnd(mrr / BILLION)}
+                    value={formatBillionVnd((mrr ?? 0) / BILLION)}
                     note={
                       mrr != null && cutoffDate ? t("pnl.mrrAsOf", { date: cutoffDate }) : undefined
                     }
