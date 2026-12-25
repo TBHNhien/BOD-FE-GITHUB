@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Download, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { callBlob } from "@/shared/api/handle-api";
+import { callApi, callBlob, unwrapApiResult } from "@/shared/api/handle-api";
 import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
-import { saveBlobAsFile } from "@/shared/utils/download.utils";
+import { saveBlobAsFile, saveUrlAsFile } from "@/shared/utils/download.utils";
 
 export interface FilePreviewTarget {
   title: string;
   fileName: string;
   /** Route BFF cùng domain trả nội dung file PDF. */
   url: string;
+  /** Tài liệu SharePoint: hỏi BE link nhúng của Microsoft trước, không có mới tải file qua `url`. */
+  previewApiUrl?: string;
+  /** Tài liệu SharePoint: hỏi BE link tải thẳng, gọi ngay lúc bấm vì link có hạn ngắn. */
+  downloadApiUrl?: string;
 }
+
+interface DocumentPreviewResponse {
+  mode: "EMBED_URL" | "FILE_STREAM";
+  previewUrl: string | null;
+}
+
+interface DocumentDownloadUrlResponse {
+  mode: "DIRECT_URL" | "FILE_STREAM";
+  downloadUrl: string | null;
+}
+
+type PreviewContent = { embedUrl: string } | { blob: Blob };
+
+const loadPreviewContent = async (
+  { url, previewApiUrl }: FilePreviewTarget,
+  signal: AbortSignal,
+): Promise<PreviewContent> => {
+  if (previewApiUrl) {
+    const preview = unwrapApiResult(
+      await callApi<DocumentPreviewResponse>(previewApiUrl, undefined, "get", { signal }),
+    );
+    if (preview.mode === "EMBED_URL" && preview.previewUrl) return { embedUrl: preview.previewUrl };
+  }
+  return { blob: await callBlob(url, { signal }) };
+};
 
 type PreviewKind = "pdf" | "image" | "download";
 
@@ -60,10 +89,28 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
   );
 };
 
+/** Trình xem của Microsoft cần thêm 1–2 giây sau khi có link nên giữ khung chờ tới lúc iframe tải xong. */
+const EmbedFrame = ({ url, title }: { url: string; title: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="relative">
+      {!loaded && <Skeleton className="absolute inset-0 rounded-xl" />}
+      <iframe
+        src={url}
+        title={title}
+        allowFullScreen
+        onLoad={() => setLoaded(true)}
+        className="border-border h-[75vh] w-full rounded-xl border"
+      />
+    </div>
+  );
+};
+
 /**
  * Xem trước PDF private ngay trong trang (khung nửa màn hình):
  * Tải ngầm qua `fetch` (`callBlob`) → ép MIME `application/pdf` → gán `blob:#navpanes=0&view=FitH`
  * vào `ref` của `<iframe>` giống `FilePreviewModal` bên `recruitment-system` để IDM không bắt link tải về.
+ * Tài liệu SharePoint có link nhúng thì iframe mở thẳng link đó; không được `fetch` link này (CORS).
  */
 export const FilePreviewSheet = ({
   target,
@@ -76,15 +123,18 @@ export const FilePreviewSheet = ({
 
   const contentQuery = useQuery({
     queryKey: ["pdf-preview", target?.url ?? ""],
-    queryFn: ({ signal }) => callBlob(target!.url, { signal }),
+    queryFn: ({ signal }) => loadPreviewContent(target!, signal),
     enabled: Boolean(target),
     gcTime: 0,
     staleTime: 0,
     retry: false,
     refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
-  const normalizedBlob = contentQuery.data ?? null;
+  const content = contentQuery.data;
+  const embedUrl = content && "embedUrl" in content ? content.embedUrl : null;
+  const normalizedBlob = content && "blob" in content ? content.blob : null;
   const kind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
 
   // Word/Excel: tải xuống một lần rồi đóng khung xem.
@@ -99,21 +149,31 @@ export const FilePreviewSheet = ({
   }, [normalizedBlob, kind, target, onClose, t]);
 
   const handleOpenTab = () => {
+    if (embedUrl) {
+      window.open(embedUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
     if (!normalizedBlob) return;
     const objectUrl = URL.createObjectURL(normalizedBlob);
     window.open(objectUrl, "_blank");
     setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
   };
 
-  const handleDownload = () => {
-    if (!normalizedBlob || !target) return;
-    const objectUrl = URL.createObjectURL(normalizedBlob);
-    const link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = target.fileName;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1_000);
-  };
+  const downloadMutation = useMutation({
+    mutationFn: async ({ url, fileName, downloadApiUrl }: FilePreviewTarget) => {
+      if (normalizedBlob) {
+        saveBlobAsFile(normalizedBlob, fileName);
+        return;
+      }
+      if (!downloadApiUrl) return;
+      const info = unwrapApiResult(await callApi<DocumentDownloadUrlResponse>(downloadApiUrl));
+      saveUrlAsFile(
+        info.mode === "DIRECT_URL" && info.downloadUrl ? info.downloadUrl : `${url}?download=true`,
+        fileName,
+      );
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
   return (
     <DetailSheet
@@ -131,7 +191,7 @@ export const FilePreviewSheet = ({
             <AppButton
               variant="outline"
               size="sm"
-              disabled={!normalizedBlob}
+              disabled={!normalizedBlob && !embedUrl}
               leftIcon={<ExternalLink className="size-3.5" />}
               onClick={handleOpenTab}
             >
@@ -140,9 +200,10 @@ export const FilePreviewSheet = ({
             <AppButton
               variant="outline"
               size="sm"
-              disabled={!normalizedBlob}
+              disabled={!normalizedBlob && !target?.downloadApiUrl}
+              loading={downloadMutation.isPending}
               leftIcon={<Download className="size-3.5" />}
-              onClick={handleDownload}
+              onClick={() => downloadMutation.mutate(target!)}
             >
               {t("download")}
             </AppButton>
@@ -154,6 +215,9 @@ export const FilePreviewSheet = ({
             <ErrorState error={contentQuery.error} onRetry={() => void contentQuery.refetch()} />
           )}
 
+          {!contentQuery.isError && embedUrl && (
+            <EmbedFrame key={embedUrl} url={embedUrl} title={target!.title} />
+          )}
           {!contentQuery.isLoading && !contentQuery.isError && kind === "pdf" && (
             <PdfBlobFrame blob={normalizedBlob!} title={target!.title} />
           )}

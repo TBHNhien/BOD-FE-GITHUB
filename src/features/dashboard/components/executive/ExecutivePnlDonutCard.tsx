@@ -38,7 +38,8 @@ const swatch = (color: string) => (
 );
 
 /**
- * Hiệu Quả Tài Chính (BOD 25/12/2026): tâm vòng luôn là Lợi nhuận sau thuế (+ xanh / − đỏ).
+ * Hiệu Quả Tài Chính (BOD 25/12/2026): tâm vòng luôn là Lợi nhuận (đã trừ thuế; + xanh / − đỏ).
+ * Nhãn chỉ ghi "Lợi Nhuận" và "Thuế"; lỗ thể hiện bằng số âm, không thêm chữ.
  * Lãi: 100% = Doanh thu (Lãi + Thuế + Chi phí). Lỗ: 100% = Doanh thu + Chi phí.
  */
 export const ExecutivePnlDonutCard = ({
@@ -61,7 +62,7 @@ export const ExecutivePnlDonutCard = ({
 
   const revenue = { label: t("revenue"), value: revenueBillion, color: CHART_PALETTE[0] };
   const cost = { label: t("cost"), value: costBillion, color: CHART_PALETTE[1] };
-  const taxItem = { label: isLoss ? t("taxNone") : t("tax"), value: tax, color: CHART_OTHER_COLOR };
+  const taxItem = { label: t("tax"), value: tax, color: CHART_OTHER_COLOR };
   const profit = {
     label: t("profitAfterTax"),
     value: profitAfterTax,
@@ -92,7 +93,7 @@ export const ExecutivePnlDonutCard = ({
       label: taxItem.label,
       ...marker(taxItem),
       value: formatBillionValue(taxItem.value),
-      share: isLoss ? t("noTax") : calculateDonutShare(taxItem.value, shareBase),
+      share: calculateDonutShare(taxItem.value, shareBase),
     },
   ];
 
@@ -102,7 +103,7 @@ export const ExecutivePnlDonutCard = ({
       label: profit.label,
       ...marker(profit),
       value: <span className={profitClassName}>{formatSignedBillion(profit.value)}</span>,
-      share: isLoss ? t("loss") : calculateDonutShare(profit.value, shareBase),
+      share: calculateDonutShare(profit.value, shareBase),
     },
     {
       key: "opportunity",
@@ -142,7 +143,7 @@ export const ExecutivePnlDonutCard = ({
                     <AnimatedNumber value={profitAfterTax} format={formatSignedBillion} />
                   </span>
                   <span className="text-muted-foreground text-[clamp(0.625rem,7.2cqw,0.75rem)] leading-tight">
-                    {isLoss ? t("netLoss") : t("netProfit")}
+                    {profit.label}
                   </span>
                   <span className="text-foreground font-semibold">{t("unit")}</span>
                 </>

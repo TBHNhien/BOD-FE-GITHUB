@@ -376,7 +376,7 @@ export const DocumentManagementView = () => {
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     <SharePointLink doc={doc} />
-                    {/* File Office mở qua link SharePoint ở bên cạnh; tải về vẫn qua nút này. */}
+                    {/* File Office từ SharePoint cũng xem được trong khung; upload tay thì tải về. */}
                     <AppButton
                       variant="outline"
                       size="sm"
@@ -386,6 +386,8 @@ export const DocumentManagementView = () => {
                           title: doc.title,
                           fileName: doc.fileName,
                           url: ApiRouters.DOCUMENTS.FILE(doc.id),
+                          previewApiUrl: ApiRouters.DOCUMENTS.PREVIEW(doc.id),
+                          downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
                         })
                       }
                     >

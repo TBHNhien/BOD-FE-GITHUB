@@ -287,6 +287,8 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       title: doc.title,
       fileName: doc.fileName,
       url: ApiRouters.DOCUMENTS.FILE(doc.id),
+      previewApiUrl: ApiRouters.DOCUMENTS.PREVIEW(doc.id),
+      downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
     });
 
   const ActiveIcon = activeFolder ? folderIconOf(activeFolder.icon) : Folder;

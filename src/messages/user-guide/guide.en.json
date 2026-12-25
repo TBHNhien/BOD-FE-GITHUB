@@ -128,13 +128,13 @@
                 "System Settings → Data Entry → Company Expenses → yearly expense grid",
                 "System Settings → CRM Management → Opty → Expected value (for the Opportunity Value line)"
               ],
-              "formula": "Profit after tax = Revenue − Cost − Corporate tax",
+              "formula": "Profit = Revenue − Cost − Tax",
               "calc": [
-                "Centre = Profit after tax: a profit shows + in green, a loss shows − in red.",
+                "Centre = Profit (tax already deducted): a profit shows + in green, a loss shows − in red.",
                 "Cost = total company expenses in the period (same figure as the Cost chart).",
-                "Corporate tax is calculated = 20% of (Revenue − Cost), or 0 when there is a loss.",
-                "Profit: the ring has 3 slices, Profit after tax, Tax and Cost; 100% = Revenue.",
-                "Loss: the ring has 2 slices, Revenue and Cost; 100% = Revenue + Cost.",
+                "Tax is calculated = 20% of (Revenue − Cost), or 0 when there is a loss.",
+                "Profit: the ring has 3 slices, Profit, Tax and Cost; 100% = Revenue.",
+                "Loss: the ring has 2 slices, Revenue and Cost; 100% = Revenue + Cost. The Profit line shows a negative %, Tax 0%.",
                 "Opportunity Value = sum of the Expected value of every open Opty (not Won, not Lost) at the time of viewing, regardless of the selected period."
               ],
               "example": {
@@ -145,9 +145,9 @@
                 "outputs": [
                   ["Cost", "2 bn", 2],
                   ["Tax", "0.6 bn", 0.6],
-                  ["Net profit", "2.4 bn", 2.4]
+                  ["Profit", "2.4 bn", 2.4]
                 ],
-                "result": "Centre +2.4. Cost 40%, Tax 12%, Profit after tax 48% of the 5 bn Revenue."
+                "result": "Centre +2.4. Cost 40%, Tax 12%, Profit 48% of the 5 bn Revenue."
               },
               "notes": [
                 "The Corporate income tax paid field has been removed. Tax figures entered earlier are no longer used in this chart; every period uses 20%.",
@@ -1764,6 +1764,7 @@
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
+                "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "Each account sees only documents at or below its own security level.",
                 "A subfolder inherits the stricter level of its parent."
               ],
