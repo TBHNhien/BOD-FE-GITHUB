@@ -162,7 +162,6 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
         fin.costOfGoods.saas,
         fin.costOfGoods.service,
         fin.costOfGoods.other,
-        fin.taxAmount,
       ])
     : "empty";
 

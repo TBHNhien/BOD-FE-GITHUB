@@ -39,7 +39,7 @@
           "key": "executive",
           "title": "1.1 Quản Trị",
           "path": "Tài Chính - Kế Toán → Quản Trị",
-          "intro": "Màn này lọc theo Tháng hoặc Năm. Lưu ý quan trọng: số Doanh thu ở tâm biểu đồ P&L là số bạn gõ tay, KHÔNG phải tổng của biểu đồ Doanh Thu bên cạnh. Hai số này có thể khác nhau.",
+          "intro": "Màn này lọc theo Tháng hoặc Năm. Doanh thu ở biểu đồ Hiệu Quả Tài Chính do hệ thống tự cộng từ cùng nguồn với biểu đồ Doanh Thu, không gõ tay.",
           "blocks": [
             {
               "key": "revenue",
@@ -120,37 +120,37 @@
             },
             {
               "key": "pnl",
-              "title": "Tổng Quan P&L",
+              "title": "Hiệu Quả Tài Chính",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → thẻ Tổng Doanh Thu Và Cơ Hội → hàng Tổng doanh thu / Tổng cơ hội (thẻ đang tạm ẩn từ 22/12/2026 theo yêu cầu BOD; số đã lưu trước đó vẫn được dùng nhưng chưa nhập thêm được)",
+                "Doanh thu: cùng nguồn với biểu đồ Doanh Thu (hệ thống tự cộng, không gõ ở thẻ này)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm",
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Tài chính → Thuế TNDN thực nộp"
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → Giá trị dự kiến (cho dòng Giá Trị Cơ Hội)"
               ],
-              "formula": "LN sau thuế = Doanh thu − Chi phí − Thuế",
+              "formula": "Lợi nhuận sau thuế = Doanh thu − Chi phí − Thuế TNDN",
               "calc": [
-                "Doanh thu (tâm vòng) = cộng hàng Tổng doanh thu của các tháng trong kỳ. Đây là số gõ tay.",
+                "Tâm vòng = Lợi nhuận sau thuế: lãi hiện dấu + màu xanh, lỗ hiện dấu − màu đỏ.",
                 "Chi phí = tổng chi phí doanh nghiệp trong kỳ (cùng số với biểu đồ Chi Phí).",
-                "Thuế = cộng ô Thuế TNDN thực nộp. Nếu cả kỳ không nhập ô này, hệ thống tự lấy 20% của (Doanh thu − Chi phí).",
-                "Tỷ lệ % mỗi lát = lát đó chia Doanh thu.",
-                "Dòng Tổng Cơ Hội dưới biểu đồ = cộng hàng Tổng cơ hội của các tháng trong kỳ."
+                "Thuế TNDN tự tính = 20% của (Doanh thu − Chi phí); đang lỗ thì bằng 0.",
+                "Khi lãi: vòng chia 3 lát Lợi nhuận sau thuế, Thuế, Chi phí; 100% = Doanh thu.",
+                "Khi lỗ: vòng chia 2 lát Doanh thu, Chi phí; 100% = Doanh thu + Chi phí.",
+                "Giá Trị Cơ Hội = cộng Giá trị dự kiến của mọi Opty đang mở (chưa Chốt thắng, chưa Không thành công) tại lúc xem, không theo kỳ đang lọc."
               ],
               "example": {
                 "inputs": [
                   ["Tổng doanh thu T10", "5.000.000.000"],
-                  ["Chi phí T10 (lưới chi phí)", "2.000.000.000"],
-                  ["Thuế TNDN thực nộp", "(để trống)"]
+                  ["Chi phí T10 (lưới chi phí)", "2.000.000.000"]
                 ],
                 "outputs": [
                   ["Chi phí", "2 tỷ", 2],
                   ["Thuế", "0,6 tỷ", 0.6],
                   ["LN sau thuế", "2,4 tỷ", 2.4]
                 ],
-                "result": "Tâm vòng 5 tỷ. Thuế tự tính 20% × (5 − 2) = 0,6 tỷ."
+                "result": "Tâm vòng +2,4. Chi phí 40%, Thuế 12%, Lợi nhuận sau thuế 48% của Doanh thu 5 tỷ."
               },
               "notes": [
-                "Nếu chỉ nhập Thuế cho vài tháng trong năm, hệ thống chỉ cộng các tháng đã nhập, không tự bù 20% cho tháng còn lại.",
-                "Lợi nhuận âm thì lát vẽ bằng 0 nhưng chú giải vẫn hiện số âm."
+                "Ô Thuế TNDN thực nộp đã bỏ. Số thuế đã nhập trước đây không còn được dùng ở biểu đồ này, kỳ nào cũng tính 20%.",
+                "Giá Trị Cơ Hội chỉ để tham khảo, không cộng vào lời lỗ. Số Tổng cơ hội nhập tay trước đây không còn được dùng."
               ]
             },
             {
@@ -184,7 +184,7 @@
                 "result": "Đơn vị: tỷ đồng."
               },
               "notes": [
-                "Vì vậy tổng Chi phí của 12 cột có thể nhỏ hơn Chi phí ở biểu đồ P&L khi bạn có khoản nhập theo năm."
+                "Vì vậy tổng Chi phí của 12 cột có thể nhỏ hơn Chi phí ở biểu đồ Hiệu Quả Tài Chính khi bạn có khoản nhập theo năm."
               ]
             },
             {
@@ -2036,10 +2036,6 @@
         [
           "Biểu đồ Doanh Thu & Chi Phí trống hoặc thiếu tháng",
           "Doanh thu: thẻ Tổng Doanh Thu Và Cơ Hội ở Nhập Số Liệu → Chi Phí Doanh Nghiệp đang tạm ẩn (BOD 22/12/2026), nên tháng chưa có số sẽ chưa nhập được; liên hệ quản trị hệ thống. Chi phí: nhập ở lưới Chi phí năm."
-        ],
-        [
-          "Doanh thu ở Tổng Quan P&L khác tổng của biểu đồ Doanh Thu",
-          "Đúng thiết kế. P&L lấy Tổng doanh thu gõ tay; biểu đồ Doanh Thu tự cộng từ dự án, thuê bao MebiOS và 2 ô Đào tạo / Khác."
         ],
         [
           "Dự án không được cộng vào doanh thu hay Tổng Quan Tài Chính Danh Mục",

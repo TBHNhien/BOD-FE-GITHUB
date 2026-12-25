@@ -299,5 +299,6 @@ export interface ActiveTabController {
   lastSavedAt: string | null;
   updatedBy: string | null;
   save: () => void;
-  copyFromPrevious: () => void;
+  /** Bỏ trống = tab không có gì để sao chép từ tháng trước. */
+  copyFromPrevious?: () => void;
 }

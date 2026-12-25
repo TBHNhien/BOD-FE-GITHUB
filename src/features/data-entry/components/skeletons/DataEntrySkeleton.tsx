@@ -49,14 +49,20 @@ const FinanceBody = () => (
   <div className="space-y-5">
     <KpiTiles count={1} />
     <SectionCardSkeleton headerRight>
-      <div className="max-w-xs">
-        <Fields count={1} />
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Fields count={2} />
+        </div>
+        <div className="space-y-1.5">
+          <Skeleton className="h-5 w-32 max-w-full" />
+          <Skeleton className="h-16 w-full rounded-lg" />
+        </div>
       </div>
     </SectionCardSkeleton>
   </div>
 );
 
-/** Tab Tài chính: 1 ô KPI tổng doanh thu + thẻ Thuế (một ô nhập hẹp). */
+/** Tab Tài chính: 1 ô KPI tổng doanh thu + thẻ Doanh Thu Đào Tạo & Khác (2 ô nhập + ghi chú). */
 export const FinanceTabSkeleton = () => (
   <SkeletonStatus label="Đang tải số liệu tài chính...">
     <FinanceBody />

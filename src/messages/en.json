@@ -3779,11 +3779,9 @@
         "cogsSaas": "MebiOS COGS",
         "cogsService": "Service COGS",
         "cogsOther": "Other COGS",
-        "taxAmount": "Actual CIT paid",
         "notes": "Other revenue note"
       },
       "tooltips": {
-        "taxAmount": "Corporate income tax paid in the month. If none is entered for the whole period, the system uses 20% of (Revenue − Cost).",
         "revTraining": "Training revenue of the month, added to the Training segment of the Revenue block.",
         "revOther": "Revenue outside the main segments, added to the Other segment of the Revenue block. When filled, the Other revenue note is required.",
         "notes": "Required when there is Other revenue. Kept for reference, not shown on BOD screens."
@@ -3800,7 +3798,6 @@
         "grossMargin": "Gross margin",
         "afterTaxRef": "After tax (ref)"
       },
-      "taxCard": "Corporate Income Tax",
       "cardTotal": "Total {value}"
     },
     "accounting": {

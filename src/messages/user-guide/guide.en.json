@@ -39,7 +39,7 @@
           "key": "executive",
           "title": "1.1 Executive",
           "path": "Finance - Accounting → Executive",
-          "intro": "This screen filters by Month or Year. Important: the Revenue figure in the centre of the P&L chart is typed by hand. It is NOT the total of the Revenue chart next to it, so the two can differ.",
+          "intro": "This screen filters by Month or Year. Revenue in the Financial Performance chart is summed by the system from the same source as the Revenue chart; it is not typed by hand.",
           "blocks": [
             {
               "key": "revenue",
@@ -120,37 +120,37 @@
             },
             {
               "key": "pnl",
-              "title": "P&L Overview",
+              "title": "Financial Performance",
               "chart": "donut",
               "input": [
-                "System Settings → Data Entry → Company Expenses → Total Revenue And Opportunities card → Total revenue / Total opportunities rows (card temporarily hidden since 22/12/2026 at BOD request; previously saved figures are still used but no new figures can be entered)",
+                "Revenue: same source as the Revenue chart (summed by the system, not typed for this card)",
                 "System Settings → Data Entry → Company Expenses → yearly expense grid",
-                "System Settings → Data Entry → Finance tab → Corporate income tax paid"
+                "System Settings → CRM Management → Opty → Expected value (for the Opportunity Value line)"
               ],
-              "formula": "Net profit = Revenue − Cost − Tax",
+              "formula": "Profit after tax = Revenue − Cost − Corporate tax",
               "calc": [
-                "Revenue (centre) = sum of the Total revenue row for the months in the period. It is typed by hand.",
+                "Centre = Profit after tax: a profit shows + in green, a loss shows − in red.",
                 "Cost = total company expenses in the period (same figure as the Cost chart).",
-                "Tax = sum of Corporate income tax paid. If no month in the period has it, the system uses 20% of (Revenue − Cost).",
-                "Each slice % = slice divided by Revenue.",
-                "The Total Opportunities line below = sum of the Total opportunities row for the months in the period."
+                "Corporate tax is calculated = 20% of (Revenue − Cost), or 0 when there is a loss.",
+                "Profit: the ring has 3 slices, Profit after tax, Tax and Cost; 100% = Revenue.",
+                "Loss: the ring has 2 slices, Revenue and Cost; 100% = Revenue + Cost.",
+                "Opportunity Value = sum of the Expected value of every open Opty (not Won, not Lost) at the time of viewing, regardless of the selected period."
               ],
               "example": {
                 "inputs": [
                   ["Total revenue Oct", "5.000.000.000"],
-                  ["Cost Oct (expense grid)", "2.000.000.000"],
-                  ["Corporate income tax paid", "(empty)"]
+                  ["Cost Oct (expense grid)", "2.000.000.000"]
                 ],
                 "outputs": [
                   ["Cost", "2 bn", 2],
                   ["Tax", "0.6 bn", 0.6],
                   ["Net profit", "2.4 bn", 2.4]
                 ],
-                "result": "Centre 5 bn. Tax defaults to 20% × (5 − 2) = 0.6 bn."
+                "result": "Centre +2.4. Cost 40%, Tax 12%, Profit after tax 48% of the 5 bn Revenue."
               },
               "notes": [
-                "If Tax is entered for only some months of a year, only those months are summed; no 20% is added for the rest.",
-                "A negative profit is drawn as 0 but the legend still shows the negative number."
+                "The Corporate income tax paid field has been removed. Tax figures entered earlier are no longer used in this chart; every period uses 20%.",
+                "Opportunity Value is for reference only and is not part of profit or loss. Total opportunities typed earlier are no longer used."
               ]
             },
             {
@@ -184,7 +184,7 @@
                 "result": "Unit: billion dong."
               },
               "notes": [
-                "So the 12 Cost bars can add up to less than the Cost in the P&L chart when some expenses are entered per year."
+                "So the 12 Cost bars can add up to less than the Cost in the Financial Performance chart when some expenses are entered per year."
               ]
             },
             {
@@ -2039,10 +2039,6 @@
         [
           "Revenue & Cost chart is empty or missing months",
           "Revenue: the Total Revenue And Opportunities card under Data Entry → Company Expenses is temporarily hidden (BOD 22/12/2026), so months without a figure cannot be filled yet; contact the system administrator. Cost: enter it in the yearly expense grid."
-        ],
-        [
-          "Revenue in P&L Overview differs from the Revenue chart total",
-          "By design. P&L uses the hand-typed Total revenue; the Revenue chart adds up projects, MebiOS subscriptions and the Training / Other fields."
         ],
         [
           "A project is not added to revenue or to the Portfolio Finance Overview",

@@ -223,14 +223,14 @@ export const DataEntryHeaderActions = ({
         {t("thisMonth")}
       </AppButton>
 
-      {isMonthlyFormTab && canWrite && (
+      {isMonthlyFormTab && canWrite && (!controller || controller.copyFromPrevious) && (
         <AppButton
           type="button"
           variant="outline"
           size="sm"
           disabled={!controller || isSaving || !controller.hasPreviousMonthData}
           leftIcon={<Copy className="size-3.5" />}
-          onClick={() => controller?.copyFromPrevious()}
+          onClick={() => controller?.copyFromPrevious?.()}
         >
           {t("copyFromPrev")}
         </AppButton>

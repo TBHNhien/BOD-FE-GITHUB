@@ -182,32 +182,16 @@ export const DashboardView = () => {
 
     const realRevBillion = effectiveFinance.revenueVnd / BILLION;
     const realCostBillion = effectiveFinance.costVnd / BILLION;
-    const hasRealPnl = realRevBillion > 0 || realCostBillion > 0;
 
-    // Tổng chi phí doanh nghiệp = Nhân sự + Vận hành + Hạ tầng + Hoa hồng + Khác;
-    // LN gộp = Doanh thu − Chi phí = Thuế + Lợi nhuận.
+    // Tổng chi phí doanh nghiệp = Nhân sự + Vận hành + Hạ tầng + Hoa hồng + Khác.
     const cogsBillion = hasRealCost
       ? personnelBillion + operationsBillion + infraBillion + commissionBillion + otherCostBillion
       : realCostBillion;
-    const grossProfitBillion = hasRealPnl ? realRevBillion - cogsBillion : null;
-    const ebt = grossProfitBillion ?? 0;
-    const tax = hasRealPnl
-      ? extra.enteredFinance.taxAmountVnd !== null
-        ? extra.enteredFinance.taxAmountVnd / BILLION
-        : Math.max(0, ebt * 0.2)
-      : 0;
-    const eat = hasRealPnl ? ebt - tax : 0;
 
     pnlFigures = {
       revenueBillion: realRevBillion,
       costBillion: cogsBillion,
-      profitAfterTaxBillion: eat,
-      taxBillion: Math.max(0, tax),
-      opportunityBillion:
-        extra.enteredFinance.opportunityTotalVnd !== null
-          ? extra.enteredFinance.opportunityTotalVnd / BILLION
-          : null,
-      mock: false,
+      opportunityBillion: (overview.openOpportunityValue ?? 0) / BILLION,
     };
 
     // Biểu đồ 1: Doanh thu thực tế theo mảng từ BE (Dự án · MebiOS · Chuyển đổi số · Đào tạo · Khác); key lạ thì bỏ qua.

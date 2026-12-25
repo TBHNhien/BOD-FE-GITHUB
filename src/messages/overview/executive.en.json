@@ -150,8 +150,12 @@
     "title": "Financial Performance",
     "revenue": "Revenue",
     "cost": "Cost",
-    "tax": "Tax",
-    "profitAfterTax": "Profit",
+    "tax": "Corporate Tax (20%)",
+    "noTax": "not incurred",
+    "profitAfterTax": "Profit After Tax",
+    "loss": "Loss",
+    "netProfit": "Net profit",
+    "netLoss": "Net loss",
     "opportunity": "Opportunity Value"
   },
   "revenueSources": {

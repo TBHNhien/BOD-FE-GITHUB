@@ -51,6 +51,7 @@ export const financeFormSchema = z
     cogsSaas: optionalMoneyString,
     cogsService: optionalMoneyString,
     cogsOther: optionalMoneyString,
+    // Không còn ô nhập (25/12/2026): giữ số cũ để lưu tháng không xoá mất.
     taxAmount: optionalMoneyString,
     notes: optionalNotesString,
   })
@@ -84,8 +85,6 @@ export const FINANCE_FORM_FIELD_MAP: Record<string, Path<FinanceFormValues>> = {
   "values.revenueTraining": "revTraining",
   revenueOther: "revOther",
   "values.revenueOther": "revOther",
-  taxAmount: "taxAmount",
-  "values.taxAmount": "taxAmount",
 };
 
 export const toFinanceFormValues = (record: FinanceMonthData): FinanceFormValues => ({

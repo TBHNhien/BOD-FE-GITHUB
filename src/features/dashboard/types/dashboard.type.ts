@@ -170,6 +170,8 @@ export interface ExecutiveOverviewData {
   partnersKpi: PartnersKpi;
   /** BE mới trả; bản BE cũ chưa có trường này. */
   hrKpi?: HrKpi;
+  /** Tổng giá trị dự kiến (đồng) của mọi Opty đang mở, không theo kỳ lọc; bản BE cũ chưa có trường này. */
+  openOpportunityValue?: number;
 }
 
 // ===== Screen 2: Portfolio =====

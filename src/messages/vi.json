@@ -3779,11 +3779,9 @@
         "cogsSaas": "Giá vốn MebiOS",
         "cogsService": "Giá vốn dịch vụ",
         "cogsOther": "Giá vốn khác",
-        "taxAmount": "Thuế TNDN thực nộp",
         "notes": "Ghi chú nguồn thu khác"
       },
       "tooltips": {
-        "taxAmount": "Thuế TNDN đã nộp trong tháng. Nếu cả kỳ không nhập, hệ thống tự tính 20% của (Doanh thu − Chi phí).",
         "revTraining": "Doanh thu từ đào tạo trong tháng, cộng vào mảng Đào tạo của khối Doanh Thu.",
         "revOther": "Doanh thu ngoài các mảng chính, cộng vào mảng Khác của khối Doanh Thu. Có số ở ô này thì phải điền Ghi chú nguồn thu khác.",
         "notes": "Bắt buộc khi có Doanh thu khác. Chỉ lưu để tra cứu, không hiện trên màn BOD."
@@ -3800,7 +3798,6 @@
         "grossMargin": "Biên gộp",
         "afterTaxRef": "Sau thuế (tham khảo)"
       },
-      "taxCard": "Thuế TNDN",
       "cardTotal": "Tổng {value}"
     },
     "accounting": {

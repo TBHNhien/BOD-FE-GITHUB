@@ -3,7 +3,7 @@
 import { calculateDonutShare } from "@/shared/utils/donut.utils";
 
 import { useState } from "react";
-import { CHART_PALETTE } from "@/shared/config/chart-palette";
+import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
 import { BriefcaseBusiness, Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -15,25 +15,29 @@ import {
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionValue, formatVndCurrency } from "@/shared/utils/format.utils";
+import { calculatePnlBreakdown } from "../../utils/pnl-donut.utils";
 
 export interface PnlOverviewFigures {
   revenueBillion: number;
   /** Tổng chi phí doanh nghiệp trong kỳ. */
   costBillion: number;
-  taxBillion: number;
-  /** LN sau thuế = Doanh thu − Chi phí − Thuế; âm khi lỗ. */
-  profitAfterTaxBillion: number;
-  /** Tổng cơ hội nhập tay của kỳ (không phải lát của vòng P&L); `null` = cả kỳ chưa nhập. */
-  opportunityBillion: number | null;
-  mock: boolean;
+  /** Tổng giá trị mọi Opty đang mở; chỉ để tham khảo, không phải lát của vòng. */
+  opportunityBillion: number;
 }
 
 const BILLION = 1_000_000_000;
 
+const formatSignedBillion = (value: number) =>
+  `${value > 0 ? "+" : ""}${formatBillionValue(value)}`;
+
+/** Ô màu cho dòng chú giải không có lát trên vòng (dòng có `color` sẽ bị coi là lát). */
+const swatch = (color: string) => (
+  <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
+);
+
 /**
- * P&L (lời lỗ) — một vòng duy nhất theo chỉ đạo BOD: tâm vòng = Doanh thu,
- * ba lát Chi phí + Thuế + LN sau thuế = 100% Doanh thu.
- * Bố cục giống `StructureDonutCard` để ba thẻ cùng hàng đều nhau.
+ * Hiệu Quả Tài Chính (BOD 25/12/2026): tâm vòng luôn là Lợi nhuận sau thuế (+ xanh / − đỏ).
+ * Lãi: 100% = Doanh thu (Lãi + Thuế + Chi phí). Lỗ: 100% = Doanh thu + Chi phí.
  */
 export const ExecutivePnlDonutCard = ({
   figures,
@@ -46,38 +50,57 @@ export const ExecutivePnlDonutCard = ({
   // Đơn vị ghi một lần ở tiêu đề nhóm "Tài Chính (đơn vị: tỷ VNĐ)" nên số trong thẻ không kèm chữ "tỷ" (BOD 17/12).
   const title = t("title");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
-  const {
+  const { revenueBillion, costBillion, opportunityBillion } = figures;
+  const { tax, profitAfterTax, isLoss, shareBase } = calculatePnlBreakdown(
     revenueBillion,
     costBillion,
-    taxBillion,
-    profitAfterTaxBillion,
-    opportunityBillion,
-    mock,
-  } = figures;
+  );
 
-  const hasData = revenueBillion > 0 || costBillion > 0;
+  const revenue = { label: t("revenue"), value: revenueBillion, color: CHART_PALETTE[0] };
+  const cost = { label: t("cost"), value: costBillion, color: CHART_PALETTE[1] };
+  const taxItem = { label: t("tax"), value: tax, color: CHART_OTHER_COLOR };
+  const profit = {
+    label: t("profitAfterTax"),
+    value: profitAfterTax,
+    color: isLoss ? "var(--destructive)" : "var(--success)",
+  };
+  const slices = isLoss ? [revenue, cost] : [profit, taxItem, cost];
+  const marker = (item: (typeof slices)[number]) =>
+    slices.includes(item) ? { color: item.color } : { icon: swatch(item.color) };
+  const profitClassName = cn(profitAfterTax > 0 && "text-success", isLoss && "text-destructive");
 
-  const items = [
-    { key: "cost", label: t("cost"), value: costBillion, color: CHART_PALETTE[1] },
-    { key: "tax", label: t("tax"), value: taxBillion, color: CHART_PALETTE[2] },
+  const amountLegendItems: DonutLegendItem[] = [
     {
-      key: "eat",
-      label: t("profitAfterTax"),
-      value: profitAfterTaxBillion,
-      color: CHART_PALETTE[0],
+      key: "revenue",
+      label: revenue.label,
+      ...marker(revenue),
+      value: formatBillionValue(revenue.value),
+      share: calculateDonutShare(revenue.value, shareBase),
+    },
+    {
+      key: "cost",
+      label: cost.label,
+      ...marker(cost),
+      value: formatBillionValue(cost.value),
+      share: calculateDonutShare(cost.value, shareBase),
+    },
+    {
+      key: "tax",
+      label: taxItem.label,
+      ...marker(taxItem),
+      value: formatBillionValue(taxItem.value),
+      share: isLoss ? t("noTax") : calculateDonutShare(taxItem.value, shareBase),
     },
   ];
 
-  const sliceLegendItems: DonutLegendItem[] = items.map((item) => ({
-    key: item.key,
-    label: item.label,
-    color: item.color,
-    value: formatBillionValue(item.value),
-    share: calculateDonutShare(item.value, revenueBillion),
-  }));
-
-  // Doanh thu đã là số giữa vòng nên không lặp lại ở chú giải (BOD 17/12).
-  const summaryLegendItems: DonutLegendItem[] = [
+  const resultLegendItems: DonutLegendItem[] = [
+    {
+      key: "eat",
+      label: profit.label,
+      ...marker(profit),
+      value: <span className={profitClassName}>{formatSignedBillion(profit.value)}</span>,
+      share: isLoss ? t("loss") : calculateDonutShare(profit.value, shareBase),
+    },
     {
       key: "opportunity",
       label: t("opportunity"),
@@ -87,7 +110,7 @@ export const ExecutivePnlDonutCard = ({
   ];
 
   return (
-    <SectionCard mock={mock} titleIcon={Scale} title={title} className={cn("h-full", className)}>
+    <SectionCard titleIcon={Scale} title={title} className={cn("h-full", className)}>
       <div className="@container">
         <div className="grid grid-cols-1 items-center justify-items-center gap-4">
           <div className="mx-auto w-40 shrink-0">
@@ -95,23 +118,29 @@ export const ExecutivePnlDonutCard = ({
               fluid
               size={160}
               thickness={32}
-              showPercent={hasData}
+              showPercent={shareBase > 0}
               ariaLabel={title}
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
-              // Lỗ (LN âm) không vẽ được thành lát — vòng chỉ còn Chi phí + Thuế, số âm vẫn hiện ở chú giải.
-              segments={items.map((item) => ({
+              segments={slices.map((item) => ({
                 label: item.label,
-                value: Math.max(0, item.value),
+                value: item.value,
                 color: item.color,
                 tooltipValue: formatVndCurrency(item.value * BILLION),
               }))}
               center={
                 <>
-                  <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    <AnimatedNumber value={revenueBillion} format={formatBillionValue} />
+                  <span
+                    className={cn(
+                      "text-foreground text-lg font-extrabold tracking-tight tabular-nums",
+                      profitClassName,
+                    )}
+                  >
+                    <AnimatedNumber value={profitAfterTax} format={formatSignedBillion} />
                   </span>
-                  <span className="text-muted-foreground text-xs">{t("revenue")}</span>
+                  <span className="text-muted-foreground text-xs">
+                    {isLoss ? t("netLoss") : t("netProfit")}
+                  </span>
                 </>
               }
             />
@@ -120,7 +149,7 @@ export const ExecutivePnlDonutCard = ({
             <DonutLegend
               hoveredLabel={hoveredLabel}
               onHoverChange={setHoveredLabel}
-              columnGroups={[sliceLegendItems, summaryLegendItems]}
+              columnGroups={[amountLegendItems, resultLegendItems]}
             />
           </div>
         </div>

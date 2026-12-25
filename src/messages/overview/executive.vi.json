@@ -150,8 +150,12 @@
     "title": "Hiệu Quả Tài Chính",
     "revenue": "Doanh Thu",
     "cost": "Chi Phí",
-    "tax": "Thuế",
-    "profitAfterTax": "Lợi Nhuận",
+    "tax": "Thuế TNDN (20%)",
+    "noTax": "không phát sinh",
+    "profitAfterTax": "Lợi Nhuận Sau Thuế",
+    "loss": "Lỗ",
+    "netProfit": "Lợi nhuận ròng",
+    "netLoss": "Lỗ ròng",
     "opportunity": "Giá Trị Cơ Hội"
   },
   "revenueSources": {

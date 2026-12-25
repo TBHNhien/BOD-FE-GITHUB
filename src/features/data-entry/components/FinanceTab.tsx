@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, GraduationCap, TrendingUp } from "lucide-react";
+import { GraduationCap, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { ErrorState, KpiTile, SectionCard, TextareaField, useConfirm } from "@/shared/components";
+import { ErrorState, KpiTile, SectionCard, TextareaField } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatNumber } from "@/shared/utils/format.utils";
 import { FinanceTabSkeleton } from "./skeletons/DataEntrySkeleton";
@@ -22,9 +22,8 @@ import {
 import { saveFinanceMonth } from "../services/data-entry.service";
 import type { ActiveTabController } from "../types/data-entry.type";
 import { buildFinanceAutofill } from "../utils/data-entry.autofill";
-import { formatShortMonthLabel, shiftYearMonth } from "../utils/data-entry.utils";
+import { formatShortMonthLabel } from "../utils/data-entry.utils";
 import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
-import { applyPreviousMonthValues } from "./copy-previous-month";
 import { DataEntryNumericField } from "./DataEntryNumericField";
 import { useFastEntryForm } from "./use-fast-entry-form";
 
@@ -39,14 +38,10 @@ const formatFullCurrency = (value: number | null): string => `${formatNumber(val
 
 export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTabProps) => {
   const t = useTranslations("dataEntry");
-  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
-  const { confirmDestructive } = useConfirm();
 
   const query = useQuery(dataEntryQueries.finance(month));
   const record = query.data;
-  const prev = record?.previousMonth ?? null;
-  const prevMonthLabel = formatShortMonthLabel(shiftYearMonth(month, -1));
 
   const form = useForm<FinanceFormValues>({
     resolver: zodResolver(financeFormSchema),
@@ -77,30 +72,6 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     onSubmit: submitForm,
   });
 
-  const prevValues = useMemo(
-    () => (prev ? { taxAmount: toFinanceFormValues(prev).taxAmount } : null),
-    [prev],
-  );
-  const hasPreviousMonthData = Boolean(prevValues?.taxAmount);
-
-  const handleCopyPrevious = useCallback(() => {
-    applyPreviousMonthValues({
-      form,
-      prevValues,
-      prevMonthLabel,
-      confirmDestructive,
-      messages: {
-        empty: t("copyPrevEmpty", { month: prevMonthLabel }),
-        confirmTitle: t("copyPrevConfirmTitle"),
-        confirmDescription: t("copyPrevConfirmDescription"),
-        confirmOverwrite: t("copyPrevOverwrite"),
-        cancel: tCommon("cancel"),
-        filledEmptyOnly: (count) => t("copyPrevFilledEmptyOnly", { count, month: prevMonthLabel }),
-        copiedAll: t("copyPrevCopied", { month: prevMonthLabel }),
-      },
-    });
-  }, [confirmDestructive, form, prevValues, prevMonthLabel, t, tCommon]);
-
   const revOther = useWatch({ control: form.control, name: "revOther" });
   const notesRequired = Number(revOther || 0) > 0;
 
@@ -113,23 +84,13 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
       isDirty,
       isSaving: isPending,
       canSave: canWrite && isDirty && !isPending,
-      hasPreviousMonthData,
+      // Tab này không còn ô nào sao chép được từ tháng trước (ô Thuế đã bỏ 25/12/2026).
+      hasPreviousMonthData: false,
       lastSavedAt,
       updatedBy,
       save: submitForm,
-      copyFromPrevious: handleCopyPrevious,
     });
-  }, [
-    canWrite,
-    handleCopyPrevious,
-    hasPreviousMonthData,
-    isDirty,
-    isPending,
-    lastSavedAt,
-    onRegisterController,
-    submitForm,
-    updatedBy,
-  ]);
+  }, [canWrite, isDirty, isPending, lastSavedAt, onRegisterController, submitForm, updatedBy]);
 
   if (query.isLoading) return <FinanceTabSkeleton />;
   if (query.error || !record) {
@@ -160,27 +121,6 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           icon={<TrendingUp />}
           iconTone="success"
         />
-
-        <SectionCard
-          titleIcon={FileText}
-          title={t("finance.taxCard")}
-          headerRight={
-            canWrite && (
-              <ClearCardButton
-                title={t("finance.taxCard")}
-                onClear={() => clearFields(["taxAmount"])}
-              />
-            )
-          }
-        >
-          <div className="max-w-xs">
-            <DataEntryNumericField<FinanceFormValues>
-              name="taxAmount"
-              tooltip={t("finance.tooltips.taxAmount")}
-              label={t("finance.fields.taxAmount")}
-            />
-          </div>
-        </SectionCard>
 
         <SectionCard
           titleIcon={GraduationCap}
@@ -222,7 +162,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           canWrite={canWrite}
           onAutofill={() => {
             const sample = buildFinanceAutofill();
-            for (const key of ["taxAmount", "revTraining", "revOther", "notes"] as const) {
+            for (const key of ["revTraining", "revOther", "notes"] as const) {
               form.setValue(key, sample[key], { shouldDirty: true });
             }
           }}
