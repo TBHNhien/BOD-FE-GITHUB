@@ -160,19 +160,16 @@ export type HrWorkforceKey =
   | "tenureUnder3Months"
   | "tenure3To6Months"
   | "tenure6To12Months"
-  | "tenureOver1Year"
-  | "levelExecutive"
-  | "levelManager"
-  | "levelStaff"
-  | "levelContractor"
-  | "levelIntern";
+  | "tenureOver1Year";
 
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;
-  /** Tổng quân số cuối tháng, BE tính = Hiện hữu + Tuyển mới (tháng cũ: số nhập tay); chỉ đọc. */
+  /** Tổng quân số cuối tháng, BE lấy đúng bằng Hiện hữu (tháng cũ: số nhập tay); chỉ đọc. */
   headcount: number | null;
-  /** Nhân sự cũ còn làm đến cuối tháng, không gồm tuyển mới và người đã nghỉ (mã `existingHeadcount`). */
+  /** Tổng số người đang có cuối tháng, đã gồm tuyển mới và trừ người nghỉ (mã `existingHeadcount`). */
   existingHeadcount: number | null;
+  /** Nhân viên chính thức (mã `officialHeadcount`); không chính thức = Hiện hữu − Chính thức, không nhập. */
+  officialHeadcount: number | null;
   /** Quân số từng đơn vị trên Sơ đồ tổ chức: khoá = `orgUnitId` (BE lưu thành mã `dept:{orgUnitId}`). */
   departments: Record<string, number | null>;
 }

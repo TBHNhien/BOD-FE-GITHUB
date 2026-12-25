@@ -53,20 +53,17 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
 };
 
 export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValues => {
-  const levelExecutive = randomInt(4, 6);
-  const levelManager = randomInt(10, 15);
-  const levelStaff = randomInt(55, 68);
-  const levelContractor = randomInt(4, 8);
-  const levelIntern = randomInt(3, 6);
-  const headcount = levelExecutive + levelManager + levelStaff + levelContractor + levelIntern;
+  const headcount = randomInt(76, 103);
+  const under3Months = randomInt(3, 6);
   const hires = randomInt(1, 4);
-  // Tổng thâm niên = tổng quân số; Intern nằm trong mốc Dưới 3T.
+  // Tổng thâm niên = tổng quân số.
   const tenure3To6Months = randomInt(4, 9);
   const tenure6To12Months = randomInt(8, 14);
   const perUnit = Math.floor(headcount / Math.max(1, orgUnitIds.length));
   return {
     hires: String(hires),
-    existingHeadcount: String(headcount - hires),
+    existingHeadcount: String(headcount),
+    officialHeadcount: String(headcount - randomInt(7, 14)),
     departments: Object.fromEntries(
       // Tổng phòng ban = tổng quân số, phần dư dồn vào phòng đầu.
       orgUnitIds.map((id, index) => [
@@ -75,15 +72,10 @@ export const buildHrAutofill = (orgUnitIds: readonly number[] = []): HrFormValue
       ]),
     ),
     leavers: String(randomInt(0, 3)),
-    tenureUnder3Months: String(levelIntern),
+    tenureUnder3Months: String(under3Months),
     tenure3To6Months: String(tenure3To6Months),
     tenure6To12Months: String(tenure6To12Months),
-    tenureOver1Year: String(headcount - levelIntern - tenure3To6Months - tenure6To12Months),
-    levelExecutive: String(levelExecutive),
-    levelManager: String(levelManager),
-    levelStaff: String(levelStaff),
-    levelContractor: String(levelContractor),
-    levelIntern: String(levelIntern),
+    tenureOver1Year: String(headcount - under3Months - tenure3To6Months - tenure6To12Months),
     baseSalary: String(randomInt(12, 16) * 100_000_000),
     bonusAllowance: String(randomInt(2, 4) * 100_000_000),
     insuranceWelfare: String(randomInt(2, 3) * 100_000_000),

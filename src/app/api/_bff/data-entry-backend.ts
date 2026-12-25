@@ -192,6 +192,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         metrics: {
           headcount: pick(metrics, "headcount"),
           existingHeadcount: pick(metrics, "existingHeadcount"),
+          officialHeadcount: pick(metrics, "officialHeadcount"),
           departments: pickDepartments(metrics),
           workforce: Object.fromEntries(
             HR_WORKFORCE_KEYS.map((key) => [key, pick(metrics, key)]),
@@ -396,6 +397,7 @@ export const hrSections = ({
       // Tổng quân số (`headcount`) do BE tự tính, không gửi.
       // Chỉ gửi khi có số: PUT thay cả section nên bỏ khoá = để trống (BE cũ chưa có mã này sẽ từ chối khoá null).
       ...(metrics.existingHeadcount !== null && { existingHeadcount: metrics.existingHeadcount }),
+      ...(metrics.officialHeadcount !== null && { officialHeadcount: metrics.officialHeadcount }),
       ...metrics.workforce,
       ...Object.fromEntries(
         Object.entries(metrics.departments).flatMap(([orgUnitId, value]) =>

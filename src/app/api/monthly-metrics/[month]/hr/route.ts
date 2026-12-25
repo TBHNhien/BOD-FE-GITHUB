@@ -65,6 +65,11 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       "existingHeadcount",
       errors,
     ),
+    officialHeadcount: normalizeNullableNonNegative(
+      m?.officialHeadcount,
+      "officialHeadcount",
+      errors,
+    ),
     departments: Object.fromEntries(
       Object.entries(m?.departments ?? {})
         .filter(([orgUnitId]) => ORG_UNIT_ID.test(orgUnitId))

@@ -4,8 +4,6 @@ import type { BlockDataStatus } from "./dashboard.type";
 
 /** 4 mốc thâm niên: Dưới 3T · Dưới 6T (3 – <6T) · Dưới 1Y (6 – <12T) · Trên 1Y. */
 export type HrTenureCode = "under3m" | "from3to6m" | "from6to12m" | "over1y";
-/** Cấp bậc nhập tay (HR_METRICS `levelExecutive/levelManager/levelStaff/levelContractor/levelIntern`). */
-export type HrLevelCode = "executive" | "manager" | "staff" | "contractor" | "intern";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
 export type HrKpiKey =
   "headcount" | "hires" | "leavers" | "attritionRate" | "avgCost" | "productivity";
@@ -84,19 +82,19 @@ export interface HrPersonnelCostSummary {
 export interface HrDashboardData {
   /** alse khi BE chưa có nhân sự nào được đồng bộ. */
   hasData: boolean;
-  /** Nhân sự hiện hữu do BE tính = Tổng quân số − Tuyển mới trong kỳ. */
+  /** Tâm donut Nhân Sự = ô Nhân sự hiện hữu của tháng mới nhất có nhập (BE trả). */
   existingHeadcount: number;
-  /** Hai nhóm quy mô hiện hữu do BE trả; tổng hai nhóm là tâm donut Nhân Sự. */
+  /** Employee = ô Nhân viên chính thức; Non-employee = Hiện hữu − Chính thức (BE tính), cùng một tháng. */
   employeeCount: number;
   nonEmployeeCount: number;
+  /** Số người hiện hữu chưa chia nhóm vì tháng đó chưa nhập Nhân viên chính thức (BE tính). */
+  unclassifiedCount: number;
   hiresLeavers: HrHiresLeavers;
   personnelCost: HrPersonnelCostSummary;
   kpis: HrKpi[];
   departments: HrDepartment[];
   monthly: HrMonthlyPoint[];
   tenures: HrShare<HrTenureCode>[];
-  /** Rỗng khi kỳ đang xem chưa nhập cấp bậc. */
-  levels: HrShare<HrLevelCode>[];
   /** Quân số từng đơn vị Org Chart nhập tay (`dept:{orgUnitId}`) của tháng mới nhất có nhập cho đơn vị đó, tính đến cuối kỳ; không có = chưa nhập → hiện 0. */
   departmentHeadcounts: HrOrgUnitHeadcount[];
   costBreakdown: HrCostRatioItem[];

@@ -224,36 +224,40 @@
           "key": "hr",
           "title": "1.2 Nhân Sự",
           "path": "Tài Chính - Kế Toán → Nhân Sự",
-          "intro": "Quy mô nhân sự lấy từ hệ thống nhân sự; lương trung bình và các số liệu bổ sung lấy từ Nhập số liệu.",
+          "intro": "Số liệu lấy từ Nhập số liệu → Nhân sự; chưa nhập gì thì quy mô, tuyển mới và nghỉ việc lấy từ hệ thống nhân sự.",
           "blocks": [
             {
               "key": "headcount",
               "title": "Nhân Sự (biểu đồ tròn quân số)",
               "chart": "donut",
               "input": [
-                "Hệ thống nhân sự → Employee, Non-employee, Tuyển mới, Nghỉ việc",
+                "Nhập số liệu → Nhân sự → Nhân sự hiện hữu, Tuyển mới, Nghỉ việc, Nhân viên chính thức",
                 "Nhập số liệu → Nhân sự → Lương trung bình"
               ],
-              "formula": "Hiện hữu (tâm vòng) = Employee + Non-employee",
+              "formula": "Hiện hữu (tâm vòng) = ô Nhân sự hiện hữu = Employee + Non-employee",
               "calc": [
-                "Hai lát thể hiện số Employee và Non-employee của kỳ; tỷ trọng tính trên tổng hai nhóm.",
-                "Tâm vòng là tổng Employee và Non-employee; người tuyển mới đang làm đã thuộc một trong hai nhóm.",
+                "Tâm vòng lấy ô Nhân sự hiện hữu của tháng mới nhất có nhập, tính đến cuối kỳ đang xem; đã gồm người tuyển mới.",
+                "Employee = ô Nhân viên chính thức của đúng tháng đó; Non-employee = Nhân sự hiện hữu − Nhân viên chính thức, hệ thống tự tính.",
                 "Tuyển mới, nghỉ việc và lương trung bình chỉ là thông tin phụ trợ, không chia lát.",
                 "Lương TB: lọc Tháng lấy đúng ô Lương trung bình của tháng; lọc Năm lấy tổng các tháng chia 12."
               ],
               "example": {
                 "inputs": [
-                  ["Employee / Non-employee", "130 / 0"],
+                  ["Nhân sự hiện hữu", "130"],
+                  ["Nhân viên chính thức", "120"],
                   ["Tuyển mới / Nghỉ việc", "23 / 12"]
                 ],
                 "outputs": [
-                  ["Employee", "130", 130],
-                  ["Non-employee", "0", 0]
+                  ["Employee", "120", 120],
+                  ["Non-employee", "10", 10]
                 ],
-                "result": "Tâm vòng: Hiện hữu 130; chú giải Employee 130 (100%), Non-employee 0 (0%). Tuyển mới 23 và Nghỉ việc 12 hiển thị phụ trợ."
+                "result": "Tâm vòng: Hiện hữu 130; chú giải Employee 120 (92,3%), Non-employee 130 − 120 = 10 (7,7%). Tuyển mới 23 và Nghỉ việc 12 hiển thị phụ trợ."
               },
               "notes": [
-                "Lọc theo Năm mà chỉ nhập lương vài tháng thì Lương TB vẫn chia cho 12, nên số sẽ thấp hơn thực tế."
+                "Lọc theo Năm mà chỉ nhập lương vài tháng thì Lương TB vẫn chia cho 12, nên số sẽ thấp hơn thực tế.",
+                "Ô Nhân sự hiện hữu ở tab Nhân sự là tổng số người đang có cuối tháng, đã gồm người tuyển mới. Tuyển mới và Nghỉ việc chỉ để hiện lên biểu đồ, không cộng trừ vào số này.",
+                "Tháng chưa nhập Nhân viên chính thức thì cả vòng là lát xám Chưa phân loại. Nhập nhiều hơn Nhân sự hiện hữu thì không lưu được.",
+                "Khối Cấp Bậc đã bỏ. Tháng cũ có cấp bậc thì Nhân viên chính thức tự lấy tổng BĐH + Leader + Member; kiểm tra lại rồi lưu."
               ]
             },
             {
@@ -310,8 +314,7 @@
               },
               "notes": [
                 "Đã nhập quân số mà chưa nhập thâm niên thì thẻ này trống, không tự lấy từ HRM.",
-                "Nhập ô Intern (cấp bậc) thì ô Dưới 3T tự điền cùng số; sửa ô Dưới 3T thì giữ số đã sửa.",
-                "Tổng thâm niên, cấp bậc hoặc phòng ban khác tổng quân số thì tab Nhân sự nhắc đang thiếu hay dư bao nhiêu người; vẫn lưu được."
+                "Tổng thâm niên hoặc phòng ban khác Nhân sự hiện hữu thì tab Nhân sự nhắc đang thiếu hay dư bao nhiêu người; vẫn lưu được."
               ]
             },
             {
@@ -468,11 +471,6 @@
           "Tiền gửi ngân hàng, Tiền mặt tại quỹ, Cho mượn quỹ",
           "Nhập Số Liệu → tab Kế toán → Quỹ Tiền Mặt & Ngân Hàng",
           "Thẻ Quỹ tiền đã có sẵn nhưng chưa đặt lên màn nào."
-        ],
-        [
-          "Các ô cấp bậc (Ban điều hành, Quản lý, Nhân viên…)",
-          "Nhập Số Liệu → tab Nhân sự",
-          "Màn Nhân Sự không vẽ biểu đồ cấp bậc."
         ],
         [
           "Thưởng & phụ cấp, BHXH & phúc lợi, Đào tạo & tuyển dụng",

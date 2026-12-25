@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Award, Banknote, Network, TriangleAlert, Users } from "lucide-react";
+import { Banknote, Network, TriangleAlert, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
@@ -32,7 +32,6 @@ import { buildHrAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
   formatShortMonthLabel,
-  previewHeadcount,
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
@@ -47,19 +46,13 @@ interface HrTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
-const FLOW_KEYS = ["existingHeadcount", "hires", "leavers"] as const;
+const HEADCOUNT_KEYS = ["existingHeadcount", "officialHeadcount"] as const;
+const MOVEMENT_KEYS = ["hires", "leavers"] as const;
 const TENURE_KEYS = [
   "tenureUnder3Months",
   "tenure3To6Months",
   "tenure6To12Months",
   "tenureOver1Year",
-] as const;
-const LEVEL_KEYS = [
-  "levelExecutive",
-  "levelManager",
-  "levelStaff",
-  "levelContractor",
-  "levelIntern",
 ] as const;
 const COST_KEYS = [
   "baseSalary",
@@ -72,12 +65,12 @@ type HrScalarField = Exclude<keyof HrFormValues, "departments">;
 type HrDepartmentPath = `departments.${string}`;
 
 interface HeadcountMismatchNoteProps {
-  group: "level" | "tenure" | "department";
+  group: "tenure" | "department";
   total: number | null;
   headcount: number | null;
 }
 
-/** Nhắc số người thiếu / dư so với tổng quân số; chỉ hiện khi đã nhập cả hai phía, không chặn lưu. */
+/** Nhắc số người thiếu / dư so với Nhân sự hiện hữu; chỉ hiện khi đã nhập cả hai phía, không chặn lưu. */
 const HeadcountMismatchNote = ({ group, total, headcount }: HeadcountMismatchNoteProps) => {
   const t = useTranslations("dataEntry");
   if (total === null || headcount === null || total === headcount) return null;
@@ -157,13 +150,17 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
   const watched = useWatch({ control: form.control });
   const live = useMemo(() => {
     const num = (v: string | undefined) => canonicalToNullableNumber(v ?? "");
-    const headcount = previewHeadcount(num(watched.existingHeadcount), num(watched.hires));
-    const levelTotal = sumNullable(LEVEL_KEYS.map((key) => num(watched[key])));
+    const headcount = num(watched.existingHeadcount);
+    const official = num(watched.officialHeadcount);
+    const officialExceeds = official !== null && official > (headcount ?? -1);
+    // Xem trước trên form; số lên biểu đồ do BE tính cùng công thức.
+    const nonOfficial =
+      headcount === null || official === null ? 0 : Math.max(0, headcount - official);
     const departmentTotal = sumNullable(
       departmentFields.map(({ key }) => num(watched.departments?.[key])),
     );
     const tenureTotal = sumNullable(TENURE_KEYS.map((key) => num(watched[key])));
-    return { headcount, levelTotal, tenureTotal, departmentTotal };
+    return { headcount, official, officialExceeds, nonOfficial, tenureTotal, departmentTotal };
   }, [departmentFields, watched]);
 
   const prevValues = useMemo(() => {
@@ -233,13 +230,6 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     }
   };
 
-  // Intern mặc định thuộc mốc Dưới 3T; ô Dưới 3T đã sửa khác số Intern thì giữ số người dùng nhập.
-  const syncInternToTenure = (next: string, previous: string) => {
-    const current = form.getValues("tenureUnder3Months");
-    if (current !== "" && current !== previous) return;
-    form.setValue("tenureUnder3Months", next, { shouldDirty: true, shouldValidate: true });
-  };
-
   const peopleField = (key: HrScalarField) => (
     <DataEntryNumericField<HrFormValues>
       key={key}
@@ -250,7 +240,6 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
       unit={t("hr.units.people")}
       maxFractionDigits={0}
       maxIntegerDigits={7}
-      onUserChange={key === "levelIntern" ? syncInternToTenure : undefined}
     />
   );
 
@@ -265,62 +254,57 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         }}
         className="space-y-5"
       >
-        {/* Nguồn của màn Nhân sự 1.2: quân số, tuyển/nghỉ, thâm niên, cấp bậc */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        {/* Nguồn của màn Nhân sự 1.2: quân số, tuyển/nghỉ, thâm niên */}
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           <SectionCard
             titleIcon={Users}
             title={t("hr.flowCard")}
             headerRight={
               canWrite && (
-                <ClearCardButton title={t("hr.flowCard")} onClear={() => clearFields(FLOW_KEYS)} />
-              )
-            }
-          >
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {FLOW_KEYS.map(peopleField)}
-                <div className="space-y-1.5">
-                  <div className="flex min-h-5 items-center">
-                    <FieldLabel
-                      htmlFor="hr-total-headcount"
-                      label={t("hr.fields.headcount")}
-                      tooltip={t("hr.tooltips.headcount")}
-                    />
-                  </div>
-                  <output
-                    id="hr-total-headcount"
-                    className="border-border bg-muted/40 text-foreground flex h-9 items-center justify-end gap-2 rounded-xl border px-3 text-sm font-semibold tabular-nums"
-                  >
-                    {formatNumber(live.headcount)}
-                    <span className="text-muted-foreground text-xs font-medium">
-                      {t("hr.units.people")}
-                    </span>
-                  </output>
-                </div>
-              </div>
-            </div>
-          </SectionCard>
-          <SectionCard
-            titleIcon={Award}
-            title={t("hr.levelCard")}
-            headerRight={
-              canWrite && (
                 <ClearCardButton
-                  title={t("hr.levelCard")}
-                  onClear={() => clearFields(LEVEL_KEYS)}
+                  title={t("hr.flowCard")}
+                  onClear={() => clearFields([...HEADCOUNT_KEYS, ...MOVEMENT_KEYS])}
                 />
               )
             }
           >
             <div className="@container space-y-3">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {LEVEL_KEYS.map(peopleField)}
+                {HEADCOUNT_KEYS.map(peopleField)}
+                <div className="space-y-1.5">
+                  <div className="flex min-h-5 items-center">
+                    <FieldLabel
+                      htmlFor="hr-non-official-headcount"
+                      label={t("hr.fields.nonOfficialHeadcount")}
+                      tooltip={t("hr.tooltips.nonOfficialHeadcount")}
+                    />
+                  </div>
+                  <output
+                    id="hr-non-official-headcount"
+                    className="border-input bg-input text-muted-foreground flex h-9 cursor-not-allowed items-center justify-end gap-2 rounded-xl border px-3 text-sm font-semibold tabular-nums"
+                  >
+                    {formatNumber(live.nonOfficial)}
+                    <span className="text-muted-foreground text-xs font-medium">
+                      {t("hr.units.people")}
+                    </span>
+                  </output>
+                </div>
+                {MOVEMENT_KEYS.map(peopleField)}
               </div>
-              <HeadcountMismatchNote
-                group="level"
-                total={live.levelTotal}
-                headcount={live.headcount}
-              />
+              {live.officialExceeds && (
+                <p
+                  role="alert"
+                  data-field="officialExceeds"
+                  tabIndex={-1}
+                  className="text-destructive flex items-start gap-2 text-xs"
+                >
+                  <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                  {t("hr.officialExceeds", {
+                    official: formatNumber(live.official),
+                    headcount: formatNumber(live.headcount ?? 0),
+                  })}
+                </p>
+              )}
             </div>
           </SectionCard>
           <SectionCard

@@ -1058,17 +1058,6 @@ export const buildExecutiveFromEntry = (
 
 type HrBase = Omit<HrDashboardData, "personnelCost" | "departmentHeadcounts">;
 
-const HR_LEVEL_KEYS = [
-  ["levelExecutive", "executive"],
-  ["levelManager", "manager"],
-  ["levelStaff", "staff"],
-  ["levelContractor", "contractor"],
-  ["levelIntern", "intern"],
-] as const satisfies readonly (readonly [
-  HrWorkforceKey,
-  HrDashboardData["levels"][number]["code"],
-])[];
-
 const HR_TENURE_KEYS = [
   ["tenureUnder3Months", "under3m"],
   ["tenure3To6Months", "from3to6m"],
@@ -1086,11 +1075,6 @@ export const buildHrFromEntry = (
 ): HrDashboardData => {
   const resolved = resolvePeriod(params);
   const personnelCost = rollupHr(state, resolved);
-
-  // Cấp bậc là số tồn (Stock): lấy tháng mới nhất trong kỳ có nhập, không cộng dồn các tháng.
-  const levelNow = pickStock(resolved.months, state.hrByMonth, (rec) =>
-    HR_LEVEL_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
-  ).record?.metrics.workforce;
 
   // Thâm niên nhập tay thay cho HRM khi kỳ có nhập.
   const tenureNow = pickStock(resolved.months, state.hrByMonth, (rec) =>
@@ -1116,9 +1100,6 @@ export const buildHrFromEntry = (
     tenures: tenureNow
       ? HR_TENURE_KEYS.map(([key, code]) => ({ code, headcount: tenureNow[key] ?? 0 }))
       : seed.tenures,
-    levels: levelNow
-      ? HR_LEVEL_KEYS.map(([key, code]) => ({ code, headcount: levelNow[key] ?? 0 }))
-      : [],
     departmentHeadcounts,
     personnelCost,
   };

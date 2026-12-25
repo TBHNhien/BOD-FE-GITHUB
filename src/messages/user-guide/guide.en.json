@@ -224,36 +224,40 @@
           "key": "hr",
           "title": "1.2 Human Resources",
           "path": "Finance - Accounting → Human Resources",
-          "intro": "Workforce size comes from the HR system; average salary and supplementary figures come from Data Entry.",
+          "intro": "Figures come from Data Entry → HR; when nothing is entered, workforce size, new hires and leavers come from the HR system.",
           "blocks": [
             {
               "key": "headcount",
               "title": "Headcount (donut)",
               "chart": "donut",
               "input": [
-                "HR system → Employee, Non-employee, New hires, Leavers",
+                "Data Entry → HR → Existing headcount, New hires, Leavers, Official employees",
                 "Data Entry → HR → Average salary"
               ],
-              "formula": "Current headcount (centre) = Employee + Non-employee",
+              "formula": "Current headcount (centre) = Existing headcount field = Employee + Non-employee",
               "calc": [
-                "The slices show Employee and Non-employee counts for the selected period; shares use their combined total.",
-                "The centre is the sum of Employee and Non-employee; new hires still employed already belong to one of these groups.",
+                "The centre is the Existing headcount field of the latest month entered, up to the end of the selected period; it already includes new hires.",
+                "Employee = the Official employees field of that same month; Non-employee = Existing headcount − Official employees, calculated by the system.",
                 "New hires, leavers and average salary are supplementary figures, not slices.",
                 "Average salary: Month uses that month's entry; Year uses the sum of months divided by 12."
               ],
               "example": {
                 "inputs": [
-                  ["Employee / Non-employee", "130 / 0"],
+                  ["Existing headcount", "130"],
+                  ["Official employees", "120"],
                   ["New hires / Leavers", "23 / 12"]
                 ],
                 "outputs": [
-                  ["Employee", "130", 130],
-                  ["Non-employee", "0", 0]
+                  ["Employee", "120", 120],
+                  ["Non-employee", "10", 10]
                 ],
-                "result": "Centre: Current headcount 130; legend: Employee 130 (100%), Non-employee 0 (0%). New hires 23 and Leavers 12 are supplementary."
+                "result": "Centre: Current headcount 130; legend: Employee 120 (92.3%), Non-employee 130 − 120 = 10 (7.7%). New hires 23 and Leavers 12 are supplementary."
               },
               "notes": [
-                "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality."
+                "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality.",
+                "Existing headcount on the HR tab is everyone employed at month end, including new hires. New hires and Leavers are only shown on the chart; they are not added to or subtracted from it.",
+                "A month without Official employees shows the whole ring as the grey Unclassified slice. A value above Existing headcount cannot be saved.",
+                "The Levels card has been removed. For old months with levels, Official employees is filled with Executive Board + Leader + Member; check it, then save."
               ]
             },
             {
@@ -310,8 +314,7 @@
               },
               "notes": [
                 "If headcount is entered but tenure is not, this card is empty; it does not fall back to HRM.",
-                "Entering Intern (level) fills the Under 3M field with the same number; once you edit Under 3M, your number is kept.",
-                "When the tenure, level or department total differs from total headcount, the HR tab shows how many people are missing or extra; you can still save."
+                "When the tenure or department total differs from Existing headcount, the HR tab shows how many people are missing or extra; you can still save."
               ]
             },
             {
@@ -470,11 +473,6 @@
           "Bank balance, Cash on hand, Fund lent out",
           "Data Entry → Accounting tab → Cash & Bank Fund",
           "A Funds card exists but is not placed on any screen."
-        ],
-        [
-          "Level fields (Executives, Managers, Staff…)",
-          "Data Entry → HR tab",
-          "The HR screen draws no level chart."
         ],
         [
           "Bonus & allowance, Insurance & welfare, Training & recruiting",

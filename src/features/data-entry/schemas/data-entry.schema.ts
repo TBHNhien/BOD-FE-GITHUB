@@ -224,23 +224,35 @@ const HR_DEPARTMENT_FIELD_PREFIX = "u";
 export const toHrDepartmentField = (orgUnitId: number | string) =>
   `${HR_DEPARTMENT_FIELD_PREFIX}${orgUnitId}`;
 
-export const hrFormSchema = z.object({
-  ...workforceShape,
-  existingHeadcount: workforceField,
-  // Khoá `u{orgUnitId}` (có chữ đứng đầu để React Hook Form không hiểu nhầm thành chỉ số mảng).
-  // Ô của đơn vị chưa từng nhập chưa có giá trị trong form (undefined) → coi như để trống.
-  departments: z.record(z.string(), workforceField.optional()),
-  baseSalary: optionalMoneyString,
-  bonusAllowance: optionalMoneyString,
-  insuranceWelfare: optionalMoneyString,
-  trainingRecruiting: optionalMoneyString,
-});
+export const hrFormSchema = z
+  .object({
+    ...workforceShape,
+    existingHeadcount: workforceField,
+    officialHeadcount: workforceField,
+    // Khoá `u{orgUnitId}` (có chữ đứng đầu để React Hook Form không hiểu nhầm thành chỉ số mảng).
+    // Ô của đơn vị chưa từng nhập chưa có giá trị trong form (undefined) → coi như để trống.
+    departments: z.record(z.string(), workforceField.optional()),
+    baseSalary: optionalMoneyString,
+    bonusAllowance: optionalMoneyString,
+    insuranceWelfare: optionalMoneyString,
+    trainingRecruiting: optionalMoneyString,
+  })
+  // Không chính thức = Hiện hữu − Chính thức nên Chính thức không được vượt Hiện hữu (BE cũng chặn).
+  // `officialExceeds` không phải ô nhập: là dòng báo lỗi trong thẻ Quân Số (`data-field="officialExceeds"`).
+  .refine(
+    (data) =>
+      data.officialHeadcount === "" ||
+      (data.existingHeadcount !== "" &&
+        Number(data.officialHeadcount) <= Number(data.existingHeadcount)),
+    { message: "Nhân viên chính thức vượt Nhân sự hiện hữu.", path: ["officialExceeds"] },
+  );
 
 export type HrFormValues = z.infer<typeof hrFormSchema>;
 
 export const EMPTY_HR_FORM: HrFormValues = {
   ...EMPTY_WORKFORCE_FORM,
   existingHeadcount: "",
+  officialHeadcount: "",
   departments: {},
   baseSalary: "",
   bonusAllowance: "",
@@ -248,16 +260,15 @@ export const EMPTY_HR_FORM: HrFormValues = {
   trainingRecruiting: "",
 };
 
-/** Tháng cũ chỉ có Quân số nhập tay → điền Hiện hữu = Quân số − Tuyển mới, để lưu lại không mất tổng. */
-const existingHeadcountOf = ({ headcount, existingHeadcount, workforce }: HrMonthData["metrics"]) =>
-  existingHeadcount ??
-  (headcount === null ? null : Math.max(0, headcount - (workforce.hires ?? 0)));
-
 export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
   ...(Object.fromEntries(
     HR_WORKFORCE_KEYS.map((key) => [key, nullableNumberToCanonical(record.metrics.workforce[key])]),
   ) as Record<HrWorkforceKey, string>),
-  existingHeadcount: nullableNumberToCanonical(existingHeadcountOf(record.metrics)),
+  // Tháng cũ chỉ có Quân số nhập tay → điền luôn vào Hiện hữu, để lưu lại không mất tổng.
+  existingHeadcount: nullableNumberToCanonical(
+    record.metrics.existingHeadcount ?? record.metrics.headcount,
+  ),
+  officialHeadcount: nullableNumberToCanonical(record.metrics.officialHeadcount),
   departments: Object.fromEntries(
     Object.entries(record.metrics.departments).map(([orgUnitId, value]) => [
       toHrDepartmentField(orgUnitId),
@@ -274,6 +285,7 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
   periodStart: toPeriodStart(month),
   metrics: {
     existingHeadcount: canonicalToNullableNumber(values.existingHeadcount),
+    officialHeadcount: canonicalToNullableNumber(values.officialHeadcount),
     departments: Object.fromEntries(
       Object.entries(values.departments).map(([field, value]) => [
         field.slice(HR_DEPARTMENT_FIELD_PREFIX.length),

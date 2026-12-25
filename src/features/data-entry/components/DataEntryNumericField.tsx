@@ -20,8 +20,6 @@ export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   maxFractionDigits?: number;
   maxIntegerDigits?: number;
   placeholder?: string;
-  /** Chỉ gọi khi người dùng tự gõ hoặc bấm xoá ô, không gọi khi form nạp dữ liệu. */
-  onUserChange?: (next: string, previous: string) => void;
 }
 
 /**
@@ -43,7 +41,6 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
   maxFractionDigits,
   maxIntegerDigits,
   placeholder,
-  onUserChange,
 }: DataEntryNumericFieldProps<TValues>) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
@@ -61,10 +58,6 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
         const errorMessage = fieldState.error?.message;
         const canonical = typeof field.value === "string" ? field.value : "";
         const hasValue = canonical !== "";
-        const handleChange = (next: string) => {
-          field.onChange(next);
-          onUserChange?.(next, canonical);
-        };
         const readable = mode === "money" ? formatVndReadable(canonical) : null;
 
         return (
@@ -79,7 +72,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
                     size="icon-xs"
                     tabIndex={-1}
                     aria-label={t("clearField", { label })}
-                    onClick={() => handleChange("")}
+                    onClick={() => field.onChange("")}
                     className="text-muted-foreground hover:text-foreground size-6 shrink-0"
                   >
                     <RotateCcw className="size-3.5" />
@@ -93,7 +86,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
               name={field.name}
               inputRef={field.ref}
               value={canonical}
-              onValueChange={handleChange}
+              onValueChange={field.onChange}
               onBlur={field.onBlur}
               disabled={isDisabled}
               aria-invalid={Boolean(errorMessage)}

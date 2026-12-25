@@ -85,7 +85,7 @@ test("quân số phòng ban: mỗi phòng lấy tháng mới nhất của riêng
     saasCostsByMonth: {},
     subscriptions: [],
   } as unknown as Parameters<typeof buildHrFromEntry>[0];
-  const seed = { tenures: [], levels: [] } as unknown as Parameters<typeof buildHrFromEntry>[2];
+  const seed = { tenures: [] } as unknown as Parameters<typeof buildHrFromEntry>[2];
   const result = buildHrFromEntry(state, { period: "month", year: 2026, month: 12 }, seed);
   assert.deepEqual(result.departmentHeadcounts, [
     { orgUnitId: 1, headcount: 22 },

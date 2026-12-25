@@ -14,11 +14,6 @@ export const HR_WORKFORCE_KEYS: readonly HrWorkforceKey[] = [
   "tenure3To6Months",
   "tenure6To12Months",
   "tenureOver1Year",
-  "levelExecutive",
-  "levelManager",
-  "levelStaff",
-  "levelContractor",
-  "levelIntern",
 ];
 
 export const DATA_ENTRY_TABS: readonly DataEntryTabKey[] = [

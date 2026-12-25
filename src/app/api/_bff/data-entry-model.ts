@@ -116,6 +116,7 @@ export const buildEmptyHr = (month: string): StoredHrMonth => ({
   metrics: {
     headcount: null,
     existingHeadcount: null,
+    officialHeadcount: null,
     departments: {},
     workforce: emptyWorkforce(),
   },
@@ -183,6 +184,7 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
   const hr: TabCompletionStatus = hrRec
     ? completionOfNumbers([
         hrRec.metrics.headcount,
+        hrRec.metrics.officialHeadcount,
         ...Object.values(hrRec.metrics.workforce),
         hrRec.personnelCost.baseSalary,
         hrRec.personnelCost.bonusAllowance,

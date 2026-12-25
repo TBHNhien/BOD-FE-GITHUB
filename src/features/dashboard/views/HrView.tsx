@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART_PALETTE } from "@/shared/config/chart-palette";
+import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChartPie, Network, UserMinus, UserPlus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -27,6 +27,8 @@ import { hrQueries } from "../queries/hr.queries";
 import type { HrKpi } from "../types/hr.type";
 
 const TENURE_COLORS = CHART_PALETTE;
+/** Employee, Non-employee, Chưa phân loại (xám). */
+const HEADCOUNT_COLORS = [CHART_PALETTE[0], CHART_PALETTE[1], CHART_OTHER_COLOR];
 /** Thứ tự ưu tiên các mốc thâm niên (họp BOD 16/12: cột trái = Năm, cột phải = Tháng). */
 const TENURE_ORDER: readonly string[] = ["over1y", "from6to12m", "from3to6m", "under3m"];
 const TENURE_MONTH_CODES: readonly string[] = ["from3to6m", "under3m"];
@@ -98,7 +100,7 @@ export const HrView = () => {
   const avgCostVnd = data?.personnelCost?.averageSalaryVnd ?? null;
   const kpiOf = (key: HrKpi["key"]) => data?.kpis.find((k) => k.key === key);
 
-  // Quy mô hiện hữu = Employee + Non-employee; tuyển/nghỉ chỉ là số phụ của kỳ.
+  // Quy mô hiện hữu = Employee + Non-employee + Chưa phân loại (chưa nhập Nhân viên chính thức); tuyển/nghỉ chỉ là số phụ của kỳ.
   const hiresNow = kpiOf("hires")?.value ?? 0;
   const leaversNow = kpiOf("leavers")?.value ?? 0;
   const flowRows: HrDonutRow[] = [
@@ -112,6 +114,15 @@ export const HrView = () => {
       label: t("headcountFlow.nonEmployee"),
       headcount: data?.nonEmployeeCount ?? 0,
     },
+    ...(data && data.unclassifiedCount > 0
+      ? [
+          {
+            code: "unclassified",
+            label: t("headcountFlow.unclassified"),
+            headcount: data.unclassifiedCount,
+          },
+        ]
+      : []),
   ];
 
   // Thâm niên: BE hr-overview trả → sắp theo thứ tự chuẩn (Năm bên trái, Tháng bên phải).
@@ -196,6 +207,8 @@ export const HrView = () => {
                 centerLabel={t("headcountFlow.existing")}
                 ariaLabel={t("headcountFlow.aria")}
                 rows={flowRows}
+                centerValue={data?.existingHeadcount}
+                palette={HEADCOUNT_COLORS}
                 extraLegendItems={[
                   {
                     key: "hires",

@@ -216,6 +216,7 @@
     "aria": "Donut of current headcount split into Employee and Non-employee",
     "employee": "Employee",
     "nonEmployee": "Non-employee",
+    "unclassified": "Unclassified",
     "existing": "Current Headcount",
     "hires": "New Hires",
     "leavers": "Leavers",

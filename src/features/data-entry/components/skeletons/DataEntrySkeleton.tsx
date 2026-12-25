@@ -76,11 +76,10 @@ export const AccountingTabSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Tab Nhân sự: 3 thẻ biến động / thâm niên / cấp bậc + thẻ theo phòng ban + thẻ chi phí. */
+/** Tab Nhân sự: 2 thẻ quân số & biến động / thâm niên + thẻ theo phòng ban + thẻ chi phí. */
 export const HrTabSkeleton = () => (
   <SkeletonStatus label="Đang tải số liệu nhân sự..." className="space-y-5">
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-      <FieldCard count={4} gridClassName={TWO_COL} />
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
       <FieldCard count={5} gridClassName={TWO_COL} />
       <FieldCard count={4} gridClassName={TWO_COL} />
     </div>

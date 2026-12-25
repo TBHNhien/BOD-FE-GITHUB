@@ -21,6 +21,7 @@ export interface BackendHrOverview {
     existingHeadcount: number | null;
     employeeCount: number | null;
     nonEmployeeCount: number | null;
+    unclassifiedCount: number | null;
     newHires: number | null;
     resignations: number | null;
     attritionPercent: number | null;
@@ -100,6 +101,7 @@ export const buildHrFromBackend = (
     existingHeadcount: workforce.existingHeadcount ?? 0,
     employeeCount: workforce.employeeCount ?? 0,
     nonEmployeeCount: workforce.nonEmployeeCount ?? 0,
+    unclassifiedCount: workforce.unclassifiedCount ?? 0,
     kpis,
     hiresLeavers: {
       hiresPrevious: workforce.previousNewHires ?? 0,
@@ -119,8 +121,6 @@ export const buildHrFromBackend = (
     })),
     // Kỳ có nhập tay thì không trộn thâm niên của HRM; buildHrFromEntry điền số nhập.
     tenures: workforce.isEntered ? [] : tenures,
-    // BE hr-overview không có cấp bậc; buildHrFromEntry lấy từ Nhập số liệu.
-    levels: [],
     costBreakdown: [],
   };
 };
