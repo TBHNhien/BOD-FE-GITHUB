@@ -62,6 +62,10 @@ const isCustomerTab = (value: string): value is CustomerTab =>
 export const CrmCustomer360View = ({ id }: { id: string }) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
+  const tProjectStatus = useTranslations("projects.status");
+  // Trạng thái lạ (chưa có nhãn) hiển thị nguyên văn thay vì báo lỗi thiếu key.
+  const projectStatusLabel = (value: string) =>
+    tProjectStatus.has(value as never) ? tProjectStatus(value as never) : value;
   const { can } = usePermissions();
   const [crossSellOpen, setCrossSellOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -292,7 +296,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                           <span className="text-foreground text-sm font-extrabold tabular-nums">
                             {formatVndCompact(proj.contractRevenue)}
                           </span>
-                          <StatusBadge tone="info">{proj.status}</StatusBadge>
+                          <StatusBadge tone="info">{projectStatusLabel(proj.status)}</StatusBadge>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">

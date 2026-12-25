@@ -59,6 +59,9 @@ export const PATHS = {
   DATA_ENTRY: {
     ROOT: "/data-entry",
   },
+  DX_PROVINCE_CONFIG: {
+    ROOT: "/digital-transformation-provinces",
+  },
   DIGITAL_TRANSFORMATION_REVENUES: {
     ROOT: "/digital-transformation-revenues",
   },

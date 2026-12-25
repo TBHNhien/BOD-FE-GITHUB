@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { DataCardSkeleton, EmptyState, Page, type KpiTileTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 
 export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-4 shadow-2xs";
@@ -162,12 +163,7 @@ export const CrmMissingRecord = ({
   );
 };
 
-export const formatCrmDate = (value: string | null | undefined): string => {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("vi-VN");
-};
+export const formatCrmDate = (value: string | null | undefined): string => formatDisplayDate(value);
 
 /** BE chỉ nhận ngày trong khoảng năm 2000..2100 (`DateOutOfRange`). */
 export const CRM_DATE_MIN = "2000-01-01";

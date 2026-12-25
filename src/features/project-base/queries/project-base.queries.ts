@@ -12,6 +12,7 @@ export const pbQueries = {
   dashboard: (params: ProjectDashboardFilter = {}) =>
     queryOptions({
       queryKey: pbKeys.dashboard(params),
+      meta: { refreshOnDxProvinceChange: params.isDigitalTransformation === true },
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectDashboard(params, { signal })),
       // Giữ dữ liệu cũ khi đổi tab lọc trạng thái / bộ lọc để không bị flash skeleton toàn trang.
       placeholderData: keepPreviousData,

@@ -34,6 +34,7 @@ export const ProjectPhaseArrowTimeline = ({
   onSelect,
   steps,
   isLoading,
+  isStale,
   ariaLabel,
 }: {
   phases: readonly MilestonePhaseOption[];
@@ -41,6 +42,8 @@ export const ProjectPhaseArrowTimeline = ({
   onSelect: (phaseId: number) => void;
   steps: readonly MilestoneStep[];
   isLoading: boolean;
+  /** `steps` còn là của giai đoạn trước (đang tải giai đoạn mới). */
+  isStale: boolean;
   ariaLabel: string;
 }) => {
   const t = useTranslations("projectBase.detail.progress");
@@ -79,7 +82,9 @@ export const ProjectPhaseArrowTimeline = ({
   const milestones = isLoading ? (
     <MilestonesLoading />
   ) : (
-    <ProjectMilestoneTimeline steps={steps} ariaLabel={ariaLabel} />
+    <div aria-busy={isStale} className={cn("transition-opacity", isStale && "opacity-50")}>
+      <ProjectMilestoneTimeline steps={steps} ariaLabel={ariaLabel} />
+    </div>
   );
 
   return (

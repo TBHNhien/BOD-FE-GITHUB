@@ -503,7 +503,8 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                       key={item.id}
                       className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 @container w-full space-y-3 overflow-hidden rounded-2xl border p-5 shadow-2xs transition-colors"
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      {/* Thẻ hẹp: nhãn giai đoạn xuống dưới để tên cơ hội không bị cắt cụt. */}
+                      <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
                         <CardLink
                           type={canManage ? "button" : undefined}
                           disabled={!can("CrmOpportunity.Read")}
@@ -512,16 +513,16 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                         >
                           <TruncatedText
                             text={item.name}
-                            lines={1}
+                            lines={2}
                             className="text-foreground text-base leading-snug font-bold tracking-tight"
                           />
                           <TruncatedText
                             text={item.partnerName || item.leadCompanyName || "—"}
-                            lines={1}
+                            lines={2}
                             className="text-muted-foreground text-xs"
                           />
                         </CardLink>
-                        <div className="flex shrink-0 flex-col items-end gap-2">
+                        <div className="flex shrink-0 flex-wrap items-center gap-2 @min-[28rem]:flex-col @min-[28rem]:items-end">
                           <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
                             {t(`enums.stage.${stage}`)}
                           </StatusBadge>

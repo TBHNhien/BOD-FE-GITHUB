@@ -556,6 +556,7 @@ export const ProjectPortfolioView = () => {
             <FilterSelect
               value={params.province}
               onChange={(province) => void setParams({ province })}
+              prefix={t("provinceFilter")}
               allLabel={t("allValue")}
               placeholder={t("provinceFilter")}
               options={(provinces.data ?? []).map((province) => ({
@@ -568,6 +569,7 @@ export const ProjectPortfolioView = () => {
           <FilterSelect
             value={params.salesUserId}
             onChange={(salesUserId) => void setParams({ salesUserId })}
+            prefix={t("salesFilter")}
             allLabel={t("allValue")}
             placeholder={t("salesFilter")}
             options={(lookups.data?.salesAccounts ?? []).map((account) => ({
@@ -710,7 +712,11 @@ export const ProjectPortfolioView = () => {
 
               <SectionCard
                 className="lg:col-span-7 xl:col-span-8"
-                title={t("portfolio.pnlCard.title")}
+                title={t(
+                  isCumulativeTrend
+                    ? "portfolio.pnlCard.titleCumulative"
+                    : "portfolio.pnlCard.title",
+                )}
                 titleIcon={ChartColumnIncreasing}
               >
                 {trendNote ? (
@@ -754,7 +760,8 @@ export const ProjectPortfolioView = () => {
                     ).map(([key, color]) => (
                       <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
                         <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-                        {pnlLabels[key]}
+                        {/* Chú giải dùng nhãn ngắn để vừa một hàng trên điện thoại; "Lũy Kế" nằm ở tiêu đề. */}
+                        {t(`portfolio.pnlCard.${key}`)}
                       </span>
                     ))}
                   </p>

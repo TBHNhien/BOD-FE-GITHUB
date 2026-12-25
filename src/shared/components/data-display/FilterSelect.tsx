@@ -13,6 +13,8 @@ export interface FilterSelectOption {
 
 export interface FilterSelectProps {
   label?: string;
+  /** Chữ "Nhãn:" đứng trước giá trị ngay trong ô, khi ô không có nhãn phía trên. */
+  prefix?: string;
   value: string;
   onChange: (nextValue: string) => void;
   options: readonly FilterSelectOption[];
@@ -24,6 +26,7 @@ export interface FilterSelectProps {
 
 export const FilterSelect = ({
   label,
+  prefix,
   value,
   onChange,
   options,
@@ -47,7 +50,14 @@ export const FilterSelect = ({
             hasLabel ? "bg-background/70 focus-visible:bg-card h-10" : "bg-background h-9",
           )}
         >
-          <SelectValue placeholder={placeholder} />
+          <span className="flex min-w-0 items-center gap-1">
+            {Boolean(prefix) && (
+              <span className="text-muted-foreground shrink-0 font-medium">{prefix}:</span>
+            )}
+            <span className={cn("truncate", Boolean(prefix) && "text-foreground font-semibold")}>
+              <SelectValue placeholder={placeholder} />
+            </span>
+          </span>
         </SelectTrigger>
         <SelectContent position="popper">
           {showAllOption && (

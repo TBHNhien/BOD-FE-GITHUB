@@ -1,3 +1,5 @@
+export { DxProvinceConfigView } from "./views/DxProvinceConfigView";
+export { DxProvinceConfigPageSkeleton } from "./components/skeletons/DxProvinceConfigSkeleton";
 export { DxProvinceProjectsDrawer } from "./components/DxProvinceProjectsDrawer";
 export { dxRevenueKeys, dxRevenueQueries } from "./queries/digital-transform-revenue.queries";
 export { fromOverviewPeriod, monthPeriodParams } from "./utils/dx-period.utils";

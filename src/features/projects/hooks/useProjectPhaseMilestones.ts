@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { parseAsInteger, useQueryState } from "nuqs";
 import type { ProjectPhaseStatus } from "../constants/project.constants";
 import { projectQueries } from "../queries/project.queries";
@@ -56,10 +56,13 @@ export const useProjectPhaseMilestones = (
     enabled: Boolean(projectId) && selectedPhaseId !== null,
     initialData,
     initialDataUpdatedAt: overviewUpdatedAt,
+    // Đang tải giai đoạn mới thì giữ 5 mốc cũ, tránh khung chờ thấp hơn làm Tiến Trình giật.
+    placeholderData: keepPreviousData,
   });
 
-  // Đổi giai đoạn liên tiếp: chỉ nhận response đúng giai đoạn đang chọn.
-  const timeline = query.data?.phaseId === selectedPhaseId ? query.data : undefined;
+  // Đổi giai đoạn liên tiếp: chỉ nhận response đúng giai đoạn đang chọn (hoặc mốc cũ đang giữ tạm).
+  const isStale = query.isPlaceholderData;
+  const timeline = isStale || query.data?.phaseId === selectedPhaseId ? query.data : undefined;
 
   const selectPhase = (phaseId: number | null) => {
     void setPhaseParam(phaseId === null || phaseId === defaultPhaseId ? null : phaseId);
@@ -72,6 +75,7 @@ export const useProjectPhaseMilestones = (
     selectedPhaseId,
     selectPhase,
     timeline,
+    isStale,
     isLoading: selectedPhaseId !== null && !timeline && !query.error,
     error: query.error,
   };

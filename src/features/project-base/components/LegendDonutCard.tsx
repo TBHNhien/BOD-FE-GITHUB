@@ -35,7 +35,6 @@ interface LegendDonutCardProps {
   ariaLabel: string;
   className?: string;
   mock?: boolean;
-  compactLegend?: boolean;
   legendLayout?: "side" | "below-split";
 }
 
@@ -61,7 +60,6 @@ export const LegendDonutCard = ({
   ariaLabel,
   className,
   mock = false,
-  compactLegend = false,
   legendLayout = "below-split",
 }: LegendDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
@@ -94,6 +92,14 @@ export const LegendDonutCard = ({
 
   const useTwoColLegend = legendItems.length > 10;
   const isBelowSplit = legendLayout === "below-split";
+  // 1–2 mục mà chia 2 cột thì cột quá hẹp, mất tên (VD chỉ có một gói) → 1 cột full-width như thẻ nhiều mục.
+  const isFewItems = legendItems.length <= 2;
+  let columns: 1 | 2 | undefined;
+  let legendClassName: string | undefined = "w-full grid-cols-[minmax(0,1fr)_auto]";
+  if (isBelowSplit) {
+    columns = isFewItems ? 1 : 2;
+    if (!isFewItems) legendClassName = undefined;
+  }
 
   return (
     <SectionCard
@@ -146,9 +152,8 @@ export const LegendDonutCard = ({
               <p className="text-muted-foreground text-center text-sm">{emptyMessage}</p>
             ) : (
               <DonutLegend
-                columns={isBelowSplit ? 2 : undefined}
-                compactSplit={compactLegend}
-                className={isBelowSplit ? undefined : "w-full grid-cols-[minmax(0,1fr)_auto]"}
+                columns={columns}
+                className={legendClassName}
                 hoveredLabel={hoveredLabel}
                 onHoverChange={setHoveredLabel}
                 items={legendItems}

@@ -73,3 +73,15 @@ export interface DxRevenueSummary {
 export interface DxRevenueListParams extends DxRevenuePeriodParams {
   q?: string;
 }
+
+export interface DigitalTransformationProvinceConfigItem {
+  provinceId: number;
+  provinceCode: string;
+  provinceName: string;
+  provinceType: string;
+  isSelected: boolean;
+}
+
+export interface UpdateDigitalTransformationProvincesRequest {
+  provinceIds: number[];
+}

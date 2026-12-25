@@ -618,7 +618,7 @@
                 "Project Management → open a project → Contract & Phases tab → Edit phase → Collected (excl. VAT) and Acceptance date",
                 "Project Management → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
-              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
+              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost. The word Cumulative is in the block title; the legend under the chart reads Revenue, Cost, Profit",
               "calc": [
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
                 "Revenue is recognised revenue; a phase's Acceptance date decides from which month the revenue counts. A phase with no Acceptance date has no recognised revenue yet.",
@@ -1308,16 +1308,16 @@
     },
     {
       "key": "m4",
-      "label": "4. Gov Digital Transformation",
-      "intro": "The Gov Digital Transformation screens are view only. Data is entered in System Settings → Project Management → Digital Transformation. They hold only projects whose main customer is a digital transformation customer, viewed by Province.",
+      "label": "4. Digital Transformation",
+      "intro": "The Digital Transformation screens are view only. Data is entered in System Settings → Project Management → Digital Transformation. They hold only projects whose main customer is a digital transformation customer, viewed by Province.",
       "screens": [
         {
           "key": "govOverview",
           "title": "4.1 Digital Transformation Overview",
-          "path": "Gov Digital Transformation → Overview",
+          "path": "Digital Transformation → Overview",
           "intro": "The screen has 3 parts: Overview (3 donut charts) → Project Financial Performance → Project List. Money is cumulative from the start of each project to the end of the filtered period (or today), over the projects active in that period. Filtering year 2026 does not mean revenue of 2026 alone; only the monthly chart splits it by month.",
           "steps": [
-            "Open Gov Digital Transformation → Overview. Check the period name at the top (e.g. year 2026) to know which period the figures are for.",
+            "Open Digital Transformation → Overview. Check the period name at the top (e.g. year 2026) to know which period the figures are for.",
             "Change the period: click the period name → choose Month or Year → pick it. The two arrows beside it step back or forward one period.",
             "To see one province or one salesperson: use the Province or Sales box at the top; the whole page follows. Choose All to clear.",
             "Overview part: hover or tap a donut slice and the centre shows that slice's value.",
@@ -1363,13 +1363,13 @@
               "formula": "Industry revenue = total collected of the projects in that industry",
               "calc": [
                 "The industry comes from the Industry field on each project.",
-                "Projects with no industry fall into Unassigned.",
+                "Projects with no industry fall into Uncategorized.",
                 "The centre is Total Revenue. % = industry revenue divided by total revenue.",
                 "The legend lists every industry in the catalog; an industry with no revenue shows 0 (0%) and no ring slice."
               ],
               "example": {
                 "inputs": [["Collected across 4 projects (no industry)", "10.000.000.000"]],
-                "outputs": [["Unassigned", "10 bn (100%)", 10]]
+                "outputs": [["Uncategorized", "10 bn (100%)", 10]]
               }
             },
             {
@@ -1460,7 +1460,7 @@
                 "Project Management → Digital Transformation → open project → Contract & Phases → Edit phase → Received (excl. VAT) and Acceptance date",
                 "Project Management → Digital Transformation → open a project → General & Finance → Cost Structure (including Commission (one-off))"
               ],
-              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost",
+              "formula": "Each month = the portfolio's CUMULATIVE figure up to month end: Cumulative Revenue, Cumulative Cost, Cumulative Profit = Revenue − Cost. The word Cumulative is in the block title; the legend under the chart reads Revenue, Cost, Profit",
               "calc": [
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
                 "Revenue is recognised revenue; a phase's Acceptance date decides from which month the revenue counts. A phase with no Acceptance date has no recognised revenue yet.",
@@ -1515,9 +1515,9 @@
         {
           "key": "govDetail",
           "title": "4.2 Digital Transformation Detail",
-          "path": "Gov Digital Transformation → Overview → tap a project",
+          "path": "Digital Transformation → Overview → tap a project",
           "steps": [
-            "Tap a project card on the Overview, or open Gov Digital Transformation → Details (opens the first project).",
+            "Tap a project card on the Overview, or open Digital Transformation → Details (opens the first project).",
             "Switch project: use the Project box or the Previous / Next arrows.",
             "Choose Month for figures as of the end of that month, or Year for the whole year.",
             "Scroll down: Project 360° → Customer 360° → Finance 360° → Contract 360°. A yellow box at the top lists the figures still missing.",

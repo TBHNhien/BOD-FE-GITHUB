@@ -24,6 +24,7 @@ import { FormProvider, useFieldArray, useForm, useWatch } from "react-hook-form"
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { EXPENSE_CATEGORY_COLORS } from "@/features/company-expenses";
 import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate } from "@/shared/utils/date.utils";
 import {
   AppButton,
   DatePickerField,
@@ -543,8 +544,6 @@ export const ContractStepEditor = ({ process }: StepEditorProps) => {
   );
 };
 
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("vi-VN");
-
 /** Dòng thời gian dự án: biểu tượng bắt đầu → cờ kết thúc, số ngày ở giữa. Chỉ hiện khi đủ 2 mốc ngày hợp lệ. */
 const DeploymentTimeline = ({
   form,
@@ -569,12 +568,12 @@ const DeploymentTimeline = ({
         <Flag className="text-success size-6 shrink-0" />
       </div>
       <div className="text-muted-foreground flex items-center justify-between gap-3 text-xs tabular-nums">
-        <span>{formatDate(startDate)}</span>
+        <span>{formatDisplayDate(startDate)}</span>
         <span className="text-foreground inline-flex items-center gap-1 font-semibold">
           <CalendarClock className="size-3.5" />
           {t("durationDays", { days })}
         </span>
-        <span>{formatDate(plannedEndDate)}</span>
+        <span>{formatDisplayDate(plannedEndDate)}</span>
       </div>
     </div>
   );

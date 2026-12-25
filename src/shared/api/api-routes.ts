@@ -243,6 +243,7 @@ export const ApiRouters = {
   DIGITAL_TRANSFORMATION: {
     ROOT: "/api/digital-transformation",
     SUMMARY: "/api/digital-transformation/summary",
+    PROVINCES: "/api/digital-transformation/provinces",
   },
   /** Phân hệ 7 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
@@ -578,6 +579,7 @@ export const BackendApiPaths = {
   DIGITAL_TRANSFORMATION: {
     ROOT: "/api/v1/digital-transformation",
     SUMMARY: "/api/v1/digital-transformation/summary",
+    PROVINCES: "/api/v1/digital-transformation/provinces",
   },
   SAAS: {
     PORTFOLIO: "/api/v1/saas/portfolio",

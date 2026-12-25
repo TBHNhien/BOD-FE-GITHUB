@@ -14,6 +14,7 @@ export type SettingsTabLabelKey =
   | "companyExpenses"
   | "dataEntry"
   | "digitalTransformProjects"
+  | "digitalTransformProvinces"
   | "accountingDocuments"
   | "documentLibrary"
   | "crmLeads"
@@ -67,6 +68,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       },
       { href: PATHS.PRODUCTS.ROOT, labelKey: "products", policy: "Product.ReadAll" },
       { href: PATHS.INDUSTRIES.ROOT, labelKey: "industries", policy: "Industry.ReadAll" },
+      {
+        href: PATHS.DX_PROVINCE_CONFIG.ROOT,
+        labelKey: "digitalTransformProvinces",
+        policy: "DigitalTransformationRevenue.Read",
+      },
       {
         href: PATHS.RESOURCE_ROLES.ROOT,
         labelKey: "resourceRoles",

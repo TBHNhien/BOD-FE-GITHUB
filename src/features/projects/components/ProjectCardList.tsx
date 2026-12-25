@@ -149,7 +149,7 @@ export const ProjectCardList = ({
 
             <dl className="border-border mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-4">
               <ProjectMetric label={tFields("pmShort")}>
-                <TruncatedText text={project.managerName || EM_DASH} lines={1} />
+                <TruncatedText text={project.managerName || EM_DASH} lines={2} />
               </ProjectMetric>
               <ProjectMetric label={tFields("revenueShort")}>
                 <span className={cn(figures.revenueBillion === null && "text-muted-foreground")}>
@@ -174,8 +174,11 @@ export const ProjectCardList = ({
               </ProjectMetric>
               <ProjectMetric label={tFields("timelineShort")}>
                 {tMeta("duration", { value: formatDecimal(figures.durationMonths) })}
-                <span className="text-muted-foreground block text-xs font-normal whitespace-nowrap">
-                  {formatDisplayDate(project.startDate)} → {endLabel}
+                <span className="text-muted-foreground flex flex-wrap gap-x-1 text-xs font-normal">
+                  <span className="whitespace-nowrap">
+                    {formatDisplayDate(project.startDate)} →
+                  </span>
+                  <span className="whitespace-nowrap">{endLabel}</span>
                 </span>
               </ProjectMetric>
             </dl>

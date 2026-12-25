@@ -9,6 +9,7 @@ import type {
 export const dxRevenueKeys = {
   all: ["digital-transform-revenue"] as const,
   provinces: () => [...dxRevenueKeys.all, "provinces"] as const,
+  provinceConfig: () => [...dxRevenueKeys.all, "province-config"] as const,
   summaryRoot: () => [...dxRevenueKeys.all, "summary"] as const,
   summary: (params: DxRevenuePeriodParams) => [...dxRevenueKeys.summaryRoot(), params] as const,
   listRoot: () => [...dxRevenueKeys.all, "list"] as const,
@@ -16,6 +17,16 @@ export const dxRevenueKeys = {
 };
 
 export const dxRevenueQueries = {
+  provinceConfig: () =>
+    queryOptions({
+      queryKey: dxRevenueKeys.provinceConfig(),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await digitalTransformRevenueService.getProvinceConfig({ signal })),
+      refetchOnMount: "always",
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    }),
+
   provinces: () =>
     queryOptions({
       queryKey: dxRevenueKeys.provinces(),

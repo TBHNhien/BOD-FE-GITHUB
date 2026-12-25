@@ -159,7 +159,7 @@ export const InputField = <TValues extends FieldValues>({
                   value={field.value ?? ""}
                   onBlur={field.onBlur}
                   onChange={(e) => field.onChange(e.target.value)}
-                  className={cn("bg-background h-9 pr-10", className)}
+                  className={cn("bg-background h-9", className, "pr-10")}
                 />
                 <div className="absolute inset-y-0 right-1 flex items-center">
                   <AppButton

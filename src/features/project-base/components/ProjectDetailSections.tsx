@@ -306,6 +306,7 @@ export const Project360Section = ({
             onSelect={milestoneTimeline.selectPhase}
             steps={steps}
             isLoading={milestoneTimeline.isLoading}
+            isStale={milestoneTimeline.isStale}
             ariaLabel={t("progress.aria")}
           />
         </SectionCard>

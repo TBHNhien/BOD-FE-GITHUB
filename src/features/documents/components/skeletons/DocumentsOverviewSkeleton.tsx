@@ -7,29 +7,34 @@ const SUB_FOLDER_COUNTS = [4, 3, 2] as const;
 
 /** Lưới thẻ tài liệu 2 cột — dùng riêng khi cây đã có mà danh sách còn đang tải. */
 export const DocumentCardGridSkeleton = () => (
-  <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-    {times(4).map((idx) => (
-      <div key={idx} className="border-border bg-card flex flex-col gap-2.5 rounded-xl border p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-1 items-start gap-2.5">
-            <Skeleton className="size-9 shrink-0 rounded-xl" />
-            <div className="min-w-0 flex-1 space-y-1">
-              <Skeleton className="h-5 w-48 max-w-full" />
-              <Skeleton className="h-4 w-24" />
+  <div className="@container">
+    <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
+      {times(4).map((idx) => (
+        <div
+          key={idx}
+          className="border-border bg-card flex flex-col gap-2.5 rounded-xl border p-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-start gap-2.5">
+              <Skeleton className="size-9 shrink-0 rounded-xl" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <Skeleton className="h-5 w-48 max-w-full" />
+                <Skeleton className="h-4 w-24" />
+              </div>
             </div>
+            <Skeleton className="h-5 w-10 shrink-0" />
           </div>
-          <Skeleton className="h-5 w-10 shrink-0" />
+          <div className="space-y-1.5">
+            <Skeleton className="h-3.5 w-full" />
+            <Skeleton className="h-3.5 w-2/3" />
+          </div>
+          <div className="border-border mt-auto flex flex-wrap items-center justify-between gap-1.5 border-t pt-2.5">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-4 w-12" />
+          </div>
         </div>
-        <div className="space-y-1.5">
-          <Skeleton className="h-3.5 w-full" />
-          <Skeleton className="h-3.5 w-2/3" />
-        </div>
-        <div className="border-border mt-auto flex items-center justify-between border-t pt-2.5">
-          <Skeleton className="h-4 w-32" />
-          <Skeleton className="h-4 w-12" />
-        </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 );
 

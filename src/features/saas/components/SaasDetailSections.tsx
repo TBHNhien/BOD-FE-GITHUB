@@ -118,7 +118,6 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
           emptyMessage={packageRows.length === 0 ? emptyMessage : undefined}
           rows={packageRows}
           legendLayout="below-split"
-          compactLegend
           center={
             <>
               <span className="text-foreground text-lg font-extrabold tabular-nums">
@@ -137,7 +136,6 @@ export const SaasProduct360Section = ({ overview }: { overview: SaasProductOverv
           emptyMessage={industryRows.length === 0 ? emptyMessage : undefined}
           rows={industryRows}
           legendLayout="below-split"
-          compactLegend
           center={
             <>
               <span className="text-foreground text-lg font-extrabold tabular-nums">

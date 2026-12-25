@@ -24,12 +24,10 @@ export const SaasProduct360Skeleton = ({ showPackages }: { showPackages: boolean
       <LegendDonutCardSkeleton
         className="md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0"
         legendRows={4}
-        compactLegend
       />
       <LegendDonutCardSkeleton
         className="md:col-span-2 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0 xl:col-span-1"
         legendRows={4}
-        compactLegend
       />
     </div>
   </div>

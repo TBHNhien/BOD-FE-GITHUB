@@ -620,7 +620,7 @@
                 "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu",
                 "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
-              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
+              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí. Chữ Lũy Kế nằm ở tiêu đề khối, chú giải dưới biểu đồ ghi ngắn Doanh Thu, Chi Phí, Lợi Nhuận",
               "calc": [
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
                 "Doanh thu là doanh thu ghi nhận; Ngày nghiệm thu của giai đoạn quyết định doanh thu được tính từ tháng nào. Giai đoạn chưa nhập Ngày nghiệm thu thì chưa được ghi nhận doanh thu.",
@@ -1461,7 +1461,7 @@
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Sửa giai đoạn → Thực thu (chưa VAT) và Ngày nghiệm thu",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính → Cơ Cấu Chi Phí (gồm cả Hoa hồng (chi 1 lần))"
               ],
-              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí",
+              "formula": "Mỗi tháng = số LŨY KẾ của danh mục tới cuối tháng: Doanh Thu Lũy Kế, Chi Phí Lũy Kế, Lợi Nhuận Lũy Kế = Doanh Thu − Chi Phí. Chữ Lũy Kế nằm ở tiêu đề khối, chú giải dưới biểu đồ ghi ngắn Doanh Thu, Chi Phí, Lợi Nhuận",
               "calc": [
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
                 "Doanh thu là doanh thu ghi nhận; Ngày nghiệm thu của giai đoạn quyết định doanh thu được tính từ tháng nào. Giai đoạn chưa nhập Ngày nghiệm thu thì chưa được ghi nhận doanh thu.",

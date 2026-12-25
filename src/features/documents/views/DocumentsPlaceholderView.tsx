@@ -180,7 +180,7 @@ const DocumentCard = ({
             <FileTypeIcon fileType={doc.fileType} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-foreground text-sm leading-snug font-semibold">
+            <h3 className="text-foreground text-sm leading-snug font-semibold wrap-anywhere">
               {opensOnSharePoint(doc) ? (
                 <a
                   href={sharePointUrlOf(doc)!}
@@ -212,7 +212,7 @@ const DocumentCard = ({
       {Boolean(doc.summary) && (
         <p className="text-muted-foreground line-clamp-2 text-xs leading-relaxed">{doc.summary}</p>
       )}
-      <div className="border-border mt-auto flex items-center justify-between gap-3 border-t pt-2.5 text-xs">
+      <div className="border-border mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t pt-2.5 text-xs">
         <span className="text-muted-foreground tabular-nums">
           {t("library.updatedLabel")}: {formatDisplayDate(doc.updatedAt)}
           {fileSize ? ` · ${fileSize}` : ""}
@@ -410,8 +410,8 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
             )}
 
             {!listQuery.isError && documents.length > 0 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              <div className="@container space-y-4">
+                <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
                   {documents.map((doc) => (
                     <DocumentCard key={doc.id} doc={doc} onPreview={openPreview} />
                   ))}

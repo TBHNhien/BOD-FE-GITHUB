@@ -10,12 +10,10 @@ import {
 export const LegendDonutCardSkeleton = ({
   className,
   legendRows = 4,
-  compactLegend = false,
   legendLayout = "below-split",
 }: {
   className?: string;
   legendRows?: number;
-  compactLegend?: boolean;
   legendLayout?: "side" | "below-split";
 }) => (
   <SectionCardSkeleton className={className}>
@@ -24,7 +22,7 @@ export const LegendDonutCardSkeleton = ({
         <div className="grid grid-cols-1 items-center justify-items-center gap-4">
           <DonutRingSkeleton className="mx-auto w-40 shrink-0" />
           <div className="border-border w-full border-t pt-3">
-            <LegendSkeleton rows={legendRows} columns={2} compactSplit={compactLegend} />
+            <LegendSkeleton rows={legendRows} columns={2} />
           </div>
         </div>
       ) : (

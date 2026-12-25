@@ -258,7 +258,7 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 | Toàn bộ dashboard điều hành       | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead`                        |
 | Sơ đồ tổ chức trên `/overview/hr` | `GET /api/v1/org-chart?includeInactive=false`     | `OrgUnit.Read` (cross-module; ẩn khối nếu thiếu) |
 
-## Chuyển đổi số — đọc từ dự án, nhập qua khách hàng
+## Chuyển đổi số — đọc từ dự án, nhập qua khách hàng, cấu hình tỉnh toàn hệ thống
 
 | Thao tác trên giao diện                            | API (BFF → BE)                                                                      | Policy                                      | Khi thiếu quyền |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------- | --------------- |
@@ -267,6 +267,10 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 | Chi tiết 360° `/gov-dx/{projectId}`                | `GET /api/projects/{id}/overview`, `GET /api/projects?isDigitalTransformation=true` | `Project.Read` / `Project.ReadAll`          | báo thiếu quyền |
 | Bật cờ chuyển đổi số + chọn tỉnh khi tạo/sửa khách | `POST` / `PUT /api/crm/customers`, `GET /provinces`                                 | `CrmCustomer.Create` / `CrmCustomer.Update` | ẩn form         |
 | Danh mục dự án doanh nghiệp                        | `GET /api/projects/dashboard?isDigitalTransformation=false`                         | `Project.ReadAll`                           | ẩn menu         |
+
+Segment **Tỉnh Hiển Thị CĐS** (`/digital-transformation-provinces`) nằm trong **Cấu Hình Hệ Thống → Quản Lý Dự Án**, ngang cấp với **Danh Mục Lĩnh Vực**. Menu, segment và route gate theo `DigitalTransformationRevenue.Read`. Màn hình gọi `GET /api/digital-transformation/provinces` → `GET /api/v1/digital-transformation/provinces`; người chỉ có Read xem cấu hình ở chế độ chỉ đọc. Nút Lưu và Huỷ thay đổi chỉ hiện với `DigitalTransformationRevenue.Update` (đã đăng ký trong `CTA_GATED_POLICIES`). Lưu dùng `PUT` cùng route, cần `DigitalTransformationRevenue.Update`, thay thế toàn bộ `{ provinceIds }`, cho phép `[]`. Response cập nhật cache cấu hình; invalidate summary và mọi query dashboard CĐS có `meta.refreshOnDxProvinceChange`. Danh mục `/provinces` hiện có vẫn độc lập với cấu hình ghim. Tổng quan `/gov-dx` không chứa hành động cấu hình.
+
+Cấu hình áp dụng toàn hệ thống, không cần tạo khách hàng. Tỉnh bỏ chọn vẫn xuất hiện nếu có dự án hoặc khách hàng CĐS khác Nháp. Backend cần migration `20261225020522_AddDigitalTransformationFeaturedToVietnamProvinces`.
 
 Số chuyển đổi số không còn nhập theo tháng. Tạo khách hàng gắn tỉnh, rồi tạo dự án và ghi hợp đồng / giai đoạn như dự án thường.
 

@@ -370,7 +370,7 @@
     "overviewRisk": "Risks & decisions",
     "saas": "MebiOS",
     "projectBase": "Projects",
-    "govDigitalTransform": "Gov Digital Transformation",
+    "govDigitalTransform": "Digital Transformation",
     "documents": "BOD Sales",
     "documentsAi": "AI Interaction",
     "subOverview": "Overview",
@@ -397,6 +397,7 @@
     "userGuide": "User Guide",
     "accountingDocuments": "Accounting Documents",
     "documentLibrary": "Document Management",
+    "digitalTransformProvinces": "DX Province Visibility",
     "digitalTransformProjects": "Digital Transformation"
   },
   "settings": {
@@ -2615,6 +2616,7 @@
         "cost": "Cost",
         "profit": "Profit",
         "revenueCumulative": "Cumulative Revenue",
+        "titleCumulative": "Cumulative Revenue – Cost – Profit",
         "costCumulative": "Cumulative Cost",
         "profitCumulative": "Cumulative Profit",
         "noData": "No revenue – cost figures for this period yet.",
@@ -2637,7 +2639,7 @@
         "profit": "Profit",
         "noCustomer": "No Customer Linked",
         "customerGroup": "{customer} ({count, plural, one {# Project} other {# Projects}})",
-        "noIndustry": "Unassigned",
+        "noIndustry": "Uncategorized",
         "provinceGroup": "{province} ({count, plural, one {# Project} other {# Projects}})",
         "noProvince": "No Province",
         "quarterGroup": "Quarter {quarter} ({count, plural, one {# Project} other {# Projects}})",
@@ -2655,7 +2657,7 @@
         "others": "Other ({count})",
         "none": "No Customer"
       },
-      "dxTitle": "State Digital Transformation",
+      "dxTitle": "Digital Transformation",
       "provinceRevenueCard": {
         "title": "Revenue By Province",
         "aria": "Revenue By Province",
@@ -3993,6 +3995,19 @@
     }
   },
   "digitalTransformRevenue": {
+    "provinceConfig": {
+      "button": "Configure visible provinces",
+      "title": "Configure Visible Provinces",
+      "field": "Always visible provinces / cities",
+      "placeholder": "Select provinces / cities...",
+      "search": "Search provinces / cities...",
+      "empty": "No provinces / cities found.",
+      "hint": "Applies system-wide. Selected provinces without projects still appear with zero projects and revenue.",
+      "retainedHint": "Deselecting a province does not hide it if it has projects or non-draft digital transformation customers. Clear all selections to show only provinces with actual data.",
+      "saved": "Province visibility settings saved.",
+      "noReadTitle": "Configuration Read Permission Required",
+      "noRead": "DigitalTransformationRevenue.Read is required to load provinces before editing."
+    },
     "title": "Digital transformation revenue by province",
     "drillTitle": "Province projects",
     "emptyProjectsTitle": "No projects",

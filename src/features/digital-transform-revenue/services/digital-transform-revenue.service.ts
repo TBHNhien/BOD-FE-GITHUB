@@ -2,6 +2,8 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { ApiResponse, PaginatedData } from "@/shared/types/api.type";
 import type {
+  DigitalTransformationProvinceConfigItem,
+  UpdateDigitalTransformationProvincesRequest,
   DxProjectItem,
   DxRevenueListParams,
   DxRevenuePeriodParams,
@@ -20,6 +22,21 @@ const toQueryString = (params: object): string => {
 };
 
 export const digitalTransformRevenueService = {
+  getProvinceConfig: (options?: { signal?: AbortSignal }) =>
+    callApi<DigitalTransformationProvinceConfigItem[]>(
+      ApiRouters.DIGITAL_TRANSFORMATION.PROVINCES,
+      undefined,
+      "get",
+      options,
+    ),
+
+  updateProvinceConfig: (body: UpdateDigitalTransformationProvincesRequest) =>
+    callApi<DigitalTransformationProvinceConfigItem[]>(
+      ApiRouters.DIGITAL_TRANSFORMATION.PROVINCES,
+      body,
+      "put",
+    ),
+
   getProvinces: async (options?: {
     signal?: AbortSignal;
   }): Promise<ApiResponse<ProvinceOption[]>> => {

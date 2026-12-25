@@ -397,6 +397,7 @@
     "userGuide": "Hướng Dẫn Sử Dụng",
     "accountingDocuments": "Hồ Sơ Kế Toán",
     "documentLibrary": "Quản Lý Tài Liệu",
+    "digitalTransformProvinces": "Tỉnh Hiển Thị CĐS",
     "digitalTransformProjects": "Chuyển Đổi Số"
   },
   "settings": {
@@ -2614,6 +2615,7 @@
         "revenue": "Doanh Thu",
         "cost": "Chi Phí",
         "profit": "Lợi Nhuận",
+        "titleCumulative": "Doanh Thu – Chi Phí – Lợi Nhuận Lũy Kế",
         "revenueCumulative": "Doanh Thu Lũy Kế",
         "costCumulative": "Chi Phí Lũy Kế",
         "profitCumulative": "Lợi Nhuận Lũy Kế",
@@ -3993,6 +3995,19 @@
     }
   },
   "digitalTransformRevenue": {
+    "provinceConfig": {
+      "button": "Cấu hình tỉnh hiển thị",
+      "title": "Cấu Hình Tỉnh Hiển Thị",
+      "field": "Tỉnh / Thành phố luôn hiển thị",
+      "placeholder": "Chọn tỉnh / thành phố...",
+      "search": "Tìm tỉnh / thành phố...",
+      "empty": "Không tìm thấy tỉnh / thành phố.",
+      "hint": "Áp dụng toàn hệ thống. Tỉnh được chọn chưa có dự án vẫn hiển thị với số dự án và doanh thu bằng 0.",
+      "retainedHint": "Bỏ chọn không ẩn tỉnh đang có dự án hoặc khách hàng chuyển đổi số khác Nháp. Có thể bỏ chọn tất cả để chỉ hiển thị tỉnh có dữ liệu thực tế.",
+      "saved": "Đã lưu cấu hình tỉnh hiển thị.",
+      "noReadTitle": "Thiếu Quyền Đọc Cấu Hình",
+      "noRead": "Cần quyền DigitalTransformationRevenue.Read để tải danh sách tỉnh trước khi chỉnh sửa."
+    },
     "title": "Doanh Thu Chuyển Đổi Số Theo Tỉnh",
     "drillTitle": "Dự án của tỉnh",
     "emptyProjectsTitle": "Chưa có dự án",

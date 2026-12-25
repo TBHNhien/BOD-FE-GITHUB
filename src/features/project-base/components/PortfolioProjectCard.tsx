@@ -27,6 +27,7 @@ import {
 } from "@/shared/components";
 import { useProjectScope } from "@/features/projects";
 import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate } from "@/shared/utils/date.utils";
 import type { PortfolioProject } from "../utils/portfolio-project.utils";
 import { formatPortfolioMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
 
@@ -67,9 +68,7 @@ const formatDateRange = (
 ): string[] => {
   const end = actualEnd ?? plannedEnd;
   if (!start && !end) return ["—"];
-  if (!start) return [end ?? "—"];
-  if (!end) return [start];
-  return [start, end];
+  return [start, end].filter(Boolean).map((date) => formatDisplayDate(date));
 };
 
 export const PortfolioProjectCard = ({

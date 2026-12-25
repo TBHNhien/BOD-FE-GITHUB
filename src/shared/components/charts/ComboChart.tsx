@@ -12,6 +12,7 @@ import { cn } from "@/shared/utils/cn";
 import { formatChartBillionValue, formatNumber } from "@/shared/utils/format.utils";
 import type { ChartAxisKind } from "./chart-axis";
 import { useChartReveal } from "./use-chart-reveal";
+import { useChartViewWidth } from "./use-chart-view-width";
 
 export interface ComboBarSeries {
   label: string;
@@ -50,7 +51,6 @@ interface ComboChartProps {
   yAxis: ChartAxisKind;
 }
 
-const WIDTH = 640;
 const TIP_ROW_H = 22;
 
 const finiteNumbers = (values: readonly (number | null)[]): number[] =>
@@ -63,7 +63,7 @@ const formatTipValue = (value: number | null | undefined, axis: ChartAxisKind) =
 };
 
 /**
- * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại.
+ * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox rộng tối đa 640, hẹp theo thẻ để chữ vẫn đọc được trên điện thoại.
  * - Cột mọc mượt từ gốc trục 0 kèm stagger nhẹ T1 → T12 (`--ease-macos`).
  * - Đường line vẽ lướt từ trái sang phải kèm vùng gradient dịu bên dưới.
  * - Rê chuột, chạm hoặc Tab → vạch gióng dọc (crosshair) + tooltip bám mượt theo từng tháng.
@@ -86,12 +86,18 @@ export const ComboChart = ({
   const tAxis = useTranslations("common.chartAxis");
   const chartId = useId().replace(/:/g, "");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>();
+  const viewWidth = useChartViewWidth(svgRef);
   const [hoverState, setHoverState] = useState<{ idx: number; visible: boolean }>({
     idx: 0,
     visible: false,
   });
 
   const hasRightAxis = Boolean(rightAxis) && lines.length > 0;
+  // Thẻ hẹp: tên trục lên `text-base` để còn ~11px như số trên trục.
+  const axisTitleClass = cn(
+    "fill-foreground font-semibold",
+    viewWidth < 640 ? "text-base" : "text-sm",
+  );
   // Có tên trục đứng thì PAD.top >= 44 (chữ đơn vị y=16, dấu nặng/ngoặc tiếng Việt xuống y=20, số tick cao nhất vươn tới y=37 → cách thoáng 17px).
   const PAD = {
     left: 52,
@@ -126,7 +132,7 @@ export const ComboChart = ({
   const shownLabels = shortenSameYearLabels(labels);
   const rightSpan = rightCeiling - rightFloor || 1;
 
-  const plotW = WIDTH - PAD.left - PAD.right;
+  const plotW = viewWidth - PAD.left - PAD.right;
   const plotH = height - PAD.top - PAD.bottom;
   const step = plotW / Math.max(1, labels.length);
   const toY = (v: number) => PAD.top + ((ceiling - v) / span) * plotH;
@@ -136,6 +142,9 @@ export const ComboChart = ({
   const lineBaseY = Math.max(PAD.top, Math.min(PAD.top + plotH, toLineY(0)));
   const groupW = Math.min(step * 0.72, 40);
   const barW = bars.length > 0 ? groupW / bars.length : 0;
+  // Cột quá sát nhau thì chỉ ghi nhãn cách quãng (mỗi ký tự ~9 đơn vị ở `text-base`).
+  const longestLabel = Math.max(0, ...shownLabels.map((label) => label.length));
+  const labelStride = Math.max(1, Math.ceil((longestLabel * 9 + 4) / step));
   const rightTicks = hasRightAxis
     ? [0, 1, 2, 3, 4].map((i) => rightFloor + (rightSpan / 4) * i)
     : [];
@@ -172,8 +181,8 @@ export const ComboChart = ({
     const cx = PAD.left + step * i + step / 2;
     // Đặt bên phải nhóm cột; tràn mép phải thì lật sang trái.
     const right = cx + groupW / 2 + 8;
-    const rawX = right + w > WIDTH - 2 ? cx - groupW / 2 - 8 - w : right;
-    const x = Math.max(2, Math.min(WIDTH - w - 2, rawX));
+    const rawX = right + w > viewWidth - 2 ? cx - groupW / 2 - 8 - w : right;
+    const x = Math.max(2, Math.min(viewWidth - w - 2, rawX));
     const y = PAD.top;
     return (
       <g
@@ -218,7 +227,7 @@ export const ComboChart = ({
   return (
     <svg
       ref={svgRef}
-      viewBox={`0 0 ${WIDTH} ${height}`}
+      viewBox={`0 0 ${viewWidth} ${height}`}
       role="group"
       aria-label={ariaLabel}
       className="mx-auto h-auto w-full max-w-2xl overflow-visible"
@@ -284,7 +293,7 @@ export const ComboChart = ({
         <g key={tick}>
           <line
             x1={PAD.left}
-            x2={WIDTH - PAD.right}
+            x2={viewWidth - PAD.right}
             y1={toY(tick)}
             y2={toY(tick)}
             stroke="var(--border)"
@@ -305,7 +314,7 @@ export const ComboChart = ({
         rightTicks.map((tick) => (
           <text
             key={`right-${tick}`}
-            x={WIDTH - PAD.right + 6}
+            x={viewWidth - PAD.right + 6}
             y={toLineY(tick) + 5}
             textAnchor="start"
             className="fill-muted-foreground text-base tabular-nums"
@@ -315,21 +324,21 @@ export const ComboChart = ({
         ))}
 
       {yAxis !== "none" && (
-        <text x={0} y={16} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        <text x={0} y={16} textAnchor="start" className={axisTitleClass}>
           {tAxis(yAxis)}
         </text>
       )}
       {hasRightAxis && rightAxis && rightAxis !== "none" && (
-        <text x={WIDTH} y={16} textAnchor="end" className="fill-foreground text-sm font-semibold">
+        <text x={viewWidth} y={16} textAnchor="end" className={axisTitleClass}>
           {tAxis(rightAxis)}
         </text>
       )}
       {xAxis !== "none" && (
         <text
-          x={(PAD.left + WIDTH - PAD.right) / 2}
+          x={(PAD.left + viewWidth - PAD.right) / 2}
           y={height - 6}
           textAnchor="middle"
-          className="fill-foreground text-sm font-semibold"
+          className={axisTitleClass}
         >
           {tAxis(xAxis)}
         </text>
@@ -346,7 +355,7 @@ export const ComboChart = ({
             active === i ? "fill-foreground font-semibold" : "fill-muted-foreground",
           )}
         >
-          {label}
+          {i % labelStride === 0 && label}
         </text>
       ))}
 
