@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  buildHrFromEntry,
   calcDeltaPercent,
   calcRatioPercent,
   pickStock,
@@ -61,4 +62,34 @@ test("so sánh: kỳ trước trống hoặc bằng 0 thì null, không trả 0"
   assert.equal(calcDeltaPercent(100, null), null);
   assert.equal(calcDeltaPercent(100, 0), null);
   assert.equal(calcDeltaPercent(null, 100), null);
+});
+
+test("quân số phòng ban: mỗi phòng lấy tháng mới nhất của riêng nó, không lấy tháng sau kỳ", () => {
+  const month = (departments: Record<string, number | null>) => ({
+    metrics: { headcount: null, workforce: {}, departments },
+    personnelCost: {
+      baseSalary: null,
+      bonusAllowance: null,
+      insuranceWelfare: null,
+      trainingRecruiting: null,
+    },
+  });
+  const state = {
+    financeByMonth: {},
+    accountingByMonth: {},
+    hrByMonth: {
+      "2026-11": month({ "1": 20, "2": 2, "3": 5 }),
+      "2026-12": month({ "1": 22, "2": null, "3": 0 }),
+      "2027-01": month({ "1": 99, "4": 7 }),
+    },
+    saasCostsByMonth: {},
+    subscriptions: [],
+  } as unknown as Parameters<typeof buildHrFromEntry>[0];
+  const seed = { tenures: [], levels: [] } as unknown as Parameters<typeof buildHrFromEntry>[2];
+  const result = buildHrFromEntry(state, { period: "month", year: 2026, month: 12 }, seed);
+  assert.deepEqual(result.departmentHeadcounts, [
+    { orgUnitId: 1, headcount: 22 },
+    { orgUnitId: 2, headcount: 2 },
+    { orgUnitId: 3, headcount: 0 },
+  ]);
 });

@@ -61,6 +61,7 @@ import type {
 } from "../types/project-dashboard.type";
 import { appendMissingEntries } from "../utils/catalog-padding.utils";
 import { toBillionOrNull } from "../utils/project-dashboard.utils";
+import { toPortfolioProject } from "../utils/portfolio-project.utils";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -167,6 +168,7 @@ export const ProjectPortfolioView = () => {
   const provinces = useQuery({ ...dxRevenueQueries.provinces(), enabled: isDx });
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
+  const projectsQuery = useQuery(projectQueries.portfolioList({ isDigitalTransformation }));
   const data = query.data;
 
   // KPI và biểu đồ Doanh Thu – Chi Phí – Lợi Nhuận cùng lấy từ MỘT response `projects/dashboard`
@@ -320,7 +322,13 @@ export const ProjectPortfolioView = () => {
   const provinceByCustomer = new Map(
     (lookups.data?.customers ?? []).map((customer) => [customer.id, customer.provinceName ?? null]),
   );
-  const featuredItems = data?.featuredProjects.items ?? [];
+  // Dashboard giữ phạm vi kỳ/bộ lọc; nội dung thẻ lấy từ /projects, không dùng finance của featuredProjects.
+  const scopedProjectIds = new Set(
+    (data?.featuredProjects.items ?? []).map((project) => project.id),
+  );
+  const featuredItems = (projectsQuery.data ?? [])
+    .filter((project) => scopedProjectIds.has(project.id))
+    .map(toPortfolioProject);
   const sortedFeaturedItems = [...featuredItems].sort((a, b) => {
     const qa = quarterOfStartDate(a.startDate) ?? 99;
     const qb = quarterOfStartDate(b.startDate) ?? 99;
@@ -584,11 +592,14 @@ export const ProjectPortfolioView = () => {
         </div>
       }
     >
-      {query.isLoading && !data && <ProjectPortfolioSkeleton />}
+      {(query.isLoading || projectsQuery.isLoading) && <ProjectPortfolioSkeleton />}
       {Boolean(query.error) && !query.isLoading && !data && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
-      {Boolean(data) && (
+      {Boolean(projectsQuery.error) && (
+        <ErrorState error={projectsQuery.error} onRetry={() => void projectsQuery.refetch()} />
+      )}
+      {Boolean(data) && Boolean(projectsQuery.data) && (
         <div
           className={cn(
             "space-y-7 transition-opacity duration-200",

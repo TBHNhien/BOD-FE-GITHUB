@@ -155,7 +155,8 @@ const OrgNodeCard = ({
   const isHighlighted = ctx.activeLineage !== null && ctx.activeLineage.has(node.id);
   const { title, subtitle } = resolveNodeTitle(node, ctx.locale);
 
-  const memberPill = node.headcount > 0 && (
+  // Đơn vị gốc không có ô nhập quân số nên không hiện nhãn; đơn vị khác chưa nhập thì hiện 0.
+  const memberPill = tier > 0 && (
     <span
       className={cn(
         "text-foreground inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums",

@@ -217,14 +217,13 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 ## Sơ đồ tổ chức — `/org-chart`
 
-| Thao tác trên giao diện          | API                                                    | Policy           | Khi thiếu quyền                   |
-| -------------------------------- | ------------------------------------------------------ | ---------------- | --------------------------------- |
-| Xem cây + danh sách đơn vị       | `GET /api/v1/org-chart?includeInactive=true`, `/units` | `OrgUnit.Read`   | ẩn menu/tab Tổ chức               |
-| Mở drawer sửa                    | `GET /api/v1/org-chart/units/{id}`                     | `OrgUnit.Read`   | dùng dữ liệu list/tree            |
-| **Thêm đơn vị**                  | `POST /api/v1/org-chart/units`                         | `OrgUnit.Create` | ẩn nút Thêm                       |
-| **Lưu đơn vị**                   | `PUT /api/v1/org-chart/units/{id}`                     | `OrgUnit.Update` | form chỉ xem; ẩn Lưu              |
-| **Sửa nhanh headcount** trên thẻ | `PATCH /api/v1/org-chart/units/{id}/headcount`         | `OrgUnit.Update` | ẩn thao tác sửa nhanh             |
-| **Xoá**                          | `DELETE /api/v1/org-chart/units/{id}`                  | `OrgUnit.Delete` | ẩn mục Xoá; ẩn nếu còn đơn vị con |
+| Thao tác trên giao diện    | API                                                    | Policy           | Khi thiếu quyền                   |
+| -------------------------- | ------------------------------------------------------ | ---------------- | --------------------------------- |
+| Xem cây + danh sách đơn vị | `GET /api/v1/org-chart?includeInactive=true`, `/units` | `OrgUnit.Read`   | ẩn menu/tab Tổ chức               |
+| Mở drawer sửa              | `GET /api/v1/org-chart/units/{id}`                     | `OrgUnit.Read`   | dùng dữ liệu list/tree            |
+| **Thêm đơn vị**            | `POST /api/v1/org-chart/units`                         | `OrgUnit.Create` | ẩn nút Thêm                       |
+| **Lưu đơn vị**             | `PUT /api/v1/org-chart/units/{id}`                     | `OrgUnit.Update` | form chỉ xem; ẩn Lưu              |
+| **Xoá**                    | `DELETE /api/v1/org-chart/units/{id}`                  | `OrgUnit.Delete` | ẩn mục Xoá; ẩn nếu còn đơn vị con |
 
 Cross-module: khối **Sơ đồ tổ chức** trên `/overview/hr` cũng gọi `GET /api/v1/org-chart?includeInactive=false` với `OrgUnit.Read` (read-only). Thiếu quyền → **ẩn khối**, không 403 cả trang Nhân sự. Donut “Cơ cấu theo phòng ban” vẫn mock HR (`/api/mock/overview/hr`).
 

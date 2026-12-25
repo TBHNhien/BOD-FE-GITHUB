@@ -224,34 +224,33 @@
           "key": "hr",
           "title": "1.2 Human Resources",
           "path": "Finance - Accounting → Human Resources",
-          "intro": "With nothing entered, this screen reads the HRM system. Entering a single field on the HR tab switches the whole screen to typed figures.",
+          "intro": "Workforce size comes from the HR system; average salary and supplementary figures come from Data Entry.",
           "blocks": [
             {
               "key": "headcount",
               "title": "Headcount (donut)",
               "chart": "donut",
               "input": [
-                "System Settings → Data Entry → HR tab → Existing headcount (excluding new hires and people who have left), New hires, Leavers, Average salary"
+                "HR system → Employee, Non-employee, New hires, Leavers",
+                "Data Entry → HR → Average salary"
               ],
-              "formula": "Headcount (centre) = Existing + Hires",
+              "formula": "Current headcount (centre) = Employee + Non-employee",
               "calc": [
-                "Centre = Total headcount at month end of the latest month that has an entry, calculated automatically = Existing headcount + New hires of that month. Older months with only a typed headcount keep that figure.",
-                "Existing slice = Centre − Hires of the period. With a Month filter it equals the Existing headcount field.",
-                "Hires and Leavers = sum over the months in the period.",
-                "Leavers are not part of the ring; they appear in the legend.",
-                "Average salary: Month filter uses that month's field; Year filter uses the sum of the months divided by 12."
+                "The slices show Employee and Non-employee counts for the selected period; shares use their combined total.",
+                "The centre is the sum of Employee and Non-employee; new hires still employed already belong to one of these groups.",
+                "New hires, leavers and average salary are supplementary figures, not slices.",
+                "Average salary: Month uses that month's entry; Year uses the sum of months divided by 12."
               ],
               "example": {
                 "inputs": [
-                  ["Existing headcount", "43"],
-                  ["Hires / Leavers", "3 / 1"],
-                  ["Average salary", "20.400.000"]
+                  ["Employee / Non-employee", "130 / 0"],
+                  ["New hires / Leavers", "23 / 12"]
                 ],
                 "outputs": [
-                  ["Existing", "43", 43],
-                  ["Hires", "3", 3]
+                  ["Employee", "130", 130],
+                  ["Non-employee", "0", 0]
                 ],
-                "result": "Centre 43 + 3 = 46. The legend adds Leavers: 1 and Average salary: 0.02 bn."
+                "result": "Centre: Current headcount 130; legend: Employee 130 (100%), Non-employee 0 (0%). New hires 23 and Leavers 12 are supplementary."
               },
               "notes": [
                 "With a Year filter and salary entered for only a few months, the average is still divided by 12, so it reads lower than reality."
@@ -262,15 +261,13 @@
               "title": "Departments",
               "chart": "donut",
               "input": [
-                "System Settings → Data Entry → HR tab → Headcount By Department (Month End)",
-                "System Settings → Organization & Org Chart → Quick edit headcount"
+                "System Settings → Data Entry → HR tab → Headcount By Department (Month End)"
               ],
               "formula": "Each slice = number of people in one department",
               "calc": [
-                "Priority 1: figures from Headcount By Department of the latest month entered.",
-                "Priority 2 (nothing entered in the period): headcount on the Org Chart.",
-                "Priority 3 (no Org figures): departments from the HRM system.",
-                "Departments with 0 people are not drawn. % = department divided by total."
+                "Uses only Headcount By Department. Each department takes its latest month entered, up to the end of the selected period.",
+                "A blank month keeps the previous figure. Enter 0 when nobody is left.",
+                "Departments never entered show 0. % = department divided by total."
               ],
               "example": {
                 "inputs": [
@@ -286,7 +283,10 @@
                   ["BOD", "4", 4]
                 ]
               },
-              "notes": ["Figures of the latest month are copied to the Org Chart automatically."]
+              "notes": [
+                "The Org Chart below uses exactly these figures.",
+                "The executive board has its own field. Do not enter people already counted in another department, to avoid double counting."
+              ]
             },
             {
               "key": "tenure",
@@ -319,12 +319,14 @@
               "title": "Org Chart",
               "chart": "list",
               "input": [
-                "System Settings → Organization & Org Chart → Add unit / Quick edit headcount"
+                "System Settings → Organization & Org Chart → Add unit",
+                "System Settings → Data Entry → HR tab → Headcount By Department (Month End)"
               ],
-              "formula": "Draws the unit tree and the headcount entered",
+              "formula": "Draws the unit tree and the monthly headcount entered",
               "calc": [
-                "No calculation. Each box is one unit with its own headcount.",
-                "The chart ignores the Month / Year filter."
+                "No calculation. Each box is one unit with its own headcount, the same as the Departments donut.",
+                "Headcount follows the Month / Year filter: each unit takes its latest month entered, up to the end of the period; 0 if never entered.",
+                "The Organization & Org Chart screen only shows headcount; change it in Data Entry."
               ],
               "example": {
                 "inputs": [
@@ -650,6 +652,7 @@
               "calc": [
                 "Grouped by Quarter (I, II, III, IV) → Customer → 3-column grid of project cards.",
                 "Card: project name and status on top; timeline and industry below (no customer logo); progress bar; 4 figures Value, Cost, Collected, Profit. No project code.",
+                "Card content comes from the project management list; Collected is the latest cumulative cash received, rather than recognized revenue. The period and filters still determine which projects appear; card figures are not historical financial snapshots for that period.",
                 "The progress bar uses the actual % of the latest progress report; assessed projects also show On track / At risk / Delayed.",
                 "Filter tabs with 0 projects are disabled.",
                 "Click a card to open the Project Detail page."
@@ -790,6 +793,7 @@
               "formula": "Estimated Profit = Value − cumulative Cost",
               "calc": [
                 "Overview: 4 figures Value, Collected, Cost, Profit.",
+                "Overview Card content comes from the project management list; Collected is the latest cumulative cash received, rather than recognized revenue. The period and filters still determine which projects appear; card figures are not historical financial snapshots for that period.",
                 "Efficiency: a single cumulative stacked column per month, bottom to top: Cost (orange) → Collected (light green, its top = amount collected) → Estimated Profit (dark green); the top equals the project value (dashed line). If Collected has not passed Cost, it is a light green line inside the orange part.",
                 "When cumulative cost exceeds the project value (loss) the whole column is orange and rises above the value line.",
                 "Monthly Collected uses the month of the Receipt date.",
@@ -1487,6 +1491,7 @@
               ],
               "formula": "Profit on a card = the project's Collected − Cost",
               "calc": [
+                "Card content comes from the project management list; Collected is the latest cumulative cash received, rather than recognized revenue. The period and filters determine which projects appear; card figures show the latest values.",
                 "Grouped by Quarter (I–IV, by start date) → customer → project cards.",
                 "A card shows: customer logo, status, project name, industry, timeline, progress bar and Value, Cost, Collected, Profit.",
                 "The progress bar uses the actual % of the latest progress report.",

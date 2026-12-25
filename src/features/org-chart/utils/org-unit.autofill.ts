@@ -25,7 +25,6 @@ export const buildOrgUnitAutofillValues = (options?: { parentId?: string }): Org
     name: SAMPLE_NAMES[index] ?? getRandomItem(SAMPLE_NAMES),
     nameEn: SAMPLE_NAMES_EN[index] ?? getRandomItem(SAMPLE_NAMES_EN),
     parentId: options?.parentId ?? ORG_UNIT_PARENT_ROOT,
-    headcount: String(randomInt(0, 40)),
     displayOrder: String(randomInt(1, 20)),
     isActive: getRandomItem([true, true, false] as const),
   };

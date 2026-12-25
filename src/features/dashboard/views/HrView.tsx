@@ -2,10 +2,10 @@
 
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, ChartPie, Network, UserMinus, Users, Wallet } from "lucide-react";
+import { CalendarDays, ChartPie, Network, UserMinus, UserPlus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  flattenOrgNodes,
+  type OrgChartNode,
   orgChartQueries,
   orgDepartmentNodes,
   resolveOrgNodeLabel,
@@ -24,11 +24,9 @@ import {
   useDashboardSearchParams,
 } from "../hooks/useDashboardSearchParams";
 import { hrQueries } from "../queries/hr.queries";
-import type { HrDepartment, HrKpi } from "../types/hr.type";
+import type { HrKpi } from "../types/hr.type";
 
 const TENURE_COLORS = CHART_PALETTE;
-/** Hiện hữu · Tuyển mới (xanh). */
-const FLOW_COLORS = ["var(--chart-4)", "var(--success)"] as const;
 /** Thứ tự ưu tiên các mốc thâm niên (họp BOD 16/12: cột trái = Năm, cột phải = Tháng). */
 const TENURE_ORDER: readonly string[] = ["over1y", "from6to12m", "from3to6m", "under3m"];
 const TENURE_MONTH_CODES: readonly string[] = ["from3to6m", "under3m"];
@@ -67,61 +65,6 @@ const departmentPriorityOf = (label: string): number => {
   return 10;
 };
 
-/** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
-const buildDivisionRows = (
-  departments: readonly HrDepartment[],
-  labels: { project: string; saas: string; backoffice: string; bod: string },
-): HrDonutRow[] => {
-  const totalReal = departments.reduce((sum, d) => sum + d.headcount, 0);
-  if (totalReal <= 0) return [];
-
-  const buckets = { project: 0, saas: 0, backoffice: 0, bod: 0 };
-  let matchedAny = false;
-
-  for (const dept of departments) {
-    const key = `${dept.code} ${dept.name}`.toLowerCase();
-    if (key.includes("bod") || key.includes("điều hành") || key.includes("giám đốc")) {
-      buckets.bod += dept.headcount;
-      matchedAny = true;
-    } else if (
-      key.includes("hcns") ||
-      key.includes("nhân sự") ||
-      key.includes("kế toán") ||
-      key.includes("legal") ||
-      key.includes("pháp chế") ||
-      key.includes("hành chính") ||
-      key.includes("hr")
-    ) {
-      buckets.backoffice += dept.headcount;
-      matchedAny = true;
-    } else if (key.includes("saas") || key.includes("sản phẩm") || key.includes("product")) {
-      buckets.saas += dept.headcount;
-      matchedAny = true;
-    } else if (
-      key.includes("dự án") ||
-      key.includes("project") ||
-      key.includes("solution") ||
-      key.includes("triển khai")
-    ) {
-      buckets.project += dept.headcount;
-      matchedAny = true;
-    } else {
-      buckets.project += dept.headcount;
-    }
-  }
-
-  if (!matchedAny) {
-    return departments.map((d) => ({ code: d.code, label: d.name, headcount: d.headcount }));
-  }
-
-  return [
-    { code: "project", label: labels.project, headcount: buckets.project },
-    { code: "saas", label: labels.saas, headcount: buckets.saas },
-    { code: "backoffice", label: labels.backoffice, headcount: buckets.backoffice },
-    { code: "bod", label: labels.bod, headcount: buckets.bod },
-  ].filter((r) => r.headcount > 0);
-};
-
 /**
  * 1.2 Nhân sự — 3 Section tiêu chuẩn theo biên bản họp BOD 03/12/2026:
  * (cập nhật họp BOD 04/12/2026: lọc Tháng/Năm mặc định tháng hiện tại)
@@ -150,33 +93,26 @@ export const HrView = () => {
     enabled: canReadOrg,
   });
 
-  const rawHeadcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
-
   // Lấy trực tiếp field "Lương trung bình" (baseSalary) nhập ở Nhập số liệu → Nhân sự:
   // theo tháng = đúng số tháng đó, theo năm = cộng tất cả các tháng đã nhập trong năm.
   const avgCostVnd = data?.personnelCost?.averageSalaryVnd ?? null;
   const kpiOf = (key: HrKpi["key"]) => data?.kpis.find((k) => k.key === key);
 
-  // Chart 1: tâm = quân số hiện tại (headcount, đã gồm người tuyển mới) = Hiện hữu + Tuyển mới.
-  // Nghỉ việc là người đã rời đi → không cộng vào vòng, hiện riêng ở chân thẻ.
+  // Quy mô hiện hữu = Employee + Non-employee; tuyển/nghỉ chỉ là số phụ của kỳ.
   const hiresNow = kpiOf("hires")?.value ?? 0;
   const leaversNow = kpiOf("leavers")?.value ?? 0;
   const flowRows: HrDonutRow[] = [
     {
-      code: "existing",
-      label: t("headcountFlow.existing"),
-      headcount: data?.existingHeadcount ?? 0,
+      code: "employee",
+      label: t("headcountFlow.employee"),
+      headcount: data?.employeeCount ?? 0,
     },
-    { code: "hires", label: t("headcountFlow.hires"), headcount: hiresNow },
+    {
+      code: "nonEmployee",
+      label: t("headcountFlow.nonEmployee"),
+      headcount: data?.nonEmployeeCount ?? 0,
+    },
   ];
-
-  // Section 2: 3 Biểu đồ tròn (Cơ cấu khối · Level · Thâm niên)
-  const divisionRows = buildDivisionRows(data?.departments ?? [], {
-    project: t("divisions.project"),
-    saas: t("divisions.saas"),
-    backoffice: t("divisions.backoffice"),
-    bod: t("divisions.bod"),
-  });
 
   // Thâm niên: BE hr-overview trả → sắp theo thứ tự chuẩn (Năm bên trái, Tháng bên phải).
   const tenureRows: HrDonutRow[] = [...(data?.tenures ?? [])]
@@ -190,33 +126,31 @@ export const HrView = () => {
       label: tTenure(row.code),
     }));
 
-  // Section 3: Org Chart thật; chưa có đơn vị nào thì thẻ hiện "chưa có dữ liệu".
-  const orgRoots = orgTreeQuery.data ?? [];
+  // Vòng Phòng Ban và Sơ đồ tổ chức dùng chung quân số nhập tay theo tháng (`dept:{id}`, tháng mới nhất
+  // của từng đơn vị tính đến cuối kỳ); đơn vị chưa nhập = 0, không lấy số lưu trên Org Chart hay HRM.
+  const enteredHeadcounts = new Map(
+    (data?.departmentHeadcounts ?? []).map((item) => [item.orgUnitId, item.headcount]),
+  );
+  const withEnteredHeadcount = (node: OrgChartNode): OrgChartNode => ({
+    ...node,
+    headcount: enteredHeadcounts.get(node.id) ?? 0,
+    children: node.children.map(withEnteredHeadcount),
+  });
+  const orgRoots = (orgTreeQuery.data ?? []).map(withEnteredHeadcount);
 
-  // Cơ cấu theo phòng ban: ưu tiên quân số nhập theo tháng (`dept:{id}`, tháng mới nhất trong kỳ);
-  // kỳ chưa nhập thì lấy các phòng trên Org Chart; không có nữa thì theo phòng ban HRM.
-  const orgNodeById = new Map(flattenOrgNodes(orgRoots).map((node) => [node.id, node]));
-  const enteredDepartmentRows: HrDonutRow[] = (data?.departmentHeadcounts ?? [])
-    .map((item) => {
-      const node = orgNodeById.get(item.orgUnitId);
-      return {
-        code: String(item.orgUnitId),
-        label: node ? resolveOrgNodeLabel(node, locale) : `#${item.orgUnitId}`,
-        headcount: item.headcount,
-      };
-    })
-    .filter((row) => row.headcount > 0);
-  const orgDepartmentRows: HrDonutRow[] = orgDepartmentNodes(orgRoots)
-    .map((node) => ({
-      code: String(node.id),
-      label: resolveOrgNodeLabel(node, locale),
-      // Dùng quân số trực tiếp của từng đơn vị để không cộng trùng khi có phòng cha – phòng con (VD QLDA → Dự Án/SaaS/Chuyển Đổi Số).
-      headcount: node.headcount,
-    }))
-    .filter((row) => row.headcount > 0);
-  const fallbackStructureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;
-  const rawStructureRows =
-    enteredDepartmentRows.length > 0 ? enteredDepartmentRows : fallbackStructureRows;
+  // Không có quyền xem Org Chart thì vẫn vẽ được vòng theo mã đơn vị đã nhập.
+  const rawStructureRows: HrDonutRow[] =
+    orgRoots.length > 0
+      ? orgDepartmentNodes(orgRoots).map((node) => ({
+          code: String(node.id),
+          label: resolveOrgNodeLabel(node, locale),
+          headcount: node.headcount,
+        }))
+      : [...enteredHeadcounts].map(([id, headcount]) => ({
+          code: String(id),
+          label: `#${id}`,
+          headcount,
+        }));
   const structureRows = [...rawStructureRows].sort((a, b) => {
     const priorityDiff = departmentPriorityOf(a.label) - departmentPriorityOf(b.label);
     return priorityDiff !== 0 ? priorityDiff : b.headcount - a.headcount;
@@ -259,12 +193,16 @@ export const HrView = () => {
                 titleIcon={Users}
                 title={t("headcountFlow.title")}
                 subtitle=""
-                centerLabel={t("structure.center")}
+                centerLabel={t("headcountFlow.existing")}
                 ariaLabel={t("headcountFlow.aria")}
                 rows={flowRows}
-                palette={FLOW_COLORS}
-                centerValue={rawHeadcount > 0 ? rawHeadcount : undefined}
                 extraLegendItems={[
+                  {
+                    key: "hires",
+                    label: t("headcountFlow.hires"),
+                    icon: <UserPlus className="text-success size-3" />,
+                    value: formatNumber(hiresNow),
+                  },
                   {
                     key: "leavers",
                     label: t("headcountFlow.leavers"),

@@ -20,16 +20,13 @@ interface OrgChartTreeCardProps {
   roots: readonly OrgChartNode[];
   canUpdate: boolean;
   onEditUnit: (node: OrgChartNode) => void;
-  onEditHeadcount: (node: OrgChartNode) => void;
 }
 
 interface UnitRenderContext {
   locale: string;
   canUpdate: boolean;
   onEditUnit: (node: OrgChartNode) => void;
-  onEditHeadcount: (node: OrgChartNode) => void;
   editLabel: string;
-  headcountLabel: string;
 }
 
 const UnitCard = ({ node, ctx }: { node: OrgChartNode; ctx: UnitRenderContext }) => (
@@ -38,18 +35,9 @@ const UnitCard = ({ node, ctx }: { node: OrgChartNode; ctx: UnitRenderContext })
     <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
       {resolveOrgNodeLabel(node, ctx.locale)}
     </span>
-    <button
-      type="button"
-      disabled={!ctx.canUpdate}
-      onClick={() => ctx.onEditHeadcount(node)}
-      className={cn(
-        "text-foreground shrink-0 text-xl font-bold tracking-tight tabular-nums",
-        ctx.canUpdate && "hover:text-primary cursor-pointer",
-      )}
-      title={ctx.canUpdate ? ctx.headcountLabel : undefined}
-    >
+    <span className="text-foreground shrink-0 text-xl font-bold tracking-tight tabular-nums">
       {formatNumber(node.headcount)}
-    </button>
+    </span>
     {ctx.canUpdate ? (
       <div className="mt-auto flex w-full flex-col items-center pt-1">
         <AppButton
@@ -158,12 +146,7 @@ const OrgChildrenRow = ({
 };
 
 /** Cây sơ đồ đa tầng — auto-fit bề ngang khung; ± chỉnh tay; nút xoay = vừa khung lại. */
-export const OrgChartTreeCard = ({
-  roots,
-  canUpdate,
-  onEditUnit,
-  onEditHeadcount,
-}: OrgChartTreeCardProps) => {
+export const OrgChartTreeCard = ({ roots, canUpdate, onEditUnit }: OrgChartTreeCardProps) => {
   const t = useTranslations("orgChart");
   const locale = useLocale();
   const bod = roots.find((node) => node.level === 0) ?? roots[0];
@@ -173,9 +156,7 @@ export const OrgChartTreeCard = ({
     locale,
     canUpdate,
     onEditUnit,
-    onEditHeadcount,
     editLabel: t("actions.edit"),
-    headcountLabel: t("actions.editHeadcount"),
   };
 
   const { viewportRef, contentRef, zoom, zoomIn, zoomOut, zoomFit, canZoomIn, canZoomOut } =

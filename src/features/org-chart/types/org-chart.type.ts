@@ -56,10 +56,6 @@ export interface UpdateOrgUnitPayload {
   isActive: boolean;
 }
 
-export interface UpdateOrgUnitHeadcountPayload {
-  headcount: number;
-}
-
 export interface CreateOrgUnitResult {
   id: number;
   code: string;

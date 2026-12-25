@@ -31,11 +31,6 @@ export const orgUnitSchema = z.object({
     .max(200, "Tên tiếng Anh tối đa 200 ký tự.")
     .refine((value) => !NULL_CHAR.test(value), "Tên tiếng Anh chứa ký tự không hợp lệ."),
   parentId: z.string(),
-  headcount: z
-    .string()
-    .trim()
-    .refine((value) => value === "" || /^\d+$/.test(value), "Số nhân sự phải là số không âm.")
-    .refine((value) => value === "" || Number(value) <= 1_000_000, "Số nhân sự quá lớn."),
   displayOrder: z
     .string()
     .trim()
@@ -53,7 +48,6 @@ export const ORG_UNIT_FORM_DEFAULTS: OrgUnitFormValues = {
   name: "",
   nameEn: "",
   parentId: ORG_UNIT_PARENT_ROOT,
-  headcount: "0",
   displayOrder: "0",
   isActive: true,
 };
@@ -63,7 +57,6 @@ export const ORG_UNIT_FORM_FIELD_MAP: Record<string, Path<OrgUnitFormValues>> = 
   Name: "name",
   NameEn: "nameEn",
   ParentId: "parentId",
-  Headcount: "headcount",
   DisplayOrder: "displayOrder",
   IsActive: "isActive",
 };
@@ -73,7 +66,6 @@ export const toOrgUnitFormValues = (record: OrgUnitItem): OrgUnitFormValues => (
   name: record.name,
   nameEn: record.nameEn ?? "",
   parentId: record.parentId === null ? ORG_UNIT_PARENT_ROOT : String(record.parentId),
-  headcount: String(record.headcount ?? 0),
   displayOrder: String(record.displayOrder ?? 0),
   isActive: record.isActive,
 });
@@ -86,16 +78,20 @@ export const toCreateOrgUnitPayload = (values: OrgUnitFormValues): CreateOrgUnit
   name: values.name.trim(),
   nameEn: values.nameEn.trim() === "" ? null : values.nameEn.trim(),
   parentId: toParentId(values.parentId),
-  headcount: values.headcount === "" ? 0 : Number(values.headcount),
+  headcount: 0,
   displayOrder: values.displayOrder === "" ? 0 : Number(values.displayOrder),
   isActive: values.isActive,
 });
 
-export const toUpdateOrgUnitPayload = (values: OrgUnitFormValues): UpdateOrgUnitPayload => ({
+/** `headcount` = quân số đang lưu: PUT của BE ghi đè cả số này nên phải gửi lại nguyên, chỉ sửa ở Nhập Số Liệu. */
+export const toUpdateOrgUnitPayload = (
+  values: OrgUnitFormValues,
+  headcount: number,
+): UpdateOrgUnitPayload => ({
   name: values.name.trim(),
   nameEn: values.nameEn.trim() === "" ? null : values.nameEn.trim(),
   parentId: toParentId(values.parentId),
-  headcount: values.headcount === "" ? 0 : Number(values.headcount),
+  headcount,
   displayOrder: values.displayOrder === "" ? 0 : Number(values.displayOrder),
   isActive: values.isActive,
 });

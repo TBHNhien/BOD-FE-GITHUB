@@ -476,7 +476,7 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
           <ValueTile
             icon={ChartColumnIncreasing}
             label={t("finance.collected")}
-            value={money(finance.recognizedRevenueCumulative, cur)}
+            value={money(finance.receivedAmountCumulative, cur)}
           />
           <ValueTile
             icon={Coins}

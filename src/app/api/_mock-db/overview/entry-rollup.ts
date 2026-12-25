@@ -1097,14 +1097,19 @@ export const buildHrFromEntry = (
     HR_TENURE_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
   ).record?.metrics.workforce;
 
-  // Quân số phòng ban cũng là số tồn: lấy tháng mới nhất trong kỳ có nhập.
-  const departmentsNow =
-    pickStock(resolved.months, state.hrByMonth, (rec) =>
-      Object.values(rec.metrics.departments).some((value) => value !== null),
-    ).record?.metrics.departments ?? {};
-  const departmentHeadcounts = Object.entries(departmentsNow).flatMap(([orgUnitId, headcount]) =>
-    headcount === null ? [] : [{ orgUnitId: Number(orgUnitId), headcount }],
+  // Quân số phòng ban cũng là số tồn, chọn tháng mới nhất riêng cho từng phòng — cùng cách BE đồng bộ
+  // sang Org Chart, nên phòng chỉ nhập ở tháng trước không bị về 0.
+  const orgUnitIds = new Set(
+    Object.values(state.hrByMonth).flatMap((rec) => Object.keys(rec.metrics.departments)),
   );
+  const departmentHeadcounts = [...orgUnitIds].flatMap((orgUnitId) => {
+    const headcount = pickStock(
+      resolved.months,
+      state.hrByMonth,
+      (rec) => (rec.metrics.departments[orgUnitId] ?? null) !== null,
+    ).record?.metrics.departments[orgUnitId];
+    return headcount == null ? [] : [{ orgUnitId: Number(orgUnitId), headcount }];
+  });
 
   return {
     ...seed,

@@ -211,15 +211,11 @@
     "structure": "Tổng Quan",
     "orgChart": "Sơ Đồ Tổ Chức"
   },
-  "divisions": {
-    "project": "Dự Án",
-    "saas": "MebiOS",
-    "backoffice": "Kế Toán Hành Chính Nhân Sự",
-    "bod": "Ban Điều Hành"
-  },
   "headcountFlow": {
     "title": "Nhân Sự",
-    "aria": "Biểu đồ vòng quân số hiện tại gồm hiện hữu và tuyển mới",
+    "aria": "Biểu đồ quy mô nhân sự hiện hữu theo Employee và Non-employee",
+    "employee": "Employee",
+    "nonEmployee": "Non-employee",
     "existing": "Hiện Hữu",
     "hires": "Tuyển Mới",
     "leavers": "Nghỉ Việc",

@@ -124,7 +124,7 @@ export const GeneralView = () => {
   const [overviewQuery, portfolioQuery, mockQuery] = useQueries({
     queries: [
       dashboardQueries.overview(filterParams),
-      dashboardQueries.portfolio(filterParams),
+      dashboardQueries.portfolio({ ...filterParams, isDigitalTransformation: false }),
       generalQueries.mock(filterParams),
     ],
   });

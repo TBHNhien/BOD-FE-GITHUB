@@ -42,6 +42,11 @@ export interface ProjectContractSummary {
 
 export interface LatestFinanceSummary {
   contractRevenue: string;
+  /** Doanh thu ghi nhận cộng dồn từ các giai đoạn đã nghiệm thu. */
+  recognizedRevenueCumulative?: string | null;
+  receivedAmountCumulative?: string | number | null;
+  actualPnL?: string | number | null;
+  profitMarginPercent?: string | number | null;
   budgetCost: string;
   actualCostCumulative: string;
   estimatedRemainingCost: string | null;

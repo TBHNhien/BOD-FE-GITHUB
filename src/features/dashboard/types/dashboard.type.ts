@@ -26,6 +26,8 @@ export interface ExecutiveDashboardFilterParams {
   month?: number;
   quarter?: number;
   year?: number;
+  /** Bộ lọc nhóm dự án cho endpoint executive/portfolio. */
+  isDigitalTransformation?: boolean;
 }
 
 export interface DashboardPeriodInfo {

@@ -121,7 +121,6 @@
       "resourceRoleCost": "Chi phí một người của vai trò. Đổi số này thì chi phí Nhân sự của mọi dự án dùng vai trò đó tự cập nhật.",
       "packagePrice": "Giá của gói theo Chu kỳ thanh toán, hiện trên thẻ gói ở mục Gói Dịch Vụ.",
       "packageBillingCycle": "Chu kỳ áp dụng cho Giá niêm yết của gói.",
-      "orgHeadcount": "Số nhân sự của riêng đơn vị này (không cộng đơn vị con), hiện trên Sơ Đồ Tổ Chức.",
       "orgParent": "Đơn vị cấp trên trong Sơ Đồ Tổ Chức. Chọn Không có nếu là đơn vị gốc.",
       "expensePeriodType": "Theo tháng: khoản chi gắn với một tháng. Chỉ ghi nhận theo năm: khoản chi cho cả năm, không gắn với tháng nào.",
       "userRole": "Vai trò quyết định người dùng xem và thao tác được những màn hình nào.",
@@ -2685,7 +2684,7 @@
         "title": "Thông Tin Khách Hàng",
         "segment": "Lĩnh vực",
         "address": "Trụ sở",
-        "representative": "Người Liên Hệ",
+        "representative": "Người Đại Diện",
         "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung.",
         "province": "Tỉnh/Thành"
       },
@@ -3508,14 +3507,12 @@
     "createTitle": "Thêm Đơn Vị / Phòng Ban",
     "createDescription": "Đơn vị mới hiện ngay trên sơ đồ và danh sách.",
     "editTitle": "Chỉnh Sửa Đơn Vị",
-    "headcountTitle": "Cập Nhật Nhân Sự",
     "searchPlaceholder": "Tìm theo mã hoặc tên đơn vị...",
     "emptyTree": "Chưa có dữ liệu sơ đồ tổ chức.",
     "emptyDepartments": "Chưa có phòng ban dưới CEO.",
     "createdSuccess": "Đã tạo đơn vị tổ chức.",
     "updatedSuccess": "Đã cập nhật đơn vị tổ chức.",
     "deletedSuccess": "Đã xoá đơn vị tổ chức.",
-    "headcountUpdatedSuccess": "Đã cập nhật số lượng nhân sự.",
     "deleteTitle": "Xoá đơn vị “{name}”?",
     "deleteDescription": "Đơn vị sẽ bị xoá mềm khỏi sơ đồ. Không xoá được nếu còn đơn vị con.",
     "fields": {
@@ -3524,7 +3521,7 @@
       "nameEn": "Tên tiếng Anh",
       "parentId": "Đơn vị cha",
       "parentRoot": "Không có (node gốc)",
-      "headcount": "Số nhân sự (node)",
+      "headcount": "Số nhân sự",
       "displayOrder": "Thứ tự hiển thị",
       "isActive": "Đang hoạt động"
     },
@@ -3536,7 +3533,7 @@
     },
     "hints": {
       "isActive": "Tắt để ẩn đơn vị khỏi sơ đồ xem (vẫn hiện trong cấu hình).",
-      "headcountQuick": "Nhập số nhân sự trực tiếp của đơn vị này. Tổng cây hiện tại: {subtree}."
+      "headcount": "Lấy từ tháng mới nhất ở Nhập Số Liệu → Nhân sự → Quân Số Theo Phòng Ban. Muốn đổi thì sửa ở đó."
     },
     "status": {
       "active": "Đang hoạt động",
@@ -3549,8 +3546,7 @@
       "rootUnit": "Đơn vị gốc"
     },
     "actions": {
-      "edit": "Sửa",
-      "editHeadcount": "Sửa nhanh nhân sự"
+      "edit": "Sửa"
     },
     "zoom": {
       "in": "Phóng to",
@@ -3893,7 +3889,7 @@
         "bonusAllowance": "Tổng thưởng và phụ cấp trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
         "insuranceWelfare": "Tổng BHXH và phúc lợi trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
         "trainingRecruiting": "Tổng chi phí đào tạo và tuyển dụng trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
-        "department": "Quân số cuối tháng của phòng ban. Khối Phòng Ban ưu tiên số này (tháng mới nhất có nhập) và tự cập nhật sang Sơ đồ tổ chức."
+        "department": "Quân số cuối tháng của phòng ban. Vòng Phòng Ban và Sơ Đồ Tổ Chức ở màn Nhân Sự đều lấy số này (tháng mới nhất phòng đó có nhập, tính đến cuối kỳ). Để trống thì lấy số tháng trước; phòng không còn ai thì nhập 0."
       },
       "units": {
         "people": "người"

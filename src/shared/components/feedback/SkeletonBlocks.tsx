@@ -169,11 +169,14 @@ const LegendSkeletonColumn = ({ rows = 4, className }: { rows?: number; classNam
 export const LegendSkeleton = ({
   rows = 4,
   columns = rows >= 6 ? 2 : 1,
+  columnRows,
   compactSplit = false,
   className,
 }: {
   rows?: number;
   columns?: 1 | 2;
+  /** Số dòng từng cột khi chú giải chia theo nhóm ngữ nghĩa. */
+  columnRows?: readonly [number, number];
   compactSplit?: boolean;
   className?: string;
 }) => {
@@ -191,11 +194,11 @@ export const LegendSkeleton = ({
         )}
       >
         <LegendSkeletonColumn
-          rows={Math.ceil(rows / 2)}
+          rows={columnRows?.[0] ?? Math.ceil(rows / 2)}
           className={cn(className, "min-w-0 pr-4")}
         />
         <LegendSkeletonColumn
-          rows={Math.floor(rows / 2)}
+          rows={columnRows?.[1] ?? Math.floor(rows / 2)}
           className={cn(className, "border-border min-w-0 border-l border-dashed pl-4")}
         />
       </div>

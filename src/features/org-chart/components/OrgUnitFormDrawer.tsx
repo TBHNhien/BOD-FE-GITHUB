@@ -18,6 +18,7 @@ import {
   type SelectOption,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { orgChartQueries, refreshOrgChart } from "../queries/org-chart.queries";
 import {
   ORG_UNIT_FORM_DEFAULTS,
@@ -116,7 +117,7 @@ const OrgUnitFormBody = ({
     form,
     action: (values) =>
       isEdit
-        ? updateOrgUnit(record.id, toUpdateOrgUnitPayload(values))
+        ? updateOrgUnit(record.id, toUpdateOrgUnitPayload(values, source?.headcount ?? 0))
         : createOrgUnit(toCreateOrgUnitPayload(values)),
     fieldMapping: ORG_UNIT_FORM_FIELD_MAP,
     successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
@@ -177,12 +178,15 @@ const OrgUnitFormBody = ({
           placeholder={t("placeholders.parentId")}
           options={parentOptions}
         />
-        <InputField<OrgUnitFormValues>
-          name="headcount"
-          tooltip={tTip("catalog.orgHeadcount")}
-          label={t("fields.headcount")}
-          placeholder="0"
-        />
+        {isEdit && (
+          <div className="space-y-1.5">
+            <p className="text-foreground text-sm font-medium">{t("fields.headcount")}</p>
+            <p className="text-foreground text-sm tabular-nums">
+              {formatNumber(source?.headcount ?? 0)}
+            </p>
+            <p className="text-muted-foreground text-xs">{t("hints.headcount")}</p>
+          </div>
+        )}
         <InputField<OrgUnitFormValues>
           name="displayOrder"
           tooltip={tTip("catalog.sortOrder")}

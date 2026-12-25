@@ -121,7 +121,6 @@
       "resourceRoleCost": "Cost of one member in this role. Changing it updates the Personnel cost of every project using the role.",
       "packagePrice": "Plan price per billing cycle, shown on the plan card in Service Plans.",
       "packageBillingCycle": "Cycle that the plan's list price applies to.",
-      "orgHeadcount": "Headcount of this unit only (child units not included), shown on the Org Chart.",
       "orgParent": "Parent unit in the Org Chart. Choose None for the root unit.",
       "expensePeriodType": "Monthly: the expense belongs to one month. Yearly only: the expense covers the whole year, not tied to a month.",
       "userRole": "The role decides which screens the user can see and act on.",
@@ -2685,7 +2684,7 @@
         "title": "Customer Information",
         "segment": "Sector",
         "address": "Headquarters",
-        "representative": "Contact Person",
+        "representative": "Representative",
         "none": "This project has no customer yet. Link one in Project management → General info.",
         "province": "Province"
       },
@@ -3508,14 +3507,12 @@
     "createTitle": "Add Unit / Department",
     "createDescription": "The new unit appears on the chart and in the list right away.",
     "editTitle": "Edit Unit",
-    "headcountTitle": "Update Headcount",
     "searchPlaceholder": "Search by code or name...",
     "emptyTree": "No organization chart data yet.",
     "emptyDepartments": "No departments under the CEO yet.",
     "createdSuccess": "Organization unit created.",
     "updatedSuccess": "Organization unit updated.",
     "deletedSuccess": "Organization unit deleted.",
-    "headcountUpdatedSuccess": "Headcount updated.",
     "deleteTitle": "Delete unit “{name}”?",
     "deleteDescription": "The unit will be soft-deleted from the chart. Units with children cannot be deleted.",
     "fields": {
@@ -3524,7 +3521,7 @@
       "nameEn": "English name",
       "parentId": "Parent unit",
       "parentRoot": "None (root node)",
-      "headcount": "Headcount (this node)",
+      "headcount": "Headcount",
       "displayOrder": "Display order",
       "isActive": "Active"
     },
@@ -3536,7 +3533,7 @@
     },
     "hints": {
       "isActive": "Turn off to hide the unit from the view chart (still listed in configuration).",
-      "headcountQuick": "Enter headcount for this unit only. Current subtree total: {subtree}."
+      "headcount": "Taken from the latest month in Data Entry → HR → Headcount By Department. Change it there."
     },
     "status": {
       "active": "Active",
@@ -3549,8 +3546,7 @@
       "rootUnit": "Root unit"
     },
     "actions": {
-      "edit": "Edit",
-      "editHeadcount": "Quick-edit headcount"
+      "edit": "Edit"
     },
     "zoom": {
       "in": "Zoom in",
@@ -3893,7 +3889,7 @@
         "bonusAllowance": "Total bonuses and allowances in the month. Kept for reference, not shown on BOD screens yet.",
         "insuranceWelfare": "Total social insurance and welfare in the month. Kept for reference, not shown on BOD screens yet.",
         "trainingRecruiting": "Total training and recruiting cost in the month. Kept for reference, not shown on BOD screens yet.",
-        "department": "Department headcount at month end. The Departments block uses this first (latest month with data) and syncs it to the Org Chart."
+        "department": "Department headcount at month end. The Departments donut and the Org Chart on the HR screen both use this figure (latest month entered for that department, up to the end of the period). Blank keeps the previous month; enter 0 when nobody is left."
       },
       "units": {
         "people": "people"

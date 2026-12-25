@@ -41,6 +41,7 @@ import type {
   ProjectCountQuery,
   ProjectKanbanFilters,
   ProjectListQuery,
+  ProjectListItem,
   ProjectLookupsQuery,
 } from "../types/project.type";
 
@@ -131,6 +132,25 @@ export const flattenPages = <T extends { id: number }>(
 };
 
 export const projectQueries = {
+  portfolioList: (params: Omit<ProjectListQuery, "page" | "pageSize">) =>
+    queryOptions({
+      queryKey: [...projectKeys.lists(), "portfolio", params],
+      queryFn: async ({ signal }) => {
+        const items: ProjectListItem[] = [];
+        let page = 1;
+        let total = 0;
+        do {
+          const result = unwrapApiResult(
+            await getProjects({ ...params, page, pageSize: 100 }, { signal }),
+          );
+          items.push(...result.items);
+          total = result.total;
+          if (result.items.length === 0) break;
+          page += 1;
+        } while (items.length < total);
+        return items;
+      },
+    }),
   list: (params: ProjectListQuery) =>
     queryOptions({
       queryKey: projectKeys.list(params),

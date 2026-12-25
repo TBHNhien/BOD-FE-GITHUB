@@ -60,7 +60,12 @@ export const getExecutivePortfolio = (
 ) =>
   callApi<ExecutivePortfolioData>(
     ApiRouters.DASHBOARD.PORTFOLIO,
-    toBackendQuery(params),
+    {
+      ...toBackendQuery(params),
+      ...(params.isDigitalTransformation !== undefined
+        ? { isDigitalTransformation: String(params.isDigitalTransformation) }
+        : {}),
+    },
     "get",
     options,
   );

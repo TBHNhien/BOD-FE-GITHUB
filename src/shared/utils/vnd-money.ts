@@ -1,5 +1,3 @@
-const BILLION = 1_000_000_000n;
-
 type VndRaw = string | number | null | undefined;
 
 const vndText = (raw: VndRaw): string | null => {
@@ -28,16 +26,13 @@ export const billionToVndString = (billion: number): string => {
   return `${negative ? "-" : ""}${vnd.toString()}.00`;
 };
 
-/** Chuỗi decimal đồng → số tỷ, chính xác tới 0,1 tỷ để hiển thị. */
+/** Chuỗi decimal đồng → số tỷ, chính xác tới 0,001 tỷ (làm tròn tới triệu đồng): 1,05 · 0,005. */
 export const vndStringToBillion = (raw: VndRaw): number | null => {
   const whole = toWholeVnd(raw);
   if (whole === null) return null;
   const negative = whole < 0n;
   const abs = negative ? -whole : whole;
-  const billions = abs / BILLION;
-  const remainder = abs % BILLION;
-  const tenths = (remainder * 10n) / BILLION;
-  const value = Number(billions) + Number(tenths) / 10;
+  const value = Number((abs + 500_000n) / 1_000_000n) / 1000;
   return negative ? -value : value;
 };
 

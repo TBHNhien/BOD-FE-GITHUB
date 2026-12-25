@@ -14,10 +14,11 @@ export interface TruncatedTextProps {
   tooltipClassName?: string;
 }
 
+// `pr-px`: móc của "ư"/"ự" (Be Vietnam Pro) thò ra ngoài bề rộng chữ, bị `overflow: hidden` cắt mất.
 const LINE_CLAMP_CLASS: Record<1 | 2 | 3, string> = {
-  1: "truncate",
-  2: "line-clamp-2",
-  3: "line-clamp-3",
+  1: "truncate pr-px",
+  2: "line-clamp-2 pr-px",
+  3: "line-clamp-3 pr-px",
 };
 
 const isElementOverflowing = (el: HTMLElement | null): boolean => {

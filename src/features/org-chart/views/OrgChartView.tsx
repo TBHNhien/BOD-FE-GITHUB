@@ -17,7 +17,6 @@ import {
   SettingsSectionPage,
   useConfirm,
 } from "@/shared/components";
-import { HeadcountQuickDrawer } from "../components/HeadcountQuickDrawer";
 import { OrgChartTreeCard } from "../components/OrgChartTreeCard";
 import { OrgUnitCardList } from "../components/OrgUnitCardList";
 import { OrgUnitFormDrawer } from "../components/OrgUnitFormDrawer";
@@ -28,7 +27,6 @@ import type { OrgChartNode, OrgUnitItem } from "../types/org-chart.type";
 import { flattenOrgNodes } from "../utils/org-chart.tree";
 
 type UnitDrawerState = { open: boolean; record: OrgUnitItem | null };
-type HeadcountDrawerState = { open: boolean; node: OrgChartNode | null };
 
 const nodeToUnitItem = (node: OrgChartNode): OrgUnitItem => ({
   id: node.id,
@@ -58,10 +56,6 @@ export const OrgChartView = () => {
   );
 
   const [unitDrawer, setUnitDrawer] = useState<UnitDrawerState>({ open: false, record: null });
-  const [headcountDrawer, setHeadcountDrawer] = useState<HeadcountDrawerState>({
-    open: false,
-    node: null,
-  });
 
   const canUpdate = can("OrgUnit.Update");
   const canDelete = can("OrgUnit.Delete");
@@ -127,12 +121,7 @@ export const OrgChartView = () => {
       )}
       {!loading && !error && (
         <div className="space-y-5">
-          <OrgChartTreeCard
-            roots={tree}
-            canUpdate={canUpdate}
-            onEditUnit={openEditNode}
-            onEditHeadcount={(node) => setHeadcountDrawer({ open: true, node })}
-          />
+          <OrgChartTreeCard roots={tree} canUpdate={canUpdate} onEditUnit={openEditNode} />
 
           <SectionCard titleIcon={Network} title={t("unitsTitle")} headerRight={createButton}>
             <DataListView
@@ -168,12 +157,6 @@ export const OrgChartView = () => {
         onOpenChange={(open) => setUnitDrawer((prev) => ({ ...prev, open }))}
         record={unitDrawer.record}
         tree={tree}
-        locale={locale}
-      />
-      <HeadcountQuickDrawer
-        open={headcountDrawer.open}
-        onOpenChange={(open) => setHeadcountDrawer((prev) => ({ ...prev, open }))}
-        node={headcountDrawer.node}
         locale={locale}
       />
     </SettingsSectionPage>

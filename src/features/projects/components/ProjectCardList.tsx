@@ -152,22 +152,18 @@ export const ProjectCardList = ({
                 <TruncatedText text={project.managerName || EM_DASH} lines={1} />
               </ProjectMetric>
               <ProjectMetric label={tFields("revenueShort")}>
-                {figures.revenueBillion === null ? (
-                  <span className="text-muted-foreground">{formatBillionVnd(0)}</span>
-                ) : (
-                  <>
-                    {formatBillionVnd(figures.revenueBillion)}
-                    {figures.plannedPnlBillion !== null && (
-                      <span
-                        className={cn(
-                          "block text-xs font-medium",
-                          getPnlToneClass(figures.plannedPnlBillion),
-                        )}
-                      >
-                        {tMeta("pnl", { value: formatSignedBillionVnd(figures.plannedPnlBillion) })}
-                      </span>
+                <span className={cn(figures.revenueBillion === null && "text-muted-foreground")}>
+                  {formatBillionVnd(figures.revenueBillion ?? 0)}
+                </span>
+                {figures.plannedPnlBillion !== null && (
+                  <span
+                    className={cn(
+                      "block text-xs font-medium",
+                      getPnlToneClass(figures.plannedPnlBillion),
                     )}
-                  </>
+                  >
+                    {tMeta("pnl", { value: formatSignedBillionVnd(figures.plannedPnlBillion) })}
+                  </span>
                 )}
               </ProjectMetric>
               <ProjectMetric label={tFields("resources")}>

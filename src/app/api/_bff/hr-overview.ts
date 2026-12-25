@@ -19,6 +19,8 @@ export interface BackendHrOverview {
     isEntered: boolean;
     headcount: number | null;
     existingHeadcount: number | null;
+    employeeCount: number | null;
+    nonEmployeeCount: number | null;
     newHires: number | null;
     resignations: number | null;
     attritionPercent: number | null;
@@ -96,6 +98,8 @@ export const buildHrFromBackend = (
   return {
     hasData: workforce.isEntered || headcount > 0 || hires > 0 || leavers > 0,
     existingHeadcount: workforce.existingHeadcount ?? 0,
+    employeeCount: workforce.employeeCount ?? 0,
+    nonEmployeeCount: workforce.nonEmployeeCount ?? 0,
     kpis,
     hiresLeavers: {
       hiresPrevious: workforce.previousNewHires ?? 0,

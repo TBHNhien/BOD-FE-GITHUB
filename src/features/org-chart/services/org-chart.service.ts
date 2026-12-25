@@ -8,7 +8,6 @@ import type {
   OrgChartTreeParams,
   OrgUnitItem,
   OrgUnitListParams,
-  UpdateOrgUnitHeadcountPayload,
   UpdateOrgUnitPayload,
 } from "../types/org-chart.type";
 
@@ -26,11 +25,6 @@ export const createOrgUnit = (payload: CreateOrgUnitPayload) =>
 
 export const updateOrgUnit = (id: string | number, payload: UpdateOrgUnitPayload) =>
   callApi<null>(ApiRouters.ORG_CHART.UNIT_DETAIL(id), payload, "put");
-
-export const updateOrgUnitHeadcount = (
-  id: string | number,
-  payload: UpdateOrgUnitHeadcountPayload,
-) => callApi<null>(ApiRouters.ORG_CHART.UNIT_HEADCOUNT(id), payload, "patch");
 
 export const deleteOrgUnit = (id: string | number) =>
   callApi<null>(ApiRouters.ORG_CHART.UNIT_DETAIL(id), undefined, "delete");

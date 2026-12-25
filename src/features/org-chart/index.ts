@@ -6,7 +6,6 @@ export type {
   CreateOrgUnitResult,
   OrgChartNode,
   OrgUnitItem,
-  UpdateOrgUnitHeadcountPayload,
   UpdateOrgUnitPayload,
 } from "./types/org-chart.type";
 export { OrgChartPageSkeleton } from "./components/skeletons/OrgChartSkeleton";

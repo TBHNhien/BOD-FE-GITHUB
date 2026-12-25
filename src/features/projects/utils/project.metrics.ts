@@ -55,7 +55,7 @@ export const readProjectFigures = (
   >,
 ): ProjectFigures => {
   const finance = project.latestFinance;
-  const revenueBillion = vndStringToBillion(finance?.contractRevenue);
+  const revenueBillion = vndStringToBillion(finance?.recognizedRevenueCumulative);
   const budgetBillion = vndStringToBillion(finance?.budgetCost);
   const actualBillion = vndStringToBillion(finance?.actualCostCumulative);
   const plannedPnlBillion = vndStringToBillion(finance?.plannedPnL);

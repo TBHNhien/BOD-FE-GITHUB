@@ -86,6 +86,9 @@ export interface HrDashboardData {
   hasData: boolean;
   /** Nhân sự hiện hữu do BE tính = Tổng quân số − Tuyển mới trong kỳ. */
   existingHeadcount: number;
+  /** Hai nhóm quy mô hiện hữu do BE trả; tổng hai nhóm là tâm donut Nhân Sự. */
+  employeeCount: number;
+  nonEmployeeCount: number;
   hiresLeavers: HrHiresLeavers;
   personnelCost: HrPersonnelCostSummary;
   kpis: HrKpi[];
@@ -94,7 +97,7 @@ export interface HrDashboardData {
   tenures: HrShare<HrTenureCode>[];
   /** Rỗng khi kỳ đang xem chưa nhập cấp bậc. */
   levels: HrShare<HrLevelCode>[];
-  /** Quân số từng đơn vị Org Chart nhập tay (`dept:{orgUnitId}`) của tháng mới nhất trong kỳ; rỗng = chưa nhập → FE lấy theo Sơ đồ tổ chức. */
+  /** Quân số từng đơn vị Org Chart nhập tay (`dept:{orgUnitId}`) của tháng mới nhất có nhập cho đơn vị đó, tính đến cuối kỳ; không có = chưa nhập → hiện 0. */
   departmentHeadcounts: HrOrgUnitHeadcount[];
   costBreakdown: HrCostRatioItem[];
 }

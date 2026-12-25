@@ -224,34 +224,33 @@
           "key": "hr",
           "title": "1.2 Nhân Sự",
           "path": "Tài Chính - Kế Toán → Nhân Sự",
-          "intro": "Nếu chưa nhập gì, màn này lấy số từ hệ thống HRM. Chỉ cần nhập 1 ô ở tab Nhân sự là cả màn chuyển sang dùng số nhập tay.",
+          "intro": "Quy mô nhân sự lấy từ hệ thống nhân sự; lương trung bình và các số liệu bổ sung lấy từ Nhập số liệu.",
           "blocks": [
             {
               "key": "headcount",
               "title": "Nhân Sự (biểu đồ tròn quân số)",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Nhân sự hiện hữu (không tính tuyển mới và người đã nghỉ), Tuyển mới, Nghỉ việc, Lương trung bình"
+                "Hệ thống nhân sự → Employee, Non-employee, Tuyển mới, Nghỉ việc",
+                "Nhập số liệu → Nhân sự → Lương trung bình"
               ],
-              "formula": "Quân số (tâm vòng) = Hiện hữu + Tuyển mới",
+              "formula": "Hiện hữu (tâm vòng) = Employee + Non-employee",
               "calc": [
-                "Tâm vòng = Tổng quân số cuối tháng của tháng mới nhất có nhập, hệ thống tự tính = Nhân sự hiện hữu + Tuyển mới của tháng đó. Tháng cũ chỉ có Quân số nhập tay thì giữ số đó.",
-                "Lát Hiện hữu = Tâm vòng − Tuyển mới của kỳ. Lọc Tháng thì bằng đúng ô Nhân sự hiện hữu.",
-                "Tuyển mới và Nghỉ việc = cộng các tháng trong kỳ đang lọc.",
-                "Nghỉ việc không nằm trong vòng, hiện riêng ở chú giải.",
+                "Hai lát thể hiện số Employee và Non-employee của kỳ; tỷ trọng tính trên tổng hai nhóm.",
+                "Tâm vòng là tổng Employee và Non-employee; người tuyển mới đang làm đã thuộc một trong hai nhóm.",
+                "Tuyển mới, nghỉ việc và lương trung bình chỉ là thông tin phụ trợ, không chia lát.",
                 "Lương TB: lọc Tháng lấy đúng ô Lương trung bình của tháng; lọc Năm lấy tổng các tháng chia 12."
               ],
               "example": {
                 "inputs": [
-                  ["Nhân sự hiện hữu", "43"],
-                  ["Tuyển mới / Nghỉ việc", "3 / 1"],
-                  ["Lương trung bình", "20.400.000"]
+                  ["Employee / Non-employee", "130 / 0"],
+                  ["Tuyển mới / Nghỉ việc", "23 / 12"]
                 ],
                 "outputs": [
-                  ["Hiện hữu", "43", 43],
-                  ["Tuyển mới", "3", 3]
+                  ["Employee", "130", 130],
+                  ["Non-employee", "0", 0]
                 ],
-                "result": "Tâm vòng 43 + 3 = 46. Chú giải thêm Nghỉ việc: 1 và Lương TB: 0,02 tỷ."
+                "result": "Tâm vòng: Hiện hữu 130; chú giải Employee 130 (100%), Non-employee 0 (0%). Tuyển mới 23 và Nghỉ việc 12 hiển thị phụ trợ."
               },
               "notes": [
                 "Lọc theo Năm mà chỉ nhập lương vài tháng thì Lương TB vẫn chia cho 12, nên số sẽ thấp hơn thực tế."
@@ -262,15 +261,13 @@
               "title": "Phòng Ban",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Quân Số Theo Phòng Ban (Cuối Tháng)",
-                "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Sửa nhanh nhân sự"
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Quân Số Theo Phòng Ban (Cuối Tháng)"
               ],
               "formula": "Mỗi lát = số người của một phòng ban",
               "calc": [
-                "Ưu tiên 1: số nhập ở Quân Số Theo Phòng Ban của tháng mới nhất có nhập.",
-                "Ưu tiên 2 (kỳ chưa nhập): Số nhân sự trên Sơ đồ tổ chức.",
-                "Ưu tiên 3 (Org chưa có số): phòng ban từ hệ thống HRM.",
-                "Phòng có 0 người không vẽ. Tỷ lệ % = phòng đó chia tổng."
+                "Chỉ lấy số nhập ở Quân Số Theo Phòng Ban. Mỗi phòng lấy tháng mới nhất có nhập, tính đến cuối kỳ đang xem.",
+                "Tháng này để trống thì giữ số tháng trước. Phòng không còn ai thì nhập 0.",
+                "Phòng chưa nhập lần nào hiện 0. Tỷ lệ % = phòng đó chia tổng."
               ],
               "example": {
                 "inputs": [
@@ -286,7 +283,10 @@
                   ["BOD", "4", 4]
                 ]
               },
-              "notes": ["Số nhập của tháng mới nhất tự cập nhật sang Sơ đồ tổ chức."]
+              "notes": [
+                "Sơ Đồ Tổ Chức bên dưới dùng đúng các số này.",
+                "Ban điều hành có ô nhập riêng. Người đã tính ở phòng khác thì không nhập lại, tránh đếm trùng."
+              ]
             },
             {
               "key": "tenure",
@@ -319,12 +319,14 @@
               "title": "Sơ Đồ Tổ Chức",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Thêm đơn vị / Sửa nhanh nhân sự"
+                "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Thêm đơn vị",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Nhân sự → Quân Số Theo Phòng Ban (Cuối Tháng)"
               ],
-              "formula": "Vẽ đúng cây đơn vị và Số nhân sự đã nhập",
+              "formula": "Vẽ đúng cây đơn vị và quân số nhập theo tháng",
               "calc": [
-                "Không tính toán. Mỗi ô trên sơ đồ là một đơn vị kèm Số nhân sự của riêng đơn vị đó.",
-                "Sơ đồ không phụ thuộc bộ lọc Tháng / Năm."
+                "Không tính toán. Mỗi ô trên sơ đồ là một đơn vị kèm quân số của riêng đơn vị đó, giống vòng Phòng Ban.",
+                "Quân số theo bộ lọc Tháng / Năm: mỗi đơn vị lấy tháng mới nhất có nhập, tính đến cuối kỳ; chưa nhập lần nào hiện 0.",
+                "Màn Tổ chức & Org Chart chỉ xem số nhân sự; muốn đổi số thì sửa ở Nhập Số Liệu."
               ],
               "example": {
                 "inputs": [
@@ -652,6 +654,7 @@
               "calc": [
                 "Nhóm theo Quý (I, II, III, IV) → Tên Khách Hàng → lưới 3 cột thẻ dự án.",
                 "Thẻ: tên dự án và trạng thái ở trên; thời gian và lĩnh vực ở dưới (không hiện logo khách hàng); thanh tiến độ; 4 số Giá Trị, Chi Phí, Đã Thu, Lợi Nhuận. Không hiện mã dự án.",
+                "Nội dung thẻ lấy từ danh sách quản lý dự án; Đã Thu là tiền đã thu lũy kế mới nhất, không phải doanh thu ghi nhận. Kỳ và bộ lọc vẫn quyết định những dự án xuất hiện, còn số trên thẻ không phải ảnh chụp tài chính tại kỳ quá khứ.",
                 "Thanh tiến độ lấy % thực tế của báo cáo tiến độ mới nhất; dự án đã đánh giá tiến độ hiện thêm Đúng tiến độ / Có rủi ro / Chậm tiến độ.",
                 "Tab lọc có 0 dự án bị khoá, không bấm được.",
                 "Bấm thẻ để mở trang Chi Tiết Dự Án."
@@ -790,6 +793,7 @@
               "formula": "Lợi Nhuận Ước Tính = Giá Trị − Chi Phí lũy kế",
               "calc": [
                 "Tổng Quan: 4 số Giá Trị, Đã Thu, Chi Phí, Lợi Nhuận.",
+                "Đã Thu trong Tổng Quan là tiền đã thu lũy kế do hệ thống trả về, không phải doanh thu ghi nhận.",
                 "Hiệu Quả: mỗi tháng một cột chồng lũy kế duy nhất, từ dưới lên: Chi Phí (cam) → Đã Thu (xanh nhạt, đỉnh = số đã thu) → Lợi Nhuận Ước Tính (xanh đậm), đỉnh cột bằng Giá trị dự án (vạch đứt). Nếu Đã Thu chưa vượt Chi Phí thì Đã Thu là vạch xanh nhạt nằm trong phần cam.",
                 "Chi phí lũy kế vượt giá trị dự án (lỗ) thì cả cột màu cam và cao vượt vạch Giá trị.",
                 "Đã Thu theo tháng lấy tháng của Ngày nhận tiền.",
@@ -1488,6 +1492,7 @@
               ],
               "formula": "Lợi Nhuận trên thẻ = Đã Thu − Chi Phí của dự án",
               "calc": [
+                "Nội dung thẻ lấy từ danh sách quản lý dự án; Đã Thu là tiền đã thu lũy kế mới nhất, không phải doanh thu ghi nhận. Kỳ và bộ lọc quyết định những dự án xuất hiện; số trên thẻ là số mới nhất.",
                 "Nhóm theo Quý (I–IV, theo ngày bắt đầu) → khách hàng → thẻ dự án.",
                 "Thẻ có: logo khách hàng, trạng thái, tên dự án, lĩnh vực, thời gian, thanh tiến độ và 4 số Giá Trị, Chi Phí, Đã Thu, Lợi Nhuận.",
                 "Thanh tiến độ lấy % thực tế của báo cáo tiến độ mới nhất.",

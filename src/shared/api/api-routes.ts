@@ -224,7 +224,6 @@ export const ApiRouters = {
     ROOT: "/api/org-chart",
     UNITS: "/api/org-chart/units",
     UNIT_DETAIL: (id: string | number) => `/api/org-chart/units/${id}`,
-    UNIT_HEADCOUNT: (id: string | number) => `/api/org-chart/units/${id}/headcount`,
   },
   PROVINCES: {
     ROOT: "/api/provinces",
@@ -558,7 +557,6 @@ export const BackendApiPaths = {
     ROOT: "/api/v1/org-chart",
     UNITS: "/api/v1/org-chart/units",
     UNIT_DETAIL: (id: string | number) => `/api/v1/org-chart/units/${id}`,
-    UNIT_HEADCOUNT: (id: string | number) => `/api/v1/org-chart/units/${id}/headcount`,
   },
   PROVINCES: {
     ROOT: "/provinces",

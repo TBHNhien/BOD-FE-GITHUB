@@ -27,7 +27,7 @@ import {
 } from "@/shared/components";
 import { useProjectScope } from "@/features/projects";
 import { cn } from "@/shared/utils/cn";
-import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
+import type { PortfolioProject } from "../utils/portfolio-project.utils";
 import { formatPortfolioMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
 
 const LIFECYCLE_TONE: Record<ProjectLifecycleStatus, StatusTone> = {
@@ -76,7 +76,7 @@ export const PortfolioProjectCard = ({
   project,
   hideCustomerMeta = false,
 }: {
-  project: ProjectDashboardFeaturedProject;
+  project: PortfolioProject;
   /** Ẩn dòng tên khách hàng khi thẻ đã nằm trong khay gom theo chính Khách hàng đó. */
   hideCustomerMeta?: boolean;
 }) => {
@@ -100,7 +100,7 @@ export const PortfolioProjectCard = ({
     { icon: Coins, value: project.totalCost, label: t("portfolio.list.cost") },
     {
       icon: ChartColumnIncreasing,
-      value: project.recognizedRevenue,
+      value: project.receivedAmountCumulative,
       label: t("portfolio.list.revenue"),
     },
     { icon: Target, value: project.profit, label: t("portfolio.list.profit") },

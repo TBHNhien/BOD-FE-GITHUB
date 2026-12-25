@@ -34,22 +34,10 @@ export const resolveOrgNodeLabel = (
 };
 
 /**
- * Toàn bộ các khối/phòng ban trực thuộc dưới từng lãnh đạo của Ban điều hành (đệ quy đa tầng,
- * giữ nguyên thứ tự DisplayOrder từ BE; lãnh đạo không có phòng con thì tự là một phòng).
+ * Mọi đơn vị dưới gốc sơ đồ (kể cả Ban điều hành), giữ thứ tự DisplayOrder từ BE.
+ * Dùng chung cho ô nhập quân số, vòng Phòng Ban và Sơ đồ tổ chức để ba nơi luôn cùng danh sách.
  */
 export const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
   const bod = roots.find((node) => node.level === 0) ?? roots[0];
-  const out: OrgChartNode[] = [];
-  const walk = (node: OrgChartNode) => {
-    out.push(node);
-    for (const child of node.children) walk(child);
-  };
-  for (const exec of bod?.children ?? []) {
-    if (exec.children.length > 0) {
-      for (const dept of exec.children) walk(dept);
-    } else {
-      out.push(exec);
-    }
-  }
-  return out;
+  return flattenOrgNodes(bod?.children ?? []);
 };

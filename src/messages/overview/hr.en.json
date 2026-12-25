@@ -211,16 +211,12 @@
     "structure": "Overview",
     "orgChart": "Organization Chart"
   },
-  "divisions": {
-    "project": "Projects",
-    "saas": "MebiOS Products",
-    "backoffice": "Accounting, HR and Admin",
-    "bod": "Board of Directors"
-  },
   "headcountFlow": {
     "title": "Workforce",
-    "aria": "Donut of current headcount split into existing staff and new hires",
-    "existing": "Existing",
+    "aria": "Donut of current headcount split into Employee and Non-employee",
+    "employee": "Employee",
+    "nonEmployee": "Non-employee",
+    "existing": "Current Headcount",
     "hires": "New Hires",
     "leavers": "Leavers",
     "avgCostLabel": "Average Salary",

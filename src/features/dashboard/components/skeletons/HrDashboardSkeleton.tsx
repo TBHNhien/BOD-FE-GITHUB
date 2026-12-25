@@ -8,13 +8,19 @@ import {
 } from "@/shared/components";
 
 /** Khớp `HrDonutCard`: vòng `w-40` ở trên, đường nét liền phân cách, chú giải chia 2 cột bên dưới. */
-const HrDonutCardSkeleton = ({ rowsPerColumn }: { rowsPerColumn: number }) => (
+const HrDonutCardSkeleton = ({
+  rows,
+  columnRows,
+}: {
+  rows: number;
+  columnRows?: readonly [number, number];
+}) => (
   <SectionCardSkeleton className="h-full">
     <div className="@container">
       <div className="flex flex-col items-center gap-4">
         <DonutRingSkeleton />
         <div className="border-border w-full border-t pt-3">
-          <LegendSkeleton rows={rowsPerColumn * 2} columns={2} />
+          <LegendSkeleton rows={rows} columns={2} columnRows={columnRows} compactSplit />
         </div>
       </div>
     </div>
@@ -26,9 +32,9 @@ export const HrDashboardSkeleton = () => (
   <SkeletonStatus label="Đang tải tổng quan nhân sự..." className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <HrDonutCardSkeleton rowsPerColumn={2} />
-        <HrDonutCardSkeleton rowsPerColumn={3} />
-        <HrDonutCardSkeleton rowsPerColumn={1} />
+        <HrDonutCardSkeleton rows={5} columnRows={[2, 3]} />
+        <HrDonutCardSkeleton rows={6} />
+        <HrDonutCardSkeleton rows={2} />
       </div>
     </OverviewGroupSkeleton>
 
