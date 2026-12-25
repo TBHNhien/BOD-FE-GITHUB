@@ -203,7 +203,7 @@ const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof savedConsultationPlanSche
 const BOD_VIEW: GenUiComponent<z.infer<typeof bodViewSchema>> = {
   name: GENUI_TOOL_NAMES.BOD_VIEW,
   description:
-    "Show the final solution for one customer: a header picture with the title, the solution in one to three steps, and what to do now as buttons. Use once the solution is settled, and when the user asks for the solution, its steps or what to add next. Display only.",
+    "Show the final solution for one customer: a cover with the title, the solution in one to three steps, and what to do now as buttons. Use once the solution is settled, and when the user asks for the solution, its steps or what to add next. Display only.",
   schema: bodViewSchema,
   View: GenUiBodView,
 };

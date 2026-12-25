@@ -4302,7 +4302,9 @@
           "readImageNamed": "Đã lấy ảnh: <doc>{name}</doc>",
           "documentWrongKind": "Tệp này không phải mẫu tài liệu hoặc ảnh mà AI cần.",
           "documentOverLimit": "Tệp quá lớn để AI dùng: mẫu tối đa 10 MB, ảnh tối đa 5 MB.",
-          "filesOverStepLimit": "Các tệp của bước này quá lớn để gửi cùng lúc nên tệp này chưa được gửi."
+          "filesOverStepLimit": "Các tệp của bước này quá lớn để gửi cùng lúc nên tệp này chưa được gửi.",
+          "creatingCover": "Đang tạo trang bìa...",
+          "createdCover": "Đã tạo trang bìa"
         }
       },
       "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng.",
@@ -4434,7 +4436,6 @@
         },
         "bodView": {
           "customer": "Giải pháp cho {customer}",
-          "imageAlt": "Hình minh hoạ: {title}",
           "steps": "Các bước của giải pháp",
           "step": "Bước {number}",
           "stepTitle": {

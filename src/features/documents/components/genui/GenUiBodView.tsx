@@ -1,83 +1,27 @@
 "use client";
 
-import { useContext, useState } from "react";
-import Image from "next/image";
+import { useContext } from "react";
 import { useTranslations } from "next-intl";
-import { ApiRouters } from "@/shared/api/api-routes";
-import { AppButton } from "@/shared/components";
-import { AI_ATTACHMENT_ID_RE } from "@/shared/config/ai-agent";
+import { AppButton, BrandMark } from "@/shared/components";
 import { AiChatSendContext } from "../ai-tools/ai-chat-send";
-import { resolveBackendDocUrl } from "../ai-tools/ai-tools.schema";
 import { bodViewExpansions, type BodViewArgs, type GenUiViewProps } from "./genui.schema";
 import { GenUiBlockRow } from "./GenUiBlockRow";
 
 type Expansion = NonNullable<BodViewArgs["step_2"]>;
 
-/** A picture the AI created is a chat attachment; one of the library opens through its document route. */
-const pictureUrl = (image: BodViewArgs["image"]) => {
-  const attachmentId = image?.attachment_id?.trim() ?? "";
-  if (AI_ATTACHMENT_ID_RE.test(attachmentId)) return ApiRouters.AI_CHAT.FILE(attachmentId);
-  return resolveBackendDocUrl(image?.source, image?.document_id);
-};
-
-const Watermark = () => (
-  <Image
-    src="/mebisoft-logo.svg"
-    alt="Mebisoft"
-    width={87}
-    height={30}
-    className="h-auto w-16 shrink-0 rounded-lg bg-white/90 px-1.5 py-1 select-none @min-[36rem]:w-22 @min-[36rem]:px-2 @min-[36rem]:py-1.5"
-  />
-);
-
-/**
- * Whole 16:9 picture that fades into the title: over its lower part in a wide card, just below it in a narrow one, where a
- * long title would cover it. Without a picture, or when it cannot be loaded, a plain branded header.
- */
-const BodViewHeader = ({ args }: { args: BodViewArgs }) => {
+/** Flat first page: logo, title, subtitle. `create_cover` in `bod-api` draws the same page for the Word and PDF files. */
+const Cover = ({ customer, title }: { customer: string; title: string }) => {
   const t = useTranslations("documents.ai.genui.bodView");
-  const url = pictureUrl(args.image);
-  const [failedUrl, setFailedUrl] = useState<string>();
-
-  const heading = (
-    <div className="min-w-0 space-y-1 wrap-break-word">
-      <p className="text-sm font-medium">{t("customer", { customer: args.customer })}</p>
-      <h4 className="text-lg leading-snug font-bold tracking-tight text-balance @min-[36rem]:text-2xl">
-        {args.title}
-      </h4>
-    </div>
-  );
-
-  if (!url || url === failedUrl) {
-    return (
-      <header className="bg-brand-soft text-foreground border-border flex flex-col-reverse items-start justify-between gap-3 border-b p-4 @min-[36rem]:flex-row">
-        {heading}
-        <Watermark />
-      </header>
-    );
-  }
-
   return (
-    <header className="bg-foreground dark:bg-card text-white">
-      <div className="bg-muted relative aspect-video">
-        <Image
-          src={url}
-          alt={t("imageAlt", { title: args.title })}
-          fill
-          unoptimized
-          onError={() => setFailedUrl(url)}
-          className="object-cover"
-        />
-        <div
-          aria-hidden
-          className="from-foreground via-foreground/80 dark:from-card dark:via-card/80 absolute inset-x-0 bottom-0 h-14 bg-linear-to-t via-50% to-transparent @min-[36rem]:h-56"
-        />
-        <div className="absolute top-2 right-2 @min-[36rem]:top-4 @min-[36rem]:right-4">
-          <Watermark />
-        </div>
-      </div>
-      <div className="relative -mt-4 px-4 pb-4 @min-[36rem]:-mt-40 @min-[36rem]:flex @min-[36rem]:min-h-40 @min-[36rem]:flex-col @min-[36rem]:justify-end">
-        {heading}
+    <header className="flex min-h-64 flex-col items-start justify-between gap-10 @min-[36rem]:min-h-80">
+      <BrandMark />
+      <div className="min-w-0 space-y-2 wrap-break-word">
+        <h4 className="text-foreground text-2xl leading-tight font-bold tracking-tight text-balance @min-[36rem]:text-3xl">
+          {title}
+        </h4>
+        <p className="text-muted-foreground text-sm @min-[36rem]:text-base">
+          {t("customer", { customer })}
+        </p>
       </div>
     </header>
   );
@@ -179,27 +123,25 @@ const NextActions = ({ actions }: { actions: BodViewArgs["next_actions"] }) => {
   );
 };
 
-/** `ui_bod_view`: the final solution for one customer (picture with the title → steps → what to do now). */
+/** `ui_bod_view`: the final solution for one customer (cover → steps → what to do now), flat, without a card around it. */
 export const GenUiBodView = ({ args }: GenUiViewProps<BodViewArgs>) => {
   const t = useTranslations("documents.ai.genui.bodView");
   const expansions = bodViewExpansions(args);
 
   return (
-    <section className="border-border bg-card @container my-2 max-w-4xl overflow-hidden rounded-2xl border shadow-2xs">
-      <BodViewHeader args={args} />
-      <div className="space-y-4 p-4">
-        <GenUiBlockRow
-          label={t("steps")}
-          blocks={[
-            { key: "step-1", content: <FirstStep step={args.step_1} /> },
-            ...expansions.map(({ number, step }) => ({
-              key: `step-${number}`,
-              content: <ExpansionStep number={number} step={step} />,
-            })),
-          ]}
-        />
-        <NextActions actions={args.next_actions} />
-      </div>
+    <section className="@container my-2 space-y-6">
+      <Cover customer={args.customer} title={args.title} />
+      <GenUiBlockRow
+        label={t("steps")}
+        blocks={[
+          { key: "step-1", content: <FirstStep step={args.step_1} /> },
+          ...expansions.map(({ number, step }) => ({
+            key: `step-${number}`,
+            content: <ExpansionStep number={number} step={step} />,
+          })),
+        ]}
+      />
+      <NextActions actions={args.next_actions} />
     </section>
   );
 };

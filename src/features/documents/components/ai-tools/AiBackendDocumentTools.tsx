@@ -341,6 +341,13 @@ const KnowledgeStatusCard = (props: BackendToolStatusProps) => {
   );
 };
 
+const CoverStatusCard = (props: BackendToolStatusProps) => {
+  const t = useTranslations("documents.ai.tools.backend");
+  return (
+    <BackendStatusRow {...props} runningLabel={t("creatingCover")} doneLabel={t("createdCover")} />
+  );
+};
+
 /** Mỗi loại tệp có một công cụ liệt kê và một công cụ lấy tệp, vẽ bằng cùng một dòng trạng thái. */
 const useLibraryFileToolRenderers = (
   kind: LibraryFileKind,
@@ -424,6 +431,16 @@ export const useBackendDocumentToolRenderers = (agentId?: string) => {
       agentId,
       parameters: z.object({}).passthrough(),
       render: ({ status, result }) => <KnowledgeStatusCard status={status} result={result} />,
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: AI_BACKEND_TOOL_NAMES.CREATE_COVER,
+      agentId,
+      parameters: z.object({}).passthrough(),
+      render: ({ status, result }) => <CoverStatusCard status={status} result={result} />,
     },
     [agentId],
   );

@@ -427,27 +427,14 @@ const bodViewExpansion = z.object({
 });
 
 /**
- * BOD's own card: the final solution for one customer. `.catch` leaves out a broken picture or an empty expansion step
- * instead of rejecting the whole card.
+ * BOD's own card: the final solution for one customer. `.catch` leaves out an empty expansion step instead of rejecting
+ * the whole card.
  */
 export const bodViewSchema = z.object({
   customer: z.string().describe("Customer or lead name"),
-  title: z.string().describe("Name of the solution, at most about 10 words"),
-  image: z
-    .object({
-      attachment_id: z
-        .string()
-        .optional()
-        .describe("Attachment id (att_<uuid>) of a picture you created"),
-      file_name: z.string().optional().describe("File name of that picture"),
-      source: z.string().optional().describe("Source of a library picture, e.g. company"),
-      document_id: z.number().int().optional().describe("documentId of a library picture"),
-    })
-    .optional()
-    .catch(undefined)
-    .describe(
-      "Header picture, 16:9: attachment_id, or source and document_id. The card writes the title over its lower third and puts the Mebisoft logo in the top right corner",
-    ),
+  title: z
+    .string()
+    .describe("Name of the solution, at most about 10 words. The cover shows it in large type"),
   step_1: z
     .object({
       summary: z.string().optional(),

@@ -66,9 +66,10 @@ test("BOD View đánh số Bước 2 và Bước 3 liền nhau", () => {
   assert.deepEqual(numbersOf({ step_3: expansion("BI") }), ["2:BI"]);
 });
 
-test("BOD View bỏ ảnh hỏng hoặc bước rỗng, không hỏng cả thẻ", () => {
-  const args = bodViewSchema.parse({ ...bodView, image: "anh.png", step_2: { additions: [] } });
-  assert.equal(args.image, undefined);
+test("BOD View bỏ bước rỗng và ảnh của câu trả lời cũ, không hỏng cả thẻ", () => {
+  const image = { attachment_id: "att_1" };
+  const args = bodViewSchema.parse({ ...bodView, image, step_2: { additions: [] } });
+  assert.equal("image" in args, false);
   assert.equal(args.step_2, undefined);
 });
 

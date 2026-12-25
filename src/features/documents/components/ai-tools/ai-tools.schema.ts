@@ -24,6 +24,7 @@ export const AI_BACKEND_TOOL_NAMES = {
   GET_TEMPLATE: "get_template",
   LIST_IMAGES: "list_images",
   GET_IMAGE: "get_image",
+  CREATE_COVER: "create_cover",
   GET_REVENUE: "get_revenue",
   SEARCH_USERS: "search_users",
   SEARCH_CUSTOMERS: "search_customers",

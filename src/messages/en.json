@@ -4302,7 +4302,9 @@
           "readImageNamed": "Got image: <doc>{name}</doc>",
           "documentWrongKind": "This file is not the template or image the AI needs.",
           "documentOverLimit": "The file is too large for the AI to use: templates up to 10 MB, images up to 5 MB.",
-          "filesOverStepLimit": "The files of this step are too large to send together, so this one was left out."
+          "filesOverStepLimit": "The files of this step are too large to send together, so this one was left out.",
+          "creatingCover": "Creating the cover page...",
+          "createdCover": "Created the cover page"
         }
       },
       "composerHint": "Press Enter to send, Shift + Enter for a new line.",
@@ -4434,7 +4436,6 @@
         },
         "bodView": {
           "customer": "Solution for {customer}",
-          "imageAlt": "Illustration: {title}",
           "steps": "Steps of the solution",
           "step": "Step {number}",
           "stepTitle": {
