@@ -814,7 +814,7 @@
       "lifecycleStatus": "Trạng thái dự án",
       "statusChangeReason": "Lý do điều chỉnh trạng thái",
       "customer": "Khách hàng",
-      "customerRepresentative": "Đại diện khách hàng",
+      "customerRepresentative": "Người đại diện",
       "dxCustomer": "Khách Hàng Chuyển Đổi Số"
     },
     "status": {
@@ -868,7 +868,7 @@
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
     "tooltips": {
-      "customerRepresentative": "Tên người đại diện phía khách hàng làm việc với dự án (không bắt buộc).",
+      "customerRepresentative": "Người đại diện của công ty, chỉ đọc từ hồ sơ khách hàng. Cập nhật tại Quản Lý CRM → Customer.",
       "sales": "Chọn một hoặc nhiều Sales chịu trách nhiệm dự án; dùng để gán doanh thu và báo cáo theo Sales.",
       "industry": "Lĩnh vực của dự án, dùng để thống kê theo ngành trên dashboard.",
       "headcount": "Mặc định 0. Chỉ nhập số người cho vai trò dự án sử dụng. Vai trò để 0 sẽ không được lưu vào dự án. Chi phí nhân sự tạm tính = số lượng × chi phí mặc định của vai trò."
@@ -999,7 +999,6 @@
       "noIndustry": "Chưa chọn lĩnh vực",
       "noArchitecture": "Chưa chọn kiến trúc",
       "multiIndustryWarning": "Dự án đang gắn nhiều lĩnh vực ({names}). Muốn đổi thì chọn lại một lĩnh vực; giữ nguyên thì lưu không làm mất lĩnh vực hiện có.",
-      "customerRepresentativePlaceholder": "VD: Nguyễn Văn An",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
       "statusChangeReasonPlaceholder": "VD: Mở lại để bổ sung giai đoạn và ghi tài chính tháng thiếu.",
@@ -1375,6 +1374,18 @@
       "title": "Chuyển Đổi Số",
       "subtitle": "Dự án Chuyển Đổi Số: cùng form, hợp đồng, giai đoạn và tài chính như Quản lý dự án. Khách hàng chính phải là khách hàng chuyển đổi số.",
       "customerRequired": "Chọn khách hàng chuyển đổi số cho dự án."
+    },
+    "contacts": {
+      "label": "Người liên hệ dự án",
+      "tooltip": "Chọn một hoặc nhiều người từ danh bạ của khách hàng. Bỏ chọn chỉ gỡ khỏi dự án này.",
+      "placeholder": "Chọn người liên hệ",
+      "selectCustomerFirst": "Chọn khách hàng trước",
+      "search": "Tìm theo tên, chức danh, điện thoại...",
+      "empty": "Khách hàng chưa có người liên hệ. Thêm nhanh tại đây hoặc bổ sung tại hồ sơ khách hàng.",
+      "addQuick": "Thêm nhanh người liên hệ",
+      "needRead": "Cần quyền xem dự án để tải danh bạ người liên hệ.",
+      "title": "Người Liên Hệ Dự Án",
+      "none": "Dự án chưa gắn người liên hệ."
     }
   },
   "products": {
@@ -1822,9 +1833,8 @@
       "name": "Tên đối tác",
       "partnerType": "Loại đối tác",
       "status": "Trạng thái",
-      "contactName": "Người liên hệ",
-      "email": "Email",
-      "phone": "Số điện thoại",
+      "email": "Email công ty",
+      "phone": "Số điện thoại công ty",
       "address": "Địa chỉ",
       "notes": "Ghi chú",
       "createdAt": "Ngày tạo",
@@ -1835,7 +1845,8 @@
       "statusShort": "Trạng thái",
       "createdShort": "Ngày tạo",
       "updatedShort": "Cập nhật",
-      "usageCol": "Sản phẩm / Dự án"
+      "usageCol": "Sản phẩm / Dự án",
+      "representativeName": "Người đại diện"
     },
     "filters": {
       "partnerType": "Loại đối tác",
@@ -1862,17 +1873,17 @@
     "sections": {
       "generalTitle": "Thông Tin Đối Tác",
       "generalDescription": "Tên, loại đối tác và trạng thái hợp tác.",
-      "contactTitle": "Liên Hệ & Ghi Chú",
-      "contactDescription": "Đầu mối liên hệ và những điều cần lưu ý khi làm việc với đối tác."
+      "contactTitle": "Đại Diện & Thông Tin Công Ty",
+      "contactDescription": "Thông tin đại diện và thông tin chung của công ty."
     },
     "hints": {
       "namePlaceholder": "VD: Công ty CP DAT Solar",
-      "contactNamePlaceholder": "VD: Nguyễn Văn A",
       "emailPlaceholder": "contact@example.com",
       "phonePlaceholder": "VD: 0900000000",
       "addressPlaceholder": "VD: TP. Hồ Chí Minh",
       "notesPlaceholder": "Thông tin cần lưu ý khi làm việc với đối tác...",
-      "noContact": "Chưa có liên hệ"
+      "representativeNamePlaceholder": "VD: Nguyễn Văn A",
+      "noRepresentative": "Chưa có người đại diện"
     },
     "relations": {
       "CUSTOMER": "Khách hàng",
@@ -1912,7 +1923,8 @@
       "projectsTitle": "Dự Án Tham Gia",
       "noProducts": "Chưa gắn với sản phẩm nào.",
       "noProjects": "Chưa gắn với dự án nào."
-    }
+    },
+    "companyReadOnlyBanner": "Thông tin công ty chỉ đọc. Danh bạ người liên hệ bên dưới có thể cập nhật khi được cấp quyền."
   },
   "industries": {
     "title": "Lĩnh Vực Triển Khai",
@@ -2477,7 +2489,7 @@
       "customerCard": {
         "plan": "Gói cước",
         "expiry": "Hạn thuê bao: {date}",
-        "contact": "Người liên hệ"
+        "contact": "Người đại diện"
       },
       "customer360": "Hồ sơ khách hàng",
       "customer360Fields": {
@@ -2684,7 +2696,7 @@
         "title": "Thông Tin Khách Hàng",
         "segment": "Lĩnh vực",
         "address": "Trụ sở",
-        "representative": "Người Đại Diện",
+        "representative": "Người đại diện",
         "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung.",
         "province": "Tỉnh/Thành"
       },
@@ -2719,7 +2731,7 @@
         "sales": "Sale Phụ Trách",
         "periodNoDays": "{start} – {end}",
         "industry": "Lĩnh Vực",
-        "representative": "Đại Diện Khách Hàng"
+        "representative": "Người Đại Diện"
       },
       "team": {
         "title": "Cơ Cấu Nhân Sự Dự Án ({count} Nhân Sự)",
@@ -2762,7 +2774,7 @@
           "commission": "Hoa hồng",
           "other": "Khác"
         },
-        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí.",
+        "incomplete": "Chưa nhập đủ các nhóm chi phí. Nhập ở Quản lý dự án → tab Thông tin chung & Tài chính → Cơ Cấu Chi Phí.",
         "suggestedLabel": "{name} (đề xuất)"
       },
       "acceptance": {
@@ -3288,7 +3300,11 @@
       "openConvertedOpportunity": "Mở Cơ Hội Đã Chuyển Đổi",
       "editDatesButton": "Sửa Ngày",
       "datesTitle": "Sửa Ngày Của Khách Hàng Tiềm Năng",
-      "datesUpdateSuccess": "Đã cập nhật ngày của khách hàng tiềm năng."
+      "datesUpdateSuccess": "Đã cập nhật ngày của khách hàng tiềm năng.",
+      "companyInfoSection": "Thông Tin Lead & Công Ty",
+      "representativeSection": "Người Đại Diện Công Ty",
+      "companyContactsSection": "Danh Sách Người Liên Hệ",
+      "noLinkedCompany": "Lead chưa gắn khách hàng CRM."
     },
     "opportunities": {
       "saasCostForm": {
@@ -3334,6 +3350,9 @@
       "closeWonButton": "Chốt Thắng",
       "closeWonTitle": "Chốt Thắng Hợp Đồng (Close Won)",
       "closeWonSubmit": "Xác Nhận Chốt Thắng",
+      "contactsRetry": "Tiếp tục lưu liên hệ",
+      "contactsPending": "Đã chốt thắng thành công. Cần lưu tiếp người liên hệ vào dự án; thông tin chốt đã được khóa. Nếu đóng form, hãy bổ sung liên hệ tại dự án, không chốt thắng lại.",
+      "contactsPermission": "Cần quyền xem và cập nhật dự án để chọn người liên hệ tại đây. Bạn vẫn có thể chốt thắng và bổ sung liên hệ tại dự án sau.",
       "closeWonSuccess": "Đã chốt thắng cơ hội thành công.",
       "closeWonCreated": "Đã chốt thắng và tự động khởi tạo khách hàng \"{name}\".",
       "closeWonPartnerActivated": "Đã kích hoạt khách hàng \"{name}\" (ACTIVE).",
@@ -3496,8 +3515,22 @@
         "totalRevenue": "Tổng Doanh Thu",
         "projects": "Dự Án",
         "saas": "MebiOS",
-        "openOpportunities": "Cơ Hội Mở"
+        "openOpportunities": "Cơ Hội Mở",
+        "representativeName": "Người đại diện",
+        "companyPhone": "Số điện thoại công ty",
+        "companyEmail": "Email công ty"
       }
+    },
+    "createFlow": {
+      "resume": "Tiếp tục lưu thông tin",
+      "companySaved": "Khách hàng đã được tạo. Một số thông tin bổ sung chưa lưu xong; hãy kiểm tra và tiếp tục lưu. Các mục đã lưu sẽ được giữ nguyên.",
+      "leadSaved": "Lead đã được tạo. Danh sách người liên hệ chưa lưu xong; hãy kiểm tra và tiếp tục lưu. Các mục đã lưu sẽ được giữ nguyên.",
+      "savingContacts": "Đã tạo hồ sơ, đang lưu thông tin bổ sung…",
+      "noContactPermission": "Bạn chưa có quyền quản lý danh bạ khách hàng. Có thể tạo khách hàng và bổ sung người liên hệ sau khi được cấp quyền.",
+      "missingId": "Hệ thống chưa trả mã hồ sơ vừa tạo. Vui lòng kiểm tra danh sách trước khi tạo lại.",
+      "autoContactMissing": "Lead đã tạo nhưng chưa xác định được người liên hệ tự động. Hãy kiểm tra danh bạ công ty trước khi tiếp tục.",
+      "noRepresentativePermission": "Bạn chưa có quyền cập nhật người đại diện của công ty.",
+      "representativeReadOnly": "Người đại diện được lấy từ hồ sơ công ty. Thay đổi tại hồ sơ khách hàng."
     }
   },
   "orgChart": {
@@ -4215,6 +4248,8 @@
           "readDocument": "Đã đọc xong tài liệu",
           "readDocumentNamed": "Đã đọc tài liệu: <doc>{name}</doc>",
           "documentTooLarge": "Tệp quá lớn, chưa đọc được: <doc>{name}</doc>",
+          "documentNoText": "Tệp chỉ có ảnh quét, chưa đọc được chữ: <doc>{name}</doc>",
+          "documentUnparsed": "Không đọc được nội dung tệp: <doc>{name}</doc>",
           "unreadDocument": "Không đọc được tài liệu",
           "unreadDocumentNamed": "Không đọc được tài liệu: {name}",
           "fileMissing": "Không tìm thấy tệp trong kho lưu trữ. Hãy tải tệp lên lại hoặc báo quản trị viên.",
@@ -4247,6 +4282,7 @@
       "imageLoadFailed": "Không tải được ảnh.",
       "imageErrors": {
         "badType": "Chỉ nhận ảnh JPEG, PNG hoặc WebP: {names}",
+        "empty": "Ảnh rỗng, không có nội dung: {names}",
         "tooLarge": "Ảnh vượt quá {max} MB: {names}",
         "tooMany": "Mỗi câu hỏi chỉ đính kèm tối đa {max} ảnh."
       },
@@ -4265,6 +4301,7 @@
       "fileHint": "Tệp gửi kèm cần có câu hỏi. Tối đa {max} tệp (ảnh, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), tổng ≤ {mb} MB.",
       "fileErrors": {
         "type": "Chỉ nhận ảnh JPEG/PNG/WebP, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON hoặc XML: {names}",
+        "empty": "Tệp rỗng, không có nội dung: {names}",
         "size": "Tệp vượt quá {mb} MB: {names}",
         "count": "Mỗi câu hỏi chỉ đính kèm tối đa {max} tệp.",
         "total": "Tổng dung lượng tệp đính kèm vượt quá {mb} MB: {names}"
@@ -4340,15 +4377,16 @@
           "title": "Phương án tư vấn: {customer}",
           "scenario": {
             "upsell": "Bán thêm",
-            "roadmap": "Lộ trình chuyển đổi số"
+            "roadmap": "Khách mới"
           },
           "currentSystems": "Hệ thống đang dùng",
           "needs": "Nhu cầu",
           "solutions": "Giải pháp đề xuất",
-          "roadmap": "Lộ trình",
+          "roadmap": "Các giai đoạn triển khai",
           "questions": "Câu hỏi khảo sát",
           "attachments": "Tài liệu gửi kèm",
           "nextStep": "Bước tiếp theo",
+          "subsystems": "Gồm: {names}",
           "package": "Gói: {name}",
           "openDocument": "Mở tài liệu {title}",
           "priority": {
@@ -4362,6 +4400,14 @@
             "document": "Tài liệu",
             "quote": "Báo giá"
           }
+        },
+        "upgradePath": {
+          "title": "Lộ trình nâng cấp: {customer}",
+          "startingSolution": "Bắt đầu từ",
+          "items": "Nên bổ sung tiếp",
+          "connectsTo": "Kết nối với: {name}",
+          "when": "Khi nào: {condition}",
+          "package": "Gói: {name}"
         }
       },
       "voiceStart": "Nói để nhập câu hỏi",
@@ -4478,5 +4524,29 @@
       "download": "Tải về",
       "downloadedOffice": "Định dạng này không xem trực tiếp được, file đã tải về máy."
     }
+  },
+  "companyContacts": {
+    "title": "Danh Sách Người Liên Hệ",
+    "add": "Thêm người liên hệ",
+    "createTitle": "Thêm Người Liên Hệ",
+    "editTitle": "Chỉnh Sửa Người Liên Hệ",
+    "fields": {
+      "name": "Họ và tên",
+      "title": "Chức danh",
+      "phone": "Số điện thoại",
+      "email": "Email",
+      "notes": "Ghi chú"
+    },
+    "created": "Đã thêm người liên hệ.",
+    "updated": "Đã cập nhật người liên hệ.",
+    "deleted": "Đã xóa người liên hệ.",
+    "empty": "Chưa Có Người Liên Hệ",
+    "emptyDescription": "Danh bạ dùng chung cho các dự án của công ty.",
+    "deleteTitle": "Xóa Người Liên Hệ",
+    "deleteDescription": "Xóa “{name}” khỏi danh bạ công ty sẽ ẩn người này khỏi mọi dự án đang liên kết. Nếu chỉ muốn gỡ khỏi một dự án, hãy bỏ chọn tại dự án đó.",
+    "deleteFailed": "Không thể xóa người liên hệ. Vui lòng thử lại.",
+    "draftTitle": "Người Liên Hệ {number}",
+    "saved": "Đã lưu",
+    "removeDraft": "Bỏ người liên hệ {number} khỏi biểu mẫu"
   }
 }

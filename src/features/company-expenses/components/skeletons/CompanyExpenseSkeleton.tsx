@@ -36,7 +36,7 @@ const YearGridCard = () => (
         <Skeleton className="h-8 w-24 rounded-full" />
         <Skeleton className="h-8 w-28 rounded-full" />
       </div>
-      <GridTable rows={6} />
+      <GridTable rows={5} />
     </div>
   </SectionCardSkeleton>
 );

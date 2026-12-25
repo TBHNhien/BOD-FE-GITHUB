@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 import {
   AppButton,
+  FieldLabel,
   FormSection,
   getProjectLogoUrl,
   InputField,
@@ -25,6 +26,7 @@ import { projectKeys, projectQueries } from "../../queries/project.queries";
 import { LEGACY_MULTI_INDUSTRY, type ProjectFormValues } from "../../schemas/project.schema";
 import { deleteProjectLogo, uploadProjectLogo } from "../../services/project.service";
 import type { ProjectDetail } from "../../types/project.type";
+import { ProjectContactsField } from "./ProjectContactsField";
 
 interface ProjectGeneralSectionProps {
   project?: ProjectDetail;
@@ -99,6 +101,10 @@ export const ProjectGeneralSection = ({
     }
   };
   const selectedStatus = watch("status");
+  const selectedCustomerId = Number(watch("customerPartnerId"));
+  const selectedCustomer =
+    lookups.data?.customers?.find((customer) => customer.id === selectedCustomerId) ??
+    (selectedCustomerId === project?.customerPartnerId ? project.customer : null);
   const selectedIndustryId = watch("industryId");
   const hasLegacyMultiIndustry = selectedIndustryId === LEGACY_MULTI_INDUSTRY;
   const needsStatusReason =
@@ -197,16 +203,26 @@ export const ProjectGeneralSection = ({
           tooltip={tTip("project.customer")}
           label={isDx ? tFields("dxCustomer") : tFields("customer")}
           options={customerOptions}
+          onValueChange={() =>
+            setValue("contactIds", [], { shouldDirty: true, shouldValidate: true })
+          }
           disabled={isReadOnly}
           required={isDx}
         />
-        <InputField<ProjectFormValues>
-          name="customerRepresentativeName"
-          label={tFields("customerRepresentative")}
-          tooltip={tTips("customerRepresentative")}
-          placeholder={tHints("customerRepresentativePlaceholder")}
-          maxLength={200}
-        />
+        <div className="space-y-1.5">
+          <FieldLabel
+            htmlFor="customer-representative"
+            label={tFields("customerRepresentative")}
+            tooltip={tTips("customerRepresentative")}
+          />
+          <output
+            id="customer-representative"
+            className="text-foreground block py-2 text-sm font-semibold wrap-anywhere"
+          >
+            {selectedCustomer?.representativeName || "—"}
+          </output>
+        </div>
+        <ProjectContactsField project={project} />
         <MultiSelectField<ProjectFormValues>
           name="salesUserIds"
           label={tFields("sales")}

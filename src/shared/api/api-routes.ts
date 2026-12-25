@@ -1,5 +1,15 @@
+const companyContactRoutes = {
+  LIST: (scope: "customer" | "partner", id: string | number) =>
+    scope === "customer" ? `/api/crm/customers/${id}/contacts` : `/api/partners/${id}/contacts`,
+  DETAIL: (scope: "customer" | "partner", id: string | number, contactId: string | number) =>
+    scope === "customer"
+      ? `/api/crm/customers/${id}/contacts/${contactId}`
+      : `/api/partners/${id}/contacts/${contactId}`,
+};
+
 /** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
+  COMPANY_CONTACTS: companyContactRoutes,
   ACCOUNTING_DOCUMENTS: {
     ROOT: "/api/accounting-documents",
     DETAIL: (id: string | number) => `/api/accounting-documents/${id}`,
@@ -49,6 +59,7 @@ export const ApiRouters = {
     DETAIL: (id: string | number) => `/api/projects/${id}`,
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
+    CUSTOMER_CONTACTS: (id: string | number) => `/api/projects/customers/${id}/contacts`,
     STATUS_COUNTS: "/api/projects/status-counts",
     OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
     PHASE_MILESTONES: (id: string | number, phaseId: string | number) =>
@@ -329,6 +340,7 @@ export const ApiRouters = {
 
 /** Đường dẫn gốc trên Backend .NET API (ghép với BACKEND_API_URL). */
 export const BackendApiPaths = {
+  COMPANY_CONTACTS: companyContactRoutes,
   ACCOUNTING_DOCUMENTS: {
     ROOT: "/api/accounting-documents",
     DETAIL: (id: string | number) => `/api/accounting-documents/${id}`,
@@ -441,6 +453,7 @@ export const BackendApiPaths = {
     DETAIL: (id: string | number) => `/api/projects/${id}`,
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
+    CUSTOMER_CONTACTS: (id: string | number) => `/api/projects/customers/${id}/contacts`,
     STATUS_COUNTS: "/api/projects/status-counts",
     OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
     PHASE_MILESTONES: (id: string | number, phaseId: string | number) =>

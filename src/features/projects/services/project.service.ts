@@ -1,4 +1,5 @@
 import { ApiRouters } from "@/shared/api/api-routes";
+import type { PartnerContact } from "@/features/partners";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
 import type {
@@ -40,6 +41,14 @@ const clampPageSize = (pageSize: number | undefined): number | undefined => {
   if (pageSize === undefined) return undefined;
   return Math.min(100, Math.max(1, pageSize));
 };
+
+export const getProjectCustomerContacts = (customerId: number, options?: RequestOptions) =>
+  callApi<PartnerContact[]>(
+    ApiRouters.PROJECTS.CUSTOMER_CONTACTS(customerId),
+    undefined,
+    "get",
+    options,
+  );
 
 export const getProjects = (params: ProjectListQuery, options?: RequestOptions) =>
   callApi<PaginatedData<ProjectListItem>>(

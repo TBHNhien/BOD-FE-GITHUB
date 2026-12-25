@@ -116,6 +116,7 @@ export const PATHS = {
     CLOSED_WON_DETAIL: (id: string | number) => `/crm/closed-won/${id}`,
     OPPORTUNITY_DETAIL: (id: string | number) => `/crm/opportunities/${id}`,
     CUSTOMERS: "/crm/customers",
+    CUSTOMER_CREATE: "/crm/customers/create",
     CUSTOMER_DETAIL: (id: string | number) => `/crm/customers/${id}`,
     PARTNERS: "/crm/partners",
     PARTNER_DETAIL: (id: string | number) => `/crm/partners/${id}`,

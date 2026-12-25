@@ -14,7 +14,7 @@ import {
   GenUiProductCardView,
   GenUiStatsView,
 } from "./GenUiRecordViews";
-import { GenUiConsultationPlanView } from "./GenUiSalesViews";
+import { GenUiConsultationPlanView, GenUiUpgradePathView } from "./GenUiSalesViews";
 import {
   cardSchema,
   chartSchema,
@@ -30,6 +30,7 @@ import {
   stepsSchema,
   tableSchema,
   timelineSchema,
+  upgradePathSchema,
   workflowSchema,
   type GenUiViewProps,
 } from "./genui.schema";
@@ -189,9 +190,16 @@ const WORKFLOW: GenUiComponent<z.infer<typeof workflowSchema>> = {
 const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof consultationPlanSchema>> = {
   name: GENUI_TOOL_NAMES.CONSULTATION_PLAN,
   description:
-    "Show one customer's sales consulting plan: needs, proposed solutions by level (L1 solution group, L2 subsystem, L3 feature or document), an optional roadmap, the questions to ask first and the documents to send. Use after get_customer_profile and get_solution_catalog or search_knowledge. Display only.",
+    "Show one customer's sales consulting plan: needs, the proposed solution with its level (L1 whole solution, L2 subsystems added to the existing system, L3 one custom feature), its delivery stages if it is phased, the questions to ask first and the documents to send. Use after get_customer_profile and get_solution_catalog or search_knowledge. Display only.",
   schema: consultationPlanSchema,
   View: GenUiConsultationPlanView,
+};
+const UPGRADE_PATH: GenUiComponent<z.infer<typeof upgradePathSchema>> = {
+  name: GENUI_TOOL_NAMES.UPGRADE_PATH,
+  description:
+    "Show what one customer could add after the solution they already have. Only when the user asks for an upgrade path. Display only.",
+  schema: upgradePathSchema,
+  View: GenUiUpgradePathView,
 };
 
 const SCHEMA_BY_TOOL_NAME = new Map<string, z.ZodType>(
@@ -210,6 +218,7 @@ const SCHEMA_BY_TOOL_NAME = new Map<string, z.ZodType>(
     TIMELINE,
     WORKFLOW,
     CONSULTATION_PLAN,
+    UPGRADE_PATH,
   ].map(({ name, schema }) => [name, schema]),
 );
 
@@ -224,7 +233,7 @@ export const isInvalidGenUiCall = (toolName: string, argumentsJson: string): boo
   }
 };
 
-/** Registers the Diwus GenUI component set (13 `ui_*` tools) and BOD's `ui_consultation_plan` for the BOD chat. */
+/** Registers the Diwus GenUI component set (13 `ui_*` tools) and BOD's own sales cards for the BOD chat. */
 export const useGenUiTools = (agentId?: string) => {
   useGenUiTool(TABLE, agentId);
   useGenUiTool(LIST, agentId);
@@ -240,4 +249,5 @@ export const useGenUiTools = (agentId?: string) => {
   useGenUiTool(TIMELINE, agentId);
   useGenUiTool(WORKFLOW, agentId);
   useGenUiTool(CONSULTATION_PLAN, agentId);
+  useGenUiTool(UPGRADE_PATH, agentId);
 };

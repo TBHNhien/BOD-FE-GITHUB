@@ -78,6 +78,9 @@ export const buildYearGridCells = (
   const historyById = new Map<number, ExpenseGridRowMeta>();
   for (const record of byKey.values()) {
     if (activeIds.has(record.categoryId) || historyById.has(record.categoryId)) continue;
+    // Nhóm đã xoá / ngừng dùng chỉ còn hiện khi vẫn có tiền, để tổng tháng không bị hụt.
+    const isRetired = record.categoryIsDeleted || !record.categoryIsActive;
+    if (isRetired && !Number(record.amount)) continue;
     historyById.set(record.categoryId, toRowMetaFromRecord(record));
   }
   rows.push(...historyById.values());

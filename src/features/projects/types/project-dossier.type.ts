@@ -1,3 +1,4 @@
+import type { ProjectContact } from "@/features/partners";
 import type {
   ProjectContractStatus,
   ProjectLifecycleStatus,
@@ -298,8 +299,7 @@ export interface ProjectOverview {
     actualEndDate: string | null;
     /** Lĩnh vực DỰ ÁN; `null` khi dự án có 0 hoặc > 1 lĩnh vực (FE_PROJECT_360_MAPPING.md). */
     industry: { id: number; code: string; name: string } | null;
-    /** Người đại diện khách hàng của dự án (nhập ở form dự án). */
-    customerRepresentativeName: string | null;
+    contacts: ProjectContact[];
   };
   contract: {
     contractValue: Money;
@@ -339,7 +339,7 @@ export interface ProjectOverview {
     id: number;
     code: string | null;
     name: string;
-    contactName: string | null;
+    representativeName: string | null;
     email: string | null;
     phone: string | null;
     address: string | null;

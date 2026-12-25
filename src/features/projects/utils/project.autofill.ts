@@ -46,7 +46,7 @@ export const buildProjectAutofillValues = (
     customerPartnerId: "none",
     managerUserId: "none",
     industryId: "none",
-    customerRepresentativeName: "Nguyễn Văn An",
+    contactIds: [],
     salesUserIds: [],
     resources: buildResourcesAutofill(roles),
     architectureType: PROJECT_FORM_DEFAULTS.architectureType,

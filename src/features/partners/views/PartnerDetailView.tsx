@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Eye } from "lucide-react";
+import { ArrowLeft, Eye, Handshake } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
@@ -12,6 +12,7 @@ import { PATHS } from "@/shared/config/paths";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { PartnerFormFields } from "../components/PartnerFormFields";
 import { PartnerUsagePanel } from "../components/PartnerUsagePanel";
+import { CompanyContactsSection } from "../components/contacts/CompanyContactsSection";
 import { PartnerDetailSkeleton } from "../components/skeletons/PartnerDetailSkeleton";
 import {
   resolvePartnerStatusLabel,
@@ -88,6 +89,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
 
   return (
     <Page
+      titleIcon={Handshake}
       title={partner?.name ?? tPartners("title")}
       breadcrumb={[
         ...(canList ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
@@ -118,7 +120,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
           {
             <div className="border-primary/25 bg-accent/70 text-accent-foreground flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium">
               <Eye className="size-4 shrink-0" />
-              <span>{tCommon("readOnlyBanner")}</span>
+              <span>{tPartners("companyReadOnlyBanner")}</span>
             </div>
           }
 
@@ -143,6 +145,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
           </FormProvider>
 
           <PartnerUsagePanel partner={partner!} />
+          <CompanyContactsSection scope="partner" companyId={partner!.id} />
         </div>
       )}
     </Page>

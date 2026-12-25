@@ -17,6 +17,7 @@ import {
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { dataEntryQueries } from "@/features/data-entry";
+import { CompanyContactsSection } from "@/features/partners";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -201,7 +202,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="profile" className="mt-6">
+          <TabsContent value="profile" className="mt-6 space-y-6">
             <SectionCard title={t("customers.profileSection")} titleIcon={Building2}>
               {customer.logoFileId != null && (
                 <div className="mb-4 flex items-center gap-3">
@@ -240,9 +241,12 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                       ]
                     : []),
                   { label: t("customers.fields.taxCode"), value: customer.taxCode || "—" },
-                  { label: t("leads.fields.contactName"), value: customer.contactName || "—" },
-                  { label: t("leads.fields.email"), value: customer.email || "—" },
-                  { label: t("leads.fields.phone"), value: customer.phone || "—" },
+                  {
+                    label: t("customers.fields.representativeName"),
+                    value: customer.representativeName || "—",
+                  },
+                  { label: t("customers.fields.companyEmail"), value: customer.email || "—" },
+                  { label: t("customers.fields.companyPhone"), value: customer.phone || "—" },
                   { label: t("customers.fields.address"), value: customer.address || "—" },
                   {
                     label: t("leads.fields.industry"),
@@ -256,6 +260,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                 ]}
               />
             </SectionCard>
+            <CompanyContactsSection scope="customer" companyId={customer.id} />
           </TabsContent>
 
           <TabsContent value="projects" className="mt-6">

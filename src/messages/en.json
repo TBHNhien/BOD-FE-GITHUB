@@ -814,7 +814,7 @@
       "lifecycleStatus": "Project status",
       "statusChangeReason": "Status change reason",
       "customer": "Customer",
-      "customerRepresentative": "Customer representative",
+      "customerRepresentative": "Company representative",
       "dxCustomer": "Digital transformation customer"
     },
     "status": {
@@ -868,7 +868,7 @@
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
     "tooltips": {
-      "customerRepresentative": "Name of the customer's representative working on this project (optional).",
+      "customerRepresentative": "Company representative, read from the customer profile. Update in CRM Management → Customer.",
       "sales": "Pick one or more Sales owners; used to attribute revenue and Sales reports.",
       "industry": "Project industry, used for industry statistics on the dashboard.",
       "headcount": "Defaults to 0. Only enter headcount for roles the project uses. Roles left at 0 are not saved to the project. Estimated staffing cost = quantity × the role's default cost."
@@ -999,7 +999,6 @@
       "noIndustry": "No industry selected",
       "noArchitecture": "No architecture selected",
       "multiIndustryWarning": "This project currently has multiple industries ({names}). Pick one to change it; saving without changing keeps the current industries.",
-      "customerRepresentativePlaceholder": "E.g. Nguyen Van An",
       "industriesLoadError": "Could not load the industry catalog.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
       "statusChangeReasonPlaceholder": "e.g. Reopen to add a phase and backfill finance snapshots.",
@@ -1375,6 +1374,18 @@
       "title": "Digital transformation",
       "subtitle": "State digital transformation projects: the same form, contract, phases and finance as Project management. The primary customer must be a digital transformation customer.",
       "customerRequired": "Choose a digital transformation customer for the project."
+    },
+    "contacts": {
+      "label": "Project contacts",
+      "tooltip": "Select one or more people from this customer’s directory. Deselecting only removes them from this project.",
+      "placeholder": "Select contacts",
+      "selectCustomerFirst": "Select a customer first",
+      "search": "Search name, title, phone...",
+      "empty": "This customer has no contacts. Add one here or in the customer profile.",
+      "addQuick": "Quick Add Contact",
+      "needRead": "Project read access is required to load contacts.",
+      "title": "Project Contacts",
+      "none": "No contacts assigned to this project."
     }
   },
   "products": {
@@ -1822,9 +1833,8 @@
       "name": "Partner name",
       "partnerType": "Partner type",
       "status": "Status",
-      "contactName": "Contact person",
-      "email": "Email",
-      "phone": "Phone",
+      "email": "Company email",
+      "phone": "Company phone",
       "address": "Address",
       "notes": "Notes",
       "createdAt": "Created",
@@ -1835,7 +1845,8 @@
       "statusShort": "Status",
       "createdShort": "Created",
       "updatedShort": "Updated",
-      "usageCol": "Products / Projects"
+      "usageCol": "Products / Projects",
+      "representativeName": "Company representative"
     },
     "filters": {
       "partnerType": "Partner type",
@@ -1862,17 +1873,17 @@
     "sections": {
       "generalTitle": "Partner Details",
       "generalDescription": "Name, partner type and partnership status.",
-      "contactTitle": "Contact & Notes",
-      "contactDescription": "Main contact and anything worth knowing when working with this partner."
+      "contactTitle": "Representative & Company Details",
+      "contactDescription": "Company representative and general company details."
     },
     "hints": {
       "namePlaceholder": "e.g. DAT Solar JSC",
-      "contactNamePlaceholder": "e.g. John Doe",
       "emailPlaceholder": "contact@example.com",
       "phonePlaceholder": "e.g. 0900000000",
       "addressPlaceholder": "e.g. Ho Chi Minh City",
       "notesPlaceholder": "Anything worth knowing when working with this partner...",
-      "noContact": "No contact yet"
+      "representativeNamePlaceholder": "e.g. John Doe",
+      "noRepresentative": "No representative"
     },
     "relations": {
       "CUSTOMER": "Customer",
@@ -1912,7 +1923,8 @@
       "projectsTitle": "Projects",
       "noProducts": "Not linked to any product.",
       "noProjects": "Not linked to any project."
-    }
+    },
+    "companyReadOnlyBanner": "Company details are read-only. The contact directory below can be managed with update access."
   },
   "industries": {
     "title": "Industries",
@@ -2477,7 +2489,7 @@
       "customerCard": {
         "plan": "Plan",
         "expiry": "Expires: {date}",
-        "contact": "Contact"
+        "contact": "Company representative"
       },
       "customer360": "Customer profile",
       "customer360Fields": {
@@ -2684,7 +2696,7 @@
         "title": "Customer Information",
         "segment": "Sector",
         "address": "Headquarters",
-        "representative": "Representative",
+        "representative": "Company representative",
         "none": "This project has no customer yet. Link one in Project management → General info.",
         "province": "Province"
       },
@@ -2719,7 +2731,7 @@
         "sales": "Sales Owner",
         "periodNoDays": "{start} – {end}",
         "industry": "Industry",
-        "representative": "Customer Representative"
+        "representative": "Company Representative"
       },
       "team": {
         "title": "Project Team ({count} People)",
@@ -2762,7 +2774,7 @@
           "commission": "Commission",
           "other": "Other"
         },
-        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → General Info & Finance tab → Cost structure.",
+        "incomplete": "Not all cost groups are entered yet. Enter them in Project management → General Info & Finance tab → Cost structure.",
         "suggestedLabel": "{name} (suggested)"
       },
       "acceptance": {
@@ -3288,7 +3300,11 @@
       "openConvertedOpportunity": "Open converted opportunity",
       "editDatesButton": "Edit Dates",
       "datesTitle": "Edit Lead Dates",
-      "datesUpdateSuccess": "Lead dates updated."
+      "datesUpdateSuccess": "Lead dates updated.",
+      "companyInfoSection": "Lead & Company Information",
+      "representativeSection": "Company Representative",
+      "companyContactsSection": "Company Contacts",
+      "noLinkedCompany": "This lead is not linked to a CRM customer."
     },
     "opportunities": {
       "saasCostForm": {
@@ -3334,6 +3350,9 @@
       "closeWonButton": "Close Won",
       "closeWonTitle": "Close Opportunity As Won",
       "closeWonSubmit": "Confirm Close Won",
+      "contactsRetry": "Continue Saving Contacts",
+      "contactsPending": "Close Won succeeded. Save the project contacts to finish; closing details are locked. If you close this form, update contacts in the project instead of closing the opportunity again.",
+      "contactsPermission": "Project read and update access is required to select contacts here. You can still close the opportunity and add project contacts later.",
       "closeWonSuccess": "Opportunity closed as won.",
       "closeWonCreated": "Opportunity closed won and customer \"{name}\" was created automatically.",
       "closeWonPartnerActivated": "Customer \"{name}\" activated (ACTIVE).",
@@ -3496,8 +3515,22 @@
         "totalRevenue": "Total revenue",
         "projects": "Projects",
         "saas": "MebiOS",
-        "openOpportunities": "Open deals"
+        "openOpportunities": "Open deals",
+        "representativeName": "Company representative",
+        "companyPhone": "Company phone",
+        "companyEmail": "Company email"
       }
+    },
+    "createFlow": {
+      "resume": "Continue saving",
+      "companySaved": "The customer has been created. Some additional details are not saved yet; review and continue. Saved items are kept.",
+      "leadSaved": "The lead has been created. Contacts are not fully saved yet; review and continue. Saved items are kept.",
+      "savingContacts": "Record created. Saving additional details…",
+      "noContactPermission": "You do not have access to manage customer contacts. You can create the customer and add contacts once access is granted.",
+      "missingId": "The server did not return the new record ID. Check the list before creating again.",
+      "autoContactMissing": "The lead was created, but its automatically created contact could not be identified. Check the company directory before continuing.",
+      "noRepresentativePermission": "You do not have access to update the company representative.",
+      "representativeReadOnly": "The representative comes from the company profile. Update it in the customer profile."
     }
   },
   "orgChart": {
@@ -4215,6 +4248,8 @@
           "readDocument": "Finished reading document",
           "readDocumentNamed": "Read document: <doc>{name}</doc>",
           "documentTooLarge": "File too large, not read: <doc>{name}</doc>",
+          "documentNoText": "Scanned pages only, no text to read: <doc>{name}</doc>",
+          "documentUnparsed": "The file content could not be read: <doc>{name}</doc>",
           "unreadDocument": "Could not read the document",
           "unreadDocumentNamed": "Could not read document: {name}",
           "fileMissing": "The file is missing from storage. Upload it again or tell an administrator.",
@@ -4247,6 +4282,7 @@
       "imageLoadFailed": "Could not load the image.",
       "imageErrors": {
         "badType": "Only JPEG, PNG or WebP images are accepted: {names}",
+        "empty": "The image is empty: {names}",
         "tooLarge": "Image is larger than {max} MB: {names}",
         "tooMany": "You can attach at most {max} images per question."
       },
@@ -4265,6 +4301,7 @@
       "fileHint": "Attachments need a question. Up to {max} files (images, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), {mb} MB in total.",
       "fileErrors": {
         "type": "Only JPEG/PNG/WebP images, PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON or XML are accepted: {names}",
+        "empty": "The file is empty: {names}",
         "size": "File is larger than {mb} MB: {names}",
         "count": "You can attach at most {max} files per question.",
         "total": "Attachments exceed {mb} MB in total: {names}"
@@ -4340,15 +4377,16 @@
           "title": "Consulting plan: {customer}",
           "scenario": {
             "upsell": "Upsell",
-            "roadmap": "Digital roadmap"
+            "roadmap": "New customer"
           },
           "currentSystems": "Systems in use",
           "needs": "Needs",
           "solutions": "Proposed solutions",
-          "roadmap": "Roadmap",
+          "roadmap": "Delivery stages",
           "questions": "Discovery questions",
           "attachments": "Documents to send",
           "nextStep": "Next step",
+          "subsystems": "Includes: {names}",
           "package": "Package: {name}",
           "openDocument": "Open document {title}",
           "priority": {
@@ -4362,6 +4400,14 @@
             "document": "Document",
             "quote": "Quote"
           }
+        },
+        "upgradePath": {
+          "title": "Upgrade path: {customer}",
+          "startingSolution": "Starting from",
+          "items": "What to add next",
+          "connectsTo": "Connects to: {name}",
+          "when": "When: {condition}",
+          "package": "Package: {name}"
         }
       },
       "voiceStart": "Dictate your question",
@@ -4478,5 +4524,29 @@
       "download": "Download",
       "downloadedOffice": "This file type can't be previewed, so it was downloaded."
     }
+  },
+  "companyContacts": {
+    "title": "Company Contacts",
+    "add": "Add contact",
+    "createTitle": "Add Contact",
+    "editTitle": "Edit Contact",
+    "fields": {
+      "name": "Full name",
+      "title": "Job title",
+      "phone": "Phone",
+      "email": "Email",
+      "notes": "Notes"
+    },
+    "created": "Contact added.",
+    "updated": "Contact updated.",
+    "deleted": "Contact deleted.",
+    "empty": "No Contacts Yet",
+    "emptyDescription": "This directory is shared across the company’s projects.",
+    "deleteTitle": "Delete Contact",
+    "deleteDescription": "Deleting “{name}” from the company directory hides this person from every linked project. To remove them from one project only, deselect them in that project.",
+    "deleteFailed": "Unable to delete contact. Please try again.",
+    "draftTitle": "Contact {number}",
+    "saved": "Saved",
+    "removeDraft": "Remove contact {number} from form"
   }
 }

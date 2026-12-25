@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageHeaderSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+import { CompanyContactsSkeleton } from "./CompanyContactsSkeleton";
 
 const times = (count: number) => Array.from({ length: count }, (_, idx) => idx);
 
@@ -17,7 +18,6 @@ const FormSectionShape = ({ children }: { children: ReactNode }) => (
       <Skeleton className="size-10 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1 space-y-1">
         <Skeleton className="h-5.5 w-44 max-w-full" />
-        <Skeleton className="h-4 w-64 max-w-full" />
       </div>
     </div>
     <div className="min-w-0 space-y-4">{children}</div>
@@ -76,6 +76,7 @@ export const PartnerDetailSkeleton = () => (
         </div>
       ))}
     </div>
+    <CompanyContactsSkeleton />
   </SkeletonStatus>
 );
 
@@ -83,7 +84,7 @@ export const PartnerDetailSkeleton = () => (
 export const PartnerDetailPageSkeleton = () => (
   <div className="min-w-0 space-y-6">
     <Skeleton className="h-4 w-72 max-w-full" />
-    <PageHeaderSkeleton actions={1} />
+    <PageHeaderSkeleton withIcon actions={1} />
     <div className="min-w-0">
       <PartnerDetailSkeleton />
     </div>

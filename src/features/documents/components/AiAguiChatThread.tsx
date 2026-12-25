@@ -40,6 +40,7 @@ import {
   resolveAiChatFileMime,
   type AiChatFileRejection,
 } from "../utils/ai-chat-images.utils";
+import { normalizeSoftBreaks } from "../utils/soft-breaks.utils";
 import {
   AiChatImageStrip,
   AiChatLocalFile,
@@ -492,7 +493,7 @@ const AiAguiChatSurface = ({
         .map((item) => item.name)
         .join(", ");
     const limits = { max: AI_CHAT_FILE_MAX_COUNT, mb: AI_CHAT_FILE_MAX_MB };
-    for (const reason of ["type", "size", "count", "total"] as const) {
+    for (const reason of ["type", "empty", "size", "count", "total"] as const) {
       if (rejected.some((item) => item.reason === reason)) {
         toast.error(tAi(`fileErrors.${reason}`, { names: namesOf(reason), ...limits }));
       }
@@ -754,7 +755,7 @@ const AiAguiChatSurface = ({
                 value={input}
                 maxLength={MESSAGE_MAX_LENGTH}
                 aria-label={tAi("inputPlaceholder")}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => setInput(normalizeSoftBreaks(e.target.value))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();

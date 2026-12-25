@@ -340,6 +340,34 @@ Menu **Đối Tác & Khách Hàng** mở Tổng Quan (`/crm`) và có đúng 3 m
 | **Tạo Cross-sell / Upsell** từ Customer 360                                                | `POST /api/crm/customers/{id}/cross-sell`                | `CrmOpportunity.Create`                                                  | ẩn nút Tạo Cross-sell / Upsell                                                                                                                                                                                              |
 | Bộ lọc & dropdown chéo (Lĩnh vực / Nhân sự / Đối tác / Dự án)                              | `GET /industries`, `/users`, `/partners`, `/projects`    | `Industry.ReadAll`, `User.ReadAll`, `Partner.ReadAll`, `Project.ReadAll` | không gọi API thiếu quyền; ẩn bộ lọc / giữ option mặc định                                                                                                                                                                  |
 
+### Người đại diện & danh bạ công ty
+
+Chi tiết Lead (`/leads/{id}` và `/crm/leads/{id}`) đọc trực tiếp `representativeName` và toàn bộ `contacts` trong response API chi tiết Lead theo quyền đọc Lead hiện có. Không gọi thêm API hồ sơ/danh bạ công ty, không yêu cầu `CrmCustomer.Read`/`Partner.Read` cho các dữ liệu đã được BE trả trong Lead. Danh sách luôn chỉ đọc, không chọn liên hệ chính, không suy ra từ `contactName`/`phone`/`email` cũ.
+
+Theo contract BE về người đại diện và người liên hệ.
+Lead giữ `contactName`; Customer/Partner dùng `representativeName`. Danh bạ là dữ liệu con của công ty.
+
+| Thao tác                                                    | API                                                                                                  | Policy                              | Khi thiếu quyền                                                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
+| Xem danh bạ khách hàng (hồ sơ 360 và drawer sửa khách hàng) | `GET /api/crm/customers/{id}/contacts`                                                               | `CrmCustomer.Read`                  | Không gọi API, ẩn danh bạ                                                        |
+| Thêm / sửa / xóa người liên hệ của khách hàng               | `POST /api/crm/customers/{id}/contacts`, `PUT / DELETE /api/crm/customers/{id}/contacts/{contactId}` | `CrmCustomer.Update`                | Ẩn nút thêm và menu thao tác; item chỉ đọc                                       |
+| Xem danh bạ đối tác                                         | `GET /api/partners/{id}/contacts`                                                                    | `Partner.Read`                      | Không gọi API, ẩn danh bạ                                                        |
+| Thêm / sửa / xóa người liên hệ của đối tác                  | `POST /api/partners/{id}/contacts`, `PUT / DELETE /api/partners/{id}/contacts/{contactId}`           | `Partner.Update`                    | Ẩn nút thêm và menu thao tác; thông tin công ty vẫn chỉ đọc                      |
+| Tải danh bạ để chọn người liên hệ dự án                     | `GET /api/projects/customers/{customerId}/contacts`                                                  | `Project.Read`                      | Không gọi API, khóa bộ chọn và giữ người liên hệ đã lưu; không yêu cầu quyền CRM |
+| Lưu lựa chọn người liên hệ dự án                            | `POST /api/projects`, `PUT /api/projects/{id}`                                                       | `Project.Create` / `Project.Update` | Theo quyền lưu form dự án hiện tại                                               |
+
+Xóa người liên hệ dùng quyền **Update**, không phải `Partner.Delete`; hộp xác nhận giải thích việc ẩn khỏi mọi dự án. Bỏ chọn trong dự án chỉ gỡ liên kết của dự án đó.
+
+### Nhập danh bạ ngay khi tạo Lead / Customer
+
+- Nhóm **Thông Tin Khách Hàng** của drawer tạo Lead có thêm **Người đại diện** cho công ty mới: cần `CrmCustomer.Read` + `CrmCustomer.Update`. POST Lead vẫn theo contract cũ (không gửi `representativeName`); sau khi có công ty mới, FE GET hồ sơ 360 và PUT công ty với tên đại diện cùng các trường hồ sơ đang có. Bước này có checkpoint riêng trước danh bạ. Với công ty đã có hoặc drawer sửa Lead, đại diện chỉ đọc từ hồ sơ 360 và không bị cập nhật qua thao tác lưu Lead.
+
+- Nút **Thêm Khách Hàng** tại `/crm/customers` chuyển tới `/crm/customers/create`, route dùng `CrmCustomer.Create`, fallback là `CrmCustomerCreateSkeleton`. Form trang có Thông Tin Khách Hàng và Danh Sách Người Liên Hệ; nút lưu dùng thanh hành động sticky của `Page`. Không có `CrmCustomer.ReadAll` thì không hiện breadcrumb/hủy về danh sách; sau tạo chỉ mở hồ sơ nếu có `CrmCustomer.Read`, nếu không có cả hai quyền đọc thì reset form tại chỗ.
+- **Tạo Lead vẫn là drawer**. Nhập nhiều người liên hệ đủ 5 trường cần `CrmCustomer.Update` và `CrmCustomer.Read`: sau POST Lead, dùng `partnerId` để ghi danh bạ; nếu BE đã tự sinh người đầu tiên cho công ty mới, GET danh bạ để tìm đúng bản ghi theo tên/điện thoại/email rồi PUT bổ sung chức danh/ghi chú. Không tìm thấy duy nhất một bản ghi thì dừng, không POST thêm bản trùng. Thiếu quyền danh bạ vẫn giữ 3 ô liên hệ ban đầu của Lead như contract.
+- Danh bạ chờ trong form tạo Customer (kể cả form tạo nhúng) cần `CrmCustomer.Update`; không yêu cầu `Read` vì không cần tìm bản ghi BE tự sinh. Tạo Customer vẫn chỉ cần `CrmCustomer.Create` nếu không nhập danh bạ.
+- Kiểm tra toàn bộ dữ liệu trước khi ghi. Một lần bấm Tạo sẽ POST hồ sơ chính rồi POST từng liên hệ; đây là hai bước trên FE, không phải transaction BE và không gửi thêm trường ngoài contract vào POST Lead/Customer. Nhóm liên hệ trống hoàn toàn bị bỏ qua.
+- Nếu bước sau lỗi: giữ ID hồ sơ chính và ID từng liên hệ đã nhận phản hồi thành công trong phiên form, khóa phần hồ sơ chính, giữ phần liên hệ chưa lưu và hiện **Tiếp tục lưu thông tin**. Thử lại không POST lại các bản ghi đã được xác nhận lưu. Đóng drawer/rời trang sẽ kết thúc phiên checkpoint; không tự xóa/rollback dữ liệu đã ghi. Quyền upload logo không thay đổi.
+
 ## Nhập số liệu phân hệ 1 — `/data-entry`
 
 > **Lưu ý:** Toàn bộ policy dưới đây là **tạm, sẽ thay bằng `Finance.*` / `Accounting.*` / `HrMetric.*` / `Subscription.*` khi BE cấp**. Dữ liệu hiện đi qua BFF mock `/api/mock/data-entry/*`.
@@ -375,3 +403,9 @@ Menu **Đối Tác & Khách Hàng** mở Tổng Quan (`/crm`) và có đúng 3 m
 ### Logo và tài liệu trong Tạo sản phẩm
 
 Trang `/products/create` vẫn yêu cầu `Product.Create`. Chọn logo, thêm/sửa/gỡ tài liệu chờ chỉ hiển thị khi có thêm `Product.Update`, vì API con yêu cầu quyền này. Tệp được giữ trên trình duyệt trước khi tạo. Sau khi có ID sản phẩm, FE mới gọi upload logo và luồng stage → tạo tài liệu. Nếu một bước sau khi tạo lỗi, giữ ID, OperationId và tiến trình trong phiên trang; thử lại chỉ chạy phần chưa hoàn thành, không gọi lại POST sản phẩm. Không có `Product.ReadAll` thì sau khi hoàn tất vẫn ở form đã reset như hiện tại. Khối **Gói Dịch Vụ MebiOS** chờ (thêm/sửa/gỡ gói) chỉ hiển thị khi có `SaasCategory.Create`; gói được giữ trên trình duyệt và FE gọi `POST /api/saas-categories` với ID sản phẩm vừa tạo, sau logo và tài liệu, cũng theo cơ chế thử lại chỉ phần chưa xong.
+
+Trong form tạo/sửa Dự án, nút **Thêm nhanh người liên hệ** yêu cầu đã chọn khách hàng, form có thể sửa, `Project.Read` và (`CrmCustomer.Update` hoặc `Partner.Update`). Ưu tiên POST CRM Customer, fallback POST Partner theo quyền Update tương ứng, không đòi quyền Read CRM/Partner. Lưu thành công thêm option và tự chọn ID mới; liên kết chỉ được ghi khi lưu dự án. Danh bạ công ty được lưu ngay cả khi hủy form dự án. Không bắt buộc có liên hệ vì contract cho phép `contactIds: []`.
+
+Drawer Chốt Thắng, nhánh tạo Dự án/CĐS mới: chọn liên hệ cần `Project.Read` + `Project.Update`; danh bạ nạp bằng endpoint dự án, thêm nhanh dùng quyền Update CRM Customer/Partner. Luồng chốt thắng vẫn theo quyền hiện có khi không có quyền chọn. Sau close-won thành công, giữ checkpoint và khóa thông tin chốt; bước hai GET dự án mới nhất và PUT danh sách liên hệ, giữ profile/revision. Retry chỉ chạy bước hai. Chọn dự án có sẵn không ghi đè liên hệ. Drawer không đổi bố cục trang chi tiết, skeleton trang không cần thay đổi; trạng thái tải danh bạ dùng shared MultiSelectField.
+
+Chi tiết Opty và Chốt thắng (`/opportunities/{id}`, `/crm/opportunities/{id}`, `/crm/closed-won/{id}`) hiển thị đại diện và toàn bộ liên hệ trực tiếp từ `representativeName`/`contacts` trong API chi tiết cơ hội theo quyền `CrmOpportunity.Read` hiện có. Danh sách chỉ xem, không yêu cầu thêm quyền CRM Customer/Partner, không gọi thêm API công ty và không suy ra người liên hệ chính hay liên hệ dự án.

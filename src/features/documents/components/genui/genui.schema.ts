@@ -4,7 +4,7 @@ import { z } from "zod";
  * Diwus GenUI component contracts (diwus-system ARCHITECTURE §8.2), registered as CopilotKit frontend tools.
  * Names and inputs follow Diwus so the `agent/bod-assistant` prompts work unchanged; the views use the BOD design system.
  * `bod-api` acknowledges render-only calls itself and ends the run for interactive ones (HITL).
- * `ui_consultation_plan` is BOD's own component (sales consulting), not part of the Diwus set.
+ * `ui_consultation_plan` and `ui_upgrade_path` are BOD's own components (sales consulting), not part of the Diwus set.
  */
 export const GENUI_TOOL_NAMES = {
   TABLE: "ui_table",
@@ -21,6 +21,7 @@ export const GENUI_TOOL_NAMES = {
   TIMELINE: "ui_timeline",
   WORKFLOW: "ui_workflow",
   CONSULTATION_PLAN: "ui_consultation_plan",
+  UPGRADE_PATH: "ui_upgrade_path",
 } as const;
 
 const valueFormat = {
@@ -324,7 +325,9 @@ export const workflowSchema = z.object({
 
 const solutionLevel = z
   .enum(["L1", "L2", "L3"])
-  .describe("L1 solution group (top folder), L2 subsystem (subfolder), L3 feature or document");
+  .describe(
+    "Kind of proposal: L1 whole solution of several subsystems, L2 subsystems added to the customer's existing system, L3 one custom feature",
+  );
 
 /**
  * BOD's own sales consulting card (not a Diwus component). The model sometimes makes up a value for the optional labels
@@ -336,7 +339,7 @@ export const consultationPlanSchema = z.object({
   scenario: z
     .enum(["upsell", "roadmap"])
     .describe(
-      "upsell: already uses our software or projects; roadmap: new customer or no software yet",
+      "upsell: already uses our software or projects; roadmap: new customer or no software yet. Both get a proposal",
     ),
   summary: z.string().optional(),
   current_systems: z
@@ -359,23 +362,33 @@ export const consultationPlanSchema = z.object({
       z.object({
         name: z.string(),
         level: solutionLevel.optional().catch(undefined),
+        subsystems: z
+          .array(z.string())
+          .max(10)
+          .optional()
+          .describe("The subsystems or features this solution is made of"),
         reason: z.string().describe("Why it fits this customer's needs"),
         package: z.string().optional().describe("Subscription package name, if any"),
       }),
     )
     .min(1)
-    .max(8),
+    .max(8)
+    .describe(
+      "One entry per proposal, not per product: an entry covers all its subsystems. Several entries only for alternatives, e.g. when the user asks for all three levels",
+    ),
   roadmap: z
     .array(
       z.object({
         title: z.string(),
-        level: solutionLevel.optional().catch(undefined),
         timeframe: z.string().optional(),
         items: z.array(z.string()).max(10).optional(),
       }),
     )
     .max(6)
-    .optional(),
+    .optional()
+    .describe(
+      "Delivery stages of this one proposal, when it is split by time or budget. Never later add-ons",
+    ),
   questions: z
     .array(z.object({ question: z.string(), purpose: z.string().optional() }))
     .max(10)
@@ -396,6 +409,30 @@ export const consultationPlanSchema = z.object({
   next_step: z.string().optional(),
 });
 
+/** BOD's own card: what to add after the solution a customer already has. It carries no level on purpose. */
+export const upgradePathSchema = z.object({
+  customer: z.string().describe("Customer or lead name"),
+  starting_solution: z
+    .string()
+    .describe("The solution the customer agreed to, or the Mebisoft software they use today"),
+  items: z
+    .array(
+      z.object({
+        name: z.string().describe("Subsystem or feature to add"),
+        improves: z.string().describe("What it improves for this customer"),
+        connects_to: z
+          .string()
+          .optional()
+          .describe("The part of the current solution it connects to"),
+        when: z.string().optional().describe("The condition or time that makes it worth doing"),
+        package: z.string().optional().describe("Subscription package name, if any"),
+      }),
+    )
+    .min(1)
+    .max(5)
+    .describe("Most useful first"),
+});
+
 export type TableArgs = z.infer<typeof tableSchema>;
 export type ListArgs = z.infer<typeof listSchema>;
 export type ConfirmArgs = z.infer<typeof confirmSchema>;
@@ -410,6 +447,7 @@ export type StepsArgs = z.infer<typeof stepsSchema>;
 export type TimelineArgs = z.infer<typeof timelineSchema>;
 export type WorkflowArgs = z.infer<typeof workflowSchema>;
 export type ConsultationPlanArgs = z.infer<typeof consultationPlanSchema>;
+export type UpgradePathArgs = z.infer<typeof upgradePathSchema>;
 export type GenUiValueFormat = {
   format?: "number" | "percent" | "currency";
   currency?: string;

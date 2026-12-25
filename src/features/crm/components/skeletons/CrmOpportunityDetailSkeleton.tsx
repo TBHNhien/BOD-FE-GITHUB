@@ -1,5 +1,6 @@
 "use client";
 
+import { CompanyContactsSkeleton } from "@/features/partners";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
 import {
@@ -9,7 +10,7 @@ import {
   times,
 } from "./CrmSkeletonParts";
 
-/** Chi tiết cơ hội: 4 KPI → card tiến trình 5 bước + chuyển nhanh giai đoạn → thông tin | lịch sử giai đoạn. */
+/** Chi tiết cơ hội: 4 KPI → card tiến trình 5 bước + chuyển nhanh giai đoạn → thông tin | lịch sử giai đoạn → đại diện → danh sách liên hệ. */
 export const CrmOpportunityDetailSkeleton = ({ readOnly = false }: { readOnly?: boolean }) => (
   <SkeletonStatus label="Đang tải chi tiết cơ hội..." className="space-y-6">
     <CrmKpiCardsSkeleton count={4} className="grid grid-cols-2 gap-4 xl:grid-cols-4" />
@@ -55,6 +56,10 @@ export const CrmOpportunityDetailSkeleton = ({ readOnly = false }: { readOnly?: 
         </div>
       </SectionCardSkeleton>
     </div>
+    <SectionCardSkeleton>
+      <CrmKeyValueRowsSkeleton rows={1} />
+    </SectionCardSkeleton>
+    <CompanyContactsSkeleton withAction={false} />
   </SkeletonStatus>
 );
 

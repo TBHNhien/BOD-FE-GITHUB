@@ -1,4 +1,5 @@
 import type { PaginatedData } from "@/shared/types/api.type";
+import type { PartnerContact } from "@/features/partners";
 
 export type CrmLeadSource =
   "WEBSITE" | "MANUAL" | "IMPORT" | "OCR" | "REFERRAL" | "EVENT" | "OTHER";
@@ -113,6 +114,8 @@ export interface CrmLeadListItem extends CrmHasIndustries {
 }
 
 export interface CrmLeadDetail extends CrmLeadListItem {
+  representativeName: string | null;
+  contacts: readonly PartnerContact[];
   opportunities: readonly CrmLeadOpportunityRef[];
 }
 
@@ -364,6 +367,8 @@ export interface CrmOpportunityStageHistory {
 }
 
 export interface CrmOpportunityDetail extends CrmOpportunityListItem {
+  representativeName: string | null;
+  contacts: readonly PartnerContact[];
   finalValue?: number | null;
   closedAt?: string | null;
   lostReason: string | null;
@@ -479,7 +484,7 @@ export interface CrmCustomerListItem extends CrmHasIndustries {
   logoFileId?: number | null;
   partnerType: string;
   taxCode: string | null;
-  contactName: string | null;
+  representativeName: string | null;
   email: string | null;
   phone: string | null;
   status: string;
@@ -505,7 +510,7 @@ export interface CrmCreateCustomerPayload {
   provinceId?: number | null;
   partnerType?: string | null;
   taxCode?: string | null;
-  contactName?: string | null;
+  representativeName?: string | null;
   email?: string | null;
   phone?: string | null;
   address?: string | null;
@@ -524,7 +529,7 @@ export interface CrmUpdateCustomerPayload {
   provinceId?: number | null;
   partnerType?: string | null;
   taxCode?: string | null;
-  contactName?: string | null;
+  representativeName?: string | null;
   email?: string | null;
   phone?: string | null;
   address?: string | null;
@@ -593,13 +598,14 @@ export interface CrmCustomerSaasRef {
 }
 
 export interface CrmCustomer360Data extends CrmHasIndustries {
+  contacts: PartnerContact[];
   id: number;
   code: string;
   name: string;
   logoFileId?: number | null;
   partnerType: string;
   taxCode: string | null;
-  contactName: string | null;
+  representativeName: string | null;
   email: string | null;
   phone: string | null;
   address: string | null;

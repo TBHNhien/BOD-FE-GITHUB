@@ -1,35 +1,35 @@
 "use client";
 
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+import { SectionCardSkeleton, SkeletonStatus } from "@/shared/components";
+import { CompanyContactsSkeleton } from "@/features/partners";
 import {
   CrmPageShellSkeleton,
   CrmKeyValueRowsSkeleton,
   CrmLinkRowsSkeleton,
 } from "./CrmSkeletonParts";
 
-/** Chi tiết tiềm năng: card thông tin (danh sách nhãn–giá trị) + card nhu cầu/ghi chú, rồi card cơ hội liên kết. */
+export const CrmLeadRepresentativeSkeleton = () => (
+  <SectionCardSkeleton>
+    <CrmKeyValueRowsSkeleton rows={1} />
+  </SectionCardSkeleton>
+);
+
+/** Lead/công ty + phân loại → đại diện → toàn bộ liên hệ từ Lead → cơ hội. */
 export const CrmLeadDetailSkeleton = () => (
   <SkeletonStatus label="Đang tải chi tiết tiềm năng..." className="space-y-6">
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <SectionCardSkeleton>
-        <CrmKeyValueRowsSkeleton rows={13} />
+        <CrmKeyValueRowsSkeleton rows={4} />
       </SectionCardSkeleton>
 
       <SectionCardSkeleton>
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-5 w-40" />
-          </div>
-          <div className="border-border/70 space-y-1 border-t pt-4">
-            <Skeleton className="h-4 w-16" />
-            <Skeleton className="h-5 w-full" />
-            <Skeleton className="h-5 w-2/3" />
-          </div>
-        </div>
+        <CrmKeyValueRowsSkeleton rows={8} />
       </SectionCardSkeleton>
     </div>
+
+    <CrmLeadRepresentativeSkeleton />
+    <CompanyContactsSkeleton withAction={false} />
 
     <SectionCardSkeleton>
       <CrmLinkRowsSkeleton rows={2} />
@@ -40,7 +40,10 @@ export const CrmLeadDetailSkeleton = () => (
 export const CrmLeadDetailPageSkeleton = ({ manage = false }: { manage?: boolean }) => {
   const { can } = usePermissions();
   const actions = manage
-    ? Number(can("CrmLead.Delete")) + Number(can("CrmLead.Update")) + Number(can("CrmLead.Convert"))
+    ? Number(can("CrmLead.Delete")) +
+      Number(can("CrmLead.Update")) +
+      Number(can("CrmLead.Convert")) +
+      Number(can("CrmLead.Update") || can("CrmLead.Convert"))
     : 0;
   return (
     <CrmPageShellSkeleton breadcrumb={can("CrmLead.ReadAll")} withIcon actions={actions}>

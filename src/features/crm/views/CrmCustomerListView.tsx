@@ -76,7 +76,6 @@ export const CrmCustomerListView = () => {
   });
 
   const [filterOpen, setFilterOpen] = useState(false);
-  const [createOpen, setCreateOpen] = useState(false);
   const [editCustomer, setEditCustomer] = useState<CrmCustomer360Data | null>(null);
   const [editLoadingId, setEditLoadingId] = useState<number | null>(null);
   const [draft, setDraft] = useState({
@@ -214,7 +213,7 @@ export const CrmCustomerListView = () => {
             }))}
           />
           <Can policy="CrmCustomer.Create">
-            <AppButton variant="default" onClick={() => setCreateOpen(true)}>
+            <AppButton variant="default" onClick={() => router.push(PATHS.CRM.CUSTOMER_CREATE)}>
               <Plus className="size-4" aria-hidden />
               {t("customers.createButton")}
             </AppButton>
@@ -467,7 +466,6 @@ export const CrmCustomerListView = () => {
         </div>
       </FilterDrawer>
 
-      <CustomerFormDrawer open={createOpen} onOpenChange={setCreateOpen} />
       <CustomerFormDrawer
         open={Boolean(editCustomer)}
         onOpenChange={(open) => {

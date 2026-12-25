@@ -1,16 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Building2, Sparkles, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import {
+  ContactDraftFields,
+  contactDraftSchema,
+  newContactDraft,
+  isContactDraftFilled,
+  createCompanyContact,
+  updateCompanyContact,
+  getCompanyContacts,
+} from "@/features/partners";
+import { handleApiResponse, unwrapApiResult } from "@/shared/api/handle-api";
+import { ENV } from "@/shared/config/env";
+import {
+  contactSaveFailure,
+  saveContactDrafts,
+  type ContactSaveCheckpoint,
+} from "../utils/contact-draft-save";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  FieldLabel,
+  ErrorState,
   DatePickerField,
   FormDrawer,
   InputField,
@@ -41,10 +59,14 @@ import type {
   CrmLeadNeedType,
 } from "../types/crm.type";
 
+import { toCustomerRepresentativeUpdate } from "../utils/customer-representative";
+
 const NONE_VALUE = "__none__";
 
 const leadFormSchema = z
   .object({
+    contacts: z.array(contactDraftSchema),
+    representativeName: z.string().trim().max(200, "Tên người đại diện tối đa 200 ký tự."),
     name: z.string().trim().max(250, "Tên tiềm năng tối đa 250 ký tự.").optional(),
     partnerId: z.string(),
     provinceId: z.string(),
@@ -109,6 +131,28 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const { confirmDestructive } = useConfirm();
   const { can } = usePermissions();
   const isEdit = Boolean(lead);
+  const canCreateContactDirectory = !isEdit && can("CrmCustomer.Read") && can("CrmCustomer.Update");
+  const creation = useRef<{
+    record: CrmLeadCreatedResult | null;
+    checkpoint: ContactSaveCheckpoint;
+    representativeSaved: boolean;
+  }>({ record: null, checkpoint: { saved: new Map() }, representativeSaved: false });
+  const [createdLead, setCreatedLead] = useState<CrmLeadCreatedResult | null>(null);
+  const [savedContactIds, setSavedContactIds] = useState<string[]>([]);
+  const [autoContactDraftId, setAutoContactDraftId] = useState<string>();
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      creation.current = {
+        record: null,
+        checkpoint: { saved: new Map() },
+        representativeSaved: false,
+      };
+      setCreatedLead(null);
+      setAutoContactDraftId(undefined);
+      setSavedContactIds([]);
+    }
+    onOpenChange(nextOpen);
+  };
   const canReadPartners = can("Partner.ReadAll");
 
   const { industries, owners, activeCustomers } = useCrmLookups({
@@ -120,6 +164,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(leadFormSchema),
     defaultValues: {
+      contacts: [newContactDraft()],
+      representativeName: "",
       name: "",
       partnerId: NONE_VALUE,
       provinceId: NONE_VALUE,
@@ -146,6 +192,10 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const showProvincePicker = !isEdit && isNewCustomer && selectedNeed === "DIGITAL_TRANSFORMATION";
   const hasProvinceSelected = showProvincePicker && selectedProvinceId !== NONE_VALUE;
   const selectedCustomer = activeCustomers.find((item) => String(item.id) === selectedPartnerId);
+  const companyQuery = useQuery({
+    ...crmQueries.customer360(selectedPartnerId),
+    enabled: open && !isNewCustomer && can("CrmCustomer.Read"),
+  });
 
   const provincesQuery = useQuery({
     ...dxRevenueQueries.provinces(),
@@ -154,11 +204,20 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const provinces = provincesQuery.data ?? [];
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      creation.current = {
+        record: null,
+        checkpoint: { saved: new Map() },
+        representativeSaved: false,
+      };
+      return;
+    }
     if (lead) {
       const editableStatus = lead.status === "CONVERTED" ? "QUALIFIED" : lead.status;
       const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
       form.reset({
+        contacts: [],
+        representativeName: "",
         name: lead.name ?? "",
         partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
         provinceId: NONE_VALUE,
@@ -178,6 +237,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       return;
     }
     form.reset({
+      contacts: [newContactDraft()],
+      representativeName: "",
       name: "",
       partnerId: NONE_VALUE,
       provinceId: NONE_VALUE,
@@ -203,7 +264,11 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     const fill = (source?: CrmLeadListItem | CrmLeadDetail | CrmCustomer360Data | null) => {
       const companyName = source && "companyName" in source ? source.companyName : source?.name;
       form.setValue("companyName", companyName ?? "");
-      form.setValue("contactName", source?.contactName ?? "");
+      form.setValue("representativeName", "");
+      form.setValue(
+        "contactName",
+        source && "contactName" in source ? (source.contactName ?? "") : "",
+      );
       form.setValue("phone", source?.phone ?? "");
       form.setValue("email", source?.email ?? "");
       form.setValue(
@@ -231,14 +296,23 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         ? toOptionalNumber(values.provinceId)
         : null;
 
+    const firstContact = canCreateContactDirectory
+      ? values.contacts.find(isContactDraftFilled)
+      : null;
     return {
       name: values.name?.trim() || null,
       partnerId,
       provinceId,
       companyName: values.companyName?.trim() || "",
-      contactName: values.contactName?.trim() || null,
-      email: values.email.trim() || null,
-      phone: values.phone?.trim() || null,
+      contactName: canCreateContactDirectory
+        ? firstContact?.name.trim() || null
+        : values.contactName?.trim() || null,
+      email: canCreateContactDirectory
+        ? firstContact?.email.trim() || null
+        : values.email.trim() || null,
+      phone: canCreateContactDirectory
+        ? firstContact?.phone.trim() || null
+        : values.phone?.trim() || null,
       source: values.source,
       priority: values.priority,
       // Không chọn → bỏ trường để BE kế thừa lĩnh vực từ khách cũ (gửi [] sẽ xóa hết).
@@ -275,6 +349,62 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
   };
 
+  const finishCreation = async (record: CrmLeadCreatedResult, values: LeadFormValues) => {
+    if (!creation.current.record) {
+      creation.current.record = record;
+      const first = values.contacts.find(isContactDraftFilled);
+      if (canCreateContactDirectory && record.partnerCreated && first)
+        creation.current.checkpoint.autoContact = { draft: { ...first } };
+      if (canCreateContactDirectory && record.partnerCreated && first)
+        setAutoContactDraftId(first.clientId);
+      setCreatedLead(record);
+      invalidateAfterSave();
+    }
+    if (
+      values.representativeName.trim() &&
+      record.partnerCreated &&
+      !creation.current.representativeSaved
+    ) {
+      if (!record.partnerId) throw new Error(t("createFlow.missingId"));
+      const company = unwrapApiResult(await crmService.getCustomer360(record.partnerId));
+      const saved = await crmService.updateCustomer(
+        record.partnerId,
+        toCustomerRepresentativeUpdate(company, values.representativeName),
+      );
+      if (!saved.result) return { ...saved, data: null };
+      creation.current.representativeSaved = true;
+      void queryClient.invalidateQueries({ queryKey: ["partners"] });
+      void queryClient.invalidateQueries({ queryKey: ["projects"] });
+      invalidateAfterSave();
+    }
+    if (canCreateContactDirectory && values.contacts.some(isContactDraftFilled)) {
+      const companyId = record.partnerId;
+      if (!companyId) throw new Error(t("createFlow.missingId"));
+      try {
+        await saveContactDrafts(
+          values.contacts,
+          creation.current.checkpoint,
+          {
+            list: async () => unwrapApiResult(await getCompanyContacts("customer", companyId)),
+            create: async (payload) =>
+              unwrapApiResult(await createCompanyContact("customer", companyId, payload)),
+            update: async (id, payload) =>
+              unwrapApiResult(await updateCompanyContact("customer", companyId, id, payload)),
+          },
+          () => setSavedContactIds([...creation.current.checkpoint.saved.keys()]),
+          t("createFlow.autoContactMissing"),
+        );
+      } catch (error) {
+        const failure = contactSaveFailure(error);
+        if (failure) return failure;
+        throw error;
+      } finally {
+        invalidateAfterSave();
+      }
+    }
+    return { result: true, data: record, statusCode: 200, message: "" };
+  };
+
   const { submitForm, isPending } = useFormAction<
     LeadFormValues,
     CrmLeadCreatedResult | CrmLeadDetail | null
@@ -282,6 +412,8 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     form,
     showSuccess: false,
     fieldMapping: {
+      RepresentativeName: "representativeName",
+      representativeName: "representativeName",
       Name: "name",
       name: "name",
       PartnerId: "partnerId",
@@ -294,9 +426,17 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       needDescription: "needDescription",
     },
     action: async (values) => {
+      if (
+        !isEdit &&
+        (values.contacts.some(isContactDraftFilled) || Boolean(values.representativeName.trim())) &&
+        !canCreateContactDirectory
+      ) {
+        throw new Error(t("createFlow.noContactPermission"));
+      }
       if (isEdit && lead) {
         return crmService.updateLead(lead.id, buildUpdatePayload(values));
       }
+      if (creation.current.record) return finishCreation(creation.current.record, values);
       const res = await crmService.createLead(buildCreatePayload(values, false));
       if (!res.result && res.statusCode === 409) {
         confirmDestructive({
@@ -306,14 +446,24 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           cancelText: tCommon("cancel"),
           onConfirm: async () => {
             const retry = await crmService.createLead(buildCreatePayload(values, true));
-            if (retry.result) {
+            if (retry.result && retry.data) {
+              try {
+                const completed = await finishCreation(retry.data, values);
+                if (!completed.result) {
+                  handleApiResponse(completed, { form });
+                  return;
+                }
+              } catch (error) {
+                toast.error(error instanceof Error ? error.message : tCommon("errorDescription"));
+                return;
+              }
               toast.success(
                 retry.data?.partnerCreated
                   ? t("leads.createSuccessWithDraft")
                   : t("leads.createSuccess"),
               );
               invalidateAfterSave();
-              onOpenChange(false);
+              handleOpenChange(false);
               onSaved?.();
             } else {
               toast.error(retry.message || tCommon("errorDescription"));
@@ -321,6 +471,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           },
         });
       }
+      if (res.result && res.data) return finishCreation(res.data, values);
       return res;
     },
     onSuccess: (data) => {
@@ -333,7 +484,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
         );
       }
       invalidateAfterSave();
-      onOpenChange(false);
+      handleOpenChange(false);
       onSaved?.();
     },
   });
@@ -344,6 +495,19 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     form.setValue("partnerId", NONE_VALUE, { shouldValidate: true });
     form.setValue("provinceId", NONE_VALUE);
     form.setValue("companyName", sample.companyName, { shouldValidate: true });
+    form.setValue(
+      "contacts",
+      canCreateContactDirectory
+        ? [
+            {
+              ...newContactDraft(),
+              name: sample.contactName,
+              phone: sample.phone,
+              email: sample.email,
+            },
+          ]
+        : [newContactDraft()],
+    );
     form.setValue("contactName", sample.contactName);
     form.setValue("email", sample.email);
     form.setValue("phone", sample.phone);
@@ -380,28 +544,42 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
     return options;
   })();
 
+  let submitLabel = isEdit ? tCommon("save") : tCommon("create");
+  if (createdLead) submitLabel = t("createFlow.resume");
+
   const formId = isEdit ? "crm-lead-edit-form" : "crm-lead-create-form";
 
   return (
     <FormDrawer
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(nextOpen) => {
+        if (!isPending) handleOpenChange(nextOpen);
+      }}
       title={isEdit ? t("leads.editTitle") : t("leads.createTitle")}
-      description={isEdit ? undefined : t("leads.createDescription")}
       icon={<UserPlus className="size-4" aria-hidden />}
       footer={
         <>
-          {!isEdit && (
-            <AppButton type="button" variant="outline" onClick={handleAutofill}>
+          {ENV.IS_LOCAL && !isEdit && !createdLead && (
+            <AppButton
+              type="button"
+              variant="outline"
+              disabled={isPending}
+              onClick={handleAutofill}
+            >
               <Sparkles className="size-4" aria-hidden />
               {t("common.autofill")}
             </AppButton>
           )}
-          <AppButton type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          <AppButton
+            type="button"
+            variant="outline"
+            disabled={isPending}
+            onClick={() => handleOpenChange(false)}
+          >
             {tCommon("cancel")}
           </AppButton>
           <AppButton type="submit" form={formId} variant="default" loading={isPending}>
-            {isEdit ? tCommon("save") : tCommon("create")}
+            {submitLabel}
           </AppButton>
         </>
       }
@@ -416,219 +594,279 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           }}
           className="space-y-5"
         >
-          {/* Vùng 1: Thông tin riêng của Tiềm năng (Lead) */}
-          <section className="border-border bg-card space-y-4 rounded-2xl border p-4">
-            <header className="flex items-center gap-2.5">
-              <span className="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg">
-                <UserPlus className="size-4" aria-hidden />
-              </span>
-              <h3 className="text-foreground text-sm font-bold">{t("leads.sections.leadInfo")}</h3>
-            </header>
-
-            <InputField
-              name="name"
-              label={t("leads.fields.name")}
-              placeholder={t("leads.placeholders.name")}
-            />
-
-            <SelectField
-              name="needDescription"
-              tooltip={t("tooltips.leadNeed")}
-              label={t("leads.fields.needDescription")}
-              options={[
-                { value: NONE_VALUE, label: t("common.noneOption") },
-                ...CRM_LEAD_NEED_TYPES.map((value) => ({
-                  value,
-                  label: t(`enums.leadNeed.${value}`),
-                })),
-              ]}
-            />
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <SelectField
-                name="source"
-                tooltip={t("tooltips.source")}
-                label={t("leads.fields.source")}
-                required
-                options={CRM_LEAD_SOURCES.map((value) => ({
-                  value,
-                  label: t(`enums.leadSource.${value}`),
-                }))}
-              />
-              <SelectField
-                name="priority"
-                tooltip={t("tooltips.priority")}
-                label={t("leads.fields.priority")}
-                required
-                options={CRM_LEAD_PRIORITIES.map((value) => ({
-                  value,
-                  label: t(`enums.priority.${value}`),
-                }))}
-              />
-            </div>
-
-            {isEdit && (
-              <SelectField
-                name="status"
-                tooltip={t("tooltips.leadStatus")}
-                label={t("leads.fields.status")}
-                required
-                options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
-                  value,
-                  label: t(`enums.leadStatus.${value}`),
-                }))}
-              />
-            )}
-
-            {!isEdit && (
-              <DatePickerField
-                name="createdAt"
-                tooltip={tTip("crm.leadCreatedAt")}
-                label={t("leads.fields.createdAtLead")}
-                minDate={CRM_DATE_MIN}
-                maxDate={CRM_DATE_MAX}
-              />
-            )}
-
-            <TextareaField
-              name="notes"
-              placeholder={tPh("notes")}
-              label={t("leads.fields.notes")}
-              rows={2}
-            />
-          </section>
-
-          {/* Vùng 2: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
-          <section className="border-primary/25 bg-brand-soft/20 space-y-4 rounded-2xl border p-4">
-            <header className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5">
-                <span className="bg-brand-soft text-primary mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg">
-                  <Building2 className="size-4" aria-hidden />
+          {createdLead && (
+            <p
+              role="status"
+              className="border-warning/50 bg-warning-soft/25 rounded-2xl border p-4 text-sm"
+            >
+              {isPending ? t("createFlow.savingContacts") : t("createFlow.leadSaved")}
+            </p>
+          )}
+          <fieldset
+            disabled={Boolean(createdLead) || isPending}
+            inert={Boolean(createdLead) || isPending}
+            className="space-y-5"
+          >
+            {/* Vùng 1: Thông tin riêng của Tiềm năng (Lead) */}
+            <section className="border-border bg-card space-y-4 rounded-2xl border p-4">
+              <header className="flex items-center gap-2.5">
+                <span className="text-muted-foreground shrink-0">
+                  <UserPlus className="size-4" aria-hidden />
                 </span>
-                <div className="min-w-0">
-                  <h3 className="text-foreground text-sm font-bold">
-                    {t("leads.sections.customerInfo")}
-                  </h3>
-                  <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
-                    {isNewCustomer
-                      ? t("leads.sections.customerInfoNewDesc")
-                      : t("leads.sections.customerInfoExistingDesc")}
-                  </p>
-                </div>
-              </div>
-              <StatusBadge
-                tone={isNewCustomer ? "warning" : "info"}
-                className="shrink-0 whitespace-nowrap"
-              >
-                {isNewCustomer
-                  ? t("leads.sections.customerDraftBadge")
-                  : t("leads.sections.customerLinkedBadge")}
-              </StatusBadge>
-            </header>
+                <h3 className="text-foreground text-sm font-bold">
+                  {t("leads.sections.leadInfo")}
+                </h3>
+              </header>
 
-            {canReadPartners && (
-              <div className="space-y-1.5">
-                <SelectField
-                  name="partnerId"
-                  tooltip={t("tooltips.leadPartner")}
-                  label={t("leads.fields.partner")}
-                  searchable
-                  options={partnerOptions}
-                  onValueChange={(value) => void handlePartnerChange(value)}
-                />
-                {selectedCustomer ? (
-                  <p className="text-muted-foreground text-xs">
-                    {t("leads.hints.partnerSelected", { name: selectedCustomer.label })}
-                  </p>
-                ) : isEdit && lead?.partnerStatus === "DRAFT" ? (
-                  <p className="text-muted-foreground text-xs">
-                    {t("leads.hints.partnerDraftSync")}
-                  </p>
-                ) : null}
-              </div>
-            )}
-
-            {showProvincePicker && (
-              <div className="space-y-1.5">
-                <SelectField
-                  name="provinceId"
-                  tooltip={t("tooltips.leadProvince")}
-                  label={t("customers.fields.province")}
-                  searchable
-                  options={[
-                    { value: NONE_VALUE, label: t("common.noneOption") },
-                    ...provinces.map((province) => ({
-                      value: String(province.id),
-                      label: province.name,
-                    })),
-                  ]}
-                />
-                <p className="text-muted-foreground text-xs">{t("leads.hints.provinceForDt")}</p>
-              </div>
-            )}
-
-            <InputField
-              name="companyName"
-              placeholder={tPh("companyName")}
-              label={t("leads.fields.companyName")}
-              required={isNewCustomer && !hasProvinceSelected}
-              helperText={
-                !isNewCustomer
-                  ? t("leads.hints.inheritFromCustomer")
-                  : hasProvinceSelected
-                    ? t("leads.hints.companyNameFromProvince")
-                    : undefined
-              }
-            />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <InputField
-                name="contactName"
-                placeholder={tPh("personName")}
-                label={t("leads.fields.contactName")}
-                helperText={!isNewCustomer ? t("leads.hints.inheritFromCustomer") : undefined}
+                name="name"
+                label={t("leads.fields.name")}
+                placeholder={t("leads.placeholders.name")}
               />
-              <InputField name="phone" placeholder={tPh("phone")} label={t("leads.fields.phone")} />
-            </div>
-            <InputField
-              name="email"
-              placeholder={tPh("email")}
-              label={t("leads.fields.email")}
-              type="email"
-            />
-            {(industries.length > 0 || owners.length > 0) && (
+
+              <SelectField
+                name="needDescription"
+                tooltip={t("tooltips.leadNeed")}
+                label={t("leads.fields.needDescription")}
+                options={[
+                  { value: NONE_VALUE, label: t("common.noneOption") },
+                  ...CRM_LEAD_NEED_TYPES.map((value) => ({
+                    value,
+                    label: t(`enums.leadNeed.${value}`),
+                  })),
+                ]}
+              />
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {industries.length > 0 && (
-                  <MultiSelectField<LeadFormValues>
-                    name="industryIds"
-                    tooltip={t("tooltips.leadIndustry")}
-                    showSelectAll
-                    label={t("leads.fields.industry")}
-                    options={industries.map((item) => ({ value: item.id, label: item.label }))}
-                    placeholder={t("leads.hints.industryPlaceholder")}
-                    searchPlaceholder={t("leads.hints.industrySearch")}
-                    emptyText={t("leads.hints.industryEmpty")}
-                    helperText={
-                      !isEdit && !isNewCustomer
-                        ? t("leads.hints.industryInheritFromCustomer")
-                        : t("leads.hints.industryPrimary")
-                    }
-                  />
-                )}
-                {owners.length > 0 && (
+                <SelectField
+                  name="source"
+                  tooltip={t("tooltips.source")}
+                  label={t("leads.fields.source")}
+                  required
+                  options={CRM_LEAD_SOURCES.map((value) => ({
+                    value,
+                    label: t(`enums.leadSource.${value}`),
+                  }))}
+                />
+                <SelectField
+                  name="priority"
+                  tooltip={t("tooltips.priority")}
+                  label={t("leads.fields.priority")}
+                  required
+                  options={CRM_LEAD_PRIORITIES.map((value) => ({
+                    value,
+                    label: t(`enums.priority.${value}`),
+                  }))}
+                />
+              </div>
+
+              {isEdit && (
+                <SelectField
+                  name="status"
+                  tooltip={t("tooltips.leadStatus")}
+                  label={t("leads.fields.status")}
+                  required
+                  options={CRM_EDITABLE_LEAD_STATUSES.map((value) => ({
+                    value,
+                    label: t(`enums.leadStatus.${value}`),
+                  }))}
+                />
+              )}
+
+              {!isEdit && (
+                <DatePickerField
+                  name="createdAt"
+                  tooltip={tTip("crm.leadCreatedAt")}
+                  label={t("leads.fields.createdAtLead")}
+                  minDate={CRM_DATE_MIN}
+                  maxDate={CRM_DATE_MAX}
+                />
+              )}
+
+              <TextareaField
+                name="notes"
+                placeholder={tPh("notes")}
+                label={t("leads.fields.notes")}
+                rows={2}
+              />
+            </section>
+
+            {/* Vùng 2: Thông tin Khách hàng — các trường này tự lưu / đồng bộ sang bản ghi Customer */}
+            <section className="border-primary/50 bg-brand-soft/20 space-y-4 rounded-2xl border p-4">
+              <header className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2.5">
+                  <span className="text-primary mt-0.5 shrink-0">
+                    <Building2 className="size-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-foreground text-sm font-bold">
+                      {t("leads.sections.customerInfo")}
+                    </h3>
+                  </div>
+                </div>
+                <StatusBadge
+                  tone={isNewCustomer ? "warning" : "info"}
+                  className="shrink-0 whitespace-nowrap"
+                >
+                  {isNewCustomer
+                    ? t("leads.sections.customerDraftBadge")
+                    : t("leads.sections.customerLinkedBadge")}
+                </StatusBadge>
+              </header>
+
+              {canReadPartners && (
+                <div className="space-y-1.5">
                   <SelectField
-                    name="ownerUserId"
-                    tooltip={t("tooltips.owner")}
-                    label={t("leads.fields.owner")}
+                    name="partnerId"
+                    tooltip={t("tooltips.leadPartner")}
+                    label={t("leads.fields.partner")}
+                    searchable
+                    options={partnerOptions}
+                    onValueChange={(value) => void handlePartnerChange(value)}
+                  />
+                  {selectedCustomer ? (
+                    <p className="text-muted-foreground text-xs">
+                      {t("leads.hints.partnerSelected", { name: selectedCustomer.label })}
+                    </p>
+                  ) : isEdit && lead?.partnerStatus === "DRAFT" ? (
+                    <p className="text-muted-foreground text-xs">
+                      {t("leads.hints.partnerDraftSync")}
+                    </p>
+                  ) : null}
+                </div>
+              )}
+
+              {showProvincePicker && (
+                <div className="space-y-1.5">
+                  <SelectField
+                    name="provinceId"
+                    tooltip={t("tooltips.leadProvince")}
+                    label={t("customers.fields.province")}
                     searchable
                     options={[
-                      { value: NONE_VALUE, label: t("common.selfDefaultOption") },
-                      ...owners.map((item) => ({ value: String(item.id), label: item.label })),
+                      { value: NONE_VALUE, label: t("common.noneOption") },
+                      ...provinces.map((province) => ({
+                        value: String(province.id),
+                        label: province.name,
+                      })),
                     ]}
                   />
-                )}
-              </div>
-            )}
-          </section>
+                  <p className="text-muted-foreground text-xs">{t("leads.hints.provinceForDt")}</p>
+                </div>
+              )}
+
+              <InputField
+                name="companyName"
+                placeholder={tPh("companyName")}
+                label={t("leads.fields.companyName")}
+                required={isNewCustomer && !hasProvinceSelected}
+                helperText={
+                  !isNewCustomer
+                    ? t("leads.hints.inheritFromCustomer")
+                    : hasProvinceSelected
+                      ? t("leads.hints.companyNameFromProvince")
+                      : undefined
+                }
+              />
+              {isNewCustomer && !isEdit ? (
+                <InputField<LeadFormValues>
+                  name="representativeName"
+                  label={t("customers.fields.representativeName")}
+                  placeholder={tPh("personName")}
+                  maxLength={200}
+                  disabled={!canCreateContactDirectory}
+                  helperText={
+                    !canCreateContactDirectory
+                      ? t("createFlow.noRepresentativePermission")
+                      : undefined
+                  }
+                />
+              ) : (
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    htmlFor="lead-company-representative"
+                    label={t("customers.fields.representativeName")}
+                    tooltip={t("createFlow.representativeReadOnly")}
+                  />
+                  <output
+                    id="lead-company-representative"
+                    className="text-foreground block py-2 text-sm font-semibold wrap-anywhere"
+                  >
+                    {companyQuery.data?.representativeName || "—"}
+                  </output>
+                  {companyQuery.isError && (
+                    <ErrorState
+                      error={companyQuery.error}
+                      onRetry={() => void companyQuery.refetch()}
+                    />
+                  )}
+                </div>
+              )}
+              {!canCreateContactDirectory && (
+                <>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <InputField
+                      name="contactName"
+                      placeholder={tPh("personName")}
+                      label={t("leads.fields.contactName")}
+                      helperText={!isNewCustomer ? t("leads.hints.inheritFromCustomer") : undefined}
+                    />
+                    <InputField
+                      name="phone"
+                      placeholder={tPh("phone")}
+                      label={t("leads.fields.phone")}
+                    />
+                  </div>
+                  <InputField
+                    name="email"
+                    placeholder={tPh("email")}
+                    label={t("leads.fields.email")}
+                    type="email"
+                  />
+                </>
+              )}
+              {(industries.length > 0 || owners.length > 0) && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {industries.length > 0 && (
+                    <MultiSelectField<LeadFormValues>
+                      name="industryIds"
+                      tooltip={t("tooltips.leadIndustry")}
+                      showSelectAll
+                      label={t("leads.fields.industry")}
+                      options={industries.map((item) => ({ value: item.id, label: item.label }))}
+                      placeholder={t("leads.hints.industryPlaceholder")}
+                      searchPlaceholder={t("leads.hints.industrySearch")}
+                      emptyText={t("leads.hints.industryEmpty")}
+                      helperText={
+                        !isEdit && !isNewCustomer
+                          ? t("leads.hints.industryInheritFromCustomer")
+                          : t("leads.hints.industryPrimary")
+                      }
+                    />
+                  )}
+                  {owners.length > 0 && (
+                    <SelectField
+                      name="ownerUserId"
+                      tooltip={t("tooltips.owner")}
+                      label={t("leads.fields.owner")}
+                      searchable
+                      options={[
+                        { value: NONE_VALUE, label: t("common.selfDefaultOption") },
+                        ...owners.map((item) => ({ value: String(item.id), label: item.label })),
+                      ]}
+                    />
+                  )}
+                </div>
+              )}
+            </section>
+          </fieldset>
+          {canCreateContactDirectory && (
+            <ContactDraftFields
+              disabled={isPending}
+              savedIds={savedContactIds}
+              retainedDraftId={autoContactDraftId}
+            />
+          )}
         </form>
       </FormProvider>
     </FormDrawer>

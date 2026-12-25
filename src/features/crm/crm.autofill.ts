@@ -53,7 +53,7 @@ export const buildRandomLeadForm = (): {
 export const buildRandomCustomerForm = (): {
   name: string;
   taxCode: string;
-  contactName: string;
+  representativeName: string;
   email: string;
   phone: string;
   address: string;
@@ -67,7 +67,7 @@ export const buildRandomCustomerForm = (): {
   return {
     name: company,
     taxCode: `0${randomDigits(9)}`,
-    contactName: person.fullName,
+    representativeName: person.fullName,
     email: `billing.${suffix.toLowerCase()}@mebisoft-demo.vn`,
     phone: `09${randomDigits(8)}`,
     address: "Quận 1, TP. Hồ Chí Minh",

@@ -97,6 +97,7 @@
                 "Commission is no longer typed per month: the system sums the “Commission (one-off)” field of every Project, DX project and MebiOS opportunity Closed Won and books it once, in the month of the Start date (for MebiOS, the subscription's). Subscriptions added by hand, without Close Won, have no commission field. Commission rows typed earlier are no longer counted. Projects and DX projects can also be entered by %: Amount = pre-tax contract value × % ÷ 100 (rounded to the dong), and cost always uses the amount. MebiOS takes the amount only.",
                 "Cancelled projects / subscriptions still count their commission while the field has a value. Projects not in VND are not added here.",
                 "Expense groups you create yourself are merged into Other.",
+                "The Equipment & IoT group has been removed and can no longer be entered. A year that still has earlier figures keeps showing that row in the grid, and those figures still count in the Infrastructure slice so the total cost stays right.",
                 "A Year filter also includes expenses entered per year. A Month filter includes that month's expenses only.",
                 "Slice % = slice divided by total cost.",
                 "Each month’s Infrastructure & Cloud and Operations amounts are also allocated to the Projects & DX active that month by each project’s active days, as the suggested cost in each project’s Cost Breakdown (for projects that leave these two fields empty)."
@@ -679,15 +680,16 @@
               "title": "Project 360° — Project Information",
               "chart": "list",
               "input": [
-                "Project Management → open a project → General & Finance (name, industry, customer, customer representative, Sales, objective, timeline, status)",
-                "Project Management → open a project → Contract & Phases tab → Value excl. tax"
+                "Project Management → open a project → General & Finance (name, industry, customer, Project contacts, Sales, objective, timeline, status)",
+                "Project Management → open a project → Contract & Phases tab → Value excl. tax",
+                "CRM Management → Customer → Company Contacts"
               ],
               "formula": "Shows the 9 entered fields, no calculation",
               "calc": [
-                "9 fields: Project Name, Industry, Customer Name, Status, Sales Owner, Customer Representative, Value, Timeline, Project Goal.",
+                "9 fields: Project Name, Industry, Customer Name, Status, Sales Owner, Project Contacts, Value, Timeline, Project Goal.",
                 "Industry is the project's industry. A project without an industry, or a legacy project with several industries, shows —.",
-                "Customer Representative comes from the project's Customer representative field (up to 200 characters); empty shows —.",
-                "Editing a project without touching Industry / Representative keeps the stored values (including legacy multi-industry projects)."
+                "Editing without changing Industry / Project contacts preserves stored links. Clearing project contacts only unlinks them from this project, without deleting the company directory.",
+                "Project Contacts: select one or more people belonging to the selected customer in the project form. The selector is disabled without a customer; changing customer clears previous selections. Project Information shows one person per line as Name - Job Title; without a title, only the name is shown. It reads project.contacts; no assigned contacts shows —."
               ],
               "example": {
                 "inputs": [["Value excl. tax", "6.000.000.000"]],
@@ -768,7 +770,7 @@
               "formula": "Customer total = sum over all the customer's projects in the year",
               "calc": [
                 "3 blocks: Customer Information · Customer Totals · Customer Projects (donut by contract value).",
-                "Customer Information: sector, head office, Contact Person, phone and email come from Partners & Customers (Contact Person differs from the Customer Representative entered per project).",
+                "Customer Information reads sector, head office, Company representative, Company phone and Company email from the customer profile. Contacts assigned to this project appear separately in Project 360°.",
                 "Customer Totals: Total Value, Total Collected (cash received, not recognised revenue), Total Cost and Total Profit = Total Collected − Total Cost, summed over the customer's projects at the cutoff date.",
                 "If any of the customer's projects is missing a figure, that total shows 0. A customer with several currencies gets one set of 4 boxes per currency, never mixed."
               ],
@@ -1166,7 +1168,7 @@
               "formula": "MRR and Revenue come directly from the API for each customer of the selected product.",
               "calc": [
                 "The All, Existing, New, Renewal Due and Churned tabs filter the list. Counts come from the API. Tabs with zero customers are disabled except the selected tab. Missing counts show 0.",
-                "Each card shows the name, status, industry, contact, plan and subscription dates. Missing values show —.",
+                "Each card shows the name, status, industry, company representative, plan and subscription dates. Missing values show —.",
                 "MRR and Revenue display in billions of VND. Clicking a card opens the customer detail when a valid ID and CrmCustomer.Read permission are available."
               ],
               "example": {
@@ -1528,14 +1530,16 @@
               "title": "Project 360° — Project Information",
               "chart": "list",
               "input": [
-                "Project Management → Digital Transformation → open project → General Info & Finance (Project name, Industry, Digital transformation customer, Customer representative, Sales, Objective, Timeline, Status)",
-                "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax"
+                "Project Management → Digital Transformation → open project → General Info & Finance (Project name, Industry, Digital transformation customer, Project contacts, Sales, Objective, Timeline, Status)",
+                "Project Management → Digital Transformation → open project → Contract & Phases → Value before tax",
+                "CRM Management → Customer → Company Contacts"
               ],
               "formula": "Shows what was entered, no calculation",
               "calc": [
-                "9 items: Project Name, Industry, Customer Name, Sales Owner, Customer Representative, Value, Timeline, Project Goal, Status.",
+                "9 items: Project Name, Industry, Customer Name, Sales Owner, Project Contacts, Value, Timeline, Project Goal, Status.",
                 "Industry is the project's industry. A project without an industry, or a legacy project with several industries, shows —.",
-                "Timeline prefers actual dates, else planned ones. An empty Goal falls back to Description."
+                "Timeline prefers actual dates, else planned ones. An empty Goal falls back to Description.",
+                "Project Contacts: select one or more people belonging to the selected customer in the project form. The selector is disabled without a customer; changing customer clears previous selections. Project Information shows one person per line as Name - Job Title; without a title, only the name is shown. It reads project.contacts; no assigned contacts shows —."
               ],
               "example": {
                 "inputs": [["Value before tax", "6.000.000.000"]],
@@ -1610,7 +1614,7 @@
               "title": "Customer 360°",
               "chart": "donut",
               "input": [
-                "System Settings → CRM Management → Customer (Province, contact, phone, email)",
+                "System Settings → CRM Management → Customer (Province, Company representative, Company phone, Company email)",
                 "Project Management → Digital Transformation → open project → Contract & Phases (of every project of the same customer)"
               ],
               "formula": "Customer total = sum over all projects of the same customer",
@@ -1789,7 +1793,7 @@
               "input": [
                 "System Settings → Data Entry → Document Management → Documents tab → turn on “AI may read”",
                 "System Settings → CRM Management → Customer / Lead / Opty (customers, needs, opportunities): read by the AI for sales consulting",
-                "Document folders synced from SharePoint: level-1 folders are solution groups (L1), level-2 folders are subsystems (L2), deeper folders and documents are features and product documents (L3)",
+                "Document folders synced from SharePoint: solution groups by industry, subsystems, features and product documents. Folders have no L1/L2/L3 level: the level belongs to a proposal",
                 "Question box → microphone icon: speak instead of typing"
               ],
               "formula": "The AI reads only documents with “AI may read” on that you are allowed to see; customer data follows your CRM permissions",
@@ -1802,16 +1806,16 @@
                 "When the AI creates a file (Word, Excel, PowerPoint, PDF), the reply shows a file card with a “Download” button; the card is still there when you reopen the conversation. Only the person who asked can download it.",
                 "Documents in an answer: click “+N more” to see everything the AI found. In a table of documents, click a name to open it (Word, Excel and PowerPoint files synced from SharePoint open in SharePoint, other files open in the browser), or click the download icon at the end of the row. Project files cannot be opened from this table yet.",
                 "Name cards: attach photos of name cards and ask the AI to look them up. It reads each card, checks it against customers and leads, searches the internet for the company (industry, size, recent news) with source links, then suggests next steps. Check names and phone numbers yourself, because the AI can misread text in a photo.",
-                "Documents for a customer: the AI makes a Word file at the level you name, or picks one from the customer's needs. L1 (whole solution): several subsystems and how they work together. L2 (subsystem): one subsystem and how it works with the system the customer already has. L3: follows the order and content of the product's slide deck in the library. After the file, the AI writes a summary, a connection diagram (L1, L2) and next steps. If the request is unclear, it asks with a form and does not create a file yet.",
+                "Documents for a customer: the AI makes a Word file at the level you name, or picks one from the customer's needs. L1 (whole solution): several subsystems and how they work together, for a customer with no system or who wants to replace it all. L2 (added subsystems): one or more subsystems added to the system the customer already has. L3 (custom feature): one specific feature on a subsystem Mebisoft delivered or on the customer's own system. After the file, the AI writes a summary, a connection diagram (L1, L2) and next steps. If the request is unclear, it asks with a form and does not create a file yet.",
                 "Ask for revenue by week, month, quarter or year: the AI reads the same Revenue figure as the Revenue (5-slice donut) block on 1.1 Executive for each period (by default the last 6 months, 8 weeks, 4 quarters or 3 years; at most 24 periods), then draws a chart, table or KPI cards. Requires permission to view the executive overview.",
                 "Ask about other users: the AI searches by full name, nickname, username or email (up to 20 people) and shows their role, direct manager and HR details when available. Requires permission to view the user list.",
-                "Sales consulting: ask about a customer and the AI searches customers and leads by name or industry, then reads the profile: needs, software in use, opportunities, revenue, SaaS subscriptions. A customer already using the company's software or projects gets an upsell proposal; a new customer or one without software gets a digital transformation roadmap from L1 to L3. Requires permission to view customers or leads.",
-                "Solution catalog: the AI reads the company document folder tree (level 1 = L1 solution group, level 2 = L2 subsystem, deeper = L3 features and documents, listing at most 300 documents) together with the SaaS subscription packages. Only documents with “AI may read” on that you are allowed to see are included.",
+                "Sales consulting: ask about a customer and the AI searches customers and leads by name or industry, then reads the profile: needs, software in use, opportunities, revenue, SaaS subscriptions. The AI always makes a proposal that fits the need, also when the customer already uses the company's software. Each customer's priority comes with its reason. For an upgrade path, ask for it, e.g. “Suggest an upgrade path for this customer”: the AI starts from the solution the customer agreed to or the software in use, and suggests which subsystems or features to add, what they improve and when to do it. Requires permission to view customers or leads.",
+                "Solution catalog: the AI reads the company document folder tree (solution groups, subsystems, features and documents, listing at most 300 documents) together with the SaaS subscription packages. Only documents with “AI may read” on that you are allowed to see are included.",
                 "Document content search: every 30 minutes the system sends new or changed documents with “AI may read” on (PDF, Word, Excel, PowerPoint, text files) to ContextHub, Mebisoft's knowledge store, at most 40 documents per run. The AI finds matching passages there by meaning and by keyword, only in documents you are allowed to see, and cites the source document. Emails and phone numbers in the passages may be hidden. Documents not indexed yet, or while ContextHub is unavailable, can still be found by title and description. Turning “AI may read” off or deleting a document removes the ContextHub copy on the next run; the AI stops seeing the document as soon as it is turned off.",
-                "Consulting plan: the AI gathers the results into a “Consulting plan: <customer>” card with the systems in use, needs (with priority), proposed solutions by level L1/L2/L3 and package, a roadmap of stage blocks joined by arrows (side by side on a wide screen, scroll sideways when there are 4 or more; stacked on a phone), discovery questions, documents to send (click to open) and the next step.",
+                "Consulting plan: the AI gathers the results into a “Consulting plan: <customer>” card with the systems in use, needs (with priority), the proposed solution with its level L1/L2/L3, its subsystems and package, delivery stages (when split by budget or time) as blocks joined by arrows (side by side on a wide screen, scroll sideways when there are 4 or more; stacked on a phone), discovery questions, documents to send (click to open) and the next step.",
                 "The AI can show results as tables, charts, cards, lists, comparisons, steps, timelines or consulting plans. When it needs you to choose or fill in details (a form or a confirmation), the reply pauses until you press a button.",
                 "Sending email: once drafted, the AI shows a “Send this email?” card with To, Cc, Subject, Attachments and the body. The email is sent only when you press “Send email”; pressing “Don't send” cancels it. Up to 5 attachments, 7 MB in total. On servers with a recipient allowlist, addresses outside it are blocked and the AI reports the email was not sent. Sending several emails at once (for example documents to several customers): the AI shows one “Send these N emails?” card listing each email; pressing “Send N emails” sends them all, each only to its own recipients, at most 10 emails at a time, and the AI reports which were sent and which were not.",
-                "While replying, the AI shows a single “Working...” line; when it finishes, the line changes to “Done · N steps”. Click the line to see what the AI searched and read; click a document name to open it. A document the AI could not open is in the same list, with the reason: the file is missing from storage (upload it again), file storage returned an error, or the document does not exist or you do not have access to it. The line “File too large, not read” means the AI has not read that file (PDF over 10 MB, image over 5 MB, Word, Excel or PowerPoint over 100 MB).",
+                "While replying, the AI shows a single “Working...” line; when it finishes, the line changes to “Done · N steps”. Click the line to see what the AI searched and read; click a document name to open it. A document the AI could not open is in the same list, with the reason: the file is missing from storage (upload it again), file storage returned an error, or the document does not exist or you do not have access to it. The line “File too large, not read” means the AI has not read that file (image over 5 MB; PDF, Word, Excel or PowerPoint over 100 MB). For a PDF over 10 MB the AI reads the text only, not the pictures; for a PDF with only scanned pages it says there is no text to read.",
                 "On an error the screen states the cause (AI rate limiting, reply too slow, service not ready) and puts the question back in the input box to resend."
               ],
               "example": {
@@ -2005,7 +2009,8 @@
                 "Demand type Project or Digital transformation: creates (or links) a project in status Planned.",
                 "Demand type MebiOS: creates (or links) a subscription. A Product and a plan are required.",
                 "A Draft customer becomes Active, with Onboard date = close date.",
-                "The opty moves to stage Closed won, and Expected value = the closing value."
+                "The opty moves to stage Closed won, and Expected value = the closing value.",
+                "When a new company is created from a Lead or Close Won, the backend creates a directory contact from the Lead name/phone/email and assigns it to the new project when applicable. Company representative stays empty until entered separately."
               ],
               "example": {
                 "inputs": [
@@ -2016,6 +2021,42 @@
                   ["Module 3 · MebiOS", "+1 subscription", 1],
                   ["Customer Mix", "+1 Active", 1],
                   ["Won", "+1 opty", 1]
+                ]
+              }
+            },
+            {
+              "key": "companyContacts",
+              "title": "Company Representative & Contact Directory",
+              "chart": "list",
+              "input": [
+                "System Settings → CRM Management → Customer → Add Customer opens a full page to enter company details, Company representative and Company Contacts before saving.",
+                "CRM Management → Lead → Create Lead keeps the drawer and supports contact entry before saving when customer directory access is available.",
+                "Company profile or customer edit drawer → Company Contacts supports quick additions, edits and deletions.",
+                "Create / Edit Project → choose a Customer → Project Contacts: select one or more people, or use Quick Add Contact (requires CrmCustomer.Update or Partner.Update).",
+                "Opportunity → Close Won → Create New Project: select Project Contacts in the drawer; use Quick Add Contact if the directory is empty."
+              ],
+              "formula": "Displays company and directory data directly, with no calculation.",
+              "calc": [
+                "Each company has one Company representative: an optional name of up to 200 characters. Company phone and email are separate details.",
+                "Each contact has Full name (required, up to 200 characters), Job title (100), Phone (32), Email (254, valid format) and Notes (500). Multiple contacts are supported. Enter contacts while creating the customer; completely empty groups are skipped.",
+                "Deleting a company contact hides that person from every linked project. To remove a person from one project only, deselect them in Project contacts and save the project.",
+                "Lead keeps its original Contact person field for the initial lead contact; it does not identify the company representative.",
+                "One Create action saves the lead/customer first, then each contact. The form currently maps its first contact to legacy creation fields for API compatibility without designating a primary contact; if the backend already created that person for a new company, job title and notes update the same directory record.",
+                "If additional details are not fully saved, the form retains inputs and offers Continue saving. The main record and contacts already saved successfully in the form session are not created again; main record details are locked. Leaving the page or closing the drawer ends this retry session.",
+                "In the Create Lead drawer, Customer Information includes Company representative (name only, up to 200 characters) for a new company. The frontend creates the lead/company first, then updates the company representative and saves contacts. Customer read and update access are required. Existing companies show their representative read-only; contact names are never used as the representative.",
+                "Lead detail displays Company Representative and all Company Contacts directly from the Lead detail response (representativeName, contacts). No contact is marked as primary or initial, and no extra company profile or directory request is made. This list is read-only under Lead read access.",
+                "Options come from GET /api/projects/customers/{customerId}/contacts under Project.Read. Quick Add saves the person to the company immediately and selects them; Save Project persists that link. Cancelling the project form does not delete the new company contact. Changing customer clears selections. Lead-to-Opty conversion does not attach the entire directory to a project; a customer with zero contacts may still have a project without contacts.",
+                "Close Won creates the project first, then saves the chosen contacts using the latest project revision. Selecting requires Project.Read and Project.Update; Quick Add also requires CrmCustomer.Update or Partner.Update. An untouched picker preserves backend-assigned contacts. If step two fails, Continue Saving Contacts retries without closing again; saved closing details are locked. After closing the drawer, finish contact selection in the project. Linking an existing project leaves its contacts unchanged. Quick Add saves company contacts immediately even if closing is cancelled.",
+                "Opportunity detail, including Closed Won, displays Company Representative and all Company Contacts like Lead detail. It reads representativeName and contacts directly from the opportunity detail API under opportunity read access. Contacts are read-only, no primary contact is inferred, and no extra company profile/directory call is made. This is the list returned for the opportunity, not an inferred list of selected project contacts."
+              ],
+              "example": {
+                "inputs": [
+                  ["Company representative", "Nguyễn Văn An"],
+                  ["Contacts", "Trần Thị Bình, Lê Văn Minh"]
+                ],
+                "outputs": [
+                  ["Company Representative", "Nguyễn Văn An", 1],
+                  ["Company Contacts", "Trần Thị Bình, Lê Văn Minh", 2]
                 ]
               }
             }

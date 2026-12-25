@@ -19,7 +19,7 @@ export const partnerSchema = z.object({
     .trim()
     .min(1, "Vui lòng chọn trạng thái.")
     .max(50, "Trạng thái tối đa 50 ký tự."),
-  contactName: optionalText(200, "Tên người liên hệ tối đa 200 ký tự."),
+  representativeName: optionalText(200, "Tên người đại diện tối đa 200 ký tự."),
   email: z
     .string()
     .trim()

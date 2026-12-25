@@ -18,7 +18,7 @@ export interface SaasCustomer360Item {
   products: string;
   since: string;
   expiryDate: string;
-  contactName: string;
+  representativeName: string;
 }
 
 export interface SaasProductItem {
@@ -139,7 +139,7 @@ const buildCustomerDirectory = (
     products: `${productName}, MebiOS`,
     since: "03/2024",
     expiryDate: "31/12/2026",
-    contactName: "Lê Quốc Anh – Phó TGĐ",
+    representativeName: "Lê Quốc Anh – Phó TGĐ",
   },
   {
     id: `${productCode.toLowerCase()}-c2`,
@@ -153,7 +153,7 @@ const buildCustomerDirectory = (
     products: productName,
     since: "09/2026",
     expiryDate: "30/09/2027",
-    contactName: "Trần Thu Hà – Giám đốc Vận hành",
+    representativeName: "Trần Thu Hà – Giám đốc Vận hành",
   },
   {
     id: `${productCode.toLowerCase()}-c3`,
@@ -167,7 +167,7 @@ const buildCustomerDirectory = (
     products: `${productName}, Data Warehouse`,
     since: "01/2025",
     expiryDate: "15/12/2026",
-    contactName: "Phạm Minh Tuấn – Giám đốc CNTT",
+    representativeName: "Phạm Minh Tuấn – Giám đốc CNTT",
   },
   {
     id: `${productCode.toLowerCase()}-c4`,
@@ -181,7 +181,7 @@ const buildCustomerDirectory = (
     products: productName,
     since: "05/2024",
     expiryDate: "31/08/2026",
-    contactName: "Nguyễn Hoàng Nam – Trưởng phòng KD",
+    representativeName: "Nguyễn Hoàng Nam – Trưởng phòng KD",
   },
 ];
 

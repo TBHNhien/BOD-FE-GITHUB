@@ -87,10 +87,12 @@ export const projectSchema = z
     managerUserId: z.string(),
     // Dự án cũ nhiều lĩnh vực vẫn lưu được: không đổi ô này thì không gửi `industryIds` (BE giữ nguyên).
     industryId: z.string(),
-    customerRepresentativeName: z
-      .string()
-      .trim()
-      .max(200, "Tên đại diện khách hàng tối đa 200 ký tự."),
+    contactIds: z
+      .array(z.number().int().positive())
+      .refine(
+        (ids) => new Set(ids).size === ids.length,
+        "Danh sách người liên hệ không được trùng lặp.",
+      ),
     salesUserIds: z.array(z.number().int().positive()),
     /** Chỉ chứa vai trò đã gán hoặc người dùng đã nhập; vai trò chưa nhập coi như 0 người. */
     resources: z.record(z.string(), resourceRowSchema),
@@ -128,6 +130,10 @@ export const projectSchema = z
     /** Chỉ dùng khi mở khóa ACCEPTED/CANCELLED — không gửi trong PUT project. */
     statusChangeReason: z.string().trim().max(2000, "Lý do tối đa 2000 ký tự."),
   })
+  .refine((data) => data.contactIds.length === 0 || Number(data.customerPartnerId) > 0, {
+    message: "Vui lòng chọn khách hàng cho dự án trước khi gắn người liên hệ.",
+    path: ["contactIds"],
+  })
   .refine(
     (data) => !data.startDate || !data.plannedEndDate || data.plannedEndDate >= data.startDate,
     {
@@ -158,7 +164,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   customerPartnerId: "none",
   managerUserId: "none",
   industryId: "none",
-  customerRepresentativeName: "",
+  contactIds: [],
   salesUserIds: [],
   resources: {},
   architectureType: "none",
@@ -185,7 +191,8 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   Description: "description",
   CustomerPartnerId: "customerPartnerId",
   ManagerUserId: "managerUserId",
-  CustomerRepresentativeName: "customerRepresentativeName",
+  ContactIds: "contactIds",
+  contactIds: "contactIds",
   IndustryIds: "industryId",
   SalesUserIds: "salesUserIds",
   Resources: "resources",
@@ -256,7 +263,7 @@ const industryFormValueOf = (industries: readonly { id: number }[]) => {
 };
 
 /**
- * FE_PROJECT_360_MAPPING.md — sửa (có `current`): chỉ gửi `industryIds` / `customerRepresentativeName`
+ * Sửa (có `current`): chỉ gửi `industryIds` / `contactIds`
  * khi người dùng đổi so với bản đang lưu, để không xoá nhầm (VD dự án cũ nhiều lĩnh vực → không gửi `[]`).
  * Tạo mới (không có `current`): gửi đủ.
  */
@@ -266,9 +273,11 @@ const profileFieldsOf = (
   current?: ProjectDetail,
 ) => {
   const industryChanged = !current || values.industryId !== industryFormValueOf(current.industries);
-  const representative = values.customerRepresentativeName.trim();
-  const representativeChanged =
-    !current || representative !== (current.customerRepresentativeName ?? "").trim();
+  const currentContactIds = new Set((current?.contacts ?? []).map((contact) => contact.id));
+  const contactsChanged =
+    !current ||
+    values.contactIds.length !== currentContactIds.size ||
+    values.contactIds.some((id) => !currentContactIds.has(id));
   const commissionChanged = values.commissionAmount !== apiMoneyToInput(current?.commissionAmount);
   // BE từ chối trường lạ (400): chỉ gửi % khi BE đã trả `commissionPercent` trong chi tiết dự án.
   const percentSupported = current?.commissionPercent !== undefined;
@@ -286,7 +295,7 @@ const profileFieldsOf = (
           industryIds:
             values.industryId === "none" || !values.industryId ? [] : [Number(values.industryId)],
         }),
-    ...(representativeChanged ? { customerRepresentativeName: representative || null } : {}),
+    ...(contactsChanged ? { contactIds: values.contactIds } : {}),
     architectureType:
       values.architectureType === "none" ? null : emptyToNull(values.architectureType),
     technologyStack: values.technologyStack.trim(),
@@ -314,7 +323,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   customerPartnerId: record.customerPartnerId ? String(record.customerPartnerId) : "none",
   managerUserId: record.managerUserId ? String(record.managerUserId) : "none",
   industryId: industryFormValueOf(record.industries),
-  customerRepresentativeName: record.customerRepresentativeName ?? "",
+  contactIds: (record.contacts ?? []).map((contact) => contact.id),
   architectureType: record.architectureType || "none",
   technologyStack: record.technologyStack ?? "",
   objective: record.objective ?? "",

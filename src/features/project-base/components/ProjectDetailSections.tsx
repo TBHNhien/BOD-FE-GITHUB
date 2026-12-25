@@ -10,6 +10,7 @@ import {
   ChartPie,
   CircleDot,
   Coins,
+  Contact,
   Download,
   Eye,
   FileText,
@@ -177,6 +178,7 @@ export const Project360Section = ({
 }) => {
   const t = useTranslations("projectBase.detail");
   const tStatus = useTranslations("projects.status");
+  const tContacts = useTranslations("projects.contacts");
   const { project, contract, resourceBreakdown: team } = overview;
   const milestoneTimeline = useProjectPhaseMilestones(
     String(overview.projectId),
@@ -195,9 +197,15 @@ export const Project360Section = ({
     { icon: Building2, label: t("p360.client"), value: overview.customer?.name ?? NO_VALUE },
     { icon: Users, label: t("p360.sales"), value: sales.length > 0 ? sales.join(", ") : NO_VALUE },
     {
-      icon: UserRound,
-      label: t("p360.representative"),
-      value: project.customerRepresentativeName ?? NO_VALUE,
+      icon: Contact,
+      label: tContacts("title"),
+      value:
+        (project.contacts ?? [])
+          .map((contact) => {
+            const title = contact.title?.trim();
+            return title ? `${contact.name} - ${title}` : contact.name;
+          })
+          .join("\n") || NO_VALUE,
     },
     {
       icon: Coins,
@@ -246,7 +254,7 @@ export const Project360Section = ({
                   <f.icon aria-hidden className="text-primary size-4 shrink-0" />
                   {f.label}
                 </dt>
-                <dd className="text-foreground min-w-0 flex-1 text-sm leading-snug font-medium wrap-anywhere">
+                <dd className="text-foreground min-w-0 flex-1 text-sm leading-snug font-medium wrap-anywhere whitespace-pre-line">
                   {f.value}
                 </dd>
               </div>
@@ -346,7 +354,11 @@ export const CustomerSection = ({
       ? { icon: MapPin, label: t("customer.province"), value: c.provinceName ?? NO_VALUE }
       : { icon: Layers, label: t("customer.segment"), value: industryName ?? NO_VALUE },
     { icon: MapPin, label: t("customer.address"), value: c.address ?? NO_VALUE },
-    { icon: UserRound, label: t("customer.representative"), value: c.contactName ?? NO_VALUE },
+    {
+      icon: UserRound,
+      label: t("customer.representative"),
+      value: c.representativeName ?? NO_VALUE,
+    },
     { icon: Phone, label: "", value: c.phone ?? NO_VALUE },
     { icon: Mail, label: "", value: c.email ?? NO_VALUE },
   ];
@@ -519,14 +531,17 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
           title={t("costs.title")}
           titleIcon={ChartPie}
           ariaLabel={t("costs.aria")}
-          rows={cb.items.map((c) => ({
-            // Nhóm đang dùng chi phí đề xuất (BE chia từ Chi phí doanh nghiệp tháng) ghi rõ để BOD biết không phải số nhập tay.
-            label: c.isSuggested
-              ? t("costs.suggestedLabel", { name: t(`costs.groups.${COST_KEY[c.category]}`) })
-              : t(`costs.groups.${COST_KEY[c.category]}`),
-            value: num(c.amount) ?? 0,
-            text: `${money(c.amount, cb.currency)} (${formatDecimal(num(c.percentage) ?? 0)}%)`,
-          }))}
+          rows={cb.items
+            // Thiết bị & IoT đã bỏ (BOD 25/12/2026): dự án cũ còn tiền ở nhóm này thì vẫn hiện để các lát khớp tổng.
+            .filter((c) => c.category !== "EQUIPMENT_IOT" || (num(c.amount) ?? 0) > 0)
+            .map((c) => ({
+              // Nhóm đang dùng chi phí đề xuất (BE chia từ Chi phí doanh nghiệp tháng) ghi rõ để BOD biết không phải số nhập tay.
+              label: c.isSuggested
+                ? t("costs.suggestedLabel", { name: t(`costs.groups.${COST_KEY[c.category]}`) })
+                : t(`costs.groups.${COST_KEY[c.category]}`),
+              value: num(c.amount) ?? 0,
+              text: `${money(c.amount, cb.currency)} (${formatDecimal(num(c.percentage) ?? 0)}%)`,
+            }))}
           center={
             <Center value={money(cb.totalBreakdown, cb.currency)} label={t("costs.center")} />
           }

@@ -258,13 +258,16 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
         })),
       ]);
     }
-    const namesOf = (reason: "type" | "size") =>
+    const namesOf = (reason: "type" | "empty" | "size") =>
       rejected
         .filter((item) => item.reason === reason)
         .map((item) => item.name)
         .join(", ");
     if (rejected.some((item) => item.reason === "type")) {
       toast.error(tAi("imageErrors.badType", { names: namesOf("type") }));
+    }
+    if (rejected.some((item) => item.reason === "empty")) {
+      toast.error(tAi("imageErrors.empty", { names: namesOf("empty") }));
     }
     if (rejected.some((item) => item.reason === "size")) {
       toast.error(

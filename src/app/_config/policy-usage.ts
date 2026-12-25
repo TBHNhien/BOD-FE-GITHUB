@@ -13,6 +13,7 @@ export const CTA_GATED_POLICIES: readonly PolicyCode[] = [
   "Product.Delete",
   "AiAgent.Update",
   "Partner.Delete",
+  "Partner.Update",
   "CrmLead.Create",
   "CrmLead.Update",
   "CrmLead.Delete",

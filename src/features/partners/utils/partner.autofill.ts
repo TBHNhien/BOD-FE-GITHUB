@@ -8,6 +8,15 @@ import {
 } from "@/shared/utils/autofill.utils";
 import { PARTNER_STATUS, PARTNER_TYPE_PRESETS } from "../constants/partner.constants";
 import type { PartnerFormValues } from "../schemas/partner.schema";
+import type { PartnerContactFormValues } from "../schemas/partner-contact.schema";
+
+export const buildContactAutofillValues = (): PartnerContactFormValues => ({
+  name: randomPersonName().fullName,
+  title: "",
+  phone: randomPhoneNumber(),
+  email: randomEmail("example.com"),
+  notes: "",
+});
 
 const PARTNER_SAMPLE_NAMES = [
   "Công ty CP Năng lượng Xanh",
@@ -24,7 +33,7 @@ export const buildPartnerAutofillValues = (): PartnerFormValues => {
     name: `${getRandomItem(PARTNER_SAMPLE_NAMES)} ${suffix.slice(0, 2)}`,
     partnerType: getRandomItem(PARTNER_TYPE_PRESETS),
     status: PARTNER_STATUS.ACTIVE,
-    contactName: randomPersonName().fullName,
+    representativeName: randomPersonName().fullName,
     email: randomEmail("partner.example.vn"),
     phone: randomPhoneNumber(),
     address: randomStreetAddress(),

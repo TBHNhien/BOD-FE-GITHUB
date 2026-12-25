@@ -8,6 +8,9 @@ import {
   ArrowRight,
   ArrowRightLeft,
   BriefcaseBusiness,
+  Building2,
+  Contact,
+  UserRound,
   CalendarClock,
   Pencil,
   Tag,
@@ -27,6 +30,7 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { CompanyContactList } from "@/features/partners";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_NEED_TYPE_TONE,
@@ -136,12 +140,10 @@ export const CrmLeadDetailView = ({
   const needLabel = normalizedNeed
     ? t(`enums.leadNeed.${normalizedNeed}`)
     : lead.needDescriptionLabel || null;
-  const pageSubtitle = lead.name && lead.name !== lead.companyName ? lead.companyName : undefined;
 
   return (
     <Page
       title={lead.name || lead.companyName}
-      subtitle={pageSubtitle}
       titleIcon={UserPlus}
       breadcrumb={breadcrumb}
       actions={
@@ -203,14 +205,11 @@ export const CrmLeadDetailView = ({
         )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <SectionCard title={t("leads.infoSection")} titleIcon={UserPlus}>
+          <SectionCard title={t("leads.companyInfoSection")} titleIcon={Building2}>
             <CrmKeyValueList
               rows={[
                 { label: t("leads.fields.name"), value: lead.name || "—" },
                 { label: t("leads.fields.companyName"), value: lead.companyName || "—" },
-                { label: t("leads.fields.contactName"), value: lead.contactName || "—" },
-                { label: t("leads.fields.phone"), value: lead.phone || "—" },
-                { label: t("leads.fields.email"), value: lead.email || "—" },
                 { label: t("leads.fields.owner"), value: lead.ownerName || "—" },
                 {
                   label: t("leads.fields.partner"),
@@ -312,6 +311,25 @@ export const CrmLeadDetailView = ({
             />
           </SectionCard>
         </div>
+
+        <SectionCard title={t("leads.representativeSection")} titleIcon={UserRound}>
+          <CrmKeyValueList
+            rows={[
+              {
+                label: t("customers.fields.representativeName"),
+                value: lead.representativeName || "—",
+              },
+            ]}
+          />
+        </SectionCard>
+
+        <section className="space-y-4" aria-label={t("leads.companyContactsSection")}>
+          <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+            <Contact aria-hidden className="text-primary size-4" />
+            {t("leads.companyContactsSection")}
+          </h2>
+          <CompanyContactList contacts={lead.contacts ?? []} />
+        </section>
 
         <SectionCard title={t("leads.linkedOpportunities")} titleIcon={BriefcaseBusiness}>
           {lead.opportunities.length === 0 ? (

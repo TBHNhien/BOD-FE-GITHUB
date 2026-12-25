@@ -116,3 +116,6 @@ export {
   ProjectCreatePageSkeleton,
   ProjectDetailPageSkeleton,
 } from "./components/skeletons/ProjectDetailSkeleton";
+
+export { ProjectContactPicker } from "./components/form/ProjectContactsField";
+export { saveProjectContactSelection } from "./services/project-contacts.service";

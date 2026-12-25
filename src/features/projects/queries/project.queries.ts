@@ -6,6 +6,7 @@ import {
   getPhaseFinances,
   getProgressReports,
   getProjectById,
+  getProjectCustomerContacts,
   getProjectFinancialDetails,
   getProjectContract,
   getProjectFinances,
@@ -50,6 +51,7 @@ export const KANBAN_PAGE_SIZE = 10;
 
 export const projectKeys = {
   all: ["projects"] as const,
+  customerContacts: (id: number) => [...projectKeys.all, "customer-contacts", id] as const,
   lists: () => [...projectKeys.all, "list"] as const,
   list: (params: ProjectListQuery) => [...projectKeys.lists(), params] as const,
   counts: (params: ProjectCountQuery) => [...projectKeys.all, "counts", params] as const,
@@ -132,6 +134,12 @@ export const flattenPages = <T extends { id: number }>(
 };
 
 export const projectQueries = {
+  customerContacts: (id: number) =>
+    queryOptions({
+      queryKey: projectKeys.customerContacts(id),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectCustomerContacts(id, { signal })),
+    }),
   portfolioList: (params: Omit<ProjectListQuery, "page" | "pageSize">) =>
     queryOptions({
       queryKey: [...projectKeys.lists(), "portfolio", params],

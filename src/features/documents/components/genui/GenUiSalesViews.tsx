@@ -1,12 +1,17 @@
 "use client";
 
 import { Fragment, type ReactNode } from "react";
-import { ArrowRight, ExternalLink, FileText, Lightbulb } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, Lightbulb, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge, type StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { resolveBackendDocUrl } from "../ai-tools/ai-tools.schema";
-import { safeHref, type ConsultationPlanArgs, type GenUiViewProps } from "./genui.schema";
+import {
+  safeHref,
+  type ConsultationPlanArgs,
+  type GenUiViewProps,
+  type UpgradePathArgs,
+} from "./genui.schema";
 import { GenUiFrame } from "./GenUiFrame";
 
 type PlanNeed = ConsultationPlanArgs["needs"][number];
@@ -80,10 +85,7 @@ const PlanRoadmap = ({ stages, label }: { stages: PlanStage[]; label: string }) 
               scrolls && "@min-[36rem]:min-w-64",
             )}
           >
-            <div className="flex items-center gap-2">
-              <span className="text-primary text-sm font-semibold tabular-nums">{index + 1}</span>
-              <LevelBadge level={stage.level} />
-            </div>
+            <p className="text-primary text-sm font-semibold tabular-nums">{index + 1}</p>
             <p className="text-foreground text-sm font-medium">{stage.title}</p>
             {Boolean(stage.timeframe) && (
               <p className="text-muted-foreground text-xs">{stage.timeframe}</p>
@@ -109,7 +111,7 @@ const attachmentHref = (item: PlanAttachment) =>
 const chipClass =
   "border-border bg-card inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs wrap-break-word";
 
-/** `ui_consultation_plan`: one customer's consulting plan (needs → solutions L1/L2/L3 → roadmap → questions → documents). */
+/** `ui_consultation_plan`: one customer's proposal (needs → solution and its level → delivery stages → questions → documents). */
 export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationPlanArgs>) => {
   const t = useTranslations("documents.ai.genui.plan");
 
@@ -172,6 +174,11 @@ export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationP
                   <LevelBadge level={solution.level} />
                   <span className="text-foreground text-sm font-medium">{solution.name}</span>
                 </div>
+                {Boolean(solution.subsystems?.length) && (
+                  <p className="text-foreground text-xs leading-relaxed">
+                    {t("subsystems", { names: solution.subsystems?.join(", ") ?? "" })}
+                  </p>
+                )}
                 <p className="text-muted-foreground text-xs leading-relaxed">{solution.reason}</p>
                 {Boolean(solution.package) && (
                   <p className="text-foreground text-xs">
@@ -247,6 +254,48 @@ export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationP
           {args.next_step}
         </p>
       )}
+    </GenUiFrame>
+  );
+};
+
+/** `ui_upgrade_path`: what to add after the solution a customer already has. Shown only when the user asks for it. */
+export const GenUiUpgradePathView = ({ args }: GenUiViewProps<UpgradePathArgs>) => {
+  const t = useTranslations("documents.ai.genui.upgradePath");
+
+  return (
+    <GenUiFrame icon={TrendingUp} title={t("title", { customer: args.customer })}>
+      <PlanSection title={t("startingSolution")}>
+        <p className="text-foreground text-sm">{args.starting_solution}</p>
+      </PlanSection>
+
+      <PlanSection title={t("items")}>
+        <ol className="divide-border divide-y">
+          {args.items.map((item, index) => (
+            <li key={`${index}-${item.name}`} className="flex gap-3 py-2">
+              <span className="text-primary text-sm font-semibold tabular-nums">{index + 1}</span>
+              <div className="min-w-0 space-y-0.5 wrap-break-word">
+                <p className="text-foreground text-sm font-medium">{item.name}</p>
+                <p className="text-foreground text-sm leading-relaxed">{item.improves}</p>
+                {Boolean(item.connects_to) && (
+                  <p className="text-muted-foreground text-xs">
+                    {t("connectsTo", { name: item.connects_to ?? "" })}
+                  </p>
+                )}
+                {Boolean(item.when) && (
+                  <p className="text-muted-foreground text-xs">
+                    {t("when", { condition: item.when ?? "" })}
+                  </p>
+                )}
+                {Boolean(item.package) && (
+                  <p className="text-foreground text-xs">
+                    {t("package", { name: item.package ?? "" })}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </PlanSection>
     </GenUiFrame>
   );
 };

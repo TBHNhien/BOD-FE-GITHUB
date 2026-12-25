@@ -10,6 +10,8 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Contact,
+  UserRound,
   FileText,
   Layers,
   Pencil,
@@ -28,6 +30,7 @@ import {
   toast,
   useConfirm,
 } from "@/shared/components";
+import { CompanyContactList } from "@/features/partners";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
@@ -509,6 +512,25 @@ export const CrmOpportunityDetailView = ({
             )}
           </SectionCard>
         </div>
+
+        <SectionCard title={t("leads.representativeSection")} titleIcon={UserRound}>
+          <CrmKeyValueList
+            rows={[
+              {
+                label: t("customers.fields.representativeName"),
+                value: opty.representativeName || "—",
+              },
+            ]}
+          />
+        </SectionCard>
+
+        <section className="space-y-4" aria-label={t("leads.companyContactsSection")}>
+          <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+            <Contact aria-hidden className="text-primary size-4" />
+            {t("leads.companyContactsSection")}
+          </h2>
+          <CompanyContactList contacts={opty.contacts ?? []} />
+        </section>
 
         {Boolean(opty.saasSubscriptionId || opty.saasProductName) && (
           <SectionCard title={t("opportunities.saasSection")} titleIcon={Layers}>

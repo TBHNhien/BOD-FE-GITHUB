@@ -51,11 +51,7 @@ export const PartnerFormFields = () => {
 
   return (
     <div className="space-y-4">
-      <FormSection
-        title={tSections("generalTitle")}
-        description={tSections("generalDescription")}
-        icon={<Handshake className="size-5" />}
-      >
+      <FormSection title={tSections("generalTitle")} icon={<Handshake className="size-5" />}>
         <InputField<PartnerFormValues>
           name="name"
           label={tFields("name")}
@@ -80,16 +76,13 @@ export const PartnerFormFields = () => {
         </div>
       </FormSection>
 
-      <FormSection
-        title={tSections("contactTitle")}
-        description={tSections("contactDescription")}
-        icon={<Contact className="size-5" />}
-      >
+      <FormSection title={tSections("contactTitle")} icon={<Contact className="size-5" />}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <InputField<PartnerFormValues>
-            name="contactName"
-            label={tFields("contactName")}
-            placeholder={tHints("contactNamePlaceholder")}
+            name="representativeName"
+            maxLength={200}
+            label={tFields("representativeName")}
+            placeholder={tHints("representativeNamePlaceholder")}
           />
           <InputField<PartnerFormValues>
             name="email"

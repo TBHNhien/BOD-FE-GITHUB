@@ -5,6 +5,8 @@ export { CrmClosedWonListView } from "./views/CrmClosedWonListView";
 export { CrmPipelineView } from "./views/CrmPipelineView";
 export { CrmOpportunityDetailView } from "./views/CrmOpportunityDetailView";
 export { CrmCustomerListView } from "./views/CrmCustomerListView";
+export { CrmCustomerCreateView } from "./views/CrmCustomerCreateView";
+export { CrmCustomerCreateSkeleton } from "./components/skeletons/CrmCustomerCreateSkeleton";
 export { CrmCustomer360View } from "./views/CrmCustomer360View";
 export { CustomerFormDrawer } from "./components/CustomerFormDrawer";
 export { CrmPageShellSkeleton, CrmSettingsSkeleton } from "./components/skeletons/CrmSkeletonParts";

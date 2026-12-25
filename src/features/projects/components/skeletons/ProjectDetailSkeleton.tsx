@@ -1,3 +1,6 @@
+"use client";
+
+import { usePermissions } from "@/shared/auth/use-permissions";
 import type { ReactNode } from "react";
 import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -20,6 +23,18 @@ const Fields = ({ count, tall = false }: { count: number; tall?: boolean }) =>
     </div>
   ));
 
+const ProjectContactsFieldSkeleton = () => {
+  const { can } = usePermissions();
+  return (
+    <div className="space-y-2">
+      <Fields count={1} />
+      {can("Project.Read") && (can("CrmCustomer.Update") || can("Partner.Update")) && (
+        <Skeleton className="h-8 w-48 rounded-full" />
+      )}
+    </div>
+  );
+};
+
 /**
  * Ba thẻ của `ProjectFormFields`: Thông tin chung → Nhân sự → Lịch trình (cùng lớp lưới với form thật).
  * Màn tạo mới: ô hoa hồng nằm ở Lịch trình và không có khối Cơ cấu chi phí.
@@ -34,9 +49,11 @@ const ProjectFormBody = ({ isCreate = false }: { isCreate?: boolean }) => (
           <Skeleton className="h-8 w-32 rounded-full" />
         </div>
       </div>
-      {/* Tên · Trạng thái · Khách hàng · Đại diện KH · Sales · Lĩnh vực */}
+      {/* Tên · Trạng thái · Khách hàng · Đại diện KH (chỉ đọc) · Người liên hệ · Sales · Lĩnh vực */}
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Fields count={6} />
+        <Fields count={isCreate ? 3 : 4} />
+        <ProjectContactsFieldSkeleton />
+        <Fields count={2} />
       </div>
       {/* Mô tả | Mục tiêu */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

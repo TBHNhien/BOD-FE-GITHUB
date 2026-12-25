@@ -1,5 +1,5 @@
 import type { SaasPlanTier } from "@/features/data-entry";
-import type { PartnerLink, PartnerLinkWriteItem } from "@/features/partners";
+import type { PartnerLink, PartnerLinkWriteItem, ProjectContact } from "@/features/partners";
 import type {
   ProjectContractStatus,
   ProjectFinanceSnapshotSource,
@@ -21,6 +21,7 @@ export interface ProjectCustomerRef {
   id: number;
   code: string;
   name: string;
+  representativeName: string | null;
 }
 
 export interface ProjectConfiguration {
@@ -101,8 +102,7 @@ export interface ProjectListItem {
   managerUserId: number | null;
   managerName: string | null;
   industries: ProjectIndustry[];
-  /** Người đại diện khách hàng của dự án; BE có thể chưa trả ở endpoint này. */
-  customerRepresentativeName?: string | null;
+  contacts: ProjectContact[];
   architectureType: string | null;
   technologyStack: string;
   headcount: number;
@@ -153,8 +153,8 @@ export interface ProjectProfileWriteFields {
   managerUserId: number | null;
   /** Bỏ field = giữ nguyên lĩnh vực; `[]` là xoá. Mục Chuyển đổi số không hiện ô này nên không gửi. */
   industryIds?: number[];
-  /** Bỏ field = giữ nguyên; `null` = xoá; tối đa 200 ký tự. */
-  customerRepresentativeName?: string | null;
+  /** Bỏ field / null = giữ nguyên; [] = gỡ hết liên hệ. Đổi khách hàng sẽ gỡ liên hệ công ty cũ. */
+  contactIds?: number[] | null;
   architectureType: string | null;
   technologyStack: string | null;
   objective: string | null;
@@ -619,6 +619,7 @@ export interface ProjectCustomerOption {
   id: number;
   code: string;
   name: string;
+  representativeName: string | null;
   isDigitalTransformation?: boolean;
   provinceId?: number | null;
   provinceName?: string | null;

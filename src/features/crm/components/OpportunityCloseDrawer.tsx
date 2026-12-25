@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,7 +10,11 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import { productQueries } from "@/features/products";
-import { projectKeys } from "@/features/projects";
+import {
+  ProjectContactPicker,
+  saveProjectContactSelection,
+  projectKeys,
+} from "@/features/projects";
 import { saasCategoryKeys, saasCategoryQueries } from "@/features/saas-categories";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -42,6 +46,8 @@ import type {
   CrmOpportunityDetail,
 } from "../types/crm.type";
 
+import { closeWonWithContacts, type CloseWonCheckpoint } from "../utils/close-won-contacts";
+
 const validationFail = (message: string): ApiResponse<CrmCloseWonResult> => ({
   result: false,
   data: null as unknown as CrmCloseWonResult,
@@ -59,6 +65,9 @@ const closeWonSchema = z.object({
     .refine((v) => v !== "" && Number(v) >= 0, "Vui lòng nhập giá trị chốt hợp lệ."),
   closedAt: z.string().trim().min(1, "Vui lòng chọn ngày chốt."),
   projectId: z.string(),
+  contactIds: z
+    .array(z.number().int().positive())
+    .refine((ids) => new Set(ids).size === ids.length),
   projectName: z.string().trim().optional(),
   projectDescription: z.string().trim().optional(),
   projectStartDate: z.string().trim().optional(),
@@ -128,6 +137,10 @@ export const OpportunityCloseDrawer = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
 
+  const checkpoint = useRef<CloseWonCheckpoint>({});
+  const closeSession = useRef<string | null>(null);
+  const [awaitingContacts, setAwaitingContacts] = useState(false);
+  const canSaveContacts = can("Project.Read") && can("Project.Update");
   const needBranch = resolveNeedBranch(opportunity);
   const isProjectBranch = needBranch === "PROJECT" || needBranch === "DIGITAL_TRANSFORMATION";
   const isSaasBranch = needBranch === "SAAS";
@@ -161,6 +174,7 @@ export const OpportunityCloseDrawer = ({
   const wonForm = useForm<CloseWonValues>({
     resolver: zodResolver(closeWonSchema),
     defaultValues: {
+      contactIds: [],
       finalValue: String(opportunity.expectedValue ?? 0),
       closedAt: todayIso(),
       projectId: opportunity.projectId ? String(opportunity.projectId) : NONE_VALUE,
@@ -188,6 +202,7 @@ export const OpportunityCloseDrawer = ({
     },
   });
 
+  const { dirtyFields } = wonForm.formState;
   const selectedProjectId = useWatch({ control: wonForm.control, name: "projectId" });
   const selectedProductId = useWatch({ control: wonForm.control, name: "productId" });
   const selectedCategoryId = useWatch({ control: wonForm.control, name: "saasCategoryId" });
@@ -203,8 +218,14 @@ export const OpportunityCloseDrawer = ({
   });
 
   useEffect(() => {
+    const session = mode ? `${mode}:${opportunity.id}` : null;
+    if (closeSession.current === session) return;
+    closeSession.current = session;
+    checkpoint.current = {};
+    setAwaitingContacts(false);
     if (mode === "won") {
       wonForm.reset({
+        contactIds: [],
         finalValue: String(opportunity.expectedValue ?? 0),
         closedAt: todayIso(),
         projectId: opportunity.projectId ? String(opportunity.projectId) : NONE_VALUE,
@@ -280,7 +301,7 @@ export const OpportunityCloseDrawer = ({
   const wonAction = useFormAction<CloseWonValues, CrmCloseWonResult>({
     form: wonForm,
     showSuccess: false,
-    action: (values) => {
+    action: async (values) => {
       const base: CrmCloseWonPayload = {
         finalValue: Number(values.finalValue) || 0,
         closedAt: values.closedAt,
@@ -295,14 +316,26 @@ export const OpportunityCloseDrawer = ({
           wonForm.setError("provinceId", { type: "manual", message });
           return Promise.resolve(validationFail(message));
         }
-        return crmService.closeWonOpportunity(opportunity.id, {
-          ...base,
-          projectId,
-          projectName: projectId ? null : values.projectName?.trim() || null,
-          projectDescription: projectId ? null : values.projectDescription?.trim() || null,
-          projectStartDate: projectId ? null : values.projectStartDate?.trim() || null,
-          managerUserId: projectId ? null : toOptionalNumber(values.managerUserId),
-          provinceId,
+        const saveSelection =
+          !projectId &&
+          canSaveContacts &&
+          (values.contactIds.length > 0 || Boolean(dirtyFields.contactIds));
+        return closeWonWithContacts({
+          checkpoint: checkpoint.current,
+          close: () =>
+            crmService.closeWonOpportunity(opportunity.id, {
+              ...base,
+              projectId,
+              projectName: projectId ? null : values.projectName?.trim() || null,
+              projectDescription: projectId ? null : values.projectDescription?.trim() || null,
+              projectStartDate: projectId ? null : values.projectStartDate?.trim() || null,
+              managerUserId: projectId ? null : toOptionalNumber(values.managerUserId),
+              provinceId,
+            }),
+          saveContacts: saveProjectContactSelection,
+          contactIds: values.contactIds,
+          saveSelection,
+          onClosed: () => setAwaitingContacts(true),
         });
       }
 
@@ -418,18 +451,29 @@ export const OpportunityCloseDrawer = ({
       <FormDrawer
         open
         onOpenChange={(open) => {
-          if (!open) onClose();
+          if (!open && !wonAction.isPending) {
+            if (awaitingContacts) invalidateAll(checkpoint.current.response?.data);
+            onClose();
+          }
         }}
         title={t("opportunities.closeWonTitle")}
         description={opportunity.name}
         icon={<CheckCircle2 className="size-4" aria-hidden />}
         footer={
           <>
-            <AppButton type="button" variant="outline" onClick={onClose}>
+            <AppButton
+              type="button"
+              variant="outline"
+              disabled={wonAction.isPending}
+              onClick={() => {
+                if (awaitingContacts) invalidateAll(checkpoint.current.response?.data);
+                onClose();
+              }}
+            >
               {tCommon("cancel")}
             </AppButton>
             <AppButton type="submit" form={formId} variant="default" loading={wonAction.isPending}>
-              {t("opportunities.closeWonSubmit")}
+              {t(awaitingContacts ? "opportunities.contactsRetry" : "opportunities.closeWonSubmit")}
             </AppButton>
           </>
         }
@@ -443,207 +487,231 @@ export const OpportunityCloseDrawer = ({
             }}
             className="space-y-4"
           >
-            <MoneyField
-              name="finalValue"
-              tooltip={t("tooltips.finalValue")}
-              placeholder={tPh("money")}
-              label={t("opportunities.fields.finalValue")}
-              required
-            />
-            <DatePickerField
-              name="closedAt"
-              tooltip={t("tooltips.closedAt")}
-              label={t("opportunities.fields.closedAt")}
-              required
-            />
-            <p className="text-muted-foreground text-xs">
-              {t("opportunities.hints.closeWonCustomer", {
-                name: opportunity.partnerName ?? opportunity.leadCompanyName ?? "—",
-              })}
-            </p>
-            {needBranch ? (
+            <fieldset disabled={wonAction.isPending || awaitingContacts} className="space-y-4">
+              <MoneyField
+                name="finalValue"
+                tooltip={t("tooltips.finalValue")}
+                placeholder={tPh("money")}
+                label={t("opportunities.fields.finalValue")}
+                required
+              />
+              <DatePickerField
+                name="closedAt"
+                tooltip={t("tooltips.closedAt")}
+                label={t("opportunities.fields.closedAt")}
+                required
+              />
               <p className="text-muted-foreground text-xs">
-                {t("opportunities.hints.closeWonNeed", {
-                  need: opportunity.needDescriptionLabel || t(`enums.leadNeed.${needBranch}`),
+                {t("opportunities.hints.closeWonCustomer", {
+                  name: opportunity.partnerName ?? opportunity.leadCompanyName ?? "—",
                 })}
               </p>
-            ) : null}
+              {needBranch ? (
+                <p className="text-muted-foreground text-xs">
+                  {t("opportunities.hints.closeWonNeed", {
+                    need: opportunity.needDescriptionLabel || t(`enums.leadNeed.${needBranch}`),
+                  })}
+                </p>
+              ) : null}
 
-            {isProjectBranch ? (
-              <>
-                <div className="space-y-1.5">
-                  <SelectField
-                    name="projectId"
-                    tooltip={tTip("crm.closeWonProject")}
-                    label={t("opportunities.fields.project")}
-                    searchable
-                    options={[
-                      { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
-                      ...projects.map((item) => ({
-                        value: String(item.id),
-                        label: item.label,
-                      })),
-                    ]}
-                  />
-                  <p className="text-muted-foreground text-xs">
-                    {t("opportunities.hints.projectMode")}
-                  </p>
-                </div>
-                {!isLinkExisting ? (
-                  <>
-                    <InputField
-                      name="projectName"
-                      tooltip={tTip("crm.closeWonProjectName")}
-                      placeholder={tPh("projectName")}
-                      label={t("opportunities.fields.projectName")}
+              {isProjectBranch ? (
+                <>
+                  <div className="space-y-1.5">
+                    <SelectField
+                      name="projectId"
+                      tooltip={tTip("crm.closeWonProject")}
+                      label={t("opportunities.fields.project")}
+                      searchable
+                      options={[
+                        { value: NONE_VALUE, label: t("opportunities.projectCreateNew") },
+                        ...projects.map((item) => ({
+                          value: String(item.id),
+                          label: item.label,
+                        })),
+                      ]}
                     />
-                    <TextareaField
-                      name="projectDescription"
-                      placeholder={tPh("projectDescription")}
-                      label={t("opportunities.fields.projectDescription")}
-                      rows={3}
-                    />
-                    <DatePickerField
-                      name="projectStartDate"
-                      tooltip={tTip("crm.closeWonStartDate")}
-                      label={t("opportunities.fields.projectStartDate")}
-                    />
-                    {owners.length > 0 ? (
-                      <SelectField
-                        name="managerUserId"
-                        tooltip={tTip("crm.closeWonManager")}
-                        label={t("opportunities.fields.managerUserId")}
-                        searchable
-                        options={[
-                          { value: NONE_VALUE, label: t("common.noneOption") },
-                          ...owners.map((item) => ({
-                            value: String(item.id),
-                            label: item.label,
-                          })),
-                        ]}
+                    <p className="text-muted-foreground text-xs">
+                      {t("opportunities.hints.projectMode")}
+                    </p>
+                  </div>
+                  {!isLinkExisting ? (
+                    <>
+                      <InputField
+                        name="projectName"
+                        tooltip={tTip("crm.closeWonProjectName")}
+                        placeholder={tPh("projectName")}
+                        label={t("opportunities.fields.projectName")}
                       />
-                    ) : null}
-                  </>
-                ) : null}
-                {partnerNeedsProvince ? (
+                      <TextareaField
+                        name="projectDescription"
+                        placeholder={tPh("projectDescription")}
+                        label={t("opportunities.fields.projectDescription")}
+                        rows={3}
+                      />
+                      <DatePickerField
+                        name="projectStartDate"
+                        tooltip={tTip("crm.closeWonStartDate")}
+                        label={t("opportunities.fields.projectStartDate")}
+                      />
+                      {owners.length > 0 ? (
+                        <SelectField
+                          name="managerUserId"
+                          tooltip={tTip("crm.closeWonManager")}
+                          label={t("opportunities.fields.managerUserId")}
+                          searchable
+                          options={[
+                            { value: NONE_VALUE, label: t("common.noneOption") },
+                            ...owners.map((item) => ({
+                              value: String(item.id),
+                              label: item.label,
+                            })),
+                          ]}
+                        />
+                      ) : null}
+                    </>
+                  ) : null}
+                  {partnerNeedsProvince ? (
+                    <SelectField
+                      name="provinceId"
+                      tooltip={tTip("crm.closeWonProvince")}
+                      label={t("opportunities.fields.provinceId")}
+                      searchable
+                      required
+                      options={[
+                        { value: NONE_VALUE, label: t("opportunities.placeholders.province") },
+                        ...provinces.map((province) => ({
+                          value: String(province.id),
+                          label: province.name,
+                        })),
+                      ]}
+                    />
+                  ) : null}
+                </>
+              ) : null}
+
+              {isSaasBranch ? (
+                <>
                   <SelectField
-                    name="provinceId"
-                    tooltip={tTip("crm.closeWonProvince")}
-                    label={t("opportunities.fields.provinceId")}
-                    searchable
+                    name="productId"
+                    tooltip={tTip("subscription.closeWonProduct")}
+                    label={t("opportunities.fields.saasProduct")}
                     required
                     options={[
-                      { value: NONE_VALUE, label: t("opportunities.placeholders.province") },
-                      ...provinces.map((province) => ({
-                        value: String(province.id),
-                        label: province.name,
+                      { value: NONE_VALUE, label: t("opportunities.placeholders.saasProduct") },
+                      ...products.map((item) => ({
+                        value: String(item.id),
+                        label: item.name,
                       })),
                     ]}
                   />
-                ) : null}
-              </>
-            ) : null}
-
-            {isSaasBranch ? (
-              <>
-                <SelectField
-                  name="productId"
-                  tooltip={tTip("subscription.closeWonProduct")}
-                  label={t("opportunities.fields.saasProduct")}
-                  required
-                  options={[
-                    { value: NONE_VALUE, label: t("opportunities.placeholders.saasProduct") },
-                    ...products.map((item) => ({
-                      value: String(item.id),
-                      label: item.name,
-                    })),
-                  ]}
-                />
-                <SelectField
-                  name="saasCategoryId"
-                  tooltip={tTip("subscription.package")}
-                  label={t("opportunities.fields.saasCategory")}
-                  required
-                  options={[
-                    { value: NONE_VALUE, label: t("opportunities.placeholders.saasCategory") },
-                    ...categories.map((item) => ({
-                      value: String(item.id),
-                      label: item.name,
-                    })),
-                  ]}
-                />
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <SelectField
-                    name="billingCycle"
-                    tooltip={t("tooltips.billingCycle")}
-                    label={t("opportunities.fields.billingCycle")}
+                    name="saasCategoryId"
+                    tooltip={tTip("subscription.package")}
+                    label={t("opportunities.fields.saasCategory")}
+                    required
                     options={[
-                      { value: NONE_VALUE, label: t("opportunities.placeholders.billingCycle") },
-                      ...CRM_CLOSE_WON_BILLING_CYCLES.map((cycle) => ({
-                        value: cycle,
-                        label: tBilling(cycle),
+                      { value: NONE_VALUE, label: t("opportunities.placeholders.saasCategory") },
+                      ...categories.map((item) => ({
+                        value: String(item.id),
+                        label: item.name,
                       })),
                     ]}
                   />
-                  <MoneyField
-                    name="mrr"
-                    tooltip={t("tooltips.mrr")}
-                    placeholder={tPh("money")}
-                    label={t("opportunities.fields.mrr")}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <SelectField
+                      name="billingCycle"
+                      tooltip={t("tooltips.billingCycle")}
+                      label={t("opportunities.fields.billingCycle")}
+                      options={[
+                        { value: NONE_VALUE, label: t("opportunities.placeholders.billingCycle") },
+                        ...CRM_CLOSE_WON_BILLING_CYCLES.map((cycle) => ({
+                          value: cycle,
+                          label: tBilling(cycle),
+                        })),
+                      ]}
+                    />
+                    <MoneyField
+                      name="mrr"
+                      tooltip={t("tooltips.mrr")}
+                      placeholder={tPh("money")}
+                      label={t("opportunities.fields.mrr")}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <DatePickerField
+                      name="saasStartDate"
+                      tooltip={tTip("subscription.startDate")}
+                      label={t("opportunities.fields.saasStartDate")}
+                    />
+                    <DatePickerField
+                      name="saasEndDate"
+                      tooltip={tTip("subscription.endDate")}
+                      label={t("opportunities.fields.saasEndDate")}
+                    />
+                  </div>
+                  <SelectField
+                    name="saasStatus"
+                    tooltip={tTip("subscription.status")}
+                    label={t("opportunities.fields.saasStatus")}
+                    options={CRM_CLOSE_WON_SAAS_STATUSES.map((status) => ({
+                      value: status,
+                      label: t(`opportunities.saasStatus.${status}`),
+                    }))}
                   />
-                </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <DatePickerField
-                    name="saasStartDate"
-                    tooltip={tTip("subscription.startDate")}
-                    label={t("opportunities.fields.saasStartDate")}
-                  />
-                  <DatePickerField
-                    name="saasEndDate"
-                    tooltip={tTip("subscription.endDate")}
-                    label={t("opportunities.fields.saasEndDate")}
-                  />
-                </div>
-                <SelectField
-                  name="saasStatus"
-                  tooltip={tTip("subscription.status")}
-                  label={t("opportunities.fields.saasStatus")}
-                  options={CRM_CLOSE_WON_SAAS_STATUSES.map((status) => ({
-                    value: status,
-                    label: t(`opportunities.saasStatus.${status}`),
-                  }))}
-                />
-                <div className="border-border space-y-4 border-t pt-4">
-                  <MoneyField<CloseWonValues>
-                    name="cost"
-                    tooltip={t("tooltips.implementationCost")}
-                    placeholder={tPh("money")}
-                    label={tFinance("amount")}
-                  />
-                  <TextareaField<CloseWonValues>
-                    name="costNote"
-                    tooltip={tTip("crm.costNote")}
-                    placeholder={tPh("costNote")}
-                    label={tFinance("note")}
-                    rows={3}
-                  />
-                  <MoneyField<CloseWonValues>
-                    name="commissionAmount"
-                    tooltip={tTip("subscription.commissionAmount")}
-                    placeholder={tPh("money")}
-                    label={tSubscription("commissionAmount")}
-                  />
-                </div>
-                <p className="text-muted-foreground text-xs">{t("opportunities.hints.saasMode")}</p>
-              </>
-            ) : null}
+                  <div className="border-border space-y-4 border-t pt-4">
+                    <MoneyField<CloseWonValues>
+                      name="cost"
+                      tooltip={t("tooltips.implementationCost")}
+                      placeholder={tPh("money")}
+                      label={tFinance("amount")}
+                    />
+                    <TextareaField<CloseWonValues>
+                      name="costNote"
+                      tooltip={tTip("crm.costNote")}
+                      placeholder={tPh("costNote")}
+                      label={tFinance("note")}
+                      rows={3}
+                    />
+                    <MoneyField<CloseWonValues>
+                      name="commissionAmount"
+                      tooltip={tTip("subscription.commissionAmount")}
+                      placeholder={tPh("money")}
+                      label={tSubscription("commissionAmount")}
+                    />
+                  </div>
+                  <p className="text-muted-foreground text-xs">
+                    {t("opportunities.hints.saasMode")}
+                  </p>
+                </>
+              ) : null}
 
-            <TextareaField
-              name="notes"
-              placeholder={tPh("notes")}
-              label={t("leads.fields.notes")}
-              rows={3}
-            />
+              <TextareaField
+                name="notes"
+                placeholder={tPh("notes")}
+                label={t("leads.fields.notes")}
+                rows={3}
+              />
+            </fieldset>
+            {awaitingContacts && (
+              <div
+                role="status"
+                className="border-warning/50 bg-warning-soft/45 rounded-2xl border p-4 text-sm"
+              >
+                {t("opportunities.contactsPending")}
+              </div>
+            )}
+            {isProjectBranch &&
+              !isLinkExisting &&
+              (canSaveContacts ? (
+                <ProjectContactPicker
+                  customerId={opportunity.partnerId ?? 0}
+                  disabled={wonAction.isPending}
+                />
+              ) : (
+                <p className="text-muted-foreground text-xs">
+                  {t("opportunities.contactsPermission")}
+                </p>
+              ))}
           </form>
         </FormProvider>
       </FormDrawer>

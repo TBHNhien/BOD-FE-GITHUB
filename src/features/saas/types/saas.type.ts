@@ -154,7 +154,7 @@ export interface SaasCustomerCardDto {
   products: string | null;
   since: string | null;
   expiryDate: string | null;
-  contactName: string | null;
+  representativeName: string | null;
 }
 
 export interface SaasProductPnlDto {

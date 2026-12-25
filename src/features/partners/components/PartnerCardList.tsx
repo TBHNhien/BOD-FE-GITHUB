@@ -20,6 +20,7 @@ export const PartnerCardList = ({ items, onOpenDetail }: PartnerCardListProps) =
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");
   const tHints = useTranslations("partners.hints");
+  const tFields = useTranslations("partners.fields");
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -58,7 +59,8 @@ export const PartnerCardList = ({ items, onOpenDetail }: PartnerCardListProps) =
             <p className="inline-flex items-center gap-1.5">
               <User className="text-primary size-3.5 shrink-0" />
               <span className="text-foreground font-medium">
-                {partner.contactName ?? tHints("noContact")}
+                {tFields("representativeName")}:{" "}
+                {partner.representativeName ?? tHints("noRepresentative")}
               </span>
             </p>
             {Boolean(partner.email) && (

@@ -32,7 +32,11 @@ export const SaasCustomerCard = ({
     .toUpperCase();
   const fields = [
     { icon: Layers, label: tProject("segment"), value: customer.segment || "—" },
-    { icon: Users, label: t("detail.customerCard.contact"), value: customer.contactName || "—" },
+    {
+      icon: Users,
+      label: t("detail.customerCard.contact"),
+      value: customer.representativeName || "—",
+    },
     { icon: Layers, label: t("detail.customerCard.plan"), value: customer.planName || "—" },
     {
       icon: CalendarClock,

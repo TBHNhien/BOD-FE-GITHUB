@@ -45,6 +45,15 @@ const READ_ERROR_REASONS: Partial<
   not_found: "documentNotFound",
 };
 
+/** `deliveryMode` của `get_document_file` khi AI mở được tệp nhưng chưa có nội dung. */
+const UNREAD_MODE_LABELS: Partial<
+  Record<string, "documentTooLarge" | "documentNoText" | "documentUnparsed">
+> = {
+  too_large: "documentTooLarge",
+  no_text: "documentNoText",
+  error: "documentUnparsed",
+};
+
 const safeParseJson = <T,>(raw: string | undefined): T | null => {
   if (!raw) return null;
   try {
@@ -144,7 +153,7 @@ const GetDocumentFileStatusCard = ({
     );
   }
 
-  const tooLarge = parsed?.deliveryMode === "too_large";
+  const unreadLabel = UNREAD_MODE_LABELS[parsed?.deliveryMode ?? ""];
   const doc = (chunks: ReactNode) => (
     <AiWorkDocumentLink url={resolveBackendDocUrl(source, documentId)} title={t("openFile")}>
       {chunks}
@@ -156,10 +165,8 @@ const GetDocumentFileStatusCard = ({
       : null;
 
   return (
-    <AiWorkStep icon={tooLarge ? FileX2 : FileCheck2}>
-      {name
-        ? t.rich(tooLarge ? "documentTooLarge" : "readDocumentNamed", { name, doc })
-        : t("readDocument")}
+    <AiWorkStep icon={unreadLabel ? FileX2 : FileCheck2}>
+      {name ? t.rich(unreadLabel ?? "readDocumentNamed", { name, doc }) : t("readDocument")}
       {formattedSize && <span className="whitespace-nowrap tabular-nums"> · {formattedSize}</span>}
     </AiWorkStep>
   );
@@ -283,7 +290,9 @@ const CustomerProfileStatusCard = (props: BackendToolStatusProps) => {
 
 const SolutionCatalogStatusCard = (props: BackendToolStatusProps) => {
   const t = useTranslations("documents.ai.tools.backend");
-  const count = safeParseJson<{ documentsListed?: number }>(props.result)?.documentsListed ?? 0;
+  const parsed = safeParseJson<{ totalDocuments?: number; documentsListed?: number }>(props.result);
+  // Tin đã lưu trước đây chưa có `totalDocuments`.
+  const count = parsed?.totalDocuments ?? parsed?.documentsListed ?? 0;
   return (
     <BackendStatusRow
       {...props}

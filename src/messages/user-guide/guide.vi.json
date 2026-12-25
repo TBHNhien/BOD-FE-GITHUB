@@ -97,6 +97,7 @@
                 "Hoa hồng không nhập theo tháng nữa: hệ thống cộng ô “Hoa hồng (chi 1 lần)” của mọi Dự án, CĐS và cơ hội MebiOS đã Chốt Thắng, ghi một lần vào tháng Ngày khởi động (dự án, CĐS) hoặc Ngày bắt đầu thuê bao (MebiOS). Thuê bao thêm tay, chưa qua Chốt Thắng, không có ô hoa hồng. Dòng Hoa Hồng nhập tay trước đây không còn được tính. Riêng Dự án và CĐS nhập được theo %: Số tiền = giá trị hợp đồng chưa thuế × % ÷ 100 (làm tròn đồng), chi phí luôn dùng số tiền. MebiOS chỉ nhập số tiền.",
                 "Dự án / thuê bao đã huỷ vẫn tính hoa hồng nếu ô này còn số. Dự án không dùng VND không được cộng vào đây.",
                 "Nhóm chi phí bạn tự tạo thêm sẽ được gộp vào lát Khác.",
+                "Nhóm Thiết bị & IoT đã bỏ, không nhập được nữa. Năm nào còn số đã nhập trước đây thì lưới vẫn hiện dòng này và số đó vẫn tính vào lát Hạ tầng, để tổng chi phí không bị hụt.",
                 "Lọc theo Năm thì cộng cả các khoản nhập theo năm. Lọc theo Tháng thì chỉ cộng khoản của tháng đó.",
                 "Tỷ lệ % = lát đó chia tổng chi phí.",
                 "Khoản Hạ tầng & Cloud và Vận hành của mỗi tháng còn được phân bổ cho các Dự án & CĐS đang hoạt động trong tháng đó theo số ngày hoạt động của từng dự án, làm chi phí đề xuất ở Cơ Cấu Chi Phí của từng dự án (dự án để trống 2 ô này)."
@@ -679,15 +680,16 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực, Khách hàng, Đại diện khách hàng, Sales, Mục tiêu, Thời gian, Trạng thái)",
-                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế"
+                "Quản Lý Dự Án → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực, Khách hàng, Người liên hệ dự án, Sales, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → mở dự án → tab Hợp đồng & Giai đoạn → Giá trị chưa thuế",
+                "Quản Lý CRM → Customer → Danh Sách Người Liên Hệ"
               ],
               "formula": "Hiện đúng 9 trường đã nhập, không tính toán",
               "calc": [
-                "9 trường: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Trạng Thái, Sale Phụ Trách, Đại Diện Khách Hàng, Giá Trị, Thời Gian, Mục Tiêu Dự Án.",
+                "9 trường: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Trạng Thái, Sale Phụ Trách, Người Liên Hệ Dự Án, Giá Trị, Thời Gian, Mục Tiêu Dự Án.",
                 "Lĩnh Vực là lĩnh vực của dự án. Dự án chưa gắn lĩnh vực, hoặc dự án cũ đang gắn nhiều lĩnh vực, thì hiện —.",
-                "Đại Diện Khách Hàng lấy từ ô Đại diện khách hàng của dự án (tối đa 200 ký tự); để trống thì hiện —.",
-                "Sửa dự án mà không đổi ô Lĩnh vực / Đại diện thì hệ thống giữ nguyên giá trị cũ (kể cả dự án cũ nhiều lĩnh vực)."
+                "Sửa dự án mà không đổi Lĩnh vực / Người liên hệ dự án giữ nguyên các liên kết đã lưu. Bỏ chọn hết người liên hệ chỉ gỡ khỏi dự án, không xóa danh bạ công ty.",
+                "Người Liên Hệ Dự Án: chọn một hoặc nhiều người thuộc đúng khách hàng trong form dự án. Chưa chọn khách hàng thì không chọn được liên hệ; đổi khách hàng xóa lựa chọn cũ. Trong Thông Tin Dự Án, mỗi người hiển thị một dòng Tên - Chức vụ; thiếu chức vụ chỉ hiển thị tên. Danh sách lấy từ project.contacts của dự án, chưa gắn liên hệ hiện —."
               ],
               "example": {
                 "inputs": [["Giá trị chưa thuế", "6.000.000.000"]],
@@ -768,7 +770,7 @@
               "formula": "Tổng của khách = cộng số của mọi dự án cùng khách trong năm",
               "calc": [
                 "3 khối: Thông Tin Khách Hàng · Tổng Theo Khách Hàng · Dự Án Của Khách Hàng (biểu đồ tròn theo giá trị hợp đồng).",
-                "Thông Tin Khách Hàng: Lĩnh vực, Trụ sở, Người Liên Hệ, điện thoại, email lấy từ Đối Tác & Khách Hàng (Người Liên Hệ khác với Đại Diện Khách Hàng nhập ở từng dự án).",
+                "Thông Tin Khách Hàng: Lĩnh vực, Trụ sở, Người đại diện, Số điện thoại công ty và Email công ty lấy từ hồ sơ khách hàng. Danh sách người liên hệ đã gắn cho dự án hiển thị riêng trong Project 360°.",
                 "Tổng Theo Khách Hàng: Tổng Giá Trị, Tổng Đã Thu (tiền đã thu, không phải doanh thu ghi nhận), Tổng Chi Phí và Tổng Lợi Nhuận = Tổng Đã Thu − Tổng Chi Phí, cộng từ các dự án cùng khách tại ngày chốt.",
                 "Chỉ cần một dự án của khách thiếu số, ô tổng tương ứng hiện 0. Khách có nhiều loại tiền thì mỗi loại tiền một bộ 4 ô, không cộng gộp."
               ],
@@ -1167,7 +1169,7 @@
               "formula": "MRR và Doanh thu lấy trực tiếp từ API theo từng khách hàng trong sản phẩm đang xem.",
               "calc": [
                 "Thanh tab Tất Cả, Hiện Có, Khách Mới, Cần Gia Hạn, Ngưng Sử Dụng lọc danh sách. Số lượng từng nhóm lấy từ API. Nhóm có 0 khách bị khóa trừ tab đang chọn. Số chưa có hiển thị 0.",
-                "Mỗi thẻ hiển thị tên, trạng thái, lĩnh vực, người liên hệ, gói cước và thời gian hợp tác. Giá trị chưa có hiện —.",
+                "Mỗi thẻ hiển thị tên, trạng thái, lĩnh vực, người đại diện, gói cước và thời gian hợp tác. Giá trị chưa có hiện —.",
                 "MRR và Doanh thu hiển thị theo đơn vị tỷ. Bấm thẻ mở trực tiếp chi tiết khách hàng khi có ID hợp lệ và quyền CrmCustomer.Read."
               ],
               "example": {
@@ -1527,14 +1529,16 @@
               "title": "Project 360° — Thông Tin Dự Án",
               "chart": "list",
               "input": [
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách Hàng Chuyển Đổi Số, Đại diện khách hàng, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
-                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế"
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Thông tin chung & Tài chính (Tên dự án, Lĩnh vực triển khai, Khách Hàng Chuyển Đổi Số, Người liên hệ dự án, Sales phụ trách, Mục tiêu, Thời gian, Trạng thái)",
+                "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn → Giá trị chưa thuế",
+                "Quản Lý CRM → Customer → Danh Sách Người Liên Hệ"
               ],
               "formula": "Hiện đúng thông tin đã nhập, không tính toán",
               "calc": [
-                "9 mục: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Sale Phụ Trách, Đại Diện Khách Hàng, Giá Trị, Thời Gian, Mục Tiêu Dự Án, Trạng Thái.",
+                "9 mục: Tên Dự Án, Lĩnh Vực, Tên Khách Hàng, Sale Phụ Trách, Người Liên Hệ Dự Án, Giá Trị, Thời Gian, Mục Tiêu Dự Án, Trạng Thái.",
                 "Lĩnh Vực là lĩnh vực của dự án. Dự án chưa gắn lĩnh vực, hoặc dự án cũ đang gắn nhiều lĩnh vực, thì hiện —.",
-                "Thời Gian ưu tiên ngày thực tế, chưa có thì lấy ngày kế hoạch. Mục Tiêu để trống thì lấy Mô tả."
+                "Thời Gian ưu tiên ngày thực tế, chưa có thì lấy ngày kế hoạch. Mục Tiêu để trống thì lấy Mô tả.",
+                "Người Liên Hệ Dự Án: chọn một hoặc nhiều người thuộc đúng khách hàng trong form dự án. Chưa chọn khách hàng thì không chọn được liên hệ; đổi khách hàng xóa lựa chọn cũ. Trong Thông Tin Dự Án, mỗi người hiển thị một dòng Tên - Chức vụ; thiếu chức vụ chỉ hiển thị tên. Danh sách lấy từ project.contacts của dự án, chưa gắn liên hệ hiện —."
               ],
               "example": {
                 "inputs": [["Giá trị chưa thuế", "6.000.000.000"]],
@@ -1609,7 +1613,7 @@
               "title": "Customer 360°",
               "chart": "donut",
               "input": [
-                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer (Tỉnh/Thành phố, người liên hệ, điện thoại, email)",
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer (Tỉnh/Thành phố, Người đại diện, Số điện thoại công ty, Email công ty)",
                 "Quản Lý Dự Án → Chuyển Đổi Số → mở dự án → Hợp đồng & Giai đoạn (của từng dự án cùng khách)"
               ],
               "formula": "Tổng của khách = cộng số của mọi dự án cùng khách",
@@ -1788,7 +1792,7 @@
               "input": [
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Tài liệu → bật “AI được đọc”",
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer / Lead / Opty (khách hàng, nhu cầu, cơ hội): AI đọc khi tư vấn bán hàng",
-                "Thư mục tài liệu đồng bộ từ SharePoint: thư mục cấp 1 là nhóm giải pháp (L1), cấp 2 là phân hệ (L2), thư mục và tài liệu sâu hơn là tính năng, tài liệu sản phẩm (L3)",
+                "Thư mục tài liệu đồng bộ từ SharePoint: nhóm giải pháp theo ngành, phân hệ, tính năng và tài liệu sản phẩm. Thư mục không có cấp L1/L2/L3: cấp là của phương án đề xuất",
                 "Ô nhập câu hỏi → biểu tượng micro: nói thay vì gõ"
               ],
               "formula": "AI chỉ đọc tài liệu đang bật “AI được đọc” và bạn có quyền xem; dữ liệu khách hàng theo quyền CRM của bạn",
@@ -1801,16 +1805,16 @@
                 "Khi AI tạo file (Word, Excel, PowerPoint, PDF), câu trả lời có thẻ file với nút “Tải về”; mở lại cuộc trò chuyện vẫn còn thẻ này. Chỉ người hỏi tải được file đó.",
                 "Tài liệu trong câu trả lời: bấm “+N tài liệu khác” để xem đủ danh sách AI tìm được. Trong bảng tài liệu, bấm tên để mở (file Word, Excel, PowerPoint đồng bộ từ SharePoint mở trên SharePoint, file khác mở trong trình duyệt), bấm biểu tượng tải ở cuối dòng để tải về. File của dự án chưa mở được từ bảng này.",
                 "Namecard: đính kèm ảnh namecard và nhờ AI tra cứu. AI đọc thông tin trên từng namecard, đối chiếu với khách hàng và Lead, tìm trên internet về công ty đó (ngành, quy mô, tin mới) kèm đường dẫn nguồn, rồi gợi ý bước tiếp theo. Hãy kiểm tra lại tên và số điện thoại vì AI có thể đọc nhầm chữ trong ảnh.",
-                "Soạn tài liệu gửi khách: AI xuất file Word theo mức bạn chọn, hoặc tự chọn theo nhu cầu của khách. L1 (giải pháp tổng thể): nhiều phân hệ và cách chúng phối hợp. L2 (phân hệ): một phân hệ và cách nó làm việc với hệ thống khách đang dùng. L3: theo đúng thứ tự và nội dung slide của sản phẩm trong thư viện. Sau file, AI viết tóm tắt, sơ đồ kết nối (L1, L2) và bước tiếp theo. Yêu cầu chưa rõ thì AI hỏi thêm bằng form, chưa tạo file.",
+                "Soạn tài liệu gửi khách: AI xuất file Word theo mức bạn chọn, hoặc tự chọn theo nhu cầu của khách. L1 (giải pháp tổng thể): nhiều phân hệ và cách chúng phối hợp, cho khách chưa có hệ thống hoặc muốn thay toàn bộ. L2 (bổ sung phân hệ): một hoặc nhiều phân hệ thêm vào hệ thống khách đang dùng. L3 (tính năng tuỳ chỉnh): một tính năng riêng trên phân hệ Mebisoft đã bàn giao hoặc trên hệ thống của khách. Sau file, AI viết tóm tắt, sơ đồ kết nối (L1, L2) và bước tiếp theo. Yêu cầu chưa rõ thì AI hỏi thêm bằng form, chưa tạo file.",
                 "Hỏi doanh thu theo tuần, tháng, quý hoặc năm: AI lấy cùng số Doanh thu với khối Doanh Thu (biểu đồ tròn 5 mảng) ở 1.1 Quản Trị, cho từng kỳ (mặc định 6 tháng, 8 tuần, 4 quý hoặc 3 năm gần nhất; tối đa 24 kỳ), rồi vẽ biểu đồ, bảng hoặc thẻ KPI. Cần quyền xem Tổng quan điều hành.",
                 "Hỏi về người dùng khác: AI tìm theo họ tên, biệt danh, tên đăng nhập hoặc email (tối đa 20 người) và hiện vai trò, quản lý trực tiếp, thông tin nhân sự nếu có. Cần quyền xem danh sách người dùng.",
-                "Tư vấn bán hàng: hỏi về một khách hàng, AI tìm trong khách hàng và Lead theo tên hoặc ngành, rồi đọc hồ sơ: nhu cầu, phần mềm đang dùng, cơ hội, doanh thu, gói thuê bao SaaS. Khách đã dùng phần mềm hoặc dự án của công ty thì AI đề xuất bán thêm; khách mới hoặc chưa có phần mềm thì AI đề xuất lộ trình chuyển đổi số từ L1 đến L3. Cần quyền xem khách hàng hoặc Lead.",
-                "Danh mục giải pháp: AI đọc cây thư mục tài liệu công ty (cấp 1 = L1 nhóm giải pháp, cấp 2 = L2 phân hệ, sâu hơn = L3 tính năng và tài liệu, liệt kê tối đa 300 tài liệu) cùng các gói thuê bao SaaS. Chỉ gồm tài liệu đang bật “AI được đọc” mà bạn có quyền xem.",
+                "Tư vấn bán hàng: hỏi về một khách hàng, AI tìm trong khách hàng và Lead theo tên hoặc ngành, rồi đọc hồ sơ: nhu cầu, phần mềm đang dùng, cơ hội, doanh thu, gói thuê bao SaaS. AI luôn đưa ra phương án phù hợp với nhu cầu, kể cả khi khách đã dùng phần mềm của công ty. Mức ưu tiên của từng khách có kèm lý do. Muốn có lộ trình nâng cấp thì hỏi thêm, ví dụ “Gợi ý lộ trình nâng cấp cho khách này”: AI bắt đầu từ giải pháp khách đã chốt hoặc phần mềm đang dùng, rồi gợi ý phân hệ, tính năng nên thêm, cải thiện điều gì và khi nào nên làm. Cần quyền xem khách hàng hoặc Lead.",
+                "Danh mục giải pháp: AI đọc cây thư mục tài liệu công ty (nhóm giải pháp, phân hệ, tính năng và tài liệu, liệt kê tối đa 300 tài liệu) cùng các gói thuê bao SaaS. Chỉ gồm tài liệu đang bật “AI được đọc” mà bạn có quyền xem.",
                 "Tra cứu nội dung tài liệu: cứ 30 phút hệ thống gửi các tài liệu bật “AI được đọc” mới hoặc đã đổi (PDF, Word, Excel, PowerPoint, tệp văn bản) sang ContextHub, kho tri thức của Mebisoft, tối đa 40 tài liệu mỗi lượt. AI tìm các đoạn phù hợp ở đó theo nghĩa và theo từ khoá, chỉ trong tài liệu bạn có quyền xem, và nêu tài liệu nguồn. Email và số điện thoại trong đoạn tìm được có thể bị che. Tài liệu chưa được lập chỉ mục, hoặc khi ContextHub tạm ngưng, vẫn tìm được theo tên và mô tả. Tắt “AI được đọc” hoặc xoá tài liệu thì bản trên ContextHub bị xoá ở lượt sau; từ lúc tắt, AI không còn thấy tài liệu đó.",
-                "Phương án tư vấn: AI gom kết quả thành thẻ “Phương án tư vấn: <khách hàng>” gồm hệ thống đang dùng, nhu cầu (kèm mức ưu tiên), giải pháp đề xuất theo cấp L1/L2/L3 và gói thuê bao, lộ trình gồm từng khối giai đoạn nối bằng mũi tên (màn hình rộng: nằm ngang, từ 4 giai đoạn thì cuộn ngang để xem hết; điện thoại: xếp dọc), câu hỏi khảo sát, tài liệu gửi kèm (bấm để mở) và bước tiếp theo.",
+                "Phương án tư vấn: AI gom kết quả thành thẻ “Phương án tư vấn: <khách hàng>” gồm hệ thống đang dùng, nhu cầu (kèm mức ưu tiên), giải pháp đề xuất kèm cấp L1/L2/L3, các phân hệ bên trong và gói thuê bao, các giai đoạn triển khai (khi chia theo ngân sách hoặc thời gian) là từng khối nối bằng mũi tên (màn hình rộng: nằm ngang, từ 4 giai đoạn thì cuộn ngang để xem hết; điện thoại: xếp dọc), câu hỏi khảo sát, tài liệu gửi kèm (bấm để mở) và bước tiếp theo.",
                 "AI có thể hiện kết quả dạng bảng, biểu đồ, thẻ, danh sách, so sánh, các bước, dòng thời gian hoặc phương án tư vấn. Khi AI cần bạn chọn hoặc điền thêm (form, xác nhận), câu trả lời dừng lại chờ bạn bấm nút.",
                 "Gửi email: AI soạn xong sẽ hiện thẻ “Gửi email này?” gồm Đến, Cc, Tiêu đề, Tệp đính kèm và nội dung. Email chỉ được gửi khi bạn bấm “Gửi email”; bấm “Không gửi” thì không gửi. Tối đa 5 tệp đính kèm, tổng cộng 7 MB. Máy chủ có danh sách người nhận cho phép thì địa chỉ ngoài danh sách bị chặn và AI báo chưa gửi được. Gửi nhiều email một lần (ví dụ gửi tài liệu cho nhiều khách hàng): AI hiện một thẻ “Gửi N email này?” liệt kê từng email; bấm “Gửi N email” thì gửi tất cả, mỗi email chỉ đến người nhận của nó, tối đa 10 email mỗi lần, và AI báo email nào đã gửi, email nào chưa gửi được.",
-                "Trong lúc trả lời, AI chỉ hiện một dòng “Đang xử lý...”; trả lời xong dòng này đổi thành “Đã xử lý · N bước”. Bấm vào dòng để xem AI đã tìm, đọc những gì; bấm tên tài liệu để mở. Tài liệu AI không mở được cũng nằm trong danh sách đó, kèm lý do: không tìm thấy tệp trong kho lưu trữ (cần tải tệp lên lại), kho lưu trữ đang gặp lỗi, hoặc tài liệu không tồn tại hay bạn không có quyền xem. Dòng “Tệp quá lớn, chưa đọc được” nghĩa là AI chưa đọc nội dung tệp đó (PDF trên 10 MB, ảnh trên 5 MB, Word, Excel, PowerPoint trên 100 MB).",
+                "Trong lúc trả lời, AI chỉ hiện một dòng “Đang xử lý...”; trả lời xong dòng này đổi thành “Đã xử lý · N bước”. Bấm vào dòng để xem AI đã tìm, đọc những gì; bấm tên tài liệu để mở. Tài liệu AI không mở được cũng nằm trong danh sách đó, kèm lý do: không tìm thấy tệp trong kho lưu trữ (cần tải tệp lên lại), kho lưu trữ đang gặp lỗi, hoặc tài liệu không tồn tại hay bạn không có quyền xem. Dòng “Tệp quá lớn, chưa đọc được” nghĩa là AI chưa đọc nội dung tệp đó (ảnh trên 5 MB; PDF, Word, Excel, PowerPoint trên 100 MB). PDF trên 10 MB thì AI chỉ đọc phần chữ, không xem hình; PDF chỉ có ảnh quét thì AI báo chưa đọc được chữ.",
                 "Khi lỗi, màn hình báo đúng nguyên nhân (AI đang giới hạn lượt gọi, phản hồi quá lâu, dịch vụ chưa sẵn sàng) và trả câu hỏi lại vào ô nhập để gửi lại."
               ],
               "example": {
@@ -2002,7 +2006,8 @@
                 "Loại nhu cầu Dự án hoặc Chuyển đổi số: tạo (hoặc gắn) một dự án ở trạng thái Kế hoạch.",
                 "Loại nhu cầu MebiOS: tạo (hoặc gắn) một thuê bao. Bắt buộc chọn Sản phẩm và Gói dịch vụ.",
                 "Khách hàng Bản nháp tự chuyển thành Đang hoạt động, Ngày onboard = ngày chốt.",
-                "Cơ hội chuyển sang giai đoạn Chốt thắng, Giá trị dự kiến = giá trị chốt."
+                "Cơ hội chuyển sang giai đoạn Chốt thắng, Giá trị dự kiến = giá trị chốt.",
+                "Khi tạo công ty mới từ Lead hoặc Chốt thắng, hệ thống tạo người liên hệ từ tên/điện thoại/email của Lead và gắn vào dự án mới nếu có. Người đại diện của công ty mới để trống để bổ sung sau; không lấy tên liên hệ của Lead làm đại diện."
               ],
               "example": {
                 "inputs": [
@@ -2013,6 +2018,42 @@
                   ["Phân hệ 3 · MebiOS", "+1 thuê bao", 1],
                   ["Cơ Cấu Customer", "+1 Đang hoạt động", 1],
                   ["Won", "+1 cơ hội", 1]
+                ]
+              }
+            },
+            {
+              "key": "companyContacts",
+              "title": "Người Đại Diện & Danh Bạ Công Ty",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm Khách Hàng: mở trang tạo mới, nhập công ty, Người đại diện và Danh Sách Người Liên Hệ trước khi lưu.",
+                "Quản Lý CRM → Lead → Tạo Lead: giữ form drawer, nhập danh sách người liên hệ ngay trong form nếu có quyền quản lý danh bạ khách hàng.",
+                "Hồ sơ công ty hoặc drawer chỉnh sửa khách hàng → Danh Sách Người Liên Hệ: thêm, sửa hoặc xóa nhanh.",
+                "Tạo / chỉnh sửa Dự án → chọn Khách hàng → Người liên hệ dự án: chọn một hoặc nhiều người; nếu chưa có, bấm Thêm nhanh người liên hệ (cần CrmCustomer.Update hoặc Partner.Update).",
+                "Cơ hội → Chốt Thắng → Tạo Dự Án Mới: chọn Người liên hệ dự án ngay trong drawer; dùng Thêm nhanh người liên hệ nếu danh bạ trống."
+              ],
+              "formula": "Hiển thị trực tiếp thông tin công ty và danh bạ, không tính toán.",
+              "calc": [
+                "Mỗi công ty có một Người đại diện: chỉ nhập tên, không bắt buộc, tối đa 200 ký tự. Điện thoại và email công ty là thông tin riêng.",
+                "Mỗi người liên hệ có Họ và tên (bắt buộc, tối đa 200 ký tự), Chức danh (100), Số điện thoại (32), Email (254, đúng định dạng) và Ghi chú (500). Có thể thêm nhiều người. Có thể nhập toàn bộ danh bạ ngay khi tạo khách hàng; nhóm để trống hoàn toàn được bỏ qua.",
+                "Xóa người liên hệ khỏi công ty sẽ ẩn người đó khỏi mọi dự án đã gắn. Chỉ muốn gỡ khỏi một dự án thì bỏ chọn trong Người liên hệ dự án và lưu dự án.",
+                "Các field contactName/phone/email cũ của Lead không được dùng làm Người đại diện công ty hoặc suy ra người liên hệ chính.",
+                "Một lần bấm Tạo: hệ thống lưu Lead/khách hàng trước, rồi lưu từng người liên hệ. Form hiện truyền người đầu tiên vào các field liên hệ cũ để tương thích API tạo Lead, không xác định đây là người liên hệ chính; nếu BE đã tạo người này trong công ty mới thì bổ sung chức danh/ghi chú vào đúng bản ghi đó.",
+                "Nếu thông tin bổ sung lưu chưa xong, form giữ dữ liệu và hiện Tiếp tục lưu thông tin. Hồ sơ chính và các liên hệ đã lưu thành công trong phiên form không được tạo lại; thông tin hồ sơ chính bị khóa để tránh thay đổi chưa được lưu. Rời trang hoặc đóng form sẽ kết thúc phiên tiếp tục này.",
+                "Trong drawer tạo Lead, nhóm Thông Tin Khách Hàng có ô Người đại diện (chỉ tên, tối đa 200 ký tự) cho công ty mới. FE tạo Lead/công ty trước, sau đó cập nhật tên đại diện lên hồ sơ công ty và lưu danh bạ. Cần quyền xem và cập nhật khách hàng. Công ty đã có hiển thị đại diện chỉ đọc từ hồ sơ; không lấy tên người liên hệ làm đại diện.",
+                "Chi tiết Lead hiển thị riêng Người Đại Diện Công Ty và toàn bộ Danh Sách Người Liên Hệ từ response chi tiết Lead (representativeName, contacts). Không chọn người liên hệ chính, không hiển thị khối liên hệ ban đầu và không gọi thêm hồ sơ/danh bạ công ty. Danh sách này chỉ xem theo quyền đọc Lead.",
+                "Danh sách lựa chọn dùng GET /api/projects/customers/{customerId}/contacts, cần Project.Read. Thêm nhanh lưu người liên hệ vào danh bạ công ty ngay và tự tick người vừa tạo; phải Lưu dự án để lưu liên kết. Hủy form dự án không xóa người vừa thêm khỏi công ty. Đổi khách hàng sẽ bỏ các lựa chọn cũ. Chuyển Lead sang Opty không tự gắn toàn bộ danh bạ vào dự án; khách hàng có 0 liên hệ vẫn được phép lưu dự án chưa gắn người.",
+                "Chốt thắng tạo dự án trước, sau đó lưu danh sách liên hệ đã chọn bằng revision mới nhất của dự án. Cần Project.Read và Project.Update để chọn; thêm nhanh cần thêm CrmCustomer.Update hoặc Partner.Update. Không chạm vào ô liên hệ thì giữ liên hệ do BE tự gắn. Nếu bước hai lỗi, giữ drawer và bấm Tiếp tục lưu liên hệ: không chốt thắng lần nữa. Các thông tin chốt đã lưu được khóa; đóng drawer thì bổ sung liên hệ tại dự án. Chọn dự án có sẵn không thay danh sách liên hệ tại drawer này. Thêm nhanh lưu danh bạ công ty ngay, kể cả khi hủy chốt thắng.",
+                "Chi tiết Opty (kể cả đã chốt thắng) hiển thị Người Đại Diện Công Ty và toàn bộ Danh Sách Người Liên Hệ tương tự Lead. Lấy trực tiếp representativeName và contacts từ API chi tiết cơ hội theo quyền đọc cơ hội; danh sách chỉ xem, không xác định liên hệ chính và không gọi thêm API hồ sơ/danh bạ công ty. Đây là danh sách BE trả trong Opty, không tự suy ra danh sách đã chọn của dự án."
+              ],
+              "example": {
+                "inputs": [
+                  ["Người đại diện", "Nguyễn Văn An"],
+                  ["Người liên hệ", "Trần Thị Bình, Lê Văn Minh"]
+                ],
+                "outputs": [
+                  ["Người Đại Diện", "Nguyễn Văn An", 1],
+                  ["Danh Sách Người Liên Hệ", "Trần Thị Bình, Lê Văn Minh", 2]
                 ]
               }
             }

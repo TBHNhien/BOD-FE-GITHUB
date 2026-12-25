@@ -1,4 +1,5 @@
 import type { PartnerSortBy, SortDirection } from "../constants/partner.constants";
+import type { PartnerContact } from "./partner-contact.type";
 
 /** `partnerType` và `status` là chuỗi tự do do BE lưu (chưa có danh mục chuẩn). */
 interface PartnerBase {
@@ -6,7 +7,7 @@ interface PartnerBase {
   code: string;
   name: string;
   partnerType: string;
-  contactName: string | null;
+  representativeName: string | null;
   email: string | null;
   phone: string | null;
   address: string | null;
@@ -50,6 +51,7 @@ export interface PartnerProjectUsage extends PartnerUsageSummary {
 }
 
 export interface PartnerDetail extends PartnerBase {
+  contacts: PartnerContact[];
   notes: string | null;
   creatorId: number | null;
   lastModifierId: number | null;
@@ -70,7 +72,7 @@ export interface PartnerUpsertPayload {
   name: string;
   partnerType: string;
   status: string;
-  contactName: string | null;
+  representativeName: string | null;
   email: string | null;
   phone: string | null;
   address: string | null;

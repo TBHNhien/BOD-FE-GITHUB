@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AI_FILE_MARKER_RE } from "@/shared/config/ai-agent";
+import { normalizeSoftBreaks } from "../utils/soft-breaks.utils";
 import { AiFileCard } from "./ai-tools/AiFileCardTool";
 import { AiFlowDiagram } from "./AiFlowDiagram";
 
@@ -98,7 +99,7 @@ export const AiUserBubble = ({ text, children }: { text: string; children?: Reac
   <div className="flex flex-col items-end gap-2">
     {children}
     <div className="bg-primary text-primary-foreground max-w-[80%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap shadow-2xs">
-      {text}
+      {normalizeSoftBreaks(text)}
     </div>
   </div>
 );
