@@ -23,7 +23,11 @@ export const companyExpenseKeys = {
 
 /** Sau tạo/sửa/xoá: tải lại danh sách + tổng hợp (cả "Cơ cấu chi phí" ở Tổng quan dùng chung gốc key). */
 export const refreshCompanyExpenses = (queryClient: QueryClient) =>
-  queryClient.invalidateQueries({ queryKey: companyExpenseKeys.all });
+  Promise.all([
+    queryClient.invalidateQueries({ queryKey: companyExpenseKeys.all }),
+    // Hiệu Quả Tài Chính lấy chi phí từ overview của BE.
+    queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+  ]);
 
 const fetchAllMonthRecords = async (
   year: number,

@@ -151,11 +151,13 @@
     "revenue": "Revenue",
     "cost": "Cost",
     "tax": "Corporate Tax (20%)",
+    "taxNone": "Corporate Tax",
     "noTax": "not incurred",
     "profitAfterTax": "Profit After Tax",
     "loss": "Loss",
     "netProfit": "Net profit",
     "netLoss": "Net loss",
+    "unit": "bn VND",
     "opportunity": "Opportunity Value"
   },
   "revenueSources": {

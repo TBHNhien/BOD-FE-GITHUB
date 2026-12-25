@@ -31,7 +31,6 @@ const buildResponse = (
     ? {
         revenue: structuredClone(prev.revenue),
         costOfGoods: structuredClone(prev.costOfGoods),
-        taxAmount: prev.taxAmount,
         notes: prev.notes,
       }
     : null,
@@ -82,7 +81,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     service: normalizeNullableNonNegative(cogs.service, "cogsService", errors),
     other: normalizeNullableNonNegative(cogs.other, "cogsOther", errors),
   };
-  const taxAmount = normalizeNullableNonNegative(body.taxAmount, "taxAmount", errors);
 
   if (errors.length > 0) return validationErrorResponse(errors);
 
@@ -98,7 +96,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const failure = await saveSections(
     request,
     month,
-    financeSections({ revenue, costOfGoods, taxAmount, notes, totals }),
+    financeSections({ revenue, costOfGoods, notes, totals }),
   );
   if (failure) return failure;
 

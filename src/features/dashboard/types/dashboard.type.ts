@@ -159,11 +159,22 @@ export interface ExecutiveRevenueBySegment {
   items: ExecutiveRevenueSegmentItem[];
 }
 
+/** Hiệu Quả Tài Chính của cả kỳ lọc (đồng), BE tính sẵn: thuế = 20% lãi cả kỳ, lỗ = 0. */
+export interface ExecutiveFinancialEfficiency {
+  revenue: number;
+  cost: number;
+  taxAmount: number;
+  /** "MULTI" khi kỳ có nhiều loại tiền: BE trả mọi số bằng 0. */
+  currency: string;
+}
+
 export interface ExecutiveOverviewData {
   periodInfo: DashboardPeriodInfo;
   financialPerformance: FinancialPerformance;
   profitMargin: ProfitMargin;
   revenueBySegment?: ExecutiveRevenueBySegment;
+  /** Bản BE cũ chưa có trường này. */
+  financialEfficiency?: ExecutiveFinancialEfficiency;
   monthlyTrend: FinancialTrendPoint[];
   projectsKpi: ProjectsKpi;
   saasProductsKpi: SaasProductsKpi;

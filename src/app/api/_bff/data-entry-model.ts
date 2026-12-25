@@ -17,6 +17,8 @@ import type {
 
 export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta {
   periodStart: string;
+  /** Thuế TNDN của tháng do BE tự tính, chỉ đọc; không bao giờ ghi lên BE. */
+  taxAmount: number | null;
   totals: FinanceTotals;
   /** Chi phí tổng của tháng do BE tự tính (Chi phí doanh nghiệp (không cộng giá vốn)), chỉ có ở feed Điều Hành; không bao giờ ghi lên BE. */
   costTotal: number | null;
@@ -81,7 +83,6 @@ export const toFinanceEntries = (data: FinanceMonthData): FinanceLedgerEntry[] =
   { entryType: "COST_OF_GOODS", stream: "SAAS", amount: data.costOfGoods.saas },
   { entryType: "COST_OF_GOODS", stream: "SERVICE", amount: data.costOfGoods.service },
   { entryType: "COST_OF_GOODS", stream: "OTHER", amount: data.costOfGoods.other },
-  { entryType: "TAX", stream: null, amount: data.taxAmount },
 ];
 
 export const buildEmptyAccounting = (month: string): StoredAccountingMonth => ({

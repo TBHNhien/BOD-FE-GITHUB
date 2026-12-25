@@ -347,7 +347,7 @@ export const financeSections = (
       cogsSaas: data.costOfGoods.saas,
       cogsService: data.costOfGoods.service,
       cogsOther: data.costOfGoods.other,
-      taxAmount: data.taxAmount,
+      // Không gửi taxAmount: BE tự tính thuế và từ chối mã này khi ghi (25/12/2026).
     },
     notes: data.notes,
   },

@@ -151,11 +151,13 @@
     "revenue": "Doanh Thu",
     "cost": "Chi Phí",
     "tax": "Thuế TNDN (20%)",
+    "taxNone": "Thuế TNDN",
     "noTax": "không phát sinh",
     "profitAfterTax": "Lợi Nhuận Sau Thuế",
     "loss": "Lỗ",
     "netProfit": "Lợi nhuận ròng",
     "netLoss": "Lỗ ròng",
+    "unit": "tỷ VNĐ",
     "opportunity": "Giá Trị Cơ Hội"
   },
   "revenueSources": {

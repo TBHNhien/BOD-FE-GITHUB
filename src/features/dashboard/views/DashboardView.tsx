@@ -188,9 +188,13 @@ export const DashboardView = () => {
       ? personnelBillion + operationsBillion + infraBillion + commissionBillion + otherCostBillion
       : realCostBillion;
 
+    // Ưu tiên số cả kỳ BE tính sẵn; BE cũ hoặc kỳ có ngoại tệ (BE trả 0) thì dùng số FE ghép.
+    const efficiency =
+      overview.financialEfficiency?.currency === "VND" ? overview.financialEfficiency : null;
     pnlFigures = {
-      revenueBillion: realRevBillion,
-      costBillion: cogsBillion,
+      revenueBillion: efficiency ? efficiency.revenue / BILLION : realRevBillion,
+      costBillion: efficiency ? efficiency.cost / BILLION : cogsBillion,
+      taxBillion: efficiency ? efficiency.taxAmount / BILLION : undefined,
       opportunityBillion: (overview.openOpportunityValue ?? 0) / BILLION,
     };
 

@@ -9,11 +9,15 @@ export interface PnlBreakdown {
   shareBase: number;
 }
 
-/** Lãi/lỗ của biểu đồ Hiệu Quả Tài Chính; thuế TNDN luôn tự tính 20% phần lãi, lỗ thì bằng 0. */
-export const calculatePnlBreakdown = (revenue: number, cost: number): PnlBreakdown => {
+/** Lãi/lỗ của biểu đồ Hiệu Quả Tài Chính; thuế lấy số BE, thiếu thì tính 20% phần lãi cả kỳ (lỗ = 0). */
+export const calculatePnlBreakdown = (
+  revenue: number,
+  cost: number,
+  backendTax?: number,
+): PnlBreakdown => {
   const profitBeforeTax = revenue - cost;
   const isLoss = profitBeforeTax < 0;
-  const tax = isLoss ? 0 : profitBeforeTax * CORPORATE_TAX_RATE;
+  const tax = backendTax ?? Math.max(0, profitBeforeTax * CORPORATE_TAX_RATE);
   return {
     tax,
     profitAfterTax: profitBeforeTax - tax,

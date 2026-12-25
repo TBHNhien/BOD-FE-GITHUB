@@ -8,6 +8,13 @@ test("lãi: chia theo Doanh thu, Chi phí + Thuế + Lãi = 100%", () => {
   assert.equal(9_000 + r.tax + r.profitAfterTax, r.shareBase);
 });
 
+test("có thuế BE trả thì dùng đúng số đó", () => {
+  const r = calculatePnlBreakdown(24_424, 24_110, 62.8);
+  assert.equal(r.tax, 62.8);
+  assert.equal(r.profitAfterTax, 314 - 62.8);
+  assert.equal(calculatePnlBreakdown(9_424, 15_110, 0).profitAfterTax, -5_686);
+});
+
 test("lỗ: chia theo Doanh thu + Chi phí, không phát sinh thuế", () => {
   const r = calculatePnlBreakdown(9_424, 15_110);
   assert.deepEqual(r, { tax: 0, profitAfterTax: -5_686, isLoss: true, shareBase: 24_534 });

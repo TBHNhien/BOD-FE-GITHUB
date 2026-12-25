@@ -21,6 +21,8 @@ export interface PnlOverviewFigures {
   revenueBillion: number;
   /** Tổng chi phí doanh nghiệp trong kỳ. */
   costBillion: number;
+  /** Thuế cả kỳ do BE tính; bỏ trống thì FE tự tính 20% phần lãi. */
+  taxBillion?: number;
   /** Tổng giá trị mọi Opty đang mở; chỉ để tham khảo, không phải lát của vòng. */
   opportunityBillion: number;
 }
@@ -47,18 +49,19 @@ export const ExecutivePnlDonutCard = ({
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.pnlOverview");
-  // Đơn vị ghi một lần ở tiêu đề nhóm "Tài Chính (đơn vị: tỷ VNĐ)" nên số trong thẻ không kèm chữ "tỷ" (BOD 17/12).
+  // Chú giải không kèm chữ "tỷ" (đơn vị đã ở tiêu đề nhóm, BOD 17/12); riêng tâm vòng ghi "tỷ VNĐ" theo mẫu 25/12.
   const title = t("title");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
-  const { revenueBillion, costBillion, opportunityBillion } = figures;
+  const { revenueBillion, costBillion, taxBillion, opportunityBillion } = figures;
   const { tax, profitAfterTax, isLoss, shareBase } = calculatePnlBreakdown(
     revenueBillion,
     costBillion,
+    taxBillion,
   );
 
   const revenue = { label: t("revenue"), value: revenueBillion, color: CHART_PALETTE[0] };
   const cost = { label: t("cost"), value: costBillion, color: CHART_PALETTE[1] };
-  const taxItem = { label: t("tax"), value: tax, color: CHART_OTHER_COLOR };
+  const taxItem = { label: isLoss ? t("taxNone") : t("tax"), value: tax, color: CHART_OTHER_COLOR };
   const profit = {
     label: t("profitAfterTax"),
     value: profitAfterTax,
@@ -138,9 +141,10 @@ export const ExecutivePnlDonutCard = ({
                   >
                     <AnimatedNumber value={profitAfterTax} format={formatSignedBillion} />
                   </span>
-                  <span className="text-muted-foreground text-xs">
+                  <span className="text-muted-foreground text-[clamp(0.625rem,7.2cqw,0.75rem)] leading-tight">
                     {isLoss ? t("netLoss") : t("netProfit")}
                   </span>
+                  <span className="text-foreground font-semibold">{t("unit")}</span>
                 </>
               }
             />

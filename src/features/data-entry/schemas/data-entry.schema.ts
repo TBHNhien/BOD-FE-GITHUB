@@ -51,8 +51,6 @@ export const financeFormSchema = z
     cogsSaas: optionalMoneyString,
     cogsService: optionalMoneyString,
     cogsOther: optionalMoneyString,
-    // Không còn ô nhập (25/12/2026): giữ số cũ để lưu tháng không xoá mất.
-    taxAmount: optionalMoneyString,
     notes: optionalNotesString,
   })
   // BE bắt buộc giải trình khi có Doanh thu khác.
@@ -73,7 +71,6 @@ export const EMPTY_FINANCE_FORM: FinanceFormValues = {
   cogsSaas: "",
   cogsService: "",
   cogsOther: "",
-  taxAmount: "",
   notes: "",
 };
 
@@ -97,7 +94,6 @@ export const toFinanceFormValues = (record: FinanceMonthData): FinanceFormValues
   cogsSaas: nullableNumberToCanonical(record.costOfGoods.saas),
   cogsService: nullableNumberToCanonical(record.costOfGoods.service),
   cogsOther: nullableNumberToCanonical(record.costOfGoods.other),
-  taxAmount: nullableNumberToCanonical(record.taxAmount),
   notes: record.notes ?? "",
 });
 
@@ -118,13 +114,11 @@ export const toFinanceUpsertPayload = (
     service: canonicalToNullableNumber(values.cogsService),
     other: canonicalToNullableNumber(values.cogsOther),
   };
-  const taxAmount = canonicalToNullableNumber(values.taxAmount);
 
   return {
     periodStart: toPeriodStart(month),
     revenue,
     costOfGoods,
-    taxAmount,
     notes: values.notes.trim() || null,
     entries: [
       { entryType: "REVENUE", stream: "PROJECT", amount: revenue.project },
@@ -136,7 +130,6 @@ export const toFinanceUpsertPayload = (
       { entryType: "COST_OF_GOODS", stream: "SAAS", amount: costOfGoods.saas },
       { entryType: "COST_OF_GOODS", stream: "SERVICE", amount: costOfGoods.service },
       { entryType: "COST_OF_GOODS", stream: "OTHER", amount: costOfGoods.other },
-      { entryType: "TAX", stream: null, amount: taxAmount },
     ],
   };
 };

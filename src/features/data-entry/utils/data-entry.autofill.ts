@@ -28,7 +28,6 @@ export const buildFinanceAutofill = (): FinanceFormValues => ({
   cogsSaas: String(randomInt(2, 4) * 100_000_000),
   cogsService: String(randomInt(1, 3) * 100_000_000),
   cogsOther: "0",
-  taxAmount: String(randomInt(1, 3) * 80_000_000),
   notes: "Doanh thu khác: thanh lý thiết bị cũ và phí tư vấn ngắn hạn.",
 });
 

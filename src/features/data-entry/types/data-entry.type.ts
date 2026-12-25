@@ -34,7 +34,7 @@ export interface DataEntryStatusResponse {
 
 /* ── 1. Tài chính — mục FINANCE ── */
 
-export type FinanceEntryType = "REVENUE" | "COST_OF_GOODS" | "TAX";
+export type FinanceEntryType = "REVENUE" | "COST_OF_GOODS";
 export type FinanceStream = "PROJECT" | "SAAS" | "SERVICE" | "TRAINING" | "OTHER";
 
 export interface FinanceLedgerEntry {
@@ -58,7 +58,6 @@ export interface FinanceRevenueAmounts extends FinanceStreamAmounts {
 export interface FinanceMonthData {
   revenue: FinanceRevenueAmounts;
   costOfGoods: FinanceStreamAmounts;
-  taxAmount: number | null;
   /** Ghi chú của section FINANCE — BE bắt buộc khi `revenue.other > 0` (giải trình nguồn thu khác). */
   notes: string | null;
 }
