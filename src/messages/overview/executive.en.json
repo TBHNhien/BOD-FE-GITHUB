@@ -152,7 +152,6 @@
     "cost": "Cost",
     "tax": "Tax",
     "profitAfterTax": "Profit",
-    "unit": "bn VND",
     "opportunity": "Opportunity Value"
   },
   "revenueSources": {

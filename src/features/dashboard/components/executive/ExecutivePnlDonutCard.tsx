@@ -50,7 +50,7 @@ export const ExecutivePnlDonutCard = ({
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.pnlOverview");
-  // Chú giải không kèm chữ "tỷ" (đơn vị đã ở tiêu đề nhóm, BOD 17/12); riêng tâm vòng ghi "tỷ VNĐ" theo mẫu 25/12.
+  // Đơn vị ghi một lần ở tiêu đề nhóm "Tài Chính (đơn vị: tỷ VNĐ)" nên số trong thẻ không kèm chữ "tỷ" (BOD 17/12).
   const title = t("title");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const { revenueBillion, costBillion, taxBillion, opportunityBillion } = figures;
@@ -142,10 +142,7 @@ export const ExecutivePnlDonutCard = ({
                   >
                     <AnimatedNumber value={profitAfterTax} format={formatSignedBillion} />
                   </span>
-                  <span className="text-muted-foreground text-[clamp(0.625rem,7.2cqw,0.75rem)] leading-tight">
-                    {profit.label}
-                  </span>
-                  <span className="text-foreground font-semibold">{t("unit")}</span>
+                  <span className="text-muted-foreground text-xs">{profit.label}</span>
                 </>
               }
             />
