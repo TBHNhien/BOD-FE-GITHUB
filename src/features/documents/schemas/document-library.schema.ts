@@ -21,6 +21,7 @@ export const DOCUMENT_FILE_EXTENSIONS = [
   ".png",
   ".jpg",
   ".jpeg",
+  ".webp",
   ".txt",
   ".md",
 ] as const;

@@ -49,6 +49,7 @@ import {
 } from "./AiChatImages";
 import { AiInlineBold, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
 import { AiWorkLine, type AiWorkLineStep } from "./AiWorkLine";
+import { AiChatSendContext } from "./ai-tools/ai-chat-send";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
 import { AiThreadDocumentsContext } from "./ai-tools/ai-thread-documents";
 import { AI_BACKEND_TOOL_NAMES, AI_FRONTEND_TOOL_NAMES } from "./ai-tools/ai-tools.schema";
@@ -506,6 +507,22 @@ const AiAguiChatSurface = ({
     setAttachments((current) => current.filter((item) => item.id !== id));
   };
 
+  const sendMessage = async (text: string, content: string | InputContent[]) => {
+    lastSentTextRef.current = text;
+    runErrorShownRef.current = false;
+    agent.addMessage({ id: crypto.randomUUID(), role: "user", content });
+
+    try {
+      await copilotkit.runAgent({ agent: coreAgent });
+    } catch {
+      // RUN_ERROR đã báo đúng mã ở subscriber; còn lại là lỗi mạng / HTTP trước khi stream bắt đầu.
+      if (!runErrorShownRef.current) {
+        toast.error(tAi("errors.unavailable"));
+        setInput((current) => current || text);
+      }
+    }
+  };
+
   const handleSend = async () => {
     const trimmed = input.trim();
     if (!trimmed || isBusy) return;
@@ -528,30 +545,18 @@ const AiAguiChatSurface = ({
     }
 
     setInput("");
-    lastSentTextRef.current = trimmed;
-    runErrorShownRef.current = false;
     for (const item of sentAttachments) {
       if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
     }
     setAttachments([]);
 
-    agent.addMessage({
-      id: crypto.randomUUID(),
-      role: "user",
-      content,
-    });
+    await sendMessage(trimmed, content);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
-    try {
-      await copilotkit.runAgent({ agent: coreAgent });
-    } catch {
-      // RUN_ERROR đã báo đúng mã ở subscriber; còn lại là lỗi mạng / HTTP trước khi stream bắt đầu.
-      if (!runErrorShownRef.current) {
-        toast.error(tAi("errors.unavailable"));
-        setInput((current) => current || trimmed);
-      }
-    } finally {
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+  const sendFromCard = (text: string) => {
+    const trimmed = text.trim().slice(0, MESSAGE_MAX_LENGTH);
+    if (trimmed && !isBusy) void sendMessage(trimmed, trimmed);
   };
 
   const handleStop = () => {
@@ -676,7 +681,9 @@ const AiAguiChatSurface = ({
           className="relative flex-1 overflow-y-auto px-4 py-6 sm:px-8"
         >
           <AiThreadDocumentsContext.Provider value={threadDocuments}>
-            {renderBody()}
+            <AiChatSendContext.Provider value={{ send: sendFromCard, disabled: isBusy }}>
+              {renderBody()}
+            </AiChatSendContext.Provider>
           </AiThreadDocumentsContext.Provider>
         </div>
 

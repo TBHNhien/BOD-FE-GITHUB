@@ -1,10 +1,9 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
-import { ArrowRight, ExternalLink, FileText, Lightbulb, TrendingUp } from "lucide-react";
+import type { ReactNode } from "react";
+import { ExternalLink, FileText, Lightbulb, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge, type StatusTone } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
 import { resolveBackendDocUrl } from "../ai-tools/ai-tools.schema";
 import {
   safeHref,
@@ -12,6 +11,7 @@ import {
   type GenUiViewProps,
   type UpgradePathArgs,
 } from "./genui.schema";
+import { GenUiBlockRow } from "./GenUiBlockRow";
 import { GenUiFrame } from "./GenUiFrame";
 
 type PlanNeed = ConsultationPlanArgs["needs"][number];
@@ -55,54 +55,31 @@ const PriorityBadge = ({ priority }: { priority?: PlanNeed["priority"] }) => {
   );
 };
 
-/** Up to this many stages always share the row; a longer roadmap scrolls sideways when the card is too narrow for it. */
-const MAX_STAGES_IN_VIEW = 3;
-
-/** One block per stage, joined by arrows: stacked in a narrow card, a single row from 36rem. */
-const PlanRoadmap = ({ stages, label }: { stages: PlanStage[]; label: string }) => {
-  const scrolls = stages.length > MAX_STAGES_IN_VIEW;
-
-  return (
-    <ol
-      aria-label={label}
-      tabIndex={scrolls ? 0 : undefined}
-      className={cn(
-        "flex flex-col gap-2 @min-[36rem]:flex-row",
-        scrolls &&
-          "focus-visible:ring-ring/50 rounded-xl focus-visible:ring-2 focus-visible:outline-none @min-[36rem]:overflow-x-auto @min-[36rem]:pb-2.5",
-      )}
-    >
-      {stages.map((stage, index) => (
-        <Fragment key={`${index}-${stage.title}`}>
-          {index > 0 && (
-            <li className="text-primary flex shrink-0 items-center justify-center" aria-hidden>
-              <ArrowRight className="size-4 rotate-90 @min-[36rem]:rotate-0" />
-            </li>
+/** Delivery stages, only in plans of old chats. */
+const PlanRoadmap = ({ stages, label }: { stages: PlanStage[]; label: string }) => (
+  <GenUiBlockRow
+    label={label}
+    blocks={stages.map((stage, index) => ({
+      key: `${index}-${stage.title}`,
+      content: (
+        <>
+          <p className="text-primary text-sm font-semibold tabular-nums">{index + 1}</p>
+          <p className="text-foreground text-sm font-medium">{stage.title}</p>
+          {Boolean(stage.timeframe) && (
+            <p className="text-muted-foreground text-xs">{stage.timeframe}</p>
           )}
-          <li
-            className={cn(
-              "border-border bg-muted/40 min-w-0 space-y-1 rounded-xl border p-3 wrap-break-word @min-[36rem]:flex-1",
-              scrolls && "@min-[36rem]:min-w-64",
-            )}
-          >
-            <p className="text-primary text-sm font-semibold tabular-nums">{index + 1}</p>
-            <p className="text-foreground text-sm font-medium">{stage.title}</p>
-            {Boolean(stage.timeframe) && (
-              <p className="text-muted-foreground text-xs">{stage.timeframe}</p>
-            )}
-            {Boolean(stage.items?.length) && (
-              <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs">
-                {stage.items?.map((item, itemIndex) => (
-                  <li key={`${itemIndex}-${item}`}>{item}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        </Fragment>
-      ))}
-    </ol>
-  );
-};
+          {Boolean(stage.items?.length) && (
+            <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs">
+              {stage.items?.map((item, itemIndex) => (
+                <li key={`${itemIndex}-${item}`}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      ),
+    }))}
+  />
+);
 
 /** A BOD document opens through its file route; otherwise only a safe http(s) or BOD link is used. */
 const attachmentHref = (item: PlanAttachment) =>
@@ -111,7 +88,7 @@ const attachmentHref = (item: PlanAttachment) =>
 const chipClass =
   "border-border bg-card inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs wrap-break-word";
 
-/** `ui_consultation_plan`: one customer's proposal (needs → solution and its level → delivery stages → questions → documents). */
+/** `ui_consultation_plan`: one customer's analysis (needs → solution → questions → documents). */
 export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationPlanArgs>) => {
   const t = useTranslations("documents.ai.genui.plan");
 
@@ -258,7 +235,7 @@ export const GenUiConsultationPlanView = ({ args }: GenUiViewProps<ConsultationP
   );
 };
 
-/** `ui_upgrade_path`: what to add after the solution a customer already has. Shown only when the user asks for it. */
+/** `ui_upgrade_path`: what to add after the solution a customer already has. Only in old chats; `ui_bod_view` replaced it. */
 export const GenUiUpgradePathView = ({ args }: GenUiViewProps<UpgradePathArgs>) => {
   const t = useTranslations("documents.ai.genui.upgradePath");
 

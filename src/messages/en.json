@@ -4193,7 +4193,7 @@
       "hints": {
         "documentActive": "When off, the document is hidden from Overview - Documents.",
         "folderActive": "When off, the folder is hidden from Overview - Documents.",
-        "file": "Up to 20 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG images, TXT, MD.",
+        "file": "Up to 20 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG/WebP images, TXT, MD.",
         "sharePointFile": "The file “{name}” is managed in SharePoint and cannot be replaced here; only the details above can be edited.",
         "sharePointFolder": "Synced from SharePoint: its name and location are set by SharePoint; the other settings are kept after each sync."
       },
@@ -4286,7 +4286,20 @@
           "readingCatalog": "Reading the solution catalog...",
           "readCatalog": "Read the solution catalog ({count} documents)",
           "searchingKnowledge": "Searching solution documents...",
-          "foundKnowledge": "Found {count} relevant passages"
+          "foundKnowledge": "Found {count} relevant passages",
+          "searchingTemplates": "Searching document templates...",
+          "foundTemplates": "Found {count} document templates",
+          "readingTemplate": "Getting the document template...",
+          "readTemplate": "Got the document template",
+          "readTemplateNamed": "Got template: <doc>{name}</doc>",
+          "searchingImages": "Searching images...",
+          "foundImages": "Found {count} images",
+          "readingImage": "Getting the image...",
+          "readImage": "Got the image",
+          "readImageNamed": "Got image: <doc>{name}</doc>",
+          "documentWrongKind": "This file is not the template or image the AI needs.",
+          "documentOverLimit": "The file is too large for the AI to use: templates up to 10 MB, images up to 5 MB.",
+          "filesOverStepLimit": "The files of this step are too large to send together, so this one was left out."
         }
       },
       "composerHint": "Press Enter to send, Shift + Enter for a new line.",
@@ -4415,6 +4428,23 @@
             "document": "Document",
             "quote": "Quote"
           }
+        },
+        "bodView": {
+          "customer": "Solution for {customer}",
+          "imageAlt": "Illustration: {title}",
+          "steps": "Steps of the solution",
+          "step": "Step {number}",
+          "stepTitle": {
+            "first": "Meet the requirements",
+            "second": "First expansion",
+            "third": "Next expansion"
+          },
+          "role": "Role: {text}",
+          "benefit": "Benefit: {text}",
+          "connectsTo": "Connects to: {name}",
+          "when": "When: {condition}",
+          "package": "Package: {name}",
+          "nextActions": "What to do now"
         },
         "upgradePath": {
           "title": "Upgrade path: {customer}",

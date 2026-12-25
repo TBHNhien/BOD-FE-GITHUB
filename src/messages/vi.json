@@ -4193,7 +4193,7 @@
       "hints": {
         "documentActive": "Tắt thì tài liệu không hiện ở màn Tổng Quan - Tài Liệu.",
         "folderActive": "Tắt thì thư mục không hiện ở màn Tổng Quan - Tài Liệu.",
-        "file": "Tối đa 20 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG, TXT, MD.",
+        "file": "Tối đa 20 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG/WebP, TXT, MD.",
         "sharePointFile": "File “{name}” do SharePoint quản lý nên không thay ở đây; chỉ sửa được thông tin bên trên.",
         "sharePointFolder": "Thư mục đồng bộ từ SharePoint: tên và vị trí do SharePoint quyết định, các thiết lập còn lại được giữ sau mỗi lần đồng bộ."
       },
@@ -4286,7 +4286,20 @@
           "readingCatalog": "Đang đọc danh mục giải pháp...",
           "readCatalog": "Đã đọc danh mục giải pháp ({count} tài liệu)",
           "searchingKnowledge": "Đang tra cứu tài liệu giải pháp...",
-          "foundKnowledge": "Tìm thấy {count} đoạn tài liệu liên quan"
+          "foundKnowledge": "Tìm thấy {count} đoạn tài liệu liên quan",
+          "searchingTemplates": "Đang tìm mẫu tài liệu...",
+          "foundTemplates": "Tìm thấy {count} mẫu tài liệu",
+          "readingTemplate": "Đang lấy mẫu tài liệu...",
+          "readTemplate": "Đã lấy mẫu tài liệu",
+          "readTemplateNamed": "Đã lấy mẫu: <doc>{name}</doc>",
+          "searchingImages": "Đang tìm ảnh...",
+          "foundImages": "Tìm thấy {count} ảnh",
+          "readingImage": "Đang lấy ảnh...",
+          "readImage": "Đã lấy ảnh",
+          "readImageNamed": "Đã lấy ảnh: <doc>{name}</doc>",
+          "documentWrongKind": "Tệp này không phải mẫu tài liệu hoặc ảnh mà AI cần.",
+          "documentOverLimit": "Tệp quá lớn để AI dùng: mẫu tối đa 10 MB, ảnh tối đa 5 MB.",
+          "filesOverStepLimit": "Các tệp của bước này quá lớn để gửi cùng lúc nên tệp này chưa được gửi."
         }
       },
       "composerHint": "Nhấn Enter để gửi, Shift + Enter để xuống dòng.",
@@ -4415,6 +4428,23 @@
             "document": "Tài liệu",
             "quote": "Báo giá"
           }
+        },
+        "bodView": {
+          "customer": "Giải pháp cho {customer}",
+          "imageAlt": "Hình minh hoạ: {title}",
+          "steps": "Các bước của giải pháp",
+          "step": "Bước {number}",
+          "stepTitle": {
+            "first": "Đáp ứng yêu cầu",
+            "second": "Mở rộng đầu tiên",
+            "third": "Mở rộng tiếp theo"
+          },
+          "role": "Vai trò: {text}",
+          "benefit": "Lợi ích: {text}",
+          "connectsTo": "Kết nối với: {name}",
+          "when": "Khi nào: {condition}",
+          "package": "Gói: {name}",
+          "nextActions": "Việc cần làm ngay"
         },
         "upgradePath": {
           "title": "Lộ trình nâng cấp: {customer}",

@@ -4,7 +4,7 @@ import { z } from "zod";
  * Diwus GenUI component contracts (diwus-system ARCHITECTURE §8.2), registered as CopilotKit frontend tools.
  * Names and inputs follow Diwus so the `agent/bod-assistant` prompts work unchanged; the views use the BOD design system.
  * `bod-api` acknowledges render-only calls itself and ends the run for interactive ones (HITL).
- * `ui_consultation_plan` and `ui_upgrade_path` are BOD's own components (sales consulting), not part of the Diwus set.
+ * `ui_consultation_plan`, `ui_bod_view` and `ui_upgrade_path` are BOD's own components (sales consulting), not part of the Diwus set.
  */
 export const GENUI_TOOL_NAMES = {
   TABLE: "ui_table",
@@ -21,6 +21,7 @@ export const GENUI_TOOL_NAMES = {
   TIMELINE: "ui_timeline",
   WORKFLOW: "ui_workflow",
   CONSULTATION_PLAN: "ui_consultation_plan",
+  BOD_VIEW: "ui_bod_view",
   UPGRADE_PATH: "ui_upgrade_path",
 } as const;
 
@@ -323,15 +324,20 @@ export const workflowSchema = z.object({
     .max(30),
 });
 
-const solutionLevel = z
-  .enum(["L1", "L2", "L3"])
-  .describe(
-    "Kind of proposal: L1 whole solution of several subsystems, L2 subsystems added to the customer's existing system, L3 one custom feature",
-  );
+const planSolution = z.object({
+  name: z.string(),
+  subsystems: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe("The subsystems or features this solution is made of"),
+  reason: z.string().describe("Why it fits this customer's needs"),
+  package: z.string().optional().describe("Subscription package name, if any"),
+});
 
 /**
  * BOD's own sales consulting card (not a Diwus component). The model sometimes makes up a value for the optional labels
- * (`priority`, `level`, `kind`): `.catch` drops or replaces that label instead of rejecting the whole plan.
+ * (`priority`, `kind`): `.catch` drops or replaces that label instead of rejecting the whole plan.
  */
 export const consultationPlanSchema = z.object({
   customer: z.string().describe("Customer or lead name"),
@@ -358,36 +364,11 @@ export const consultationPlanSchema = z.object({
     .min(1)
     .max(10),
   solutions: z
-    .array(
-      z.object({
-        name: z.string(),
-        level: solutionLevel.optional().catch(undefined),
-        subsystems: z
-          .array(z.string())
-          .max(10)
-          .optional()
-          .describe("The subsystems or features this solution is made of"),
-        reason: z.string().describe("Why it fits this customer's needs"),
-        package: z.string().optional().describe("Subscription package name, if any"),
-      }),
-    )
+    .array(planSolution)
     .min(1)
     .max(8)
     .describe(
-      "One entry per proposal, not per product: an entry covers all its subsystems. Several entries only for alternatives, e.g. when the user asks for all three levels",
-    ),
-  roadmap: z
-    .array(
-      z.object({
-        title: z.string(),
-        timeframe: z.string().optional(),
-        items: z.array(z.string()).max(10).optional(),
-      }),
-    )
-    .max(6)
-    .optional()
-    .describe(
-      "Delivery stages of this one proposal, when it is split by time or budget. Never later add-ons",
+      "One entry per proposal, not per product: an entry covers all its subsystems. Several entries only for alternatives",
     ),
   questions: z
     .array(z.object({ question: z.string(), purpose: z.string().optional() }))
@@ -409,7 +390,100 @@ export const consultationPlanSchema = z.object({
   next_step: z.string().optional(),
 });
 
-/** BOD's own card: what to add after the solution a customer already has. It carries no level on purpose. */
+/** Plans of old chats also carry the kind of proposal (L1–L3) and delivery stages; the steps of `ui_bod_view` replaced both. */
+export const savedConsultationPlanSchema = consultationPlanSchema.extend({
+  solutions: z
+    .array(planSolution.extend({ level: z.enum(["L1", "L2", "L3"]).optional().catch(undefined) }))
+    .min(1)
+    .max(8),
+  roadmap: z
+    .array(
+      z.object({
+        title: z.string(),
+        timeframe: z.string().optional(),
+        items: z.array(z.string()).max(10).optional(),
+      }),
+    )
+    .max(6)
+    .optional(),
+});
+
+const bodViewExpansion = z.object({
+  when: z
+    .string()
+    .optional()
+    .describe("The condition or time that makes this step worth doing, without the word for when"),
+  additions: z
+    .array(
+      z.object({
+        name: z.string().describe("Subsystem or feature to add"),
+        benefit: z.string().describe("What the customer gains from it"),
+        connects_to: z.string().optional().describe("The part of the solution it connects to"),
+        package: z.string().optional().describe("Subscription package name, if any"),
+      }),
+    )
+    .min(1)
+    .max(6),
+});
+
+/**
+ * BOD's own card: the final solution for one customer. `.catch` leaves out a broken picture or an empty expansion step
+ * instead of rejecting the whole card.
+ */
+export const bodViewSchema = z.object({
+  customer: z.string().describe("Customer or lead name"),
+  title: z.string().describe("Name of the solution, at most about 10 words"),
+  image: z
+    .object({
+      attachment_id: z
+        .string()
+        .optional()
+        .describe("Attachment id (att_<uuid>) of a picture you created"),
+      file_name: z.string().optional().describe("File name of that picture"),
+      source: z.string().optional().describe("Source of a library picture, e.g. company"),
+      document_id: z.number().int().optional().describe("documentId of a library picture"),
+    })
+    .optional()
+    .catch(undefined)
+    .describe(
+      "Header picture, 16:9: attachment_id, or source and document_id. The card writes the title over its lower third and puts the Mebisoft logo in the top right corner",
+    ),
+  step_1: z
+    .object({
+      summary: z.string().optional(),
+      subsystems: z
+        .array(
+          z.object({
+            name: z.string().describe("Subsystem or feature"),
+            role: z.string().describe("Its role in this solution, for this customer"),
+            package: z.string().optional().describe("Subscription package name, if any"),
+          }),
+        )
+        .min(1)
+        .max(8),
+    })
+    .describe("The subsystems that meet the customer's requirements now"),
+  step_2: bodViewExpansion
+    .optional()
+    .catch(undefined)
+    .describe("First expansion after step 1. Leave out when nothing fits"),
+  step_3: bodViewExpansion
+    .optional()
+    .catch(undefined)
+    .describe("Next expansion after step 2. Leave out when nothing fits or there is no step 2"),
+  next_actions: z
+    .array(
+      z.object({
+        label: z.string().describe("Short button text, at most about 6 words"),
+        message: z.string().describe("Sent as the user's next message when they press the button"),
+      }),
+    )
+    .min(1)
+    .max(4)
+    .describe("What to do now, most useful first"),
+});
+
+/** BOD's own card of old chats: what to add after the solution a customer already has. */
 export const upgradePathSchema = z.object({
   customer: z.string().describe("Customer or lead name"),
   starting_solution: z
@@ -446,12 +520,19 @@ export type CompareArgs = z.infer<typeof compareSchema>;
 export type StepsArgs = z.infer<typeof stepsSchema>;
 export type TimelineArgs = z.infer<typeof timelineSchema>;
 export type WorkflowArgs = z.infer<typeof workflowSchema>;
-export type ConsultationPlanArgs = z.infer<typeof consultationPlanSchema>;
+export type ConsultationPlanArgs = z.infer<typeof savedConsultationPlanSchema>;
+export type BodViewArgs = z.infer<typeof bodViewSchema>;
 export type UpgradePathArgs = z.infer<typeof upgradePathSchema>;
 export type GenUiValueFormat = {
   format?: "number" | "percent" | "currency";
   currency?: string;
   unit?: string;
+};
+
+/** The expansion steps to draw, numbered without a gap: a step 3 that came without a step 2 is the first expansion. */
+export const bodViewExpansions = ({ step_2, step_3 }: BodViewArgs) => {
+  const steps = [step_2, step_3].filter((step) => step !== undefined);
+  return steps.map((step, index) => ({ number: index === 0 ? (2 as const) : (3 as const), step }));
 };
 
 /** Only http(s) links and BOD-relative paths are rendered; anything else is dropped. */

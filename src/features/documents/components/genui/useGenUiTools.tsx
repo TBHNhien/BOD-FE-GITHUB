@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import { ToolCallStatus, useHumanInTheLoop } from "@copilotkit/react-core/v2";
 import type { z } from "zod";
+import { GenUiBodView } from "./GenUiBodView";
 import { GenUiChartView } from "./GenUiChartView";
 import { GenUiCompareView, GenUiListView, GenUiTableView } from "./GenUiDataViews";
 import { GenUiStepsView, GenUiTimelineView, GenUiWorkflowView } from "./GenUiFlowViews";
@@ -16,6 +17,7 @@ import {
 } from "./GenUiRecordViews";
 import { GenUiConsultationPlanView, GenUiUpgradePathView } from "./GenUiSalesViews";
 import {
+  bodViewSchema,
   cardSchema,
   chartSchema,
   compareSchema,
@@ -26,6 +28,7 @@ import {
   listSchema,
   markdownSchema,
   productCardSchema,
+  savedConsultationPlanSchema,
   statsSchema,
   stepsSchema,
   tableSchema,
@@ -39,6 +42,8 @@ interface GenUiComponent<A extends Record<string, unknown>> {
   name: string;
   description: string;
   schema: z.ZodType<A>;
+  /** What the model is offered, when `schema` also accepts fields that only old chats have. */
+  offeredSchema?: z.ZodType<A>;
   View: ComponentType<GenUiViewProps<A>>;
 }
 
@@ -83,7 +88,7 @@ const useGenUiTool = <A extends Record<string, unknown>>(
       name: component.name,
       agentId,
       description: component.description,
-      parameters: component.schema,
+      parameters: component.offeredSchema ?? component.schema,
       render: (props) => (
         <GenUiRenderer
           component={component}
@@ -187,13 +192,22 @@ const WORKFLOW: GenUiComponent<z.infer<typeof workflowSchema>> = {
   View: GenUiWorkflowView,
 };
 
-const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof consultationPlanSchema>> = {
+const CONSULTATION_PLAN: GenUiComponent<z.infer<typeof savedConsultationPlanSchema>> = {
   name: GENUI_TOOL_NAMES.CONSULTATION_PLAN,
   description:
-    "Show one customer's sales consulting plan: needs, the proposed solution with its level (L1 whole solution, L2 subsystems added to the existing system, L3 one custom feature), its delivery stages if it is phased, the questions to ask first and the documents to send. Use after get_customer_profile and get_solution_catalog or search_knowledge. Display only.",
-  schema: consultationPlanSchema,
+    "Show one customer's sales consulting plan: needs, the proposed solution and why it fits, the questions to ask first and the documents to send. Use after get_customer_profile and get_solution_catalog or search_knowledge. Display only.",
+  schema: savedConsultationPlanSchema,
+  offeredSchema: consultationPlanSchema,
   View: GenUiConsultationPlanView,
 };
+const BOD_VIEW: GenUiComponent<z.infer<typeof bodViewSchema>> = {
+  name: GENUI_TOOL_NAMES.BOD_VIEW,
+  description:
+    "Show the final solution for one customer: a header picture with the title, the solution in one to three steps, and what to do now as buttons. Use once the solution is settled, and when the user asks for the solution, its steps or what to add next. Display only.",
+  schema: bodViewSchema,
+  View: GenUiBodView,
+};
+/** Kept to draw the cards of old chats; `bod-api` no longer offers it to the model. */
 const UPGRADE_PATH: GenUiComponent<z.infer<typeof upgradePathSchema>> = {
   name: GENUI_TOOL_NAMES.UPGRADE_PATH,
   description:
@@ -218,6 +232,7 @@ const SCHEMA_BY_TOOL_NAME = new Map<string, z.ZodType>(
     TIMELINE,
     WORKFLOW,
     CONSULTATION_PLAN,
+    BOD_VIEW,
     UPGRADE_PATH,
   ].map(({ name, schema }) => [name, schema]),
 );
@@ -249,5 +264,6 @@ export const useGenUiTools = (agentId?: string) => {
   useGenUiTool(TIMELINE, agentId);
   useGenUiTool(WORKFLOW, agentId);
   useGenUiTool(CONSULTATION_PLAN, agentId);
+  useGenUiTool(BOD_VIEW, agentId);
   useGenUiTool(UPGRADE_PATH, agentId);
 };

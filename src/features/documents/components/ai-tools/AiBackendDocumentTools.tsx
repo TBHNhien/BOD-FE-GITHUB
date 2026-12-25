@@ -36,13 +36,38 @@ interface GetDocumentFileResult {
   errorCode?: string;
 }
 
-/** `errorCode` của `get_document_file` → lý do hiển thị; mã lạ hoặc câu trả lời cũ chỉ hiện tiêu đề. */
+type LibraryFileKind = "document" | "template" | "image";
+
+const LIST_LABELS = {
+  document: { searching: "searchingDocuments", found: "foundDocuments" },
+  template: { searching: "searchingTemplates", found: "foundTemplates" },
+  image: { searching: "searchingImages", found: "foundImages" },
+} as const satisfies Record<LibraryFileKind, unknown>;
+
+const FILE_LABELS = {
+  document: { reading: "readingDocument", read: "readDocument", readNamed: "readDocumentNamed" },
+  template: { reading: "readingTemplate", read: "readTemplate", readNamed: "readTemplateNamed" },
+  image: { reading: "readingImage", read: "readImage", readNamed: "readImageNamed" },
+} as const satisfies Record<LibraryFileKind, unknown>;
+
+/** `errorCode` của các công cụ đọc tệp → lý do hiển thị; mã lạ hoặc câu trả lời cũ chỉ hiện tiêu đề. */
 const READ_ERROR_REASONS: Partial<
-  Record<string, "fileMissing" | "fileReadFailed" | "documentNotFound">
+  Record<
+    string,
+    | "fileMissing"
+    | "fileReadFailed"
+    | "documentNotFound"
+    | "documentWrongKind"
+    | "documentOverLimit"
+    | "filesOverStepLimit"
+  >
 > = {
   file_missing: "fileMissing",
   read_failed: "fileReadFailed",
   not_found: "documentNotFound",
+  wrong_kind: "documentWrongKind",
+  too_large: "documentOverLimit",
+  step_full: "filesOverStepLimit",
 };
 
 /** `deliveryMode` của `get_document_file` khi AI mở được tệp nhưng chưa có nội dung. */
@@ -64,10 +89,12 @@ const safeParseJson = <T,>(raw: string | undefined): T | null => {
 };
 
 const ListDocumentsStatusCard = ({
+  kind = "document",
   status,
   parameters,
   result,
 }: {
+  kind?: LibraryFileKind;
   status: "inProgress" | "executing" | "complete";
   parameters: Partial<ListDocumentsArgs>;
   result: string | undefined;
@@ -80,7 +107,7 @@ const ListDocumentsStatusCard = ({
       <AiWorkStep>
         {parameters.search
           ? t("searchingWithQuery", { query: parameters.search })
-          : t("searchingDocuments")}
+          : t(LIST_LABELS[kind].searching)}
       </AiWorkStep>
     );
   }
@@ -94,7 +121,7 @@ const ListDocumentsStatusCard = ({
 
   return (
     <AiWorkStep icon={FileSearch}>
-      {t("foundDocuments", { count })}
+      {t(LIST_LABELS[kind].found, { count })}
       {parameters.search && ` “${parameters.search}”`}
       {documents.length > 0 && (
         <div className="mt-0.5 flex flex-wrap gap-x-3.5 gap-y-0.5">
@@ -126,17 +153,19 @@ const ListDocumentsStatusCard = ({
 };
 
 const GetDocumentFileStatusCard = ({
+  kind = "document",
   status,
   parameters,
   result,
 }: {
+  kind?: LibraryFileKind;
   status: "inProgress" | "executing" | "complete";
   parameters: Partial<GetDocumentFileArgs>;
   result: string | undefined;
 }) => {
   const t = useTranslations("documents.ai.tools.backend");
 
-  if (status !== "complete") return <AiWorkStep>{t("readingDocument")}</AiWorkStep>;
+  if (status !== "complete") return <AiWorkStep>{t(FILE_LABELS[kind].reading)}</AiWorkStep>;
 
   const parsed = safeParseJson<GetDocumentFileResult>(result);
   const source = parsed?.source ?? parameters.source;
@@ -166,7 +195,9 @@ const GetDocumentFileStatusCard = ({
 
   return (
     <AiWorkStep icon={unreadLabel ? FileX2 : FileCheck2}>
-      {name ? t.rich(unreadLabel ?? "readDocumentNamed", { name, doc }) : t("readDocument")}
+      {name
+        ? t.rich(unreadLabel ?? FILE_LABELS[kind].readNamed, { name, doc })
+        : t(FILE_LABELS[kind].read)}
       {formattedSize && <span className="whitespace-nowrap tabular-nums"> · {formattedSize}</span>}
     </AiWorkStep>
   );
@@ -207,10 +238,6 @@ const CurrentUserStatusCard = ({
   );
 };
 
-/**
- * Đăng ký read-only renderers (`useRenderTool`) cho 3 backend tools do `bod-api` tự thực thi:
- * `get_current_user`, `list_documents` và `get_document_file`. Không gửi các tool này trong `RunAgentInput.tools[]`.
- */
 /** Status row for a backend tool whose result the agent turns into GenUI itself (revenue, users). */
 const BackendStatusRow = ({
   status,
@@ -314,6 +341,52 @@ const KnowledgeStatusCard = (props: BackendToolStatusProps) => {
   );
 };
 
+/** Mỗi loại tệp có một công cụ liệt kê và một công cụ lấy tệp, vẽ bằng cùng một dòng trạng thái. */
+const useLibraryFileToolRenderers = (
+  kind: LibraryFileKind,
+  listTool: string,
+  getTool: string,
+  agentId: string | undefined,
+) => {
+  useRenderTool(
+    {
+      name: listTool,
+      agentId,
+      parameters: listDocumentsArgsSchema,
+      render: ({ status, parameters, result }) => (
+        <ListDocumentsStatusCard
+          kind={kind}
+          status={status}
+          parameters={parameters}
+          result={result}
+        />
+      ),
+    },
+    [agentId],
+  );
+
+  useRenderTool(
+    {
+      name: getTool,
+      agentId,
+      parameters: getDocumentFileArgsSchema,
+      render: ({ status, parameters, result }) => (
+        <GetDocumentFileStatusCard
+          kind={kind}
+          status={status}
+          parameters={parameters}
+          result={result}
+        />
+      ),
+    },
+    [agentId],
+  );
+};
+
+/**
+ * Đăng ký read-only renderers (`useRenderTool`) cho các backend tools do `bod-api` tự thực thi.
+ * Không gửi các tool này trong `RunAgentInput.tools[]`.
+ */
 export const useBackendDocumentToolRenderers = (agentId?: string) => {
   useRenderTool(
     {
@@ -385,27 +458,22 @@ export const useBackendDocumentToolRenderers = (agentId?: string) => {
     [agentId],
   );
 
-  useRenderTool(
-    {
-      name: AI_BACKEND_TOOL_NAMES.LIST_DOCUMENTS,
-      agentId,
-      parameters: listDocumentsArgsSchema,
-      render: ({ status, parameters, result }) => (
-        <ListDocumentsStatusCard status={status} parameters={parameters} result={result} />
-      ),
-    },
-    [agentId],
+  useLibraryFileToolRenderers(
+    "document",
+    AI_BACKEND_TOOL_NAMES.LIST_DOCUMENTS,
+    AI_BACKEND_TOOL_NAMES.GET_DOCUMENT_FILE,
+    agentId,
   );
-
-  useRenderTool(
-    {
-      name: AI_BACKEND_TOOL_NAMES.GET_DOCUMENT_FILE,
-      agentId,
-      parameters: getDocumentFileArgsSchema,
-      render: ({ status, parameters, result }) => (
-        <GetDocumentFileStatusCard status={status} parameters={parameters} result={result} />
-      ),
-    },
-    [agentId],
+  useLibraryFileToolRenderers(
+    "template",
+    AI_BACKEND_TOOL_NAMES.LIST_TEMPLATES,
+    AI_BACKEND_TOOL_NAMES.GET_TEMPLATE,
+    agentId,
+  );
+  useLibraryFileToolRenderers(
+    "image",
+    AI_BACKEND_TOOL_NAMES.LIST_IMAGES,
+    AI_BACKEND_TOOL_NAMES.GET_IMAGE,
+    agentId,
   );
 };
