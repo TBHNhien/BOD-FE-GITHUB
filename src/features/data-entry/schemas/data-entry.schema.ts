@@ -36,6 +36,13 @@ const optionalSignedMoneyString = z
   .trim()
   .refine((v) => v === "" || SIGNED_MONEY_REGEX.test(v), "Số tiền không hợp lệ.");
 
+// BE giới hạn PnL tính thuế ở ±999.999.999.999.999,99 (15 chữ số phần nguyên).
+const TAXABLE_PROFIT_REGEX = /^-?\d{1,15}(\.\d{1,2})?$/;
+const optionalTaxableProfitString = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || TAXABLE_PROFIT_REGEX.test(v), "Số tiền không hợp lệ.");
+
 const optionalNotesString = z.string().trim().max(2000, "Ghi chú tối đa 2.000 ký tự.");
 
 /* ── 1. Tài chính ── */
@@ -146,6 +153,7 @@ export const accountingFormSchema = z.object({
   bankBalance: optionalMoneyString,
   cashOnHand: optionalMoneyString,
   fundLoan: optionalMoneyString,
+  taxableProfit: optionalTaxableProfitString,
 });
 
 export type AccountingFormValues = z.infer<typeof accountingFormSchema>;
@@ -160,6 +168,13 @@ export const EMPTY_ACCOUNTING_FORM: AccountingFormValues = {
   bankBalance: "",
   cashOnHand: "",
   fundLoan: "",
+  taxableProfit: "",
+};
+
+/** Lỗi BE của section FINANCE → ô trên form Kế toán. */
+export const ACCOUNTING_FORM_FIELD_MAP: Record<string, Path<AccountingFormValues>> = {
+  taxableProfit: "taxableProfit",
+  "values.taxableProfit": "taxableProfit",
 };
 
 export const toAccountingFormValues = (record: AccountingMonthRecord): AccountingFormValues => ({
@@ -172,6 +187,7 @@ export const toAccountingFormValues = (record: AccountingMonthRecord): Accountin
   bankBalance: nullableNumberToCanonical(record.cashFund.bankBalance),
   cashOnHand: nullableNumberToCanonical(record.cashFund.cashOnHand),
   fundLoan: nullableNumberToCanonical(record.cashFund.fundLoan),
+  taxableProfit: nullableNumberToCanonical(record.taxableProfit),
 });
 
 export const toAccountingUpsertPayload = (
@@ -193,6 +209,7 @@ export const toAccountingUpsertPayload = (
     cashOnHand: canonicalToNullableNumber(values.cashOnHand),
     fundLoan: canonicalToNullableNumber(values.fundLoan),
   },
+  taxableProfit: canonicalToNullableNumber(values.taxableProfit),
 });
 
 /* ── 3. Nhân sự ── */

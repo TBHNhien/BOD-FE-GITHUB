@@ -48,6 +48,7 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
     bankBalance: String(randomInt(6, 12) * 1_000_000_000),
     cashOnHand: String(randomInt(2, 8) * 100_000_000),
     fundLoan: String(randomInt(0, 5) * 100_000_000),
+    taxableProfit: String(randomInt(-10, 30) * 100_000_000),
   };
 };
 

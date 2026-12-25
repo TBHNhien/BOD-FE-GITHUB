@@ -1,11 +1,17 @@
-/** BFF tab Kế toán → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/BALANCE_SHEET và /CASH_FUND. */
+/** BFF tab Kế toán → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/BALANCE_SHEET, /CASH_FUND và /FINANCE (PnL tính thuế). */
 import type { NextRequest } from "next/server";
-import { accountingSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
+import {
+  accountingSections,
+  financeSections,
+  openDataEntry,
+  saveSections,
+} from "@/app/api/_bff/data-entry-backend";
 import {
   buildEmptyAccounting,
+  buildEmptyFinance,
   isValidMonthKey,
   prevMonthKey,
-  type StoredAccountingMonth,
+  type DataEntryState,
 } from "@/app/api/_bff/data-entry-model";
 import type {
   AccountingMonthRecord,
@@ -13,6 +19,7 @@ import type {
   ClosingStatus,
 } from "@/features/data-entry";
 import {
+  MAX_MONEY,
   badMonthResponse,
   normalizeNullableNonNegative,
   normalizeNullableNumber,
@@ -26,21 +33,20 @@ interface RouteContext {
 }
 
 const VALID_CLOSING: readonly ClosingStatus[] = ["OPEN", "CLOSING", "CLOSED"];
-/** Khớp `MaxMoney` của BE MonthlyMetricCatalog. */
-const MAX_MONEY = 999_999_999_999_999.99;
 
-const buildResponse = (
-  stored: StoredAccountingMonth,
-  prev: StoredAccountingMonth | undefined,
-): AccountingMonthRecord => ({
-  ...stored,
-  previousMonth: prev
-    ? {
-        balanceSheet: structuredClone(prev.balanceSheet),
-        cashFund: structuredClone(prev.cashFund),
-      }
-    : null,
-});
+const buildResponse = (state: DataEntryState, month: string): AccountingMonthRecord => {
+  const prev = state.accountingByMonth[prevMonthKey(month)];
+  return {
+    ...(state.accountingByMonth[month] ?? buildEmptyAccounting(month)),
+    taxableProfit: state.financeByMonth[month]?.taxableProfit ?? null,
+    previousMonth: prev
+      ? {
+          balanceSheet: structuredClone(prev.balanceSheet),
+          cashFund: structuredClone(prev.cashFund),
+        }
+      : null,
+  };
+};
 
 const monthRange = (month: string) => ({ fromMonth: prevMonthKey(month), toMonth: month });
 
@@ -51,10 +57,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const access = await openDataEntry(request, monthRange(month));
   if (access.kind === "error") return access.response;
 
-  const store = access.state.accountingByMonth;
-  return okResponse(
-    buildResponse(store[month] ?? buildEmptyAccounting(month), store[prevMonthKey(month)]),
-  );
+  return okResponse(buildResponse(access.state, month));
 }
 
 export async function PUT(request: NextRequest, context: RouteContext) {
@@ -97,23 +100,30 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     cashOnHand: normalizeNullableNonNegative(cf?.cashOnHand, "cashOnHand", errors),
     fundLoan: normalizeNullableNonNegative(cf?.fundLoan, "fundLoan", errors),
   };
+  const taxableProfit = normalizeNullableNumber(
+    body.taxableProfit,
+    "taxableProfit",
+    -MAX_MONEY,
+    MAX_MONEY,
+    errors,
+  );
 
   if (errors.length > 0) return validationErrorResponse(errors);
 
   const access = await openDataEntry(request, monthRange(month));
   if (access.kind === "error") return access.response;
 
-  const failure = await saveSections(
-    request,
-    month,
-    accountingSections({ balanceSheet, cashFund }),
-  );
+  // PUT thay cả section FINANCE nên gửi kèm doanh thu / ghi chú đang lưu; chỉ ghi khi PnL tính thuế thật sự đổi.
+  const finance = access.state.financeByMonth[month] ?? buildEmptyFinance(month);
+  const taxChanged = body.taxableProfit !== undefined && taxableProfit !== finance.taxableProfit;
+
+  const failure = await saveSections(request, month, [
+    ...accountingSections({ balanceSheet, cashFund }),
+    ...(taxChanged ? financeSections({ ...finance, taxableProfit }) : []),
+  ]);
   if (failure) return failure;
 
   const fresh = await openDataEntry(request, monthRange(month));
   if (fresh.kind === "error") return fresh.response;
-  const saved = fresh.state.accountingByMonth;
-  return okResponse(
-    buildResponse(saved[month] ?? buildEmptyAccounting(month), saved[prevMonthKey(month)]),
-  );
+  return okResponse(buildResponse(fresh.state, month));
 }

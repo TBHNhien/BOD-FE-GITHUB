@@ -3838,6 +3838,7 @@
     "accounting": {
       "balanceSheetCard": "Balance Sheet",
       "cashFundCard": "Cash & Bank Funds",
+      "taxCard": "Taxable PnL",
       "asOfDate": "As of {date}",
       "savedSuccess": "Saved accounting data for {month}.",
       "closingStatus": {
@@ -3854,7 +3855,8 @@
         "closingStatus": "Closing status",
         "bankBalance": "Bank balance",
         "cashOnHand": "Cash on hand",
-        "fundLoan": "Fund lent out"
+        "fundLoan": "Fund lent out",
+        "taxableProfit": "Taxable PnL"
       },
       "tooltips": {
         "currentAssets": "Month-end balance from the balance sheet. Used to check Total assets = Total liabilities + Equity right on the form.",
@@ -3865,7 +3867,8 @@
         "closingStatus": "Accounting close status of the month.",
         "bankBalance": "Bank deposit balance at month end. Not shown on BOD screens yet.",
         "cashOnHand": "Cash on hand at month end. Not shown on BOD screens yet.",
-        "fundLoan": "Amount of the fund on loan at month end. Not shown on BOD screens yet."
+        "fundLoan": "Amount of the fund on loan at month end. Not shown on BOD screens yet.",
+        "taxableProfit": "Taxable profit of the month; enter a negative number for a loss. Tax in Financial Performance = 20% of the total taxable PnL of the months in the period, or 0 when the total is negative."
       },
       "kpi": {
         "totalAssets": "Total assets",

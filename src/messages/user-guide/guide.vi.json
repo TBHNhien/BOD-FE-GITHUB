@@ -126,21 +126,24 @@
               "input": [
                 "Doanh thu: cùng nguồn với biểu đồ Doanh Thu (hệ thống tự cộng, không gõ ở thẻ này)",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Chi Phí Doanh Nghiệp → lưới Chi phí năm",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → tab Kế toán → PnL tính thuế (tháng lỗ nhập số âm)",
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Opty → Giá trị dự kiến (cho dòng Giá Trị Cơ Hội)"
               ],
               "formula": "Lợi nhuận = Doanh thu − Chi phí − Thuế",
               "calc": [
                 "Tâm vòng = Lợi nhuận (đã trừ thuế): lãi hiện dấu + màu xanh, lỗ hiện dấu − màu đỏ.",
                 "Chi phí = tổng chi phí doanh nghiệp trong kỳ (cùng số với biểu đồ Chi Phí).",
-                "Thuế tự tính = 20% của (Doanh thu − Chi phí); đang lỗ thì bằng 0.",
+                "Thuế = 20% của tổng PnL tính thuế các tháng trong kỳ (tháng âm bù trừ tháng dương); tổng âm, bằng 0 hoặc chưa nhập thì thuế bằng 0.",
                 "Khi lãi: vòng chia 3 lát Lợi nhuận, Thuế, Chi phí; 100% = Doanh thu.",
-                "Khi lỗ: vòng chia 2 lát Doanh thu, Chi phí; 100% = Doanh thu + Chi phí. Dòng Lợi nhuận hiện % âm, Thuế 0%.",
+                "Khi lỗ: vòng chia 2 lát Doanh thu, Chi phí; 100% = Doanh thu + Chi phí. Dòng Lợi nhuận hiện % âm.",
+                "Khi Doanh thu lớn hơn Chi phí nhưng thuế lớn hơn phần chênh lệch: Lợi nhuận âm, hiện màu đỏ; vòng chỉ còn lát Thuế và Chi phí.",
                 "Giá Trị Cơ Hội = cộng Giá trị dự kiến của mọi Opty đang mở (chưa Chốt thắng, chưa Không thành công) tại lúc xem, không theo kỳ đang lọc."
               ],
               "example": {
                 "inputs": [
                   ["Tổng doanh thu T10", "5.000.000.000"],
-                  ["Chi phí T10 (lưới chi phí)", "2.000.000.000"]
+                  ["Chi phí T10 (lưới chi phí)", "2.000.000.000"],
+                  ["PnL tính thuế T10", "3.000.000.000"]
                 ],
                 "outputs": [
                   ["Chi phí", "2 tỷ", 2],
@@ -150,7 +153,7 @@
                 "result": "Tâm vòng +2,4. Chi phí 40%, Thuế 12%, Lợi nhuận 48% của Doanh thu 5 tỷ."
               },
               "notes": [
-                "Ô Thuế TNDN thực nộp đã bỏ. Số thuế đã nhập trước đây không còn được dùng ở biểu đồ này, kỳ nào cũng tính 20%.",
+                "Ô Thuế TNDN thực nộp đã bỏ. Số thuế đã nhập trước đây không còn được dùng; muốn có thuế phải nhập PnL tính thuế.",
                 "Giá Trị Cơ Hội chỉ để tham khảo, không cộng vào lời lỗ. Số Tổng cơ hội nhập tay trước đây không còn được dùng."
               ]
             },

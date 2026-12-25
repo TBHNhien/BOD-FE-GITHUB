@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
 import type {
-  AccountingMonthData,
+  AccountingBalances,
   ClosingStatus,
   DataEntryAuditMeta,
   FinanceMonthData,
@@ -151,6 +151,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           service: pick(finance, "cogsService"),
           other: pick(finance, "cogsOther"),
         },
+        taxableProfit: pick(finance, "taxableProfit"),
         taxAmount: pick(finance, "taxAmount"),
         notes: finance.notes ?? null,
         totals: {
@@ -330,7 +331,7 @@ export const openDashboardEntries = async (
 /* ── Ghi theo tháng ── */
 
 export const financeSections = (
-  data: FinanceMonthData & { totals: FinanceTotals },
+  data: FinanceMonthData & { totals: FinanceTotals; taxableProfit: number | null },
 ): SectionWrite[] => [
   {
     section: "FINANCE",
@@ -339,6 +340,7 @@ export const financeSections = (
       ...(data.totals.revenue !== null && { revenueTotal: data.totals.revenue }),
       ...(data.totals.opportunity !== null && { opportunityTotal: data.totals.opportunity }),
       ...(data.revenue.training !== null && { revenueTraining: data.revenue.training }),
+      ...(data.taxableProfit !== null && { taxableProfit: data.taxableProfit }),
       revenueProject: data.revenue.project,
       revenueSaas: data.revenue.saas,
       revenueService: data.revenue.service,
@@ -347,7 +349,7 @@ export const financeSections = (
       cogsSaas: data.costOfGoods.saas,
       cogsService: data.costOfGoods.service,
       cogsOther: data.costOfGoods.other,
-      // Không gửi taxAmount: BE tự tính thuế và từ chối mã này khi ghi (25/12/2026).
+      // Không gửi taxAmount: BE tự tính thuế từ taxableProfit và từ chối mã này khi ghi (25/12/2026).
     },
     notes: data.notes,
   },
@@ -356,7 +358,7 @@ export const financeSections = (
 export const accountingSections = ({
   balanceSheet,
   cashFund,
-}: AccountingMonthData): SectionWrite[] => {
+}: AccountingBalances): SectionWrite[] => {
   const balanceValues = {
     currentAssets: balanceSheet.currentAssets,
     nonCurrentAssets: balanceSheet.nonCurrentAssets,

@@ -22,6 +22,7 @@ import { AccountingTabSkeleton } from "./skeletons/DataEntrySkeleton";
 import { CLOSING_STATUSES } from "../constants/data-entry.constants";
 import { dataEntryQueries, refreshAccountingMonth } from "../queries/data-entry.queries";
 import {
+  ACCOUNTING_FORM_FIELD_MAP,
   accountingFormSchema,
   EMPTY_ACCOUNTING_FORM,
   toAccountingFormValues,
@@ -83,6 +84,7 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
     form,
     action: (values) => saveAccountingMonth(month, toAccountingUpsertPayload(month, values)),
     successMessage: t("accounting.savedSuccess", { month: formatShortMonthLabel(month) }),
+    fieldMapping: ACCOUNTING_FORM_FIELD_MAP,
     onSuccess: (saved) => {
       form.reset(toAccountingFormValues(saved));
       void refreshAccountingMonth(queryClient, month);
@@ -364,6 +366,30 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
             </div>
           </SectionCard>
         </div>
+
+        <SectionCard
+          titleIcon={Percent}
+          title={t("accounting.taxCard")}
+          headerRight={
+            canWrite && (
+              <ClearCardButton
+                title={t("accounting.taxCard")}
+                onClear={() => clearFields(["taxableProfit"])}
+              />
+            )
+          }
+        >
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <DataEntryNumericField<AccountingFormValues>
+              name="taxableProfit"
+              tooltip={t("accounting.tooltips.taxableProfit")}
+              label={t("accounting.fields.taxableProfit")}
+              allowNegative
+              maxFractionDigits={2}
+              maxIntegerDigits={15}
+            />
+          </div>
+        </SectionCard>
 
         <AuditStampBar
           canWrite={canWrite}

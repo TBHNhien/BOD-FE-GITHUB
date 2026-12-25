@@ -159,7 +159,7 @@ export interface ExecutiveRevenueBySegment {
   items: ExecutiveRevenueSegmentItem[];
 }
 
-/** Hiệu Quả Tài Chính của cả kỳ lọc (đồng), BE tính sẵn: thuế = 20% lãi cả kỳ, lỗ = 0. */
+/** Hiệu Quả Tài Chính của cả kỳ lọc (đồng), BE tính sẵn: thuế = 20% tổng PnL tính thuế nhập tay của kỳ, tổng âm = 0. */
 export interface ExecutiveFinancialEfficiency {
   revenue: number;
   cost: number;

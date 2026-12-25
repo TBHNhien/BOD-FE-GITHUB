@@ -1,7 +1,7 @@
 import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
 import type {
   HrWorkforceKey,
-  AccountingMonthData,
+  AccountingBalances,
   DataEntryAuditMeta,
   DataEntryStatusResponse,
   FinanceLedgerEntry,
@@ -17,6 +17,8 @@ import type {
 
 export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta {
   periodStart: string;
+  /** PnL tính thuế: nhập ở tab Kế toán, BE lưu trong section FINANCE. */
+  taxableProfit: number | null;
   /** Thuế TNDN của tháng do BE tự tính, chỉ đọc; không bao giờ ghi lên BE. */
   taxAmount: number | null;
   totals: FinanceTotals;
@@ -24,7 +26,7 @@ export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta
   costTotal: number | null;
 }
 
-export interface StoredAccountingMonth extends AccountingMonthData, DataEntryAuditMeta {
+export interface StoredAccountingMonth extends AccountingBalances, DataEntryAuditMeta {
   periodStart: string;
   asOfDate: string;
 }
@@ -64,6 +66,7 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   periodStart: `${month}-01`,
   revenue: { project: null, saas: null, service: null, training: null, other: null },
   costOfGoods: { project: null, saas: null, service: null, other: null },
+  taxableProfit: null,
   taxAmount: null,
   notes: null,
   totals: { revenue: null, opportunity: null },
@@ -166,19 +169,18 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
       ])
     : "empty";
 
-  const acc = state.accountingByMonth[month];
-  const accounting: TabCompletionStatus = acc
-    ? completionOfNumbers([
-        acc.balanceSheet.currentAssets,
-        acc.balanceSheet.nonCurrentAssets,
-        acc.balanceSheet.currentLiabilities,
-        acc.balanceSheet.longTermLiabilities,
-        acc.balanceSheet.equity,
-        acc.cashFund.bankBalance,
-        acc.cashFund.cashOnHand,
-        acc.cashFund.fundLoan,
-      ])
-    : "empty";
+  const acc = state.accountingByMonth[month] ?? buildEmptyAccounting(month);
+  const accounting = completionOfNumbers([
+    acc.balanceSheet.currentAssets,
+    acc.balanceSheet.nonCurrentAssets,
+    acc.balanceSheet.currentLiabilities,
+    acc.balanceSheet.longTermLiabilities,
+    acc.balanceSheet.equity,
+    acc.cashFund.bankBalance,
+    acc.cashFund.cashOnHand,
+    acc.cashFund.fundLoan,
+    fin?.taxableProfit ?? null,
+  ]);
 
   const hrRec = state.hrByMonth[month];
   const hr: TabCompletionStatus = hrRec

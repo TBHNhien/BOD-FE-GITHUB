@@ -13,6 +13,7 @@ export {
 } from "./services/data-entry.service";
 export type {
   HrWorkforceKey,
+  AccountingBalances,
   AccountingMonthData,
   AccountingMonthRecord,
   AccountingMonthUpsertPayload,

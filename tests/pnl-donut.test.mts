@@ -15,6 +15,11 @@ test("có thuế BE trả thì dùng đúng số đó", () => {
   assert.equal(calculatePnlBreakdown(9_424, 15_110, 0).profitAfterTax, -5_686);
 });
 
+test("thuế BE lớn hơn lãi trước thuế: lợi nhuận âm, vẫn chia theo Doanh thu", () => {
+  const r = calculatePnlBreakdown(1_000, 900, 300);
+  assert.deepEqual(r, { tax: 300, profitAfterTax: -200, isLoss: false, shareBase: 1_000 });
+});
+
 test("lỗ: chia theo Doanh thu + Chi phí, không phát sinh thuế", () => {
   const r = calculatePnlBreakdown(9_424, 15_110);
   assert.deepEqual(r, { tax: 0, profitAfterTax: -5_686, isLoss: true, shareBase: 24_534 });

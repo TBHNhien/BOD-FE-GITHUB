@@ -3838,6 +3838,7 @@
     "accounting": {
       "balanceSheetCard": "Bảng Cân Đối Kế Toán",
       "cashFundCard": "Quỹ Tiền Mặt & Ngân Hàng",
+      "taxCard": "PnL Tính Thuế",
       "asOfDate": "Tại ngày {date}",
       "savedSuccess": "Đã lưu số liệu kế toán tháng {month}.",
       "closingStatus": {
@@ -3854,7 +3855,8 @@
         "closingStatus": "Trạng thái chốt kỳ",
         "bankBalance": "Tiền gửi ngân hàng",
         "cashOnHand": "Tiền mặt tại quỹ",
-        "fundLoan": "Cho mượn quỹ"
+        "fundLoan": "Cho mượn quỹ",
+        "taxableProfit": "PnL tính thuế"
       },
       "tooltips": {
         "currentAssets": "Số dư cuối tháng theo Bảng cân đối kế toán. Dùng để kiểm tra Tổng tài sản = Tổng nợ + Vốn chủ sở hữu ngay trên form.",
@@ -3865,7 +3867,8 @@
         "closingStatus": "Tình trạng chốt sổ kế toán của tháng.",
         "bankBalance": "Số dư tiền gửi ngân hàng cuối tháng. Chưa hiển thị trên màn BOD.",
         "cashOnHand": "Số dư tiền mặt tại quỹ cuối tháng. Chưa hiển thị trên màn BOD.",
-        "fundLoan": "Số tiền quỹ đang cho mượn tính đến cuối tháng. Chưa hiển thị trên màn BOD."
+        "fundLoan": "Số tiền quỹ đang cho mượn tính đến cuối tháng. Chưa hiển thị trên màn BOD.",
+        "taxableProfit": "Lợi nhuận tính thuế của tháng, tháng lỗ nhập số âm. Thuế ở Hiệu Quả Tài Chính = 20% của tổng PnL tính thuế các tháng trong kỳ; tổng âm thì thuế bằng 0."
       },
       "kpi": {
         "totalAssets": "Tổng tài sản",

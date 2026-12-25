@@ -87,16 +87,13 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const access = await openDataEntry(request, monthRange(month));
   if (access.kind === "error") return access.response;
 
-  // Số tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp): tab này giữ nguyên số đang lưu, không nhận từ client.
-  const totals = access.state.financeByMonth[month]?.totals ?? {
-    revenue: null,
-    opportunity: null,
-  };
+  // Số tổng (lưới tổng, tab Chi phí doanh nghiệp) và PnL tính thuế (tab Kế toán): giữ nguyên số đang lưu, không nhận từ client.
+  const { totals, taxableProfit } = access.state.financeByMonth[month] ?? buildEmptyFinance(month);
 
   const failure = await saveSections(
     request,
     month,
-    financeSections({ revenue, costOfGoods, notes, totals }),
+    financeSections({ revenue, costOfGoods, taxableProfit, notes, totals }),
   );
   if (failure) return failure;
 

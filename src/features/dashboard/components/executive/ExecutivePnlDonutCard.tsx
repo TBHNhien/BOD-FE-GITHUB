@@ -59,6 +59,8 @@ export const ExecutivePnlDonutCard = ({
     costBillion,
     taxBillion,
   );
+  // Thuế tính từ PnL nhập tay nên có thể lớn hơn Doanh thu − Chi phí: chưa lỗ trước thuế nhưng lỗ sau thuế.
+  const isNetLoss = profitAfterTax < 0;
 
   const revenue = { label: t("revenue"), value: revenueBillion, color: CHART_PALETTE[0] };
   const cost = { label: t("cost"), value: costBillion, color: CHART_PALETTE[1] };
@@ -66,12 +68,12 @@ export const ExecutivePnlDonutCard = ({
   const profit = {
     label: t("profitAfterTax"),
     value: profitAfterTax,
-    color: isLoss ? "var(--destructive)" : "var(--success)",
+    color: isNetLoss ? "var(--destructive)" : "var(--success)",
   };
   const slices = isLoss ? [revenue, cost] : [profit, taxItem, cost];
   const marker = (item: (typeof slices)[number]) =>
     slices.includes(item) ? { color: item.color } : { icon: swatch(item.color) };
-  const profitClassName = cn(profitAfterTax > 0 && "text-success", isLoss && "text-destructive");
+  const profitClassName = cn(profitAfterTax > 0 && "text-success", isNetLoss && "text-destructive");
 
   const amountLegendItems: DonutLegendItem[] = [
     {

@@ -126,21 +126,24 @@
               "input": [
                 "Revenue: same source as the Revenue chart (summed by the system, not typed for this card)",
                 "System Settings → Data Entry → Company Expenses → yearly expense grid",
+                "System Settings → Data Entry → Accounting tab → Taxable PnL (negative for a loss month)",
                 "System Settings → CRM Management → Opty → Expected value (for the Opportunity Value line)"
               ],
               "formula": "Profit = Revenue − Cost − Tax",
               "calc": [
                 "Centre = Profit (tax already deducted): a profit shows + in green, a loss shows − in red.",
                 "Cost = total company expenses in the period (same figure as the Cost chart).",
-                "Tax is calculated = 20% of (Revenue − Cost), or 0 when there is a loss.",
+                "Tax = 20% of the total Taxable PnL of the months in the period (loss months offset profit months), or 0 when the total is negative, zero or not entered.",
                 "Profit: the ring has 3 slices, Profit, Tax and Cost; 100% = Revenue.",
-                "Loss: the ring has 2 slices, Revenue and Cost; 100% = Revenue + Cost. The Profit line shows a negative %, Tax 0%.",
+                "Loss: the ring has 2 slices, Revenue and Cost; 100% = Revenue + Cost. The Profit line shows a negative %.",
+                "When Revenue exceeds Cost but tax is larger than the difference: Profit is negative and red; the ring only has the Tax and Cost slices.",
                 "Opportunity Value = sum of the Expected value of every open Opty (not Won, not Lost) at the time of viewing, regardless of the selected period."
               ],
               "example": {
                 "inputs": [
                   ["Total revenue Oct", "5.000.000.000"],
-                  ["Cost Oct (expense grid)", "2.000.000.000"]
+                  ["Cost Oct (expense grid)", "2.000.000.000"],
+                  ["Taxable PnL Oct", "3.000.000.000"]
                 ],
                 "outputs": [
                   ["Cost", "2 bn", 2],
@@ -150,7 +153,7 @@
                 "result": "Centre +2.4. Cost 40%, Tax 12%, Profit 48% of the 5 bn Revenue."
               },
               "notes": [
-                "The Corporate income tax paid field has been removed. Tax figures entered earlier are no longer used in this chart; every period uses 20%.",
+                "The Corporate income tax paid field has been removed. Tax figures entered earlier are no longer used; enter Taxable PnL to get a tax amount.",
                 "Opportunity Value is for reference only and is not part of profit or loss. Total opportunities typed earlier are no longer used."
               ]
             },

@@ -5,6 +5,9 @@ export interface MockFieldError {
   message: string;
 }
 
+/** Khớp `MaxMoney` của BE MonthlyMetricCatalog. */
+export const MAX_MONEY = 999_999_999_999_999.99;
+
 export const MOCK_ACTOR = "Quản trị viên (Local)";
 
 export const okResponse = <T>(data: T, message = "OK") =>

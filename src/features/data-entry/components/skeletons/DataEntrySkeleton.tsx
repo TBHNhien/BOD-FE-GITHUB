@@ -69,7 +69,7 @@ export const FinanceTabSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Tab Kế toán: dải 5 KPI + 2 thẻ Bảng cân đối / Quỹ tiền. */
+/** Tab Kế toán: dải 5 KPI + 2 thẻ Bảng cân đối / Quỹ tiền + thẻ PnL Tính Thuế. */
 export const AccountingTabSkeleton = () => (
   <SkeletonStatus label="Đang tải số liệu kế toán..." className="space-y-5">
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -79,6 +79,11 @@ export const AccountingTabSkeleton = () => (
       <FieldCard count={6} gridClassName={TWO_COL} />
       <FieldCard count={3} gridClassName={TWO_COL} />
     </div>
+    <SectionCardSkeleton headerRight>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Fields count={1} />
+      </div>
+    </SectionCardSkeleton>
   </SkeletonStatus>
 );
 

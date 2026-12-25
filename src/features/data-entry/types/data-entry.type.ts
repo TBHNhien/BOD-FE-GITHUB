@@ -132,9 +132,14 @@ export interface CashFundData {
   fundLoan: number | null;
 }
 
-export interface AccountingMonthData {
+export interface AccountingBalances {
   balanceSheet: BalanceSheetData;
   cashFund: CashFundData;
+}
+
+export interface AccountingMonthData extends AccountingBalances {
+  /** PnL tính thuế của tháng, âm khi lỗ; nhập ở tab Kế toán nhưng BE lưu trong section FINANCE để tính thuế 20%. */
+  taxableProfit: number | null;
 }
 
 export interface AccountingMonthRecord extends AccountingMonthData, DataEntryAuditMeta {
@@ -142,7 +147,7 @@ export interface AccountingMonthRecord extends AccountingMonthData, DataEntryAud
   periodStart: string;
   /** Ngày cuối tháng `YYYY-MM-DD` */
   asOfDate: string;
-  previousMonth: AccountingMonthData | null;
+  previousMonth: AccountingBalances | null;
 }
 
 export interface AccountingMonthUpsertPayload extends AccountingMonthData {
