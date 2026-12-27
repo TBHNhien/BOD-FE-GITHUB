@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AI_FILE_MARKER_RE } from "@/shared/config/ai-agent";
 import { normalizeSoftBreaks } from "../utils/soft-breaks.utils";
+import { splitOpenUiBlocks } from "../utils/openui-blocks.utils";
 import { AiFileCard } from "./ai-tools/AiFileCardTool";
 import { AiFlowDiagram } from "./AiFlowDiagram";
+import { OpenUiCards } from "./genui/OpenUiCards";
 
 /** Nuốt luôn dòng trống quanh khối: khối đã có lề riêng, để lại sẽ thành khoảng trắng lớn. */
 const MERMAID_FENCE_RE = /\s*```mermaid[ \t]*\r?\n([\s\S]*?)```\s*/g;
@@ -42,11 +44,37 @@ const InlineText = ({ text }: { text: string }) => (
   </>
 );
 
+/** Câu trả lời AI: các khối ```openui thành thẻ, phần còn lại là chữ và sơ đồ. */
+export const AiReplyText = ({
+  text,
+  isRunning = false,
+  canAnswer = false,
+}: {
+  text: string;
+  isRunning?: boolean;
+  canAnswer?: boolean;
+}) => (
+  <>
+    {splitOpenUiBlocks(text, isRunning).map(({ kind, value, isOpen }, i) =>
+      kind === "openui" ? (
+        <OpenUiCards
+          key={i}
+          code={value}
+          isStreaming={isRunning && Boolean(isOpen)}
+          canAnswer={canAnswer}
+        />
+      ) : (
+        <AiInlineBold key={i} text={value} />
+      ),
+    )}
+  </>
+);
+
 /**
  * Renders `**bold**` and http(s) links from an AI reply and turns `[file: name · attachment att_<uuid>]`
  * into a file card with a download button; everything else stays plain text (React escapes it).
  */
-export const AiInlineBold = ({ text }: { text: string }) => {
+const AiInlineBold = ({ text }: { text: string }) => {
   // Chỉ bắt khối mermaid đã đóng đủ ```; khối đang stream dở vẫn hiện dạng chữ.
   const segments = text.split(MERMAID_FENCE_RE);
   if (segments.length > 1) {
@@ -88,7 +116,7 @@ export const AiSavedReply = ({ text }: { text: string }) => {
   const t = useTranslations("documents.ai");
   return text ? (
     <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-      <AiInlineBold text={text} />
+      <AiReplyText text={text} />
     </div>
   ) : (
     <p className="text-muted-foreground text-sm">{t("noTextReply")}</p>

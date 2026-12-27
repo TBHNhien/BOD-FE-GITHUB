@@ -31,6 +31,7 @@ import {
   AI_CHAT_IMAGE_MAX_MB,
   pickAcceptedImages,
 } from "../utils/ai-chat-images.utils";
+import { withoutOpenUiBlocks } from "../utils/openui-blocks.utils";
 import { AiAguiChatThread } from "../components/AiAguiChatThread";
 import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
 import { AiSavedReply, AiUserBubble } from "../components/AiChatPrimitives";
@@ -328,7 +329,7 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
 
   const handleCopy = async (exchange: AiChatExchange) => {
     try {
-      await navigator.clipboard.writeText(exchange.reply);
+      await navigator.clipboard.writeText(withoutOpenUiBlocks(exchange.reply));
       toast.success(tAi("copiedAnswer"));
     } catch {
       toast.error(tAi("copyFailed"));

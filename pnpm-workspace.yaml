@@ -3,3 +3,6 @@ onlyBuiltDependencies:
   - '@swc/core'
   - sharp
   - esbuild
+# Script cài đặt của gói này chỉ gửi thống kê ra ngoài (PostHog), không build gì.
+ignoredBuiltDependencies:
+  - '@openuidev/lang-core'

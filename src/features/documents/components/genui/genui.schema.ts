@@ -24,6 +24,7 @@ export const GENUI_TOOL_NAMES = {
   BOD_VIEW: "ui_bod_view",
   UPGRADE_PATH: "ui_upgrade_path",
 } as const;
+export type GenUiToolName = (typeof GENUI_TOOL_NAMES)[keyof typeof GENUI_TOOL_NAMES];
 
 const valueFormat = {
   format: z.enum(["number", "percent", "currency"]).optional(),

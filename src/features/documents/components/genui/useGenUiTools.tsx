@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { ToolCallStatus, useHumanInTheLoop } from "@copilotkit/react-core/v2";
 import type { z } from "zod";
 import { GenUiBodView } from "./GenUiBodView";
@@ -35,6 +35,7 @@ import {
   timelineSchema,
   upgradePathSchema,
   workflowSchema,
+  type GenUiToolName,
   type GenUiViewProps,
 } from "./genui.schema";
 
@@ -236,6 +237,47 @@ const SCHEMA_BY_TOOL_NAME = new Map<string, z.ZodType>(
     UPGRADE_PATH,
   ].map(({ name, schema }) => [name, schema]),
 );
+
+interface GenUiCardProps {
+  args: unknown;
+  isStreaming: boolean;
+  respond?: (result: unknown) => Promise<void>;
+}
+
+const cardOf = <A extends Record<string, unknown>>(component: GenUiComponent<A>) => {
+  const render = ({ args, isStreaming, respond }: GenUiCardProps): ReactNode => {
+    const settled = respond ? ToolCallStatus.Executing : ToolCallStatus.Complete;
+    return (
+      <GenUiRenderer
+        component={component}
+        status={isStreaming ? ToolCallStatus.InProgress : settled}
+        args={args}
+        respond={respond}
+      />
+    );
+  };
+  return [component.name, render] as const;
+};
+
+const CARD_BY_TOOL_NAME: ReadonlyMap<string, (props: GenUiCardProps) => ReactNode> = new Map([
+  cardOf(TABLE),
+  cardOf(LIST),
+  cardOf(MARKDOWN),
+  cardOf(CARD),
+  cardOf(PRODUCT_CARD),
+  cardOf(CHART),
+  cardOf(STATS),
+  cardOf(COMPARE),
+  cardOf(STEPS),
+  cardOf(TIMELINE),
+  cardOf(WORKFLOW),
+  cardOf(CONSULTATION_PLAN),
+  cardOf(BOD_VIEW),
+]);
+
+/** A card that came as OpenUI Lang in the reply text, not as a tool call: same validation, same view. */
+export const GenUiCard = ({ name, ...props }: GenUiCardProps & { name: GenUiToolName }) =>
+  CARD_BY_TOOL_NAME.get(name)?.(props) ?? <GenUiInvalid name={name} />;
 
 /** True once the call's arguments are complete JSON that the component cannot show, i.e. it renders `GenUiInvalid`. */
 export const isInvalidGenUiCall = (toolName: string, argumentsJson: string): boolean => {

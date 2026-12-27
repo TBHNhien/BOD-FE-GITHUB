@@ -40,6 +40,7 @@ import {
   resolveAiChatFileMime,
   type AiChatFileRejection,
 } from "../utils/ai-chat-images.utils";
+import { withoutOpenUiBlocks } from "../utils/openui-blocks.utils";
 import { normalizeSoftBreaks } from "../utils/soft-breaks.utils";
 import {
   AiChatImageStrip,
@@ -47,7 +48,7 @@ import {
   AiChatLocalImage,
   AiChatStoredImage,
 } from "./AiChatImages";
-import { AiInlineBold, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
+import { AiReplyText, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
 import { AiWorkLine, type AiWorkLineStep } from "./AiWorkLine";
 import { AiChatSendContext } from "./ai-tools/ai-chat-send";
 import { AiFrontendToolsRegistrar } from "./ai-tools/AiFrontendToolsRegistrar";
@@ -190,6 +191,7 @@ const AiReply = ({
   unansweredCardIds,
   savedAt,
   isRunning = false,
+  isLatest = false,
 }: {
   messages: readonly Message[];
   toolMessages: ReadonlyMap<string, ToolMessage>;
@@ -198,6 +200,8 @@ const AiReply = ({
   unansweredCardIds?: ReadonlySet<string>;
   savedAt?: string;
   isRunning?: boolean;
+  /** Câu trả lời cuối cùng: chỉ thẻ ở đây còn nhận lựa chọn của người dùng. */
+  isLatest?: boolean;
 }) => {
   const tAi = useTranslations("documents.ai");
   const renderToolCall = useRenderToolCall();
@@ -227,7 +231,7 @@ const AiReply = ({
   if (steps.length === 0 && workSteps.length === 0 && !isRunning) return null;
 
   const replyText = steps
-    .map((step) => step.content.trim())
+    .map((step) => withoutOpenUiBlocks(step.content))
     .filter(Boolean)
     .join("\n\n");
 
@@ -240,7 +244,7 @@ const AiReply = ({
         <div key={step.id} className="space-y-3">
           {step.content && (
             <div className="text-foreground text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
-              <AiInlineBold text={step.content} />
+              <AiReplyText text={step.content} isRunning={isRunning} canAnswer={isLatest} />
             </div>
           )}
 
@@ -592,7 +596,7 @@ const AiAguiChatSurface = ({
           onLoadMore={loadOlder}
         />
 
-        {savedThread.map(({ exchange, savedReply }) => (
+        {savedThread.map(({ exchange, savedReply }, index) => (
           <div key={`history-${exchange.id}`} className="space-y-4">
             <AiUserBubble text={exchange.message}>
               {exchange.images && exchange.images.length > 0 && (
@@ -606,10 +610,18 @@ const AiAguiChatSurface = ({
               )}
             </AiUserBubble>
             {savedReply ? (
-              <AiReply {...savedReply} cardFileIds={cardFileIds} savedAt={exchange.createdAt} />
+              <AiReply
+                {...savedReply}
+                cardFileIds={cardFileIds}
+                savedAt={exchange.createdAt}
+                isLatest={messageGroups.length === 0 && index === savedThread.length - 1}
+              />
             ) : (
               <div className="space-y-3">
-                <AiReplyHeader copyText={exchange.reply} savedAt={exchange.createdAt} />
+                <AiReplyHeader
+                  copyText={withoutOpenUiBlocks(exchange.reply)}
+                  savedAt={exchange.createdAt}
+                />
                 <AiSavedReply text={exchange.reply} />
               </div>
             )}
@@ -652,6 +664,7 @@ const AiAguiChatSurface = ({
               toolMessages={toolMessagesByCallId}
               cardFileIds={cardFileIds}
               isRunning={isRunning && index === messageGroups.length - 1}
+              isLatest={index === messageGroups.length - 1}
             />
           );
         })}

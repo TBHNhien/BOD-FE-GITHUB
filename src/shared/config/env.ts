@@ -8,6 +8,8 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: z.string().default("/api/mock"),
   // Mặc định bật chat stream (BE `/api/ai/chat/stream`); đặt "false" để quay về màn chat cũ chỉ nhận ảnh.
   NEXT_PUBLIC_AI_AGUI_ENABLED: z.enum(["true", "false"]).default("true"),
+  // AI viết thẻ bằng OpenUI Lang ngay trong câu trả lời; đặt "false" để quay về gọi tool `ui_*` cho từng thẻ.
+  NEXT_PUBLIC_AI_OPENUI_ENABLED: z.enum(["true", "false"]).default("true"),
 });
 
 const parsedPublic = publicEnvSchema.safeParse({
@@ -15,6 +17,7 @@ const parsedPublic = publicEnvSchema.safeParse({
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL,
   NEXT_PUBLIC_AI_AGUI_ENABLED: process.env.NEXT_PUBLIC_AI_AGUI_ENABLED,
+  NEXT_PUBLIC_AI_OPENUI_ENABLED: process.env.NEXT_PUBLIC_AI_OPENUI_ENABLED,
 });
 
 const rawPublic = parsedPublic.success
@@ -24,6 +27,7 @@ const rawPublic = parsedPublic.success
       NEXT_PUBLIC_APP_URL: "http://localhost:3008",
       NEXT_PUBLIC_API_URL: "/api/mock",
       NEXT_PUBLIC_AI_AGUI_ENABLED: "true" as const,
+      NEXT_PUBLIC_AI_OPENUI_ENABLED: "true" as const,
     };
 
 export const ENV = {
@@ -34,6 +38,8 @@ export const ENV = {
   IS_PROD: rawPublic.NEXT_PUBLIC_APP_ENV === "production",
   /** Bật luồng CopilotKit + AG-UI SSE + GenUI trên màn 5.2 Tương Tác AI khi BE đã mở endpoint AG-UI. */
   AI_AGUI_ENABLED: rawPublic.NEXT_PUBLIC_AI_AGUI_ENABLED === "true",
+  /** Thẻ trong câu trả lời AI dùng OpenUI Lang (`openui.library.ts`) thay cho các tool `ui_*` chỉ để hiển thị. */
+  AI_OPENUI_ENABLED: rawPublic.NEXT_PUBLIC_AI_OPENUI_ENABLED === "true",
 } as const;
 
 const serverEnvSchema = z.object({
