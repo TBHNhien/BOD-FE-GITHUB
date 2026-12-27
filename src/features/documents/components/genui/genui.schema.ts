@@ -380,13 +380,22 @@ export const consultationPlanSchema = z.object({
       z.object({
         title: z.string(),
         kind: z.enum(["solution", "profile", "document", "quote"]).optional().catch("document"),
-        source: z.string().optional().describe("Document source from the tools, e.g. company"),
+        source: z
+          .string()
+          .optional()
+          .describe("Document source from the tools, e.g. company or product"),
         document_id: z.number().int().optional().describe("documentId from the tools"),
-        href: z.string().optional().describe("Link, only when there is no document_id"),
+        href: z
+          .string()
+          .optional()
+          .describe(
+            "Link, only when there is no document_id or the source is product: then its webUrl",
+          ),
       }),
     )
-    .max(8)
-    .optional(),
+    .max(25)
+    .optional()
+    .describe("One document for every subsystem of the solution, then profile and quote"),
   next_step: z.string().optional(),
 });
 

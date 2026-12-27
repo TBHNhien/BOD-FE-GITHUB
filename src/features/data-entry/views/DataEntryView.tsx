@@ -258,6 +258,8 @@ export const DataEntryView = () => {
           <TabsContent value="hr">
             {activeTab === "hr" && (
               <HrTab
+                // Mỗi tháng một form mới: dùng lại form thì phòng chưa nhập hiện nhầm số của tháng mở trước.
+                key={selectedMonth}
                 month={selectedMonth}
                 canWrite={canWrite}
                 onRegisterController={handleRegisterController}

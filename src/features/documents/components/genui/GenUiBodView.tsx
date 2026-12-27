@@ -9,17 +9,20 @@ import { GenUiBlockRow } from "./GenUiBlockRow";
 
 type Expansion = NonNullable<BodViewArgs["step_2"]>;
 
-/** Flat first page: logo, title, subtitle. `create_cover` in `bod-api` draws the same page for the Word and PDF files. */
+/**
+ * Flat first page on its own colour: logo on top, title and subtitle in the exact middle. `create_cover` in `bod-api` draws
+ * the same page for the Word and PDF files, there on a transparent background.
+ */
 const Cover = ({ customer, title }: { customer: string; title: string }) => {
   const t = useTranslations("documents.ai.genui.bodView");
   return (
-    <header className="flex min-h-64 flex-col items-start justify-between gap-10 @min-[36rem]:min-h-80">
+    <header className="bg-brand-soft grid min-h-64 grid-rows-[1fr_auto_1fr] justify-items-center gap-6 p-6 text-center @min-[36rem]:min-h-80 @min-[36rem]:p-8">
       <BrandMark />
       <div className="min-w-0 space-y-2 wrap-break-word">
         <h4 className="text-foreground text-2xl leading-tight font-bold tracking-tight text-balance @min-[36rem]:text-3xl">
           {title}
         </h4>
-        <p className="text-muted-foreground text-sm @min-[36rem]:text-base">
+        <p className="text-muted-foreground text-sm text-balance @min-[36rem]:text-base">
           {t("customer", { customer })}
         </p>
       </div>

@@ -33,10 +33,10 @@ export const AI_BACKEND_TOOL_NAMES = {
   SEARCH_KNOWLEDGE: "search_knowledge",
 } as const;
 
-export const AI_DOCUMENT_SOURCES = ["company", "accounting", "project"] as const;
+export const AI_DOCUMENT_SOURCES = ["company", "accounting", "project", "product"] as const;
 export type AiDocumentSource = (typeof AI_DOCUMENT_SOURCES)[number];
 
-/** File route of a document the backend tools return as `{ source, documentId }` (project files have none). */
+/** File route of a document the backend tools return as `{ source, documentId }` (project and product files have none). */
 export const resolveBackendDocUrl = (
   source: string | undefined,
   documentId: number | undefined,
@@ -47,15 +47,21 @@ export const resolveBackendDocUrl = (
   return undefined;
 };
 
-/** Như trang thư viện: file Office mở trên SharePoint, file khác mở ngay trong trình duyệt. */
-export const documentOpenUrl = ({ source, documentId, fileType, webUrl }: AiDocumentRef) =>
-  webUrl?.startsWith("https://") && isOfficeFileType(fileType)
-    ? webUrl
-    : resolveBackendDocUrl(source, documentId);
+/** Tài liệu sản phẩm: `bod-api` trả sẵn route tải file trong `webUrl`, vì route đó cần cả id sản phẩm. */
+const productFileUrl = ({ source, webUrl }: AiDocumentRef) =>
+  source === "product" && webUrl?.startsWith("/api/products/") ? webUrl : undefined;
 
-export const documentDownloadUrl = ({ source, documentId }: AiDocumentRef) => {
-  const url = resolveBackendDocUrl(source, documentId);
-  return url && `${url}?download=true`;
+/** Như trang thư viện: file Office mở trên SharePoint, file khác mở ngay trong trình duyệt. */
+export const documentOpenUrl = (document: AiDocumentRef) => {
+  const { source, documentId, fileType, webUrl } = document;
+  return webUrl?.startsWith("https://") && isOfficeFileType(fileType)
+    ? webUrl
+    : (productFileUrl(document) ?? resolveBackendDocUrl(source, documentId));
+};
+
+export const documentDownloadUrl = (document: AiDocumentRef) => {
+  const url = resolveBackendDocUrl(document.source, document.documentId);
+  return productFileUrl(document) ?? (url && `${url}?download=true`);
 };
 
 export const listDocumentsArgsSchema = z.object({
@@ -89,7 +95,7 @@ export const renderFileCardSchema = z.object({
     .string()
     .optional()
     .describe(
-      "Optional safe HTTPS URL or relative BFF path (/api/...). Omit when using source + documentId from list_documents.",
+      "Optional safe HTTPS URL or relative BFF path (/api/...). Omit when using source + documentId from list_documents, except for source product: pass its webUrl.",
     ),
   attachmentId: z
     .string()
@@ -100,7 +106,7 @@ export const renderFileCardSchema = z.object({
   source: z
     .enum(AI_DOCUMENT_SOURCES)
     .optional()
-    .describe("BOD document source from list_documents: company, accounting, or project"),
+    .describe("BOD document source from list_documents: company, accounting, project, or product"),
   documentId: z
     .number()
     .int()
