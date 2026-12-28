@@ -276,7 +276,7 @@
                 "Chỉ lấy số nhập ở Quân Số Theo Phòng Ban. Mỗi phòng lấy tháng mới nhất có nhập, tính đến cuối kỳ đang xem.",
                 "Tháng này để trống thì giữ số tháng trước. Phòng không còn ai thì nhập 0.",
                 "Phòng chưa nhập lần nào hiện 0. Tỷ lệ % = phòng đó chia tổng.",
-                "Không tính CEO. Ô CEO điền sẵn 1 người, sửa được, không ghi số người trên Sơ Đồ Tổ Chức."
+                "Không tính CEO và không có ô nhập CEO."
               ],
               "example": {
                 "inputs": [
@@ -294,7 +294,7 @@
               },
               "notes": [
                 "Sơ Đồ Tổ Chức bên dưới dùng đúng các số này, riêng ô CEO chỉ hiện tên, không ghi số người.",
-                "Ban điều hành có ô nhập riêng, muốn tính CEO vào vòng thì nhập gộp ở đây. Người đã tính ở phòng khác thì không nhập lại, tránh đếm trùng."
+                "Ban điều hành có ô nhập riêng, muốn tính CEO thì nhập gộp ở đây. Người đã tính ở phòng khác thì không nhập lại, tránh đếm trùng."
               ]
             },
             {
@@ -2266,6 +2266,7 @@
               "chart": "list",
               "input": [
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm Khách Hàng: mở trang tạo mới, nhập công ty, Người đại diện và Danh Sách Người Liên Hệ trước khi lưu.",
+                "Quản Lý CRM → Customer → mở khách hàng → Hồ Sơ: sửa trực tiếp các ô trong Thông Tin Hồ Sơ Khách Hàng và bấm Lưu thay đổi trên đầu trang, không cần mở drawer. Cần quyền cập nhật khách hàng; tài khoản chỉ có quyền xem giữ hồ sơ chỉ đọc. Dữ liệu đang nhập được giữ khi chuyển qua lại giữa các tab của hồ sơ.",
                 "Quản Lý CRM → Lead → Tạo Lead: giữ form drawer, nhập danh sách người liên hệ ngay trong form nếu có quyền quản lý danh bạ khách hàng.",
                 "Hồ sơ công ty hoặc drawer chỉnh sửa khách hàng → Danh Sách Người Liên Hệ: thêm, sửa hoặc xóa nhanh.",
                 "Tạo / chỉnh sửa Dự án → chọn Khách hàng → Người liên hệ dự án: chọn một hoặc nhiều người; nếu chưa có, bấm Thêm nhanh người liên hệ (cần CrmCustomer.Update hoặc Partner.Update).",

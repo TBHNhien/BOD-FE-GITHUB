@@ -9,7 +9,7 @@ import {
   Building2,
   FolderKanban,
   Layers,
-  Pencil,
+  Save,
   Plus,
   TrendingUp,
   UserPlus,
@@ -28,6 +28,7 @@ import {
   Page,
   ProgressBar,
   SectionCard,
+  Skeleton,
   StatusBadge,
   Tabs,
   TabsContent,
@@ -68,7 +69,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
     tProjectStatus.has(value as never) ? tProjectStatus(value as never) : value;
   const { can } = usePermissions();
   const [crossSellOpen, setCrossSellOpen] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
+  const [profileSaving, setProfileSaving] = useState(false);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -100,7 +101,23 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
 
   if (detailQuery.isLoading) {
     return (
-      <Page title={t("customers.detailTitle")} titleIcon={Building2} breadcrumb={breadcrumb}>
+      <Page
+        title={t("customers.detailTitle")}
+        titleIcon={Building2}
+        breadcrumb={breadcrumb}
+        actions={
+          <div className="flex flex-wrap items-center gap-2.5">
+            {Array.from(
+              {
+                length: Number(can("CrmCustomer.Update")) + Number(can("CrmOpportunity.Create")),
+              },
+              (_, index) => (
+                <Skeleton key={index} className="h-9 w-28 rounded-full" />
+              ),
+            )}
+          </div>
+        }
+      >
         <CrmCustomer360Skeleton />
       </Page>
     );
@@ -132,19 +149,28 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
   return (
     <Page
       title={customer.name}
-      subtitle={formatIndustryNames(customer) || undefined}
       titleIcon={Building2}
       breadcrumb={breadcrumb}
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
-          <Can policy="CrmCustomer.Update">
-            <AppButton variant="outline" onClick={() => setEditOpen(true)}>
-              <Pencil className="size-4" aria-hidden />
-              {tCommon("edit")}
-            </AppButton>
-          </Can>
+          {activeTab === "profile" && (
+            <Can policy="CrmCustomer.Update">
+              <AppButton
+                type="submit"
+                form="crm-customer-form"
+                variant="default"
+                loading={profileSaving}
+              >
+                <Save className="size-4" aria-hidden />
+                {tCommon("save")}
+              </AppButton>
+            </Can>
+          )}
           <Can policy="CrmOpportunity.Create">
-            <AppButton variant="default" onClick={() => setCrossSellOpen(true)}>
+            <AppButton
+              variant={activeTab === "profile" && can("CrmCustomer.Update") ? "outline" : "default"}
+              onClick={() => setCrossSellOpen(true)}
+            >
               <Plus className="size-4" aria-hidden />
               {t("customers.crossSellButton")}
             </AppButton>
@@ -206,64 +232,83 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="profile" className="mt-6 space-y-6">
-            <SectionCard title={t("customers.profileSection")} titleIcon={Building2}>
-              {customer.logoFileId != null && (
-                <div className="mb-4 flex items-center gap-3">
-                  <EntityLogo
-                    src={getCustomerLogoUrl(customer.id, customer.logoFileId)}
-                    alt={customer.name}
-                    fallbackIcon={Building2}
-                    size="lg"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-foreground truncate text-sm font-bold">{customer.name}</p>
-                  </div>
-                </div>
-              )}
-              <CrmKeyValueList
-                rows={[
-                  {
-                    label: t("customers.fields.status"),
-                    value: (
-                      <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
-                        {customer.status === "ACTIVE" ||
-                        customer.status === "DRAFT" ||
-                        customer.status === "INACTIVE"
-                          ? t(`customers.statusOptions.${customer.status}`)
-                          : customer.status}
-                      </StatusBadge>
-                    ),
-                  },
-                  { label: t("customers.fields.partnerType"), value: customer.partnerType || "—" },
-                  ...(customer.isDigitalTransformation
-                    ? [
-                        {
-                          label: t("customers.fields.province"),
-                          value: customer.provinceName || "—",
-                        },
-                      ]
-                    : []),
-                  { label: t("customers.fields.taxCode"), value: customer.taxCode || "—" },
-                  {
-                    label: t("customers.fields.representativeName"),
-                    value: customer.representativeName || "—",
-                  },
-                  { label: t("customers.fields.companyEmail"), value: customer.email || "—" },
-                  { label: t("customers.fields.companyPhone"), value: customer.phone || "—" },
-                  { label: t("customers.fields.address"), value: customer.address || "—" },
-                  {
-                    label: t("leads.fields.industry"),
-                    value: formatIndustryNames(customer) || "—",
-                  },
-                  { label: t("leads.fields.owner"), value: customer.ownerName || "—" },
-                  {
-                    label: t("customers.fields.onboardedDate"),
-                    value: formatCrmDate(customer.onboardedDate),
-                  },
-                ]}
+          <TabsContent
+            value="profile"
+            forceMount
+            className="mt-6 space-y-6 data-[state=inactive]:hidden"
+          >
+            {can("CrmCustomer.Update") ? (
+              <CustomerFormDrawer
+                key={customer.id}
+                presentation="inline"
+                open
+                customer={customer}
+                onPendingChange={setProfileSaving}
               />
-            </SectionCard>
+            ) : (
+              <SectionCard title={t("customers.profileSection")} titleIcon={Building2}>
+                {customer.logoFileId != null && (
+                  <div className="mb-4 flex items-center gap-3">
+                    <EntityLogo
+                      src={getCustomerLogoUrl(customer.id, customer.logoFileId)}
+                      alt={customer.name}
+                      fallbackIcon={Building2}
+                      size="lg"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-foreground text-sm font-bold wrap-anywhere">
+                        {customer.name}
+                      </p>
+                    </div>
+                  </div>
+                )}
+                <CrmKeyValueList
+                  rows={[
+                    {
+                      label: t("customers.fields.status"),
+                      value: (
+                        <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
+                          {customer.status === "ACTIVE" ||
+                          customer.status === "DRAFT" ||
+                          customer.status === "INACTIVE"
+                            ? t(`customers.statusOptions.${customer.status}`)
+                            : customer.status}
+                        </StatusBadge>
+                      ),
+                    },
+                    {
+                      label: t("customers.fields.partnerType"),
+                      value: customer.partnerType || "—",
+                    },
+                    ...(customer.isDigitalTransformation
+                      ? [
+                          {
+                            label: t("customers.fields.province"),
+                            value: customer.provinceName || "—",
+                          },
+                        ]
+                      : []),
+                    { label: t("customers.fields.taxCode"), value: customer.taxCode || "—" },
+                    {
+                      label: t("customers.fields.representativeName"),
+                      value: customer.representativeName || "—",
+                    },
+                    { label: t("customers.fields.companyEmail"), value: customer.email || "—" },
+                    { label: t("customers.fields.companyPhone"), value: customer.phone || "—" },
+                    { label: t("customers.fields.address"), value: customer.address || "—" },
+                    {
+                      label: t("leads.fields.industry"),
+                      value: formatIndustryNames(customer) || "—",
+                    },
+                    { label: t("leads.fields.owner"), value: customer.ownerName || "—" },
+                    {
+                      label: t("customers.fields.onboardedDate"),
+                      value: formatCrmDate(customer.onboardedDate),
+                    },
+                  ]}
+                />
+              </SectionCard>
+            )}
             <CompanyContactsSection scope="customer" companyId={customer.id} />
           </TabsContent>
 
@@ -444,12 +489,6 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
         onOpenChange={setCrossSellOpen}
         customerId={customer.id}
         customerName={customer.name}
-      />
-      <CustomerFormDrawer
-        open={editOpen}
-        onOpenChange={setEditOpen}
-        customer={customer}
-        onSaved={() => void detailQuery.refetch()}
       />
     </Page>
   );

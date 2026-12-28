@@ -1,7 +1,6 @@
 export { OrgChartView } from "./views/OrgChartView";
 export { orgChartKeys, orgChartQueries, refreshOrgChart } from "./queries/org-chart.queries";
 export {
-  CEO_HEADCOUNT,
   flattenOrgNodes,
   isCeoUnit,
   orgDepartmentNodes,

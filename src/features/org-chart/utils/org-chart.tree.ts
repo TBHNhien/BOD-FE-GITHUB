@@ -44,8 +44,8 @@ export const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode
 
 type UnitIdentity = Pick<OrgChartNode, "code" | "name">;
 
-/** Quân số CEO mặc định khi chưa nhập; vẫn sửa được ở Nhập Số Liệu. */
-export const CEO_HEADCOUNT = 1;
+/** CEO luôn là 1 người, không có ô nhập quân số. */
+const CEO_HEADCOUNT = 1;
 
 /** CEO chỉ là một ô trên Sơ đồ tổ chức, không phải phòng ban nên không tính vào vòng Phòng Ban. */
 export const isCeoUnit = (unit: UnitIdentity): boolean =>

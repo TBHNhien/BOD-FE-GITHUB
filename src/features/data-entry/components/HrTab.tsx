@@ -8,7 +8,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
   orgChartQueries,
-  CEO_HEADCOUNT,
   flattenOrgNodes,
   isCeoUnit,
   orgDepartmentNodes,
@@ -110,7 +109,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     ...orgChartQueries.tree({ includeInactive: false }),
     enabled: can("OrgUnit.Read"),
   });
-  // Gồm cả đơn vị đang tắt: số của chúng vẫn phải giữ khi lưu, chỉ bỏ đơn vị đã xoá.
+  // Gồm cả đơn vị đang tắt để giữ số của chúng khi lưu; chỉ bỏ đơn vị đã xoá và CEO (không nhập quân số).
   const allUnitsQuery = useQuery({
     ...orgChartQueries.tree({ includeInactive: true }),
     enabled: can("OrgUnit.Read"),
@@ -118,21 +117,25 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
   const existingOrgUnitIds = useMemo(
     () =>
       allUnitsQuery.data &&
-      new Set(flattenOrgNodes(allUnitsQuery.data).map((node) => String(node.id))),
+      new Set(
+        flattenOrgNodes(allUnitsQuery.data)
+          .filter((node) => !isCeoUnit(node))
+          .map((node) => String(node.id)),
+      ),
     [allUnitsQuery.data],
   );
   const departmentFields = useMemo(
     () =>
-      orgDepartmentNodes(orgTreeQuery.data ?? []).map((node) => ({
-        id: node.id,
-        key: toHrDepartmentField(node.id),
-        path: `departments.${toHrDepartmentField(node.id)}` as HrDepartmentPath,
-        label: resolveOrgNodeLabel(node, locale),
-        isCeo: isCeoUnit(node),
-      })),
+      orgDepartmentNodes(orgTreeQuery.data ?? [])
+        .filter((node) => !isCeoUnit(node))
+        .map((node) => ({
+          id: node.id,
+          key: toHrDepartmentField(node.id),
+          path: `departments.${toHrDepartmentField(node.id)}` as HrDepartmentPath,
+          label: resolveOrgNodeLabel(node, locale),
+        })),
     [locale, orgTreeQuery.data],
   );
-  const ceoKey = departmentFields.find((field) => field.isCeo)?.key;
 
   const form = useForm<HrFormValues>({
     resolver: zodResolver(hrFormSchema),
@@ -142,11 +145,8 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
 
   useEffect(() => {
     if (!record) return;
-    const values = toHrFormValues(record);
-    // Ô CEO chưa nhập thì điền sẵn 1, vẫn sửa được. Là giá trị gốc nên form không báo "Chưa lưu".
-    if (ceoKey) values.departments[ceoKey] ||= String(CEO_HEADCOUNT);
-    form.reset(values);
-  }, [ceoKey, form, record]);
+    form.reset(toHrFormValues(record));
+  }, [form, record]);
 
   const { submitForm, isPending } = useFormAction({
     form,
@@ -176,11 +176,8 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     // Xem trước trên form; số lên biểu đồ do BE tính cùng công thức.
     const nonOfficial =
       headcount === null || official === null ? 0 : Math.max(0, headcount - official);
-    // Không cộng CEO, khớp với tổng của vòng Phòng Ban.
     const departmentTotal = sumNullable(
-      departmentFields
-        .filter((field) => !field.isCeo)
-        .map(({ key }) => num(watched.departments?.[key])),
+      departmentFields.map(({ key }) => num(watched.departments?.[key])),
     );
     const tenureTotal = sumNullable(TENURE_KEYS.map((key) => num(watched[key])));
     return { headcount, official, officialExceeds, nonOfficial, tenureTotal, departmentTotal };
@@ -190,11 +187,10 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     if (!prev) return null;
     const { departments, ...scalars } = toHrFormValues(prev);
     const flat: Partial<Record<HrScalarField | HrDepartmentPath, string>> = { ...scalars };
-    for (const [field, value] of Object.entries(departments)) {
-      flat[`departments.${field}`] = value;
-    }
+    // Chỉ các ô đang hiện, để Sao chép tháng trước không chép ngầm số của CEO hay đơn vị đã xoá.
+    for (const { key, path } of departmentFields) flat[path] = departments[key];
     return flat;
-  }, [prev]);
+  }, [departmentFields, prev]);
   const hasPreviousMonthData = Boolean(prevValues && Object.values(prevValues).some(Boolean));
 
   const handleCopyPrevious = useCallback(() => {
@@ -242,7 +238,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     updatedBy,
   ]);
 
-  // Chờ cả sơ đồ tổ chức: ô CEO điền sẵn lúc nạp form, tải sau sẽ xoá số đang gõ.
+  // Chờ cả sơ đồ tổ chức: lưu trước khi biết đơn vị nào đã xoá sẽ bị BE từ chối.
   if (query.isLoading || orgTreeQuery.isLoading || allUnitsQuery.isLoading)
     return <HrTabSkeleton />;
   if (query.error || !record) {
@@ -377,7 +373,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                     key={field.path}
                     name={field.path}
                     label={field.label}
-                    tooltip={t(field.isCeo ? "hr.tooltips.ceo" : "hr.tooltips.department")}
+                    tooltip={t("hr.tooltips.department")}
                     mode="number"
                     unit={t("hr.units.people")}
                     maxFractionDigits={0}
@@ -421,12 +417,11 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           canWrite={canWrite}
           onAutofill={() => {
             const { departments, ...scalars } = buildHrAutofill(
-              departmentFields.filter((field) => !field.isCeo).map((field) => field.id),
+              departmentFields.map((field) => field.id),
             );
             for (const [key, val] of Object.entries(scalars) as [HrScalarField, string][]) {
               form.setValue(key, val, { shouldDirty: true });
             }
-            if (ceoKey) departments[ceoKey] = String(CEO_HEADCOUNT);
             form.setValue("departments", departments, { shouldDirty: true });
           }}
         />

@@ -276,7 +276,7 @@
                 "Uses only Headcount By Department. Each department takes its latest month entered, up to the end of the selected period.",
                 "A blank month keeps the previous figure. Enter 0 when nobody is left.",
                 "Departments never entered show 0. % = department divided by total.",
-                "The CEO is not counted. The CEO field is prefilled with 1 person, can be changed, and no headcount is shown on the Org Chart."
+                "The CEO is not counted and has no input field."
               ],
               "example": {
                 "inputs": [
@@ -2269,6 +2269,7 @@
               "chart": "list",
               "input": [
                 "System Settings → CRM Management → Customer → Add Customer opens a full page to enter company details, Company representative and Company Contacts before saving.",
+                "CRM Management → Customer → open a customer → Profile: edit the Customer Profile fields directly and select Save Changes at the top of the page, without opening a drawer. Customer update permission is required; users with view access only keep a read-only profile. Unsaved entries are preserved when switching between the profile's tabs.",
                 "CRM Management → Lead → Create Lead keeps the drawer and supports contact entry before saving when customer directory access is available.",
                 "Company profile or customer edit drawer → Company Contacts supports quick additions, edits and deletions.",
                 "Create / Edit Project → choose a Customer → Project Contacts: select one or more people, or use Quick Add Contact (requires CrmCustomer.Update or Partner.Update).",

@@ -62,7 +62,16 @@ export const getProjectStatusCounts = (params: ProjectCountQuery, options?: Requ
   callApi<ProjectStatusCounts>(ApiRouters.PROJECTS.STATUS_COUNTS, params, "get", options);
 
 export const getProjectLookups = (params?: ProjectLookupsQuery, options?: RequestOptions) =>
-  callApi<ProjectLookups>(ApiRouters.PROJECTS.LOOKUPS, params, "get", options);
+  callApi<ProjectLookups>(
+    ApiRouters.PROJECTS.LOOKUPS,
+    {
+      ...params,
+      excludeDraft: params?.excludeDraft ?? true,
+      status: params?.status ?? "ACTIVE",
+    },
+    "get",
+    options,
+  );
 
 export const getProjectById = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectDetail>(ApiRouters.PROJECTS.DETAIL(id), undefined, "get", options);

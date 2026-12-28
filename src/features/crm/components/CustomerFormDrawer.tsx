@@ -126,9 +126,10 @@ const emptyValues = (): CustomerFormValues => ({
 });
 
 interface CustomerFormDrawerProps {
-  presentation?: "drawer" | "page";
+  presentation?: "drawer" | "page" | "inline";
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
+  onPendingChange?: (pending: boolean) => void;
   customer?: CrmCustomer360Data | null;
   onSaved?: (data?: CrmCustomerCreatedResult | null) => void;
   /** Mặc định `true` — tạo mới xong điều hướng sang hồ sơ 360. Tắt khi nhúng trong form khác (VD thuê bao SaaS). */
@@ -139,6 +140,7 @@ export const CustomerFormDrawer = ({
   presentation = "drawer",
   open,
   onOpenChange,
+  onPendingChange,
   customer,
   onSaved,
   redirectOnCreate = true,
@@ -174,7 +176,7 @@ export const CustomerFormDrawer = ({
       setPendingLogoFile(null);
       setLogoOverride(null);
     }
-    onOpenChange(nextOpen);
+    onOpenChange?.(nextOpen);
   };
 
   const effectiveLogoFileId =
@@ -295,6 +297,9 @@ export const CustomerFormDrawer = ({
       RepresentativeName: "representativeName",
     },
     action: async (values) => {
+      if (isEdit && !can("CrmCustomer.Update")) {
+        throw new Error(tCommon("forbiddenDescription"));
+      }
       if (!isEdit && values.contacts.some(isContactDraftFilled) && !canWriteContacts) {
         throw new Error(t("createFlow.noContactPermission"));
       }
@@ -375,6 +380,11 @@ export const CustomerFormDrawer = ({
       if (isEdit && customer) {
         void queryClient.invalidateQueries({ queryKey: crmKeys.customer360(customer.id) });
       }
+      if (presentation === "inline") {
+        form.reset(form.getValues());
+        onSaved?.(data);
+        return;
+      }
       if (presentation === "page") {
         onSaved?.(data);
         if (data?.id && can("CrmCustomer.Read")) router.push(PATHS.CRM.CUSTOMER_DETAIL(data.id));
@@ -394,6 +404,10 @@ export const CustomerFormDrawer = ({
       }
     },
   });
+
+  useEffect(() => {
+    onPendingChange?.(isPending || logoBusy);
+  }, [isPending, logoBusy, onPendingChange]);
 
   let submitLabel = isEdit ? tCommon("save") : t("customers.createSubmit");
   if (createdRecord) submitLabel = t("createFlow.resume");
@@ -443,10 +457,12 @@ export const CustomerFormDrawer = ({
       disabled={Boolean(createdRecord) || isPending}
       inert={Boolean(createdRecord) || isPending}
       className={
-        presentation === "page" ? "grid grid-cols-1 items-start gap-4 lg:grid-cols-2" : "space-y-4"
+        presentation !== "drawer"
+          ? "grid grid-cols-1 items-start gap-4 lg:grid-cols-2"
+          : "space-y-4"
       }
     >
-      <div className={presentation === "page" ? "lg:col-span-2" : undefined}>
+      <div className={presentation !== "drawer" ? "lg:col-span-2" : undefined}>
         <LogoUploadField
           label={tCommon("logo.customerLabel")}
           hint={tCommon("logo.customerHint")}
@@ -593,7 +609,7 @@ export const CustomerFormDrawer = ({
               {isPending ? t("createFlow.savingContacts") : t("createFlow.companySaved")}
             </p>
           )}
-          {presentation === "page" ? (
+          {presentation !== "drawer" ? (
             <SectionCard title={t("customers.profileSection")} titleIcon={Building2}>
               {companyFields}
             </SectionCard>
@@ -608,13 +624,14 @@ export const CustomerFormDrawer = ({
             ))}
         </form>
       </FormProvider>
-      {customer && (
+      {customer && presentation !== "inline" && (
         <div className="border-border mt-6 border-t pt-6">
           <CompanyContactsSection scope="customer" companyId={customer.id} compact />
         </div>
       )}
     </>
   );
+  if (presentation === "inline") return content;
   if (presentation === "page")
     return (
       <Page

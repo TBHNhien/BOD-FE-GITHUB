@@ -629,6 +629,10 @@ export interface ProjectCustomerOption {
 export interface ProjectLookupsQuery {
   isDigitalTransformation?: boolean;
   provinceId?: number;
+  /** Mặc định true: không đưa khách hàng nháp vào danh mục chọn. */
+  excludeDraft?: boolean;
+  /** Trạng thái khách hàng; mặc định ACTIVE. */
+  status?: string;
 }
 
 export interface ProjectLookups {
