@@ -100,17 +100,32 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.HOME,
     labelKey: "financeAccounting",
     iconName: "landmark",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.DASHBOARD), "Dashboard.ExecutiveRead"),
+    policies: ["Dashboard.ExecutiveRead", "Aop.ReportRead"],
     matchPrefixes: [PATHS.HOME, "/overview"],
     children: [
-      { key: "executive", href: PATHS.OVERVIEW.EXECUTIVE, labelKey: "overviewExecutive" },
-      { key: "hr", href: PATHS.OVERVIEW.HR, labelKey: "overviewHr" },
-      { key: "general", href: PATHS.OVERVIEW.GENERAL, labelKey: "overviewGeneral" },
+      {
+        key: "executive",
+        href: PATHS.OVERVIEW.EXECUTIVE,
+        labelKey: "overviewExecutive",
+        policy: "Dashboard.ExecutiveRead",
+      },
+      {
+        key: "hr",
+        href: PATHS.OVERVIEW.HR,
+        labelKey: "overviewHr",
+        policy: "Dashboard.ExecutiveRead",
+      },
+      {
+        key: "general",
+        href: PATHS.OVERVIEW.GENERAL,
+        labelKey: "overviewGeneral",
+        policy: "Dashboard.ExecutiveRead",
+      },
       {
         key: "aop",
         href: PATHS.OVERVIEW.AOP,
         labelKey: "overviewAop",
-        policy: "Dashboard.ExecutiveRead",
+        policy: "Aop.ReportRead",
       },
     ],
   },
@@ -289,6 +304,9 @@ export const resolveNavHref = (
   item: NavigationItem,
   can: (policy: PolicyCode) => boolean,
 ): string => {
+  if (item.key === "overview") {
+    return can("Dashboard.ExecutiveRead") ? item.href : PATHS.OVERVIEW.AOP;
+  }
   if (item.key === "projectBase") {
     if (can("Project.ReadAll")) return PATHS.PROJECT_BASE.PORTFOLIO;
     if (can("Project.Read")) return PATHS.PROJECT_BASE.DEFAULT_DETAIL;

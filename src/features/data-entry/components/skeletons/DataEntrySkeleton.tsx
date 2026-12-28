@@ -227,7 +227,7 @@ export const TotalsGridSkeleton = () => (
 export const DataEntryPageSkeleton = () => (
   <PageSkeleton actions={4}>
     <SkeletonStatus label="Đang tải màn nhập số liệu..." className="space-y-5">
-      <TabsSkeleton tabs={2} />
+      <TabsSkeleton tabs={4} />
       <div className="space-y-5">
         <div className="flex items-center gap-2">
           <Skeleton className="size-4 shrink-0 rounded-sm" />

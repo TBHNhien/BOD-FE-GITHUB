@@ -98,7 +98,7 @@ export const ExpenseCategoryGridSkeleton = () => (
 export const CompanyExpensePageSkeleton = () => (
   <PageSkeleton actions={1}>
     <SkeletonStatus label="Đang tải chi phí doanh nghiệp..." className="space-y-5">
-      <TabsSkeleton tabs={5} />
+      <TabsSkeleton tabs={4} />
       <TabsSkeleton tabs={2} />
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">

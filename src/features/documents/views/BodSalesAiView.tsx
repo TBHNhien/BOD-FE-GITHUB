@@ -17,6 +17,7 @@ import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { AppButton, ErrorState, LoadMoreButton, Page, toast } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { useKeepBottomOnResize } from "../hooks/use-keep-bottom-on-resize";
 import {
   aiChatKeys,
   aiChatQueries,
@@ -191,6 +192,7 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
   const [pendingAttachments, setPendingAttachments] = useState<Attachment[]>([]);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  useKeepBottomOnResize(scrollRef);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   // Đã nhận câu hỏi thì bỏ `?ask=` khỏi URL để tải lại trang không điền lại câu cũ.
   useEffect(() => {
@@ -505,7 +507,8 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
                   }
                 }}
                 placeholder={tAi("inputPlaceholder")}
-                className="text-foreground placeholder:text-muted-foreground max-h-32 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none"
+                // Grows with its text up to 4 lines (`max-h-23` = 4 × 20px + `py-1.5`), then scrolls inside.
+                className="text-foreground placeholder:text-muted-foreground max-h-23 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none not-placeholder-shown:field-sizing-content placeholder-shown:truncate"
               />
               <AppButton
                 type="submit"

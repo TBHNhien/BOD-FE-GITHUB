@@ -420,15 +420,15 @@ Chi tiết Opty và Chốt thắng (`/opportunities/{id}`, `/crm/opportunities/{
 
 ## AOP — báo cáo và quản lý kế hoạch
 
-Chưa có API/policy AOP thật. Quyền dưới đây chỉ áp dụng UI prototype, không dùng để ghi endpoint BE khác.
+Theo `FE_AOP_INTEGRATION_GUIDE.md` do BE cung cấp ngày 28/12/2026, FE gọi `/api/aop/*` qua BFF tới `/api/v1/aop/*`.
 
-| Thao tác                                              | Route / Nguồn                                                     | Policy tạm                | Khi thiếu quyền                   |
-| ----------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- | --------------------------------- |
-| Xem báo cáo, KPI, biểu đồ, tháng, xem/tải hồ sơ       | `/overview/aop`, mock + kế hoạch đã lưu                           | `Dashboard.ExecutiveRead` | Ẩn menu, route báo thiếu quyền    |
-| Mở quản lý kế hoạch và xem/tải hồ sơ                  | `/aop-plans`, Cấu Hình → Nhập Số Liệu → Kế Hoạch AOP              | `MonthlyMetric.ReadAll`   | Ẩn tab, route báo thiếu quyền     |
-| Sửa/lưu số liệu/ghi chú, thêm/xóa dòng, thêm/xóa file | Quản lý AOP, transaction IndexedDB theo tài khoản, scope Mebisoft | `MonthlyMetric.Update`    | Form chỉ xem, ẩn nút Lưu/thêm/xóa |
-| Xem báo cáo từ màn quản lý                            | Nút điều hướng đến `/overview/aop`                                | `Dashboard.ExecutiveRead` | Ẩn nút điều hướng                 |
+| Thao tác                             | Route                         | Policy                           |
+| ------------------------------------ | ----------------------------- | -------------------------------- |
+| Báo cáo AOP                          | `/overview/aop`, report       | `Aop.ReportRead`                 |
+| Xem kế hoạch nhập liệu               | `/aop-plans`, plans           | `Aop.Read`                       |
+| Lookups, danh sách/file hồ sơ        | lookups, documents, download  | `Aop.Read` hoặc `Aop.ReportRead` |
+| Lưu số liệu, stage/gắn/sửa/xóa hồ sơ | plans PUT; document mutations | `Aop.Update`                     |
 
-Báo cáo chỉ xem ở mọi quyền, kể cả super admin: không render form hoặc nút ghi dữ liệu. Hồ sơ đã lưu dùng chung hai màn; file chưa lưu chỉ ở form quản lý. Quyền xem báo cáo và quản lý độc lập nhau. `MonthlyMetric.Update` đã có trong `CTA_GATED_POLICIES`. Đặc tả API AOP được bàn giao riêng cho BE; cập nhật policy theo contract chính thức khi tích hợp.
+Menu/route/CTA sử dụng ba quyền độc lập này. `Aop.Update` nằm trong `CTA_GATED_POLICIES`. Không dùng `MonthlyMetric.*` hoặc `Dashboard.ExecutiveRead` thay quyền AOP. Người chỉ có `Aop.ReportRead` vẫn truy cập mục AOP trong Tài Chính - Kế Toán, không hiện các màn tổng quan khác nếu thiếu quyền. Màn báo cáo không có nút ghi dữ liệu.
 
-AOP chỉ phục vụ Mebisoft; không có bộ chọn đơn vị. Quyền chỉ xem không thay đổi giữa chế độ Năm và Tháng. Cả hai chế độ không có thao tác ghi dữ liệu.
+Kế Hoạch AOP là menu riêng thuộc Cấu Hình Hệ Thống, ngang cấp Nhập Số Liệu; `/aop-plans` không còn là tab của nhóm Nhập Số Liệu. Menu riêng tiếp tục yêu cầu `Aop.Read`.

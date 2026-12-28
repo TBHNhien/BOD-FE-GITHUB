@@ -10,8 +10,18 @@ const companyContactRoutes = {
 /** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
   AOP: {
-    ROOT: "/api/mock/aop",
-    FILE: (id: string) => `/api/mock/aop/documents/${encodeURIComponent(id)}`,
+    ROOT: "/api/aop",
+    LOOKUPS: "/api/aop/lookups",
+    PLAN: "/api/aop/plans",
+    REPORT: "/api/aop/report",
+    SAVE: (year: number) => `/api/aop/plans/${year}`,
+    DOCUMENTS: (year: number) => `/api/aop/plans/${year}/documents`,
+    MONTH_DOCUMENTS: (year: number, month: number) =>
+      `/api/aop/plans/${year}/months/${month}/documents`,
+    UPLOAD: (year: number, month: number) =>
+      `/api/aop/plans/${year}/months/${month}/document-files`,
+    DOCUMENT: (year: number, id: number) => `/api/aop/plans/${year}/documents/${id}`,
+    FILE: (year: number, id: number) => `/api/aop/plans/${year}/document-files/${id}/download`,
   },
   COMPANY_CONTACTS: companyContactRoutes,
   ACCOUNTING_DOCUMENTS: {

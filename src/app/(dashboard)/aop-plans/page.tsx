@@ -4,7 +4,7 @@ import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 export default function AopPlansPage() {
   const fallback = <AopManagementPageSkeleton />;
   return (
-    <PolicyGuard policies={["MonthlyMetric.ReadAll"]} loadingFallback={fallback}>
+    <PolicyGuard policies={["Aop.Read"]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <AopManagementView />
       </Suspense>

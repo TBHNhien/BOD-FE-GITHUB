@@ -28,6 +28,11 @@ export interface ComboLineSeries {
 }
 
 interface ComboChartProps {
+  /** Persistent selection for charts that drive period details. */
+  selectedIndex?: number;
+  /** Optional neutral colour for bars outside the persistent selection. */
+  inactiveBarColor?: string;
+  onSelectIndex?: (index: number) => void;
   labels: readonly string[];
   bars?: readonly ComboBarSeries[];
   lines?: readonly ComboLineSeries[];
@@ -70,6 +75,9 @@ const formatTipValue = (value: number | null | undefined, axis: ChartAxisKind) =
  */
 export const ComboChart = ({
   labels,
+  selectedIndex,
+  inactiveBarColor,
+  onSelectIndex,
   bars = [],
   lines = [],
   formatTick,
@@ -150,6 +158,7 @@ export const ComboChart = ({
     : [];
 
   const active = hoverState.visible && hoverState.idx < labels.length ? hoverState.idx : null;
+  const highlightedIndex = selectedIndex ?? active;
   const displayIdx = Math.min(hoverState.idx, Math.max(0, labels.length - 1));
   const isTipVisible = active !== null && labels.length > 0;
 
@@ -352,7 +361,7 @@ export const ComboChart = ({
           textAnchor="middle"
           className={cn(
             "text-base transition-colors duration-150",
-            active === i ? "fill-foreground font-semibold" : "fill-muted-foreground",
+            highlightedIndex === i ? "fill-foreground font-semibold" : "fill-muted-foreground",
           )}
         >
           {i % labelStride === 0 && label}
@@ -368,8 +377,11 @@ export const ComboChart = ({
           const scaledHeight = Math.abs(toY(v) - zeroY);
           const width = Math.max(2, barW - 1.5);
           const staggerMs = Math.min(i * 45, 520);
-          const isHoveredMonth = active === i;
-          const isDimmed = active !== null && !isHoveredMonth;
+          const isHoveredMonth = highlightedIndex === i;
+          const isDimmed = highlightedIndex !== null && !isHoveredMonth;
+          const isInactive = selectedIndex !== undefined && selectedIndex !== i;
+          const barColor = isInactive ? (inactiveBarColor ?? series.color) : series.color;
+          const barOpacity = isDimmed && !(isInactive && inactiveBarColor) ? 0.38 : 1;
           if (showSmallBars && scaledHeight < 4) {
             const markerY = zeroY + (v < 0 ? 2 : -2);
             return (
@@ -379,11 +391,11 @@ export const ComboChart = ({
                 x2={x + width}
                 y1={markerY}
                 y2={markerY}
-                stroke={series.color}
+                stroke={barColor}
                 strokeWidth={2}
                 vectorEffect="non-scaling-stroke"
-                opacity={revealed ? (isDimmed ? 0.38 : 1) : 0}
-                style={{ transition: "opacity 180ms ease-out" }}
+                opacity={revealed ? barOpacity : 0}
+                style={{ transition: "opacity 180ms ease-out, stroke 180ms ease-out" }}
               />
             );
           }
@@ -395,13 +407,13 @@ export const ComboChart = ({
               width={width}
               height={Math.max(1, scaledHeight)}
               rx={2}
-              fill={series.color}
-              opacity={isDimmed ? 0.38 : 1}
+              fill={barColor}
+              opacity={barOpacity}
               style={{
                 transform: revealed ? "scaleY(1)" : "scaleY(0)",
                 transformBox: "view-box",
                 transformOrigin: `0px ${zeroY}px`,
-                transition: `transform 1350ms var(--ease-macos) ${staggerMs}ms, y 1350ms var(--ease-macos) ${staggerMs}ms, height 1350ms var(--ease-macos) ${staggerMs}ms, opacity 180ms ease-out 0ms, filter 180ms ease-out 0ms`,
+                transition: `transform 1350ms var(--ease-macos) ${staggerMs}ms, y 1350ms var(--ease-macos) ${staggerMs}ms, height 1350ms var(--ease-macos) ${staggerMs}ms, opacity 180ms ease-out 0ms, fill 180ms ease-out 0ms, filter 180ms ease-out 0ms`,
                 filter: isHoveredMonth
                   ? `drop-shadow(0 2px 6px color-mix(in srgb, ${series.color} 35%, transparent))`
                   : undefined,
@@ -414,7 +426,7 @@ export const ComboChart = ({
       {formatBarValue &&
         bars[0]?.values.map((v, i) => {
           if (v === null || !Number.isFinite(v)) return null;
-          const isDimmed = active !== null && active !== i;
+          const isDimmed = highlightedIndex !== null && highlightedIndex !== i;
           return (
             <text
               key={`bar-value-${i}`}
@@ -514,7 +526,7 @@ export const ComboChart = ({
             {!series.dashed &&
               series.values.map((v, i) => {
                 if (v === null || !Number.isFinite(v)) return null;
-                const isHoveredMonth = active === i;
+                const isHoveredMonth = highlightedIndex === i;
                 return (
                   <circle
                     key={`${series.label}-pt-${i}`}
@@ -550,13 +562,23 @@ export const ComboChart = ({
           height={plotH}
           fill="transparent"
           tabIndex={0}
-          role="img"
+          role={onSelectIndex ? "button" : "img"}
+          aria-pressed={onSelectIndex ? selectedIndex === i : undefined}
           aria-label={`${tipTitle(i)}: ${tipRows(i)
             .map((r) => `${r.label} ${r.value}`)
             .join(", ")}`}
-          className="cursor-pointer outline-none"
+          className="focus-visible:stroke-ring cursor-pointer outline-none focus-visible:stroke-2"
           onPointerEnter={() => setHoverState({ idx: i, visible: true })}
-          onClick={() => setHoverState({ idx: i, visible: true })}
+          onClick={() => {
+            setHoverState({ idx: i, visible: true });
+            onSelectIndex?.(i);
+          }}
+          onKeyDown={(event) => {
+            if (onSelectIndex && (event.key === "Enter" || event.key === " ")) {
+              event.preventDefault();
+              onSelectIndex(i);
+            }
+          }}
           onFocus={() => setHoverState({ idx: i, visible: true })}
           onBlur={() => setHoverState((prev) => ({ ...prev, visible: false }))}
         />

@@ -61,7 +61,7 @@ export const ManagedRowListSkeleton = ({ label }: { label: string }) => (
 export const DocumentManagementPageSkeleton = () => (
   <PageSkeleton actions={2}>
     <div className="space-y-5">
-      <TabsSkeleton tabs={3} />
+      <TabsSkeleton tabs={4} />
       <TabsSkeleton tabs={3} />
       <div className="space-y-4">
         <FilterToolbarSkeleton filters={4} />

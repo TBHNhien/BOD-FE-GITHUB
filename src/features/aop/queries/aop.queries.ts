@@ -1,21 +1,35 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getAopCatalog, getAopDocumentFile } from "../services/aop.service";
-import type { AopCompany, AopDocument } from "../types/aop.type";
+import {
+  getAopCatalog,
+  getAopReport,
+  getAopDocuments,
+  getAopDocumentFile,
+} from "../services/aop.service";
+import type { AopDocument } from "../types/aop.type";
 export const aopKeys = {
-  catalog: (company: AopCompany, userId: string) => ["aop", "catalog", company, userId] as const,
+  root: ["aop"] as const,
+  catalog: (year: number, userId: string) => ["aop", userId, "plan", year] as const,
 };
 export const aopQueries = {
-  document: (document: AopDocument) =>
+  catalog: (year: number, userId: string) =>
     queryOptions({
-      queryKey: ["aop", "file", document.id, document.addedAt],
-      queryFn: ({ signal }) => getAopDocumentFile(document, { signal }),
-      gcTime: 0,
+      queryKey: aopKeys.catalog(year, userId),
+      queryFn: ({ signal }) => getAopCatalog(year, { signal }),
     }),
-  catalog: (company: AopCompany, userId: string) =>
+  report: (year: number, userId: string, month?: number) =>
     queryOptions({
-      queryKey: aopKeys.catalog(company, userId),
-      queryFn: ({ signal }) => getAopCatalog(company, userId, { signal }),
-      staleTime: 0,
-      refetchOnWindowFocus: true,
+      queryKey: ["aop", userId, "report", year, month ?? "year"],
+      queryFn: ({ signal }) => getAopReport(year, month, { signal }),
+    }),
+  documents: (year: number, userId: string, month?: number) =>
+    queryOptions({
+      queryKey: ["aop", userId, "documents", year, month ?? "year"],
+      queryFn: ({ signal }) => getAopDocuments(year, month, { signal }),
+    }),
+  document: (year: number, userId: string, document: AopDocument) =>
+    queryOptions({
+      queryKey: ["aop", userId, "file", year, document.fileId],
+      queryFn: ({ signal }) => getAopDocumentFile(year, document, { signal }),
+      gcTime: 0,
     }),
 };

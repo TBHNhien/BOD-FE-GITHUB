@@ -26,6 +26,7 @@ import {
   withoutFileMarkers,
 } from "@/shared/config/ai-agent";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { useKeepBottomOnResize } from "../hooks/use-keep-bottom-on-resize";
 import { useSpeechDictation } from "../hooks/use-speech-dictation";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
 import type { AiChatThreadProps } from "../types/ai-chat.type";
@@ -342,6 +343,7 @@ const AiAguiChatSurface = ({
   const [encodingImages, setEncodingImages] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  useKeepBottomOnResize(scrollRef);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const nextAttachmentId = useRef(0);
@@ -793,7 +795,8 @@ const AiAguiChatSurface = ({
                   }
                 }}
                 placeholder={tAi("inputPlaceholder")}
-                className="text-foreground placeholder:text-muted-foreground max-h-32 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none"
+                // Cao theo nội dung tới 4 dòng (`max-h-23` = 4 × 20px + `py-1.5`), dài hơn thì cuộn trong ô.
+                className="text-foreground placeholder:text-muted-foreground max-h-23 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-sm outline-none not-placeholder-shown:field-sizing-content placeholder-shown:truncate"
               />
               {isRunning ? (
                 <AppButton

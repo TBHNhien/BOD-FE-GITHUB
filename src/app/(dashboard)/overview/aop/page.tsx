@@ -9,7 +9,7 @@ export default async function AopPage({
   const params = await searchParams;
   const fallback = <AopPageSkeleton view={params.view === "month" ? "month" : "year"} />;
   return (
-    <PolicyGuard policies={["Dashboard.ExecutiveRead"]} loadingFallback={fallback}>
+    <PolicyGuard policies={["Aop.ReportRead"]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <AopView />
       </Suspense>

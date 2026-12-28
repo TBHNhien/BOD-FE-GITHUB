@@ -33,7 +33,7 @@
     {
       "key": "m1",
       "label": "1. Tài Chính - Kế Toán",
-      "intro": "Phân hệ 1 có 4 màn: Quản Trị, Nhân Sự, Kinh Doanh và AOP. Số liệu thực tế nhập ở Cấu Hình Hệ Thống → Nhập Số Liệu; kế hoạch năm nhập ở tab Kế Hoạch AOP.",
+      "intro": "Phân hệ 1 có 4 màn: Quản Trị, Nhân Sự, Kinh Doanh và AOP. Số liệu thực tế nhập ở Cấu Hình Hệ Thống → Nhập Số Liệu; kế hoạch năm nhập ở menu Kế Hoạch AOP.",
       "screens": [
         {
           "key": "executive",
@@ -469,13 +469,13 @@
           "key": "aop",
           "title": "1.4 AOP",
           "path": "Tài Chính - Kế Toán → AOP",
-          "intro": "Theo dõi kế hoạch của riêng Mebisoft năm 2027. Chế độ Năm hiển thị tổng thể; chế độ Tháng hiển thị Cân Đối Kế Hoạch, cơ cấu chi phí, nguồn doanh thu và ghi chú của tháng đã chọn. Màn báo cáo chỉ xem.",
+          "intro": "Theo dõi AOP Mebisoft theo năm và tháng. Báo cáo dùng số liệu đã lưu trên máy chủ; nhập liệu và quản lý hồ sơ ở Kế Hoạch AOP.",
           "steps": [
-            "Nhập tại Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP; chọn tháng trong năm 2027.",
-            "Chọn Dự chi để nhập từng nhóm tiền, hoặc Doanh thu dự kiến để nhập sản phẩm/dịch vụ, số lượng và đơn giá áp dụng.",
-            "Chọn nhóm hồ sơ, bấm Thêm file và Lưu thay đổi để lưu cả số liệu lẫn hồ sơ. Có thể dùng Ctrl+S/Cmd+S.",
-            "Mở Tài Chính - Kế Toán → AOP để xem số đã lưu, biểu đồ và hồ sơ. Thay đổi chưa lưu không xuất hiện trên báo cáo.",
-            "Trên báo cáo, mở bộ lọc Kỳ báo cáo, chọn Năm hoặc Tháng rồi chọn tháng cần xem. Dùng mũi tên để chuyển tháng trong năm 2027; nút Chi tiết tháng trên thẻ tháng mở thẳng chế độ tương ứng."
+            "Mở menu Kế Hoạch AOP trong Cấu Hình Hệ Thống, chọn năm và tháng.",
+            "Nhập ba số tiền Dự án / MebiOS / Chuyển Đổi Số; dự chi lấy từ danh mục chi phí doanh nghiệp.",
+            "Lưu thay đổi lưu số liệu đủ 12 tháng. Nếu kế hoạch đã đổi ở nơi khác, bản đang nhập được giữ để đối chiếu.",
+            "Thêm tài liệu: nhập tên, chọn file và Lưu tài liệu. Hồ sơ được lưu riêng theo tháng; sửa/xóa có hiệu lực ngay, không đợi Lưu kế hoạch.",
+            "Báo cáo giữ biểu đồ cột và donut chi phí cố định. Chọn tháng để xem cân đối và tỷ trọng tháng, cùng donut doanh thu và hồ sơ bên dưới. Chọn lại tháng đó để về năm."
           ],
           "blocks": [
             {
@@ -483,21 +483,19 @@
               "title": "Nhập Kế Hoạch & Tổng Quan",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → chọn tháng → Dự chi",
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → Doanh thu dự kiến → Thêm khoản doanh thu"
+                "Cấu Hình Hệ Thống → Kế Hoạch AOP → chọn tháng → Dự chi",
+                "Cấu Hình Hệ Thống → Kế Hoạch AOP → Doanh thu dự kiến → Dự án / MebiOS / Chuyển Đổi Số"
               ],
-              "formula": "Doanh thu = tổng (số lượng × đơn giá); chênh lệch = doanh thu − dự chi; tổng năm = tổng 12 tháng.",
+              "formula": "Doanh thu = tổng ba mảng; chênh lệch = dự thu − dự chi.",
               "calc": [
-                "Dự chi gồm Lương / Nhân sự, Vận hành, Hạ tầng, Hoa hồng và Khác của Mebisoft.",
-                "Đơn giá áp dụng lưu cùng dòng doanh thu. Khi chọn lại sản phẩm/dịch vụ, đơn giá được lấy theo mục bảng giá đang chọn.",
-                "Tại màn quản lý, tổng tháng thay đổi theo nội dung đang nhập; báo cáo AOP chỉ đọc số liệu đã lưu.",
-                "Kế Hoạch Theo Tháng luôn hiển thị 12 card gọn, theo lưới 3 cột × 4 hàng trên desktop đủ rộng; chênh lệch làm số chính, kèm hai thanh thu–chi và khoản chi lớn nhất. Bấm cả card để mở chi tiết.",
-                "Chưa nhập một phía thì hiện dấu — cho phía đó và chênh lệch, cùng nhãn Chưa nhập dự thu hoặc Chưa nhập dự chi; nhập 0 vẫn hiển thị 0. Nếu nhiều nhóm cùng lớn nhất, ưu tiên thứ tự nhóm chi phí trên form."
+                "Nhập ba số tiền Dự án / MebiOS / Chuyển Đổi Số; dự chi lấy từ danh mục chi phí doanh nghiệp.",
+                "Lưu thay đổi lưu số liệu đủ 12 tháng. Nếu kế hoạch đã đổi ở nơi khác, bản đang nhập được giữ để đối chiếu."
               ],
               "example": {
                 "inputs": [
-                  ["Số lượng", "2"],
-                  ["Đơn giá áp dụng", "450.000.000"],
+                  ["Dự án", "600.000.000"],
+                  ["MebiOS", "200.000.000"],
+                  ["Chuyển Đổi Số", "100.000.000"],
                   ["Tổng dự chi tháng", "700.000.000"]
                 ],
                 "outputs": [
@@ -508,24 +506,17 @@
                 "result": "Nếu chỉ có tháng này được nhập thì khối Cân Đối Kế Hoạch năm cũng có dự thu 0,9 tỷ, dự chi 0,7 tỷ và chênh lệch 0,2 tỷ."
               },
               "notes": [
-                "Để trống nghĩa là chưa nhập; nhập 0 nghĩa là xác nhận bằng 0. Chuyển tháng giữ các sửa đổi chưa lưu của cả năm.",
-                "Lưu thay đổi lưu số liệu và hồ sơ trên cùng trình duyệt theo tài khoản cho Mebisoft.",
-                "Cần quyền xem số liệu tháng để vào màn quản lý và quyền cập nhật số liệu tháng để sửa/lưu; quyền xem báo cáo Tài Chính - Kế Toán được kiểm tra riêng."
+                "Để trống là chưa nhập; nhập 0 là xác nhận bằng 0. Số tiền VND nguyên, tối đa 1.000 tỷ mỗi ô."
               ]
             },
             {
               "key": "aop-balance",
               "title": "Cân Đối Kế Hoạch",
               "chart": "list",
-              "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → nhập và lưu dự thu/dự chi theo tháng"
-              ],
+              "input": ["Cấu Hình Hệ Thống → Kế Hoạch AOP → nhập và lưu dự thu/dự chi theo tháng"],
               "formula": "Chênh lệch kế hoạch = doanh thu dự kiến − tổng dự chi; Năm cộng 12 tháng, Tháng chỉ dùng tháng được chọn.",
               "calc": [
-                "Nhận định là nội dung chính: Dự thu cao hơn dự chi, Dự chi vượt dự thu hoặc Dự thu bằng dự chi. Mức chênh lệch đặt ngay sau nhận định trên desktop đủ rộng, xuống dòng trên màn hẹp.",
-                "Số chính là độ lớn chênh lệch: lấy trị tuyệt đối của doanh thu trừ dự chi. Màu xanh cho dự thu cao hơn, đỏ cho dự chi vượt dự thu; hướng chênh lệch đã được mô tả bằng chữ nên không lặp dấu âm.",
-                "Desktop đủ rộng đặt nhận định và mức chênh lệch bên trái, hai số đối chiếu thu–chi bên phải để tận dụng bề ngang. Màn hẹp giữ nhận định và số tiền phía trên, thu–chi nhỏ bên dưới. Dùng một SectionCard chung, không thêm card con hoặc đường chia đứng.",
-                "Chế độ Tháng giữ số dòng doanh thu và số nhóm chi phí đã nhập. Thiếu một phía thì hiện Chưa đủ dự thu và dự chi cùng dấu —, không coi là đã xác nhận 0."
+                "Dùng tổng tiền và trạng thái đủ dữ liệu do máy chủ trả về theo kỳ đang chọn."
               ],
               "example": {
                 "inputs": [
@@ -533,22 +524,18 @@
                   ["Tổng dự chi", "700.000.000"]
                 ],
                 "outputs": [["Chênh lệch kế hoạch", "0,2 tỷ", 0.2]],
-                "result": "Dự thu cao hơn dự chi là nhận định chính; mức chênh lệch 0,2 tỷ màu xanh. Dự thu 0,9 tỷ và dự chi 0,7 tỷ nằm bên dưới."
+                "result": "Thặng dư kế hoạch là nhận định chính; mức chênh lệch 0,2 tỷ màu xanh. Dự thu 0,9 tỷ và dự chi 0,7 tỷ nằm bên dưới."
               },
-              "notes": [
-                "Chỉ đổi cách trình bày; không thay đổi công thức, nguồn dữ liệu hoặc quyền chỉ xem."
-              ]
+              "notes": []
             },
             {
               "key": "aop-cost",
-              "title": "Cơ Cấu Chi Phí",
+              "title": "Cơ Cấu Dự Chi",
               "chart": "donut",
-              "input": ["Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → Dự chi"],
+              "input": ["Cấu Hình Hệ Thống → Kế Hoạch AOP → Dự chi"],
               "formula": "Chi nhóm = tổng nhóm trong 12 tháng; tỷ trọng = chi nhóm / tổng dự chi × 100%.",
               "calc": [
-                "Donut thể hiện tổng năm của từng nhóm; chú giải hiện số tiền và tỷ trọng trên cùng dòng.",
-                "Tổng dự chi bằng 0 thì tỷ trọng các nhóm bằng 0.",
-                "Vòng ở trên, chú giải hai cột phía dưới theo cùng bố cục màn Quản Trị; giữ số tiền và tỷ trọng trên một dòng."
+                "Nhóm chi phí, số tiền và tỷ trọng lấy từ máy chủ; tự hiển thị nhóm mới, không giới hạn năm nhóm."
               ],
               "example": {
                 "inputs": [
@@ -561,22 +548,18 @@
                 ],
                 "result": "Tổng dự chi 1 tỷ; các nhóm khác trong ví dụ bằng 0."
               },
-              "notes": [
-                "Chế độ Năm dùng tổng 12 tháng; chế độ Tháng chỉ dùng số liệu và mẫu số của tháng được chọn."
-              ]
+              "notes": []
             },
             {
               "key": "aop-monthly",
               "title": "Doanh Thu & Dự Chi 12 Tháng",
               "chart": "bars",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → chọn tháng → nhập Dự chi và Doanh thu dự kiến"
+                "Cấu Hình Hệ Thống → Kế Hoạch AOP → chọn tháng → nhập Dự chi và Doanh thu dự kiến"
               ],
-              "formula": "Mỗi tháng: tổng doanh thu của các dòng và tổng chi phí đã nhập.",
+              "formula": "Doanh thu = Dự án + MebiOS + Chuyển Đổi Số; chênh lệch = doanh thu − dự chi; tổng năm = tổng 12 tháng.",
               "calc": [
-                "Cột xanh là doanh thu dự kiến; cột cam là dự chi.",
-                "Mỗi chuỗi chưa được nhập của tháng không có điểm dữ liệu; đã nhập 0 vẫn là số 0.",
-                "Số tiền hiển thị theo tỷ, tối đa 3 chữ số thập phân; khoản dưới 1 triệu dùng đồng."
+                "Báo cáo giữ biểu đồ cột và donut chi phí cố định. Chọn tháng để xem cân đối và tỷ trọng tháng, cùng donut doanh thu và hồ sơ bên dưới. Chọn lại tháng đó để về năm."
               ],
               "example": {
                 "inputs": [
@@ -589,84 +572,49 @@
                 ],
                 "result": "Tháng 1 có hai cột 0,9 và 0,7; tháng chưa nhập để trống trên biểu đồ."
               },
-              "notes": [
-                "Chênh lệch kế hoạch là doanh thu dự kiến trừ dự chi, chưa thể hiện lợi nhuận sau thuế."
-              ]
+              "notes": []
             },
             {
               "key": "aop-documents",
-              "title": "Hồ Sơ Kế Hoạch",
+              "title": "Hồ Sơ & Chứng Từ",
               "chart": "list",
-              "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → Hồ Sơ Kế Hoạch → chọn Nhóm hồ sơ → Thêm file"
-              ],
+              "input": ["Kế Hoạch AOP → chọn tháng → Thêm tài liệu"],
               "calc": [
-                "Hồ sơ được phân nhóm Kế Hoạch, Báo Giá, Chứng Từ hoặc Khác; hiển thị tên đầy đủ, dung lượng và ngày cập nhật.",
-                "Xem PDF/PNG/JPEG trong drawer 578px; các định dạng khác tải xuống để mở.",
-                "File không rỗng, tối đa 20 MB/file; xóa file cần xác nhận và Lưu thay đổi.",
-                "Trong chi tiết tháng, tiêu đề Hồ Sơ Kế Hoạch Năm 2027 xác định đây là căn cứ chung cả năm, không tự gán file cho tháng đang xem."
+                "Thêm tài liệu: nhập tên, chọn file và Lưu tài liệu. Hồ sơ được lưu riêng theo tháng; sửa/xóa có hiệu lực ngay, không đợi Lưu kế hoạch.",
+                "Tổng quan năm hiện tất cả hồ sơ kèm tháng; chọn tháng chỉ hiện hồ sơ tháng đó. Tên người dùng nhập làm tên chính; hồ sơ cũ chưa có tên dùng tên file gốc."
               ],
               "example": {
                 "inputs": [
-                  ["Nhóm", "Báo Giá"],
-                  ["File", "bao-gia-ha-tang-2027.pdf"]
+                  ["Tên hồ sơ", "Kế hoạch ngân sách"],
+                  ["File", "ngan-sach.pdf"]
                 ],
-                "outputs": [["Báo Giá", "bao-gia-ha-tang-2027.pdf", 1]],
-                "result": "Sau khi lưu, hồ sơ xuất hiện trong nhóm Báo Giá trên báo cáo với nút Xem và Tải file."
+                "outputs": [["Hồ sơ", "Kế hoạch ngân sách", 1]],
+                "result": "Tên hiển thị được lưu bởi máy chủ; không lưu riêng trong trình duyệt."
               },
               "notes": [
-                "File đã lưu vẫn đọc được sau khi chuyển từ màn quản lý sang báo cáo hoặc tải lại cùng trình duyệt.",
-                "File chỉ chọn mà chưa lưu sẽ không xuất hiện trên báo cáo; đính kèm file không tự điền số liệu."
+                "PDF, ảnh, Excel, Word, CSV, TXT; tối đa 20 MB/file. Tên hồ sơ tối đa 200 ký tự."
               ]
             },
             {
               "key": "aop-month-detail",
               "title": "Chi Tiết Tháng",
               "chart": "list",
-              "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → chọn tháng → nhập và lưu"
-              ],
-              "formula": "Số liệu tháng = tổng các dòng trong tháng; thành tiền doanh thu = số lượng × đơn giá áp dụng.",
+              "input": ["Cấu Hình Hệ Thống → Kế Hoạch AOP → chọn tháng → nhập và lưu"],
+              "formula": "Doanh thu = Dự án + MebiOS + Chuyển Đổi Số; chênh lệch = doanh thu − dự chi; tổng năm = tổng 12 tháng.",
               "calc": [
-                "Mở Kỳ báo cáo để chọn Tháng và tháng 1–12; hoặc bấm thẻ tháng. Tiêu đề và breadcrumb xác định tháng đang xem.",
-                "Cân Đối Kế Hoạch, Cân Đối Thu – Chi Tháng và Cơ Cấu Chi Phí cùng dùng dữ liệu của tháng. Hai cột xanh/cam thể hiện dự thu/dự chi, kèm chênh lệch bằng số tiền.",
-                "Chi Tiết Kế Hoạch gồm Doanh Thu Dự Kiến (sản phẩm/dịch vụ, số lượng, đơn giá, thành tiền và tổng) và Chi Tiết Dự Chi (5 nhóm, số tiền hoặc trạng thái Chưa nhập và tổng).",
-                "Số doanh thu trong Cân Đối Kế Hoạch cho biết số dòng doanh thu; số dự chi cho biết số nhóm đã nhập trên 5 nhóm. Nhập 0 vẫn tính là đã nhập.",
-                "Căn Cứ Kế Hoạch gồm ghi chú tháng (hoặc Chưa có ghi chú cho tháng này.) và Hồ Sơ Kế Hoạch Năm 2027. Hồ sơ thuộc năm, chưa liên kết riêng từng tháng."
+                "Báo cáo giữ biểu đồ cột và donut chi phí cố định. Chọn tháng để xem cân đối và tỷ trọng tháng, cùng donut doanh thu và hồ sơ bên dưới. Chọn lại tháng đó để về năm."
               ],
               "example": {
                 "inputs": [
-                  ["Số lượng tháng 1", "2"],
-                  ["Đơn giá", "450.000.000"]
+                  ["Dự án", "600.000.000"],
+                  ["MebiOS", "200.000.000"],
+                  ["Chuyển Đổi Số", "100.000.000"]
                 ],
                 "outputs": [["Doanh thu tháng 1", "0,9 tỷ", 0.9]],
-                "result": "Tháng 1 hiện 0,9 tỷ từ dòng này; số liệu các tháng khác không cộng vào Cân Đối Kế Hoạch tháng 1."
+                "result": "Tháng 1 hiện tổng dự thu 0,9 tỷ từ ba mảng; các tháng khác không cộng vào số liệu tháng đang chọn."
               },
               "notes": [
-                "Tháng chưa nhập hiển thị — ở Cân Đối Kế Hoạch và không có cột dữ liệu. Chênh lệch chỉ xuất hiện khi đã có cả dự thu và dự chi; không tạo thêm dữ liệu và không cho sửa trên báo cáo.",
-                "Chi tiết dự chi chỉ là các nhóm đã nhập, chưa có chứng từ hoặc khoản chi con gắn riêng từng nhóm."
-              ]
-            },
-            {
-              "key": "aop-month-cards",
-              "title": "Kế Hoạch Theo Tháng",
-              "chart": "list",
-              "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Kế Hoạch AOP → nhập và lưu kế hoạch tháng"
-              ],
-              "formula": "Luôn hiển thị đủ 12 tháng theo thứ tự từ tháng 1 đến tháng 12; không có tab lọc quý.",
-              "calc": [
-                "Desktop từ 1280px trình bày 3 cột × 4 hàng; từ 768px đến dưới 1280px dùng 2 cột; màn nhỏ hơn dùng 1 cột.",
-                "Card gọn gồm tháng, chênh lệch, hai thanh thu–chi cùng thang giá trị và khoản chi lớn nhất. Ghi chú nằm trong chi tiết tháng; bấm cả card để mở.",
-                "Cân Đối Kế Hoạch, biểu đồ năm và bộ chọn Năm/Tháng đầu trang giữ nguyên."
-              ],
-              "example": {
-                "inputs": [["Chế độ", "Năm 2027"]],
-                "outputs": [["Số tháng hiển thị", "12 tháng", 12]],
-                "result": "Desktop đủ rộng có 3 cột, mỗi cột 4 hàng; đọc lần lượt theo hàng từ tháng 1 đến tháng 12."
-              },
-              "notes": [
-                "Không có bộ lọc quý hoặc tổng hợp theo quý. Danh sách dùng cùng dữ liệu đã lưu của năm."
+                "Không lặp danh sách dự chi hoặc ghi chú trên báo cáo. Hồ sơ được lọc theo tháng đã chọn."
               ]
             }
           ]
@@ -1973,6 +1921,7 @@
                 "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
                 "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
+                "File nằm trực tiếp trong một thư mục có thư mục con thì hiện ngay trong cây, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải.",
                 "Xem tài liệu SharePoint trong khung bên phải dùng trình xem của Microsoft, nên file nặng vẫn mở được; nút Tải về lấy file thẳng từ SharePoint. Tài liệu upload tay vẫn mở và tải qua hệ thống.",
                 "Mỗi tài khoản chỉ thấy tài liệu có cấp bảo mật bằng hoặc thấp hơn cấp của mình.",
                 "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha."

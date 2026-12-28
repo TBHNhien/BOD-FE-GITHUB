@@ -16,11 +16,13 @@ import {
   FilterSelect,
   FilterToolbar,
   SettingsSectionPage,
+  StatusBadge,
   TruncatedText,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import {
   CRM_LEAD_NEED_TYPES,
+  CRM_NEED_TYPE_TONE,
   CRM_OPPORTUNITY_TYPES,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
@@ -170,13 +172,25 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                               {t("opportunities.closedOn", { date: formatCrmDate(item.closedAt) })}
                             </span>
                           )}
-                          <TruncatedText
-                            text={[needLabel, t(`enums.opportunityType.${item.opportunityType}`)]
-                              .filter(Boolean)
-                              .join(" · ")}
-                            lines={1}
-                            className="min-w-0"
-                          />
+                          <span className="text-muted-foreground inline-flex min-w-0 items-center gap-1.5">
+                            {needLabel && (
+                              <>
+                                <StatusBadge
+                                  tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
+                                  className="max-w-full min-w-0"
+                                >
+                                  <span className="sr-only">
+                                    {t("leads.fields.needDescription")}:
+                                  </span>
+                                  <TruncatedText text={needLabel} lines={1} />
+                                </StatusBadge>
+                                <span aria-hidden>·</span>
+                              </>
+                            )}
+                            <span className="whitespace-nowrap">
+                              {t(`enums.opportunityType.${item.opportunityType}`)}
+                            </span>
+                          </span>
                         </div>
                       </CrmCardFooter>
                     </button>

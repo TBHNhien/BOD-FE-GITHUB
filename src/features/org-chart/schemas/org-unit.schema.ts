@@ -7,18 +7,8 @@ import type {
 } from "../types/org-chart.type";
 
 const NULL_CHAR = /\0/;
-const CODE_HAS_SPACE = /\s/;
 
 export const orgUnitSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .max(50, "Mã đơn vị tối đa 50 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mã chứa ký tự không hợp lệ.")
-    .refine(
-      (value) => value === "" || !CODE_HAS_SPACE.test(value),
-      "Mã không được chứa khoảng trắng.",
-    ),
   name: z
     .string()
     .trim()
@@ -44,7 +34,6 @@ export type OrgUnitFormValues = z.infer<typeof orgUnitSchema>;
 export const ORG_UNIT_PARENT_ROOT = "__root__";
 
 export const ORG_UNIT_FORM_DEFAULTS: OrgUnitFormValues = {
-  code: "",
   name: "",
   nameEn: "",
   parentId: ORG_UNIT_PARENT_ROOT,
@@ -53,7 +42,6 @@ export const ORG_UNIT_FORM_DEFAULTS: OrgUnitFormValues = {
 };
 
 export const ORG_UNIT_FORM_FIELD_MAP: Record<string, Path<OrgUnitFormValues>> = {
-  Code: "code",
   Name: "name",
   NameEn: "nameEn",
   ParentId: "parentId",
@@ -62,7 +50,6 @@ export const ORG_UNIT_FORM_FIELD_MAP: Record<string, Path<OrgUnitFormValues>> = 
 };
 
 export const toOrgUnitFormValues = (record: OrgUnitItem): OrgUnitFormValues => ({
-  code: record.code,
   name: record.name,
   nameEn: record.nameEn ?? "",
   parentId: record.parentId === null ? ORG_UNIT_PARENT_ROOT : String(record.parentId),
@@ -74,7 +61,6 @@ const toParentId = (value: string): number | null =>
   value === "" || value === ORG_UNIT_PARENT_ROOT ? null : Number(value);
 
 export const toCreateOrgUnitPayload = (values: OrgUnitFormValues): CreateOrgUnitPayload => ({
-  code: values.code.trim() === "" ? null : values.code.trim().toUpperCase(),
   name: values.name.trim(),
   nameEn: values.nameEn.trim() === "" ? null : values.nameEn.trim(),
   parentId: toParentId(values.parentId),

@@ -79,7 +79,8 @@ export const CrmOpportunityCardsSkeleton = ({ readOnly = false }: { readOnly?: b
               <Skeleton className="h-4 w-28" />
             </div>
             <div className="flex items-center gap-3">
-              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-5.5 w-18 rounded-full" />
+              <Skeleton className="h-4 w-16" />
               {!readOnly && <Skeleton className="h-8 w-16 rounded-full" />}
             </div>
           </div>

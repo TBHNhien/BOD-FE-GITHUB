@@ -57,8 +57,10 @@ const resolvePreviewKind = (blob: Blob): PreviewKind => {
 const BlobImage = ({ blob, title }: { blob: Blob; title: string }) => {
   const url = useMemo(() => URL.createObjectURL(blob), [blob]);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt={title} className="mx-auto max-h-[75vh] max-w-full object-contain" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={url} alt={title} className="mx-auto min-h-56 max-w-full flex-1 object-contain" />
+  );
 };
 
 /**
@@ -84,7 +86,7 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
     <iframe
       ref={iframeRef}
       title={title}
-      className="border-border h-[75vh] w-full rounded-xl border"
+      className="border-border min-h-56 w-full flex-1 rounded-xl border"
     />
   );
 };
@@ -93,14 +95,16 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
 const EmbedFrame = ({ url, title }: { url: string; title: string }) => {
   const [loaded, setLoaded] = useState(false);
   return (
-    <div className="relative">
+    // Trình xem SharePoint (khác domain) luôn sinh thanh trượt ngang dư ở đáy: cho iframe cao hơn
+    // khung đúng bằng thanh trượt rồi cắt đi.
+    <div className="border-border relative min-h-56 w-full flex-1 overflow-hidden rounded-xl border">
       {!loaded && <Skeleton className="absolute inset-0 rounded-xl" />}
       <iframe
         src={url}
         title={title}
         allowFullScreen
         onLoad={() => setLoaded(true)}
-        className="border-border h-[75vh] w-full rounded-xl border"
+        className="absolute top-0 left-0 h-[calc(100%+17px)] w-full"
       />
     </div>
   );
@@ -186,7 +190,8 @@ export const FilePreviewSheet = ({
       description={target?.fileName}
     >
       {Boolean(target) && (
-        <div className="space-y-3">
+        // Khung xem chiếm đúng phần còn lại của ngăn: màn thấp không bị hai lớp cuộn dọc.
+        <div className="flex h-full flex-col gap-3">
           <div className="flex flex-wrap justify-end gap-2">
             <AppButton
               variant="outline"
@@ -209,7 +214,7 @@ export const FilePreviewSheet = ({
             </AppButton>
           </div>
 
-          {contentQuery.isLoading && <Skeleton className="h-[75vh] w-full rounded-xl" />}
+          {contentQuery.isLoading && <Skeleton className="min-h-56 w-full flex-1 rounded-xl" />}
 
           {contentQuery.isError && (
             <ErrorState error={contentQuery.error} onRetry={() => void contentQuery.refetch()} />

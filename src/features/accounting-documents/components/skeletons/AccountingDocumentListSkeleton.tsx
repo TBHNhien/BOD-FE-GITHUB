@@ -58,7 +58,7 @@ export const AccountingCategoryGridSkeleton = () => (
 export const AccountingDocumentListPageSkeleton = () => (
   <PageSkeleton actions={2}>
     <div className="space-y-5">
-      <TabsSkeleton tabs={2} />
+      <TabsSkeleton tabs={4} />
       <TabsSkeleton tabs={2} />
       <div className="flex h-9 max-w-full items-center gap-5 overflow-hidden">
         {Array.from({ length: 4 }).map((_, idx) => (

@@ -28,7 +28,8 @@ export const CrmClosedWonCardsSkeleton = () => (
             </div>
             <div className="flex items-center gap-3">
               <Skeleton className="h-4 w-28" />
-              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-5.5 w-18 rounded-full" />
+              <Skeleton className="h-4 w-16" />
             </div>
           </div>
         </div>

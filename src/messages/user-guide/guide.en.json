@@ -471,13 +471,13 @@
           "key": "aop",
           "title": "1.4 AOP",
           "path": "Finance - Accounting → AOP",
-          "intro": "Track Mebisoft-only plans for 2027. Year view shows the full year; Month view shows Planned Balance, cost structure, revenue sources and saved notes for the selected month. The report is read-only.",
+          "intro": "View Mebisoft annual and monthly AOP reports using saved server data. Enter plans and manage monthly documents in AOP Planning.",
           "steps": [
-            "Open System Settings → Data Entry → AOP Planning; select a month in 2027.",
-            "Choose Planned expenses to enter categories, or Expected revenue to enter products/services, quantities and applied prices.",
-            "Choose a document group, Add files and Save changes to save both figures and documents. Ctrl+S/Cmd+S is supported.",
-            "Open Finance - Accounting → AOP to view saved figures, charts and documents. Unsaved edits do not appear in the report.",
-            "In the report, open Reporting period, choose Year or Month, then select a month. Use the arrows to move between months within 2027; Month details on a monthly card opens that month directly."
+            "Open AOP Planning under System Settings and select a year and month.",
+            "Enter Projects / MebiOS / Digital transformation amounts; expenses follow the company expense categories.",
+            "Save changes saves the 12-month numeric plan. If another user updated the plan, your draft is preserved for comparison.",
+            "Add document: enter a display name, select a file and Save document. Documents save independently to the selected month; edits/deletions take effect immediately.",
+            "The report keeps the bar chart and expense donut in place. Select a month for its balance, shares, revenue donut and documents below. Select it again to return to annual figures."
           ],
           "blocks": [
             {
@@ -485,22 +485,20 @@
               "title": "Plan Entry & Overview",
               "chart": "list",
               "input": [
-                "System Settings → Data Entry → AOP Planning → choose month → Planned expenses",
-                "System Settings → Data Entry → AOP Planning → Expected revenue → Add revenue item"
+                "System Settings → AOP Planning → choose month → Planned expenses",
+                "System Settings → AOP Planning → Expected revenue → Projects / MebiOS / Digital transformation"
               ],
-              "formula": "Revenue = sum(quantity × applied price); balance = revenue − expenses; annual totals = sum of 12 months.",
+              "formula": "Revenue is the sum of three sources; balance = revenue − expenses.",
               "calc": [
-                "Expenses include Mebisoft Salary / Personnel, Operations, Infrastructure, Commission and Other.",
-                "Applied prices are saved with revenue lines. Selecting another product/service loads its selected price-list amount.",
-                "Monthly management totals reflect current form edits; the AOP report only reads saved figures.",
-                "Monthly Plan always shows 12 compact cards, with 3 columns × 4 rows on wide desktop screens. Each card anchors the balance, with revenue/expense bars and largest expense. Click the entire card for details.",
-                "A missing side and its balance display —, with Revenue not entered or Expenses not entered. Explicit zero remains zero. Ties for the largest expense follow the expense form category order."
+                "Enter Projects / MebiOS / Digital transformation amounts; expenses follow the company expense categories.",
+                "Save changes saves the 12-month numeric plan. If another user updated the plan, your draft is preserved for comparison."
               ],
               "example": {
                 "inputs": [
-                  ["Quantity", "2"],
-                  ["Applied unit price", "450,000,000"],
-                  ["Monthly expenses", "700,000,000"]
+                  ["Projects", "600.000.000"],
+                  ["MebiOS", "200.000.000"],
+                  ["Digital transformation", "100.000.000"],
+                  ["Monthly expenses", "700.000.000"]
                 ],
                 "outputs": [
                   ["Expected revenue", "0.9 billion VND", 0.9],
@@ -510,25 +508,16 @@
                 "result": "If only this month is entered, the annual Planned Balance also shows revenue of 0.9 billion VND, expenses of 0.7 billion VND and a balance of 0.2 billion VND."
               },
               "notes": [
-                "Blank means unknown; entering 0 confirms zero. Switching months keeps unsaved edits for the whole year.",
-                "Save changes persists figures and documents in this browser by account for Mebisoft.",
-                "Monthly figure read permission controls management access and update permission controls editing/saving; Finance - Accounting report access is checked separately."
+                "Blank means not entered; zero is an explicit zero. Enter whole dong up to 1,000 billion per field."
               ]
             },
             {
               "key": "aop-balance",
               "title": "Planned Balance",
               "chart": "list",
-              "input": [
-                "System Settings → Data Entry → AOP Planning → enter and save monthly revenue/expenses"
-              ],
+              "input": ["System Settings → AOP Planning → enter and save monthly revenue/expenses"],
               "formula": "Planned balance = expected revenue − total planned expenses; Year sums 12 months, Month uses only the selected month.",
-              "calc": [
-                "The main content is an insight: Expected revenue exceeds planned expenses, Planned expenses exceed expected revenue, or Expected revenue equals planned expenses. The amount follows inline on wide desktop panels and on the next line on narrow panels.",
-                "The main amount is the absolute difference between revenue and expenses. Green indicates a surplus and red a deficit; the headline states the direction so a negative sign is not repeated.",
-                "Wide desktop panels place the insight and difference on the left, with revenue/expense figures on the right to use the available width. Narrow panels retain the insight and amount above smaller revenue/expense figures. One shared SectionCard is used without nested cards or a vertical divider.",
-                "Month view preserves revenue line counts and entered expense category counts. A missing side shows Revenue and expense data are incomplete with — rather than a confirmed zero."
-              ],
+              "calc": ["Uses server totals and availability flags for the selected period."],
               "example": {
                 "inputs": [
                   ["Expected revenue", "900,000,000"],
@@ -537,20 +526,16 @@
                 "outputs": [["Planned balance", "0.2 billion VND", 0.2]],
                 "result": "Expected revenue exceeds planned expenses is the main insight, with a green amount of 0.2 billion VND. Revenue of 0.9 billion VND and expenses of 0.7 billion VND appear below."
               },
-              "notes": [
-                "Presentation changes only; formulas, data sources and read-only access are unchanged."
-              ]
+              "notes": []
             },
             {
               "key": "aop-cost",
               "title": "Cost Structure",
               "chart": "donut",
-              "input": ["System Settings → Data Entry → AOP Planning → Planned expenses"],
+              "input": ["System Settings → AOP Planning → Planned expenses"],
               "formula": "Category amount = sum over 12 months; share = category amount / total expenses × 100%.",
               "calc": [
-                "The donut displays annual category amounts; each legend row includes amount and percentage.",
-                "When total expenses equal zero, all shares are zero.",
-                "The ring sits above a two-column legend, using the Executive screen layout; amounts and percentages remain on one line."
+                "Categories, amounts and percentages come from the server, including new categories."
               ],
               "example": {
                 "inputs": [
@@ -563,22 +548,18 @@
                 ],
                 "result": "Total expenses are 1 billion VND; all other categories are zero in this example."
               },
-              "notes": [
-                "Year view uses all 12 months; Month view uses amounts and percentage denominators from the selected month only."
-              ]
+              "notes": []
             },
             {
               "key": "aop-monthly",
               "title": "Revenue & Expenses By Month",
               "chart": "bars",
               "input": [
-                "System Settings → Data Entry → AOP Planning → choose month → Expected revenue and Planned expenses"
+                "System Settings → AOP Planning → choose month → Expected revenue and Planned expenses"
               ],
-              "formula": "For each month: sum revenue lines and entered expenses.",
+              "formula": "Revenue = Projects + MebiOS + Digital transformation; balance = revenue − expenses; annual totals sum 12 months.",
               "calc": [
-                "Green columns show expected revenue; orange columns show planned expenses.",
-                "A series with no data in a month has no chart point; explicitly entered zero remains zero.",
-                "Figures use billions with up to 3 decimals; amounts below 1 million use whole VND."
+                "The report keeps the bar chart and expense donut in place. Select a month for its balance, shares, revenue donut and documents below. Select it again to return to annual figures."
               ],
               "example": {
                 "inputs": [
@@ -591,84 +572,49 @@
                 ],
                 "result": "January shows columns of 0.9 and 0.7; unentered months have no chart points."
               },
-              "notes": [
-                "Planned balance is expected revenue minus expenses; it is not after-tax profit."
-              ]
+              "notes": []
             },
             {
               "key": "aop-documents",
-              "title": "Planning Documents",
+              "title": "Documents & Supporting Records",
               "chart": "list",
-              "input": [
-                "System Settings → Data Entry → AOP Planning → Planning Documents → choose Document group → Add files"
-              ],
+              "input": ["AOP Planning → select month → Add document"],
               "calc": [
-                "Documents are grouped into Plans, Quotations, Vouchers and Other with full names, size and updated date.",
-                "Preview PDF/PNG/JPEG in a 578px drawer; download other formats to open them.",
-                "Files must be nonempty and at most 20 MB; removal requires confirmation and Save changes.",
-                "In month details, Annual Plan Documents · 2027 identifies shared annual supporting information; files are not automatically assigned to the selected month."
+                "Add document: enter a display name, select a file and Save document. Documents save independently to the selected month; edits/deletions take effect immediately.",
+                "Annual reports show all documents with their month; monthly reports show only that month. The entered display name is primary; legacy unnamed documents fall back to the original file name."
               ],
               "example": {
                 "inputs": [
-                  ["Group", "Quotations"],
-                  ["File", "infrastructure-quotation-2027.pdf"]
+                  ["Document name", "Kế hoạch ngân sách"],
+                  ["File", "ngan-sach.pdf"]
                 ],
-                "outputs": [["Quotations", "infrastructure-quotation-2027.pdf", 1]],
-                "result": "After saving, the document appears under Quotations in the report with View and Download actions."
+                "outputs": [["Document", "Kế hoạch ngân sách", 1]],
+                "result": "The server persists the display name; it is never stored separately in the browser."
               },
               "notes": [
-                "Saved files remain accessible after navigating from management to the report or reloading the same browser.",
-                "Selected but unsaved files do not appear in the report; attachments do not populate figures automatically."
+                "PDF, images, Excel, Word, CSV, TXT; up to 20 MB per file. Document names allow 200 characters."
               ]
             },
             {
               "key": "aop-month-detail",
               "title": "Month Details",
               "chart": "list",
-              "input": [
-                "System Settings → Data Entry → AOP Planning → select a month → enter and save"
-              ],
-              "formula": "Monthly figures = sum of lines in that month; revenue line total = quantity × applied unit price.",
+              "input": ["System Settings → AOP Planning → select a month → enter and save"],
+              "formula": "Revenue = Projects + MebiOS + Digital transformation; balance = revenue − expenses; annual totals sum 12 months.",
               "calc": [
-                "Open Reporting period to choose Month and a month from 1–12, or click a monthly card. The title and breadcrumb identify the selected month.",
-                "Planned Balance, Monthly Revenue & Expense Balance and Cost Structure share the selected month. Green/orange columns show revenue/expenses with a monetary balance explanation.",
-                "Plan Details contains Expected Revenue (product/service, quantity, applied price, amount and total) and Planned Expense Details (five categories, entered values or Not entered, and total).",
-                "The revenue figure in Planned Balance shows the number of revenue lines; the expense figure shows entered categories out of five. Explicit zero counts as entered.",
-                "Supporting Information contains monthly notes (or No notes for this month yet.) and Annual Plan Documents · 2027. Documents belong to the year and have no individual month links yet."
+                "The report keeps the bar chart and expense donut in place. Select a month for its balance, shares, revenue donut and documents below. Select it again to return to annual figures."
               ],
               "example": {
                 "inputs": [
-                  ["January quantity", "2"],
-                  ["Applied price", "450,000,000"]
+                  ["Projects", "600.000.000"],
+                  ["MebiOS", "200.000.000"],
+                  ["Digital transformation", "100.000.000"]
                 ],
                 "outputs": [["January revenue", "0.9 billion VND", 0.9]],
-                "result": "January includes 0.9 billion VND from this line; other months are excluded from January Planned Balance."
+                "result": "Month 1 shows total expected revenue of 0.9 billion from the three areas; other months are excluded from selected-month figures."
               },
               "notes": [
-                "An unentered month shows — in Planned Balance and no chart values. The balance requires both revenue and expenses. The read-only report creates no records.",
-                "Expense details display entered categories; individual expense items and linked supporting documents are not available yet."
-              ]
-            },
-            {
-              "key": "aop-month-cards",
-              "title": "Monthly Plan",
-              "chart": "list",
-              "input": [
-                "System Settings → Data Entry → AOP Planning → enter and save monthly plans"
-              ],
-              "formula": "All 12 months are always shown in order from January to December; there are no quarter filter tabs.",
-              "calc": [
-                "Desktop at 1280px and above uses 3 columns × 4 rows; 768px to below 1280px uses 2 columns; smaller screens use 1 column.",
-                "Compact cards show the month, balance, revenue/expense bars on one scale and largest expense. Notes are in month details; click the whole card to open them.",
-                "Planned Balance, annual charts and the top Year/Month picker are unchanged."
-              ],
-              "example": {
-                "inputs": [["View", "Year 2027"]],
-                "outputs": [["Visible months", "12 months", 12]],
-                "result": "Wide desktop screens show 3 columns and 4 rows, read across rows from January through December."
-              },
-              "notes": [
-                "There is no quarter filter or quarterly aggregation. The list uses the same saved annual plan."
+                "No duplicate expense list or notes appear in the report. Documents follow the selected month."
               ]
             }
           ]
@@ -1974,6 +1920,7 @@
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
+                "Files placed directly in a folder that has subfolders appear in the tree below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right.",
                 "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "Each account sees only documents at or below its own security level.",
                 "A subfolder inherits the stricter level of its parent."

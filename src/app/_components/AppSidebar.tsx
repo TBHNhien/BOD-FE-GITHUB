@@ -499,7 +499,7 @@ export const AppSidebar = () => {
         onMouseEnter={beginPeek}
         onMouseLeave={endPeek}
         className={cn(
-          "border-sidebar-border bg-sidebar fixed top-[4.5rem] bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
+          "border-sidebar-border glass-surface fixed top-[4.5rem] bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block [&_.bg-sidebar]:bg-transparent",
           hidden && peeking
             ? "translate-x-0 opacity-100"
             : "pointer-events-none -translate-x-5 opacity-0",

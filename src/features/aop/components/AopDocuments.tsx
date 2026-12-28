@@ -1,23 +1,35 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Download, Eye, FileText, Paperclip, Trash2, Upload } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FormProvider, useForm } from "react-hook-form";
+import { z } from "zod";
+import { Download, Eye, FileText, Paperclip, Pencil, Trash2, Upload } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useAuthStore } from "@/shared/auth/use-auth-store";
 import {
   AppButton,
   DetailSheet,
+  FormDrawer,
+  InputField,
   ErrorState,
-  FilterPillSelect,
   SectionCard,
+  OverviewGroup,
   Skeleton,
   toast,
   useConfirm,
 } from "@/shared/components";
+import { toTitleCase } from "@/shared/utils/label.utils";
 import { saveBlobAsFile } from "@/shared/utils/download.utils";
 import { aopQueries } from "../queries/aop.queries";
-import { getAopDocumentFile } from "../services/aop.service";
-import type { AopDocument, AopDocumentGroup } from "../types/aop.type";
-const GROUPS: readonly AopDocumentGroup[] = ["plan", "quotation", "voucher", "other"];
+import {
+  getAopDocumentFile,
+  stageAopFile,
+  attachAopDocument,
+  updateAopDocument,
+  deleteAopDocument,
+} from "../services/aop.service";
+import type { AopDocument } from "../types/aop.type";
 const ALLOWED = /\.(pdf|png|jpe?g|xlsx?|docx?|csv|txt)$/i;
 
 const FileObject = ({ file, mime, name }: { file: Blob; mime: string; name: string }) => {
@@ -39,30 +51,39 @@ const FileObject = ({ file, mime, name }: { file: Blob; mime: string; name: stri
   );
 };
 
-const DocumentPreview = ({ document, onClose }: { document: AopDocument; onClose: () => void }) => {
+const DocumentPreview = ({
+  year,
+  document,
+  onClose,
+}: {
+  year: number;
+  document: AopDocument;
+  onClose: () => void;
+}) => {
   const t = useTranslations("aop");
-  const query = useQuery(aopQueries.document(document));
-  const extension = document.fileName.split(".").pop()?.toLowerCase();
+  const userId = useAuthStore((state) => state.user?.id ?? "");
+  const query = useQuery(aopQueries.document(year, userId, document));
+  const extension = document.originalFileName.split(".").pop()?.toLowerCase();
   const previewTypes: Record<string, string> = {
     pdf: "application/pdf",
     png: "image/png",
     jpg: "image/jpeg",
     jpeg: "image/jpeg",
   };
-  const mime = previewTypes[extension ?? ""];
+  const mime = document.canPreview ? previewTypes[extension ?? ""] : undefined;
   return (
     <DetailSheet
       open
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      title={document.fileName}
+      title={document.displayName || document.originalFileName}
       footer={
         <AppButton
           variant="outline"
           disabled={!query.data}
           onClick={() => {
-            if (query.data) saveBlobAsFile(query.data, document.fileName);
+            if (query.data) saveBlobAsFile(query.data, document.originalFileName);
           }}
           leftIcon={<Download className="size-4" />}
         >
@@ -74,7 +95,7 @@ const DocumentPreview = ({ document, onClose }: { document: AopDocument; onClose
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.data &&
         (mime ? (
-          <FileObject file={query.data} mime={mime} name={document.fileName} />
+          <FileObject file={query.data} mime={mime} name={document.originalFileName} />
         ) : (
           <p className="text-muted-foreground text-sm">{t("previewUnavailable")}</p>
         ))}
@@ -82,175 +103,289 @@ const DocumentPreview = ({ document, onClose }: { document: AopDocument; onClose
   );
 };
 
+const documentSchema = z.object({ displayName: z.string().trim().min(1).max(255) });
+type DocumentValues = z.infer<typeof documentSchema>;
+
 export const AopDocuments = ({
-  documents,
-  onChange,
+  year,
+  month,
   canWrite = false,
-  title,
+  asGroup = false,
 }: {
-  documents: AopDocument[];
-  title?: string;
-  onChange?: (documents: AopDocument[]) => void;
+  year: number;
+  month?: number;
   canWrite?: boolean;
+  asGroup?: boolean;
 }) => {
   const t = useTranslations("aop");
   const locale = useLocale();
+  const userId = useAuthStore((state) => state.user?.id ?? "");
+  const client = useQueryClient();
+  const query = useQuery(aopQueries.documents(year, userId, month));
   const input = useRef<HTMLInputElement>(null);
-  const [group, setGroup] = useState<AopDocumentGroup>("plan");
   const [preview, setPreview] = useState<AopDocument | null>(null);
-  const [downloading, setDownloading] = useState<string | null>(null);
+  const [editor, setEditor] = useState<AopDocument | null | undefined>(undefined);
+  const [file, setFile] = useState<File | null>(null);
+  const staged = useRef<{ operationId: string; fileId?: number } | null>(null);
+  const [downloading, setDownloading] = useState<number | null>(null);
   const { confirmDestructive } = useConfirm();
-  const upload = (files: FileList | null) => {
-    if (!files || !canWrite || !onChange) return;
-    const accepted: AopDocument[] = [];
-    for (const file of Array.from(files)) {
-      if (!ALLOWED.test(file.name) || file.size > 20 * 1024 * 1024 || file.size === 0) {
-        toast.error(t("invalidFile", { name: file.name }));
-        continue;
+  const form = useForm<DocumentValues>({
+    resolver: zodResolver(documentSchema),
+    defaultValues: { displayName: "" },
+  });
+  const refresh = async () => {
+    // Keep the editor's number draft/version untouched; report and file lists refresh independently.
+    await Promise.all([
+      client.invalidateQueries({ queryKey: ["aop", userId, "documents"] }),
+      client.invalidateQueries({ queryKey: ["aop", userId, "report"] }),
+      client.invalidateQueries({ queryKey: ["aop", userId, "plan"] }),
+    ]);
+  };
+  const save = useMutation({
+    mutationFn: async (values: DocumentValues) => {
+      if (!canWrite || month === undefined) throw new Error(t("readOnly"));
+      let fileId = editor?.fileId;
+      if (file) {
+        staged.current ??= { operationId: crypto.randomUUID() };
+        if (!staged.current.fileId) {
+          const uploaded = await stageAopFile(year, month, file, staged.current.operationId);
+          if (!uploaded.files[0]) throw new Error(t("fileError"));
+          staged.current.fileId = uploaded.files[0].id;
+        }
+        fileId = staged.current.fileId;
       }
-      accepted.push({
-        id: crypto.randomUUID(),
-        group,
-        file,
-        fileName: file.name,
-        contentType: file.type,
-        size: file.size,
-        addedAt: new Date().toISOString(),
-      });
-    }
-    if (accepted.length > 0) onChange([...documents, ...accepted]);
-    if (input.current) input.current.value = "";
+      if (!fileId) throw new Error(t("chooseFile"));
+      if (editor)
+        return updateAopDocument(year, editor.id, {
+          displayName: values.displayName,
+          ...(file ? { fileId } : {}),
+        });
+      return attachAopDocument(year, month, fileId, values.displayName);
+    },
+    onSuccess: async () => {
+      setEditor(undefined);
+      setFile(null);
+      staged.current = null;
+      toast.success(t("documentSaved"));
+      await refresh();
+    },
+    onError: (error) => toast.error(error.message),
+  });
+  const remove = useMutation({
+    mutationFn: async (document: AopDocument) => {
+      if (!canWrite) throw new Error(t("readOnly"));
+      await deleteAopDocument(year, document.id);
+    },
+    onSuccess: refresh,
+    onError: (error) => toast.error(error.message),
+  });
+  const openEditor = (document: AopDocument | null) => {
+    form.reset({ displayName: document ? document.displayName || document.originalFileName : "" });
+    setFile(null);
+    staged.current = null;
+    setEditor(document);
   };
   const download = async (document: AopDocument) => {
     setDownloading(document.id);
     try {
-      saveBlobAsFile(await getAopDocumentFile(document), document.fileName);
+      saveBlobAsFile(await getAopDocumentFile(year, document), document.originalFileName);
     } catch {
       toast.error(t("fileError"));
     } finally {
       setDownloading(null);
     }
   };
-  return (
-    <SectionCard
-      mock
-      highlightMock={false}
-      title={title ?? t("documents")}
-      titleIcon={Paperclip}
-      className="@container h-full"
-      headerRight={
-        canWrite && (
-          <AppButton
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => input.current?.click()}
-            leftIcon={<Upload className="size-4" />}
-          >
-            {t("upload")}
-          </AppButton>
-        )
-      }
-    >
-      <div className="space-y-4">
-        {canWrite && (
-          <div className="space-y-3">
-            <FilterPillSelect
-              label={t("fileGroup")}
-              value={group}
-              options={GROUPS.map((value) => ({ value, label: t(`documentGroups.${value}`) }))}
-              onChange={(value) => setGroup(value as AopDocumentGroup)}
-              compact
-            />
-            <input
-              ref={input}
-              className="hidden"
-              type="file"
-              multiple
-              accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx,.csv,.txt"
-              aria-label={t("upload")}
-              onChange={(event) => upload(event.target.files)}
-            />
-            <p className="text-muted-foreground text-xs">{t("allowedFiles")}</p>
-          </div>
-        )}
-        {documents.length === 0 && (
-          <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <FileText className="text-muted-foreground size-5" />
-            <p className="text-muted-foreground text-sm">{t("noFiles")}</p>
-          </div>
-        )}
-        <div className="grid grid-cols-1 gap-5 @min-[40rem]:grid-cols-2">
-          {GROUPS.filter((key) => documents.some((document) => document.group === key)).map(
-            (key) => (
-              <div key={key} className="min-w-0 space-y-2">
-                <h3 className="border-border border-b pb-2 text-sm font-semibold">
-                  {t(`documentGroups.${key}`)}
-                </h3>
-                <ul className="divide-border divide-y">
-                  {documents
-                    .filter((document) => document.group === key)
-                    .map((document) => (
-                      <li key={document.id} className="space-y-3 py-3">
-                        <div className="flex items-start gap-2.5">
-                          <FileText className="text-primary mt-0.5 size-4 shrink-0" />
-                          <div className="min-w-0">
-                            <p className="text-sm wrap-break-word">{document.fileName}</p>
-                            <p className="text-muted-foreground mt-1 text-xs tabular-nums">
-                              {Math.ceil(document.size / 1024)} KB ·{" "}
-                              {new Intl.DateTimeFormat(locale, { dateStyle: "short" }).format(
-                                new Date(document.addedAt),
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          <AppButton
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setPreview(document)}
-                            leftIcon={<Eye className="size-4" />}
-                          >
-                            {t("view")}
-                          </AppButton>
-                          <AppButton
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            loading={downloading === document.id}
-                            onClick={() => void download(document)}
-                            leftIcon={<Download className="size-4" />}
-                          >
-                            {t("download")}
-                          </AppButton>
-                          {canWrite && (
-                            <AppButton
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              aria-label={t("removeFile", { name: document.fileName })}
-                              onClick={() =>
-                                confirmDestructive({
-                                  description: t("confirmRemoveFile", { name: document.fileName }),
-                                  onConfirm: () =>
-                                    onChange?.(documents.filter((item) => item.id !== document.id)),
-                                })
-                              }
-                            >
-                              <Trash2 className="size-4" />
-                            </AppButton>
-                          )}
-                        </div>
-                      </li>
-                    ))}
-                </ul>
+  const title = month === undefined ? t("annualDocuments") : t("monthlyDocuments", { month });
+  const content = (
+    <>
+      {query.isLoading && <Skeleton className="h-40 w-full" />}
+      {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
+      {query.isSuccess && query.data.length === 0 && (
+        <p className="text-muted-foreground py-6 text-center text-sm">{t("noFiles")}</p>
+      )}
+      <ul className="divide-border divide-y">
+        {query.data?.map((document) => (
+          <li key={document.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
+              <FileText className="text-primary mt-0.5 size-4 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold wrap-break-word">
+                  {document.displayName || document.originalFileName}
+                </p>
+                <p className="text-muted-foreground mt-1 text-xs tabular-nums">
+                  {month === undefined && (
+                    <>{t("monthLabel", { month: document.month, year })} · </>
+                  )}
+                  {t("updatedDate")}:{" "}
+                  {new Intl.DateTimeFormat(locale, { dateStyle: "short" }).format(
+                    new Date(document.uploadedAt),
+                  )}
+                </p>
               </div>
-            ),
-          )}
-        </div>
-      </div>
-      {preview && <DocumentPreview document={preview} onClose={() => setPreview(null)} />}
-    </SectionCard>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <AppButton
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setPreview(document)}
+                leftIcon={<Eye className="size-4" />}
+              >
+                {t("view")}
+              </AppButton>
+              <AppButton
+                type="button"
+                variant="outline"
+                size="sm"
+                loading={downloading === document.id}
+                onClick={() => void download(document)}
+                leftIcon={<Download className="size-4" />}
+              >
+                {t("download")}
+              </AppButton>
+              {canWrite && (
+                <>
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => openEditor(document)}
+                    leftIcon={<Pencil className="size-4" />}
+                  >
+                    {t("editDocument")}
+                  </AppButton>
+                  <AppButton
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    disabled={remove.isPending}
+                    aria-label={t("removeFile", {
+                      name: document.displayName || document.originalFileName,
+                    })}
+                    onClick={() =>
+                      confirmDestructive({
+                        description: t("confirmRemoveFile", {
+                          name: document.displayName || document.originalFileName,
+                        }),
+                        onConfirm: () => remove.mutateAsync(document),
+                      })
+                    }
+                  >
+                    <Trash2 className="size-4" />
+                  </AppButton>
+                </>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+  return (
+    <>
+      {asGroup ? (
+        <OverviewGroup title={title} icon={Paperclip}>
+          {content}
+        </OverviewGroup>
+      ) : (
+        <SectionCard
+          title={title}
+          titleIcon={Paperclip}
+          className="h-full"
+          headerRight={
+            canWrite &&
+            month !== undefined && (
+              <AppButton
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => openEditor(null)}
+                leftIcon={<Upload className="size-4" />}
+              >
+                {t("addDocument")}
+              </AppButton>
+            )
+          }
+        >
+          {content}
+        </SectionCard>
+      )}
+      {preview && (
+        <DocumentPreview year={year} document={preview} onClose={() => setPreview(null)} />
+      )}
+      <FormDrawer
+        open={editor !== undefined}
+        onOpenChange={(open) => {
+          if (!open && !save.isPending) setEditor(undefined);
+        }}
+        title={toTitleCase(t(editor ? "editDocument" : "addDocument"))}
+        footer={
+          <>
+            <AppButton
+              type="button"
+              variant="outline"
+              disabled={save.isPending}
+              onClick={() => setEditor(undefined)}
+            >
+              {t("cancel")}
+            </AppButton>
+            <AppButton type="submit" form="aop-document-form" loading={save.isPending}>
+              {t("saveDocument")}
+            </AppButton>
+          </>
+        }
+      >
+        <FormProvider {...form}>
+          <form
+            id="aop-document-form"
+            className="space-y-5"
+            onSubmit={form.handleSubmit((values) => {
+              if (!save.isPending) save.mutate(values);
+            })}
+          >
+            <InputField
+              name="displayName"
+              label={toTitleCase(t("displayName"))}
+              required
+              maxLength={255}
+              disabled={save.isPending}
+            />
+            <div className="space-y-3">
+              <AppButton
+                type="button"
+                variant="outline"
+                disabled={save.isPending}
+                onClick={() => input.current?.click()}
+              >
+                {t("chooseFile")}
+              </AppButton>
+              <input
+                ref={input}
+                type="file"
+                className="sr-only"
+                accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx,.csv,.txt"
+                onChange={(event) => {
+                  const picked = event.target.files?.[0];
+                  event.target.value = "";
+                  if (!picked) return;
+                  if (
+                    !ALLOWED.test(picked.name) ||
+                    picked.size === 0 ||
+                    picked.size > 20 * 1024 * 1024
+                  ) {
+                    toast.error(t("invalidFile", { name: picked.name }));
+                    return;
+                  }
+                  setFile(picked);
+                  staged.current = null;
+                }}
+              />
+              <p className="text-sm wrap-break-word">{file?.name || editor?.originalFileName}</p>
+              <p className="text-muted-foreground text-xs">{t("allowedFiles")}</p>
+            </div>
+          </form>
+        </FormProvider>
+      </FormDrawer>
+    </>
   );
 };

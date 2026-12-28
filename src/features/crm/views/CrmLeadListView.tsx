@@ -30,6 +30,7 @@ import {
   CRM_LEAD_PRIORITIES,
   CRM_LEAD_SOURCES,
   CRM_LEAD_STATUSES,
+  CRM_NEED_TYPE_TONE,
   formatIndustryNames,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
@@ -326,7 +327,15 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                       <span className="sr-only">{t("leads.fields.priority")}:</span>
                       {t(`enums.priority.${lead.priority}`)}
                     </StatusBadge>
-                    {needLabel && <TruncatedText text={needLabel} lines={1} className="min-w-0" />}
+                    {needLabel && (
+                      <StatusBadge
+                        tone={normalizedNeed ? CRM_NEED_TYPE_TONE[normalizedNeed] : "neutral"}
+                        className="max-w-full min-w-0"
+                      >
+                        <span className="sr-only">{t("leads.fields.needDescription")}:</span>
+                        <TruncatedText text={needLabel} lines={1} />
+                      </StatusBadge>
+                    )}
                   </div>
 
                   {Boolean(lead.contactName || contactChannel) && (

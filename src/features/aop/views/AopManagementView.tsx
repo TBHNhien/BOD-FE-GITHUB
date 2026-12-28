@@ -34,7 +34,7 @@ export const AopManagementView = () => {
   const t = useTranslations("aop");
   const userId = useAuthStore((state) => state.user?.id ?? "");
   const [params, setParams] = useAopParams();
-  const query = useQuery(aopQueries.catalog("mebisoft", userId));
+  const query = useQuery(aopQueries.catalog(params.year, userId));
   const changeMonth = useCallback(
     (month: number) => {
       void setParams({ month });
@@ -48,7 +48,7 @@ export const AopManagementView = () => {
     [setParams],
   );
   if (query.isLoading) return <AopManagementPageSkeleton tab={params.tab} />;
-  if (!query.data || query.isError)
+  if (!query.data)
     return (
       <SettingsSectionPage title={t("managementTitle")} titleIcon={ClipboardPen}>
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
@@ -56,9 +56,10 @@ export const AopManagementView = () => {
     );
   return (
     <AopEditor
-      key={userId}
+      key={`${userId}:${params.year}`}
       catalog={query.data}
       userId={userId}
+      onYearChange={(year) => void setParams({ year })}
       month={Math.max(1, Math.min(12, params.month))}
       tab={params.tab}
       onMonthChange={changeMonth}
@@ -74,6 +75,7 @@ const AopEditor = ({
   tab,
   onMonthChange,
   onTabChange,
+  onYearChange,
 }: {
   catalog: AopCatalog;
   userId: string;
@@ -81,6 +83,7 @@ const AopEditor = ({
   tab: string;
   onMonthChange: (month: number) => void;
   onTabChange: (tab: string) => void;
+  onYearChange: (year: number) => void;
 }) => {
   const t = useTranslations("aop");
   const locale = useLocale();
@@ -88,33 +91,36 @@ const AopEditor = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canWrite = can("MonthlyMetric.Update");
-  const canViewReport = can("Dashboard.ExecutiveRead");
+  const canWrite = can("Aop.Update");
+  const canViewReport = can("Aop.ReportRead");
   const form = useForm<AopPlan>({
     resolver: zodResolver(aopPlanSchema),
     defaultValues: catalog.plan,
     disabled: !canWrite,
   });
-  const [documents, setDocuments] = useState(catalog.documents);
-  const [savedDocumentIds, setSavedDocumentIds] = useState(
-    catalog.documents.map((item) => item.id).join(","),
-  );
-  const documentsDirty = documents.map((item) => item.id).join(",") !== savedDocumentIds;
-  const isDirty = form.formState.isDirty || documentsDirty;
+  const isDirty = form.formState.isDirty;
+  const [conflict, setConflict] = useState(false);
+  useEffect(() => {
+    if (!isDirty) form.reset(catalog.plan);
+  }, [catalog.plan, isDirty, form]);
   const { submitForm, isPending } = useFormAction({
     form,
     action: async (plan) => {
       if (!canWrite) throw new Error(t("readOnly"));
-      return saveAopPlan(userId, { plan, documents });
+      const response = await saveAopPlan(plan);
+      if (response.statusCode === 409) {
+        setConflict(true);
+        return { ...response, message: t("saveConflict") };
+      }
+      return response;
     },
     successMessage: t("saved"),
     onSuccess: (saved) => {
-      form.reset(saved.plan);
-      setSavedDocumentIds(saved.documents.map((item) => item.id).join(","));
-      queryClient.setQueryData(aopKeys.catalog(saved.plan.company, userId), {
-        ...catalog,
-        ...saved,
-      });
+      if (!saved) return;
+      setConflict(false);
+      form.reset(saved);
+      queryClient.setQueryData(aopKeys.catalog(saved.year, userId), { ...catalog, plan: saved });
+      void queryClient.invalidateQueries({ queryKey: ["aop", userId, "report"] });
     },
   });
   useEffect(() => {
@@ -155,6 +161,11 @@ const AopEditor = ({
     const saveShortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
+        const documentForm = document.getElementById("aop-document-form");
+        if (documentForm instanceof HTMLFormElement) {
+          documentForm.requestSubmit();
+          return;
+        }
         if (canWrite && isDirty && !isPending) submitForm();
       }
     };
@@ -178,7 +189,19 @@ const AopEditor = ({
         titleIcon={ClipboardPen}
         actions={
           <>
-            <AopFilters />
+            <AopFilters
+              year={catalog.plan.year}
+              onYearChange={(year) => {
+                if (isDirty)
+                  confirmDestructive({
+                    title: t("leaveTitle"),
+                    description: t("leaveDescription"),
+                    confirmText: t("discardChanges"),
+                    onConfirm: () => onYearChange(year),
+                  });
+                else onYearChange(year);
+              }}
+            />
             {isDirty && <StatusBadge tone="warning">{t("unsaved")}</StatusBadge>}
             {canViewReport && (
               <AppButton
@@ -186,7 +209,8 @@ const AopEditor = ({
                 variant="outline"
                 leftIcon={<Eye className="size-4" />}
                 onClick={() => {
-                  const proceed = () => router.push(PATHS.OVERVIEW.AOP);
+                  const proceed = () =>
+                    router.push(`${PATHS.OVERVIEW.AOP}?year=${catalog.plan.year}`);
                   if (isDirty) {
                     confirmDestructive({
                       title: t("leaveTitle"),
@@ -214,62 +238,92 @@ const AopEditor = ({
           </>
         }
       >
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (canWrite && !isPending) submitForm();
-          }}
-          className="space-y-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Tabs
-              className="max-w-full min-w-0"
-              value={String(month)}
-              onValueChange={(value) => {
-                if (!isPending) onMonthChange(Number(value));
-              }}
+        {conflict && (
+          <div className="space-y-3" role="alert">
+            <p className="text-warning text-sm">{t("saveConflict")}</p>
+            <AppButton
+              type="button"
+              variant="outline"
+              onClick={() =>
+                confirmDestructive({
+                  title: t("leaveTitle"),
+                  description: t("leaveDescription"),
+                  confirmText: t("discardChanges"),
+                  onConfirm: async () => {
+                    const latest = await queryClient.fetchQuery(
+                      aopQueries.catalog(catalog.plan.year, userId),
+                    );
+                    if (latest) {
+                      form.reset(latest.plan);
+                      setConflict(false);
+                    }
+                  },
+                })
+              }
             >
-              <TabsList aria-label={t("month")}>
-                {catalog.plan.months.map((item) => (
-                  <TabsTrigger
-                    key={item.month}
-                    value={String(item.month)}
-                    aria-label={t("monthLabel", { month: item.month, year: 2027 })}
-                  >
-                    {t("monthShort", { month: item.month })}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-            {updatedAt && (
-              <p className="text-muted-foreground text-xs tabular-nums">
-                {t("lastSaved", {
-                  date: new Intl.DateTimeFormat(locale, {
-                    dateStyle: "short",
-                    timeStyle: "short",
-                  }).format(new Date(updatedAt)),
-                })}
-              </p>
-            )}
+              {t("reloadPlan")}
+            </AppButton>
           </div>
-          <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
-            <div className="min-w-0 xl:col-span-2">
+        )}
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (canWrite && !isPending) submitForm();
+            }}
+            className="min-w-0 space-y-5 xl:col-span-2"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Tabs
+                className="max-w-full min-w-0"
+                value={String(month)}
+                onValueChange={(value) => {
+                  if (!isPending) onMonthChange(Number(value));
+                }}
+              >
+                <TabsList aria-label={t("month")}>
+                  {catalog.plan.months.map((item) => (
+                    <TabsTrigger
+                      key={item.month}
+                      value={String(item.month)}
+                      aria-label={t("monthLabel", { month: item.month, year: catalog.plan.year })}
+                    >
+                      {t("monthShort", { month: item.month })}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
+              {updatedAt && (
+                <p className="text-muted-foreground text-xs tabular-nums">
+                  {t("lastSaved", {
+                    date: new Intl.DateTimeFormat(locale, {
+                      dateStyle: "short",
+                      timeStyle: "short",
+                    }).format(new Date(updatedAt)),
+                  })}
+                </p>
+              )}
+            </div>
+            <div className="min-w-0">
               <AopEntryForm
                 key={month}
                 monthIndex={month - 1}
                 tab={tab}
                 onTabChange={onTabChange}
-                prices={catalog.prices}
+                categories={catalog.lookups.expenseCategories.toSorted(
+                  (a, b) => a.sortOrder - b.sortOrder,
+                )}
                 canWrite={canWrite && !isPending}
               />
             </div>
-            <AopDocuments
-              documents={documents}
-              onChange={setDocuments}
-              canWrite={canWrite && !isPending}
-            />
-          </div>
-        </form>
+          </form>
+          <AopDocuments
+            key={`${catalog.plan.year}:${month}`}
+            year={catalog.plan.year}
+            month={month}
+            canWrite={canWrite && !isPending}
+          />
+        </div>
       </SettingsSectionPage>
     </FormProvider>
   );

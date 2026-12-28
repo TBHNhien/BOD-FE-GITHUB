@@ -1,6 +1,7 @@
 import type { PolicyCode } from "@/shared/config/policies";
 
 export const CTA_GATED_POLICIES: readonly PolicyCode[] = [
+  "Aop.Update",
   "Project.Create",
   "Project.Update",
   "Project.Delete",

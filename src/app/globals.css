@@ -105,7 +105,7 @@
   --duration-normal: 200ms;
 
   /* Color System — Original Design Emerald & Clean Coral/Gold Palette */
-  --background: #f8fafc;
+  --background: #f4f7f5;
   --foreground: #17251e;
   --card: #ffffff;
   --card-foreground: #17251e;
@@ -363,6 +363,18 @@
   pointer-events: none;
   will-change: transform, opacity;
   animation: ds-click-dot 340ms var(--ease-macos) forwards;
+}
+
+/* Kính mờ kiểu iOS cho lớp nổi (topbar, menu nổi, menu xổ xuống). Thẻ, biểu đồ, ô nhập vẫn nền đặc. */
+@utility glass-surface {
+  @apply inset-shadow-[0_1px_0_rgb(255_255_255/0.5)] dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)];
+  background-color: color-mix(in srgb, var(--glass-color, var(--popover)) 75%, transparent);
+  backdrop-filter: blur(20px) saturate(1.8);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-color, var(--popover));
+    backdrop-filter: none;
+  }
 }
 
 /* Thanh dính: nền mờ kiểu kính + dải mờ dần 12px bên dưới (không viền). Phần tử phải có `position`. */

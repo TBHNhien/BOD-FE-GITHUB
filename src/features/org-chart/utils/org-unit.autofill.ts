@@ -21,7 +21,6 @@ const SAMPLE_NAMES_EN = [
 export const buildOrgUnitAutofillValues = (options?: { parentId?: string }): OrgUnitFormValues => {
   const index = randomInt(0, SAMPLE_NAMES.length - 1);
   return {
-    code: "",
     name: SAMPLE_NAMES[index] ?? getRandomItem(SAMPLE_NAMES),
     nameEn: SAMPLE_NAMES_EN[index] ?? getRandomItem(SAMPLE_NAMES_EN),
     parentId: options?.parentId ?? ORG_UNIT_PARENT_ROOT,

@@ -5,54 +5,72 @@ import { useTranslations } from "next-intl";
 import { ComboChart, SectionCard, SeriesLegend } from "@/shared/components";
 import { StructureDonutCard } from "@/features/dashboard";
 import { CHART_OTHER_COLOR, CHART_PALETTE } from "@/shared/config/chart-palette";
-import type { AopPlan } from "../types/aop.type";
-import { summarizePlan } from "../utils/aop.utils";
+import { toTitleCase } from "@/shared/utils/label.utils";
+import type { AopReportResponse } from "../types/aop-api.type";
 
-export const AopCostStructure = ({ plan, month }: { plan: AopPlan; month?: number }) => {
+export const AopCostStructure = ({ report }: { report: AopReportResponse }) => {
   const t = useTranslations("aop");
-  const summary = summarizePlan(plan, month);
+  const month = report.month ?? undefined;
   return (
     <StructureDonutCard
-      mock
-      highlightMock={false}
-      title={t("costStructure")}
-      centerLabel={t("totalCost")}
+      title={
+        month === undefined
+          ? t("costStructure")
+          : `${t("costStructure")} · ${t("monthTitle", { month })}`
+      }
+      centerLabel={toTitleCase(t("totalCost"))}
       titleIcon={ChartPie}
       legendLayout="below-split"
-      items={summary.categories.map((category) => ({
-        key: category.key,
-        label: t(`categories.${category.key}`),
-        valueBillion: category.value / 1_000_000_000,
+      items={report.expenseStructure.map((category) => ({
+        key: String(category.categoryId),
+        label: toTitleCase(category.name),
+        valueBillion: Number(category.amountVnd ?? 0) / 1_000_000_000,
         percent: category.percentage,
       }))}
-      colors={summary.categories.map((category, index) =>
-        category.key === "other" ? CHART_OTHER_COLOR : CHART_PALETTE[index % CHART_PALETTE.length],
+      colors={report.expenseStructure.map((category, index) =>
+        category.categoryCode.toLowerCase() === "other"
+          ? CHART_OTHER_COLOR
+          : CHART_PALETTE[index % CHART_PALETTE.length],
       )}
     />
   );
 };
 
-export const AopMonthlyChart = ({ plan }: { plan: AopPlan }) => {
+export const AopMonthlyChart = ({
+  report,
+  month,
+  onMonthChange,
+}: {
+  report: AopReportResponse;
+  month?: number;
+  onMonthChange: (month: number) => void;
+}) => {
   const t = useTranslations("aop");
-  const summary = summarizePlan(plan);
   const bars = [
     {
-      label: t("revenue"),
+      label: toTitleCase(t("revenue")),
       color: CHART_PALETTE[0],
-      values: summary.months.map((month) => (month.revenueEntered ? month.revenue / 1e9 : null)),
+      values: report.months.map((month) =>
+        month.hasRevenueData ? Number(month.expectedRevenueVnd) / 1e9 : null,
+      ),
     },
     {
-      label: t("cost"),
+      label: toTitleCase(t("cost")),
       color: CHART_PALETTE[1],
-      values: summary.months.map((month) => (month.costEntered ? month.cost / 1e9 : null)),
+      values: report.months.map((month) =>
+        month.hasExpenseData ? Number(month.plannedExpenseVnd) / 1e9 : null,
+      ),
     },
   ];
   return (
-    <SectionCard mock highlightMock={false} title={t("monthlyChart")} titleIcon={ChartColumn}>
+    <SectionCard title={t("monthlyChart")} titleIcon={ChartColumn}>
       <div className="space-y-4">
         <ComboChart
           bars={bars}
-          labels={plan.months.map((month) => t("monthShort", { month: month.month }))}
+          selectedIndex={month === undefined ? undefined : month - 1}
+          inactiveBarColor={CHART_OTHER_COLOR}
+          onSelectIndex={(index) => onMonthChange(report.months[index].month)}
+          labels={report.months.map((month) => t("monthShort", { month: month.month }))}
           xAxis="month"
           yAxis="billionVnd"
           ariaLabel={t("monthlyChart")}

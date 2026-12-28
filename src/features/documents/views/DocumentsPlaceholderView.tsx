@@ -86,18 +86,90 @@ const findFolder = (
   return null;
 };
 
+interface DocumentTitleProps {
+  doc: CompanyDocument;
+  onPreview: (doc: CompanyDocument) => void;
+}
+
+/** Tên tài liệu bấm được: file Office mở SharePoint, file khác mở khung xem trước. */
+const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
+  const t = useTranslations("documents");
+  const className =
+    "hover:text-primary focus-visible:ring-ring rounded-sm text-left transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none";
+
+  return opensOnSharePoint(doc) ? (
+    <a
+      href={sharePointUrlOf(doc)!}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={t("library.openSharePointHint")}
+      className={className}
+    >
+      {doc.title}
+    </a>
+  ) : (
+    <button
+      type="button"
+      onClick={() => onPreview(doc)}
+      title={t("library.preview")}
+      className={className}
+    >
+      {doc.title}
+    </button>
+  );
+};
+
+/** File nằm trực tiếp trong thư mục có thư mục con: hiện ngang hàng với các thư mục con như SharePoint. */
+const FolderFiles = ({
+  folderId,
+  onPreview,
+}: {
+  folderId: number;
+  onPreview: (doc: CompanyDocument) => void;
+}) => {
+  const { data } = useQuery(
+    documentLibraryQueries.list({
+      folderId,
+      includeSubFolders: false,
+      isActive: true,
+      page: 1,
+      // shortcut: tối đa 100 file mỗi thư mục (giới hạn của BE), thêm phân trang khi có thư mục vượt mức này.
+      pageSize: 100,
+      sortBy: "title",
+      sortDir: "asc",
+    }),
+  );
+
+  return data?.items.map((doc) => (
+    <li
+      key={`file-${doc.id}`}
+      className="text-muted-foreground flex items-start gap-2 px-1.5 py-1.5 text-xs [&_svg]:size-3.5"
+    >
+      <span className="mt-px shrink-0">
+        <FileTypeIcon fileType={doc.fileType} />
+      </span>
+      <span className="min-w-0 wrap-anywhere">
+        <DocumentTitle doc={doc} onPreview={onPreview} />
+      </span>
+    </li>
+  ));
+};
+
 interface FolderTreeProps {
   nodes: readonly DocumentFolderTreeNode[];
-  isRoot?: boolean;
+  /** Thư mục chứa `nodes`; bỏ trống ở cấp gốc. */
+  parent?: DocumentFolderTreeNode;
   selectedId: number | null;
   collapsed: Record<number, boolean>;
   onSelect: (id: number) => void;
   onToggle: (id: number) => void;
+  onPreview: (doc: CompanyDocument) => void;
 }
 
 /** Cây thư mục đệ quy: nhánh gốc chữ đậm + icon riêng, nhánh con thụt vào sau đường kẻ dọc. */
-const FolderTree = ({ nodes, isRoot = false, ...rest }: FolderTreeProps) => {
-  const { selectedId, collapsed, onSelect, onToggle } = rest;
+const FolderTree = ({ nodes, parent, ...rest }: FolderTreeProps) => {
+  const { selectedId, collapsed, onSelect, onToggle, onPreview } = rest;
+  const isRoot = !parent;
 
   return (
     <ul className={isRoot ? "space-y-1.5" : "border-border ml-5 space-y-0.5 border-l pl-2.5"}>
@@ -154,21 +226,18 @@ const FolderTree = ({ nodes, isRoot = false, ...rest }: FolderTreeProps) => {
               </button>
             </div>
 
-            {isExpanded && <FolderTree nodes={node.children} {...rest} />}
+            {isExpanded && <FolderTree nodes={node.children} parent={node} {...rest} />}
           </li>
         );
       })}
+      {Boolean(parent?.directDocumentCount) && (
+        <FolderFiles folderId={parent!.id} onPreview={onPreview} />
+      )}
     </ul>
   );
 };
 
-const DocumentCard = ({
-  doc,
-  onPreview,
-}: {
-  doc: CompanyDocument;
-  onPreview: (doc: CompanyDocument) => void;
-}) => {
+const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
   const t = useTranslations("documents");
   const fileSize = formatFileSize(doc.fileSize);
 
@@ -181,26 +250,7 @@ const DocumentCard = ({
           </span>
           <div className="min-w-0">
             <h3 className="text-foreground text-sm leading-snug font-semibold wrap-anywhere">
-              {opensOnSharePoint(doc) ? (
-                <a
-                  href={sharePointUrlOf(doc)!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={t("library.openSharePointHint")}
-                  className="hover:text-primary focus-visible:ring-ring rounded-sm transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  {doc.title}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onPreview(doc)}
-                  title={t("library.preview")}
-                  className="hover:text-primary focus-visible:ring-ring rounded-sm text-left transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  {doc.title}
-                </button>
-              )}
+              <DocumentTitle doc={doc} onPreview={onPreview} />
             </h3>
             <p className="text-muted-foreground mt-0.5 text-xs">{doc.folderName}</p>
           </div>
@@ -341,11 +391,11 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
               <nav aria-label={t("library.treeTitle")}>
                 <FolderTree
                   nodes={tree}
-                  isRoot
                   selectedId={activeFolder?.id ?? null}
                   collapsed={collapsed}
                   onSelect={selectFolder}
                   onToggle={(id) => setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }))}
+                  onPreview={openPreview}
                 />
               </nav>
             )}

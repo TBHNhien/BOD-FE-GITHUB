@@ -26,7 +26,7 @@ const LeadCardsShape = () => (
           </div>
           <div className="flex items-center gap-1.5">
             <Skeleton className="h-5.5 w-16 rounded-full" />
-            <Skeleton className="h-4 w-20" />
+            <Skeleton className="h-5.5 w-18 rounded-full" />
           </div>
           <div className="bg-muted/60 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 rounded-xl px-3.5 py-2.5">
             <Skeleton className="h-5 w-48 max-w-full" />

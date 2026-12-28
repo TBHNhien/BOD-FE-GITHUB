@@ -147,18 +147,11 @@ const OrgUnitFormBody = ({
         {Boolean(isEdit && detail.isPending && detail.fetchStatus === "fetching") && (
           <Skeleton className="h-1 w-full rounded-full" />
         )}
-        {isEdit ? (
+        {isEdit && (
           <div className="space-y-1.5">
             <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
             <p className="text-muted-foreground font-mono text-sm">{source?.code ?? "—"}</p>
           </div>
-        ) : (
-          <InputField<OrgUnitFormValues>
-            name="code"
-            tooltip={tTip("catalog.orgCode")}
-            label={t("fields.code")}
-            placeholder={t("placeholders.code")}
-          />
         )}
         <InputField<OrgUnitFormValues>
           name="name"
