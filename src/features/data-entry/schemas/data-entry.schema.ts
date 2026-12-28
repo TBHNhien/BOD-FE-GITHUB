@@ -290,16 +290,26 @@ export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
   trainingRecruiting: nullableNumberToCanonical(record.personnelCost.trainingRecruiting),
 });
 
-export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthUpsertPayload => ({
+/** `existingOrgUnitIds`: bỏ quân số của đơn vị đã xoá, BE từ chối cả lần lưu nếu gửi lại; undefined = chưa rõ, gửi hết. */
+export const toHrUpsertPayload = (
+  month: string,
+  values: HrFormValues,
+  existingOrgUnitIds?: ReadonlySet<string>,
+): HrMonthUpsertPayload => ({
   periodStart: toPeriodStart(month),
   metrics: {
     existingHeadcount: canonicalToNullableNumber(values.existingHeadcount),
     officialHeadcount: canonicalToNullableNumber(values.officialHeadcount),
     departments: Object.fromEntries(
-      Object.entries(values.departments).map(([field, value]) => [
-        field.slice(HR_DEPARTMENT_FIELD_PREFIX.length),
-        canonicalToNullableNumber(value ?? ""),
-      ]),
+      Object.entries(values.departments)
+        .map(
+          ([field, value]) =>
+            [
+              field.slice(HR_DEPARTMENT_FIELD_PREFIX.length),
+              canonicalToNullableNumber(value ?? ""),
+            ] as const,
+        )
+        .filter(([orgUnitId]) => existingOrgUnitIds?.has(orgUnitId) ?? true),
     ),
     workforce: Object.fromEntries(
       HR_WORKFORCE_KEYS.map((key) => [key, canonicalToNullableNumber(values[key])]),

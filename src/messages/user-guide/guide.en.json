@@ -275,7 +275,8 @@
               "calc": [
                 "Uses only Headcount By Department. Each department takes its latest month entered, up to the end of the selected period.",
                 "A blank month keeps the previous figure. Enter 0 when nobody is left.",
-                "Departments never entered show 0. % = department divided by total."
+                "Departments never entered show 0. % = department divided by total.",
+                "The CEO is not counted. The CEO field is prefilled with 1 person, can be changed, and no headcount is shown on the Org Chart."
               ],
               "example": {
                 "inputs": [
@@ -292,8 +293,8 @@
                 ]
               },
               "notes": [
-                "The Org Chart below uses exactly these figures.",
-                "The executive board has its own field. Do not enter people already counted in another department, to avoid double counting."
+                "The Org Chart below uses exactly these figures, except the CEO box, which shows the name only.",
+                "The executive board has its own field; include the CEO here if they should be counted. Do not enter people already counted in another department, to avoid double counting."
               ]
             },
             {

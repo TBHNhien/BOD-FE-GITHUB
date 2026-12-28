@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
+import { isCeoUnit, type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
 import { ErrorState, Skeleton, ZoomControls } from "@/shared/components";
 import { useFitZoom } from "@/shared/hooks/use-fit-zoom";
 import { cn } from "@/shared/utils/cn";
@@ -155,8 +155,8 @@ const OrgNodeCard = ({
   const isHighlighted = ctx.activeLineage !== null && ctx.activeLineage.has(node.id);
   const { title, subtitle } = resolveNodeTitle(node, ctx.locale);
 
-  // Đơn vị gốc không có ô nhập quân số nên không hiện nhãn; đơn vị khác chưa nhập thì hiện 0.
-  const memberPill = tier > 0 && (
+  // Đơn vị gốc không có ô nhập quân số và CEO chỉ có một người nên không hiện nhãn; đơn vị khác chưa nhập thì hiện 0.
+  const memberPill = tier > 0 && !isCeoUnit(node) && (
     <span
       className={cn(
         "text-foreground inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums",

@@ -1,6 +1,12 @@
 export { OrgChartView } from "./views/OrgChartView";
 export { orgChartKeys, orgChartQueries, refreshOrgChart } from "./queries/org-chart.queries";
-export { flattenOrgNodes, orgDepartmentNodes, resolveOrgNodeLabel } from "./utils/org-chart.tree";
+export {
+  CEO_HEADCOUNT,
+  flattenOrgNodes,
+  isCeoUnit,
+  orgDepartmentNodes,
+  resolveOrgNodeLabel,
+} from "./utils/org-chart.tree";
 export type {
   CreateOrgUnitPayload,
   CreateOrgUnitResult,

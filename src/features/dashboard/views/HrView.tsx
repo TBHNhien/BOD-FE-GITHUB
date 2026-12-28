@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChartPie, Network, UserMinus, UserPlus, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  isCeoUnit,
   type OrgChartNode,
   orgChartQueries,
   orgDepartmentNodes,
@@ -152,11 +153,13 @@ export const HrView = () => {
   // Không có quyền xem Org Chart thì vẫn vẽ được vòng theo mã đơn vị đã nhập.
   const rawStructureRows: HrDonutRow[] =
     orgRoots.length > 0
-      ? orgDepartmentNodes(orgRoots).map((node) => ({
-          code: String(node.id),
-          label: resolveOrgNodeLabel(node, locale),
-          headcount: node.headcount,
-        }))
+      ? orgDepartmentNodes(orgRoots)
+          .filter((node) => !isCeoUnit(node))
+          .map((node) => ({
+            code: String(node.id),
+            label: resolveOrgNodeLabel(node, locale),
+            headcount: node.headcount,
+          }))
       : [...enteredHeadcounts].map(([id, headcount]) => ({
           code: String(id),
           label: `#${id}`,

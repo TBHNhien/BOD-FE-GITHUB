@@ -3934,6 +3934,7 @@
         "bonusAllowance": "Total bonuses and allowances in the month. Kept for reference, not shown on BOD screens yet.",
         "insuranceWelfare": "Total social insurance and welfare in the month. Kept for reference, not shown on BOD screens yet.",
         "trainingRecruiting": "Total training and recruiting cost in the month. Kept for reference, not shown on BOD screens yet.",
+        "ceo": "Defaults to 1 person and can be changed. Not counted in the Departments donut, and no headcount is shown on the Org Chart. To count the CEO there, include them in the Executive Board figure.",
         "department": "Department headcount at month end. The Departments donut and the Org Chart on the HR screen both use this figure (latest month entered for that department, up to the end of the period). Blank keeps the previous month; enter 0 when nobody is left."
       },
       "units": {

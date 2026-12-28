@@ -3934,6 +3934,7 @@
         "bonusAllowance": "Tổng thưởng và phụ cấp trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
         "insuranceWelfare": "Tổng BHXH và phúc lợi trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
         "trainingRecruiting": "Tổng chi phí đào tạo và tuyển dụng trong tháng. Lưu để tra cứu, chưa hiển thị trên màn BOD.",
+        "ceo": "Mặc định 1 người, sửa được khi cần. Không tính vào vòng Phòng Ban và không ghi số người trên Sơ Đồ Tổ Chức. Muốn tính CEO vào vòng thì nhập gộp vào ô Ban Điều Hành.",
         "department": "Quân số cuối tháng của phòng ban. Vòng Phòng Ban và Sơ Đồ Tổ Chức ở màn Nhân Sự đều lấy số này (tháng mới nhất phòng đó có nhập, tính đến cuối kỳ). Để trống thì lấy số tháng trước; phòng không còn ai thì nhập 0."
       },
       "units": {

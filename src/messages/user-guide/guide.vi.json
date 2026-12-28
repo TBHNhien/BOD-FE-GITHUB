@@ -275,7 +275,8 @@
               "calc": [
                 "Chỉ lấy số nhập ở Quân Số Theo Phòng Ban. Mỗi phòng lấy tháng mới nhất có nhập, tính đến cuối kỳ đang xem.",
                 "Tháng này để trống thì giữ số tháng trước. Phòng không còn ai thì nhập 0.",
-                "Phòng chưa nhập lần nào hiện 0. Tỷ lệ % = phòng đó chia tổng."
+                "Phòng chưa nhập lần nào hiện 0. Tỷ lệ % = phòng đó chia tổng.",
+                "Không tính CEO. Ô CEO điền sẵn 1 người, sửa được, không ghi số người trên Sơ Đồ Tổ Chức."
               ],
               "example": {
                 "inputs": [
@@ -292,8 +293,8 @@
                 ]
               },
               "notes": [
-                "Sơ Đồ Tổ Chức bên dưới dùng đúng các số này.",
-                "Ban điều hành có ô nhập riêng. Người đã tính ở phòng khác thì không nhập lại, tránh đếm trùng."
+                "Sơ Đồ Tổ Chức bên dưới dùng đúng các số này, riêng ô CEO chỉ hiện tên, không ghi số người.",
+                "Ban điều hành có ô nhập riêng, muốn tính CEO vào vòng thì nhập gộp ở đây. Người đã tính ở phòng khác thì không nhập lại, tránh đếm trùng."
               ]
             },
             {
