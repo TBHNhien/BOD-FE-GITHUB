@@ -17,7 +17,6 @@ const UnitCards = () =>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-2">
           <Skeleton className="h-5 w-40 max-w-full" />
-          <Skeleton className="h-3 w-24" />
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <Skeleton className="h-6 w-20 rounded-full" />

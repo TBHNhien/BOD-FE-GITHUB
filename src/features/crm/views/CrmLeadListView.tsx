@@ -35,7 +35,7 @@ import {
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
 import { LeadStatusBadge } from "../components/LeadStatusBadge";
-import { CrmCardFooter, CrmCardHeading } from "../components/CrmListCardParts";
+import { CrmCardFooter, CrmCardHeading, getCardRevealStyle } from "../components/CrmListCardParts";
 import { CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import {
@@ -269,7 +269,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
       {!leadsQuery.isLoading && !leadsQuery.error && items.length > 0 && (
         <div className="space-y-5">
           <section aria-label={t("leads.title")} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {items.map((lead) => {
+            {items.map((lead, index) => {
               const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
               const needLabel = normalizedNeed
                 ? t(`enums.leadNeed.${normalizedNeed}`)
@@ -285,8 +285,9 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                 <article
                   key={lead.id}
                   onClick={canOpen ? openDetail : undefined}
+                  style={getCardRevealStyle(index)}
                   className={cn(
-                    "border-border bg-card border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors",
+                    "ds-reveal-card border-border bg-card border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors",
                     canOpen && "hover:border-primary/40 hover:bg-muted/30 cursor-pointer",
                   )}
                 >

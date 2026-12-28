@@ -26,7 +26,12 @@ import {
   CRM_OPPORTUNITY_TYPES,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
-import { CrmCardFooter, CrmCardHeading, CrmCardValue } from "../components/CrmListCardParts";
+import {
+  CrmCardFooter,
+  CrmCardHeading,
+  CrmCardValue,
+  getCardRevealStyle,
+} from "../components/CrmListCardParts";
 import { formatCrmDate } from "../components/crm-ui";
 import { CrmClosedWonCardsSkeleton } from "../components/skeletons/CrmClosedWonListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
@@ -130,7 +135,7 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                 aria-label={t("opportunities.closedWonTitle")}
                 className="grid grid-cols-1 gap-4 lg:grid-cols-2"
               >
-                {items.map((item) => {
+                {items.map((item, index) => {
                   const need = normalizeLeadNeedType(item.needDescription);
                   const needLabel = need
                     ? t(`enums.leadNeed.${need}`)
@@ -147,7 +152,8 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                             : PATHS.CRM.CLOSED_WON_DETAIL(item.id),
                         )
                       }
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full cursor-pointer flex-col gap-3.5 rounded-2xl border border-t-2 p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
+                      style={getCardRevealStyle(index)}
+                      className="ds-reveal-card border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full cursor-pointer flex-col gap-3.5 rounded-2xl border border-t-2 p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
                     >
                       <div className="flex w-full flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
                         <CrmCardHeading

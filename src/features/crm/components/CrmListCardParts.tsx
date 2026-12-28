@@ -29,6 +29,12 @@ const NEED_ICON: Record<CrmLeadNeedType, LucideIcon> = {
   OTHER: BriefcaseBusiness,
 };
 
+/** Thẻ hiện lần lượt trái → phải, trên → dưới (dùng kèm `ds-reveal-card`); từ thẻ thứ 10 hiện cùng lúc để trang dài không phải chờ. */
+export const getCardRevealStyle = (index: number) => ({
+  animationDelay: `${Math.min(index, 9) * 75}ms`,
+  animationDuration: "480ms",
+});
+
 /** Đầu thẻ danh sách CRM: icon loại nhu cầu + tên + khách hàng (Chuyển Đổi Số là địa phương nên dùng icon địa điểm). */
 export const CrmCardHeading = ({
   need,

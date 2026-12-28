@@ -3568,7 +3568,6 @@
     "deleteTitle": "Delete unit “{name}”?",
     "deleteDescription": "The unit will be soft-deleted from the chart. Units with children cannot be deleted.",
     "fields": {
-      "code": "Unit code",
       "name": "Unit name",
       "nameEn": "English name",
       "parentId": "Parent unit",

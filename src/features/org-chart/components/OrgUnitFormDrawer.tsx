@@ -107,7 +107,7 @@ const OrgUnitFormBody = ({
       if (blocked.has(node.id)) continue;
       options.push({
         value: String(node.id),
-        label: `${resolveOrgNodeLabel(node, locale)} (${node.code})`,
+        label: resolveOrgNodeLabel(node, locale),
       });
     }
     return options;
@@ -146,12 +146,6 @@ const OrgUnitFormBody = ({
       >
         {Boolean(isEdit && detail.isPending && detail.fetchStatus === "fetching") && (
           <Skeleton className="h-1 w-full rounded-full" />
-        )}
-        {isEdit && (
-          <div className="space-y-1.5">
-            <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
-            <p className="text-muted-foreground font-mono text-sm">{source?.code ?? "—"}</p>
-          </div>
         )}
         <InputField<OrgUnitFormValues>
           name="name"
@@ -231,7 +225,7 @@ export const OrgUnitFormDrawer = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? t("editTitle") : t("createTitle")}
-      description={isEdit ? (record.code ?? undefined) : t("createDescription")}
+      description={isEdit ? undefined : t("createDescription")}
       icon={<Network className="size-4" />}
       footer={
         <>

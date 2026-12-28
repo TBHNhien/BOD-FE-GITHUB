@@ -45,6 +45,7 @@ import {
   CrmCardHeading,
   CrmCardValue,
   CrmStageRow,
+  getCardRevealStyle,
 } from "../components/CrmListCardParts";
 import { CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
@@ -493,7 +494,7 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                 aria-label={t("opportunities.title")}
                 className="grid grid-cols-1 gap-4 lg:grid-cols-2"
               >
-                {listItems.map((item) => {
+                {listItems.map((item, index) => {
                   const need = normalizeLeadNeedType(item.needDescription);
                   const needLabel = need
                     ? t(`enums.leadNeed.${need}`)
@@ -507,7 +508,8 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                     <Card
                       href={detailHref(item.id)}
                       key={item.id}
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors outline-none focus-visible:ring-2"
+                      style={getCardRevealStyle(index)}
+                      className="ds-reveal-card border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors outline-none focus-visible:ring-2"
                     >
                       <CardLink
                         type={canManage ? "button" : undefined}

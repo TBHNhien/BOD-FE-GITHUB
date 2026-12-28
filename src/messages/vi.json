@@ -3568,7 +3568,6 @@
     "deleteTitle": "Xoá đơn vị “{name}”?",
     "deleteDescription": "Đơn vị sẽ bị xoá mềm khỏi sơ đồ. Không xoá được nếu còn đơn vị con.",
     "fields": {
-      "code": "Mã đơn vị",
       "name": "Tên đơn vị",
       "nameEn": "Tên tiếng Anh",
       "parentId": "Đơn vị cha",
