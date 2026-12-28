@@ -32,5 +32,16 @@ export const createUser = (payload: UserCreatePayload) =>
 export const updateUser = (id: string | number, payload: UserUpdatePayload) =>
   callApi<null>(ApiRouters.USERS.DETAIL(id), payload, "patch");
 
+export const uploadUserAvatar = (id: string | number, file: File) => {
+  const body = new FormData();
+  body.set("file", file);
+  return callApi<{ logoFileId: number }>(ApiRouters.USERS.AVATAR(id), body, "post", {
+    timeout: 150_000,
+  });
+};
+
+export const deleteUserAvatar = (id: string | number) =>
+  callApi<{ logoFileId: number } | null>(ApiRouters.USERS.AVATAR(id), undefined, "delete");
+
 export const deleteUser = (id: string | number) =>
   callApi<null>(ApiRouters.USERS.DETAIL(id), undefined, "delete");

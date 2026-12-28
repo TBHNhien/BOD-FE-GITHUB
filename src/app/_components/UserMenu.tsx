@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Globe, LogOut } from "lucide-react";
@@ -9,7 +8,7 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
 import { prepareForLogout } from "@/shared/api/http-client";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
-import { Skeleton, toast, TruncatedText } from "@/shared/components";
+import { Skeleton, toast, TruncatedText, UserAvatar } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import {
   DropdownMenu,
@@ -73,7 +72,6 @@ export const UserMenu = () => {
   };
 
   const roleLabel = user?.roleName || tNav("userRole");
-  const initials = user?.initials ?? "MB";
 
   return (
     <DropdownMenu>
@@ -83,20 +81,11 @@ export const UserMenu = () => {
           aria-label="Account menu"
           className="focus-visible:ring-ring/50 hover:bg-muted/60 flex cursor-pointer items-center gap-2.5 rounded-full text-left outline-none focus-visible:ring-2 lg:py-1 lg:pr-2 lg:pl-1"
         >
-          {user?.avatarUrl ? (
-            <Image
-              src={user.avatarUrl}
-              alt={user.fullName}
-              width={40}
-              height={40}
-              unoptimized
-              className="size-9 shrink-0 rounded-full object-cover shadow-2xs lg:size-10"
-            />
-          ) : (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs lg:size-10">
-              {initials}
-            </span>
-          )}
+          <UserAvatar
+            name={user?.fullName ?? ""}
+            src={user?.avatarUrl}
+            className="size-9 border-0 bg-linear-to-br from-[#199e68] to-[#0a754a] text-white shadow-2xs lg:size-10"
+          />
           <span className="hidden max-w-44 min-w-0 leading-tight xl:block">
             {user ? (
               <>

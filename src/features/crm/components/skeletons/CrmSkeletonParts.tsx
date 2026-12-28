@@ -24,6 +24,17 @@ export const CrmKpiCardsSkeleton = ({ count, className }: { count: number; class
   </div>
 );
 
+/** Khớp `CrmCardHeading`: icon + tên + khách hàng. */
+export const CrmCardHeadingSkeleton = () => (
+  <div className="flex min-w-0 flex-1 items-start gap-3">
+    <Skeleton className="mt-0.5 size-6 shrink-0" />
+    <div className="min-w-0 flex-1 space-y-1">
+      <Skeleton className="h-5.5 w-48 max-w-full" />
+      <Skeleton className="h-4 w-36 max-w-full" />
+    </div>
+  </div>
+);
+
 /** Khớp `FilterToolbar` chỉ có ô tìm + nút lọc luôn hiện (không có bộ lọc inline), tuỳ chọn `ViewModeToggle`. */
 export const CrmToolbarSkeleton = ({ viewToggle = false }: { viewToggle?: boolean }) => (
   <div className="border-border bg-card flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">

@@ -4,7 +4,7 @@ import { useState, type DragEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BriefcaseBusiness, GripVertical, Plus, Trash2, User } from "lucide-react";
+import { BriefcaseBusiness, CalendarClock, GripVertical, Plus, Trash2, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -37,11 +37,16 @@ import {
   CRM_OPPORTUNITY_TYPES,
   CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_DEFAULT_PROBABILITY,
-  CRM_STAGE_TONE,
   normalizeCrmStage,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
-import { CrmKpiCard } from "../components/crm-ui";
+import {
+  CrmCardFooter,
+  CrmCardHeading,
+  CrmCardValue,
+  CrmStageRow,
+} from "../components/CrmListCardParts";
+import { CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
 import {
   CrmOpportunityCardsSkeleton,
@@ -494,6 +499,7 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                     ? t(`enums.leadNeed.${need}`)
                     : item.needDescriptionLabel || null;
                   const stage = normalizeCrmStage(item.stage);
+                  const isClosed = stage === "CLOSED_WON" || stage === "CLOSED_LOST";
 
                   const Card = !canManage && can("CrmOpportunity.Read") ? Link : "div";
                   const CardLink = canManage ? "button" : "div";
@@ -501,31 +507,48 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                     <Card
                       href={detailHref(item.id)}
                       key={item.id}
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 @container w-full space-y-3 overflow-hidden rounded-2xl border p-5 shadow-2xs transition-colors"
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors outline-none focus-visible:ring-2"
                     >
-                      {/* Thẻ hẹp: nhãn giai đoạn xuống dưới để tên cơ hội không bị cắt cụt. */}
-                      <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
-                        <CardLink
-                          type={canManage ? "button" : undefined}
-                          disabled={!can("CrmOpportunity.Read")}
-                          onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
-                          className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
-                        >
-                          <TruncatedText
-                            text={item.name}
-                            lines={2}
-                            className="text-foreground text-base leading-snug font-bold tracking-tight"
+                      <CardLink
+                        type={canManage ? "button" : undefined}
+                        disabled={!can("CrmOpportunity.Read")}
+                        onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
+                        className="focus-visible:ring-ring flex w-full cursor-pointer flex-col gap-3.5 rounded-lg text-left outline-none focus-visible:ring-2"
+                      >
+                        {/* Thẻ hẹp: giá trị xuống dưới để tên cơ hội không bị cắt cụt. */}
+                        <div className="flex w-full flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
+                          <CrmCardHeading
+                            need={need}
+                            name={item.name}
+                            company={item.partnerName || item.leadCompanyName}
                           />
-                          <TruncatedText
-                            text={item.partnerName || item.leadCompanyName || "—"}
-                            lines={2}
-                            className="text-muted-foreground text-xs"
+                          <CrmCardValue
+                            label={t("opportunities.fields.expectedValue")}
+                            value={item.expectedValue}
                           />
-                        </CardLink>
-                        <div className="flex shrink-0 flex-wrap items-center gap-2 @min-[28rem]:flex-col @min-[28rem]:items-end">
-                          <StatusBadge tone={CRM_STAGE_TONE[stage]} className="whitespace-nowrap">
-                            {t(`enums.stage.${stage}`)}
-                          </StatusBadge>
+                        </div>
+
+                        <CrmStageRow stage={stage} probability={item.probability} />
+                      </CardLink>
+
+                      <CrmCardFooter owner={item}>
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+                          {!isClosed && item.expectedCloseDate && (
+                            <span className="text-muted-foreground inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums">
+                              <CalendarClock className="size-3.5 shrink-0" aria-hidden />
+                              <span className="sr-only">
+                                {t("opportunities.fields.expectedCloseDate")}:
+                              </span>
+                              {formatCrmDate(item.expectedCloseDate)}
+                            </span>
+                          )}
+                          <TruncatedText
+                            text={[needLabel, t(`enums.opportunityType.${item.opportunityType}`)]
+                              .filter(Boolean)
+                              .join(" · ")}
+                            lines={1}
+                            className="text-muted-foreground min-w-0"
+                          />
                           <Can policy="CrmOpportunity.Delete" when={canManage}>
                             <AppButton
                               size="sm"
@@ -537,53 +560,7 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                             </AppButton>
                           </Can>
                         </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}>
-                          {t(`enums.opportunityType.${item.opportunityType}`)}
-                        </StatusBadge>
-                        {needLabel && (
-                          <StatusBadge
-                            tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
-                            className="max-w-full min-w-0"
-                          >
-                            <TruncatedText text={needLabel} lines={1} />
-                          </StatusBadge>
-                        )}
-                      </div>
-
-                      <CardLink
-                        type={canManage ? "button" : undefined}
-                        disabled={!can("CrmOpportunity.Read")}
-                        onClick={canManage ? () => router.push(detailHref(item.id)) : undefined}
-                        className="focus-visible:ring-ring w-full cursor-pointer text-left outline-none focus-visible:ring-2"
-                      >
-                        <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">
-                          <div className="space-y-0.5">
-                            <dt className="text-muted-foreground">
-                              {t("opportunities.fields.expectedValue")}
-                            </dt>
-                            <dd className="text-foreground text-sm font-extrabold tabular-nums">
-                              {formatVndCurrency(item.expectedValue)}
-                            </dd>
-                          </div>
-                          <div className="space-y-0.5">
-                            <dt className="text-muted-foreground">
-                              {t("opportunities.fields.probability")}
-                            </dt>
-                            <dd className="text-foreground text-sm font-semibold tabular-nums">
-                              {item.probability}%
-                            </dd>
-                          </div>
-                          <div className="min-w-0 space-y-0.5">
-                            <dt className="text-muted-foreground">{t("leads.fields.owner")}</dt>
-                            <dd className="text-foreground font-semibold">
-                              <TruncatedText text={item.ownerName || "—"} lines={1} />
-                            </dd>
-                          </div>
-                        </dl>
-                      </CardLink>
+                      </CrmCardFooter>
                     </Card>
                   );
                 })}

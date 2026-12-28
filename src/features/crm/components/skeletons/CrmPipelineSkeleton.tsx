@@ -1,5 +1,6 @@
 import { Skeleton, SkeletonStatus } from "@/shared/components";
 import {
+  CrmCardHeadingSkeleton,
   CrmKpiCardsSkeleton,
   CrmPaginationSkeleton,
   CrmToolbarSkeleton,
@@ -59,29 +60,28 @@ export const CrmOpportunityCardsSkeleton = ({ readOnly = false }: { readOnly?: b
       {times(6).map((idx) => (
         <div
           key={idx}
-          className="border-border bg-card @container space-y-3 rounded-2xl border p-5 shadow-2xs"
+          className="border-border bg-card border-t-brand/50 @container flex flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs"
         >
           <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <Skeleton className="h-5.5 w-48 max-w-full" />
-              <Skeleton className="h-4 w-32" />
+            <CrmCardHeadingSkeleton />
+            <div className="flex shrink-0 flex-col gap-0.5 @min-[28rem]:items-end">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-6 w-24" />
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2 @min-[28rem]:flex-col @min-[28rem]:items-end">
-              <Skeleton className="h-6 w-20 rounded-full" />
+          </div>
+          <div className="flex min-h-6 items-center justify-between gap-4">
+            <Skeleton className="h-5.5 w-28 rounded-full" />
+            <Skeleton className="h-4 w-44" />
+          </div>
+          <div className="border-border/70 mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-3">
+            <div className="flex items-center gap-2">
+              <Skeleton className="size-7 rounded-full" />
+              <Skeleton className="h-4 w-28" />
+            </div>
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-4 w-32" />
               {!readOnly && <Skeleton className="h-8 w-16 rounded-full" />}
             </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="h-6 w-24 rounded-full" />
-          </div>
-          <div className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 @min-[24rem]:grid-cols-3">
-            {times(3).map((cell) => (
-              <div key={cell} className="min-w-0 space-y-0.5">
-                <Skeleton className="h-4 w-16 max-w-full" />
-                <Skeleton className="h-5 w-20 max-w-full" />
-              </div>
-            ))}
           </div>
         </div>
       ))}

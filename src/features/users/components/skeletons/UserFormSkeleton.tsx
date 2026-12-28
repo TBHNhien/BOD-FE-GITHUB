@@ -22,9 +22,15 @@ const FieldSkeleton = () => (
 );
 
 /** Khớp `UserFormFields`: thẻ Tài khoản (lưới 2 cột) + thẻ Quyền truy cập (vai trò + công tắc trạng thái). */
-export const UserFormSkeleton = () => (
+export const UserFormSkeleton = ({ hasAvatar = false }: { hasAvatar?: boolean }) => (
   <SkeletonStatus label="Đang tải thông tin người dùng..." className="space-y-5">
     <FormSectionSkeleton>
+      {hasAvatar && (
+        <div className="space-y-1.5">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="h-20 w-full rounded-xl" />
+        </div>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         {Array.from({ length: 4 }).map((_, idx) => (
           <FieldSkeleton key={idx} />

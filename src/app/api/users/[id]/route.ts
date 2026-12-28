@@ -23,6 +23,7 @@ interface BackendUserDetail {
   phoneNumber?: string | null;
   managerId?: number | null;
   status?: boolean | string | null;
+  avatar?: { id?: number | null } | null;
   userRoles?: BackendUserRole[] | null;
   createdAt?: string | null;
 }
@@ -69,6 +70,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
         phoneNumber: raw.phoneNumber?.trim() || null,
         managerId: typeof raw.managerId === "number" ? raw.managerId : null,
         status: toVerified(raw.status),
+        avatarFileId: raw.avatar?.id ?? null,
         userRoles: mapRoles(raw.userRoles),
         createdAt: raw.createdAt ?? null,
       };

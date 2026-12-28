@@ -2210,6 +2210,31 @@
               }
             },
             {
+              "key": "crmLists",
+              "title": "Danh Sách Lead, Opty Và Won",
+              "chart": "list",
+              "input": [
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Lead (ưu tiên, nhu cầu, liên hệ, nguồn)",
+                "Cấu Hình Hệ Thống → Quản Lý CRM → Opty (giá trị dự kiến, giai đoạn, xác suất, ngày dự kiến chốt)"
+              ],
+              "formula": "Mỗi thẻ là một bản ghi, hiển thị trực tiếp, không cộng dồn",
+              "calc": [
+                "Icon trước tên cho biết loại nhu cầu. Chỉ trạng thái và mức ưu tiên Cao có màu, thông tin còn lại để màu trung tính.",
+                "Lead: mức ưu tiên có hình lá cờ (chỉ mức Cao tô đỏ). Có số điện thoại thì hiện nút Gọi, có email thì hiện nút Gửi Mail; không có liên hệ thì ẩn cả khối. Góc dưới phải là nguồn, lĩnh vực và ngày tạo.",
+                "Opty: nhãn màu là giai đoạn. Cơ hội đang mở có thêm thanh 4 đoạn (4 giai đoạn mở) và xác suất; đã Chốt thắng hoặc Không thành công thì chỉ còn nhãn.",
+                "Won: số màu xanh là giá trị chốt, bên dưới là ngày chốt.",
+                "Chưa nhập giá trị thì hiện \"Chưa có giá trị\" thay cho 0 đ.",
+                "Ảnh người phụ trách lấy từ Cấu Hình Hệ Thống → Tài Khoản → chọn tài khoản → Ảnh đại diện. Chưa có ảnh thì hiện chữ viết tắt của tên."
+              ],
+              "example": {
+                "inputs": [["Opty Công ty A", "2 tỷ, Gửi báo giá, xác suất 60%"]],
+                "outputs": [
+                  ["Thanh giai đoạn", "3/4 đoạn", 3],
+                  ["Giá trị dự kiến", "2 tỷ", 2]
+                ]
+              }
+            },
+            {
               "key": "closeWon",
               "title": "Khi Bấm Chốt Thắng, Hệ Thống Tự Làm Gì",
               "chart": "list",

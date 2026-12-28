@@ -2293,6 +2293,18 @@
       "roleUnmatched": "Chi tiết chưa khớp vai trò trong danh mục đang hoạt động — hãy chọn lại.",
       "readOnly": "Chỉ xem thông tin. Cần User.Update để chỉnh sửa."
     },
+    "avatar": {
+      "title": "Ảnh đại diện",
+      "hint": "PNG, JPG, WEBP hoặc GIF; tối đa 5 MB. Chọn ảnh là lưu ngay.",
+      "upload": "Tải ảnh lên",
+      "replace": "Thay ảnh",
+      "remove": "Xoá ảnh",
+      "invalidType": "Chọn ảnh PNG, JPG, WEBP hoặc GIF.",
+      "tooLarge": "Ảnh tối đa 5 MB.",
+      "saved": "Đã cập nhật ảnh đại diện.",
+      "removed": "Đã xoá ảnh đại diện.",
+      "deleteTitle": "Xoá ảnh đại diện?"
+    },
     "sections": {
       "accountTitle": "Thông Tin Tài Khoản",
       "accountDescription": "Định danh đăng nhập và thông tin cá nhân cơ bản.",
@@ -3023,6 +3035,7 @@
       "partners": "Đối Tác"
     },
     "common": {
+      "noOwner": "Chưa có người phụ trách",
       "all": "Tất Cả",
       "filter": "Bộ Lọc",
       "filterWithCount": "Bộ Lọc ({count})",
@@ -3215,7 +3228,8 @@
       "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
       "emptyDescription": "Không tìm thấy Lead nào khớp với điều kiện lọc hiện tại.",
       "backToList": "Quay Lại Danh Sách Lead",
-      "infoSection": "Thông Tin Liên Hệ",
+      "quickCall": "Gọi",
+      "quickEmail": "Gửi Mail",
       "classificationSection": "Phân Loại",
       "needAndNotes": "Nhu Cầu & Ghi Chú",
       "linkedOpportunities": "Cơ Hội Đã Chuyển Đổi",
@@ -3423,6 +3437,8 @@
         "createdAtOpty": "Ngày Tạo / Ngày Chuyển Từ Lead"
       },
       "dealsCount": "{count} Cơ Hội",
+      "closedOn": "Chốt {date}",
+      "noValue": "Chưa có giá trị",
       "probabilityShort": "Xác Suất {value}%",
       "stepStatus": {
         "done": "Hoàn Thành",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { ImagePlus, Trash2, Upload, type LucideIcon } from "lucide-react";
 import { AppButton } from "../data-display/AppButton";
 import { EntityLogo } from "../data-display/EntityLogo";
@@ -18,6 +18,8 @@ export interface LogoUploadFieldProps {
   /** File chọn tạm ở chế độ tạo mới (chưa upload lên server). */
   pendingFile?: File | null;
   fallbackIcon?: LucideIcon;
+  /** Thay ô xem trước mặc định (vd: ảnh đại diện tròn). */
+  preview?: ReactNode;
   alt: string;
   disabled?: boolean;
   loading?: boolean;
@@ -36,6 +38,7 @@ export const LogoUploadField = ({
   currentUrl,
   pendingFile = null,
   fallbackIcon = ImagePlus,
+  preview,
   alt,
   disabled = false,
   loading = false,
@@ -81,7 +84,9 @@ export const LogoUploadField = ({
     <div className="space-y-1.5">
       <p className="text-foreground text-sm font-medium">{label}</p>
       <div className="border-border bg-muted/20 flex flex-wrap items-center gap-3.5 rounded-xl border p-3">
-        <EntityLogo src={effectiveUrl} alt={alt} fallbackIcon={fallbackIcon} size="lg" />
+        {preview ?? (
+          <EntityLogo src={effectiveUrl} alt={alt} fallbackIcon={fallbackIcon} size="lg" />
+        )}
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <input

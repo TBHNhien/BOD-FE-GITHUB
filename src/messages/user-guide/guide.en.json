@@ -2213,6 +2213,31 @@
               }
             },
             {
+              "key": "crmLists",
+              "title": "Lead, Opty And Won Lists",
+              "chart": "list",
+              "input": [
+                "System Settings → CRM Management → Lead (priority, need, contact, source)",
+                "System Settings → CRM Management → Opty (expected value, stage, probability, expected close date)"
+              ],
+              "formula": "Each card is one record, shown as entered, with no totals",
+              "calc": [
+                "The icon before the name shows the need type. Only the status and High priority use colour; everything else stays neutral.",
+                "Lead: the priority carries a flag (only High is red). A phone number adds a Call button and an email adds a Send Email button; the block is hidden when there is no contact. The bottom right shows source, industry and created date.",
+                "Opty: the coloured label is the stage. Open opportunities also show a 4-part bar (the 4 open stages) and the probability; Closed Won and Closed Lost show the label only.",
+                "Won: the green figure is the closed value, with the closed date below.",
+                "When no value has been entered, the card shows \"No value yet\" instead of 0 đ.",
+                "The owner photo comes from System Settings → Accounts → select an account → Profile photo. Without a photo, the card shows the initials."
+              ],
+              "example": {
+                "inputs": [["Opty Company A", "2 bn, Quotation Sent, probability 60%"]],
+                "outputs": [
+                  ["Stage bar", "3 of 4 parts", 3],
+                  ["Expected value", "2 bn", 2]
+                ]
+              }
+            },
+            {
               "key": "closeWon",
               "title": "What The System Does On Close Won",
               "chart": "list",

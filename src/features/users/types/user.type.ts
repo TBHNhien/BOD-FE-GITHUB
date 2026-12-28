@@ -41,6 +41,7 @@ export interface UserDetail {
   fullName: string;
   phoneNumber: string | null;
   status: boolean;
+  avatarFileId: number | null;
   userRoles: UserRoleRef[];
   createdAt: string | null;
 }

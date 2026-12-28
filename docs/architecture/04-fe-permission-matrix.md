@@ -237,6 +237,8 @@ Cross-module: khối **Sơ đồ tổ chức** trên `/overview/hr` cũng gọi 
 | **Tạo tài khoản** + gán 1 role     | `POST /users` (+ `GET /roles`)             | `User.Create` (+ `Role.ReadAll`) | ẩn nút / trang; thiếu role catalog → khoá tạo                      |
 | **Lưu** (metadata + role + status) | `PATCH /users/{id}`                        | `User.Update`                    | form chỉ xem, ẩn Lưu                                               |
 | **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết                 |
+| **Tải / thay / xoá ảnh đại diện**  | `POST` / `DELETE /users/{id}/avatar`       | `User.Update`                    | chỉ hiển thị ảnh; user hệ thống `id=1` cũng chỉ xem                |
+| Xem ảnh đại diện (cả thẻ CRM)      | `GET /users/{id}/avatar`                   | Đã đăng nhập                     | 404 → hiện chữ viết tắt của tên                                    |
 | **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập    |
 
 `userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. Không còn field `managerId` trên form/payload. PATCH luôn gửi `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username rồi mở chi tiết. Toast success lấy `message` từ BE. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.

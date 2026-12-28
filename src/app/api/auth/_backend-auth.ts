@@ -4,6 +4,7 @@ import { BackendApiPaths } from "@/shared/api/api-routes";
 import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME, type AuthUser } from "@/shared/auth/auth.types";
 import { ENV, getServerEnv } from "@/shared/config/env";
 import type { ApiResponse } from "@/shared/types/api.type";
+import { getUserAvatarUrl } from "@/shared/utils/user-avatar";
 
 type CookieStore = Awaited<ReturnType<typeof cookies>>;
 
@@ -43,7 +44,7 @@ export interface BackendMeData {
   firstName?: string | null;
   lastName?: string | null;
   avatar?: {
-    filePath?: string | null;
+    id?: number | null;
   } | null;
   userRoles?: BackendUserRoleDto[] | null;
   userGroupRoles?: BackendUserGroupRoleDto[] | null;
@@ -150,19 +151,6 @@ export const clearAuthCookies = (cookieStore: CookieStore): void => {
   cookieStore.delete(REFRESH_COOKIE_NAME);
 };
 
-export const computeInitials = (fullName: string): string => {
-  const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) {
-    return "MB";
-  }
-  if (parts.length === 1) {
-    return parts[0].slice(0, 2).toUpperCase();
-  }
-  const firstChar = parts[0][0] ?? "";
-  const lastChar = parts[parts.length - 1][0] ?? "";
-  return `${firstChar}${lastChar}`.toUpperCase();
-};
-
 const resolveFullName = (me: BackendMeData): string => {
   const direct = me.fullName?.trim();
   if (direct) {
@@ -199,9 +187,8 @@ export const mapBackendMeToAuthUser = (
     id: String(me.id),
     username: me.username?.trim() || undefined,
     fullName,
-    initials: computeInitials(fullName),
     email: me.email?.trim() || "",
-    avatarUrl: me.avatar?.filePath ?? null,
+    avatarUrl: getUserAvatarUrl(me.id, me.avatar?.id),
     roleName,
     isSuperAdmin,
     allowedPolicyCodes,

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2 } from "lucide-react";
+import { CalendarCheck2, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -16,18 +16,16 @@ import {
   FilterSelect,
   FilterToolbar,
   SettingsSectionPage,
-  StatusBadge,
   TruncatedText,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_LEAD_NEED_TYPES,
   CRM_OPPORTUNITY_TYPES,
-  CRM_STAGE_TONE,
-  normalizeCrmStage,
   normalizeLeadNeedType,
 } from "../constants/crm.constants";
+import { CrmCardFooter, CrmCardHeading, CrmCardValue } from "../components/CrmListCardParts";
+import { formatCrmDate } from "../components/crm-ui";
 import { CrmClosedWonCardsSkeleton } from "../components/skeletons/CrmClosedWonListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
@@ -135,7 +133,6 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                   const needLabel = need
                     ? t(`enums.leadNeed.${need}`)
                     : item.needDescriptionLabel || null;
-                  const stage = normalizeCrmStage(item.stage);
                   return (
                     <button
                       key={item.id}
@@ -148,58 +145,40 @@ export const CrmClosedWonListView = ({ mode = "view" }: { mode?: "view" | "manag
                             : PATHS.CRM.CLOSED_WON_DETAIL(item.id),
                         )
                       }
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring border-t-brand/50 @container flex w-full cursor-pointer flex-col gap-3.5 rounded-2xl border border-t-2 p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 disabled:cursor-default"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 flex-1 space-y-0.5">
-                          <TruncatedText
-                            text={item.name}
-                            lines={1}
-                            className="text-foreground text-base leading-snug font-bold tracking-tight"
-                          />
-                          <TruncatedText
-                            text={item.partnerName || item.leadCompanyName || "—"}
-                            lines={1}
-                            className="text-muted-foreground text-xs font-medium"
-                          />
-                          {Boolean(needLabel) && (
-                            <p className="text-muted-foreground truncate text-xs">
-                              {t("leads.fields.needDescription")}:{" "}
-                              <span className="text-foreground font-medium">{needLabel}</span>
-                            </p>
-                          )}
-                        </div>
-                        <StatusBadge
-                          tone={CRM_STAGE_TONE[stage]}
-                          className="shrink-0 whitespace-nowrap"
-                        >
-                          {t(`enums.stage.${stage}`)}
-                        </StatusBadge>
+                      <div className="flex w-full flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
+                        <CrmCardHeading
+                          need={need}
+                          name={item.name}
+                          company={item.partnerName || item.leadCompanyName}
+                        />
+                        <CrmCardValue
+                          label={t("opportunities.fields.finalValue")}
+                          value={item.expectedValue}
+                          tone="success"
+                        />
                       </div>
-                      <dl className="border-border/70 grid grid-cols-2 gap-3 border-t pt-3 text-xs @min-[24rem]:grid-cols-3">
-                        <div className="min-w-0 space-y-0.5">
-                          <dt className="text-muted-foreground">
-                            {t("opportunities.fields.expectedValue")}
-                          </dt>
-                          <dd className="text-foreground text-sm font-bold tabular-nums">
-                            {formatVndCurrency(item.expectedValue)}
-                          </dd>
+                      <CrmCardFooter owner={item}>
+                        <div className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+                          {item.closedAt && (
+                            <span className="text-foreground inline-flex items-center gap-1.5 font-medium whitespace-nowrap tabular-nums">
+                              <CalendarCheck2
+                                className="text-muted-foreground size-3.5 shrink-0"
+                                aria-hidden
+                              />
+                              {t("opportunities.closedOn", { date: formatCrmDate(item.closedAt) })}
+                            </span>
+                          )}
+                          <TruncatedText
+                            text={[needLabel, t(`enums.opportunityType.${item.opportunityType}`)]
+                              .filter(Boolean)
+                              .join(" · ")}
+                            lines={1}
+                            className="min-w-0"
+                          />
                         </div>
-                        <div className="min-w-0 space-y-0.5">
-                          <dt className="text-muted-foreground">{t("leads.fields.owner")}</dt>
-                          <dd className="text-foreground font-semibold">
-                            <TruncatedText text={item.ownerName || "—"} lines={1} />
-                          </dd>
-                        </div>
-                        <div className="min-w-0 space-y-0.5">
-                          <dt className="text-muted-foreground">
-                            {t("opportunities.fields.type")}
-                          </dt>
-                          <dd className="text-foreground font-semibold">
-                            {t(`enums.opportunityType.${item.opportunityType}`)}
-                          </dd>
-                        </div>
-                      </dl>
+                      </CrmCardFooter>
                     </button>
                   );
                 })}

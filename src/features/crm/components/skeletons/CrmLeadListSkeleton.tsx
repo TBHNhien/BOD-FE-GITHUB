@@ -1,5 +1,6 @@
 import { Skeleton, SkeletonStatus } from "@/shared/components";
 import {
+  CrmCardHeadingSkeleton,
   CrmKpiCardsSkeleton,
   CrmPaginationSkeleton,
   CrmToolbarSkeleton,
@@ -14,40 +15,29 @@ const LeadCardsShape = () => (
       {times(6).map((idx) => (
         <div
           key={idx}
-          className="border-border bg-card @container space-y-3 rounded-2xl border p-5 shadow-2xs"
+          className="border-border bg-card border-t-brand/50 @container flex flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs"
         >
           <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
-            <div className="min-w-0 flex-1 space-y-1">
-              <Skeleton className="h-5.5 w-48 max-w-full" />
-              <Skeleton className="h-4 w-36 max-w-full" />
-            </div>
+            <CrmCardHeadingSkeleton />
             <div className="flex shrink-0 items-center gap-1.5">
               <Skeleton className="h-6 w-20 rounded-full" />
               <Skeleton className="h-6 w-24 rounded-full" />
             </div>
           </div>
-          <div className="border-border/70 space-y-3 border-t pt-3">
-            <div className="space-y-1.5">
-              <Skeleton className="h-3.5 w-28" />
-              <div className="grid grid-cols-2 gap-3 @min-[24rem]:grid-cols-3">
-                {times(3).map((cell) => (
-                  <div key={cell} className="min-w-0 space-y-0.5">
-                    <Skeleton className="h-3.5 w-14" />
-                    <Skeleton className="h-4 w-20 max-w-full" />
-                  </div>
-                ))}
-              </div>
+          <div className="flex items-center gap-1.5">
+            <Skeleton className="h-5.5 w-16 rounded-full" />
+            <Skeleton className="h-4 w-20" />
+          </div>
+          <div className="bg-muted/60 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 rounded-xl px-3.5 py-2.5">
+            <Skeleton className="h-5 w-48 max-w-full" />
+            <Skeleton className="h-8 w-18 rounded-full max-sm:h-11" />
+          </div>
+          <div className="border-border/70 mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-3">
+            <div className="flex items-center gap-2">
+              <Skeleton className="size-7 rounded-full" />
+              <Skeleton className="h-4 w-28" />
             </div>
-            <div className="border-border/60 space-y-1.5 border-t border-dashed pt-2.5">
-              <Skeleton className="h-3.5 w-20" />
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <Skeleton className="h-5.5 w-16 rounded-full" />
-                  <Skeleton className="h-5.5 w-16 rounded-full" />
-                </div>
-                <Skeleton className="h-4 w-28" />
-              </div>
-            </div>
+            <Skeleton className="h-4 w-36" />
           </div>
         </div>
       ))}

@@ -2293,6 +2293,18 @@
       "roleUnmatched": "Detail roles do not match an active catalog role — pick one again.",
       "readOnly": "View only. User.Update is required to edit."
     },
+    "avatar": {
+      "title": "Profile photo",
+      "hint": "PNG, JPG, WEBP or GIF; up to 5 MB. Saved as soon as you choose it.",
+      "upload": "Upload photo",
+      "replace": "Replace photo",
+      "remove": "Remove photo",
+      "invalidType": "Choose a PNG, JPG, WEBP or GIF image.",
+      "tooLarge": "The photo must be 5 MB or smaller.",
+      "saved": "Profile photo updated.",
+      "removed": "Profile photo removed.",
+      "deleteTitle": "Remove the profile photo?"
+    },
     "sections": {
       "accountTitle": "Account Details",
       "accountDescription": "Login identity and basic personal fields.",
@@ -3023,6 +3035,7 @@
       "partners": "Partners"
     },
     "common": {
+      "noOwner": "No owner yet",
       "all": "All",
       "filter": "Filter",
       "filterWithCount": "Filter ({count})",
@@ -3215,7 +3228,8 @@
       "emptyTitle": "No Leads Found",
       "emptyDescription": "No leads match the current filters.",
       "backToList": "Back to leads",
-      "infoSection": "Contact Info",
+      "quickCall": "Call",
+      "quickEmail": "Send Email",
       "classificationSection": "Classification",
       "needAndNotes": "Requirements & Notes",
       "linkedOpportunities": "Converted Opportunities",
@@ -3423,6 +3437,8 @@
         "createdAtOpty": "Created / Converted From Lead Date"
       },
       "dealsCount": "{count} deals",
+      "closedOn": "Closed {date}",
+      "noValue": "No value yet",
       "probabilityShort": "Probability {value}%",
       "stepStatus": {
         "done": "Completed",

@@ -154,5 +154,6 @@ export {
   resolveProjectDisplayLogoUrl,
   type EntityLogoProps,
 } from "./data-display/EntityLogo";
+export { UserAvatar } from "./data-display/UserAvatar";
 export { LogoUploadField, type LogoUploadFieldProps } from "./form/LogoUploadField";
 export { KpiTile, type KpiTileTone } from "./data-display/KpiTile";

@@ -100,6 +100,7 @@ export interface CrmLeadListItem extends CrmHasIndustries {
   status: CrmLeadStatus;
   ownerUserId: number | null;
   ownerName: string | null;
+  ownerAvatarFileId?: number | null;
   partnerId: number | null;
   partnerCode: string | null;
   partnerName: string | null;
@@ -312,8 +313,10 @@ export interface CrmOpportunityListItem {
   weightedValue: number;
   probability: number;
   expectedCloseDate: string | null;
+  closedAt?: string | null;
   ownerUserId?: number | null;
   ownerName: string | null;
+  ownerAvatarFileId?: number | null;
 }
 
 export interface CrmPipelineColumn {

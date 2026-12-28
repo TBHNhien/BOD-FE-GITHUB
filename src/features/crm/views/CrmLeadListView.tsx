@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpDown, Plus, UserPlus } from "lucide-react";
+import { ArrowUpDown, Flag, Mail, Phone, Plus, User, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -23,26 +23,29 @@ import {
   TruncatedText,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import {
   CRM_LEAD_NEED_TYPES,
   CRM_LEAD_PRIORITIES,
   CRM_LEAD_SOURCES,
   CRM_LEAD_STATUSES,
-  CRM_NEED_TYPE_TONE,
-  CRM_PRIORITY_TONE,
   formatIndustryNames,
   normalizeLeadNeedType,
-  resolveCustomerStatusTone,
 } from "../constants/crm.constants";
 import { LeadStatusBadge } from "../components/LeadStatusBadge";
-import { CrmKpiCard } from "../components/crm-ui";
+import { CrmCardFooter, CrmCardHeading } from "../components/CrmListCardParts";
+import { CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import {
   CrmLeadCardsSkeleton,
   CrmLeadKpiSkeleton,
 } from "../components/skeletons/CrmLeadListSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
+
+/** Liên kết `tel:` / `mailto:` cùng hình viên thuốc với `AppButton` outline (AppButton chưa bọc được thẻ `a`). */
+const QUICK_CONTACT_CLASS =
+  "border-border bg-card text-foreground hover:border-primary/35 hover:bg-muted/70 focus-visible:ring-ring inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 max-sm:h-11";
 
 const LEAD_SORT_VALUES = [
   "createdAt:desc",
@@ -270,44 +273,36 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
               const needLabel = normalizedNeed
                 ? t(`enums.leadNeed.${normalizedNeed}`)
                 : lead.needDescriptionLabel || null;
-              const contactChannelLabel = lead.phone
-                ? t("leads.fields.phone")
-                : lead.email
-                  ? t("leads.fields.email")
-                  : t("leads.fields.phone");
-              const contactChannelValue = lead.phone || lead.email || "—";
+              const industryNames = formatIndustryNames(lead);
+              const contactChannel = lead.phone || lead.email;
+              const ChannelIcon = lead.phone ? Phone : Mail;
+
+              const canOpen = can("CrmLead.Read");
+              const openDetail = () => router.push(detailHref(lead.id));
 
               return (
-                <button
+                <article
                   key={lead.id}
-                  type="button"
-                  disabled={!can("CrmLead.Read")}
-                  onClick={() => router.push(detailHref(lead.id))}
-                  className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring @container flex w-full cursor-pointer flex-col justify-between gap-3.5 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+                  onClick={canOpen ? openDetail : undefined}
+                  className={cn(
+                    "border-border bg-card border-t-brand/50 @container flex w-full flex-col gap-3.5 rounded-2xl border border-t-2 p-5 shadow-2xs transition-colors",
+                    canOpen && "hover:border-primary/40 hover:bg-muted/30 cursor-pointer",
+                  )}
                 >
                   {/* Thẻ hẹp: nhãn xuống dưới tên để tên Lead không bị cắt cụt. */}
                   <div className="flex flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <TruncatedText
-                        text={lead.name || lead.companyName}
-                        lines={2}
-                        className="text-foreground text-base leading-snug font-bold tracking-tight"
-                      />
-                      {Boolean(lead.name) && lead.name !== lead.companyName && (
-                        <TruncatedText
-                          text={lead.companyName}
-                          lines={2}
-                          className="text-muted-foreground text-xs font-medium"
-                        />
-                      )}
-                    </div>
+                    <CrmCardHeading
+                      need={normalizedNeed}
+                      name={lead.name || lead.companyName}
+                      company={
+                        lead.name !== lead.companyName && lead.name ? lead.companyName : null
+                      }
+                      onOpen={canOpen ? openDetail : undefined}
+                    />
                     <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                       {/* Khách hàng Nháp được tạo kèm mọi Lead mới, badge này không mang thông tin nên ẩn. */}
                       {Boolean(lead.partnerStatus) && lead.partnerStatus !== "DRAFT" && (
-                        <StatusBadge
-                          tone={resolveCustomerStatusTone(lead.partnerStatus!)}
-                          className="whitespace-nowrap"
-                        >
+                        <StatusBadge className="whitespace-nowrap">
                           {lead.partnerStatus === "ACTIVE" || lead.partnerStatus === "INACTIVE"
                             ? t(`customers.statusOptions.${lead.partnerStatus}`)
                             : lead.partnerStatus}
@@ -321,79 +316,82 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
                     </div>
                   </div>
 
-                  <div className="border-border/70 space-y-3 border-t pt-3">
-                    <div className="space-y-1.5">
-                      <p className="text-muted-foreground text-[11px] font-semibold tracking-wide">
-                        {t("leads.infoSection")}
-                      </p>
-                      <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs @min-[24rem]:grid-cols-3">
-                        <div className="min-w-0 space-y-0.5">
-                          <dt className="text-muted-foreground whitespace-nowrap">
-                            {t("leads.fields.contactName")}
-                          </dt>
-                          <dd className="text-foreground font-semibold">
-                            <TruncatedText text={lead.contactName || "—"} lines={1} />
-                          </dd>
-                        </div>
-                        <div className="min-w-0 space-y-0.5">
-                          <dt className="text-muted-foreground whitespace-nowrap">
-                            {contactChannelLabel}
-                          </dt>
-                          <dd className="text-foreground font-semibold tabular-nums">
-                            <TruncatedText text={contactChannelValue} lines={1} />
-                          </dd>
-                        </div>
-                        <div className="col-span-2 min-w-0 space-y-0.5 @min-[24rem]:col-span-1">
-                          <dt className="text-muted-foreground whitespace-nowrap">
-                            {t("leads.fields.owner")}
-                          </dt>
-                          <dd className="text-foreground font-semibold">
-                            <TruncatedText text={lead.ownerName || "—"} lines={1} />
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
+                  <div className="text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
+                    {/* Chỉ mức Cao mới tô màu để nổi lên giữa danh sách. */}
+                    <StatusBadge
+                      tone={lead.priority === "HIGH" ? "danger" : "neutral"}
+                      className="whitespace-nowrap"
+                    >
+                      <Flag className="size-3" aria-hidden />
+                      <span className="sr-only">{t("leads.fields.priority")}:</span>
+                      {t(`enums.priority.${lead.priority}`)}
+                    </StatusBadge>
+                    {needLabel && <TruncatedText text={needLabel} lines={1} className="min-w-0" />}
+                  </div>
 
-                    <div className="border-border/60 space-y-1.5 border-t border-dashed pt-2.5">
-                      <p className="text-muted-foreground text-[11px] font-semibold tracking-wide">
-                        {t("leads.classificationSection")}
-                      </p>
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          {needLabel && (
-                            <StatusBadge
-                              tone={normalizedNeed ? CRM_NEED_TYPE_TONE[normalizedNeed] : "neutral"}
-                              className="whitespace-nowrap"
-                            >
-                              {needLabel}
-                            </StatusBadge>
-                          )}
-                          <StatusBadge
-                            tone={CRM_PRIORITY_TONE[lead.priority]}
-                            className="whitespace-nowrap"
-                          >
-                            {t(`enums.priority.${lead.priority}`)}
-                          </StatusBadge>
-                        </div>
-                        <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 truncate">
-                          <span className="text-foreground shrink-0 font-medium whitespace-nowrap">
-                            {t(`enums.leadSource.${lead.source}`)}
+                  {Boolean(lead.contactName || contactChannel) && (
+                    <div className="bg-muted/60 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 rounded-xl px-3.5 py-2.5">
+                      <div className="text-foreground flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-semibold">
+                        {lead.contactName && (
+                          <span className="inline-flex max-w-full min-w-0 items-center gap-1.5">
+                            <User className="text-muted-foreground size-4 shrink-0" aria-hidden />
+                            <TruncatedText text={lead.contactName} lines={1} />
                           </span>
-                          {Boolean(formatIndustryNames(lead)) && (
-                            <>
-                              <span aria-hidden>·</span>
-                              <TruncatedText
-                                text={formatIndustryNames(lead)}
-                                lines={1}
-                                className="min-w-0"
-                              />
-                            </>
-                          )}
-                        </div>
+                        )}
+                        {contactChannel && (
+                          <span className="inline-flex max-w-full min-w-0 items-center gap-1.5 tabular-nums">
+                            <ChannelIcon
+                              className="text-muted-foreground size-4 shrink-0"
+                              aria-hidden
+                            />
+                            <TruncatedText text={contactChannel} lines={1} />
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {lead.phone && (
+                          <a
+                            href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`}
+                            onClick={(event) => event.stopPropagation()}
+                            className={QUICK_CONTACT_CLASS}
+                          >
+                            <Phone className="size-3.5" aria-hidden />
+                            {t("leads.quickCall")}
+                          </a>
+                        )}
+                        {lead.email && (
+                          <a
+                            href={`mailto:${lead.email}`}
+                            onClick={(event) => event.stopPropagation()}
+                            className={QUICK_CONTACT_CLASS}
+                          >
+                            <Mail className="size-3.5" aria-hidden />
+                            {t("leads.quickEmail")}
+                          </a>
+                        )}
                       </div>
                     </div>
-                  </div>
-                </button>
+                  )}
+
+                  <CrmCardFooter owner={lead}>
+                    <div className="text-muted-foreground flex min-w-0 items-center gap-1.5">
+                      <span className="shrink-0 whitespace-nowrap">
+                        {t(`enums.leadSource.${lead.source}`)}
+                      </span>
+                      {Boolean(industryNames) && (
+                        <>
+                          <span aria-hidden>·</span>
+                          <TruncatedText text={industryNames} lines={1} className="min-w-0" />
+                        </>
+                      )}
+                      <span aria-hidden>·</span>
+                      <span className="shrink-0 whitespace-nowrap tabular-nums">
+                        <span className="sr-only">{t("leads.fields.createdAt")}: </span>
+                        {formatCrmDate(lead.createdAt)}
+                      </span>
+                    </div>
+                  </CrmCardFooter>
+                </article>
               );
             })}
           </section>

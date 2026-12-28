@@ -38,6 +38,7 @@ export const ApiRouters = {
   USERS: {
     ROOT: "/api/users",
     DETAIL: (id: string | number) => `/api/users/${id}`,
+    AVATAR: (id: string | number) => `/api/users/${id}/avatar`,
     OPTIONS: "/api/users/options",
   },
   DASHBOARD: {
@@ -368,6 +369,7 @@ export const BackendApiPaths = {
   USERS: {
     ROOT: "/users",
     DETAIL: (id: string | number) => `/users/${id}`,
+    AVATAR: (id: string | number) => `/users/${id}/avatar`,
   },
   DASHBOARD: {
     OVERVIEW: "/api/v1/dashboard/executive/overview",

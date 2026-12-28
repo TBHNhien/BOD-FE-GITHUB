@@ -16,6 +16,7 @@ import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/c
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { UserFormSkeleton } from "../components/skeletons/UserFormSkeleton";
+import { UserAvatarSection } from "../components/UserAvatarSection";
 import { UserFormFields } from "../components/UserFormFields";
 import { isSystemUserId } from "../constants/user.constants";
 import { userKeys, userQueries } from "../queries/user.queries";
@@ -142,7 +143,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
           { label: t("editTitle") },
         ]}
       >
-        <UserFormSkeleton />
+        <UserFormSkeleton hasAvatar />
       </Page>
     );
   }
@@ -251,6 +252,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
             canPickRole={canReadRoles && !rolesQuery.isError}
             roleHint={roleHint}
             systemUser={isSystemUser}
+            avatar={<UserAvatarSection user={user} canEdit={canEdit} />}
           />
         </form>
       </FormProvider>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -17,6 +18,7 @@ interface UserFormFieldsProps {
   canPickRole: boolean;
   roleHint?: "ambiguous" | "unmatched" | "noPermission" | null;
   systemUser?: boolean;
+  avatar?: ReactNode;
 }
 
 export const UserFormFields = ({
@@ -26,6 +28,7 @@ export const UserFormFields = ({
   canPickRole,
   roleHint = null,
   systemUser = false,
+  avatar,
 }: UserFormFieldsProps) => {
   const t = useTranslations("users");
   const tTip = useTranslations("fieldTooltips");
@@ -37,6 +40,7 @@ export const UserFormFields = ({
         description={t("sections.accountDescription")}
         icon={<UserRound className="size-4" />}
       >
+        {avatar}
         <div className="grid gap-4 md:grid-cols-2">
           {mode === "create" ? (
             <InputField
