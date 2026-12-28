@@ -50,6 +50,7 @@ import {
   AiChatLocalImage,
   AiChatStoredImage,
 } from "./AiChatImages";
+import { AiActivityText } from "./AiActivityText";
 import { AiReplyText, AiSavedReply, AiUserBubble } from "./AiChatPrimitives";
 import { AiWorkLine, type AiWorkLineStep } from "./AiWorkLine";
 import { AiChatSendContext } from "./ai-tools/ai-chat-send";
@@ -240,7 +241,11 @@ const AiReply = ({
   return (
     <div className="space-y-3">
       <AiReplyHeader copyText={replyText} savedAt={savedAt} />
-      <AiWorkLine isRunning={isRunning} steps={workSteps} />
+      <AiWorkLine
+        isRunning={isRunning}
+        activity={<AiActivityText messages={messages} toolMessages={toolMessages} />}
+        steps={workSteps}
+      />
 
       {steps.map((step) => (
         <div key={step.id} className="space-y-3">

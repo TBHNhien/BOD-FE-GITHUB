@@ -4258,7 +4258,28 @@
       "thinking": "Trợ lý đang trả lời...",
       "work": {
         "working": "Đang xử lý...",
-        "done": "Đã xử lý · {count} bước"
+        "done": "Đã xử lý · {count} bước",
+        "writing": "Đang soạn câu trả lời...",
+        "drawingCard": "Đang vẽ thẻ kết quả...",
+        "preparingForm": "Đang chuẩn bị biểu mẫu...",
+        "preparingConfirm": "Đang chuẩn bị nội dung cần bạn duyệt...",
+        "approved": "Đang thực hiện việc bạn vừa duyệt...",
+        "readingForm": "Đang xem thông tin bạn vừa điền...",
+        "reviewing": {
+          "documents": "Đang xem {count} tài liệu vừa tìm được...",
+          "document": "Đang đọc: {name}...",
+          "templates": "Đang chọn trong {count} mẫu tài liệu...",
+          "template": "Đang xem mẫu: {name}...",
+          "images": "Đang chọn trong {count} ảnh...",
+          "image": "Đang xem ảnh: {name}...",
+          "customers": "Đang xem {count} khách hàng và Lead vừa tìm được...",
+          "customer": "Đang phân tích hồ sơ: {name}...",
+          "catalog": "Đang chọn giải pháp phù hợp...",
+          "knowledge": "Đang đọc {count} đoạn tài liệu giải pháp...",
+          "revenue": "Đang phân tích số liệu doanh thu...",
+          "users": "Đang xem {count} người dùng vừa tìm được...",
+          "cover": "Đang soạn tài liệu..."
+        }
       },
       "stop": "Dừng",
       "inputPlaceholder": "Nhập câu hỏi cho trợ lý AI...",

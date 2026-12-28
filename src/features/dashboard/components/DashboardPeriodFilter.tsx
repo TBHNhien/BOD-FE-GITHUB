@@ -264,7 +264,7 @@ export const DashboardPeriodFilter = ({
   if (variant === "pill") {
     // Một viên thuốc gồm: lùi kỳ · mở bảng chọn · tiến kỳ — đổi kỳ liền kề không cần mở bảng.
     return (
-      <div className="border-input bg-card inline-flex h-10 shrink-0 items-center rounded-full border p-1 shadow-2xs">
+      <div className="border-input bg-background dark:bg-input/30 inline-flex h-10 shrink-0 items-center rounded-full border p-1 shadow-2xs">
         <AppButton
           type="button"
           variant="ghost"

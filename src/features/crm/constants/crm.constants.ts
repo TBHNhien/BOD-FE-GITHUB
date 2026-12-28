@@ -165,8 +165,8 @@ export const CRM_STAGE_TONE: Record<CrmPipelineStage, StatusTone> = {
 
 export const CRM_STAGE_COLOR: Record<CrmOpenPipelineStage, string> = {
   DISCOVERY: "var(--chart-4)",
-  PROPOSAL: "var(--chart-2)",
-  QUOTATION: "var(--chart-3)",
+  PROPOSAL: "var(--chart-5)",
+  QUOTATION: "var(--chart-2)",
   NEGOTIATION: "var(--chart-1)",
 };
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type DragEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BriefcaseBusiness, CalendarClock, GripVertical, Plus, Trash2, User } from "lucide-react";
+import { BriefcaseBusiness, CalendarClock, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { Can } from "@/shared/auth/Can";
@@ -27,15 +27,12 @@ import {
   type ListViewMode,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { cn } from "@/shared/utils/cn";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_ALL_STAGES,
   CRM_LEAD_NEED_TYPES,
   CRM_NEED_TYPE_TONE,
-  CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPES,
-  CRM_OPPORTUNITY_TYPE_TONE,
   CRM_STAGE_DEFAULT_PROBABILITY,
   normalizeCrmStage,
   normalizeLeadNeedType,
@@ -47,6 +44,7 @@ import {
   CrmStageRow,
   getCardRevealStyle,
 } from "../components/CrmListCardParts";
+import { CrmPipelineBoard } from "../components/CrmPipelineBoard";
 import { CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
 import {
@@ -56,13 +54,6 @@ import {
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpenPipelineStage, CrmOpportunityListItem } from "../types/crm.type";
-
-const COLUMN_TOP_BORDER: Record<CrmOpenPipelineStage, string> = {
-  DISCOVERY: "border-t-chart-4",
-  PROPOSAL: "border-t-chart-5",
-  QUOTATION: "border-t-chart-2",
-  NEGOTIATION: "border-t-chart-1",
-};
 
 const PIPELINE_PARSERS = {
   view: parseAsStringLiteral(["kanban", "table"] as const).withDefault("kanban"),
@@ -129,12 +120,6 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
   });
 
   const [createOpen, setCreateOpen] = useState(false);
-  const [draggingItem, setDraggingItem] = useState<{
-    id: number;
-    stage: CrmOpenPipelineStage;
-  } | null>(null);
-  const [dropStage, setDropStage] = useState<CrmOpenPipelineStage | null>(null);
-
   const { owners } = useCrmLookups({ owners: filterOpen || Boolean(params.ownerUserId) });
 
   const queryParams = {
@@ -183,30 +168,6 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
     },
   });
 
-  const handleDragStart = (
-    e: DragEvent,
-    item: CrmOpportunityListItem,
-    stage: CrmOpenPipelineStage,
-  ) => {
-    if (!canUpdateStage || moveStageMutation.isPending) return;
-    setDraggingItem({ id: item.id, stage });
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", String(item.id));
-  };
-
-  const handleDrop = (e: DragEvent, targetStage: CrmOpenPipelineStage) => {
-    e.preventDefault();
-    setDropStage(null);
-    if (!canUpdateStage || moveStageMutation.isPending) return;
-    const rawId = e.dataTransfer.getData("text/plain");
-    const id = Number(rawId) || draggingItem?.id;
-    setDraggingItem(null);
-    if (!id) return;
-    const currentCol = data?.columns.find((col) => col.items.some((item) => item.id === id));
-    if (currentCol?.stage === targetStage) return;
-    moveStageMutation.mutate({ id, stage: targetStage });
-  };
-
   const activeFilterCount =
     (params.opportunityType ? 1 : 0) +
     (params.needDescription ? 1 : 0) +
@@ -244,21 +205,6 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
     });
     setFilterOpen(false);
   };
-
-  const columnsByStage = CRM_OPEN_STAGES.map((stage) => {
-    const existing = data?.columns.find((col) => col.stage === stage);
-    return (
-      existing ?? {
-        stage,
-        stageLabel: t(`enums.stage.${stage}`),
-        workflowStep: "QUALIFY" as const,
-        count: 0,
-        totalValue: 0,
-        weightedValue: 0,
-        items: [],
-      }
-    );
-  });
 
   const createAction = (
     <Can policy="CrmOpportunity.Create">
@@ -322,151 +268,15 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                   description={t("opportunities.emptyDescription")}
                 />
               ) : (
-                <div
-                  className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4"
-                  onDragOver={(e) => {
-                    const overColumn =
-                      e.target instanceof Element && Boolean(e.target.closest("[data-drop-stage]"));
-                    if (!overColumn) setDropStage(null);
-                  }}
-                >
-                  {columnsByStage.map((col) => {
-                    const isDropTarget = Boolean(
-                      canUpdateStage && draggingItem && draggingItem.stage !== col.stage,
-                    );
-                    const isTarget = isDropTarget && dropStage === col.stage;
-                    return (
-                      <section
-                        key={col.stage}
-                        aria-label={col.stageLabel || t(`enums.stage.${col.stage}`)}
-                        data-drop-stage={col.stage}
-                        onDragOver={(e) => {
-                          if (!isDropTarget) {
-                            setDropStage(null);
-                            return;
-                          }
-                          e.preventDefault();
-                          e.dataTransfer.dropEffect = "move";
-                          if (dropStage !== col.stage) setDropStage(col.stage);
-                        }}
-                        onDrop={(e) => handleDrop(e, col.stage)}
-                        className={cn(
-                          "border-border bg-card flex min-h-72 flex-col gap-4 rounded-2xl border border-t-4 p-5 shadow-2xs transition-colors",
-                          COLUMN_TOP_BORDER[col.stage],
-                          isDropTarget && "border-primary/40 border-dashed",
-                          isTarget && "ring-primary bg-brand-soft/35 border-solid ring-2",
-                        )}
-                      >
-                        <header className="space-y-1">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <h2 className="text-foreground text-sm font-bold tracking-tight">
-                              {t(`enums.stage.${col.stage}`)}
-                            </h2>
-                            <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                              {t("opportunities.dealsCount", { count: formatNumber(col.count) })}
-                            </span>
-                          </div>
-                          <p className="text-foreground text-2xl font-extrabold tabular-nums">
-                            {formatVndCurrency(col.totalValue)}
-                          </p>
-                          <p className="text-muted-foreground text-xs tabular-nums">
-                            {t("opportunities.weightedShort", {
-                              value: formatVndCurrency(col.weightedValue),
-                            })}
-                          </p>
-                        </header>
-
-                        <div className="flex flex-1 flex-col gap-2.5">
-                          {col.items.map((item) => (
-                            <article
-                              key={item.id}
-                              draggable={canUpdateStage && !moveStageMutation.isPending}
-                              onDragStart={(e) => handleDragStart(e, item, col.stage)}
-                              onDragEnd={() => {
-                                setDraggingItem(null);
-                                setDropStage(null);
-                              }}
-                              onClick={
-                                canManage ? () => router.push(detailHref(item.id)) : undefined
-                              }
-                              className={cn(
-                                "bg-muted/45 hover:bg-muted/75 space-y-2 rounded-xl p-3.5 transition-colors",
-                                canUpdateStage
-                                  ? "cursor-grab active:cursor-grabbing"
-                                  : "cursor-pointer",
-                                draggingItem?.id === item.id && "opacity-50",
-                                isDropTarget && "pointer-events-none",
-                              )}
-                            >
-                              <div className="flex items-start justify-between gap-2">
-                                <TruncatedText
-                                  text={item.name}
-                                  lines={2}
-                                  className="text-foreground text-sm leading-snug font-semibold"
-                                />
-                                <div className="flex shrink-0 items-center gap-1">
-                                  <Can policy="CrmOpportunity.Delete" when={canManage}>
-                                    <AppButton
-                                      variant="ghost"
-                                      size="icon-sm"
-                                      aria-label={tCommon("delete")}
-                                      title={tCommon("delete")}
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleDelete(item);
-                                      }}
-                                    >
-                                      <Trash2 className="size-3.5" aria-hidden />
-                                    </AppButton>
-                                  </Can>
-                                  {canUpdateStage && (
-                                    <GripVertical
-                                      className="text-muted-foreground size-4 shrink-0"
-                                      aria-hidden
-                                    />
-                                  )}
-                                </div>
-                              </div>
-
-                              <p className="text-muted-foreground text-xs font-medium tabular-nums">
-                                {formatVndCurrency(item.expectedValue)} ·{" "}
-                                {t("opportunities.probabilityShort", { value: item.probability })}
-                              </p>
-
-                              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
-                                <span className="text-muted-foreground inline-flex min-w-0 items-center gap-1">
-                                  <User className="size-3 shrink-0" aria-hidden />
-                                  <TruncatedText text={item.ownerName || "—"} lines={1} />
-                                </span>
-                                <div className="flex flex-wrap items-center justify-end gap-1.5">
-                                  {(() => {
-                                    const need = normalizeLeadNeedType(item.needDescription);
-                                    const needLabel = need
-                                      ? t(`enums.leadNeed.${need}`)
-                                      : item.needDescriptionLabel || null;
-                                    return needLabel ? (
-                                      <StatusBadge
-                                        tone={need ? CRM_NEED_TYPE_TONE[need] : "neutral"}
-                                        className="max-w-full min-w-0"
-                                      >
-                                        <TruncatedText text={needLabel} lines={1} />
-                                      </StatusBadge>
-                                    ) : null;
-                                  })()}
-                                  <StatusBadge
-                                    tone={CRM_OPPORTUNITY_TYPE_TONE[item.opportunityType]}
-                                  >
-                                    {t(`enums.opportunityType.${item.opportunityType}`)}
-                                  </StatusBadge>
-                                </div>
-                              </div>
-                            </article>
-                          ))}
-                        </div>
-                      </section>
-                    );
-                  })}
-                </div>
+                <CrmPipelineBoard
+                  columns={data!.columns}
+                  canUpdate={canUpdateStage}
+                  onMove={(id, stage) =>
+                    moveStageMutation.mutateAsync({ id, stage }).catch(() => undefined)
+                  }
+                  onOpen={(item) => router.push(detailHref(item.id))}
+                  onDelete={handleDelete}
+                />
               )}
             </div>
           )}

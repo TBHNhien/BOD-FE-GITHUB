@@ -233,7 +233,7 @@ const SearchableSelectControl = ({
         </div>
 
         {pinnedOption && (
-          <div className="border-border bg-popover border-t p-1">
+          <div className="border-border border-t p-1">
             <button
               type="button"
               role="option"
@@ -319,7 +319,7 @@ export const SelectField = <TValues extends FieldValues>({
                   scrollable={Boolean(onLoadMore)}
                   footer={
                     pinnedOption ? (
-                      <div className="border-border bg-popover border-t p-1">
+                      <div className="border-border border-t p-1">
                         <SelectItem value={pinnedOption.value} className="text-primary font-medium">
                           {pinnedOption.label}
                         </SelectItem>

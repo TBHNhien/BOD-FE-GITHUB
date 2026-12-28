@@ -4258,7 +4258,28 @@
       "thinking": "The assistant is replying...",
       "work": {
         "working": "Working...",
-        "done": "Done · {count, plural, one {# step} other {# steps}}"
+        "done": "Done · {count, plural, one {# step} other {# steps}}",
+        "writing": "Writing the answer...",
+        "drawingCard": "Drawing the result card...",
+        "preparingForm": "Preparing a form...",
+        "preparingConfirm": "Preparing what needs your approval...",
+        "approved": "Carrying out what you approved...",
+        "readingForm": "Reading what you filled in...",
+        "reviewing": {
+          "documents": "Going through {count, plural, one {# document} other {# documents}}...",
+          "document": "Reading: {name}...",
+          "templates": "Choosing from {count, plural, one {# document template} other {# document templates}}...",
+          "template": "Looking at template: {name}...",
+          "images": "Choosing from {count, plural, one {# image} other {# images}}...",
+          "image": "Looking at image: {name}...",
+          "customers": "Going through {count, plural, one {# customer or lead} other {# customers and leads}}...",
+          "customer": "Analysing profile: {name}...",
+          "catalog": "Choosing a suitable solution...",
+          "knowledge": "Reading {count, plural, one {# passage} other {# passages}} from solution documents...",
+          "revenue": "Analysing revenue figures...",
+          "users": "Going through {count, plural, one {# user} other {# users}}...",
+          "cover": "Writing the document..."
+        }
       },
       "stop": "Stop",
       "inputPlaceholder": "Ask the AI assistant...",

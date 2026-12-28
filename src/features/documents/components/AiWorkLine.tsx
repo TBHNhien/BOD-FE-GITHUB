@@ -11,17 +11,22 @@ export interface AiWorkLineStep {
   node: ReactNode;
 }
 
-const LINE_CLASS = "text-muted-foreground flex min-h-8 items-center gap-2 text-sm font-medium";
+const LINE_CLASS =
+  "text-muted-foreground flex min-h-8 max-w-full items-center gap-2 text-sm font-medium";
 
 /**
- * Một dòng cho mọi bước công cụ của một câu trả lời: "Đang xử lý..." rồi "Đã xử lý · N bước", bấm để xem chi tiết.
+ * Một dòng cho mọi bước công cụ của một câu trả lời: việc AI đang làm (`activity`) rồi "Đã xử lý · N bước", bấm để
+ * xem chi tiết.
  * Cố ý để chữ trơn, không dùng `AppButton` (ngoại lệ trong `AGENTS.md`, Action = Visible Button Rule).
  */
 export const AiWorkLine = ({
   isRunning,
+  activity,
   steps,
 }: {
   isRunning: boolean;
+  /** Chữ của dòng khi đang chạy. */
+  activity: ReactNode;
   steps: readonly AiWorkLineStep[];
 }) => {
   const t = useTranslations("documents.ai.work");
@@ -37,7 +42,7 @@ export const AiWorkLine = ({
       ) : (
         <Check className="size-3.5 shrink-0" aria-hidden />
       )}
-      <span>{isRunning ? t("working") : t("done", { count: steps.length })}</span>
+      {isRunning ? activity : <span>{t("done", { count: steps.length })}</span>}
     </>
   );
 

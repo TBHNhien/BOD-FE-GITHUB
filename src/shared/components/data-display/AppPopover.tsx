@@ -36,7 +36,7 @@ export const AppPopover = ({
       collisionPadding={16}
       aria-label={ariaLabel}
       className={cn(
-        "border-border bg-card max-w-[calc(100vw-2rem)] gap-0 rounded-2xl border p-4 shadow-md ring-0",
+        "border-border max-w-[calc(100vw-2rem)] gap-0 rounded-2xl border p-4 shadow-md ring-0",
         className,
       )}
     >

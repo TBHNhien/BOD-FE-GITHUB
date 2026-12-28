@@ -17,36 +17,43 @@ const KanbanShape = () => (
       {CARDS_PER_COLUMN.map((cards, colIdx) => (
         <div
           key={colIdx}
-          className="border-border bg-card @container flex min-h-72 flex-col gap-4 rounded-2xl border border-t-4 p-5 shadow-2xs"
+          className="border-border bg-muted/30 flex min-h-72 flex-col rounded-2xl border p-3.5 pb-0.5"
         >
-          <div className="space-y-1">
+          <div className="mb-3 space-y-1 px-1">
             <div className="flex items-center justify-between gap-2">
-              <Skeleton className="h-5 w-24" />
+              <Skeleton className="h-5 w-28" />
               <Skeleton className="h-4 w-12" />
             </div>
-            <Skeleton className="h-8 w-32" />
+            <Skeleton className="h-7 w-32" />
             <Skeleton className="h-4 w-28" />
           </div>
 
-          <div className="flex flex-1 flex-col gap-2.5">
-            {times(cards).map((cardIdx) => (
-              <div key={cardIdx} className="bg-muted/45 space-y-2 rounded-xl p-3.5">
-                <Skeleton className="h-5 w-4/5" />
-                <Skeleton className="h-4 w-32" />
-                <div className="flex items-center justify-between gap-2 pt-0.5">
-                  <Skeleton className="h-4 w-20" />
-                  <Skeleton className="h-6 w-20 rounded-full" />
-                </div>
+          {times(cards).map((cardIdx) => (
+            <div
+              key={cardIdx}
+              className="border-border bg-card @container mb-3 flex flex-col gap-3 rounded-xl border p-3.5 shadow-2xs"
+            >
+              <CrmCardHeadingSkeleton />
+              <div className="flex items-center justify-between gap-3">
+                <Skeleton className="h-6 w-20" />
+                <Skeleton className="h-4 w-20" />
               </div>
-            ))}
-          </div>
+              <div className="border-border/70 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-3">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="size-7 rounded-full" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+                <Skeleton className="h-4 w-24" />
+              </div>
+            </div>
+          ))}
         </div>
       ))}
     </div>
   </div>
 );
 
-/** Chế độ Kanban: 3 KPI + 4 cột giai đoạn (card viền trên dày), mỗi cột có tổng giá trị và các thẻ cơ hội. */
+/** Chế độ Kanban: 3 KPI + 4 cột giai đoạn (nền mờ, chấm màu theo giai đoạn), mỗi cột có tổng giá trị và các thẻ cơ hội. */
 export const CrmPipelineKanbanSkeleton = () => (
   <SkeletonStatus label="Đang tải bảng cơ hội...">
     <KanbanShape />
