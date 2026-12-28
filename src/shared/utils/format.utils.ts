@@ -3,15 +3,10 @@ const viDecimalFormatter = new Intl.NumberFormat("vi-VN", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
-// Đơn vị Tỷ chuẩn họp BOD 16/12: tối đa 3 chữ số thập phân (biểu diễn tới hàng triệu: 0,24 · 0,245 · 0,012).
-const viBillionFormatter = new Intl.NumberFormat("vi-VN", {
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 3,
-});
-// Tiền rút gọn ở Cấu Hình Hệ Thống: bỏ ",0" thừa (42 triệu, không 42,0 triệu); vẫn giữ 1 số lẻ khi có (42,5 triệu).
+// Tiền theo tỷ / triệu: tối đa 3 chữ số thập phân, bỏ số 0 thừa (họp BOD 16/12: 0,24 · 0,245 · 0,012; triệu theo cùng luật từ 28/12).
 const viMoneyFormatter = new Intl.NumberFormat("vi-VN", {
   minimumFractionDigits: 0,
-  maximumFractionDigits: 1,
+  maximumFractionDigits: 3,
 });
 const viCurrencyFormatter = new Intl.NumberFormat("vi-VN", {
   style: "currency",
@@ -47,7 +42,7 @@ export const formatSignedPercent = (
 
 /** Quy đổi thống nhất về đơn vị Tỷ, tối đa 3 chữ số thập phân tới hàng triệu (chỉ đạo BOD 16/12): 240 triệu → "0,24 tỷ", 245 triệu → "0,245 tỷ", 12 triệu → "0,012 tỷ". */
 const formatBillionMagnitude = (absBillion: number, unitLabel: string): string =>
-  `${viBillionFormatter.format(absBillion)} ${unitLabel}`;
+  `${viMoneyFormatter.format(absBillion)} ${unitLabel}`;
 
 export const formatSignedBillionVnd = (
   valueInBillion: number | null | undefined,
@@ -65,7 +60,7 @@ export const formatBillionValue = (valueInBillion: number | null | undefined): s
     return "0";
   }
   const sign = valueInBillion < 0 ? "-" : "";
-  return `${sign}${viBillionFormatter.format(Math.abs(valueInBillion))}`;
+  return `${sign}${viMoneyFormatter.format(Math.abs(valueInBillion))}`;
 };
 
 export const formatBillionVnd = (
@@ -98,23 +93,21 @@ const MILLION = 1_000_000;
  */
 export const formatVndCurrency = (amount: number | null | undefined): string => {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
-  if (Math.abs(amount) >= MILLION) return `${viBillionFormatter.format(amount / BILLION)} tỷ`;
+  if (Math.abs(amount) >= MILLION) return `${viMoneyFormatter.format(amount / BILLION)} tỷ`;
   return `${viNumberFormatter.format(amount)} đ`;
 };
 
 /**
- * Màn Cấu Hình Hệ Thống (nhập liệu, danh mục): VND thô → "X,XXX tỷ" / "X,X triệu" / "X đ".
- * Luật tỷ của màn BOD không áp dụng ở đây (CEO 22/12).
+ * Màn Cấu Hình Hệ Thống (nhập liệu, danh mục): VND thô → "X,XXX tỷ" / "X,XXX triệu" / "X đ", tối đa 3 số lẻ.
+ * Luật tỷ của màn BOD không áp dụng ở đây (CEO 22/12). Ngoại lệ trên màn BOD: giá gói dịch vụ dùng hàm này (sếp duyệt 28/12).
  */
 export const formatVndCompact = (amount: number | null | undefined): string => {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
   const abs = Math.abs(amount);
-  if (abs >= BILLION) return `${viBillionFormatter.format(amount / BILLION)} tỷ`;
+  if (abs >= BILLION) return `${viMoneyFormatter.format(amount / BILLION)} tỷ`;
   if (abs >= MILLION) return `${viMoneyFormatter.format(amount / MILLION)} triệu`;
   return `${viNumberFormatter.format(amount)} đ`;
 };
-
-const viReadableFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
 /** Chuỗi VND chuẩn → cách đọc nhanh dưới ô nhập "20,35 tỷ đồng" / "512 triệu đồng". Dưới 1 triệu trả null. */
 export const formatVndReadable = (canonical: string | null | undefined): string | null => {
@@ -122,7 +115,7 @@ export const formatVndReadable = (canonical: string | null | undefined): string 
   if (!canonical || !Number.isFinite(value)) return null;
   const abs = Math.abs(value);
   const sign = value < 0 ? "−" : "";
-  if (abs >= BILLION) return `${sign}${viReadableFormatter.format(abs / BILLION)} tỷ đồng`;
-  if (abs >= MILLION) return `${sign}${viReadableFormatter.format(abs / MILLION)} triệu đồng`;
+  if (abs >= BILLION) return `${sign}${viMoneyFormatter.format(abs / BILLION)} tỷ đồng`;
+  if (abs >= MILLION) return `${sign}${viMoneyFormatter.format(abs / MILLION)} triệu đồng`;
   return null;
 };

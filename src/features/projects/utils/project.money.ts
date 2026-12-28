@@ -1,4 +1,5 @@
 import { parseDecimalString, shiftDecimalString } from "@/shared/utils/decimal-string";
+import { formatVndCompact } from "@/shared/utils/format.utils";
 
 export const DEFAULT_CURRENCY = "VND";
 const MAX_INTEGER_DIGITS = 17;
@@ -27,15 +28,6 @@ export const checkMoneyInput = (input: string, allowNegative: boolean): MoneyInp
     return "precision";
   }
   return null;
-};
-
-const vndAmountFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
-
-/** VND rút gọn theo độ lớn (tỷ/triệu/đồng), giữ tới 2 số lẻ để không che khác biệt nhỏ. */
-const formatVndAmount = (abs: number): string => {
-  if (abs >= 1_000_000_000) return `${vndAmountFormatter.format(abs / 1_000_000_000)} tỷ`;
-  if (abs >= 1_000_000) return `${vndAmountFormatter.format(abs / 1_000_000)} triệu`;
-  return `${vndAmountFormatter.format(abs)} đ`;
 };
 
 const signOf = (value: number, signed: boolean): string => {
@@ -67,7 +59,7 @@ export const formatProjectMoney = (
   if (!Number.isFinite(value)) return null;
   const code = currency?.trim() || DEFAULT_CURRENCY;
   if (isVndCurrency(code)) {
-    return `${signOf(value, Boolean(options.signed))}${formatVndAmount(Math.abs(value))}`;
+    return `${signOf(value, Boolean(options.signed))}${formatVndCompact(Math.abs(value))}`;
   }
   const formatted = foreignFormatter(code).format(value);
   return options.signed && value > 0 ? `+${formatted}` : formatted;
@@ -89,4 +81,6 @@ export const computeForecastPnlPreview = (
   return Math.round((rev - actual - remaining) * 100) / 100;
 };
 
-export const formatPercentTwoDecimals = (value: number): string => vndAmountFormatter.format(value);
+const percentFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+
+export const formatPercentTwoDecimals = (value: number): string => percentFormatter.format(value);

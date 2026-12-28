@@ -40,7 +40,9 @@ export const DetailSheet = ({
       )}
     >
       <SheetHeader className="border-border border-b px-6 py-4 pr-14">
-        <SheetTitle className="text-base leading-snug font-bold tracking-tight">{title}</SheetTitle>
+        <SheetTitle className="text-base leading-snug font-bold tracking-tight wrap-anywhere">
+          {title}
+        </SheetTitle>
         {Boolean(description) && <SheetDescription>{description}</SheetDescription>}
       </SheetHeader>
 

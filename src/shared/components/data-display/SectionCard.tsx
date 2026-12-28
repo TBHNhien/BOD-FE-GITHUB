@@ -13,6 +13,8 @@ interface SectionCardProps {
   subtitle?: string;
   /** Khối dữ liệu BE chưa trả — đánh dấu viền đứt vàng local-only. */
   mock?: boolean;
+  /** Dùng bề mặt chuẩn, vẫn giữ data-mock khi cần trình bày dữ liệu mẫu trung tính. */
+  highlightMock?: boolean;
   /** Giữ tương thích prop cũ; tiêu đề luôn là chữ thường không nền pill. `"warning"` đổi màu icon sang cảnh báo. */
   titlePill?: TitlePillTone | false;
   /** Icon đặt trước tiêu đề card. */
@@ -37,6 +39,7 @@ interface SectionCardProps {
 export const SectionCard = ({
   title,
   mock = false,
+  highlightMock = true,
   titlePill = "primary",
   titleIcon: TitleIcon,
   wrapTitle = false,
@@ -56,7 +59,9 @@ export const SectionCard = ({
       className={cn(
         "ds-reveal-card bg-card min-w-0 rounded-2xl border p-4 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_20px_-8px_rgba(23,37,30,0.08)]",
         (stretch || centerBody) && "flex h-full flex-col",
-        mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
+        mock && highlightMock
+          ? "border-warning/90 bg-warning-soft/25 border-dashed"
+          : "border-border",
         className,
       )}
     >

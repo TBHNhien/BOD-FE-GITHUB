@@ -218,3 +218,5 @@ Mebisoft keeps that geometry and refuses the illustration's coral gradient. The 
 ### Navigation (iOS/macOS Concentric Capsule Rail with Warm-Peach Palette)
 
 - **Geometry & Palette:** `40px`-tall `rounded-full` bordered capsule (`py-1.5 pl-1.5 pr-3.5 gap-2.5`) housing a concentric `28px` (`size-7 rounded-full`) icon circle inset `6px` from the left arc. Active pill pairs a `#fff5f0` warm-peach fill and `#ffd8c7` border with vivid `#f53d00` icon and label; idle pills pair `border-border/85` and `#526259` text with `#f19768` peach and `#efbe61` gold icon circles. Collapses via `Ctrl+B` to a `72px` (`w-18`) icon rail.
+
+**AOP Mock Presentation Exception (explicit product request).** AOP report and management cards use standard `bg-card border-border` surfaces with no amber fill or dashed border. `mock highlightMock={false}` retains internal `data-mock` metadata. Other modules retain the default mock highlighting.

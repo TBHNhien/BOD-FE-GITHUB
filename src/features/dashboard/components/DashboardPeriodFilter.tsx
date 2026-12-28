@@ -27,19 +27,26 @@ const pageEndFor = (year: number, currentYear: number) => {
   return end;
 };
 
+interface PlanningYearRange {
+  min: number;
+  max: number;
+}
+
 interface YearDecadePickerProps {
+  yearRange?: PlanningYearRange;
   selectedYear: number;
   onSelect: (year: number) => void;
 }
 
-const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => {
+const YearDecadePicker = ({ selectedYear, onSelect, yearRange }: YearDecadePickerProps) => {
   const t = useTranslations("dashboard");
-  const currentYear = getBusinessTodayParts().year;
+  const currentYear = yearRange?.max ?? getBusinessTodayParts().year;
+  const minYear = yearRange?.min ?? MIN_SELECTABLE_YEAR;
   const [pageEnd, setPageEnd] = useState(() => pageEndFor(selectedYear, currentYear));
 
-  const pageStart = Math.max(MIN_SELECTABLE_YEAR, pageEnd - (YEARS_PER_PAGE - 1));
+  const pageStart = Math.max(minYear, pageEnd - (YEARS_PER_PAGE - 1));
   const years = Array.from({ length: pageEnd - pageStart + 1 }, (_, index) => pageStart + index);
-  const canPrevPage = pageStart > MIN_SELECTABLE_YEAR;
+  const canPrevPage = pageStart > minYear;
   const canNextPage = pageEnd < currentYear;
 
   return (
@@ -72,7 +79,7 @@ const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => 
 
       <div className="grid grid-cols-3 gap-2">
         {years.map((year) => {
-          const disabled = year > currentYear || year < MIN_SELECTABLE_YEAR;
+          const disabled = year > currentYear || year < minYear;
           const selected = selectedYear === year;
           const current = isCurrentYear(year);
           return (
@@ -105,6 +112,8 @@ const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => 
 };
 
 interface DashboardPeriodFilterProps {
+  /** Giới hạn năm kế hoạch; khi có, cho phép chọn đủ các kỳ tương lai trong phạm vi này. */
+  yearRange?: PlanningYearRange;
   params: DashboardSearchParams;
   canStepNext: boolean;
   onPeriodChange: (period: DashboardUiPeriod) => void;
@@ -135,11 +144,26 @@ export const DashboardPeriodFilter = ({
   modes = DEFAULT_MODES,
   variant = "default",
   hideLabel = false,
+  yearRange,
 }: DashboardPeriodFilterProps) => {
   const t = useTranslations("dashboard");
   const [open, setOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(params.year);
   const activeMonth = params.month ?? getBusinessTodayParts().month;
+  const firstPeriod =
+    params.period === "year" ||
+    (params.period === "month" && activeMonth === 1) ||
+    (params.period === "quarter" && params.quarter === 1);
+  const lastPeriod =
+    params.period === "year" ||
+    (params.period === "month" && activeMonth === 12) ||
+    (params.period === "quarter" && params.quarter === 4);
+  const canStepPrevious = !yearRange || params.year > yearRange.min || !firstPeriod;
+  const canStepForward = canStepNext && (!yearRange || params.year < yearRange.max || !lastPeriod);
+  const todayYear = getBusinessTodayParts().year;
+  const currentDisabled = Boolean(
+    yearRange && (todayYear < yearRange.min || todayYear > yearRange.max),
+  );
 
   // Popover tự đóng khi bấm ra ngoài / Esc và tự né mép màn hình.
   const handleOpenChange = (next: boolean) => {
@@ -190,7 +214,9 @@ export const DashboardPeriodFilter = ({
           onGoCurrent();
           setOpen(false);
         }}
-        atCurrent={atCurrent}
+        atCurrent={atCurrent || currentDisabled}
+        yearRange={yearRange}
+        canStepPrevious={canStepPrevious}
       />
     ) : params.period === "quarter" ? (
       <QuarterPickerPanel
@@ -210,7 +236,9 @@ export const DashboardPeriodFilter = ({
           onGoCurrent();
           setOpen(false);
         }}
-        atCurrent={atCurrent}
+        atCurrent={atCurrent || currentDisabled}
+        yearRange={yearRange}
+        canStepPrevious={canStepPrevious}
       />
     ) : (
       <YearPickerPanel
@@ -227,7 +255,9 @@ export const DashboardPeriodFilter = ({
           onGoCurrent();
           setOpen(false);
         }}
-        atCurrent={atCurrent}
+        atCurrent={atCurrent || currentDisabled}
+        yearRange={yearRange}
+        canStepPrevious={canStepPrevious}
       />
     );
 
@@ -241,6 +271,7 @@ export const DashboardPeriodFilter = ({
           size="icon-sm"
           className="rounded-full"
           aria-label={t("previousPeriod")}
+          disabled={!canStepPrevious}
           onClick={() => onStep(-1)}
         >
           <ChevronLeft className="size-3.5" />
@@ -310,7 +341,7 @@ export const DashboardPeriodFilter = ({
           size="icon-sm"
           className="rounded-full"
           aria-label={t("nextPeriod")}
-          disabled={!canStepNext}
+          disabled={!canStepForward}
           onClick={() => onStep(1)}
         >
           <ChevronRight className="size-3.5" />
@@ -356,6 +387,7 @@ export const DashboardPeriodFilter = ({
           variant="outline"
           size="icon-sm"
           aria-label={t("previousPeriod")}
+          disabled={!canStepPrevious}
           onClick={() => onStep(-1)}
         >
           <ChevronLeft className="size-3.5" />
@@ -392,7 +424,7 @@ export const DashboardPeriodFilter = ({
           variant="outline"
           size="icon-sm"
           aria-label={t("nextPeriod")}
-          disabled={!canStepNext}
+          disabled={!canStepForward}
           onClick={() => onStep(1)}
         >
           <ChevronRight className="size-3.5" />
@@ -403,6 +435,8 @@ export const DashboardPeriodFilter = ({
 };
 
 interface QuarterPickerPanelProps {
+  yearRange?: PlanningYearRange;
+  canStepPrevious: boolean;
   pickerYear: number;
   selectedYear: number;
   selectedQuarter: number;
@@ -422,11 +456,14 @@ const QuarterPickerPanel = ({
   onPreviousQuarter,
   onGoCurrent,
   atCurrent,
+  yearRange,
+  canStepPrevious,
 }: QuarterPickerPanelProps) => {
   const t = useTranslations("dashboard");
   const [pickingYear, setPickingYear] = useState(false);
-  const currentYear = getBusinessTodayParts().year;
-  const canPrev = pickerYear > MIN_SELECTABLE_YEAR;
+  const currentYear = yearRange?.max ?? getBusinessTodayParts().year;
+  const minYear = yearRange?.min ?? MIN_SELECTABLE_YEAR;
+  const canPrev = pickerYear > minYear;
   const canNext = pickerYear < currentYear;
 
   return (
@@ -481,6 +518,7 @@ const QuarterPickerPanel = ({
           <YearDecadePicker
             key={pickerYear}
             selectedYear={pickerYear}
+            yearRange={yearRange}
             onSelect={(nextYear) => {
               onPickerYearChange(nextYear);
               setPickingYear(false);
@@ -490,7 +528,7 @@ const QuarterPickerPanel = ({
           <div className="grid grid-cols-2 gap-2.5">
             {[1, 2, 3, 4].map((quarter) => {
               const ref = { year: pickerYear, quarter };
-              const disabled = isFutureQuarter(ref);
+              const disabled = !yearRange && isFutureQuarter(ref);
               const selected = selectedYear === pickerYear && selectedQuarter === quarter;
               const current = isCurrentQuarter(ref);
               const fromMonth = (quarter - 1) * 3 + 1;
@@ -525,7 +563,13 @@ const QuarterPickerPanel = ({
 
       {!pickingYear && (
         <div className="flex items-center justify-between gap-2.5">
-          <AppButton type="button" variant="outline" size="sm" onClick={onPreviousQuarter}>
+          <AppButton
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={!canStepPrevious}
+            onClick={onPreviousQuarter}
+          >
             {t("goPreviousQuarter")}
           </AppButton>
           <AppButton
@@ -544,6 +588,8 @@ const QuarterPickerPanel = ({
 };
 
 interface YearPickerPanelProps {
+  yearRange?: PlanningYearRange;
+  canStepPrevious: boolean;
   selectedYear: number;
   onSelect: (year: number) => void;
   onPreviousYear: () => void;
@@ -557,15 +603,28 @@ const YearPickerPanel = ({
   onPreviousYear,
   onGoCurrent,
   atCurrent,
+  yearRange,
+  canStepPrevious,
 }: YearPickerPanelProps) => {
   const t = useTranslations("dashboard");
 
   return (
     <div className="space-y-4">
-      <YearDecadePicker key={selectedYear} selectedYear={selectedYear} onSelect={onSelect} />
+      <YearDecadePicker
+        key={selectedYear}
+        selectedYear={selectedYear}
+        onSelect={onSelect}
+        yearRange={yearRange}
+      />
 
       <div className="flex items-center justify-between gap-2.5">
-        <AppButton type="button" variant="outline" size="sm" onClick={onPreviousYear}>
+        <AppButton
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={!canStepPrevious}
+          onClick={onPreviousYear}
+        >
           {t("goPreviousYear")}
         </AppButton>
         <AppButton
@@ -583,6 +642,8 @@ const YearPickerPanel = ({
 };
 
 interface MonthPickerPanelProps {
+  yearRange?: PlanningYearRange;
+  canStepPrevious: boolean;
   pickerYear: number;
   selectedYear: number;
   selectedMonth: number;
@@ -602,11 +663,14 @@ const MonthPickerPanel = ({
   onPreviousMonth,
   onGoCurrent,
   atCurrent,
+  yearRange,
+  canStepPrevious,
 }: MonthPickerPanelProps) => {
   const t = useTranslations("dashboard");
   const [pickingYear, setPickingYear] = useState(false);
-  const currentYear = getBusinessTodayParts().year;
-  const canPrev = pickerYear > MIN_SELECTABLE_YEAR;
+  const currentYear = yearRange?.max ?? getBusinessTodayParts().year;
+  const minYear = yearRange?.min ?? MIN_SELECTABLE_YEAR;
+  const canPrev = pickerYear > minYear;
   const canNext = pickerYear < currentYear;
 
   return (
@@ -661,6 +725,7 @@ const MonthPickerPanel = ({
           <YearDecadePicker
             key={pickerYear}
             selectedYear={pickerYear}
+            yearRange={yearRange}
             onSelect={(nextYear) => {
               onPickerYearChange(nextYear);
               setPickingYear(false);
@@ -670,7 +735,7 @@ const MonthPickerPanel = ({
           <div className="grid grid-cols-3 gap-2">
             {Array.from({ length: 12 }, (_, idx) => idx + 1).map((month) => {
               const ref = { year: pickerYear, month };
-              const disabled = isFutureMonth(ref);
+              const disabled = !yearRange && isFutureMonth(ref);
               const selected = selectedYear === pickerYear && selectedMonth === month;
               const current = isCurrentMonth(ref);
 
@@ -703,7 +768,13 @@ const MonthPickerPanel = ({
 
       {!pickingYear && (
         <div className="flex items-center justify-between gap-2.5">
-          <AppButton type="button" variant="outline" size="sm" onClick={onPreviousMonth}>
+          <AppButton
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={!canStepPrevious}
+            onClick={onPreviousMonth}
+          >
             {t("goPreviousMonth")}
           </AppButton>
           <AppButton

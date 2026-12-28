@@ -9,6 +9,10 @@ const companyContactRoutes = {
 
 /** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
+  AOP: {
+    ROOT: "/api/mock/aop",
+    FILE: (id: string) => `/api/mock/aop/documents/${encodeURIComponent(id)}`,
+  },
   COMPANY_CONTACTS: companyContactRoutes,
   ACCOUNTING_DOCUMENTS: {
     ROOT: "/api/accounting-documents",

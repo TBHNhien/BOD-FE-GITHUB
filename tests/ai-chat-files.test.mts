@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   pickAcceptedFiles,
   pickAcceptedImages,
+  pickPastedFiles,
 } from "../src/features/documents/utils/ai-chat-images.utils.ts";
 
 const MB = 1024 * 1024;
@@ -42,4 +43,31 @@ test("ảnh rỗng cũng có lý do riêng", () => {
     ["to.png", "size"],
   ]);
   assert.equal(result.accepted.length, 1);
+});
+
+const clipboard = (data: Record<string, string>, files: File[]) => ({
+  files: files as unknown as FileList,
+  types: [...Object.keys(data), ...(files.length > 0 ? ["Files"] : [])],
+  getData: (type: string) => data[type] ?? "",
+});
+const pastedNames = (data: Record<string, string>, files: File[]) =>
+  pickPastedFiles(clipboard(data, files)).map(({ name }) => name);
+const screenshot = file("image.png", 10, "image/png");
+
+test("dán ảnh chụp màn hình hoặc ảnh chép từ trang web thì lấy ảnh", () => {
+  assert.deepEqual(pastedNames({}, [screenshot]), ["image.png"]);
+  assert.deepEqual(pastedNames({ "text/html": '<img src="a.png">' }, [screenshot]), ["image.png"]);
+});
+
+test("dán tệp chép từ trình quản lý tệp thì lấy tệp, dù có kèm tên tệp dạng chữ", () => {
+  assert.deepEqual(pastedNames({ "text/plain": "bao-gia.pdf" }, [file("bao-gia.pdf", 10)]), [
+    "bao-gia.pdf",
+  ]);
+});
+
+test("dán chữ từ Word, Excel thì giữ chữ, bỏ ảnh chụp kèm theo", () => {
+  const cells = { "text/plain": "Doanh thu\t120", "text/html": "<table></table>" };
+  assert.deepEqual(pastedNames(cells, [screenshot]), []);
+  assert.deepEqual(pastedNames({ "text/plain": "Doanh thu", "text/rtf": "{}" }, [screenshot]), []);
+  assert.deepEqual(pastedNames({ "text/plain": "Doanh thu" }, []), []);
 });

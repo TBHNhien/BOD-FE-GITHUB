@@ -414,3 +414,18 @@ Trong form tạo/sửa Dự án, nút **Thêm nhanh người liên hệ** yêu c
 Drawer Chốt Thắng, nhánh tạo Dự án/CĐS mới: chọn liên hệ cần `Project.Read` + `Project.Update`; danh bạ nạp bằng endpoint dự án, thêm nhanh dùng quyền Update CRM Customer/Partner. Luồng chốt thắng vẫn theo quyền hiện có khi không có quyền chọn. Sau close-won thành công, giữ checkpoint và khóa thông tin chốt; bước hai GET dự án mới nhất và PUT danh sách liên hệ, giữ profile/revision. Retry chỉ chạy bước hai. Chọn dự án có sẵn không ghi đè liên hệ. Drawer không đổi bố cục trang chi tiết, skeleton trang không cần thay đổi; trạng thái tải danh bạ dùng shared MultiSelectField.
 
 Chi tiết Opty và Chốt thắng (`/opportunities/{id}`, `/crm/opportunities/{id}`, `/crm/closed-won/{id}`) hiển thị đại diện và toàn bộ liên hệ trực tiếp từ `representativeName`/`contacts` trong API chi tiết cơ hội theo quyền `CrmOpportunity.Read` hiện có. Danh sách chỉ xem, không yêu cầu thêm quyền CRM Customer/Partner, không gọi thêm API công ty và không suy ra người liên hệ chính hay liên hệ dự án.
+
+## AOP — báo cáo và quản lý kế hoạch
+
+Chưa có API/policy AOP thật. Quyền dưới đây chỉ áp dụng UI prototype, không dùng để ghi endpoint BE khác.
+
+| Thao tác                                              | Route / Nguồn                                                     | Policy tạm                | Khi thiếu quyền                   |
+| ----------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- | --------------------------------- |
+| Xem báo cáo, KPI, biểu đồ, tháng, xem/tải hồ sơ       | `/overview/aop`, mock + kế hoạch đã lưu                           | `Dashboard.ExecutiveRead` | Ẩn menu, route báo thiếu quyền    |
+| Mở quản lý kế hoạch và xem/tải hồ sơ                  | `/aop-plans`, Cấu Hình → Nhập Số Liệu → Kế Hoạch AOP              | `MonthlyMetric.ReadAll`   | Ẩn tab, route báo thiếu quyền     |
+| Sửa/lưu số liệu/ghi chú, thêm/xóa dòng, thêm/xóa file | Quản lý AOP, transaction IndexedDB theo tài khoản, scope Mebisoft | `MonthlyMetric.Update`    | Form chỉ xem, ẩn nút Lưu/thêm/xóa |
+| Xem báo cáo từ màn quản lý                            | Nút điều hướng đến `/overview/aop`                                | `Dashboard.ExecutiveRead` | Ẩn nút điều hướng                 |
+
+Báo cáo chỉ xem ở mọi quyền, kể cả super admin: không render form hoặc nút ghi dữ liệu. Hồ sơ đã lưu dùng chung hai màn; file chưa lưu chỉ ở form quản lý. Quyền xem báo cáo và quản lý độc lập nhau. `MonthlyMetric.Update` đã có trong `CTA_GATED_POLICIES`. Đặc tả API AOP được bàn giao riêng cho BE; cập nhật policy theo contract chính thức khi tích hợp.
+
+AOP chỉ phục vụ Mebisoft; không có bộ chọn đơn vị. Quyền chỉ xem không thay đổi giữa chế độ Năm và Tháng. Cả hai chế độ không có thao tác ghi dữ liệu.

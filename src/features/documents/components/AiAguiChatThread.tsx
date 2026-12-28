@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent } from "react";
 import {
   CopilotChatConfigurationProvider,
   CopilotKitProvider,
@@ -37,6 +37,7 @@ import {
   AI_CHAT_FILE_MAX_MB,
   isAiChatImageFile,
   pickAcceptedFiles,
+  pickPastedFiles,
   resolveAiChatFileMime,
   type AiChatFileRejection,
 } from "../utils/ai-chat-images.utils";
@@ -505,6 +506,13 @@ const AiAguiChatSurface = ({
     }
   };
 
+  const handlePaste = (event: ClipboardEvent<HTMLFormElement>) => {
+    const files = pickPastedFiles(event.clipboardData);
+    if (files.length === 0) return;
+    event.preventDefault();
+    addFiles(files);
+  };
+
   const removeAttachment = (id: number) => {
     const target = attachments.find((item) => item.id === id);
     if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
@@ -552,7 +560,8 @@ const AiAguiChatSurface = ({
     for (const item of sentAttachments) {
       if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
     }
-    setAttachments([]);
+    // Ảnh dán trong lúc đang mã hoá thuộc câu hỏi sau.
+    setAttachments((current) => current.filter((item) => !sentAttachments.includes(item)));
 
     await sendMessage(trimmed, content);
     requestAnimationFrame(() => inputRef.current?.focus());
@@ -706,6 +715,7 @@ const AiAguiChatSurface = ({
               event.preventDefault();
               void handleSend();
             }}
+            onPaste={handlePaste}
             className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
           >
             {attachments.length > 0 && (

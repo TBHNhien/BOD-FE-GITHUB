@@ -28,6 +28,8 @@ interface KpiTileProps {
   hint?: string;
   /** KPI này BE chưa trả — viền đứt + tông vàng nhạt. */
   mock?: boolean;
+  /** Dùng bề mặt chuẩn, vẫn giữ data-mock khi cần trình bày dữ liệu mẫu trung tính. */
+  highlightMock?: boolean;
   className?: string;
   /** Đổi màu số neo + icon (VD ô "Chậm tiến độ" tông cam). */
   accent?: "warning";
@@ -44,6 +46,7 @@ export const KpiTile = ({
   invertDelta = false,
   hint,
   mock = false,
+  highlightMock = true,
   className,
   accent,
 }: KpiTileProps) => {
@@ -55,7 +58,9 @@ export const KpiTile = ({
       data-mock={mock || undefined}
       className={cn(
         "bg-card flex flex-col items-start rounded-2xl border px-4 py-3.5 shadow-2xs transition-[border-color,box-shadow] duration-250 ease-[var(--ease-macos)] hover:shadow-[0_6px_18px_-8px_rgba(23,37,30,0.08)]",
-        mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
+        mock && highlightMock
+          ? "border-warning/90 bg-warning-soft/25 border-dashed"
+          : "border-border",
         accent === "warning" && "border-warning/50 bg-warning-soft/70",
         className,
       )}

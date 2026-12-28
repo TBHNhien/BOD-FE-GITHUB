@@ -13,6 +13,7 @@ export type SettingsTabLabelKey =
   | "products"
   | "companyExpenses"
   | "dataEntry"
+  | "aopPlans"
   | "digitalTransformProjects"
   | "digitalTransformProvinces"
   | "accountingDocuments"
@@ -105,6 +106,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     // Menu chỉ gate được một quyền; BE vẫn chặn theo quyền riêng của từng tab.
     tabs: [
       { href: PATHS.DATA_ENTRY.ROOT, labelKey: "dataEntry", policy: "CompanyExpense.ReadAll" },
+      { href: PATHS.AOP_PLANS.ROOT, labelKey: "aopPlans", policy: "MonthlyMetric.ReadAll" },
       {
         href: PATHS.COMPANY_EXPENSES.ROOT,
         labelKey: "companyExpenses",

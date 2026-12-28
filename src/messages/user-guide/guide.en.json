@@ -22,10 +22,10 @@
   "principles": {
     "title": "Read Before Entering Data",
     "items": [
-      "The first 6 modules on the sidebar are view-only board screens. All data is entered under System Settings (last menu).",
+      "The first 6 sidebar modules are read-only BOD reports. All actual figures and AOP plans are entered in System Settings.",
       "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
       "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently when calculating, but cards, legends and lists show 0 for both. A — is used only for empty text or dates, and for figures that could not be loaded.",
-      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. System Settings screens still show billions or millions.",
+      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. Service plan prices are the exception and show in millions (2.000.000 → 2 triệu). System Settings screens still show billions or millions with up to 3 decimals (2.450.000 → 2,45 triệu).",
       "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
     ]
   },
@@ -33,7 +33,7 @@
     {
       "key": "m1",
       "label": "1. Finance - Accounting",
-      "intro": "Module 1 has 3 screens: Executive, Human Resources and Business. Most figures are entered at System Settings → Data Entry.",
+      "intro": "Module 1 has four screens: Executive, HR, Business and AOP. Actual figures are entered in System Settings → Data Entry; annual plans are entered in AOP Planning.",
       "screens": [
         {
           "key": "executive",
@@ -463,6 +463,212 @@
                 ],
                 "result": "Example of the Projects line rising over the months."
               }
+            }
+          ]
+        },
+        {
+          "key": "aop",
+          "title": "1.4 AOP",
+          "path": "Finance - Accounting → AOP",
+          "intro": "Track Mebisoft-only plans for 2027. Year view shows the full year; Month view shows Planned Balance, cost structure, revenue sources and saved notes for the selected month. The report is read-only.",
+          "steps": [
+            "Open System Settings → Data Entry → AOP Planning; select a month in 2027.",
+            "Choose Planned expenses to enter categories, or Expected revenue to enter products/services, quantities and applied prices.",
+            "Choose a document group, Add files and Save changes to save both figures and documents. Ctrl+S/Cmd+S is supported.",
+            "Open Finance - Accounting → AOP to view saved figures, charts and documents. Unsaved edits do not appear in the report.",
+            "In the report, open Reporting period, choose Year or Month, then select a month. Use the arrows to move between months within 2027; Month details on a monthly card opens that month directly."
+          ],
+          "blocks": [
+            {
+              "key": "aop-entry",
+              "title": "Plan Entry & Overview",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → choose month → Planned expenses",
+                "System Settings → Data Entry → AOP Planning → Expected revenue → Add revenue item"
+              ],
+              "formula": "Revenue = sum(quantity × applied price); balance = revenue − expenses; annual totals = sum of 12 months.",
+              "calc": [
+                "Expenses include Mebisoft Salary / Personnel, Operations, Infrastructure, Commission and Other.",
+                "Applied prices are saved with revenue lines. Selecting another product/service loads its selected price-list amount.",
+                "Monthly management totals reflect current form edits; the AOP report only reads saved figures.",
+                "Monthly Plan always shows 12 compact cards, with 3 columns × 4 rows on wide desktop screens. Each card anchors the balance, with revenue/expense bars and largest expense. Click the entire card for details.",
+                "A missing side and its balance display —, with Revenue not entered or Expenses not entered. Explicit zero remains zero. Ties for the largest expense follow the expense form category order."
+              ],
+              "example": {
+                "inputs": [
+                  ["Quantity", "2"],
+                  ["Applied unit price", "450,000,000"],
+                  ["Monthly expenses", "700,000,000"]
+                ],
+                "outputs": [
+                  ["Expected revenue", "0.9 billion VND", 0.9],
+                  ["Planned expenses", "0.7 billion VND", 0.7],
+                  ["Planned balance", "0.2 billion VND", 0.2]
+                ],
+                "result": "If only this month is entered, the annual Planned Balance also shows revenue of 0.9 billion VND, expenses of 0.7 billion VND and a balance of 0.2 billion VND."
+              },
+              "notes": [
+                "Blank means unknown; entering 0 confirms zero. Switching months keeps unsaved edits for the whole year.",
+                "Save changes persists figures and documents in this browser by account for Mebisoft.",
+                "Monthly figure read permission controls management access and update permission controls editing/saving; Finance - Accounting report access is checked separately."
+              ]
+            },
+            {
+              "key": "aop-balance",
+              "title": "Planned Balance",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → enter and save monthly revenue/expenses"
+              ],
+              "formula": "Planned balance = expected revenue − total planned expenses; Year sums 12 months, Month uses only the selected month.",
+              "calc": [
+                "The main content is an insight: Expected revenue exceeds planned expenses, Planned expenses exceed expected revenue, or Expected revenue equals planned expenses. The amount follows inline on wide desktop panels and on the next line on narrow panels.",
+                "The main amount is the absolute difference between revenue and expenses. Green indicates a surplus and red a deficit; the headline states the direction so a negative sign is not repeated.",
+                "Wide desktop panels place the insight and difference on the left, with revenue/expense figures on the right to use the available width. Narrow panels retain the insight and amount above smaller revenue/expense figures. One shared SectionCard is used without nested cards or a vertical divider.",
+                "Month view preserves revenue line counts and entered expense category counts. A missing side shows Revenue and expense data are incomplete with — rather than a confirmed zero."
+              ],
+              "example": {
+                "inputs": [
+                  ["Expected revenue", "900,000,000"],
+                  ["Total planned expenses", "700,000,000"]
+                ],
+                "outputs": [["Planned balance", "0.2 billion VND", 0.2]],
+                "result": "Expected revenue exceeds planned expenses is the main insight, with a green amount of 0.2 billion VND. Revenue of 0.9 billion VND and expenses of 0.7 billion VND appear below."
+              },
+              "notes": [
+                "Presentation changes only; formulas, data sources and read-only access are unchanged."
+              ]
+            },
+            {
+              "key": "aop-cost",
+              "title": "Cost Structure",
+              "chart": "donut",
+              "input": ["System Settings → Data Entry → AOP Planning → Planned expenses"],
+              "formula": "Category amount = sum over 12 months; share = category amount / total expenses × 100%.",
+              "calc": [
+                "The donut displays annual category amounts; each legend row includes amount and percentage.",
+                "When total expenses equal zero, all shares are zero.",
+                "The ring sits above a two-column legend, using the Executive screen layout; amounts and percentages remain on one line."
+              ],
+              "example": {
+                "inputs": [
+                  ["Annual personnel expenses", "600,000,000"],
+                  ["Annual operations expenses", "400,000,000"]
+                ],
+                "outputs": [
+                  ["Salary / Personnel", "0.6 billion VND (60%)", 0.6],
+                  ["Operations", "0.4 billion VND (40%)", 0.4]
+                ],
+                "result": "Total expenses are 1 billion VND; all other categories are zero in this example."
+              },
+              "notes": [
+                "Year view uses all 12 months; Month view uses amounts and percentage denominators from the selected month only."
+              ]
+            },
+            {
+              "key": "aop-monthly",
+              "title": "Revenue & Expenses By Month",
+              "chart": "bars",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → choose month → Expected revenue and Planned expenses"
+              ],
+              "formula": "For each month: sum revenue lines and entered expenses.",
+              "calc": [
+                "Green columns show expected revenue; orange columns show planned expenses.",
+                "A series with no data in a month has no chart point; explicitly entered zero remains zero.",
+                "Figures use billions with up to 3 decimals; amounts below 1 million use whole VND."
+              ],
+              "example": {
+                "inputs": [
+                  ["January revenue", "900,000,000"],
+                  ["January expenses", "700,000,000"]
+                ],
+                "outputs": [
+                  ["Expected revenue", "0.9 billion VND", 0.9],
+                  ["Planned expenses", "0.7 billion VND", 0.7]
+                ],
+                "result": "January shows columns of 0.9 and 0.7; unentered months have no chart points."
+              },
+              "notes": [
+                "Planned balance is expected revenue minus expenses; it is not after-tax profit."
+              ]
+            },
+            {
+              "key": "aop-documents",
+              "title": "Planning Documents",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → Planning Documents → choose Document group → Add files"
+              ],
+              "calc": [
+                "Documents are grouped into Plans, Quotations, Vouchers and Other with full names, size and updated date.",
+                "Preview PDF/PNG/JPEG in a 578px drawer; download other formats to open them.",
+                "Files must be nonempty and at most 20 MB; removal requires confirmation and Save changes.",
+                "In month details, Annual Plan Documents · 2027 identifies shared annual supporting information; files are not automatically assigned to the selected month."
+              ],
+              "example": {
+                "inputs": [
+                  ["Group", "Quotations"],
+                  ["File", "infrastructure-quotation-2027.pdf"]
+                ],
+                "outputs": [["Quotations", "infrastructure-quotation-2027.pdf", 1]],
+                "result": "After saving, the document appears under Quotations in the report with View and Download actions."
+              },
+              "notes": [
+                "Saved files remain accessible after navigating from management to the report or reloading the same browser.",
+                "Selected but unsaved files do not appear in the report; attachments do not populate figures automatically."
+              ]
+            },
+            {
+              "key": "aop-month-detail",
+              "title": "Month Details",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → select a month → enter and save"
+              ],
+              "formula": "Monthly figures = sum of lines in that month; revenue line total = quantity × applied unit price.",
+              "calc": [
+                "Open Reporting period to choose Month and a month from 1–12, or click a monthly card. The title and breadcrumb identify the selected month.",
+                "Planned Balance, Monthly Revenue & Expense Balance and Cost Structure share the selected month. Green/orange columns show revenue/expenses with a monetary balance explanation.",
+                "Plan Details contains Expected Revenue (product/service, quantity, applied price, amount and total) and Planned Expense Details (five categories, entered values or Not entered, and total).",
+                "The revenue figure in Planned Balance shows the number of revenue lines; the expense figure shows entered categories out of five. Explicit zero counts as entered.",
+                "Supporting Information contains monthly notes (or No notes for this month yet.) and Annual Plan Documents · 2027. Documents belong to the year and have no individual month links yet."
+              ],
+              "example": {
+                "inputs": [
+                  ["January quantity", "2"],
+                  ["Applied price", "450,000,000"]
+                ],
+                "outputs": [["January revenue", "0.9 billion VND", 0.9]],
+                "result": "January includes 0.9 billion VND from this line; other months are excluded from January Planned Balance."
+              },
+              "notes": [
+                "An unentered month shows — in Planned Balance and no chart values. The balance requires both revenue and expenses. The read-only report creates no records.",
+                "Expense details display entered categories; individual expense items and linked supporting documents are not available yet."
+              ]
+            },
+            {
+              "key": "aop-month-cards",
+              "title": "Monthly Plan",
+              "chart": "list",
+              "input": [
+                "System Settings → Data Entry → AOP Planning → enter and save monthly plans"
+              ],
+              "formula": "All 12 months are always shown in order from January to December; there are no quarter filter tabs.",
+              "calc": [
+                "Desktop at 1280px and above uses 3 columns × 4 rows; 768px to below 1280px uses 2 columns; smaller screens use 1 column.",
+                "Compact cards show the month, balance, revenue/expense bars on one scale and largest expense. Notes are in month details; click the whole card to open them.",
+                "Planned Balance, annual charts and the top Year/Month picker are unchanged."
+              ],
+              "example": {
+                "inputs": [["View", "Year 2027"]],
+                "outputs": [["Visible months", "12 months", 12]],
+                "result": "Wide desktop screens show 3 columns and 4 rows, read across rows from January through December."
+              },
+              "notes": [
+                "There is no quarter filter or quarterly aggregation. The list uses the same saved annual plan."
+              ]
             }
           ]
         }
@@ -1118,7 +1324,7 @@
               ],
               "formula": "The backend sums account counts for subscriptions on the plan that are undeleted, have status NEW, ACTIVE, or RENEWED, and are in effect today.",
               "calc": [
-                "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the full price on one line and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
+                "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the list price on one line, not converted to billions (2.450.000 → 2,45 triệu), and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
                 "Missing prices or account counts display as 0."
               ],
               "example": {
@@ -1128,7 +1334,7 @@
                     "VND 12 million per month, with 25 and 40 accounts on two current subscriptions"
                   ]
                 ],
-                "outputs": [["Pro", "VND 12 million · 65 accounts (Monthly service plans)"]]
+                "outputs": [["Pro", "12 triệu · 65 accounts (Monthly service plans)"]]
               },
               "notes": ["The section requires permission to list service plans."]
             },
@@ -1805,7 +2011,7 @@
                 "There are no data fields. Answers are generated by the AI service.",
                 "Documents newly synced from SharePoint have “AI may read” on by default.",
                 "Each account has its own saved conversations. The page opens the one used last. Press “New chat” to start another: the AI carries nothing over from the previous one. Press “Conversations” to reopen, rename or delete one; a deleted conversation cannot be reopened. After reloading the page or reopening a conversation, the charts, tables and cards in each reply are still there; old forms and approval requests are view-only. While the AI is replying, wait for it to finish or press “Stop” before changing conversations.",
-                "Attach up to 5 files: images (JPEG, PNG, WebP) or documents (PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), 20 MB in total. Questions up to 8,000 characters.",
+                "Attach up to 5 files: images (JPEG, PNG, WebP) or documents (PDF, Word, Excel, PowerPoint, TXT, MD, CSV, JSON, XML), 20 MB in total. A screenshot or copied image can be pasted straight into the input box (Ctrl + V, or ⌘ + V on Mac). Questions up to 8,000 characters.",
                 "Voice input: press the microphone icon next to the attach button, say your question, then press it again to stop. The recognised text is added to the input box (within the 8,000-character limit) so you can edit it before sending. The browser recognises speech in the selected language (Vietnamese or English); the button only appears in browsers that support it (such as Chrome, Edge, Safari) and needs microphone permission.",
                 "When the AI creates a file (Word, Excel, PowerPoint, PDF, PNG image), the reply shows a file card with a “Download” button; the card is still there when you reopen the conversation. Only the person who asked can download it.",
                 "Documents in an answer: click “+N more” to see everything the AI found. In a table of documents, click a name to open it (Word, Excel and PowerPoint files synced from SharePoint open in SharePoint, other files open in the browser), or click the download icon at the end of the row. Project files cannot be opened from this table yet.",

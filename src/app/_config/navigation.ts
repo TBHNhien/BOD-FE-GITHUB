@@ -29,6 +29,7 @@ export type NavLabelKey =
   | "overviewExecutive"
   | "overviewHr"
   | "overviewGeneral"
+  | "overviewAop"
   | "subOverview"
   | "subDetail"
   | "crmOverview"
@@ -105,6 +106,12 @@ export const APP_NAVIGATION: NavigationItem[] = [
       { key: "executive", href: PATHS.OVERVIEW.EXECUTIVE, labelKey: "overviewExecutive" },
       { key: "hr", href: PATHS.OVERVIEW.HR, labelKey: "overviewHr" },
       { key: "general", href: PATHS.OVERVIEW.GENERAL, labelKey: "overviewGeneral" },
+      {
+        key: "aop",
+        href: PATHS.OVERVIEW.AOP,
+        labelKey: "overviewAop",
+        policy: "Dashboard.ExecutiveRead",
+      },
     ],
   },
   {

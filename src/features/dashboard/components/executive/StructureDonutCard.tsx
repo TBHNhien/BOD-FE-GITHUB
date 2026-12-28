@@ -29,6 +29,8 @@ interface StructureDonutCardProps {
   className?: string;
   /** Chỉ bật khi thẻ đang hiện số mẫu (BE chưa có API) — xem No Mock Fallback Rule. */
   mock?: boolean;
+  /** Giữ data-mock nhưng cho phép dùng bề mặt chuẩn ở AOP. */
+  highlightMock?: boolean;
   /** Kẻ đường gạch đứt dọc ngăn cách tỷ lệ 6:6 giữa vòng Donut và cột chú giải. */
   splitDivider?: boolean;
   /** Click legend (VD: drill-down Tỉnh). */
@@ -54,6 +56,7 @@ export const StructureDonutCard = ({
   colors,
   className,
   mock = false,
+  highlightMock = true,
   splitDivider = false,
   onItemClick,
   legendLayout = "below-split",
@@ -86,6 +89,7 @@ export const StructureDonutCard = ({
   return (
     <SectionCard
       mock={mock}
+      highlightMock={highlightMock}
       titleIcon={titleIcon}
       title={title}
       className={cn("h-full", className)}

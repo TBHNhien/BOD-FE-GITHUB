@@ -62,3 +62,6 @@ export type {
   SaasPricingTierSummary,
   SaasTopProductEntry,
 } from "./types/general.type";
+
+export { StructureDonutCard } from "./components/executive/StructureDonutCard";
+export { StructureDonutCardSkeleton } from "./components/skeletons/StructureDonutCardSkeleton";

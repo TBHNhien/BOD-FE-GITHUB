@@ -4,6 +4,7 @@ export const PATHS = {
     EXECUTIVE: "/",
     HR: "/overview/hr",
     GENERAL: "/overview/general",
+    AOP: "/overview/aop",
   },
   AUTH: {
     LOGIN: "/login",
@@ -56,6 +57,7 @@ export const PATHS = {
   },
   /** Đường dẫn cũ của menu "AI Agent" — chuyển hướng sang `AI.AGENTS`. */
   LEGACY_AI_AGENTS: "/ai-agents",
+  AOP_PLANS: { ROOT: "/aop-plans" },
   DATA_ENTRY: {
     ROOT: "/data-entry",
   },

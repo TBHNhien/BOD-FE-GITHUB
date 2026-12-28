@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Copy,
@@ -30,6 +30,7 @@ import {
   AI_CHAT_IMAGE_MAX_COUNT,
   AI_CHAT_IMAGE_MAX_MB,
   pickAcceptedImages,
+  pickPastedFiles,
 } from "../utils/ai-chat-images.utils";
 import { withoutOpenUiBlocks } from "../utils/openui-blocks.utils";
 import { AiAguiChatThread } from "../components/AiAguiChatThread";
@@ -280,6 +281,13 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
     }
   };
 
+  const handlePaste = (event: ClipboardEvent<HTMLFormElement>) => {
+    const files = pickPastedFiles(event.clipboardData);
+    if (files.length === 0) return;
+    event.preventDefault();
+    addImages(files);
+  };
+
   const removeImage = (id: number) => {
     const target = attachments.find((item) => item.id === id);
     if (target) URL.revokeObjectURL(target.previewUrl);
@@ -307,7 +315,8 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
         // History not loaded yet (error state): refetch instead of faking a first page.
         if (!history.data) void history.refetch();
         for (const item of sentAttachments) URL.revokeObjectURL(item.previewUrl);
-        setAttachments([]);
+        // An image pasted while this one was being sent belongs to the next question.
+        setAttachments((current) => current.filter((item) => !sentAttachments.includes(item)));
         return;
       }
       // Keep the text so the user can resend themselves — an automatic retry could call the AI twice.
@@ -443,6 +452,7 @@ const AiChatThread = ({ userId, conversationId, onBusyChange }: AiChatThreadProp
               event.preventDefault();
               void handleSend();
             }}
+            onPaste={handlePaste}
             className="border-border bg-background focus-within:border-primary focus-within:ring-primary/15 rounded-2xl border px-3 py-2 shadow-2xs transition-all focus-within:ring-2"
           >
             {attachments.length > 0 && (

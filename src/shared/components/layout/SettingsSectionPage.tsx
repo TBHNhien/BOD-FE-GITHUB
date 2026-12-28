@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,6 +10,8 @@ import { Page, type BreadcrumbItem } from "./Page";
 import { SectionTabs, type SectionTabItem } from "./SectionTabs";
 
 export interface SettingsSectionPageProps {
+  title?: string;
+  titleIcon?: LucideIcon;
   subtitle?: string;
   actions?: ReactNode;
   breadcrumb?: readonly BreadcrumbItem[];
@@ -20,6 +23,8 @@ export interface SettingsSectionPageProps {
  * tab ở đầu trang chuyển giữa các màn trong nhóm đó. Chỉ hiện tab mà tài khoản có quyền `*.ReadAll`.
  */
 export const SettingsSectionPage = ({
+  title,
+  titleIcon,
   subtitle,
   actions,
   breadcrumb,
@@ -36,7 +41,8 @@ export const SettingsSectionPage = ({
 
   return (
     <Page
-      title={t("title")}
+      title={title ?? t("title")}
+      titleIcon={titleIcon}
       subtitle={subtitle ?? t("subtitle")}
       breadcrumb={breadcrumb}
       actions={actions}

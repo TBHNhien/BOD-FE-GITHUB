@@ -40,6 +40,18 @@ export const resolveAiChatFileMime = (file: File): string | null =>
 export const isAiChatImageFile = (file: File): boolean =>
   resolveAiChatFileMime(file)?.startsWith("image/") ?? false;
 
+/**
+ * File trong lần dán vào ô nhập (ảnh chụp màn hình, ảnh hoặc tệp đã chép). Word, Excel chép chữ kèm ảnh chụp
+ * của chính đoạn đó, nên có chữ định dạng thì trả về rỗng để trình duyệt dán chữ như thường.
+ */
+export const pickPastedFiles = (
+  clipboard: Pick<DataTransfer, "files" | "types" | "getData">,
+): File[] => {
+  const isRichText = clipboard.types.includes("text/html") || clipboard.types.includes("text/rtf");
+  const hasFormattedText = isRichText && clipboard.getData("text/plain").trim() !== "";
+  return hasFormattedText ? [] : Array.from(clipboard.files);
+};
+
 export type AiChatFileRejection = "type" | "empty" | "size" | "count" | "total";
 
 /** Lọc file cho AG-UI chat: đúng loại BE nhận, mỗi file và tổng dung lượng ≤ 20 MB, tối đa 5 file. */
