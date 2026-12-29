@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Globe, Menu } from "lucide-react";
 // Tạm ẩn (có thể bật lại): import { CircleHelp, QrCode, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
+import { AppButton, BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { UserMenu, useSwitchLocale } from "./UserMenu";
@@ -36,15 +36,17 @@ export const AppTopbar = () => {
           transition: "width 500ms var(--ease-macos)",
         }}
       >
-        <button
+        <AppButton
           type="button"
+          variant="ghost"
+          size="icon-lg"
           onClick={hidden ? showSidebar : hideSidebar}
           aria-label={hidden ? tNav("showSidebar") : tNav("hideSidebar")}
           title={hidden ? tNav("showSidebar") : tNav("hideSidebar")}
-          className="text-primary hover:bg-brand-soft focus-visible:ring-ring/50 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2"
+          className="text-brand hover:bg-brand/10 hover:text-brand focus-visible:ring-brand/50"
         >
           <Menu className="size-5" />
-        </button>
+        </AppButton>
         <Link
           href={PATHS.HOME}
           className="focus-visible:ring-ring/50 shrink-0 rounded-lg outline-none focus-visible:ring-2"

@@ -1348,7 +1348,7 @@
               "calc": [
                 "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue or missing data displays as 0 tỷ.",
                 "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts.",
-                "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
+                "Every entry returned by the API appears in the legend, including zero values and zero shares. When all shares are zero, the ring stays empty and the centre still shows the total from the API. Only an empty API list displays “No data for {year}”."
               ],
               "example": {
                 "inputs": [
@@ -1370,7 +1370,7 @@
               "calc": [
                 "The centre displays the customer count from the API. Customers without a business industry are grouped into Unclassified by the backend. The legend shows each industry’s customer count and share from the API. If the count is missing, the row displays 0 alongside the share.",
                 "A customer with several industries is counted only under its primary industry (the first one in the selection), so the total always stays 100%.",
-                "When the API returns no chart entries for the selected period, the chart displays “No data for {year}”."
+                "Every entry returned by the API appears in the legend, including zero values and zero shares. When all shares are zero, the ring stays empty and the centre still shows the total from the API. Only an empty API list displays “No data for {year}”."
               ],
               "example": {
                 "inputs": [

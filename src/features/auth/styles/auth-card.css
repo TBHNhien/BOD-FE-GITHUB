@@ -204,6 +204,13 @@
   transform: rotateY(180deg) translateZ(5px);
 }
 
+/* Chỉ mặt đang mở quyết định chiều cao card, tránh chừa chỗ cho form ẩn. */
+.auth-card-rotor[data-mode="login"] .auth-card-face-back,
+.auth-card-rotor[data-mode="changePassword"] .auth-card-face-front {
+  position: absolute;
+  inset: 0;
+}
+
 /* Ô nhập bán trong suốt ăn nhập kính vibrancy macOS, bảo đảm tương phản chữ AA */
 /* Chrome ép nền xanh (!important) cho ô được trình duyệt tự điền; cắt nền vào vùng chữ để nó không hiện,
    ô vẫn trong suốt như video. Chữ giữ màu bằng text-fill-color. */

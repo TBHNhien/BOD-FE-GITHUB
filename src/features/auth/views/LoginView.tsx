@@ -240,6 +240,7 @@ export const LoginView = () => {
 
                     <div className="pt-1.5">
                       <RippleSubmitButton
+                        className="h-12"
                         loading={isLoggingIn}
                         leftIcon={<ShieldCheck className="size-4" />}
                       >

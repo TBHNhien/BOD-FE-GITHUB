@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { LoginView } from "@/features/auth";
+import { LoginSkeleton, LoginView } from "@/features/auth";
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<LoginSkeleton />}>
       <LoginView />
     </Suspense>
   );

@@ -379,7 +379,7 @@ export const AppSidebarContent = ({
                           active
                             ? useCollapsedPill
                               ? "bg-transparent text-[#f53d00] dark:text-[#ff7849]"
-                              : "bg-[#ffe8de] text-[#f53d00] ring-1 ring-[#ffd2be]/80 ring-inset dark:bg-[#3d231a] dark:text-[#ff7849] dark:ring-white/10"
+                              : "bg-brand text-brand-foreground ring-brand/50 ring-1 ring-inset"
                             : NAV_IDLE_ICON_TONE[item.iconName],
                         )}
                       >

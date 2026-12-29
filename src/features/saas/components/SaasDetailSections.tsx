@@ -54,14 +54,12 @@ const toMixRows = (
   field: "amount" | "count",
   formatValue: (value: number) => string,
 ): LegendRow[] =>
-  items
-    .filter((item) => item.value > 0)
-    .map((item) => ({
-      label: item.label,
-      value: item.value,
-      text: formatValue(item[field] ?? 0),
-      share: `${formatDecimal(item.value)}%`,
-    }));
+  items.map((item) => ({
+    label: item.label,
+    value: item.value,
+    text: formatValue(item[field] ?? 0),
+    share: `${formatDecimal(item.value)}%`,
+  }));
 
 const toBillionOrNull = (value: number | null | undefined): number | null =>
   value === null || value === undefined || !Number.isFinite(value) ? null : value / BILLION;

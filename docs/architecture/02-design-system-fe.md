@@ -74,6 +74,8 @@ Mọi khoảng cách trong hệ thống đều bội số của `4px` (ngoại t
 
 ### 3.4. Quy chuẩn Ô nhập liệu & Nhịp điệu Nhãn (`Form & Filter Control Geometry`)
 
+- **Card đăng nhập bod-soft:** card co theo form đang mở, mặt ẩn dùng `position: absolute` để không chừa chỗ theo form đổi mật khẩu. Nút Đăng nhập cao 48px (`h-12`) trên mobile và desktop theo yêu cầu chủ dự án. Giữ màu thương hiệu, background và hiệu ứng lật hiện tại. Route dùng `LoginSkeleton` riêng, mô phỏng form đăng nhập và nút 48px.
+
 - **Chiều cao đồng bộ tuyệt đối giữa `Input` và `SelectTrigger`**:
   - Trên thanh ngang `FilterToolbar` và trong `FormSection` nhiều cột: cao **`h-9` (`36px`)**, đệm ngang **`px-3.5` (`14px`)**, bo góc `rounded-lg` (`12px`).
   - Bên trong `FilterDrawer` xếp dọc (`layout="stacked"`): cao **`h-10` (`40px`)**, đệm ngang **`px-3.5` (`14px`)** để bấm/chạm thoáng tay trên ngăn kéo phải.
@@ -114,10 +116,11 @@ Lý do senior, và là luật cho mọi màn mới:
   - Độ rộng `<aside>`: `w-fit`, padding ngoài `px-4 py-5` (`16px` trái = `16px` phải đối xứng tuyệt đối theo chiều dài dòng `Minh Bạch • Chuyên Nghiệp • Hiệu Quả`).
   - Khối `<nav>` và khối chân Sidebar bắt buộc gắn `w-full [contain:inline-size]` để không bao giờ đẩy phình độ rộng của slogan.
   - **Viên thuốc Menu (`Nav Pill` chuẩn iOS/macOS)**: Cao `40px` (`py-1.5 pl-1.5 pr-3.5 gap-2.5 rounded-full border`), bên trong chứa vòng tròn icon đồng tâm `28px` (`size-7 rounded-full`) cách mép trái đúng `6px` (`pl-1.5`), khoảng cách dọc `space-y-2` (`8px`):
-    - **Đang chọn (`Active`)**: Viền cam đào dịu `#ffd8c7`, nền đào phớt `#fff5f0`, vòng icon `#ffe8de`, chữ & icon cam đỏ tươi `#f53d00` (`font-semibold`).
+    - **Đang chọn (`Active`)**: Viền cam đào dịu `#ffd8c7`, nền đào phớt `#fff5f0`, chữ cam đỏ tươi `#f53d00` (`font-semibold`). Vòng icon dùng nền cam đặc `bg-brand`, icon `text-brand-foreground`, viền `ring-brand/50`, cùng cấu trúc với bod-eco.
     - **Chưa chọn (`Idle`)**: Viền mảnh `border-border/85` trên nền `bg-background/55` (hover sang `#fff7f3` viền `#ffd8c7`), chữ xám-lục đậm `#526259`, vòng icon cam phấn `#f19768` / vàng phấn `#efbe61`.
 - **Chế độ thu gọn (`Collapsed Icon Rail` — `Ctrl+B`)**:
   - Độ rộng `<aside>`: `w-18` (`72px`), `px-2.5 py-5`, hiển thị logo vuông `mebisoft-icon.svg` (`size-10`) và các nút tròn `size-10 rounded-full border` kèm Tooltip bên phải.
+- **Nút ẩn/hiện menu**: dùng `AppButton` với icon `text-brand`; desktop dùng `ghost`, hover `bg-brand/10`; mobile dùng `outline`. Không dùng màu xanh `primary` cho nút menu của bod-soft.
 
 ### 3.7. Khối key–value trong Drawer / Sheet (`InfoFieldList Rule`)
 

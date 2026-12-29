@@ -8,6 +8,7 @@ const ALLOWED_PARAMS = [
   "year",
   "industryId",
   "ownerUserId",
+  "provinceId",
   "status",
   "isCustomer",
   "excludeDraft",

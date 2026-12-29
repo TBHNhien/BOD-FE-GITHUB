@@ -1351,7 +1351,7 @@
               "calc": [
                 "Tâm vòng và doanh thu từng gói trong chú giải đều dùng đơn vị tỷ đồng, tối đa 3 chữ số thập phân; ví dụ 40.000.000 đồng hiển thị 0,04 tỷ. Tỷ trọng giữ nguyên từ API, ví dụ 0,04 tỷ (100,0%). Doanh thu bằng 0 hoặc thiếu dữ liệu hiển thị 0 tỷ.",
                 "Dùng cùng vòng 160, độ dày 32 và chú giải hai cột như donut Tổng quan MebiOS.",
-                "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
+                "Mọi mục API trả về đều hiện trong chú giải, kể cả giá trị và tỷ trọng bằng 0. Khi tất cả tỷ trọng bằng 0, vòng giữ nền rỗng và tâm vẫn hiển thị tổng từ API. Chỉ khi danh sách API trả về rỗng, biểu đồ mới hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
               "example": {
                 "inputs": [
@@ -1373,7 +1373,7 @@
               "calc": [
                 "Tâm vòng hiển thị số khách hàng do API trả. Khách hàng chưa khai báo ngành được BE gom vào Chưa phân loại. Chú giải hiển thị số khách từng ngành và tỷ lệ do API trả. Nếu thiếu số khách của một ngành, dòng đó hiện 0 cùng tỷ lệ.",
                 "Khách hàng chọn nhiều lĩnh vực chỉ được tính vào lĩnh vực chính (lĩnh vực đầu tiên trong danh sách chọn), nên tổng luôn là 100%.",
-                "Khi API trả về mà kỳ đang chọn không có mục nào để vẽ, biểu đồ hiện “Chưa có dữ liệu trong năm {năm}”."
+                "Mọi mục API trả về đều hiện trong chú giải, kể cả giá trị và tỷ trọng bằng 0. Khi tất cả tỷ trọng bằng 0, vòng giữ nền rỗng và tâm vẫn hiển thị tổng từ API. Chỉ khi danh sách API trả về rỗng, biểu đồ mới hiện “Chưa có dữ liệu trong năm {năm}”."
               ],
               "example": {
                 "inputs": [

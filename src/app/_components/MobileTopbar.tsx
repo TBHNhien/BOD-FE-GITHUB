@@ -4,7 +4,7 @@ import { SHOW_NOTIFICATION_BELL } from "@/shared/config/ui-flags";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
+import { AppButton, BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
 import { Button } from "@/shared/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/shared/ui/sheet";
 import { AppSidebarContent } from "./AppSidebar";
@@ -25,9 +25,14 @@ export const MobileTopbar = () => {
         <UserMenu />
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="Open menu">
+            <AppButton
+              variant="outline"
+              size="icon"
+              aria-label="Open menu"
+              className="text-brand hover:text-brand"
+            >
               <Menu className="size-4" />
-            </Button>
+            </AppButton>
           </SheetTrigger>
           <SheetContent
             side="left"
