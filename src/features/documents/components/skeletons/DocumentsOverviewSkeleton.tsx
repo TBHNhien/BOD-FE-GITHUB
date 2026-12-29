@@ -41,7 +41,7 @@ export const DocumentCardGridSkeleton = () => (
 /** 5.1 Tổng Quan - Tài Liệu: cây thư mục (cột trái) + lưới thẻ tài liệu 2 cột có ô tìm ở header (cột phải). */
 export const DocumentsOverviewSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải thư viện tài liệu..."
+    label="labels.documents.loadingDocumentLibrary"
     className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1 lg:overflow-hidden"
   >
     <SectionCardSkeleton className="lg:col-span-4 xl:col-span-3">

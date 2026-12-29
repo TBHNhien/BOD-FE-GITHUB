@@ -6,7 +6,7 @@ class DraftContactSaveError extends Error {
   readonly index: number;
   override readonly cause: unknown;
   constructor(index: number, cause: unknown) {
-    super(cause instanceof Error ? cause.message : "Không thể lưu người liên hệ.");
+    super(cause instanceof Error ? cause.message : "labels.crm.couldNotSaveTheContactPerson");
     this.index = index;
     this.cause = cause;
   }

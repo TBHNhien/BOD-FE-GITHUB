@@ -44,7 +44,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     method: "PUT",
     body: await readJson(request),
     conflictField: "name",
-    successMessage: "Cập nhật đối tác thành công!",
+    successMessage: "validation.partners.partnerUpdatedSuccessfully",
   });
 }
 
@@ -54,6 +54,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.PARTNERS.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá đối tác khỏi danh mục.",
+    successMessage: "validation.partners.partnerRemovedFromTheCatalogue",
   });
 }

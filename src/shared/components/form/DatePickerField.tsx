@@ -3,7 +3,7 @@
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { FieldLabel } from "./FieldLabel";
 import { DateInput } from "./DateInput";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface DatePickerFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -36,7 +36,7 @@ export const DatePickerField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
 
         return (
           <div className="space-y-1.5" data-field={name}>

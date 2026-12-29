@@ -24,7 +24,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.ORG_CHART.UNIT_DETAIL(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật đơn vị tổ chức.",
+    successMessage: "validation.orgChart.organisationUnitUpdated",
   });
 }
 
@@ -34,7 +34,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.ORG_CHART.UNIT_DETAIL(id),
     method: "DELETE",
-    conflictMessage: "Không thể xoá đơn vị còn đơn vị con. Hãy chuyển hoặc xoá đơn vị con trước.",
-    successMessage: "Đã xoá đơn vị tổ chức.",
+    conflictMessage: "validation.orgChart.cannotDeleteAUnitThatHasSub",
+    successMessage: "validation.orgChart.organisationUnitDeleted",
   });
 }

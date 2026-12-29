@@ -25,8 +25,8 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     method: "PUT",
     body: await readJson(request),
     conflictField: "name",
-    conflictMessage: "Vai trò này đã tồn tại (kể cả vai trò đã xoá).",
-    successMessage: "Đã cập nhật vai trò nhân sự.",
+    conflictMessage: "validation.resourceRoles.thisRoleAlreadyExistsIncludingDeletedOnes",
+    successMessage: "validation.resourceRoles.hrRoleUpdated",
   });
 }
 
@@ -37,8 +37,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.RESOURCE_ROLES.DETAIL(id),
     method: "DELETE",
-    conflictMessage:
-      "Vai trò đang được gán cho dự án nên không thể xoá. Hãy chọn “Ngừng sử dụng” để ẩn khỏi dự án mới.",
-    successMessage: "Đã xoá vai trò nhân sự.",
+    conflictMessage: "validation.resourceRoles.thisRoleIsAssignedToProjectsAnd",
+    successMessage: "validation.resourceRoles.hrRoleDeleted",
   });
 }

@@ -2,7 +2,7 @@ import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/c
 
 /** Khớp chế độ danh sách: lưới `ProjectCardList` + thanh `DataPagination`. */
 export const ProjectCardGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách dự án..." className="space-y-3">
+  <SkeletonStatus label="labels.projects.loadingProjectList" className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {Array.from({ length: 4 }).map((_, idx) => (
         <div
@@ -63,7 +63,7 @@ export const ProjectCardGridSkeleton = () => (
 /** Khớp `ProjectKanbanBoard`: 5 cột trạng thái, mỗi cột 2 thẻ cao `h-44` như lúc cột tự tải. */
 export const ProjectKanbanSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải bảng Kanban dự án..."
+    label="labels.projects.loadingProjectKanbanBoard"
     className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5"
   >
     {Array.from({ length: 5 }).map((_, idx) => (

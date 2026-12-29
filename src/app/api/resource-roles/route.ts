@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     method: "POST",
     body: await readJson(request),
     conflictField: "name",
-    conflictMessage: "Vai trò này đã tồn tại (kể cả vai trò đã xoá).",
-    successMessage: "Đã thêm vai trò nhân sự.",
+    conflictMessage: "validation.resourceRoles.thisRoleAlreadyExistsIncludingDeletedOnes",
+    successMessage: "validation.resourceRoles.hrRoleAdded",
   });
 }

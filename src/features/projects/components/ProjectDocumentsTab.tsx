@@ -47,10 +47,10 @@ const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 const documentSchema = z.object({
   type: z.string().min(1),
-  displayName: z.string().trim().max(200, "Tên tài liệu tối đa 200 ký tự."),
+  displayName: z.string().trim().max(200, "validation.projects.documentNameMustBeAtMost200"),
   documentStatus: z.string(),
   documentDate: z.string(),
-  notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+  notes: z.string().trim().max(2000, "validation.projects.noteMustBeAtMost2000Characters"),
   phaseId: z.string(),
 });
 

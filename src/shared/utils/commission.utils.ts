@@ -9,7 +9,7 @@ export const commissionPercentSchema = z
   .trim()
   .refine(
     (value) => value === "" || (Number(value) >= 0 && Number(value) <= MAX_PERCENT),
-    "Hoa hồng không được vượt 100% giá trị hợp đồng.",
+    "validation.common.commissionCannotExceed100OfTheContract",
   );
 
 /** Tiền hoa hồng (làm tròn đồng) = giá trị hợp đồng × % ÷ 100. */

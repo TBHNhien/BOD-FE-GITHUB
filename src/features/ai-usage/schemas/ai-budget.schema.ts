@@ -7,11 +7,11 @@ const MAX_BUDGET_USD = 1_000_000;
 
 export const aiProductBudgetSchema = z.object({
   monthlyBudget: z
-    .number({ error: "Vui lòng nhập ngân sách tháng." })
-    .positive("Ngân sách tháng phải lớn hơn 0.")
-    .max(MAX_BUDGET_USD, "Ngân sách tháng tối đa 1.000.000 USD."),
+    .number({ error: "validation.aiUsage.enterTheMonthlyBudget" })
+    .positive("validation.aiUsage.monthlyBudgetMustBeGreaterThan02")
+    .max(MAX_BUDGET_USD, "validation.aiUsage.monthlyBudgetMustBeAtMost1"),
   overBudgetAction: z.enum(AI_OVER_BUDGET_ACTIONS, {
-    error: "Vui lòng chọn hành động khi vượt ngân sách.",
+    error: "validation.aiUsage.selectAnOverBudgetAction",
   }),
 });
 

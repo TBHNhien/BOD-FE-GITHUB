@@ -17,7 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 /** Menu tài khoản dùng chung cho thanh trên desktop và mobile/tablet. */
 export const UserMenu = () => {
@@ -66,7 +66,7 @@ export const UserMenu = () => {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={tl("Menu tài khoản")}
+          aria-label={tm("labels.common.accountMenu")}
           className="focus-visible:ring-ring/50 hover:bg-muted/60 flex cursor-pointer items-center gap-2.5 rounded-full text-left outline-none focus-visible:ring-2 lg:py-1 lg:pr-2 lg:pl-1"
         >
           <UserAvatar

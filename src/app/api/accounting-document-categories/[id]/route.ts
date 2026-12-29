@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.CATEGORY(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật danh mục hồ sơ kế toán.",
+    successMessage: "validation.accountingDocumentCategories.accountingRecordCategoryUpdated",
   });
 }
 
@@ -24,6 +24,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.CATEGORY(id),
     method: "DELETE",
-    successMessage: "Đã xoá danh mục hồ sơ kế toán.",
+    successMessage: "validation.accountingDocumentCategories.accountingRecordCategoryDeleted",
   });
 }

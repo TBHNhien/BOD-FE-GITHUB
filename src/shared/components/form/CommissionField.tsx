@@ -8,7 +8,7 @@ import { AppButton } from "../data-display/AppButton";
 import { FieldLabel } from "./FieldLabel";
 import { NumericInput } from "./NumericInput";
 import { getDongSymbol, getNumberLocale } from "@/shared/utils/active-locale";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface CommissionFieldProps<TValues extends FieldValues> {
   /** Field số tiền, chuỗi chuẩn (`"50000000"`) — số dùng để tính chi phí. */
@@ -53,7 +53,7 @@ export const CommissionField = <TValues extends FieldValues>({
   const derivedPercent = base === null ? "" : commissionPercentOf(amount, base);
   const percent = storedPercent || derivedPercent;
   const disabled = amountControl.formState.disabled;
-  const errorMessage = tlOptional(
+  const errorMessage = tmOptional(
     amountControl.fieldState.error?.message ?? percentControl.fieldState.error?.message,
   );
 

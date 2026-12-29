@@ -8,14 +8,20 @@ export const industrySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên lĩnh vực.")
-    .max(200, "Tên lĩnh vực tối đa 200 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.industries.enterTheIndustryName")
+    .max(200, "validation.industries.industryNameMustBeAtMost200")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   description: z
     .string()
     .trim()
-    .max(2000, "Mô tả tối đa 2.000 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mô tả chứa ký tự không hợp lệ."),
+    .max(2000, "validation.industries.descriptionMustBeAtMost2000")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.industries.theDescriptionContainsInvalidCharacters",
+    ),
   isActive: z.boolean(),
 });
 

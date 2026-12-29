@@ -10,7 +10,7 @@ const GRID_CLASS = "grid grid-cols-1 gap-4 lg:grid-cols-2";
 
 /** Tab "Tài liệu": icon + tên/tệp/thông tin + menu, hàng dưới là các nhãn + nút xem. */
 export const ManagedDocumentGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải tài liệu..." className={GRID_CLASS}>
+  <SkeletonStatus label="labels.documents.loadingDocuments" className={GRID_CLASS}>
     {Array.from({ length: 6 }).map((_, idx) => (
       <div
         key={idx}

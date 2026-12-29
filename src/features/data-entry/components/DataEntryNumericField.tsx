@@ -7,7 +7,7 @@ import { AppButton, AppTooltip, FieldLabel, NumericInput } from "@/shared/compon
 import { cn } from "@/shared/utils/cn";
 import { formatVndReadable } from "@/shared/utils/format.utils";
 import { getDongSymbol } from "@/shared/utils/active-locale";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -57,7 +57,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const canonical = typeof field.value === "string" ? field.value : "";
         const hasValue = canonical !== "";
         const readable = mode === "money" ? formatVndReadable(canonical) : null;

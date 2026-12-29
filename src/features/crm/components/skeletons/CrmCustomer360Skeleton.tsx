@@ -9,7 +9,7 @@ import { CrmKeyValueRowsSkeleton, CrmKpiCardsSkeleton, times } from "./CrmSkelet
 export const CrmCustomer360Skeleton = ({ page = false }: { page?: boolean }) => {
   const { can } = usePermissions();
   const content = (
-    <SkeletonStatus label="Đang tải hồ sơ khách hàng..." className="space-y-6">
+    <SkeletonStatus label="labels.crm.loadingCustomerProfile" className="space-y-6">
       <CrmKpiCardsSkeleton
         count={4}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"

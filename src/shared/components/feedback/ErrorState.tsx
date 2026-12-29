@@ -1,5 +1,6 @@
 "use client";
 
+import { tmOptional } from "@/shared/utils/message.utils";
 import { AlertTriangle, Lock, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isForbiddenError, isNotFoundError } from "@/shared/api/errors";
@@ -46,7 +47,7 @@ export const ErrorState = ({
         {title ?? t(notFound ? "notFoundTitle" : "errorTitle")}
       </h3>
       <p className="text-muted-foreground mt-1 max-w-md text-sm">
-        {description ?? t(notFound ? "notFoundDescription" : "errorDescription")}
+        {tmOptional(description) ?? t(notFound ? "notFoundDescription" : "errorDescription")}
       </p>
       {Boolean(onRetry) && !notFound && (
         <div className="mt-4">

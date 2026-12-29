@@ -34,9 +34,9 @@ import {
 const optionalDate = z.string();
 
 const MONEY_ISSUE_MESSAGE: Record<MoneyInputIssue, string> = {
-  invalid: "Số tiền không hợp lệ.",
-  negative: "Không được âm.",
-  precision: "Tối đa 17 chữ số phần nguyên và 2 chữ số thập phân.",
+  invalid: "validation.dataEntry.invalidAmount",
+  negative: "validation.projects.cannotBeNegative",
+  precision: "validation.projects.atMost17IntegerDigitsAnd2",
 };
 
 /** Key form của một vai trò: tiền tố `r` để RHF không hiểu `resources.12` là chỉ số mảng. */
@@ -44,11 +44,14 @@ export const resourceFormKey = (resourceRoleId: number): string => `r${resourceR
 
 const resourceRowSchema = z.object({
   quantity: z
-    .number("Nhập số lượng.")
-    .int("Số nhân sự phải là số nguyên.")
-    .min(0, "Số nhân sự không được âm."),
+    .number("validation.projects.enterAQuantity")
+    .int("validation.projects.headcountMustBeAWholeNumber")
+    .min(0, "validation.projects.headcountCannotBeNegative"),
   /** `null` = theo đơn giá cấu hình của vai trò (tự cập nhật khi Admin đổi giá). */
-  unitCostOverride: z.number("Nhập số tiền.").min(0, "Số tiền không được âm.").nullish(),
+  unitCostOverride: z
+    .number("validation.approvalWorkflows.enterAnAmount")
+    .min(0, "validation.approvalWorkflows.amountCannotBeNegative")
+    .nullish(),
   /** Giữ ghi chú đã lưu để PUT thay toàn bộ không xoá mất (form chưa cho sửa). */
   notes: z.string().nullish(),
 });
@@ -80,9 +83,12 @@ export const projectSchema = z
     name: z
       .string()
       .trim()
-      .min(3, "Tên dự án tối thiểu 3 ký tự.")
-      .max(200, "Tên dự án tối đa 200 ký tự."),
-    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+      .min(3, "validation.projects.projectNameMustBeAtLeast3")
+      .max(200, "validation.projects.projectNameMustBeAtMost200"),
+    description: z
+      .string()
+      .trim()
+      .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
     customerPartnerId: z.string(),
     managerUserId: z.string(),
     // Dự án cũ nhiều lĩnh vực vẫn lưu được: không đổi ô này thì không gửi `industryIds` (BE giữ nguyên).
@@ -91,17 +97,32 @@ export const projectSchema = z
       .array(z.number().int().positive())
       .refine(
         (ids) => new Set(ids).size === ids.length,
-        "Danh sách người liên hệ không được trùng lặp.",
+        "validation.projects.theContactListCannotContainDuplicates",
       ),
     salesUserIds: z.array(z.number().int().positive()),
     /** Chỉ chứa vai trò đã gán hoặc người dùng đã nhập; vai trò chưa nhập coi như 0 người. */
     resources: z.record(z.string(), resourceRowSchema),
-    architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
-    technologyStack: z.string().trim().max(1000, "Công nghệ tối đa 1000 ký tự."),
-    objective: z.string().trim().max(2000, "Mục tiêu tối đa 2000 ký tự."),
-    businessValue: z.string().trim().max(2000, "Giá trị mang lại tối đa 2000 ký tự."),
-    headcount: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
-    estimatedManMonths: z.number().min(0, "Man-month không được âm."),
+    architectureType: z
+      .string()
+      .trim()
+      .max(100, "validation.projects.architectureMustBeAtMost100Characters"),
+    technologyStack: z
+      .string()
+      .trim()
+      .max(1000, "validation.projects.technologyMustBeAtMost1000Characters"),
+    objective: z
+      .string()
+      .trim()
+      .max(2000, "validation.projects.objectiveMustBeAtMost2000Characters"),
+    businessValue: z
+      .string()
+      .trim()
+      .max(2000, "validation.projects.deliveredValueMustBeAtMost2000"),
+    headcount: z
+      .number()
+      .int("validation.projects.headcountMustBeAWholeNumber")
+      .min(0, "validation.projects.headcountCannotBeNegative"),
+    estimatedManMonths: z.number().min(0, "validation.projects.manMonthCannotBeNegative"),
     startDate: optionalDate,
     plannedEndDate: optionalDate,
     plannedAcceptanceDate: optionalDate,
@@ -119,25 +140,28 @@ export const projectSchema = z
     progressMethod: z
       .string()
       .trim()
-      .min(1, "Vui lòng chọn phương thức tiến độ.")
-      .max(50, "Phương thức tiến độ tối đa 50 ký tự."),
+      .min(1, "validation.projects.selectAProgressMethod")
+      .max(50, "validation.projects.progressMethodMustBeAtMost50"),
     delayWarningDays: z
       .number()
-      .int("Số ngày cảnh báo phải là số nguyên.")
-      .min(0, "Không được âm."),
+      .int("validation.projects.warningDaysMustBeAWholeNumber")
+      .min(0, "validation.projects.cannotBeNegative"),
     notificationEnabled: z.boolean(),
-    status: z.enum(PROJECT_LIFECYCLE_LIST, "Vui lòng chọn trạng thái dự án."),
+    status: z.enum(PROJECT_LIFECYCLE_LIST, "validation.projects.selectTheProjectStatus"),
     /** Chỉ dùng khi mở khóa ACCEPTED/CANCELLED — không gửi trong PUT project. */
-    statusChangeReason: z.string().trim().max(2000, "Lý do tối đa 2000 ký tự."),
+    statusChangeReason: z
+      .string()
+      .trim()
+      .max(2000, "validation.projects.reasonMustBeAtMost2000Characters"),
   })
   .refine((data) => data.contactIds.length === 0 || Number(data.customerPartnerId) > 0, {
-    message: "Vui lòng chọn khách hàng cho dự án trước khi gắn người liên hệ.",
+    message: "validation.projects.selectTheProjectSCustomerBeforeLinking",
     path: ["contactIds"],
   })
   .refine(
     (data) => !data.startDate || !data.plannedEndDate || data.plannedEndDate >= data.startDate,
     {
-      message: "Ngày kết thúc dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
+      message: "validation.projects.theExpectedEndDateMustBeOn",
       path: ["plannedEndDate"],
     },
   )
@@ -147,12 +171,12 @@ export const projectSchema = z
       !data.plannedAcceptanceDate ||
       data.plannedAcceptanceDate >= data.startDate,
     {
-      message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
+      message: "validation.projects.theExpectedAcceptanceDateMustBeOn",
       path: ["plannedAcceptanceDate"],
     },
   )
   .refine((data) => !(Number(data.commissionAmount) > 0) || Boolean(data.startDate), {
-    message: "Nhập ngày khởi động để hệ thống ghi hoa hồng vào đúng tháng.",
+    message: "validation.projects.enterTheKickoffDateSoTheCommission",
     path: ["startDate"],
   });
 
@@ -397,7 +421,11 @@ const refineMoneyFields = <T extends Record<string, string>>(
     const input = values[name];
     if (input.length === 0) {
       if (required) {
-        ctx.addIssue({ code: "custom", message: "Vui lòng nhập số tiền.", path: [name] });
+        ctx.addIssue({
+          code: "custom",
+          message: "validation.projects.enterAnAmount",
+          path: [name],
+        });
       }
       continue;
     }
@@ -418,28 +446,31 @@ export const contractSchema = z
     contractNumber: z
       .string()
       .trim()
-      .min(1, "Vui lòng nhập số hợp đồng.")
-      .max(100, "Số hợp đồng tối đa 100 ký tự."),
+      .min(1, "validation.projects.enterTheContractNumber")
+      .max(100, "validation.projects.contractNumberMustBeAtMost100"),
     name: z
       .string()
       .trim()
-      .min(1, "Vui lòng nhập tên hợp đồng.")
-      .max(200, "Tên hợp đồng tối đa 200 ký tự."),
-    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+      .min(1, "validation.projects.enterTheContractName")
+      .max(200, "validation.projects.contractNameMustBeAtMost200"),
+    description: z
+      .string()
+      .trim()
+      .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
     contractValue: z.string().trim(),
     taxAmount: z.string().trim(),
     currency: z
       .string()
       .trim()
       .toUpperCase()
-      .length(3, "Mã tiền tệ gồm 3 chữ cái.")
-      .regex(/^[A-Z]{3}$/, "Mã tiền tệ gồm 3 chữ cái."),
-    status: z.enum(PROJECT_CONTRACT_STATUS_LIST, "Vui lòng chọn trạng thái hợp đồng."),
+      .length(3, "validation.projects.theCurrencyCodeHas3Letters")
+      .regex(/^[A-Z]{3}$/, "validation.projects.theCurrencyCodeHas3Letters"),
+    status: z.enum(PROJECT_CONTRACT_STATUS_LIST, "validation.projects.selectTheContractStatus"),
     signedDate: optionalDate,
     effectiveDate: optionalDate,
     expiryDate: optionalDate,
-    paymentTerms: z.string().trim().max(2000, "Điều khoản thanh toán tối đa 2000 ký tự."),
-    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+    paymentTerms: z.string().trim().max(2000, "validation.projects.paymentTermsMustBeAtMost2000"),
+    notes: z.string().trim().max(2000, "validation.projects.noteMustBeAtMost2000Characters"),
   })
   .superRefine((values, ctx) => {
     refineMoneyFields(
@@ -453,21 +484,21 @@ export const contractSchema = z
     if (values.status !== "DRAFT" && !values.signedDate) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày ký bắt buộc với trạng thái này.",
+        message: "validation.projects.theSigningDateIsRequiredForThis",
         path: ["signedDate"],
       });
     }
     if (values.status === "EFFECTIVE" && !values.effectiveDate) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày hiệu lực bắt buộc khi hợp đồng đang hiệu lực.",
+        message: "validation.projects.theEffectiveDateIsRequiredWhenThe",
         path: ["effectiveDate"],
       });
     }
     if (values.signedDate && values.effectiveDate && values.effectiveDate < values.signedDate) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày hiệu lực phải từ ngày ký trở đi.",
+        message: "validation.projects.theEffectiveDateMustBeOnOr",
         path: ["effectiveDate"],
       });
     }
@@ -475,7 +506,7 @@ export const contractSchema = z
     if (values.expiryDate && expiryAnchor && values.expiryDate < expiryAnchor) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày hết hạn phải từ ngày hiệu lực hoặc ngày ký trở đi.",
+        message: "validation.projects.theExpiryDateMustBeOnOr",
         path: ["expiryDate"],
       });
     }
@@ -558,13 +589,13 @@ export const phaseSchema = z
     name: z
       .string()
       .trim()
-      .min(1, "Vui lòng nhập tên giai đoạn.")
-      .max(200, "Tên giai đoạn tối đa 200 ký tự."),
-    status: z.enum(PROJECT_PHASE_STATUS_LIST, "Vui lòng chọn trạng thái giai đoạn."),
+      .min(1, "validation.projects.enterThePhaseName")
+      .max(200, "validation.projects.phaseNameMustBeAtMost200"),
+    status: z.enum(PROJECT_PHASE_STATUS_LIST, "validation.projects.selectThePhaseStatus"),
     paymentStatus: z.enum([PHASE_PAYMENT_STATUS_NONE, ...PROJECT_PHASE_PAYMENT_STATUS_LIST]),
     contractValue: phaseMoneyField,
     receivedAmount: phaseMoneyField,
-    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+    notes: z.string().trim().max(2000, "validation.projects.noteMustBeAtMost2000Characters"),
     actualStartDate: optionalDate,
     actualEndDate: optionalDate,
     actualAcceptanceDate: optionalDate,
@@ -584,14 +615,14 @@ export const phaseSchema = z
     if (values.actualAcceptanceDate > today) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày nghiệm thu không được sau hôm nay.",
+        message: "validation.projects.theAcceptanceDateCannotBeAfterToday",
         path: ["actualAcceptanceDate"],
       });
     }
     if (values.acceptedDate > today) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày nhận tiền không được sau hôm nay.",
+        message: "validation.projects.thePaymentReceivedDateCannotBeAfter",
         path: ["acceptedDate"],
       });
     }
@@ -603,7 +634,7 @@ export const phaseSchema = z
     ) {
       ctx.addIssue({
         code: "custom",
-        message: "Ngày kết thúc phải từ ngày bắt đầu trở đi.",
+        message: "validation.projects.theEndDateMustBeOnOr",
         path: ["actualEndDate"],
       });
     }
@@ -731,18 +762,18 @@ const isValidOptionalPercent = (value: string): boolean => {
 export const progressSchema = z.object({
   progressPercent: z
     .number()
-    .min(0, "Tối thiểu 0%.")
-    .max(100, "Tối đa 100%.")
+    .min(0, "validation.projects.atLeast0")
+    .max(100, "validation.projects.atMost100")
     .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, {
-      message: "Tối đa 2 chữ số thập phân.",
+      message: "validation.projects.atMost2DecimalPlaces",
     }),
   /** Để trống = chưa có kế hoạch (gửi null, không phải 0). */
   plannedProgressPercent: z.string().trim().refine(isValidOptionalPercent, {
-    message: "Nhập từ 0 đến 100, tối đa 2 chữ số thập phân.",
+    message: "validation.projects.enterFrom0To100AtMost",
   }),
-  scheduleStatus: z.enum(PROJECT_SCHEDULE_LIST, "Vui lòng chọn trạng thái tiến độ."),
-  summary: z.string().trim().max(4000, "Tóm tắt tối đa 4000 ký tự."),
-  blockers: z.string().trim().max(4000, "Vướng mắc tối đa 4000 ký tự."),
+  scheduleStatus: z.enum(PROJECT_SCHEDULE_LIST, "validation.projects.selectTheProgressStatus"),
+  summary: z.string().trim().max(4000, "validation.projects.summaryMustBeAtMost4000Characters"),
+  blockers: z.string().trim().max(4000, "validation.projects.issuesMustBeAtMost4000Characters"),
 });
 
 export type ProgressFormValues = z.infer<typeof progressSchema>;

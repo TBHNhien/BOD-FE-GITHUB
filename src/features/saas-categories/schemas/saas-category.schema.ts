@@ -18,28 +18,40 @@ export const saasCategorySchema = z.object({
     .trim()
     .refine(
       (value) => value !== "" && value !== SAAS_PACKAGE_PRODUCT_NONE && /^\d+$/.test(value),
-      "Vui lòng chọn sản phẩm MebiOS.",
+      "validation.crm.selectAMebiosProduct",
     ),
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên gói.")
-    .max(200, "Tên gói tối đa 200 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.saasCategories.enterThePlanName")
+    .max(200, "validation.saasCategories.planNameMustBeAtMost200")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   description: z
     .string()
     .trim()
-    .max(500, "Mô tả tối đa 500 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mô tả chứa ký tự không hợp lệ."),
+    .max(500, "validation.resourceRoles.descriptionMustBeAtMost500Characters")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.industries.theDescriptionContainsInvalidCharacters",
+    ),
   price: z
     .string()
     .trim()
-    .refine((value) => value === "" || MONEY_REGEX.test(value), "Giá phải từ 0 trở lên."),
+    .refine(
+      (value) => value === "" || MONEY_REGEX.test(value),
+      "validation.saasCategories.priceMustBe0OrMore",
+    ),
   billingCycle: z.enum(SAAS_BILLING_CYCLES),
   sortOrder: z
     .string()
     .trim()
-    .refine((value) => /^\d+$/.test(value), "Thứ tự phải là số nguyên từ 0."),
+    .refine(
+      (value) => /^\d+$/.test(value),
+      "validation.accountingDocuments.orderMustBeAWholeNumberFrom",
+    ),
   isActive: z.boolean(),
 });
 

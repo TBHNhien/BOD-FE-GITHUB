@@ -61,6 +61,6 @@ export async function POST(request: NextRequest) {
     method: "POST",
     body,
     conflictField: "name",
-    successMessage: "Khởi tạo sản phẩm thành công!",
+    successMessage: "validation.products.productCreatedSuccessfully",
   });
 }

@@ -223,7 +223,7 @@ const unsupportedLifecycleAction = (): Promise<ApiResponse<ProjectDossierMutatio
   Promise.resolve({
     result: false,
     data: null as unknown as ProjectDossierMutationResult,
-    message: "Thao tác không áp dụng cho loại chứng từ này.",
+    message: "labels.projects.thisActionDoesNotApplyToThis",
     statusCode: 400,
   });
 

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { formatNumber } from "@/shared/utils/format.utils";
 import type { HrDashboardData } from "../../types/hr.type";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 interface HrTurnoverCardProps {
   monthly: HrDashboardData["monthly"];
@@ -123,7 +123,7 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
               textAnchor="middle"
               className="fill-muted-foreground text-base"
             >
-              {tl(r.label)}
+              {tm(r.label)}
             </text>
           </g>
         ))}

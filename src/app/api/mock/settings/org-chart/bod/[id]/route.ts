@@ -9,7 +9,12 @@ interface RouteContext {
 
 const notFound = () =>
   NextResponse.json(
-    { result: false, data: null, message: "Thành viên không còn tồn tại.", statusCode: 404 },
+    {
+      result: false,
+      data: null,
+      message: "validation.settings.theMemberNoLongerExists",
+      statusCode: 404,
+    },
     { status: 404 },
   );
 

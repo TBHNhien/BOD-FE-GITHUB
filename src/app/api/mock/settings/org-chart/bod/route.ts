@@ -7,7 +7,12 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as Partial<BodUpsertPayload>;
   if (!body.fullName?.trim() || !body.position?.trim()) {
     return NextResponse.json(
-      { result: false, data: null, message: "Thiếu họ tên hoặc chức danh.", statusCode: 400 },
+      {
+        result: false,
+        data: null,
+        message: "validation.settings.fullNameOrJobTitleIsMissing",
+        statusCode: 400,
+      },
       { status: 400 },
     );
   }

@@ -31,7 +31,7 @@ import { createDocument, updateDocument } from "../services/document-library.ser
 import type { CompanyDocument, DocumentAccessLevel } from "../types/document-library.type";
 import type { FlatFolder } from "../utils/document-library.utils";
 import { folderOptionLabel } from "../utils/document-library.utils";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 const FORM_ID = "document-library-form";
 
@@ -236,7 +236,7 @@ const DocumentFormBody = ({
                 <p className="text-muted-foreground text-xs">{t("hints.file")}</p>
                 {Boolean(fieldState.error?.message) && (
                   <p className="text-destructive text-xs font-medium">
-                    {tl(fieldState.error!.message ?? "")}
+                    {tm(fieldState.error!.message ?? "")}
                   </p>
                 )}
               </div>

@@ -30,6 +30,6 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.ACCOUNTING_DOCUMENTS.CATEGORIES,
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã thêm danh mục hồ sơ kế toán.",
+    successMessage: "validation.accountingDocumentCategories.accountingRecordCategoryAdded",
   });
 }

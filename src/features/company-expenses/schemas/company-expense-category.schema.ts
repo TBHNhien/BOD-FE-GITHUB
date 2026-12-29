@@ -11,14 +11,23 @@ export const companyExpenseCategorySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên nhóm chi phí.")
-    .max(200, "Tên nhóm tối đa 200 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.companyExpenses.enterTheExpenseGroupName")
+    .max(200, "validation.companyExpenses.groupNameMustBeAtMost200")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   sortOrder: z
     .string()
     .trim()
-    .refine((value) => value === "" || /^\d+$/.test(value), "Thứ tự phải là số không âm.")
-    .refine((value) => value === "" || Number(value) <= 2_147_483_647, "Thứ tự quá lớn."),
+    .refine(
+      (value) => value === "" || /^\d+$/.test(value),
+      "validation.companyExpenses.orderMustBeANonNegativeNumber",
+    )
+    .refine(
+      (value) => value === "" || Number(value) <= 2_147_483_647,
+      "validation.companyExpenses.orderIsTooLarge",
+    ),
   isActive: z.boolean(),
 });
 

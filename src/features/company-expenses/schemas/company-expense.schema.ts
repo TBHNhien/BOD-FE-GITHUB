@@ -11,29 +11,39 @@ const MAX_AMOUNT_DIGITS = /^\d{1,17}(\.\d{1,2})?$/;
 export const companyExpenseSchema = z
   .object({
     periodType: z.enum(["MONTH", "YEAR"]),
-    year: z.string().min(1, "Vui lòng chọn năm."),
+    year: z.string().min(1, "validation.companyExpenses.selectAYear"),
     month: z.string(),
-    categoryId: z.string().min(1, "Vui lòng chọn nhóm chi phí."),
+    categoryId: z.string().min(1, "validation.companyExpenses.selectAnExpenseGroup"),
     categoryCode: z.string(),
     amount: z
       .string()
       .trim()
-      .refine((v) => v === "" || MAX_AMOUNT_DIGITS.test(v), "Số tiền không hợp lệ (từ 0 trở lên)."),
+      .refine(
+        (v) => v === "" || MAX_AMOUNT_DIGITS.test(v),
+        "validation.companyExpenses.invalidAmountMustBe0OrMore",
+      ),
     notes: z
       .string()
       .trim()
-      .max(2000, "Ghi chú tối đa 2.000 ký tự.")
-      .refine((v) => !NULL_CHAR.test(v), "Ghi chú chứa ký tự không hợp lệ."),
+      .max(2000, "validation.companyExpenses.noteMustBeAtMost2000")
+      .refine(
+        (v) => !NULL_CHAR.test(v),
+        "validation.companyExpenses.theNoteContainsInvalidCharacters",
+      ),
   })
   .superRefine((v, ctx) => {
     if (v.periodType === "MONTH" && !v.month) {
-      ctx.addIssue({ code: "custom", path: ["month"], message: "Vui lòng chọn tháng." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["month"],
+        message: "validation.companyExpenses.selectAMonth",
+      });
     }
     if (v.categoryCode === "OTHER" && Number(v.amount || 0) > 0 && !v.notes) {
       ctx.addIssue({
         code: "custom",
         path: ["notes"],
-        message: "Nhóm “Khác” có số tiền phải ghi chú nội dung.",
+        message: "validation.companyExpenses.anOtherGroupWithAnAmountRequires",
       });
     }
   });

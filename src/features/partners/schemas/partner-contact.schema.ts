@@ -6,16 +6,16 @@ export const partnerContactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập họ và tên.")
-    .max(200, "Họ và tên tối đa 200 ký tự."),
-  title: z.string().trim().max(100, "Chức danh tối đa 100 ký tự."),
-  phone: z.string().trim().max(32, "Số điện thoại tối đa 32 ký tự."),
+    .min(1, "validation.partners.enterTheFullName")
+    .max(200, "validation.partners.fullNameMustBeAtMost200"),
+  title: z.string().trim().max(100, "validation.partners.jobTitleMustBeAtMost100"),
+  phone: z.string().trim().max(32, "validation.partners.phoneNumberMustBeAtMost32"),
   email: z
     .string()
     .trim()
-    .max(254, "Email tối đa 254 ký tự.")
-    .refine((value) => !value || EMAIL_PATTERN.test(value), "Email không hợp lệ."),
-  notes: z.string().trim().max(500, "Ghi chú tối đa 500 ký tự."),
+    .max(254, "validation.crm.emailMustBeAtMost254Characters")
+    .refine((value) => !value || EMAIL_PATTERN.test(value), "validation.crm.invalidEmail"),
+  notes: z.string().trim().max(500, "validation.partners.noteMustBeAtMost500Characters"),
 });
 
 export type PartnerContactFormValues = z.infer<typeof partnerContactSchema>;
@@ -23,11 +23,15 @@ export type PartnerContactFormValues = z.infer<typeof partnerContactSchema>;
 export const contactDraftSchema = partnerContactSchema
   .extend({
     clientId: z.string(),
-    name: z.string().trim().max(200, "Họ và tên tối đa 200 ký tự."),
+    name: z.string().trim().max(200, "validation.partners.fullNameMustBeAtMost200"),
   })
   .superRefine((value, context) => {
     if (isContactDraftFilled(value) && !value.name) {
-      context.addIssue({ code: "custom", path: ["name"], message: "Vui lòng nhập họ và tên." });
+      context.addIssue({
+        code: "custom",
+        path: ["name"],
+        message: "validation.partners.enterTheFullName",
+      });
     }
   });
 

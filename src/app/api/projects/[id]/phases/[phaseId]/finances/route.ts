@@ -27,6 +27,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PROJECTS.PHASE_FINANCES(id, phaseId),
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã ghi nhận bản chụp tài chính giai đoạn.",
+    successMessage: "validation.projects.phaseFinancialSnapshotRecorded",
   });
 }

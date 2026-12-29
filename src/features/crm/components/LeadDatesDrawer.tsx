@@ -17,7 +17,7 @@ import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
 
 const leadDatesSchema = z
   .object({
-    createdAt: z.string().min(1, "Vui lòng chọn ngày tạo."),
+    createdAt: z.string().min(1, "validation.crm.selectACreationDate"),
     convertedAt: z.string().optional(),
   })
   .superRefine((values, ctx) => {
@@ -25,7 +25,7 @@ const leadDatesSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["convertedAt"],
-        message: "Ngày chuyển sang Cơ hội không được trước ngày tạo.",
+        message: "validation.crm.theDateConvertedToOpportunityCannotBe",
       });
     }
   });

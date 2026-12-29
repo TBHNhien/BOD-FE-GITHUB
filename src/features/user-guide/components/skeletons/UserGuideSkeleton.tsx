@@ -23,7 +23,7 @@ const GuideBlockSkeleton = () => (
 
 /** Khớp `UserGuideView`: thẻ Đọc trước khi nhập → thanh 6 tab → tiêu đề màn + các khối 3 bước. */
 export const UserGuideSkeleton = () => (
-  <SkeletonStatus label="Đang tải hướng dẫn sử dụng..." className="space-y-5">
+  <SkeletonStatus label="labels.userGuide.loadingUserGuide" className="space-y-5">
     <SectionCardSkeleton bodyClassName="space-y-2.5">
       {LINE_WIDTHS.map((width) => (
         <Skeleton key={width} className={`h-3.5 ${width}`} />

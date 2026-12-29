@@ -1,4 +1,4 @@
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 /**
  * Tên danh mục là dữ liệu người dùng nhập (BE chỉ có tiếng Việt). Danh mục chuẩn có trong từ điển thì
@@ -7,6 +7,6 @@ import { tl } from "@/shared/utils/literal.utils";
 export const categoryLabel = (name: string) => {
   const bare = name.replace(/\s*\([^()]*\)\s*$/, "").trim();
   const key = bare.charAt(0).toUpperCase() + bare.slice(1).toLowerCase();
-  const translated = tl(key);
+  const translated = tm(key);
   return translated === key ? name : translated;
 };

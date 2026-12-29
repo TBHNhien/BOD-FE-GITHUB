@@ -49,7 +49,7 @@ export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuard
     } catch {
       setAuthError({
         statusCode: 503,
-        message: "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.",
+        message: "labels.common.cannotConnectToTheAuthenticationServerPlease",
       });
     }
   };

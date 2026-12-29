@@ -53,14 +53,14 @@ const CardsShape = () => (
 
 /** Lưới thẻ đối tác 2 cột + phân trang — thay vùng danh sách của `DataListView` (màn thật là thẻ, không phải bảng). */
 export const PartnerCardsSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách đối tác...">
+  <SkeletonStatus label="labels.partners.loadingPartnerList">
     <CardsShape />
   </SkeletonStatus>
 );
 
 /** Cả thân màn Đối tác: thanh lọc (tìm + sắp xếp inline từ `lg`) → lưới thẻ → phân trang. */
 export const PartnerListSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách đối tác..." className="space-y-4">
+  <SkeletonStatus label="labels.partners.loadingPartnerList" className="space-y-4">
     <FilterToolbarSkeleton filters={1} />
     <CardsShape />
   </SkeletonStatus>

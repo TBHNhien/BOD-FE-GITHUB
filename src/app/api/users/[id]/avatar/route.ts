@@ -19,7 +19,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     backendPath: BackendApiPaths.USERS.AVATAR(id),
     method: "POST",
     body: await request.formData(),
-    successMessage: "Đã cập nhật ảnh đại diện.",
+    successMessage: "validation.users.avatarUpdated",
   });
 }
 
@@ -29,6 +29,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     request,
     backendPath: BackendApiPaths.USERS.AVATAR(id),
     method: "DELETE",
-    successMessage: "Đã xoá ảnh đại diện.",
+    successMessage: "validation.users.avatarDeleted",
   });
 }

@@ -24,6 +24,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PROJECTS.CONTRACT(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã lưu hợp đồng dự án.",
+    successMessage: "validation.projects.projectContractSaved",
   });
 }

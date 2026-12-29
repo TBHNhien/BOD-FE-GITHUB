@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.COMPANY_EXPENSES.ROOT,
     method: "POST",
     body: await readJson(request),
-    conflictMessage: "Nhóm chi phí này đã có trong kỳ đã chọn.",
-    successMessage: "Đã thêm khoản chi phí.",
+    conflictMessage: "validation.companyExpenses.thisExpenseGroupAlreadyExistsInThe",
+    successMessage: "validation.companyExpenses.expenseAdded",
   });
 }

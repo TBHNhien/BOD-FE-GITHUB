@@ -34,12 +34,12 @@ const convertSchema = z.object({
   expectedValue: z
     .string()
     .trim()
-    .refine((v) => v !== "" && Number(v) >= 0, "Vui lòng nhập giá trị dự kiến hợp lệ."),
+    .refine((v) => v !== "" && Number(v) >= 0, "validation.crm.enterAValidExpectedValue"),
   probability: z
-    .number("Xác suất phải từ 0 đến 100%.")
-    .int("Xác suất phải là số nguyên.")
-    .min(0, "Xác suất phải từ 0 đến 100%.")
-    .max(100, "Xác suất phải từ 0 đến 100%."),
+    .number("validation.crm.probabilityMustBeFrom0To100")
+    .int("validation.crm.probabilityMustBeAWholeNumber")
+    .min(0, "validation.crm.probabilityMustBeFrom0To100")
+    .max(100, "validation.crm.probabilityMustBeFrom0To100"),
   expectedCloseDate: z.string().optional(),
   convertedAt: z.string().optional(),
   partnerId: z.string(),

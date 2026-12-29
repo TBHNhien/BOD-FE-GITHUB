@@ -35,9 +35,12 @@ const configSchema = z.object({
   sharePointUrl: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập đường dẫn SharePoint.")
-    .max(2000, "Đường dẫn SharePoint không được vượt quá 2000 ký tự.")
-    .refine((value) => value.startsWith("https://"), "Đường dẫn phải bắt đầu bằng https://"),
+    .min(1, "validation.documents.enterTheSharepointLink")
+    .max(2000, "validation.documents.theSharepointLinkCannotExceed2000Characters")
+    .refine(
+      (value) => value.startsWith("https://"),
+      "validation.documents.theLinkMustStartWithHttps",
+    ),
   syncImmediately: z.boolean(),
 });
 

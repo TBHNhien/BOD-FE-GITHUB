@@ -65,7 +65,8 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
       }
       return ok;
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Đã xảy ra lỗi khi gửi biểu mẫu.";
+      const message =
+        err instanceof Error ? err.message : "labels.common.anErrorOccurredWhileSubmittingTheForm";
       toast.error(message);
       return false;
     }
@@ -81,7 +82,7 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
     if (firstPath) {
       scrollToFieldInDom(firstPath);
     }
-    toast.error("Vui lòng kiểm tra lại các trường thông tin chưa hợp lệ.");
+    toast.error("labels.common.checkTheInvalidFieldsAgain");
   }, []);
 
   const submitForm = useCallback(() => {

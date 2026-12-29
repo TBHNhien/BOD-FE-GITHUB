@@ -16,7 +16,7 @@ import { cn } from "@/shared/utils/cn";
 import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
 import { AppButton } from "../data-display/AppButton";
 import { NumericInput } from "./NumericInput";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface InputFieldProps<TValues extends FieldValues> extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -126,7 +126,7 @@ export const InputField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const resolvedType = isPassword && passwordVisible ? "text" : type;
 
         return (

@@ -24,17 +24,17 @@ import { crmService } from "../services/crm.service";
 const NONE_VALUE = "__none__";
 
 const crossSellSchema = z.object({
-  name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội."),
+  name: z.string().trim().min(1, "validation.crm.enterTheOpportunityName"),
   opportunityType: z.enum(["CROSS_SELL", "UPSELL"]),
   expectedValue: z
     .string()
     .trim()
-    .refine((v) => v !== "" && Number(v) >= 0, "Giá trị dự kiến không hợp lệ."),
+    .refine((v) => v !== "" && Number(v) >= 0, "validation.crm.invalidExpectedValue"),
   probability: z
-    .number("Xác suất phải từ 0 đến 100%.")
-    .int("Xác suất phải là số nguyên.")
-    .min(0, "Xác suất phải từ 0 đến 100%.")
-    .max(100, "Xác suất phải từ 0 đến 100%."),
+    .number("validation.crm.probabilityMustBeFrom0To100")
+    .int("validation.crm.probabilityMustBeAWholeNumber")
+    .min(0, "validation.crm.probabilityMustBeFrom0To100")
+    .max(100, "validation.crm.probabilityMustBeFrom0To100"),
   expectedCloseDate: z.string().optional(),
   ownerUserId: z.string(),
   notes: z.string().trim().optional(),

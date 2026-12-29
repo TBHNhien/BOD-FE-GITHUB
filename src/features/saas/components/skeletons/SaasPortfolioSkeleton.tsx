@@ -34,7 +34,7 @@ const ProductCardSkeleton = () => (
  * 3 donut · P&L (4 ô số và MRR trong thẻ tổng quan + biểu đồ) · thanh lọc + lưới thẻ sản phẩm.
  */
 export const SaasPortfolioSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan MebiOS..." className="space-y-7">
+  <SkeletonStatus label="labels.saas.loadingMebiosOverview" className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <LegendDonutCardSkeleton legendLayout="below-split" />

@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
     method: "POST",
     body: await readJson(request),
     conflictField: "name",
-    conflictMessage: "Lĩnh vực này đã tồn tại (kể cả lĩnh vực đã xoá).",
-    successMessage: "Đã thêm lĩnh vực.",
+    conflictMessage: "validation.industries.thisIndustryAlreadyExistsIncludingDeletedOnes",
+    successMessage: "validation.industries.industryAdded",
   });
 }

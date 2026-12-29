@@ -27,7 +27,7 @@ const FieldSkeleton = ({ tall = false }: { tall?: boolean }) => (
  * trạng thái / ngày tạo / ngày sửa của màn chi tiết.
  */
 export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) => (
-  <SkeletonStatus label="Đang tải thông tin sản phẩm..." className="space-y-4">
+  <SkeletonStatus label="labels.products.loadingProductInformation" className="space-y-4">
     {summary && (
       <div className="border-border bg-card grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-3 sm:gap-0">
         {Array.from({ length: 3 }).map((_, idx) => (

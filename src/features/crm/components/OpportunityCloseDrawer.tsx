@@ -62,8 +62,8 @@ const closeWonSchema = z.object({
   finalValue: z
     .string()
     .trim()
-    .refine((v) => v !== "" && Number(v) >= 0, "Vui lòng nhập giá trị chốt hợp lệ."),
-  closedAt: z.string().trim().min(1, "Vui lòng chọn ngày chốt."),
+    .refine((v) => v !== "" && Number(v) >= 0, "validation.crm.enterAValidClosingValue"),
+  closedAt: z.string().trim().min(1, "validation.crm.selectAClosingDate"),
   projectId: z.string(),
   contactIds: z
     .array(z.number().int().positive())
@@ -93,8 +93,8 @@ const closeWonSchema = z.object({
 });
 
 const closeLostSchema = z.object({
-  lostReason: z.string().trim().min(1, "Vui lòng nhập lý do thất bại."),
-  closedAt: z.string().trim().min(1, "Vui lòng chọn ngày đóng."),
+  lostReason: z.string().trim().min(1, "validation.crm.enterTheReasonForTheLoss"),
+  closedAt: z.string().trim().min(1, "validation.crm.selectACloseDate"),
 });
 
 type CloseWonValues = z.infer<typeof closeWonSchema>;

@@ -33,7 +33,7 @@ import {
   updateAccountingDocument,
 } from "../services/accounting-document.service";
 import type { AccountingDocument } from "../types/accounting-document.type";
-import { tl } from "@/shared/utils/literal.utils";
+import { msg, tm } from "@/shared/utils/message.utils";
 import { categoryLabel } from "../utils/category-label.utils";
 
 const FORM_ID = "accounting-document-form";
@@ -141,8 +141,16 @@ const AccountingDocumentFormBody = ({
                 ...form.getValues(),
                 categoryId: parent ? String(parent.categoryId) : (options[0]?.value ?? ""),
                 title: parent
-                  ? tl(`Báo cáo quý 1/${parent.year}`)
-                  : tl(`Báo cáo tài chính Quý 4/${defaultYear}`),
+                  ? tm(
+                      msg("labels.accountingDocuments.firstQuarterReport", {
+                        year: String(parent.year),
+                      }),
+                    )
+                  : tm(
+                      msg("labels.accountingDocuments.fourthQuarterReport", {
+                        year: String(defaultYear),
+                      }),
+                    ),
                 periodLabel: parent ? `Q1/${parent.year}` : `Q4/${defaultYear}`,
                 documentDate: `${parent?.year ?? defaultYear}-12-02`,
                 status: "RECONCILING",
@@ -266,7 +274,7 @@ const AccountingDocumentFormBody = ({
               <p className="text-muted-foreground text-xs">{t("hints.file")}</p>
               {Boolean(fieldState.error?.message) && (
                 <p className="text-destructive text-xs font-medium">
-                  {tl(fieldState.error!.message ?? "")}
+                  {tm(fieldState.error!.message ?? "")}
                 </p>
               )}
             </div>

@@ -26,33 +26,39 @@ export const productSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên sản phẩm.")
-    .max(200, "Tên sản phẩm tối đa 200 ký tự."),
+    .min(1, "validation.products.enterTheProductName")
+    .max(200, "validation.products.productNameMustBeAtMost200"),
   status: z
     .string()
     .trim()
-    .min(1, "Vui lòng chọn trạng thái sản phẩm.")
-    .max(50, "Trạng thái tối đa 50 ký tự."),
-  pricingModel: z.string().trim().max(100, "Mô hình định giá tối đa 100 ký tự."),
+    .min(1, "validation.products.selectTheProductStatus")
+    .max(50, "validation.partners.statusMustBeAtMost50Characters"),
+  pricingModel: z.string().trim().max(100, "validation.products.pricingModelMustBeAtMost100"),
   ownerUserId: z
     .string()
     .trim()
-    .refine(isValidOptionalOwnerId, "ID người phụ trách phải là số nguyên dương."),
+    .refine(isValidOptionalOwnerId, "validation.products.thePersonInChargeIdMustBe"),
   demoUrl: z
     .string()
     .trim()
-    .max(2048, "Đường dẫn Demo tối đa 2.048 ký tự.")
+    .max(2048, "validation.products.demoLinkMustBeAtMost2")
     .refine(
       (val) => val === "" || isValidHttpUrl(val),
-      "Đường dẫn Demo phải là URL hợp lệ bắt đầu bằng http:// hoặc https://.",
+      "validation.products.theDemoLinkMustBeAValid",
     ),
-  description: z.string().trim().max(2000, "Mô tả sản phẩm tối đa 2.000 ký tự."),
+  description: z.string().trim().max(2000, "validation.products.productDescriptionMustBeAtMost2"),
   industryIds: z
     .array(z.number().int().positive())
-    .refine((ids) => new Set(ids).size === ids.length, "Lĩnh vực bị chọn trùng."),
+    .refine(
+      (ids) => new Set(ids).size === ids.length,
+      "validation.products.anIndustryIsSelectedTwice",
+    ),
   partnerIds: z
     .array(z.number().int().positive())
-    .refine((ids) => new Set(ids).size === ids.length, "Đối tác bị chọn trùng."),
+    .refine(
+      (ids) => new Set(ids).size === ids.length,
+      "validation.products.aPartnerIsSelectedTwice",
+    ),
 });
 
 export type ProductFormValues = z.infer<typeof productSchema>;

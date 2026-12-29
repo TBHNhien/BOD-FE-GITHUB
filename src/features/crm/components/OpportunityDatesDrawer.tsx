@@ -18,7 +18,7 @@ import { CRM_DATE_MAX, CRM_DATE_MIN } from "./crm-ui";
 
 const opportunityDatesSchema = z
   .object({
-    createdAt: z.string().min(1, "Vui lòng chọn ngày tạo."),
+    createdAt: z.string().min(1, "validation.crm.selectACreationDate"),
     expectedCloseDate: z.string().optional(),
     closedAt: z.string().optional(),
   })
@@ -27,7 +27,7 @@ const opportunityDatesSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["closedAt"],
-        message: "Ngày chốt không được trước ngày tạo.",
+        message: "validation.crm.theClosingDateCannotBeBeforeThe",
       });
     }
   });

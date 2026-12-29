@@ -64,7 +64,7 @@ const SubGroupSkeleton = () => (
  * 3 donut · P&L (số liệu + biểu đồ) · danh sách dự án theo quý. Dự Án và Chuyển Đổi Số dùng chung một skeleton.
  */
 export const ProjectPortfolioSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan dự án..." className="space-y-7">
+  <SkeletonStatus label="labels.projectBase.loadingProjectOverview" className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <LegendDonutCardSkeleton />

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { cn } from "@/shared/utils/cn";
 import { CARD_METRIC_GRID_CLASS } from "../data-display/CardMetricGrid";
-import { Literal } from "./Literal";
+import { Message } from "./Message";
 
 /**
  * Khối dựng skeleton theo ĐÚNG khung của component thật (`Page`, `OverviewGroup`, `SectionCard`, donut…).
@@ -12,7 +12,7 @@ import { Literal } from "./Literal";
 
 /** Vỏ a11y chung: một vùng `role="status"` cho cả màn, các khối bên trong chỉ là hình. */
 export const SkeletonStatus = ({
-  label = "Đang tải dữ liệu...",
+  label = "labels.common.loadingData",
   className,
   children,
 }: {
@@ -22,7 +22,7 @@ export const SkeletonStatus = ({
 }) => (
   <div role="status" aria-busy="true" aria-live="polite" className={className}>
     <span className="sr-only">
-      <Literal text={label} />
+      <Message id={label} />
     </span>
     {children}
   </div>

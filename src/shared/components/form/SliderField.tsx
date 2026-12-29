@@ -6,7 +6,7 @@ import { FieldLabel } from "./FieldLabel";
 import { Slider } from "@/shared/ui/slider";
 import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
 import { NumericInput } from "./NumericInput";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface SliderFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -52,7 +52,7 @@ export const SliderField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const value = typeof field.value === "number" ? field.value : min;
 
         return (

@@ -30,6 +30,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PROJECTS.PROGRESS_REPORTS(id),
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã ghi nhận báo cáo tiến độ.",
+    successMessage: "validation.projects.progressReportRecorded",
   });
 }

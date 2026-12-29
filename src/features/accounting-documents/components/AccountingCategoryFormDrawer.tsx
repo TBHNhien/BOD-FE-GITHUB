@@ -22,11 +22,15 @@ import {
   updateAccountingDocumentCategory,
 } from "../services/accounting-document.service";
 import type { AccountingDocumentCategory } from "../types/accounting-document.type";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 const FORM_ID = "accounting-category-form";
 
-const SAMPLE_NAMES = ["Báo cáo kiểm toán", "Hồ sơ ngân hàng", "Hoá đơn đầu vào"] as const;
+const SAMPLE_NAMES = [
+  "labels.accountingDocuments.auditReport",
+  "labels.accountingDocuments.bankDocuments",
+  "labels.accountingDocuments.inputInvoices",
+] as const;
 
 const CategoryFormBody = ({
   record,
@@ -86,7 +90,7 @@ const CategoryFormBody = ({
             leftIcon={<Sparkles className="size-4" />}
             onClick={() =>
               form.reset({
-                name: tl(SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0]),
+                name: tm(SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0]),
                 sortOrder: String(nextSortOrder),
                 isActive: true,
               })

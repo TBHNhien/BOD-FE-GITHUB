@@ -8,7 +8,7 @@ import {
 
 /** Khớp `ResourceRoleCardList`: tên, chi phí mặc định, dòng số dự án / thứ tự. Không phân trang. */
 export const ResourceRoleListSkeleton = () => (
-  <SkeletonStatus label="Đang tải vai trò nhân sự..." className="space-y-3">
+  <SkeletonStatus label="labels.resourceRoles.loadingHrRoles" className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {Array.from({ length: 6 }).map((_, idx) => (
         <div

@@ -88,28 +88,28 @@ const PriorityRowsShape = () => (
 
 /** Thân card "xu hướng theo tháng" khi 12 truy vấn tháng còn chạy. */
 export const CrmTrendChartSkeleton = () => (
-  <SkeletonStatus label="Đang tải biểu đồ xu hướng...">
+  <SkeletonStatus label="labels.crm.loadingTrendChart">
     <TrendShape />
   </SkeletonStatus>
 );
 
 /** Thân một card donut trạng thái (`StageDonutCard`). */
 export const CrmDonutSkeleton = () => (
-  <SkeletonStatus label="Đang tải cơ cấu trạng thái...">
+  <SkeletonStatus label="labels.crm.loadingStatusBreakdown">
     <DonutShape />
   </SkeletonStatus>
 );
 
 /** Thân card "tiềm năng ưu tiên": danh sách dòng, không phải lưới thẻ. */
 export const CrmPriorityLeadsSkeleton = () => (
-  <SkeletonStatus label="Đang tải tiềm năng ưu tiên...">
+  <SkeletonStatus label="labels.crm.loadingPriorityLeads">
     <PriorityRowsShape />
   </SkeletonStatus>
 );
 
 /** 6.1 Tổng Quan CRM: phễu (2/5) + xu hướng (3/5) → 3 donut trạng thái → danh sách tiềm năng ưu tiên. */
 export const CrmFunnelSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan khách hàng..." className="space-y-6">
+  <SkeletonStatus label="labels.crm.loadingCustomerOverview" className="space-y-6">
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
       <SectionCardSkeleton className="h-full xl:col-span-5">
         <FunnelShape />

@@ -10,21 +10,27 @@ export const resourceRoleSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên vai trò.")
-    .max(200, "Tên vai trò tối đa 200 ký tự."),
+    .min(1, "validation.resourceRoles.enterTheRoleName")
+    .max(200, "validation.resourceRoles.roleNameMustBeAtMost200"),
   /** Chuỗi số tiền gốc của `MoneyField` (`"200000000"`). */
   defaultUnitCost: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập chi phí mặc định.")
-    .refine((value) => Number(value) >= 0, "Chi phí không được âm.")
-    .refine((value) => Number(value) <= MAX_UNIT_COST, "Chi phí vượt giới hạn cho phép."),
+    .min(1, "validation.resourceRoles.enterTheDefaultCost")
+    .refine((value) => Number(value) >= 0, "validation.resourceRoles.costCannotBeNegative")
+    .refine(
+      (value) => Number(value) <= MAX_UNIT_COST,
+      "validation.resourceRoles.theCostExceedsTheAllowedLimit",
+    ),
   currency: z.string(),
-  description: z.string().trim().max(500, "Mô tả tối đa 500 ký tự."),
+  description: z
+    .string()
+    .trim()
+    .max(500, "validation.resourceRoles.descriptionMustBeAtMost500Characters"),
   sortOrder: z
-    .number({ error: "Thứ tự phải là số nguyên." })
-    .int("Thứ tự phải là số nguyên.")
-    .min(0, "Thứ tự không được âm."),
+    .number({ error: "validation.resourceRoles.orderMustBeAWholeNumber" })
+    .int("validation.resourceRoles.orderMustBeAWholeNumber")
+    .min(0, "validation.resourceRoles.orderCannotBeNegative"),
   isActive: z.boolean(),
 });
 

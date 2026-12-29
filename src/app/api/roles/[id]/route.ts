@@ -24,7 +24,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.ROLES.DETAIL(id),
     method: "PATCH",
     body: await readJson(request),
-    successMessage: "Đã cập nhật vai trò.",
+    successMessage: "validation.roles.roleUpdated",
   });
 }
 
@@ -34,6 +34,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.ROLES.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá vai trò.",
+    successMessage: "validation.roles.roleDeleted",
   });
 }

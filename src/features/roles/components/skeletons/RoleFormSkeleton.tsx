@@ -23,7 +23,7 @@ const FieldSkeleton = ({ tall = false }: { tall?: boolean }) => (
 
 /** Khớp `RoleFormFields`: thẻ Thông tin chung (lưới 2 cột) + thẻ ma trận quyền (`RolePolicyMatrix`). */
 export const RoleFormSkeleton = () => (
-  <SkeletonStatus label="Đang tải thông tin vai trò..." className="space-y-5">
+  <SkeletonStatus label="labels.roles.loadingRoleInformation" className="space-y-5">
     <FormSectionSkeleton>
       <div className="grid gap-4 md:grid-cols-2">
         <FieldSkeleton />

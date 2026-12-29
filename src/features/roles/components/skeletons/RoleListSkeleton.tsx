@@ -8,7 +8,7 @@ import {
 
 /** Khớp thân `DataListView` của màn Vai trò: lưới `RoleCardList` + thanh `DataPagination`. */
 export const RoleListSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách vai trò..." className="space-y-3">
+  <SkeletonStatus label="labels.roles.loadingRoleList" className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {Array.from({ length: 6 }).map((_, idx) => (
         <div

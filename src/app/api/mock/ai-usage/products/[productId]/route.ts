@@ -30,7 +30,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const template = db.aiProductUsage.find((p) => p.productId === AI_TENANT_TEMPLATE_PRODUCT_ID);
   if (!product || !template) {
     return NextResponse.json(
-      { result: false, data: null, message: "Không tìm thấy sản phẩm.", statusCode: 404 },
+      { result: false, data: null, message: "validation.aiUsage.productNotFound", statusCode: 404 },
       { status: 404 },
     );
   }

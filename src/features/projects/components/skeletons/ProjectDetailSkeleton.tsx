@@ -97,7 +97,7 @@ const ProjectFormBody = ({ isCreate = false }: { isCreate?: boolean }) => (
 
 /** Khớp màn chi tiết dự án: dải sức khoẻ (`ProjectHealthStrip`) + 3 tab + form tab "Thông tin" (Tiến Trình nằm trong thẻ giai đoạn ở tab Hợp đồng & Giai đoạn). */
 export const ProjectDetailSkeleton = () => (
-  <SkeletonStatus label="Đang tải thông tin dự án..." className="space-y-4">
+  <SkeletonStatus label="labels.projects.loadingProjectInformation" className="space-y-4">
     <div className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -139,7 +139,7 @@ export const ProjectCreatePageSkeleton = () => (
   <div className="space-y-6">
     <Skeleton className="h-4 w-48" />
     <PageSkeleton actions={3}>
-      <SkeletonStatus label="Đang tải biểu mẫu dự án...">
+      <SkeletonStatus label="labels.projects.loadingProjectForm">
         <ProjectFormBody isCreate />
       </SkeletonStatus>
     </PageSkeleton>

@@ -85,7 +85,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.USERS.DETAIL(id),
     method: "PATCH",
     body: await readJson(request),
-    successMessage: "Đã cập nhật tài khoản.",
+    successMessage: "validation.users.accountUpdated",
   });
 }
 
@@ -95,6 +95,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.USERS.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá tài khoản.",
+    successMessage: "validation.users.accountDeleted",
   });
 }

@@ -8,7 +8,7 @@ import {
 
 /** Khớp thân `DataListView` của màn Lĩnh vực: lưới `IndustryCardList` (không phân trang). */
 export const IndustryListSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách lĩnh vực..." className="space-y-3">
+  <SkeletonStatus label="labels.industries.loadingIndustryList" className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {Array.from({ length: 6 }).map((_, idx) => (
         <div

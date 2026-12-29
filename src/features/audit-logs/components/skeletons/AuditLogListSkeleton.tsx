@@ -45,7 +45,7 @@ const columns = column.columns([
 ]);
 
 export const AuditLogListSkeleton = () => (
-  <SkeletonStatus label="Đang tải nhật ký hệ thống..." className="space-y-3">
+  <SkeletonStatus label="labels.auditLogs.loadingSystemLogs" className="space-y-3">
     <div aria-hidden="true">
       <DataTable data={rows} columns={columns} />
     </div>

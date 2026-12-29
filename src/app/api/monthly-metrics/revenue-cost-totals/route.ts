@@ -47,7 +47,7 @@ export async function PUT(request: NextRequest) {
   const changes = (Array.isArray(body.months) ? body.months : []).map((row) => {
     const month = Number(row.month);
     if (!Number.isInteger(month) || month < 1 || month > 12) {
-      errors.push({ field: "month", message: "Tháng phải từ 1 đến 12." });
+      errors.push({ field: "month", message: "validation.monthlyMetrics.monthMustBeFrom1To12" });
     }
     return {
       month,
@@ -75,5 +75,5 @@ export async function PUT(request: NextRequest) {
 
   const fresh = await openDataEntry(request, yearRange(year));
   if (fresh.kind === "error") return fresh.response;
-  return okResponse(toRevenueCostYear(fresh.state, year), "Đã lưu số tổng.");
+  return okResponse(toRevenueCostYear(fresh.state, year), "validation.monthlyMetrics.totalSaved");
 }

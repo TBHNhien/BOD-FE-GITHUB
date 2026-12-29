@@ -11,23 +11,29 @@ const optionalPhone = z
   .trim()
   .refine(
     (value) => value.length === 0 || VN_MOBILE_PATTERN.test(value),
-    "Số điện thoại phải là di động Việt Nam hợp lệ.",
+    "validation.users.thePhoneNumberMustBeAValid",
   );
 
 const baseFields = {
   firstName: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên.")
-    .max(64, "Tên tối đa 64 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.users.enterTheFirstName")
+    .max(64, "validation.users.firstNameMustBeAtMost64")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   lastName: z
     .string()
     .trim()
-    .max(64, "Họ tối đa 64 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Họ chứa ký tự không hợp lệ."),
+    .max(64, "validation.users.lastNameMustBeAtMost64")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.users.theLastNameContainsInvalidCharacters",
+    ),
   phoneNumber: optionalPhone,
-  roleId: z.string().trim().min(1, "Vui lòng chọn đúng một vai trò."),
+  roleId: z.string().trim().min(1, "validation.users.selectExactlyOneRole"),
   status: z.boolean(),
 };
 
@@ -36,22 +42,22 @@ export const userCreateSchema = z
     email: z
       .string()
       .trim()
-      .min(1, "Vui lòng nhập email.")
-      .email("Email không hợp lệ.")
-      .max(256, "Email tối đa 256 ký tự."),
+      .min(1, "validation.auth.enterAnEmail")
+      .email("validation.crm.invalidEmail")
+      .max(256, "validation.auth.emailMustBeAtMost256Characters"),
     password: z
       .string()
-      .min(8, "Mật khẩu tối thiểu 8 ký tự.")
-      .max(32, "Mật khẩu tối đa 32 ký tự.")
+      .min(8, "validation.users.passwordMustBeAtLeast8Characters")
+      .max(32, "validation.auth.passwordMustBeAtMost32Characters")
       .regex(
         PASSWORD_PATTERN,
-        "Cần chữ hoa, chữ thường, số, ký tự đặc biệt; không chứa khoảng trắng.",
+        "validation.users.requiresUppercaseLowercaseNumberAndSpecialCharacter",
       ),
-    confirmPassword: z.string().min(1, "Vui lòng xác nhận mật khẩu."),
+    confirmPassword: z.string().min(1, "validation.users.confirmThePassword"),
     ...baseFields,
   })
   .refine((values) => values.password === values.confirmPassword, {
-    message: "Mật khẩu xác nhận không khớp.",
+    message: "validation.users.theConfirmationPasswordDoesNotMatch",
     path: ["confirmPassword"],
   });
 

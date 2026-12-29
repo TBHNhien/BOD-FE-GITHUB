@@ -11,7 +11,7 @@ const PILLAR_ROWS = [0, 1, 2] as const;
 
 /** Thân màn 1.3 Kinh Doanh: Doanh thu 3 mảng (3 donut) + 2 biểu đồ đường Khách hàng & Account Subsystem. */
 export const GeneralDashboardSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan kinh doanh..." className="space-y-7">
+  <SkeletonStatus label="labels.dashboard.loadingBusinessOverview" className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <StructureDonutCardSkeleton legendLayout="below-split" rows={5} />

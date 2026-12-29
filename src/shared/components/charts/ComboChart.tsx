@@ -13,7 +13,7 @@ import { formatChartBillionValue, formatNumber } from "@/shared/utils/format.uti
 import type { ChartAxisKind } from "./chart-axis";
 import { useChartReveal } from "./use-chart-reveal";
 import { useChartViewWidth } from "./use-chart-view-width";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 export interface ComboBarSeries {
   label: string;
@@ -92,7 +92,7 @@ export const ComboChart = ({
   xAxis,
   yAxis,
 }: ComboChartProps) => {
-  const labels = rawLabels.map((label) => tl(label));
+  const labels = rawLabels.map((label) => tm(label));
   const tAxis = useTranslations("common.chartAxis");
   const chartId = useId().replace(/:/g, "");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>();

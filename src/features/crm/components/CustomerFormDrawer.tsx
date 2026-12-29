@@ -62,7 +62,7 @@ const customerFormSchema = z
     representativeName: z
       .string()
       .trim()
-      .max(200, "Tên người đại diện tối đa 200 ký tự.")
+      .max(200, "validation.crm.representativeNameMustBeAtMost200")
       .optional(),
     email: z.string().trim().optional(),
     phone: z.string().trim().optional(),
@@ -77,16 +77,20 @@ const customerFormSchema = z
     // Gom mọi lỗi trong một lượt để người dùng thấy hết các ô thiếu/sai cùng lúc.
     const email = values.email?.trim() ?? "";
     if (email.length > 254) {
-      ctx.addIssue({ code: "custom", path: ["email"], message: "Email tối đa 254 ký tự." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "validation.crm.emailMustBeAtMost254Characters",
+      });
     } else if (email.length > 0 && !EMAIL_PATTERN.test(email)) {
-      ctx.addIssue({ code: "custom", path: ["email"], message: "Email không hợp lệ." });
+      ctx.addIssue({ code: "custom", path: ["email"], message: "validation.crm.invalidEmail" });
     }
     if (values.isDigitalTransformation) {
       if (!values.provinceId || values.provinceId === NONE_VALUE) {
         ctx.addIssue({
           code: "custom",
           path: ["provinceId"],
-          message: "Vui lòng chọn tỉnh/thành phố.",
+          message: "validation.crm.selectAProvinceCity",
         });
       }
     }
@@ -95,7 +99,7 @@ const customerFormSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["name"],
-        message: "Vui lòng nhập tên khách hàng.",
+        message: "validation.approvalWorkflows.enterTheCustomerName",
       });
     }
   });

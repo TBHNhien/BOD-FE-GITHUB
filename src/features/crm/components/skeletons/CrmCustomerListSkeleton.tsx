@@ -61,14 +61,14 @@ const PortfolioShape = () => (
 
 /** Vùng dưới thanh lọc của màn Khách hàng: 4 KPI → lưới thẻ khách hàng 2 cột → phân trang. */
 export const CrmCustomerPortfolioSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách khách hàng...">
+  <SkeletonStatus label="labels.crm.loadingCustomerList">
     <PortfolioShape />
   </SkeletonStatus>
 );
 
 /** Cả thân màn Khách hàng: thanh lọc → KPI → lưới thẻ → phân trang. */
 export const CrmCustomerListSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách khách hàng..." className="space-y-6">
+  <SkeletonStatus label="labels.crm.loadingCustomerList" className="space-y-6">
     <CrmToolbarSkeleton />
     <PortfolioShape />
   </SkeletonStatus>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { msg } from "@/shared/utils/message.utils";
 
 export interface MockFieldError {
   field: string;
@@ -15,18 +16,20 @@ export const okResponse = <T>(data: T, message = "OK") =>
 
 export const validationErrorResponse = (
   errors: MockFieldError[],
-  message = "Dữ liệu chưa hợp lệ. Vui lòng kiểm tra lại.",
+  message = "validation.monthlyMetrics.invalidDataPleaseCheckAgain",
 ) =>
   NextResponse.json(
     { result: false, data: null, message, errors, statusCode: 422 },
     { status: 422 },
   );
 
-export const notFoundResponse = (message = "Không tìm thấy bản ghi.") =>
+export const notFoundResponse = (message = "validation.monthlyMetrics.recordNotFound") =>
   NextResponse.json({ result: false, data: null, message, statusCode: 404 }, { status: 404 });
 
 export const badMonthResponse = () =>
-  validationErrorResponse([{ field: "month", message: "Định dạng tháng phải là YYYY-MM." }]);
+  validationErrorResponse([
+    { field: "month", message: "validation.monthlyMetrics.monthFormatMustBeYyyyMm" },
+  ]);
 
 export const normalizeNullableNonNegative = (
   value: unknown,
@@ -35,7 +38,7 @@ export const normalizeNullableNonNegative = (
 ): number | null => {
   if (value === null || value === undefined || value === "") return null;
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-    errors.push({ field, message: "Giá trị phải là số lớn hơn hoặc bằng 0." });
+    errors.push({ field, message: "validation.monthlyMetrics.valueMustBeANumberGreaterThan" });
     return null;
   }
   return value;
@@ -50,7 +53,7 @@ export const normalizeNullableNumber = (
 ): number | null => {
   if (value === null || value === undefined || value === "") return null;
   if (typeof value !== "number" || !Number.isFinite(value) || value < min || value > max) {
-    errors.push({ field, message: `Giá trị phải nằm trong khoảng ${min} đến ${max}.` });
+    errors.push({ field, message: msg("validation.common.range", { min, max }) });
     return null;
   }
   return value;

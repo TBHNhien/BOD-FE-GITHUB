@@ -15,7 +15,7 @@ import { crmService } from "../services/crm.service";
 import type { CrmOpportunityDetail } from "../types/crm.type";
 
 const renameSchema = z.object({
-  name: z.string().trim().min(1, "Vui lòng nhập tên cơ hội.").max(250),
+  name: z.string().trim().min(1, "validation.crm.enterTheOpportunityName").max(250),
   notes: z.string().trim().max(4000).optional(),
 });
 

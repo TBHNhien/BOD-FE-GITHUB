@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 import { TruncatedText } from "../data-display/TruncatedText";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 export interface DonutLegendItem {
   key: string;
@@ -107,7 +107,7 @@ const DonutLegendColumn = ({
             </span>
           )}
           <TruncatedText
-            text={tl(item.label)}
+            text={tm(item.label)}
             lines={2}
             className={cn(
               "text-foreground leading-snug wrap-break-word transition-colors duration-150",

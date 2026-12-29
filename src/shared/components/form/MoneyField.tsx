@@ -7,7 +7,7 @@ import { FieldLabel } from "./FieldLabel";
 import { formatVndReadable } from "@/shared/utils/format.utils";
 import { NumericInput } from "./NumericInput";
 import { getDongSymbol } from "@/shared/utils/active-locale";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface MoneyFieldProps<TValues extends FieldValues> {
   /** Field chứa số tiền dạng chuỗi chuẩn (`"20350000000"`), rỗng là `""`. */
@@ -55,7 +55,7 @@ export const MoneyField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const canonical = typeof field.value === "string" ? field.value : "";
         const readable = isVnd ? formatVndReadable(canonical) : null;
 

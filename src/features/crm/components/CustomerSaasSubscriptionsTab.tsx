@@ -61,24 +61,24 @@ const subscriptionFormSchema = z.object({
     .trim()
     .refine(
       (value) => value !== "" && value !== NONE_VALUE && /^\d+$/.test(value),
-      "Vui lòng chọn sản phẩm MebiOS.",
+      "validation.crm.selectAMebiosProduct",
     ),
   saasCategoryId: z
     .string()
-    .refine((value) => /^\d+$/.test(value), "Vui lòng chọn gói dịch vụ MebiOS."),
+    .refine((value) => /^\d+$/.test(value), "validation.crm.selectAMebiosServicePlan"),
   mrr: z
     .string()
     .trim()
     .refine((value) => value === "" || (/^\d+(\.\d{1,2})?$/.test(value) && Number(value) >= 0), {
-      message: "MRR không hợp lệ.",
+      message: "validation.crm.invalidMrr",
     }),
   commissionAmount: z
     .string()
     .trim()
     .refine((value) => value === "" || /^\d{1,17}(\.\d{1,2})?$/.test(value), {
-      message: "Hoa hồng không hợp lệ.",
+      message: "validation.crm.invalidCommission",
     }),
-  startDate: z.string().trim().min(1, "Vui lòng chọn ngày bắt đầu."),
+  startDate: z.string().trim().min(1, "validation.crm.selectAStartDate"),
   endDate: z.string().trim().optional(),
   status: z.enum(SAAS_SUBSCRIPTION_STATUSES),
   renewedAt: z.string().trim().optional(),
@@ -510,7 +510,7 @@ export const CustomerSaasSubscriptionsTab = ({
         {!canReadSubs ? (
           <p className="text-muted-foreground text-sm">{t("customers.saasAttach.noAccess")}</p>
         ) : subsQuery.isLoading ? (
-          <SkeletonStatus label="Đang tải gói MebiOS của khách hàng...">
+          <SkeletonStatus label="labels.crm.loadingTheCustomerSMebiosPlans">
             <CrmLinkRowsSkeleton rows={3} withSubtitle />
           </SkeletonStatus>
         ) : subsQuery.error ? (

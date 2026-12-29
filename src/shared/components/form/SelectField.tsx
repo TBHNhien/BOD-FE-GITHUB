@@ -10,8 +10,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { cn } from "@/shared/utils/cn";
 import { removeVietnameseTones } from "@/shared/utils/text-search";
-import { tlOptional } from "@/shared/utils/literal.utils";
-import { tl } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 export interface SelectOption {
   value: string;
@@ -256,7 +256,7 @@ export const SelectField = <TValues extends FieldValues>({
   name,
   label,
   options,
-  placeholder = "Chọn giá trị",
+  placeholder = "labels.common.selectAValue",
   searchable = false,
   searchPlaceholder,
   emptyText,
@@ -278,7 +278,7 @@ export const SelectField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const stringValue = field.value ? String(field.value) : undefined;
 
         const handleSelect = (nextValue: string) => {
@@ -294,7 +294,7 @@ export const SelectField = <TValues extends FieldValues>({
                 id={name}
                 value={stringValue}
                 options={options}
-                placeholder={tl(placeholder)}
+                placeholder={tm(placeholder)}
                 searchPlaceholder={searchPlaceholder}
                 emptyText={emptyText}
                 disabled={isDisabled}
@@ -313,7 +313,7 @@ export const SelectField = <TValues extends FieldValues>({
                   aria-invalid={Boolean(errorMessage)}
                   className="bg-background h-9 w-full"
                 >
-                  <SelectValue placeholder={tl(placeholder)} />
+                  <SelectValue placeholder={tm(placeholder)} />
                 </SelectTrigger>
                 <SelectContent
                   position="popper"

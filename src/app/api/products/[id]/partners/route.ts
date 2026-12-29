@@ -24,6 +24,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PRODUCTS.PARTNERS(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật đối tác liên kết.",
+    successMessage: "validation.products.linkedPartnersUpdated",
   });
 }

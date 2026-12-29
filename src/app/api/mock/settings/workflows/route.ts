@@ -13,7 +13,12 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as Partial<WorkflowCreatePayload>;
   if (!body.customerName?.trim() || !body.title?.trim()) {
     return NextResponse.json(
-      { result: false, data: null, message: "Thiếu khách hàng hoặc tên đề xuất.", statusCode: 400 },
+      {
+        result: false,
+        data: null,
+        message: "validation.settings.customerOrProposalNameIsMissing",
+        statusCode: 400,
+      },
       { status: 400 },
     );
   }

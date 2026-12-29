@@ -10,7 +10,7 @@ export const saveProjectContactSelection = async (
 ) => {
   const current = unwrapApiResult(await getProjectById(projectId));
   if (current.customerPartnerId !== customerId)
-    throw new Error("Khách hàng của dự án đã thay đổi. Vui lòng kiểm tra lại trong dự án.");
+    throw new Error("labels.projects.theProjectSCustomerHasChangedPlease");
   const values = { ...toProjectFormValues(current), contactIds };
   unwrapApiResult(
     await updateProject(projectId, toProjectUpdate(values, current, current.projectRevision ?? 0)),

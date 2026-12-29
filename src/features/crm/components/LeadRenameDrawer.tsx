@@ -15,7 +15,7 @@ import { crmService } from "../services/crm.service";
 import type { CrmLeadDetail } from "../types/crm.type";
 
 const renameSchema = z.object({
-  name: z.string().trim().min(1, "Vui lòng nhập tên tiềm năng.").max(250),
+  name: z.string().trim().min(1, "validation.crm.enterTheLeadName").max(250),
 });
 
 type RenameFormValues = z.infer<typeof renameSchema>;

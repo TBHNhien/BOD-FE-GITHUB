@@ -39,19 +39,22 @@ const isAllowedFileName = (name: string) => {
 export const accountingDocumentSchema = (requireFile: boolean) =>
   z
     .object({
-      categoryId: z.string().min(1, "Vui lòng chọn danh mục."),
+      categoryId: z.string().min(1, "validation.accountingDocuments.selectACategory"),
       year: z
         .string()
         .trim()
         .refine((v) => /^\d{4}$/.test(v) && Number(v) >= 2000 && Number(v) <= 2100, {
-          message: "Năm phải từ 2000 đến 2100.",
+          message: "validation.accountingDocuments.yearMustBeBetween2000And2100",
         }),
       title: z
         .string()
         .trim()
-        .min(1, "Vui lòng nhập tên hồ sơ.")
-        .max(250, "Tên hồ sơ tối đa 250 ký tự."),
-      periodLabel: z.string().trim().max(100, "Nhãn kỳ tối đa 100 ký tự."),
+        .min(1, "validation.accountingDocuments.enterTheRecordName")
+        .max(250, "validation.accountingDocuments.recordNameMustBeAtMost250"),
+      periodLabel: z
+        .string()
+        .trim()
+        .max(100, "validation.accountingDocuments.periodLabelMustBeAtMost100"),
       documentDate: z.string(),
       status: z.enum(ACCOUNTING_DOCUMENT_STATUSES),
       file: z.custom<File | null>((v) => v === null || v instanceof File),
@@ -59,20 +62,24 @@ export const accountingDocumentSchema = (requireFile: boolean) =>
     .superRefine((v, ctx) => {
       if (!v.file) {
         if (requireFile)
-          ctx.addIssue({ code: "custom", path: ["file"], message: "Vui lòng chọn file hồ sơ." });
+          ctx.addIssue({
+            code: "custom",
+            path: ["file"],
+            message: "validation.accountingDocuments.selectTheRecordFile",
+          });
         return;
       }
       if (!isAllowedFileName(v.file.name)) {
         ctx.addIssue({
           code: "custom",
           path: ["file"],
-          message: "Chỉ nhận file .pdf, .doc, .docx, .xls, .xlsx, .png, .jpg, .jpeg.",
+          message: "validation.accountingDocuments.onlyPdfDocDocxXlsXlsxPng",
         });
       } else if (v.file.size <= 0 || v.file.size > MAX_FILE_BYTES) {
         ctx.addIssue({
           code: "custom",
           path: ["file"],
-          message: "Dung lượng file phải lớn hơn 0 và không vượt quá 20 MB.",
+          message: "validation.accountingDocuments.fileSizeMustBeGreaterThan0",
         });
       }
     });
@@ -137,12 +144,15 @@ export const accountingCategorySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên danh mục.")
-    .max(200, "Tên danh mục tối đa 200 ký tự."),
+    .min(1, "validation.accountingDocuments.enterTheCategoryName")
+    .max(200, "validation.accountingDocuments.categoryNameMustBeAtMost200"),
   sortOrder: z
     .string()
     .trim()
-    .refine((v) => /^\d{1,6}$/.test(v), "Thứ tự phải là số nguyên từ 0."),
+    .refine(
+      (v) => /^\d{1,6}$/.test(v),
+      "validation.accountingDocuments.orderMustBeAWholeNumberFrom",
+    ),
   isActive: z.boolean(),
 });
 

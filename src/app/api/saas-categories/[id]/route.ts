@@ -24,7 +24,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.SAAS_CATEGORIES.DETAIL(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật danh mục thẻ MebiOS.",
+    successMessage: "validation.saasCategories.mebiosCardCategoryUpdated",
   });
 }
 
@@ -34,6 +34,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.SAAS_CATEGORIES.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá danh mục thẻ MebiOS.",
+    successMessage: "validation.saasCategories.mebiosCardCategoryDeleted",
   });
 }

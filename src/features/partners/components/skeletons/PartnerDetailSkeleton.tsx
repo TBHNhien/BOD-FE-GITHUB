@@ -26,7 +26,7 @@ const FormSectionShape = ({ children }: { children: ReactNode }) => (
 
 /** Chi tiết đối tác (chỉ xem): dải thông báo → 4 ô tóm tắt → 2 khối form → Sản phẩm | Dự án tham gia. */
 export const PartnerDetailSkeleton = () => (
-  <SkeletonStatus label="Đang tải chi tiết đối tác..." className="space-y-4">
+  <SkeletonStatus label="labels.partners.loadingPartnerDetails" className="space-y-4">
     <Skeleton className="h-10.5 w-full rounded-2xl" />
 
     <div className="border-border bg-card divide-border grid grid-cols-2 gap-4 rounded-2xl border px-5 py-4 shadow-2xs sm:grid-cols-4 sm:gap-0 sm:divide-x">

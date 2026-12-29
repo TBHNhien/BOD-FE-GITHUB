@@ -43,21 +43,21 @@ const YearGridCard = () => (
 
 /** Thân thẻ "Cơ cấu chi phí" khi tổng hợp đang tải: vòng donut + chú giải xếp dọc. */
 export const ExpenseSummarySkeleton = () => (
-  <SkeletonStatus label="Đang tải cơ cấu chi phí...">
+  <SkeletonStatus label="labels.companyExpenses.loadingCostStructure">
     <SummaryBody />
   </SkeletonStatus>
 );
 
 /** Thân thẻ "Chi phí theo tháng" khi tổng hợp đang tải. */
 export const ExpenseMonthlySkeleton = () => (
-  <SkeletonStatus label="Đang tải chi phí theo tháng...">
+  <SkeletonStatus label="labels.companyExpenses.loadingMonthlyExpenses">
     <ChartSkeleton bars={12} />
   </SkeletonStatus>
 );
 
 /** Khớp `ExpenseYearGrid`: `SectionCard` + hàng nút Hoàn tác/Lưu + lưới nhóm × 12 tháng. */
 export const ExpenseYearGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải lưới chi phí theo năm...">
+  <SkeletonStatus label="labels.companyExpenses.loadingYearlyExpenseGrid">
     <YearGridCard />
   </SkeletonStatus>
 );
@@ -65,7 +65,7 @@ export const ExpenseYearGridSkeleton = () => (
 /** Khớp lưới `ExpenseCategoryCardList` ở tab "Danh mục". */
 export const ExpenseCategoryGridSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải danh mục chi phí..."
+    label="labels.companyExpenses.loadingExpenseCategories"
     className="grid grid-cols-1 gap-4 lg:grid-cols-2"
   >
     {Array.from({ length: 4 }).map((_, idx) => (
@@ -97,7 +97,7 @@ export const ExpenseCategoryGridSkeleton = () => (
  */
 export const CompanyExpensePageSkeleton = () => (
   <PageSkeleton actions={1}>
-    <SkeletonStatus label="Đang tải chi phí doanh nghiệp..." className="space-y-5">
+    <SkeletonStatus label="labels.companyExpenses.loadingCompanyExpenses" className="space-y-5">
       <TabsSkeleton tabs={4} />
       <TabsSkeleton tabs={2} />
 

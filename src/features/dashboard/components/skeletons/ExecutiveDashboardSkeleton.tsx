@@ -12,7 +12,7 @@ const DOC_ROWS = [0, 1] as const;
 
 /** Thân màn 1.1 Điều Hành: Tài chính (3 donut) + Kế toán (biểu đồ cột | hồ sơ kế toán). */
 export const ExecutiveDashboardSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan điều hành..." className="space-y-7">
+  <SkeletonStatus label="labels.dashboard.loadingExecutiveOverview" className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <StructureDonutCardSkeleton rows={4} />

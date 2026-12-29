@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.DOCUMENTS.DETAIL(id),
     method: "PUT",
     body: await request.formData(),
-    successMessage: "Đã cập nhật tài liệu.",
+    successMessage: "validation.documents.documentUpdated",
     timeoutMs: 60_000,
   });
 }
@@ -25,6 +25,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.DOCUMENTS.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá tài liệu.",
+    successMessage: "validation.documents.documentDeleted",
   });
 }

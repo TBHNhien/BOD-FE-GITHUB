@@ -24,8 +24,8 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.COMPANY_EXPENSES.DETAIL(id),
     method: "PUT",
     body: await readJson(request),
-    conflictMessage: "Nhóm chi phí này đã có trong kỳ đã chọn.",
-    successMessage: "Đã cập nhật khoản chi phí.",
+    conflictMessage: "validation.companyExpenses.thisExpenseGroupAlreadyExistsInThe",
+    successMessage: "validation.companyExpenses.expenseUpdated",
   });
 }
 
@@ -35,6 +35,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.COMPANY_EXPENSES.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá khoản chi phí.",
+    successMessage: "validation.companyExpenses.expenseDeleted",
   });
 }

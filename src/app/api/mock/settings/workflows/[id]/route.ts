@@ -9,7 +9,12 @@ interface RouteContext {
 
 const notFound = () =>
   NextResponse.json(
-    { result: false, data: null, message: "Quy trình không còn tồn tại.", statusCode: 404 },
+    {
+      result: false,
+      data: null,
+      message: "validation.settings.theWorkflowNoLongerExists",
+      statusCode: 404,
+    },
     { status: 404 },
   );
 

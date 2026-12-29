@@ -25,7 +25,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     method: "PUT",
     body: await readJson(request),
     conflictField: "code",
-    successMessage: "Cập nhật thông tin dự án thành công!",
+    successMessage: "validation.projects.projectInformationUpdatedSuccessfully",
   });
 }
 
@@ -35,6 +35,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.PROJECTS.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá dự án khỏi danh mục.",
+    successMessage: "validation.projects.projectRemovedFromTheCatalogue",
   });
 }

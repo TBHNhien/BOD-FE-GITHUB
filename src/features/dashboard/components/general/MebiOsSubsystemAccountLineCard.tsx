@@ -9,7 +9,7 @@ import { buildAreaPath, niceAxisMax, polylineLength } from "@/shared/utils/chart
 import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
 import { formatMonthShort } from "@/shared/utils/active-locale";
-import { tl } from "@/shared/utils/literal.utils";
+import { tm } from "@/shared/utils/message.utils";
 
 export interface SubsystemAccountSeries {
   key: string;
@@ -96,7 +96,7 @@ export const MebiOsSubsystemAccountLineCard = ({
   }));
 
   const months =
-    monthLabels.length > 0 ? monthLabels.map((label) => tl(label)) : getDefaultMonths();
+    monthLabels.length > 0 ? monthLabels.map((label) => tm(label)) : getDefaultMonths();
   const dataSignature = coloredSeries.map((s) => `${s.key}:${s.monthlyCounts.join(",")}`).join("|");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>(dataSignature);
 

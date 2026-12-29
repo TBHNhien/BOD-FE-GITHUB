@@ -8,20 +8,29 @@ export const roleSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên tiếng Việt.")
-    .max(64, "Tên tiếng Việt tối đa 64 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.roles.enterTheVietnameseName")
+    .max(64, "validation.roles.vietnameseNameMustBeAtMost64")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   nameEn: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên tiếng Anh.")
-    .max(64, "Tên tiếng Anh tối đa 64 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.roles.enterTheEnglishName")
+    .max(64, "validation.roles.englishNameMustBeAtMost64")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   description: z
     .string()
     .trim()
-    .max(255, "Mô tả tối đa 255 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mô tả chứa ký tự không hợp lệ."),
+    .max(255, "validation.roles.descriptionMustBeAtMost255Characters")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.industries.theDescriptionContainsInvalidCharacters",
+    ),
   isActive: z.boolean(),
   selectedPolicyIds: z.array(z.number().int().positive()),
 });

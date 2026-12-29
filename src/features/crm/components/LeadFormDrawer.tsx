@@ -66,8 +66,11 @@ const NONE_VALUE = "__none__";
 const leadFormSchema = z
   .object({
     contacts: z.array(contactDraftSchema),
-    representativeName: z.string().trim().max(200, "Tên người đại diện tối đa 200 ký tự."),
-    name: z.string().trim().max(250, "Tên tiềm năng tối đa 250 ký tự.").optional(),
+    representativeName: z
+      .string()
+      .trim()
+      .max(200, "validation.crm.representativeNameMustBeAtMost200"),
+    name: z.string().trim().max(250, "validation.crm.leadNameMustBeAtMost250").optional(),
     partnerId: z.string(),
     provinceId: z.string(),
     companyName: z.string().trim().optional(),
@@ -75,7 +78,10 @@ const leadFormSchema = z
     email: z
       .string()
       .trim()
-      .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Email không hợp lệ."),
+      .refine(
+        (v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        "validation.crm.invalidEmail",
+      ),
     phone: z.string().trim().optional(),
     source: z.enum(["WEBSITE", "MANUAL", "IMPORT", "OCR", "REFERRAL", "EVENT", "OTHER"]),
     priority: z.enum(["HIGH", "MEDIUM", "LOW"]),
@@ -97,7 +103,7 @@ const leadFormSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["companyName"],
-        message: "Vui lòng nhập tên công ty cho khách hàng mới.",
+        message: "validation.crm.enterTheCompanyNameForTheNew",
       });
     }
   });

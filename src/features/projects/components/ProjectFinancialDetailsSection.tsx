@@ -31,7 +31,9 @@ export interface ProjectCostSaveHandle {
 const SUGGESTED_CATEGORIES = ["INFRA_CLOUD", "OPERATIONS"] as const;
 type SuggestedCategory = (typeof SUGGESTED_CATEGORIES)[number];
 
-const amount = z.number("Nhập số tiền.").min(0, "Số tiền không được âm.");
+const amount = z
+  .number("validation.approvalWorkflows.enterAnAmount")
+  .min(0, "validation.approvalWorkflows.amountCannotBeNegative");
 
 /**
  * Nhân sự / Khác: ô số (Nhân sự khoá, BE tự đồng bộ từ phân bổ nhân sự).

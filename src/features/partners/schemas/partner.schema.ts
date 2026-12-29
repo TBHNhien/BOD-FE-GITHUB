@@ -7,27 +7,30 @@ export const partnerSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên đối tác.")
-    .max(200, "Tên đối tác tối đa 200 ký tự."),
+    .min(1, "validation.partners.enterThePartnerName")
+    .max(200, "validation.partners.partnerNameMustBeAtMost200"),
   partnerType: z
     .string()
     .trim()
-    .min(1, "Vui lòng chọn loại đối tác.")
-    .max(50, "Loại đối tác tối đa 50 ký tự."),
+    .min(1, "validation.partners.selectThePartnerType")
+    .max(50, "validation.partners.partnerTypeMustBeAtMost50"),
   status: z
     .string()
     .trim()
-    .min(1, "Vui lòng chọn trạng thái.")
-    .max(50, "Trạng thái tối đa 50 ký tự."),
-  representativeName: optionalText(200, "Tên người đại diện tối đa 200 ký tự."),
+    .min(1, "validation.partners.selectAStatus")
+    .max(50, "validation.partners.statusMustBeAtMost50Characters"),
+  representativeName: optionalText(200, "validation.crm.representativeNameMustBeAtMost200"),
   email: z
     .string()
     .trim()
-    .max(254, "Email tối đa 254 ký tự.")
-    .refine((value) => value === "" || EMAIL_PATTERN.test(value), "Email chưa đúng định dạng."),
-  phone: optionalText(32, "Số điện thoại tối đa 32 ký tự."),
-  address: optionalText(500, "Địa chỉ tối đa 500 ký tự."),
-  notes: optionalText(2000, "Ghi chú tối đa 2.000 ký tự."),
+    .max(254, "validation.crm.emailMustBeAtMost254Characters")
+    .refine(
+      (value) => value === "" || EMAIL_PATTERN.test(value),
+      "validation.partners.theEmailFormatIsIncorrect",
+    ),
+  phone: optionalText(32, "validation.partners.phoneNumberMustBeAtMost32"),
+  address: optionalText(500, "validation.partners.addressMustBeAtMost500Characters"),
+  notes: optionalText(2000, "validation.companyExpenses.noteMustBeAtMost2000"),
 });
 
 export type PartnerFormValues = z.infer<typeof partnerSchema>;

@@ -5,7 +5,7 @@ import { PageSkeleton, Skeleton, SkeletonStatus, TabsSkeleton } from "@/shared/c
  * sản phẩm (`ProductComparisonChart`) → 2 thẻ phân bổ (`ProductBreakdownGrid`).
  */
 export const ProductAnalyticsSkeleton = () => (
-  <SkeletonStatus label="Đang tải phân tích sản phẩm..." className="space-y-6">
+  <SkeletonStatus label="labels.products.loadingProductAnalytics" className="space-y-6">
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: 3 }).map((_, idx) => (
         <div key={idx} className="border-border bg-card rounded-2xl border p-5 shadow-2xs">

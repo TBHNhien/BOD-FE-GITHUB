@@ -84,6 +84,6 @@ export async function POST(request: NextRequest) {
     method: "POST",
     body: await readJson(request),
     conflictField: "name",
-    successMessage: "Khởi tạo đối tác thành công!",
+    successMessage: "validation.partners.partnerCreatedSuccessfully",
   });
 }

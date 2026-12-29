@@ -91,6 +91,6 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.USERS.ROOT,
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã tạo tài khoản.",
+    successMessage: "validation.users.accountCreated",
   });
 }

@@ -53,14 +53,14 @@ export const CrmLeadKpiSkeleton = () => (
 
 /** Lưới thẻ tiềm năng + phân trang — thay vùng danh sách khi truy vấn danh sách còn chạy. */
 export const CrmLeadCardsSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách tiềm năng...">
+  <SkeletonStatus label="labels.crm.loadingLeadList">
     <LeadCardsShape />
   </SkeletonStatus>
 );
 
 /** Cả thân màn Tiềm năng: (tuỳ chọn 3 KPI ở màn quản lý) → thanh lọc → lưới thẻ 2 cột → phân trang. */
 export const CrmLeadListSkeleton = ({ showKpi = true }: { showKpi?: boolean }) => (
-  <SkeletonStatus label="Đang tải danh sách tiềm năng..." className="space-y-6">
+  <SkeletonStatus label="labels.crm.loadingLeadList" className="space-y-6">
     {showKpi && <CrmLeadKpiSkeleton />}
     <CrmToolbarSkeleton />
     <LeadCardsShape />

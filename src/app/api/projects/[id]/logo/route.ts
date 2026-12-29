@@ -22,7 +22,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     backendPath: BackendApiPaths.PROJECTS.LOGO(id),
     method: "POST",
     body: await request.formData(),
-    successMessage: "Đã cập nhật logo dự án.",
+    successMessage: "validation.projects.projectLogoUpdated",
   });
 }
 
@@ -32,6 +32,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     request,
     backendPath: BackendApiPaths.PROJECTS.LOGO(id),
     method: "DELETE",
-    successMessage: "Đã xoá logo dự án.",
+    successMessage: "validation.projects.projectLogoDeleted",
   });
 }

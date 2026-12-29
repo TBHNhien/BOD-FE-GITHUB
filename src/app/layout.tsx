@@ -6,7 +6,7 @@ import { ENV } from "@/shared/config/env";
 import { APP_METADATA } from "@/shared/config/app-metadata";
 import { AppProviders } from "./_providers/AppProviders";
 import "./globals.css";
-import { tl } from "@/shared/utils/literal.utils";
+import { registerMessages, tm, type MessageSource } from "@/shared/utils/message.utils";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -23,7 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const description = tl(APP_METADATA.description, await getLocale());
+  const locale = await getLocale();
+  registerMessages(locale, (await getMessages()) as MessageSource);
+  const description = tm(APP_METADATA.description, locale);
 
   return {
     metadataBase: new URL(ENV.APP_URL),

@@ -25,8 +25,8 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     method: "PUT",
     body: await readJson(request),
     conflictField: "name",
-    conflictMessage: "Lĩnh vực này đã tồn tại (kể cả lĩnh vực đã xoá).",
-    successMessage: "Đã cập nhật lĩnh vực.",
+    conflictMessage: "validation.industries.thisIndustryAlreadyExistsIncludingDeletedOnes",
+    successMessage: "validation.industries.industryUpdated",
   });
 }
 
@@ -36,6 +36,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.INDUSTRIES.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá lĩnh vực khỏi danh mục.",
+    successMessage: "validation.industries.industryRemovedFromTheCatalogue",
   });
 }

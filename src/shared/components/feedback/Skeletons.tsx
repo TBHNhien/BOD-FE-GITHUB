@@ -1,7 +1,7 @@
 import { Skeleton } from "@/shared/ui/skeleton";
 import { cn } from "@/shared/utils/cn";
 import { DashboardSkeleton } from "./DashboardSkeleton";
-import { Literal } from "./Literal";
+import { Message } from "./Message";
 
 export interface TableSkeletonProps {
   rows?: number;
@@ -11,7 +11,7 @@ export interface TableSkeletonProps {
 export const TableSkeleton = ({ rows = 6, showPagination = true }: TableSkeletonProps) => (
   <div role="status" aria-busy="true" aria-live="polite" className="space-y-3">
     <span className="sr-only">
-      <Literal text="Đang tải dữ liệu danh sách..." />
+      <Message id="labels.common.loadingListData" />
     </span>
 
     <div className="border-border bg-card overflow-hidden rounded-2xl border shadow-2xs">
@@ -70,7 +70,7 @@ export const KanbanSkeleton = ({ columns = 4, cardsPerColumn = 3 }: KanbanSkelet
     className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
   >
     <span className="sr-only">
-      <Literal text="Đang tải bảng Kanban..." />
+      <Message id="labels.common.loadingKanbanBoard" />
     </span>
     {Array.from({ length: columns }).map((_, colIdx) => (
       <div key={colIdx} className="bg-muted/35 flex flex-col rounded-2xl p-3.5">
@@ -125,7 +125,7 @@ export const DataCardSkeleton = ({
     className={cn("grid", CARD_GRID_CLASS[columns])}
   >
     <span className="sr-only">
-      <Literal text="Đang tải danh sách thẻ..." />
+      <Message id="labels.common.loadingCardList" />
     </span>
     {Array.from({ length: count }).map((_, idx) => (
       <div
@@ -170,7 +170,7 @@ export const DataCardSkeleton = ({
 export const DetailFormSkeleton = () => (
   <div role="status" aria-busy="true" aria-live="polite" className="space-y-4">
     <span className="sr-only">
-      <Literal text="Đang tải thông tin chi tiết..." />
+      <Message id="labels.common.loadingDetails" />
     </span>
 
     <div className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
@@ -224,7 +224,7 @@ export const DetailFormSkeleton = () => (
 export const NotificationListSkeleton = ({ rows = 4 }: { rows?: number }) => (
   <div role="status" aria-busy="true" className="divide-border/70 divide-y">
     <span className="sr-only">
-      <Literal text="Đang tải thông báo..." />
+      <Message id="labels.common.loadingNotifications" />
     </span>
     {Array.from({ length: rows }).map((_, idx) => (
       <div key={idx} className="flex items-start gap-3 px-4 py-3">

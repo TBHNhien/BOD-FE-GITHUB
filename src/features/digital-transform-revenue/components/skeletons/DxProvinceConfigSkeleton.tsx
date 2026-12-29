@@ -11,7 +11,10 @@ export const DxProvinceConfigPageSkeleton = () => (
     <div className="space-y-5">
       <TabsSkeleton tabs={6} />
       <SectionCardSkeleton>
-        <SkeletonStatus label="Đang tải cấu hình tỉnh hiển thị..." className="space-y-5">
+        <SkeletonStatus
+          label="labels.digitalTransformRevenue.loadingDisplayedProvinceSettings"
+          className="space-y-5"
+        >
           <div className="space-y-1.5">
             <Skeleton className="h-5 w-60 max-w-full" />
             <Skeleton className="h-20 w-full rounded-lg" />

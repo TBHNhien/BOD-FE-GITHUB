@@ -25,7 +25,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     method: "PATCH",
     body: await readJson(request),
     conflictField: "code",
-    successMessage: "Đã cập nhật giai đoạn dự án.",
+    successMessage: "validation.projects.projectPhaseUpdated",
   });
 }
 
@@ -35,6 +35,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.PROJECTS.PHASE(id, phaseId),
     method: "DELETE",
-    successMessage: "Đã xoá giai đoạn dự án.",
+    successMessage: "validation.projects.projectPhaseDeleted",
   });
 }

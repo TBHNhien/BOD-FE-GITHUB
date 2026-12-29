@@ -48,7 +48,7 @@ const ValueTilesSkeleton = ({ className }: { className?: string }) => (
  * Project 360° · Customer 360° · Finance 360° · Contract 360.
  */
 export const ProjectDetailSkeleton = () => (
-  <SkeletonStatus label="Đang tải chi tiết dự án..." className="space-y-7">
+  <SkeletonStatus label="labels.projectBase.loadingProjectDetails" className="space-y-7">
     {/* Project 360°: 9 trường (2 cột) · hàng dưới 6–6 nhân sự | tiến trình */}
     <OverviewGroupSkeleton>
       <div className="space-y-5">

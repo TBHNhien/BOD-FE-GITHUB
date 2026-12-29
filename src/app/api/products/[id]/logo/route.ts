@@ -23,7 +23,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     method: "POST",
     body: await request.formData(),
     timeoutMs: 120_000,
-    successMessage: "Đã cập nhật logo sản phẩm.",
+    successMessage: "validation.products.productLogoUpdated",
   });
 }
 
@@ -33,6 +33,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     request,
     backendPath: BackendApiPaths.PRODUCTS.LOGO(id),
     method: "DELETE",
-    successMessage: "Đã xoá logo sản phẩm.",
+    successMessage: "validation.products.productLogoDeleted",
   });
 }

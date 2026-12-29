@@ -7,7 +7,7 @@ import {
 } from "./CrmSkeletonParts";
 
 export const CrmClosedWonCardsSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách chốt thắng..." className="space-y-5">
+  <SkeletonStatus label="labels.crm.loadingWonDeals" className="space-y-5">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {times(6).map((idx) => (
         <div

@@ -5,8 +5,8 @@ import { X } from "lucide-react";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { FieldLabel } from "./FieldLabel";
 import { cn } from "@/shared/utils/cn";
-import { tlOptional } from "@/shared/utils/literal.utils";
-import { tl } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
+import { msg, tm } from "@/shared/utils/message.utils";
 
 export interface TagsFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -42,7 +42,7 @@ export const TagsField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const tags = toTagList(field.value);
 
         const commitDraft = () => {
@@ -83,7 +83,7 @@ export const TagsField = <TValues extends FieldValues>({
                   {!isDisabled && (
                     <button
                       type="button"
-                      aria-label={tl(`Xoá ${tag}`)}
+                      aria-label={tm(msg("labels.common.removeItem", { name: tag }))}
                       onClick={() => field.onChange(tags.filter((item) => item !== tag))}
                       className="text-muted-foreground hover:text-destructive cursor-pointer rounded-sm"
                     >

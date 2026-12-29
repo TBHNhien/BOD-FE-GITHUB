@@ -32,7 +32,7 @@ const ThreadShape = () => (
 
 /** Vùng hội thoại khi lịch sử chat còn tải (đặt trong khung chat thật). */
 export const AiChatThreadSkeleton = () => (
-  <SkeletonStatus label="Đang tải lịch sử trò chuyện...">
+  <SkeletonStatus label="labels.documents.loadingChatHistory">
     <ThreadShape />
   </SkeletonStatus>
 );
@@ -40,7 +40,7 @@ export const AiChatThreadSkeleton = () => (
 /** Khung chat: vùng hội thoại cuộn + ô soạn tin ghim đáy. */
 const AiChatSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải trò chuyện AI..."
+    label="labels.documents.loadingAiChat"
     className="border-border bg-card flex h-[calc(100dvh-12.25rem)] min-h-[28rem] flex-col overflow-hidden rounded-3xl border shadow-xs sm:h-[calc(100dvh-13.25rem)] lg:h-[calc(100dvh-10.75rem)]"
   >
     <div className="flex-1 overflow-hidden px-4 py-6 sm:px-8">

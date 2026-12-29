@@ -5,7 +5,7 @@ import { Controller, useFormContext, type FieldValues, type Path } from "react-h
 import { FieldLabel } from "./FieldLabel";
 import { Textarea } from "@/shared/ui/textarea";
 import { cn } from "@/shared/utils/cn";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface TextareaFieldProps<TValues extends FieldValues> extends Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -36,7 +36,7 @@ export const TextareaField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
 
         return (
           <div className="space-y-1.5" data-field={name}>

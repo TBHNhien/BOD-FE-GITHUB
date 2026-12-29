@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { cn } from "@/shared/utils/cn";
 import { AppButton } from "../data-display/AppButton";
 import { removeVietnameseTones } from "@/shared/utils/text-search";
-import { tlOptional } from "@/shared/utils/literal.utils";
+import { tmOptional } from "@/shared/utils/message.utils";
 
 export interface MultiSelectOption {
   value: number;
@@ -80,7 +80,7 @@ export const MultiSelectField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = tlOptional(fieldState.error?.message);
+        const errorMessage = tmOptional(fieldState.error?.message);
         const selectedIds = toIdList(field.value);
         const optionById = new Map(options.map((option) => [option.value, option]));
         const selected = selectedIds.map(

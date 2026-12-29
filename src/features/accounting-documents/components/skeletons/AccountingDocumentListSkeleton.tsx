@@ -10,7 +10,10 @@ const GRID_CLASS = "grid grid-cols-1 gap-4 lg:grid-cols-2";
 
 /** Khớp lưới thẻ hồ sơ ở tab "Hồ sơ": icon + tên/tệp/thông tin + menu, hàng dưới là trạng thái + nút xem. */
 export const AccountingDocumentGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải hồ sơ kế toán..." className={GRID_CLASS}>
+  <SkeletonStatus
+    label="labels.accountingDocuments.loadingAccountingRecords"
+    className={GRID_CLASS}
+  >
     {Array.from({ length: 6 }).map((_, idx) => (
       <div
         key={idx}
@@ -36,7 +39,7 @@ export const AccountingDocumentGridSkeleton = () => (
 
 /** Khớp lưới thẻ ở tab "Danh mục": icon + tên/thứ tự + trạng thái + menu trên một hàng. */
 export const AccountingCategoryGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh mục hồ sơ..." className={GRID_CLASS}>
+  <SkeletonStatus label="labels.accountingDocuments.loadingRecordCategories" className={GRID_CLASS}>
     {Array.from({ length: 4 }).map((_, idx) => (
       <div
         key={idx}

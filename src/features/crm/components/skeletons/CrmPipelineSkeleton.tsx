@@ -55,14 +55,14 @@ const KanbanShape = () => (
 
 /** Chế độ Kanban: 3 KPI + 4 cột giai đoạn (nền mờ, chấm màu theo giai đoạn), mỗi cột có tổng giá trị và các thẻ cơ hội. */
 export const CrmPipelineKanbanSkeleton = () => (
-  <SkeletonStatus label="Đang tải bảng cơ hội...">
+  <SkeletonStatus label="labels.crm.loadingOpportunityBoard">
     <KanbanShape />
   </SkeletonStatus>
 );
 
 /** Chế độ danh sách: lưới thẻ cơ hội 2 cột + phân trang. */
 export const CrmOpportunityCardsSkeleton = ({ readOnly = false }: { readOnly?: boolean }) => (
-  <SkeletonStatus label="Đang tải danh sách cơ hội..." className="space-y-5">
+  <SkeletonStatus label="labels.crm.loadingOpportunityList" className="space-y-5">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {times(6).map((idx) => (
         <div
@@ -100,7 +100,7 @@ export const CrmOpportunityCardsSkeleton = ({ readOnly = false }: { readOnly?: b
 
 /** Cả thân màn Cơ hội ở chế độ mặc định (Kanban): thanh lọc có nút đổi chế độ → KPI → bảng Kanban. */
 export const CrmPipelineSkeleton = () => (
-  <SkeletonStatus label="Đang tải bảng cơ hội..." className="space-y-6">
+  <SkeletonStatus label="labels.crm.loadingOpportunityBoard" className="space-y-6">
     <CrmToolbarSkeleton viewToggle />
     <KanbanShape />
   </SkeletonStatus>

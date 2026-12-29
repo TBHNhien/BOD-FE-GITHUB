@@ -8,7 +8,7 @@ const money = z
       (/^\d+$/.test(value) &&
         Number.isSafeInteger(Number(value)) &&
         Number(value) <= 1_000_000_000_000),
-    "Số tiền phải là số nguyên từ 0 đến 1.000 tỷ đồng.",
+    "validation.aop.amountMustBeAWholeNumberFrom",
   );
 export const aopRevenueSchema = z.object({
   project: money,
@@ -32,7 +32,7 @@ export const aopPlanSchema = z.object({
     .length(12)
     .refine(
       (months) => new Set(months.map((month) => month.month)).size === 12,
-      "Kế hoạch phải có đủ 12 tháng khác nhau.",
+      "validation.aop.thePlanMustHave12DifferentMonths",
     ),
 });
 export type AopPlan = z.infer<typeof aopPlanSchema>;

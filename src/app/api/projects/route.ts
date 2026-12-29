@@ -22,6 +22,6 @@ export async function POST(request: NextRequest) {
     method: "POST",
     body: await readJson(request),
     conflictField: "code",
-    successMessage: "Khởi tạo dự án thành công!",
+    successMessage: "validation.projects.projectCreatedSuccessfully",
   });
 }

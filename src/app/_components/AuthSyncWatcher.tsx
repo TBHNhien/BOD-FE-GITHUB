@@ -59,7 +59,7 @@ export const AuthSyncWatcher = ({ initialUser }: AuthSyncWatcherProps) => {
         if (!useAuthStore.getState().user) {
           setAuthError({
             statusCode: 503,
-            message: "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.",
+            message: "labels.common.cannotConnectToTheAuthenticationServerPlease",
           });
         }
       }

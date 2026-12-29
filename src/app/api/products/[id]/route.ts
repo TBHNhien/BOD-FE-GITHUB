@@ -31,7 +31,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     method: "PUT",
     body,
     conflictField: "name",
-    successMessage: "Cập nhật sản phẩm thành công!",
+    successMessage: "validation.products.productUpdatedSuccessfully",
   });
 }
 
@@ -41,6 +41,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.PRODUCTS.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá sản phẩm khỏi danh mục.",
+    successMessage: "validation.products.productRemovedFromTheCatalogue",
   });
 }

@@ -36,20 +36,17 @@ export async function PUT(request: NextRequest, context: RouteContext) {
 
   if (!product) {
     return NextResponse.json(
-      { result: false, data: null, message: "Không tìm thấy sản phẩm.", statusCode: 404 },
+      { result: false, data: null, message: "validation.aiUsage.productNotFound", statusCode: 404 },
       { status: 404 },
     );
   }
   const budget = Number(body.monthlyBudget);
   if (!Number.isFinite(budget) || budget <= 0 || budget > MAX_BUDGET_USD) {
-    return validationError(
-      "MonthlyBudget",
-      "Ngân sách tháng phải lớn hơn 0 và tối đa 1.000.000 USD.",
-    );
+    return validationError("MonthlyBudget", "validation.aiUsage.monthlyBudgetMustBeGreaterThan0");
   }
   const action = ACTIONS.find((item) => item === body.overBudgetAction);
   if (!action) {
-    return validationError("OverBudgetAction", "Hành động khi vượt ngân sách không hợp lệ.");
+    return validationError("OverBudgetAction", "validation.aiUsage.invalidOverBudgetAction");
   }
 
   product.monthlyBudget = Math.round(budget);

@@ -32,9 +32,7 @@ export const closeWonWithContacts = async ({
   checkpoint.saveSelection ||= saveSelection;
   if (checkpoint.saveSelection) {
     if (!response.data?.projectId || !response.data.partnerId)
-      throw new Error(
-        "Đã chốt thắng nhưng chưa nhận được mã dự án/khách hàng. Vui lòng kiểm tra dự án trước khi gắn liên hệ.",
-      );
+      throw new Error("labels.crm.markedAsWonButTheProjectCustomer");
     await saveContacts(response.data.projectId, response.data.partnerId, contactIds);
   }
   return response;

@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.ORG_CHART.UNITS,
     method: "POST",
     body: await readJson(request),
-    conflictMessage: "Mã đơn vị đã tồn tại.",
-    successMessage: "Đã tạo đơn vị tổ chức.",
+    conflictMessage: "validation.orgChart.theUnitCodeAlreadyExists",
+    successMessage: "validation.orgChart.organisationUnitCreated",
   });
 }

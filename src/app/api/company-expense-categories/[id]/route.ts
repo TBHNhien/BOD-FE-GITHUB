@@ -22,7 +22,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.COMPANY_EXPENSE_CATEGORIES.DETAIL(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật nhóm chi phí.",
+    successMessage: "validation.companyExpenseCategories.expenseGroupUpdated",
   });
 }
 
@@ -32,6 +32,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.COMPANY_EXPENSE_CATEGORIES.DETAIL(id),
     method: "DELETE",
-    successMessage: "Đã xoá nhóm chi phí.",
+    successMessage: "validation.companyExpenseCategories.expenseGroupDeleted",
   });
 }

@@ -8,7 +8,7 @@ import {
 
 /** Khớp thân `DataListView` của màn Người dùng: lưới `UserCardList` + thanh `DataPagination`. */
 export const UserListSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách người dùng..." className="space-y-3">
+  <SkeletonStatus label="labels.users.loadingUserList" className="space-y-3">
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {Array.from({ length: 6 }).map((_, idx) => (
         <div

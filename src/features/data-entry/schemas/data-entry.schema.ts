@@ -27,23 +27,29 @@ const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const optionalMoneyString = z
   .string()
   .trim()
-  .refine((v) => v === "" || NON_NEGATIVE_MONEY_REGEX.test(v), "Số tiền phải từ 0 trở lên.");
+  .refine(
+    (v) => v === "" || NON_NEGATIVE_MONEY_REGEX.test(v),
+    "validation.dataEntry.amountMustBe0OrMore",
+  );
 
 // Vốn chủ sở hữu có thể âm khi lỗ lũy kế vượt vốn góp (BE MonthlyMetricCatalog cho phép -MaxMoney).
 const SIGNED_MONEY_REGEX = /^-?\d{1,17}(\.\d{1,2})?$/;
 const optionalSignedMoneyString = z
   .string()
   .trim()
-  .refine((v) => v === "" || SIGNED_MONEY_REGEX.test(v), "Số tiền không hợp lệ.");
+  .refine((v) => v === "" || SIGNED_MONEY_REGEX.test(v), "validation.dataEntry.invalidAmount");
 
 // BE giới hạn PnL tính thuế ở ±999.999.999.999.999,99 (15 chữ số phần nguyên).
 const TAXABLE_PROFIT_REGEX = /^-?\d{1,15}(\.\d{1,2})?$/;
 const optionalTaxableProfitString = z
   .string()
   .trim()
-  .refine((v) => v === "" || TAXABLE_PROFIT_REGEX.test(v), "Số tiền không hợp lệ.");
+  .refine((v) => v === "" || TAXABLE_PROFIT_REGEX.test(v), "validation.dataEntry.invalidAmount");
 
-const optionalNotesString = z.string().trim().max(2000, "Ghi chú tối đa 2.000 ký tự.");
+const optionalNotesString = z
+  .string()
+  .trim()
+  .max(2000, "validation.companyExpenses.noteMustBeAtMost2000");
 
 /* ── 1. Tài chính ── */
 
@@ -62,7 +68,7 @@ export const financeFormSchema = z
   })
   // BE bắt buộc giải trình khi có Doanh thu khác.
   .refine((data) => !(Number(data.revOther || 0) > 0) || data.notes.length > 0, {
-    message: "Vui lòng ghi chú nguồn của Doanh thu khác.",
+    message: "validation.dataEntry.noteTheSourceOfOtherRevenue",
     path: ["notes"],
   });
 
@@ -217,7 +223,10 @@ export const toAccountingUpsertPayload = (
 const workforceField = z
   .string()
   .trim()
-  .refine((v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v), "Giá trị phải là số nguyên từ 0.");
+  .refine(
+    (v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v),
+    "validation.dataEntry.valueMustBeAWholeNumberFrom",
+  );
 
 const workforceShape = Object.fromEntries(
   HR_WORKFORCE_KEYS.map((key) => [key, workforceField]),
@@ -253,7 +262,10 @@ export const hrFormSchema = z
       data.officialHeadcount === "" ||
       (data.existingHeadcount !== "" &&
         Number(data.officialHeadcount) <= Number(data.existingHeadcount)),
-    { message: "Nhân viên chính thức vượt Nhân sự hiện hữu.", path: ["officialExceeds"] },
+    {
+      message: "validation.dataEntry.officialEmployeesExceedTheCurrentHeadcount",
+      path: ["officialExceeds"],
+    },
   );
 
 export type HrFormValues = z.infer<typeof hrFormSchema>;
@@ -339,16 +351,16 @@ export const saasSubscriptionRowSchema = z
     startDate: z
       .string()
       .trim()
-      .refine((v) => ISO_DATE_REGEX.test(v), "Vui lòng chọn ngày bắt đầu."),
+      .refine((v) => ISO_DATE_REGEX.test(v), "validation.crm.selectAStartDate"),
     endDate: z
       .string()
       .trim()
-      .refine((v) => v === "" || ISO_DATE_REGEX.test(v), "Ngày kết thúc không hợp lệ."),
+      .refine((v) => v === "" || ISO_DATE_REGEX.test(v), "validation.dataEntry.invalidEndDate"),
     status: z.enum(SAAS_SUBSCRIPTION_STATUSES),
     renewedAt: z
       .string()
       .trim()
-      .refine((v) => v === "" || ISO_DATE_REGEX.test(v), "Ngày gia hạn không hợp lệ."),
+      .refine((v) => v === "" || ISO_DATE_REGEX.test(v), "validation.dataEntry.invalidRenewalDate"),
     notes: optionalNotesString,
   })
   .superRefine((v, ctx) => {
@@ -356,7 +368,7 @@ export const saasSubscriptionRowSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["partnerId"],
-        message: "Vui lòng chọn khách hàng.",
+        message: "validation.dataEntry.selectACustomer",
       });
     }
 
@@ -366,12 +378,12 @@ export const saasSubscriptionRowSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["saasCategoryId"],
-        message: "Chọn gói MebiOS hoặc sản phẩm (thuê bao custom).",
+        message: "validation.dataEntry.selectAMebiosPlanOrAProduct",
       });
       ctx.addIssue({
         code: "custom",
         path: ["productId"],
-        message: "Chọn gói MebiOS hoặc sản phẩm (thuê bao custom).",
+        message: "validation.dataEntry.selectAMebiosPlanOrAProduct",
       });
     }
 
@@ -379,7 +391,7 @@ export const saasSubscriptionRowSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Ngày kết thúc không được trước ngày bắt đầu.",
+        message: "validation.approvalWorkflows.theEndDateCannotBeBeforeThe",
       });
     }
   });

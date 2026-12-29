@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.DOCUMENTS.FOLDER(id),
     method: "PUT",
     body: await readJson(request),
-    successMessage: "Đã cập nhật thư mục.",
+    successMessage: "validation.documentFolders.folderUpdated",
   });
 }
 
@@ -25,6 +25,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     request,
     backendPath: BackendApiPaths.DOCUMENTS.FOLDER(id),
     method: "DELETE",
-    successMessage: "Đã xoá thư mục.",
+    successMessage: "validation.documentFolders.folderDeleted",
   });
 }

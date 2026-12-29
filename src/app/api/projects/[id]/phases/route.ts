@@ -25,6 +25,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
     method: "POST",
     body: await readJson(request),
     conflictField: "code",
-    successMessage: "Đã thêm giai đoạn dự án.",
+    successMessage: "validation.projects.projectPhaseAdded",
   });
 }

@@ -1,3 +1,4 @@
+import { msg, tm } from "@/shared/utils/message.utils";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { toast } from "@/shared/components/feedback/toast";
 import type { ApiResponse, RequestOptions } from "@/shared/types/api.type";
@@ -41,6 +42,19 @@ const isProblemDetailsShape = (value: unknown): value is ProblemDetailsPayload =
     typeof value.Message === "string" ||
     typeof value.status === "number");
 
+/** Route BFF trả khoá `validation.*`; dịch một lần ở đây để mọi nơi hiển thị nhận câu hoàn chỉnh. */
+const translateMessages = (body: unknown): unknown => {
+  if (!isRecord(body) || typeof body.message !== "string") return body;
+  const errors = Array.isArray(body.errors)
+    ? body.errors.map((error: unknown) =>
+        isRecord(error) && typeof error.message === "string"
+          ? { ...error, message: tm(error.message) }
+          : error,
+      )
+    : body.errors;
+  return { ...body, message: tm(body.message), errors };
+};
+
 export const callApi = async <T>(
   url: string,
   payload?: unknown,
@@ -65,14 +79,14 @@ export const callApi = async <T>(
 
   let parsed: unknown = null;
   try {
-    parsed = await response.json();
+    parsed = translateMessages(await response.json());
   } catch {
     parsed = null;
   }
 
   if (isApiResponseShape<T>(parsed)) {
     if (response.status === 403 && method !== "get") {
-      toast.error(parsed.message || "Bạn không có quyền thực hiện thao tác này.");
+      toast.error(parsed.message || "labels.common.youDoNotHavePermissionToPerform");
     }
     return parsed;
   }
@@ -80,7 +94,10 @@ export const callApi = async <T>(
   if (!response.ok && isProblemDetailsShape(parsed)) {
     const statusCode = parsed.status ?? response.status;
     const problemMessage =
-      parsed.detail || parsed.Message || parsed.title || `Lỗi máy chủ (${statusCode})`;
+      parsed.detail ||
+      parsed.Message ||
+      parsed.title ||
+      msg("labels.common.serverError", { status: statusCode });
     const normalizedProblem: ApiResponse<T> = {
       result: false,
       data: null as T,
@@ -101,7 +118,11 @@ export const callApi = async <T>(
   const fallbackResponse: ApiResponse<T> = {
     result: response.ok,
     data: parsed as T,
-    message: response.ok ? "Thành công" : `Lỗi máy chủ (${response.status})`,
+    message: tm(
+      response.ok
+        ? "labels.common.success"
+        : msg("labels.common.serverError", { status: response.status }),
+    ),
     statusCode: response.status,
   };
 
@@ -147,11 +168,11 @@ export const callBlob = async (url: string, options?: RequestOptions): Promise<B
   });
 
   if (!response.ok) {
-    let message = `Lỗi máy chủ (${response.status})`;
+    let message = msg("labels.common.serverError", { status: response.status });
     try {
       const parsed: unknown = await response.json();
       if (isApiResponseShape(parsed) && parsed.message) {
-        message = parsed.message;
+        message = tm(parsed.message);
       }
     } catch {}
     throw new Error(message);
@@ -210,7 +231,7 @@ export const handleApiResponse = <T, TValues extends FieldValues = FieldValues>(
     if (unmappedMessages.length > 0) {
       toast.error(unmappedMessages[0]);
     } else if (appliedCount > 0) {
-      toast.error(response.message || "Vui lòng kiểm tra lại thông tin trên biểu mẫu.");
+      toast.error(response.message || "labels.common.checkTheInformationInTheFormAgain");
     } else {
       toast.error(response.message);
     }

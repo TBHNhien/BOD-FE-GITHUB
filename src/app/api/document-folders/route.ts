@@ -10,6 +10,6 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.DOCUMENTS.FOLDERS,
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã thêm thư mục.",
+    successMessage: "validation.documentFolders.folderAdded",
   });
 }

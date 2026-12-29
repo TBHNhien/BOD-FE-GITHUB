@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.DOCUMENTS.ROOT,
     method: "POST",
     body: await request.formData(),
-    successMessage: "Đã thêm tài liệu.",
+    successMessage: "validation.documents.documentAdded",
     timeoutMs: 60_000,
   });
 }

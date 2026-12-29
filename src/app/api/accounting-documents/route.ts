@@ -40,6 +40,6 @@ export async function POST(request: NextRequest) {
     body: await request.formData(),
     // Upload file tối đa 20 MB lên BE dev chỉ ~100–200 KB/s: 28s mặc định làm file vài MB bị báo 503 giả.
     timeoutMs: 180_000,
-    successMessage: "Đã thêm hồ sơ kế toán.",
+    successMessage: "validation.accountingDocuments.accountingRecordAdded",
   });
 }

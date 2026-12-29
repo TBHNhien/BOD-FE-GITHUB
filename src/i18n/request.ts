@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
 import { overviewMessages } from "../messages/overview";
 import { userGuideMessages } from "../messages/user-guide";
+import viMessages from "../messages/vi.json";
 import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME } from "./config";
 
 export default getRequestConfig(async () => {
@@ -20,6 +21,8 @@ export default getRequestConfig(async () => {
     locale,
     messages: {
       ...messagesModule.default,
+      /** Để `tm` dò tên tiếng Việt do BE trả về ra khoá `dataLabels`. */
+      dataLabelSources: viMessages.dataLabels,
       overview: overviewMessages[locale],
       userGuide: userGuideMessages[locale],
     },

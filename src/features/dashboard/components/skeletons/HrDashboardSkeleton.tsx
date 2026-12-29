@@ -29,7 +29,7 @@ const HrDonutCardSkeleton = ({
 
 /** Thân màn 1.2 Nhân Sự: Cơ cấu (3 donut) + Sơ đồ tổ chức. */
 export const HrDashboardSkeleton = () => (
-  <SkeletonStatus label="Đang tải tổng quan nhân sự..." className="space-y-7">
+  <SkeletonStatus label="labels.dashboard.loadingHrOverview" className="space-y-7">
     <OverviewGroupSkeleton>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         <HrDonutCardSkeleton rows={5} columnRows={[2, 3]} />

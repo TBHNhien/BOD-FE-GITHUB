@@ -44,6 +44,6 @@ export async function POST(request: NextRequest) {
     backendPath: BackendApiPaths.ROLES.ROOT,
     method: "POST",
     body: await readJson(request),
-    successMessage: "Đã tạo vai trò.",
+    successMessage: "validation.roles.roleCreated",
   });
 }

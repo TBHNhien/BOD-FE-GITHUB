@@ -32,14 +32,14 @@ const UnitCards = () =>
 
 /** Khớp lưới `OrgUnitCardList` — dùng khi chỉ danh sách đơn vị tải lại (đổi từ khoá tìm). */
 export const OrgUnitGridSkeleton = () => (
-  <SkeletonStatus label="Đang tải danh sách đơn vị..." className={UNIT_GRID_CLASS}>
+  <SkeletonStatus label="labels.orgChart.loadingUnitList" className={UNIT_GRID_CLASS}>
     <UnitCards />
   </SkeletonStatus>
 );
 
 /** Khớp thân màn Sơ đồ tổ chức: thẻ cây (`OrgChartTreeCard`) + thẻ danh sách đơn vị. */
 export const OrgChartSkeleton = () => (
-  <SkeletonStatus label="Đang tải sơ đồ tổ chức..." className="space-y-5">
+  <SkeletonStatus label="labels.orgChart.loadingOrganisationChart" className="space-y-5">
     <SectionCardSkeleton headerRight>
       <div className="flex flex-col items-center gap-4">
         <Skeleton className="h-9 w-44 rounded-xl" />

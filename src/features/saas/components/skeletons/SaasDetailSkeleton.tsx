@@ -38,7 +38,7 @@ export const SaasProduct360Skeleton = ({ showPackages }: { showPackages: boolean
  * Product 360° · Customer 360° · Finance 360° · Contract 360°.
  */
 export const SaasDetailSkeleton = ({ showPackages = true }: { showPackages?: boolean }) => (
-  <SkeletonStatus label="Đang tải chi tiết sản phẩm MebiOS..." className="space-y-7">
+  <SkeletonStatus label="labels.saas.loadingMebiosProductDetails" className="space-y-7">
     <OverviewGroupSkeleton>
       <SaasProduct360Skeleton showPackages={showPackages} />
     </OverviewGroupSkeleton>

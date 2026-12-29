@@ -23,7 +23,7 @@ const FieldSkeleton = () => (
 
 /** Khớp `UserFormFields`: thẻ Tài khoản (lưới 2 cột) + thẻ Quyền truy cập (vai trò + công tắc trạng thái). */
 export const UserFormSkeleton = ({ hasAvatar = false }: { hasAvatar?: boolean }) => (
-  <SkeletonStatus label="Đang tải thông tin người dùng..." className="space-y-5">
+  <SkeletonStatus label="labels.users.loadingUserInformation" className="space-y-5">
     <FormSectionSkeleton>
       {hasAvatar && (
         <div className="space-y-1.5">

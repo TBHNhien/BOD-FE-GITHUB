@@ -1,5 +1,6 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
+import { msg } from "@/shared/utils/message.utils";
 import type {
   CompanyDocument,
   DocumentFolderTreeNode,
@@ -32,7 +33,7 @@ export const DOCUMENT_FILE_ACCEPT = DOCUMENT_FILE_EXTENSIONS.join(",");
 const sortOrderField = z
   .string()
   .trim()
-  .refine((v) => /^\d{1,6}$/.test(v), "Thứ tự phải là số nguyên từ 0.");
+  .refine((v) => /^\d{1,6}$/.test(v), "validation.accountingDocuments.orderMustBeAWholeNumberFrom");
 
 /* ── Tài liệu ── */
 
@@ -40,13 +41,16 @@ const sortOrderField = z
 export const documentSchema = (requireFile: boolean) =>
   z
     .object({
-      folderId: z.string().min(1, "Vui lòng chọn thư mục."),
+      folderId: z.string().min(1, "validation.documents.selectAFolder"),
       title: z
         .string()
         .trim()
-        .min(1, "Vui lòng nhập tên tài liệu.")
-        .max(255, "Tên tài liệu tối đa 255 ký tự."),
-      summary: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+        .min(1, "validation.documents.enterTheDocumentName")
+        .max(255, "validation.documents.documentNameMustBeAtMost255"),
+      summary: z
+        .string()
+        .trim()
+        .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
       accessLevel: z.enum(DOCUMENT_ACCESS_LEVELS),
       allowAiRead: z.boolean(),
       sortOrder: sortOrderField,
@@ -56,7 +60,11 @@ export const documentSchema = (requireFile: boolean) =>
     .superRefine((v, ctx) => {
       if (!v.file) {
         if (requireFile)
-          ctx.addIssue({ code: "custom", path: ["file"], message: "Vui lòng chọn file tài liệu." });
+          ctx.addIssue({
+            code: "custom",
+            path: ["file"],
+            message: "validation.documents.selectADocumentFile",
+          });
         return;
       }
       const lower = v.file.name.toLowerCase();
@@ -64,13 +72,15 @@ export const documentSchema = (requireFile: boolean) =>
         ctx.addIssue({
           code: "custom",
           path: ["file"],
-          message: `Chỉ nhận file ${DOCUMENT_FILE_EXTENSIONS.join(", ")}.`,
+          message: msg("validation.documents.fileTypes", {
+            types: DOCUMENT_FILE_EXTENSIONS.join(", "),
+          }),
         });
       } else if (v.file.size <= 0 || v.file.size > MAX_DOCUMENT_FILE_BYTES) {
         ctx.addIssue({
           code: "custom",
           path: ["file"],
-          message: "Dung lượng file phải lớn hơn 0 và không vượt quá 20 MB.",
+          message: "validation.accountingDocuments.fileSizeMustBeGreaterThan0",
         });
       }
     });
@@ -123,9 +133,12 @@ export const documentFolderSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên thư mục.")
-    .max(255, "Tên thư mục tối đa 255 ký tự."),
-  description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+    .min(1, "validation.documents.enterTheFolderName")
+    .max(255, "validation.documents.folderNameMustBeAtMost255"),
+  description: z
+    .string()
+    .trim()
+    .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
   icon: z.string(),
   accessLevel: z.enum(DOCUMENT_ACCESS_LEVELS),
   sortOrder: sortOrderField,

@@ -22,7 +22,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     backendPath: BackendApiPaths.CRM.CUSTOMER_LOGO(id),
     method: "POST",
     body: await request.formData(),
-    successMessage: "Đã cập nhật logo khách hàng.",
+    successMessage: "validation.crm.customerLogoUpdated",
   });
 }
 
@@ -32,6 +32,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     request,
     backendPath: BackendApiPaths.CRM.CUSTOMER_LOGO(id),
     method: "DELETE",
-    successMessage: "Đã xoá logo khách hàng.",
+    successMessage: "validation.crm.customerLogoDeleted",
   });
 }

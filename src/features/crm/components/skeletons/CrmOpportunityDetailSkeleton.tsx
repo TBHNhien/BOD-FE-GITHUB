@@ -12,7 +12,7 @@ import {
 
 /** Chi tiết cơ hội: 4 KPI → card tiến trình 5 bước + chuyển nhanh giai đoạn → thông tin | lịch sử giai đoạn → đại diện → danh sách liên hệ. */
 export const CrmOpportunityDetailSkeleton = ({ readOnly = false }: { readOnly?: boolean }) => (
-  <SkeletonStatus label="Đang tải chi tiết cơ hội..." className="space-y-6">
+  <SkeletonStatus label="labels.crm.loadingOpportunityDetails" className="space-y-6">
     <CrmKpiCardsSkeleton count={4} className="grid grid-cols-2 gap-4 xl:grid-cols-4" />
 
     <SectionCardSkeleton>

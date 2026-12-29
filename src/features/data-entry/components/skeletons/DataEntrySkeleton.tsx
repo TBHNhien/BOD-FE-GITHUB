@@ -64,14 +64,14 @@ const FinanceBody = () => (
 
 /** Tab Tài chính: 1 ô KPI tổng doanh thu + thẻ Doanh Thu Đào Tạo & Khác (2 ô nhập + ghi chú). */
 export const FinanceTabSkeleton = () => (
-  <SkeletonStatus label="Đang tải số liệu tài chính...">
+  <SkeletonStatus label="labels.dataEntry.loadingFinancialFigures">
     <FinanceBody />
   </SkeletonStatus>
 );
 
 /** Tab Kế toán: dải 5 KPI + 2 thẻ Bảng cân đối / Quỹ tiền + thẻ PnL Tính Thuế. */
 export const AccountingTabSkeleton = () => (
-  <SkeletonStatus label="Đang tải số liệu kế toán..." className="space-y-5">
+  <SkeletonStatus label="labels.dataEntry.loadingAccountingFigures" className="space-y-5">
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <KpiTiles count={5} />
     </div>
@@ -89,7 +89,7 @@ export const AccountingTabSkeleton = () => (
 
 /** Tab Nhân sự: 2 thẻ quân số & biến động / thâm niên + thẻ theo phòng ban + thẻ chi phí. */
 export const HrTabSkeleton = () => (
-  <SkeletonStatus label="Đang tải số liệu nhân sự..." className="space-y-5">
+  <SkeletonStatus label="labels.dataEntry.loadingHrFigures" className="space-y-5">
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
       <FieldCard count={5} gridClassName={TWO_COL} />
       <FieldCard count={4} gridClassName={TWO_COL} />
@@ -109,7 +109,10 @@ interface SaasFinanceSkeletonProps {
 
 /** Khớp bố cục các kỳ và lần thực thu trong Tài Chính MebiOS. */
 export const SaasFinanceMonthSkeleton = ({ canCreate, canDelete }: SaasFinanceSkeletonProps) => (
-  <SkeletonStatus label="Đang tải kỳ phải thu và thực thu..." className="space-y-6">
+  <SkeletonStatus
+    label="labels.dataEntry.loadingReceivableAndCollectionPeriods"
+    className="space-y-6"
+  >
     {[0, 1].map((group) => (
       <div key={group}>
         <Skeleton className="h-5 w-56 max-w-full" />
@@ -162,7 +165,7 @@ export const SaasFinanceSectionSkeleton = (props: SaasFinanceSkeletonProps) => (
 /** Danh sách dòng trong thẻ ở tab SaaS: tên + nhãn, dòng phụ, số tiền + menu. */
 export const EntryRowListSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải danh sách..."
+    label="labels.dataEntry.loadingList"
     className="border-border divide-border divide-y border-t"
   >
     {Array.from({ length: 4 }).map((_, idx) => (
@@ -207,7 +210,7 @@ export const SaasSubscriptionListSkeleton = () => (
 /** Lưới Tổng doanh thu / chi phí (`RevenueCostTotalsCard`): hàng tiêu đề + 2 dòng. */
 export const TotalsGridSkeleton = () => (
   <SkeletonStatus
-    label="Đang tải tổng doanh thu..."
+    label="labels.dataEntry.loadingTotalRevenue"
     className="border-border overflow-hidden rounded-xl border"
   >
     <div className="bg-muted h-8" />
@@ -226,7 +229,7 @@ export const TotalsGridSkeleton = () => (
  */
 export const DataEntryPageSkeleton = () => (
   <PageSkeleton actions={4}>
-    <SkeletonStatus label="Đang tải màn nhập số liệu..." className="space-y-5">
+    <SkeletonStatus label="labels.dataEntry.loadingDataEntryScreen" className="space-y-5">
       <TabsSkeleton tabs={4} />
       <div className="space-y-5">
         <div className="flex items-center gap-2">

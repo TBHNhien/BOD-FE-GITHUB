@@ -12,20 +12,32 @@ export const orgUnitSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên đơn vị.")
-    .max(200, "Tên đơn vị tối đa 200 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên chứa ký tự không hợp lệ."),
+    .min(1, "validation.orgChart.enterTheUnitName")
+    .max(200, "validation.orgChart.unitNameMustBeAtMost200")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.companyExpenses.theNameContainsInvalidCharacters",
+    ),
   nameEn: z
     .string()
     .trim()
-    .max(200, "Tên tiếng Anh tối đa 200 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Tên tiếng Anh chứa ký tự không hợp lệ."),
+    .max(200, "validation.orgChart.englishNameMustBeAtMost200")
+    .refine(
+      (value) => !NULL_CHAR.test(value),
+      "validation.orgChart.theEnglishNameContainsInvalidCharacters",
+    ),
   parentId: z.string(),
   displayOrder: z
     .string()
     .trim()
-    .refine((value) => value === "" || /^\d+$/.test(value), "Thứ tự phải là số không âm.")
-    .refine((value) => value === "" || Number(value) <= 2_147_483_647, "Thứ tự quá lớn."),
+    .refine(
+      (value) => value === "" || /^\d+$/.test(value),
+      "validation.companyExpenses.orderMustBeANonNegativeNumber",
+    )
+    .refine(
+      (value) => value === "" || Number(value) <= 2_147_483_647,
+      "validation.companyExpenses.orderIsTooLarge",
+    ),
   isActive: z.boolean(),
 });
 

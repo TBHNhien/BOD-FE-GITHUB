@@ -13,7 +13,7 @@ import type { ProjectListItem } from "../types/project.type";
 const FORM_ID = "project-status-reason-form";
 
 const statusReasonSchema = z.object({
-  reason: z.string().trim().min(1, "Vui lòng nhập lý do điều chỉnh trạng thái."),
+  reason: z.string().trim().min(1, "validation.projects.enterTheReasonForChangingTheStatus"),
 });
 
 type StatusReasonFormValues = z.infer<typeof statusReasonSchema>;

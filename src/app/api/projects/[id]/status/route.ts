@@ -14,6 +14,6 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     backendPath: BackendApiPaths.PROJECTS.STATUS(id),
     method: "PATCH",
     body: await readJson(request),
-    successMessage: "Cập nhật trạng thái dự án thành công!",
+    successMessage: "validation.projects.projectStatusUpdatedSuccessfully",
   });
 }
