@@ -399,10 +399,10 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       )}
 
       {treeQuery.isSuccess && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1">
           {/* Cột trái: cây thư mục đa cấp */}
           <SectionCard
-            className="lg:col-span-4 xl:col-span-3"
+            className="lg:col-span-4 lg:flex lg:min-h-0 lg:flex-col xl:col-span-3 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
             title={t("library.treeTitle")}
             titleIcon={FolderOpen}
           >
@@ -426,7 +426,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
 
           {/* Cột phải: tài liệu của thư mục đang chọn (gồm cả thư mục con) */}
           <SectionCard
-            className="lg:col-span-8 xl:col-span-9"
+            className="lg:col-span-8 lg:flex lg:min-h-0 lg:flex-col xl:col-span-9 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
             title={
               activeFolder?.parentName
                 ? `${activeFolder.parentName} / ${activeFolder.name}`

@@ -42,7 +42,7 @@ export const DocumentCardGridSkeleton = () => (
 export const DocumentsOverviewSkeleton = () => (
   <SkeletonStatus
     label="Đang tải thư viện tài liệu..."
-    className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+    className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1 lg:overflow-hidden"
   >
     <SectionCardSkeleton className="lg:col-span-4 xl:col-span-3">
       <div className="divide-border divide-y">
