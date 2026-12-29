@@ -11,7 +11,7 @@ import {
 const AopPlanBalanceSkeleton = () => (
   <OverviewGroupSkeleton>
     <div className="@container">
-      <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
+      <div className="grid w-full grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
         {Array.from({ length: 3 }, (_, index) => (
           <div
             key={index}

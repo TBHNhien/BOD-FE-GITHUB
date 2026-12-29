@@ -21,6 +21,7 @@ export const AopCostStructure = ({ report }: { report: AopReportResponse }) => {
       centerLabel={toTitleCase(t("totalCost"))}
       titleIcon={ChartPie}
       legendLayout="below-split"
+      hideEmptyLegendItems
       items={report.expenseStructure.map((category) => ({
         key: String(category.categoryId),
         label: toTitleCase(category.name),

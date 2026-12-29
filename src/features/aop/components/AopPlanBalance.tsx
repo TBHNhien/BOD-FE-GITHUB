@@ -60,7 +60,7 @@ export const AopPlanBalance = ({ report }: { report: AopReportResponse }) => {
       icon={ChartNoAxesCombined}
     >
       <div className="@container">
-        <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
+        <div className="grid w-full grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
           {metrics.map(({ label, value, icon: Icon, tone, valueTone, isMissing }) => (
             <KpiTile
               key={label}

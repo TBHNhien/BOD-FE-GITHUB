@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowLeft,
   ChevronRight,
   ExternalLink,
   FileSpreadsheet,
@@ -40,6 +41,7 @@ import {
   DocumentCardGridSkeleton,
   DocumentsOverviewSkeleton,
 } from "../components/skeletons/DocumentsOverviewSkeleton";
+import { useFolderDrillIn } from "../hooks/use-folder-drill-in";
 import { useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { documentLibraryQueries } from "../queries/document-library.queries";
 import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
@@ -54,6 +56,8 @@ import { SharePointLink } from "../components/SharePointLink";
 export type DocumentsSection = "overview" | "ai";
 
 const PAGE_SIZE = 20;
+/** Chờ tối đa chừng này cho danh sách của thư mục mới trước khi chuyển màn. */
+const SWITCH_WAIT_MS = 1000;
 
 /** `icon` BE trả là tên icon (nullable) — tên chưa khai báo thì dùng icon thư mục mặc định. */
 const FOLDER_ICONS: Record<string, LucideIcon> = {
@@ -314,6 +318,7 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
  */
 export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSection }) => {
   const t = useTranslations("documents");
+  const tCommon = useTranslations("common");
   const isAi = section === "ai";
   const { can } = usePermissions();
 
@@ -322,6 +327,10 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const [search, setSearch] = useState("");
   const [fileType, setFileType] = useState("");
   const [page, setPage] = useState(1);
+  /** Thư mục vừa bấm, đang tải: tô sáng trong cây ngay để thấy đã nhận thao tác. */
+  const [pendingFolderId, setPendingFolderId] = useState<number | null>(null);
+  const latestPick = useRef<number | null>(null);
+  const queryClient = useQueryClient();
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
   const treeQuery = useQuery(documentLibraryQueries.tree(true));
@@ -330,29 +339,55 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const activeFolder =
     (pickedFolderId !== null ? findFolder(tree, pickedFolderId) : null) ?? tree[0] ?? null;
 
+  const listParamsOf = (folderId: number | undefined, pageNumber: number) => ({
+    folderId,
+    includeSubFolders: true,
+    q: search.trim() || undefined,
+    fileType: fileType || undefined,
+    isActive: true,
+    page: pageNumber,
+    pageSize: PAGE_SIZE,
+    sortBy: "updatedAt" as const,
+    sortDir: "desc" as const,
+  });
   const listQuery = useQuery({
-    ...documentLibraryQueries.list({
-      folderId: activeFolder?.id,
-      includeSubFolders: true,
-      q: search.trim() || undefined,
-      fileType: fileType || undefined,
-      isActive: true,
-      page,
-      pageSize: PAGE_SIZE,
-      sortBy: "updatedAt",
-      sortDir: "desc",
-    }),
+    ...documentLibraryQueries.list(listParamsOf(activeFolder?.id, page)),
     enabled: activeFolder !== null,
+    // Chỉ giữ dữ liệu cũ khi vẫn là thư mục đó (đổi trang, tìm, lọc), không lẫn file của thư mục khác.
+    placeholderData: (previous, previousQuery) =>
+      previousQuery?.queryKey[2].folderId === activeFolder?.id ? previous : undefined,
   });
   const documents = listQuery.data?.items ?? [];
   const total = listQuery.data?.total ?? 0;
 
   const syncMutation = useSyncSharePoint();
+  const { containerRef, filesRef, paneProps, openFiles, backToTree } = useFolderDrillIn();
+  const treePane = paneProps("tree");
+  const filesPane = paneProps("files");
 
-  const selectFolder = (id: number) => {
-    setPickedFolderId(id);
+  /**
+   * Tải xong mới đổi thư mục, để màn hình chỉ đổi một lần thay vì chớp khung chờ.
+   * Mạng chậm quá `SWITCH_WAIT_MS` thì đổi luôn và hiện khung chờ.
+   */
+  const selectFolder = async (id: number) => {
+    latestPick.current = id;
+    setPendingFolderId(id);
     setExpanded((prev) => ({ ...prev, [id]: true }));
+
+    const query = documentLibraryQueries.list(listParamsOf(id, 1));
+    if (!queryClient.getQueryData(query.queryKey)) {
+      await Promise.race([
+        queryClient.prefetchQuery(query),
+        new Promise((resolve) => setTimeout(resolve, SWITCH_WAIT_MS)),
+      ]);
+    }
+    // Đã bấm thư mục khác trong lúc chờ.
+    if (latestPick.current !== id) return;
+
+    setPendingFolderId(null);
+    setPickedFolderId(id);
     setPage(1);
+    openFiles();
   };
 
   const openPreview = (doc: CompanyDocument) =>
@@ -399,109 +434,144 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       )}
 
       {treeQuery.isSuccess && (
-        <div className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1">
+        <div
+          ref={containerRef}
+          className="relative grid scroll-mt-32 grid-cols-1 gap-5 max-lg:min-h-[calc(100dvh-8rem)] max-lg:content-start max-lg:overflow-x-clip lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1"
+        >
           {/* Cột trái: cây thư mục đa cấp */}
-          <SectionCard
-            className="lg:col-span-4 lg:flex lg:min-h-0 lg:flex-col xl:col-span-3 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
-            title={t("library.treeTitle")}
-            titleIcon={FolderOpen}
-          >
-            {tree.length === 0 ? (
-              <p className="text-muted-foreground py-8 text-center text-sm">
-                {t("library.emptyTree")}
-              </p>
-            ) : (
-              <nav aria-label={t("library.treeTitle")}>
-                <FolderTree
-                  nodes={tree}
-                  selectedId={activeFolder?.id ?? null}
-                  expanded={expanded}
-                  onSelect={selectFolder}
-                  onToggle={(id, open) => setExpanded((prev) => ({ ...prev, [id]: open }))}
-                  onPreview={openPreview}
-                />
-              </nav>
+          <div
+            {...treePane}
+            className={cn(
+              "min-w-0 lg:col-span-4 lg:flex lg:min-h-0 lg:flex-col xl:col-span-3",
+              treePane.className,
             )}
-          </SectionCard>
+          >
+            <SectionCard
+              className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
+              title={t("library.treeTitle")}
+              titleIcon={FolderOpen}
+            >
+              {tree.length === 0 ? (
+                <p className="text-muted-foreground py-8 text-center text-sm">
+                  {t("library.emptyTree")}
+                </p>
+              ) : (
+                <nav aria-label={t("library.treeTitle")}>
+                  <FolderTree
+                    nodes={tree}
+                    selectedId={pendingFolderId ?? activeFolder?.id ?? null}
+                    expanded={expanded}
+                    onSelect={(id) => void selectFolder(id)}
+                    onToggle={(id, open) => setExpanded((prev) => ({ ...prev, [id]: open }))}
+                    onPreview={openPreview}
+                  />
+                </nav>
+              )}
+            </SectionCard>
+          </div>
 
           {/* Cột phải: tài liệu của thư mục đang chọn (gồm cả thư mục con) */}
-          <SectionCard
-            className="lg:col-span-8 lg:flex lg:min-h-0 lg:flex-col xl:col-span-9 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
-            title={
-              activeFolder?.parentName
-                ? `${activeFolder.parentName} / ${activeFolder.name}`
-                : (activeFolder?.name ?? t("library.treeTitle"))
-            }
-            titleIcon={ActiveIcon}
-            headerRight={
-              <div className="flex flex-wrap items-center gap-2">
-                {activeFolder && sharePointUrlOf(activeFolder) && (
-                  <a
-                    href={sharePointUrlOf(activeFolder)!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={t("library.openSharePointHint")}
-                    className="border-border bg-background text-foreground hover:bg-muted focus-visible:ring-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  >
-                    <ExternalLink className="size-3.5" aria-hidden />
-                    {t("library.openFolderSharePoint")}
-                  </a>
-                )}
-                <FilterSelect
-                  value={fileType}
-                  onChange={(next) => {
-                    setFileType(next);
-                    setPage(1);
-                  }}
-                  options={DOCUMENT_FILE_TYPE_OPTIONS}
-                  placeholder={t("library.fileType")}
-                  allLabel={t("library.allFileTypes")}
-                  className="w-36"
-                />
-                <AppSearchInput
-                  value={search}
-                  placeholder={t("library.searchPlaceholder")}
-                  onDebouncedValueChange={(value) => {
-                    setSearch(value);
-                    setPage(1);
-                  }}
-                  className="w-56 sm:w-64"
-                />
-              </div>
-            }
+          <div
+            {...filesPane}
+            ref={filesRef}
+            tabIndex={-1}
+            className={cn(
+              "min-w-0 space-y-3 focus:outline-none lg:col-span-8 lg:flex lg:min-h-0 lg:flex-col lg:space-y-0 xl:col-span-9",
+              filesPane.className,
+            )}
           >
-            {Boolean(activeFolder?.description) && (
-              <p className="text-muted-foreground mb-4 text-xs">{activeFolder?.description}</p>
-            )}
-
-            {listQuery.isLoading && <DocumentCardGridSkeleton />}
-
-            {listQuery.isError && (
-              <ErrorState error={listQuery.error} onRetry={() => void listQuery.refetch()} />
-            )}
-
-            {!listQuery.isLoading && !listQuery.isError && documents.length === 0 && (
-              <p className="text-muted-foreground py-8 text-center text-sm">{t("library.empty")}</p>
-            )}
-
-            {!listQuery.isError && documents.length > 0 && (
-              <div className="@container space-y-4">
-                <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
-                  {documents.map((doc) => (
-                    <DocumentCard key={doc.id} doc={doc} onPreview={openPreview} />
-                  ))}
-                </div>
-                {total > PAGE_SIZE && (
-                  <DataPagination
-                    page={page}
-                    pageSize={PAGE_SIZE}
-                    total={total}
-                    onPageChange={setPage}
+            <AppButton
+              variant="outline"
+              size="sm"
+              className="lg:hidden"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={backToTree}
+            >
+              {tCommon("back")}
+            </AppButton>
+            <SectionCard
+              className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
+              title={
+                activeFolder?.parentName
+                  ? `${activeFolder.parentName} / ${activeFolder.name}`
+                  : (activeFolder?.name ?? t("library.treeTitle"))
+              }
+              titleIcon={ActiveIcon}
+              headerRight={
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeFolder && sharePointUrlOf(activeFolder) && (
+                    <a
+                      href={sharePointUrlOf(activeFolder)!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={t("library.openSharePointHint")}
+                      className="border-border bg-background text-foreground hover:bg-muted focus-visible:ring-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      <ExternalLink className="size-3.5" aria-hidden />
+                      {t("library.openFolderSharePoint")}
+                    </a>
+                  )}
+                  <FilterSelect
+                    value={fileType}
+                    onChange={(next) => {
+                      setFileType(next);
+                      setPage(1);
+                    }}
+                    options={DOCUMENT_FILE_TYPE_OPTIONS}
+                    placeholder={t("library.fileType")}
+                    allLabel={t("library.allFileTypes")}
+                    className="w-36"
                   />
-                )}
-              </div>
-            )}
-          </SectionCard>
+                  <AppSearchInput
+                    value={search}
+                    placeholder={t("library.searchPlaceholder")}
+                    onDebouncedValueChange={(value) => {
+                      setSearch(value);
+                      setPage(1);
+                    }}
+                    className="w-56 sm:w-64"
+                  />
+                </div>
+              }
+            >
+              {Boolean(activeFolder?.description) && (
+                <p className="text-muted-foreground mb-4 text-xs">{activeFolder?.description}</p>
+              )}
+
+              {listQuery.isLoading && <DocumentCardGridSkeleton />}
+
+              {listQuery.isError && (
+                <ErrorState error={listQuery.error} onRetry={() => void listQuery.refetch()} />
+              )}
+
+              {!listQuery.isLoading && !listQuery.isError && documents.length === 0 && (
+                <p className="text-muted-foreground py-8 text-center text-sm">
+                  {t("library.empty")}
+                </p>
+              )}
+
+              {!listQuery.isError && documents.length > 0 && (
+                <div
+                  key={activeFolder?.id}
+                  className="lg:motion-safe:animate-in lg:motion-safe:fade-in @container space-y-4 lg:motion-safe:duration-200"
+                >
+                  <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
+                    {documents.map((doc) => (
+                      <DocumentCard key={doc.id} doc={doc} onPreview={openPreview} />
+                    ))}
+                  </div>
+                  {total > PAGE_SIZE && (
+                    <DataPagination
+                      page={page}
+                      pageSize={PAGE_SIZE}
+                      total={total}
+                      onPageChange={setPage}
+                    />
+                  )}
+                </div>
+              )}
+            </SectionCard>
+          </div>
         </div>
       )}
 

@@ -37,7 +37,26 @@ export const ManagedDocumentGridSkeleton = () => (
   </SkeletonStatus>
 );
 
-/** Tab "Thư mục" và "Lịch sử đồng bộ": danh sách hàng trong một khung, mỗi hàng tên + dòng phụ + nhãn. */
+/** Tab "Thư mục": cây thư mục, dòng con thụt vào dưới dòng gốc. */
+export const ManagedFolderTreeSkeleton = ({ label }: { label: string }) => (
+  <SkeletonStatus label={label} className="bg-card border-border rounded-2xl border p-2 shadow-2xs">
+    {["", "pl-7", "pl-7", "pl-14", "pl-7", ""].map((indent, idx) => (
+      <div key={idx} className={indent}>
+        <div className="flex items-start gap-2 px-2 py-2">
+          <Skeleton className="mt-0.5 size-4 shrink-0 rounded-sm" />
+          <Skeleton className="mt-0.5 size-4 shrink-0 rounded-sm" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton className="h-4 w-48 max-w-full" />
+            <Skeleton className="h-3 w-64 max-w-full" />
+          </div>
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+        </div>
+      </div>
+    ))}
+  </SkeletonStatus>
+);
+
+/** Tab "Lịch sử đồng bộ": danh sách hàng trong một khung, mỗi hàng tên + dòng phụ + nhãn. */
 export const ManagedRowListSkeleton = ({ label }: { label: string }) => (
   <SkeletonStatus
     label={label}

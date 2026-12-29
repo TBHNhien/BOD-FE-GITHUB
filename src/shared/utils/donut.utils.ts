@@ -1,6 +1,6 @@
 import { formatDecimal } from "@/shared/utils/format.utils";
 
-/** Only positive, finite values produce visible donut slices and legend rows. */
+/** Positive, finite values produce visible slices; AOP expense legends can opt into the same filter. */
 export const hasDonutValue = (value: number | null | undefined): value is number =>
   typeof value === "number" && Number.isFinite(value) && value > 0;
 

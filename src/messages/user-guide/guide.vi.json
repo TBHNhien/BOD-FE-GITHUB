@@ -25,6 +25,7 @@
       "6 phân hệ đầu trên thanh bên là màn để BOD xem báo cáo. Mọi số liệu và kế hoạch AOP nhập ở Cấu Hình Hệ Thống.",
       "Mỗi khối bên dưới kể theo 3 bước: (1) Bạn nhập ở đâu → (2) Hệ thống tính thế nào → (3) Màn hình hiện ra sao.",
       "Ô để trống nghĩa là chưa có số. Nhập 0 nghĩa là đã xác định bằng 0. Hai trường hợp này hệ thống xử lý khác nhau khi tính, nhưng trên thẻ số liệu, chú giải và danh sách đều hiện 0. Dấu — chỉ dùng cho chữ hoặc ngày chưa nhập, và cho số chưa tải được.",
+      "Các donut cơ cấu giữ đầy đủ chú giải, kể cả giá trị 0 hoặc thiếu (hiện 0). Chỉ Cơ Cấu Dự Chi trong AOP ẩn các mục bằng 0 hoặc thiếu; nếu không còn mục nào thì ẩn chú giải và đường phân cách, vẫn giữ tổng ở tâm vòng và màu theo vị trí gốc. Doanh Thu Chi Tiết AOP và các biểu đồ khác không áp dụng việc ẩn này.",
       "Tiền nhập theo đồng, gõ số liền: 1500000000 sẽ hiện 1.500.000.000. Trên các màn BOD, mọi số tiền được đổi sang tỷ, tối đa 3 chữ số thập phân (241.405.000 → 0,241 tỷ); chỉ khoản dưới 1 triệu mới hiện theo đồng. Riêng giá gói dịch vụ hiện theo triệu (2.000.000 → 2 triệu). Các màn Cấu Hình Hệ Thống vẫn hiện tỷ hoặc triệu, tối đa 3 chữ số thập phân (2.450.000 → 2,45 triệu).",
       "Cuối mỗi tab có bảng “Có Nhập Nhưng Chưa Hiển Thị”: các ô đang nhập được nhưng chưa màn nào dùng."
     ]
@@ -524,7 +525,7 @@
                   ["Tổng dự chi", "700.000.000"]
                 ],
                 "outputs": [["Chênh lệch kế hoạch", "0,2 tỷ", 0.2]],
-                "result": "Ba thẻ Dự Chi 0,7 tỷ, Doanh Thu Dự Kiến 0,9 tỷ và Lợi Nhuận 0,2 tỷ màu xanh cùng cỡ chữ; nhãn và số căn giữa trong từng thẻ, cả cụm căn giữa, xếp ba cột khi đủ rộng và xếp dọc trên màn hẹp. Chưa đủ dữ liệu thì chỉ số hiện Chưa nhập bằng chữ nhỏ màu xám. Lợi Nhuận lấy từ máy chủ và giữ dấu âm khi lỗ."
+                "result": "Ba thẻ Dự Chi 0,7 tỷ, Doanh Thu Dự Kiến 0,9 tỷ và Lợi Nhuận 0,2 tỷ màu xanh cùng cỡ chữ; nhãn và số căn giữa trong từng thẻ; ba thẻ chia đều toàn bộ chiều ngang theo tỷ lệ 4–4–4 khi đủ rộng và xếp dọc trên màn hẹp. Chưa đủ dữ liệu thì chỉ số hiện Chưa nhập bằng chữ nhỏ màu xám. Lợi Nhuận lấy từ máy chủ và giữ dấu âm khi lỗ."
               },
               "notes": []
             },
@@ -535,7 +536,8 @@
               "input": ["Cấu Hình Hệ Thống → Kế Hoạch AOP → Dự chi"],
               "formula": "Chi nhóm = tổng nhóm trong 12 tháng; tỷ trọng = chi nhóm / tổng dự chi × 100%.",
               "calc": [
-                "Nhóm chi phí, số tiền và tỷ trọng lấy từ máy chủ; tự hiển thị nhóm mới, không giới hạn năm nhóm."
+                "Nhóm chi phí, số tiền và tỷ trọng lấy từ máy chủ; tự hiển thị nhóm mới, không giới hạn năm nhóm.",
+                "Chỉ hiện chú giải cho nhóm có số tiền lớn hơn 0; nhóm bằng 0 hoặc thiếu bị ẩn. Nếu không còn nhóm nào, ẩn chú giải và đường phân cách, vẫn giữ tổng ở tâm vòng. Quy tắc này chỉ áp dụng cho Cơ Cấu Dự Chi."
               ],
               "example": {
                 "inputs": [
@@ -1924,7 +1926,7 @@
                 "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
                 "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
-                "Khi mở màn, chỉ các nhánh gốc có tài liệu được mở sẵn; bấm tên thư mục hoặc mũi tên để mở các cấp bên trong. File nằm trực tiếp trong một thư mục có thư mục con thì hiện trong cây khi mở thư mục đó, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải.",
+                "Khi mở màn, chỉ các nhánh gốc có tài liệu được mở sẵn; bấm tên thư mục hoặc mũi tên để mở các cấp bên trong. File nằm trực tiếp trong một thư mục có thư mục con thì hiện trong cây khi mở thư mục đó, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải. Trên điện thoại và máy tính bảng, chạm tên thư mục sẽ trượt sang màn danh sách file của thư mục đó (gồm cả thư mục con); bấm “Quay lại” để về cây thư mục, mũi tên chỉ mở hoặc đóng cấp bên trong.",
                 "Xem tài liệu SharePoint trong khung bên phải dùng trình xem của Microsoft, nên file nặng vẫn mở được; nút Tải về lấy file thẳng từ SharePoint. Tài liệu upload tay vẫn mở và tải qua hệ thống.",
                 "Mỗi tài khoản chỉ thấy tài liệu có cấp bảo mật bằng hoặc thấp hơn cấp của mình.",
                 "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha."
@@ -2177,7 +2179,7 @@
                 "Opty: nhãn màu là giai đoạn. Cơ hội đang mở có thêm thanh 4 đoạn (4 giai đoạn mở) và xác suất; đã Chốt thắng hoặc Không thành công thì chỉ còn nhãn.",
                 "Won: số màu xanh là giá trị chốt, bên dưới là ngày chốt.",
                 "Chưa nhập giá trị thì hiện \"Chưa có giá trị\" thay cho 0 đ.",
-                "Ảnh người phụ trách lấy từ Cấu Hình Hệ Thống → Tài Khoản → chọn tài khoản → Ảnh đại diện. Chưa có ảnh thì hiện chữ viết tắt của tên."
+                "Ảnh người phụ trách lấy từ Cấu Hình Hệ Thống → Tài Khoản → chọn tài khoản → Ảnh đại diện. Chưa có ảnh hoặc ảnh tải lỗi thì hiện avatar mặc định hình người."
               ],
               "example": {
                 "inputs": [["Opty Công ty A", "2 tỷ, Gửi báo giá, xác suất 60%"]],

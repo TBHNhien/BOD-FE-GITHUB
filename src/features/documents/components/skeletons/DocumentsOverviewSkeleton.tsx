@@ -68,7 +68,7 @@ export const DocumentsOverviewSkeleton = () => (
     </SectionCardSkeleton>
 
     {/* Khung chép từ `SectionCardSkeleton` vì header bên phải là ô tìm kiếm (khối chung chỉ có vạch chữ ngắn). */}
-    <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs lg:col-span-8 xl:col-span-9">
+    <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs max-lg:hidden lg:col-span-8 xl:col-span-9">
       <div className="border-border -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 pb-3">
         <div className="flex items-center gap-2">
           <Skeleton className="size-4 shrink-0 rounded-sm" />

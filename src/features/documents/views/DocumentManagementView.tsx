@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, FileText, Folder, FolderTree, History, Plus, RefreshCw } from "lucide-react";
+import { Eye, FileText, FolderTree, History, Plus, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { FilePreviewSheet, type FilePreviewTarget } from "@/features/accounting-documents";
@@ -29,9 +29,11 @@ import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.ut
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { DocumentFolderFormDrawer } from "../components/DocumentFolderFormDrawer";
 import { DocumentFormDrawer } from "../components/DocumentFormDrawer";
+import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { SharePointLink } from "../components/SharePointLink";
 import {
   ManagedDocumentGridSkeleton,
+  ManagedFolderTreeSkeleton,
   ManagedRowListSkeleton,
 } from "../components/skeletons/DocumentManagementSkeleton";
 import { useSyncSharePoint } from "../hooks/use-sync-sharepoint";
@@ -407,46 +409,16 @@ export const DocumentManagementView = () => {
           error={treeQuery.error}
           isEmpty={folders.length === 0}
           onRetry={() => void treeQuery.refetch()}
-          loadingFallback={<ManagedRowListSkeleton label={t("folders.loading")} />}
+          loadingFallback={<ManagedFolderTreeSkeleton label={t("folders.loading")} />}
           emptyAction={createFolderButton || undefined}
         >
-          <ul className="bg-card border-border divide-border divide-y rounded-2xl border shadow-2xs">
-            {folders.map(({ node, depth }) => (
-              <li key={node.id} className="flex items-start gap-3 px-4 py-3">
-                {/* Thụt lề theo cấp; `rem` inline vì độ sâu cây không cố định. */}
-                <span style={{ width: `${depth * 1.25}rem` }} className="shrink-0" aria-hidden />
-                <Folder aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <p className="text-foreground text-sm font-semibold wrap-break-word">
-                    {node.name}
-                  </p>
-                  <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                    <span>{t("folders.documentCount", { count: node.totalDocumentCount })}</span>
-                    <span>{t("folders.sortLabel", { value: node.sortOrder })}</span>
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <StatusBadge tone={node.source === "SHAREPOINT" ? "info" : "neutral"}>
-                      {t(`source.${node.source}`)}
-                    </StatusBadge>
-                    <StatusBadge tone={node.effectiveAccessLevel === "ALL" ? "neutral" : "warning"}>
-                      {t(`accessLevel.${node.effectiveAccessLevel}`)}
-                    </StatusBadge>
-                    {!node.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
-                  </div>
-                </div>
-                {(canEditFolder || canDeleteFolder) && (
-                  <RowActionsMenu
-                    onEdit={
-                      canEditFolder
-                        ? () => setFolderDrawer({ open: true, record: node })
-                        : undefined
-                    }
-                    onDelete={canDeleteFolder ? () => removeFolder(node) : undefined}
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
+          <ManagedFolderTree
+            nodes={treeQuery.data ?? []}
+            onEdit={
+              canEditFolder ? (node) => setFolderDrawer({ open: true, record: node }) : undefined
+            }
+            onDelete={canDeleteFolder ? removeFolder : undefined}
+          />
         </DataListView>
       )}
 

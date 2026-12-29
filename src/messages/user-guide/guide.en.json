@@ -25,6 +25,7 @@
       "The first 6 sidebar modules are read-only BOD reports. All actual figures and AOP plans are entered in System Settings.",
       "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
       "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently when calculating, but cards, legends and lists show 0 for both. A — is used only for empty text or dates, and for figures that could not be loaded.",
+      "Structure donuts retain all legend rows, including zero or missing values (shown as 0). Only Planned Expense Structure in AOP hides zero or missing items; when no rows remain, its legend and divider are hidden while the center total and original colors are preserved. AOP Revenue Detail and all other charts do not apply this filtering.",
       "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. Service plan prices are the exception and show in millions (2.000.000 → 2 triệu). System Settings screens still show billions or millions with up to 3 decimals (2.450.000 → 2,45 triệu).",
       "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
     ]
@@ -524,7 +525,7 @@
                   ["Total planned expenses", "700,000,000"]
                 ],
                 "outputs": [["Planned balance", "0.2 billion VND", 0.2]],
-                "result": "Three equal cards show Planned Expense 0.7 billion, Expected Revenue 0.9 billion and Profit 0.2 billion in green at the same font size. Labels and values are centered within each card, and the card group is centered, with three columns when space allows and a vertical stack on narrow screens. Missing data shows Not entered in small muted text. Profit comes from the server and keeps its negative sign for a loss."
+                "result": "Three equal cards show Planned Expense 0.7 billion, Expected Revenue 0.9 billion and Profit 0.2 billion in green at the same font size. Labels and values are centered within each card. The three cards fill the available width equally in a 4–4–4 layout when space allows and stack vertically on narrow screens. Missing data shows Not entered in small muted text. Profit comes from the server and keeps its negative sign for a loss."
               },
               "notes": []
             },
@@ -535,7 +536,8 @@
               "input": ["System Settings → AOP Planning → Planned expenses"],
               "formula": "Category amount = sum over 12 months; share = category amount / total expenses × 100%.",
               "calc": [
-                "Categories, amounts and percentages come from the server, including new categories."
+                "Categories, amounts and percentages come from the server, including new categories.",
+                "Only categories with positive amounts appear in the legend; zero or missing amounts are hidden. If no categories remain, the legend and divider are hidden while the center total stays visible. This rule applies only to Planned Expense Structure."
               ],
               "example": {
                 "inputs": [
@@ -1923,7 +1925,7 @@
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
-                "When the screen opens, only top-level branches with documents are expanded; click a folder name or its arrow to open deeper levels. Files placed directly in a folder that has subfolders appear in the tree, once that folder is open, below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right.",
+                "When the screen opens, only top-level branches with documents are expanded; click a folder name or its arrow to open deeper levels. Files placed directly in a folder that has subfolders appear in the tree, once that folder is open, below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right. On phones and tablets, tapping a folder name slides to that folder's file list (subfolders included); tap “Back” to return to the folder tree. The arrow only expands or collapses the levels inside.",
                 "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "Each account sees only documents at or below its own security level.",
                 "A subfolder inherits the stricter level of its parent."
@@ -2178,7 +2180,7 @@
                 "Opty: the coloured label is the stage. Open opportunities also show a 4-part bar (the 4 open stages) and the probability; Closed Won and Closed Lost show the label only.",
                 "Won: the green figure is the closed value, with the closed date below.",
                 "When no value has been entered, the card shows \"No value yet\" instead of 0 đ.",
-                "The owner photo comes from System Settings → Accounts → select an account → Profile photo. Without a photo, the card shows the initials."
+                "The owner photo comes from System Settings → Accounts → select an account → Profile photo. If no photo is set or the photo fails to load, the card shows the default person avatar."
               ],
               "example": {
                 "inputs": [["Opty Company A", "2 bn, Quotation Sent, probability 60%"]],

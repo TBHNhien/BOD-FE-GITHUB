@@ -45,6 +45,8 @@ interface StructureDonutCardProps {
   unitless?: boolean;
   /** Đang tải, lỗi tải hoặc không có quyền xem: hiện "—" vì chưa biết số, không được ghi 0. */
   unavailable?: boolean;
+  /** Chỉ bật cho Cơ Cấu Dự Chi AOP: ẩn chú giải bằng 0 hoặc thiếu dữ liệu. */
+  hideEmptyLegendItems?: boolean;
 }
 
 /** Cơ cấu doanh thu / chi phí theo hạng mục — chuẩn Card Biểu Đồ Tròn 2 cột (họp BOD 16/12). */
@@ -62,10 +64,11 @@ export const StructureDonutCard = ({
   legendLayout = "below-split",
   unitless = false,
   unavailable = false,
+  hideEmptyLegendItems = false,
 }: StructureDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const formatValue = unitless ? formatBillionValue : formatBillionVnd;
-  // Giữ số tổng ở tâm vòng khi không có dữ liệu; không tạo dòng legend bằng 0.
+  // Mặc định giữ chú giải bằng 0; chỉ Cơ Cấu Dự Chi AOP ẩn mục rỗng.
   const isEmpty = sourceItems.length === 0;
   const items: readonly RevenueStructureItem[] = isEmpty
     ? [{ key: "empty", label: centerLabel, valueBillion: unavailable ? null : 0, percent: 0 }]
@@ -73,19 +76,18 @@ export const StructureDonutCard = ({
   const hasAnyValue = items.some((item) => hasDonutValue(item.valueBillion));
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
   const isBelowSplit = legendLayout === "below-split";
-  const legendItems: DonutLegendItem[] = items.flatMap((item, i) =>
-    !unavailable && hasDonutValue(item.valueBillion)
-      ? [
-          {
-            key: item.key,
-            label: item.label,
-            color: colors[i % colors.length],
-            value: formatValue(item.valueBillion),
-            share: formatDonutShare(item.percent),
-          },
-        ]
-      : [],
-  );
+  const legendItems: DonutLegendItem[] = items.flatMap((item, i) => {
+    if (hideEmptyLegendItems && (unavailable || !hasDonutValue(item.valueBillion))) return [];
+    return [
+      {
+        key: item.key,
+        label: item.label,
+        color: colors[i % colors.length],
+        value: unavailable ? "—" : formatValue(item.valueBillion),
+        share: unavailable ? undefined : formatDonutShare(item.percent),
+      },
+    ];
+  });
   const hasLegend = legendItems.length > 0;
   const legendProps = {
     hoveredLabel,
