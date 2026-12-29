@@ -1924,6 +1924,7 @@
               "formula": "Số bên cạnh thư mục = số tài liệu bạn được phép xem trong thư mục đó và mọi thư mục con; thư mục chưa có tài liệu thì không hiện số",
               "calc": [
                 "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
+                "Khi đang đồng bộ, nút Hủy đồng bộ hiện cạnh nút Đồng bộ SharePoint (cần quyền đồng bộ). Hủy xong, phiên đó ghi Thất bại trong tab Lịch sử đồng bộ và có thể đồng bộ lại ngay.",
                 "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
                 "Khi mở màn, chỉ các nhánh gốc có tài liệu được mở sẵn; bấm tên thư mục hoặc mũi tên để mở các cấp bên trong. File nằm trực tiếp trong một thư mục có thư mục con thì hiện trong cây khi mở thư mục đó, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải. Trên điện thoại và máy tính bảng, chạm tên thư mục sẽ trượt sang màn danh sách file của thư mục đó (gồm cả thư mục con); bấm “Quay lại” để về cây thư mục, mũi tên chỉ mở hoặc đóng cấp bên trong.",

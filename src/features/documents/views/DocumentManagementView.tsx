@@ -29,6 +29,7 @@ import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.ut
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { DocumentFolderFormDrawer } from "../components/DocumentFolderFormDrawer";
 import { DocumentFormDrawer } from "../components/DocumentFormDrawer";
+import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
 import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { SharePointLink } from "../components/SharePointLink";
 import {
@@ -244,6 +245,7 @@ export const DocumentManagementView = () => {
       >
         {tLibrary("syncSharePoint")}
       </AppButton>
+      <CancelSharePointSyncButton syncing={syncMutation.isPending} />
     </>
   );
   const createDocButton = can("Document.Create") && (

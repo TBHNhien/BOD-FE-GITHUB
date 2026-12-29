@@ -4,8 +4,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { toast } from "@/shared/components";
+import type { ApiResponse } from "@/shared/types/api.type";
 import { documentLibraryKeys } from "../queries/document-library.queries";
-import { syncSharePointDocuments } from "../services/document-library.service";
+import {
+  cancelSharePointSync,
+  syncSharePointDocuments,
+} from "../services/document-library.service";
+
+const CANCEL_SYNC_KEY = ["document-library", "cancel-sync"] as const;
 
 /** Nút "Đồng bộ SharePoint" (quyền `Document.Sync`): báo thống kê rồi tải lại cây, danh sách, lịch sử. */
 export const useSyncSharePoint = () => {
@@ -14,8 +20,15 @@ export const useSyncSharePoint = () => {
 
   return useMutation({
     mutationFn: syncSharePointDocuments,
-    onSuccess: async (res) => {
-      if (handleApiResponse(res, { showSuccess: false })) {
+    onMutate: () => ({ startedAt: Date.now() }),
+    onSuccess: async (res, _variables, { startedAt }) => {
+      // Bị hủy giữa chừng thì BE trả 502 cho lệnh này; người bấm Hủy đã có thông báo riêng.
+      const cancel = queryClient.getMutationCache().find<ApiResponse<null>>({
+        mutationKey: CANCEL_SYNC_KEY,
+        predicate: ({ state }) => state.submittedAt >= startedAt && state.status !== "error",
+      });
+      const wasCancelled = Boolean(cancel) && cancel?.state.data?.result !== false;
+      if (handleApiResponse(res, { showSuccess: false, showError: !wasCancelled })) {
         const stats = res.data;
         if (stats.status === "FAILED") {
           toast.error(stats.errorMessage || t("syncFailed"));
@@ -35,5 +48,21 @@ export const useSyncSharePoint = () => {
       await queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
     },
     onError: () => toast.error(t("syncFailed")),
+  });
+};
+
+/** Nút "Hủy đồng bộ" (quyền `Document.Sync`). 404 = phiên vừa tự kết thúc: báo theo BE và cũng tải lại lịch sử. */
+export const useCancelSharePointSync = () => {
+  const t = useTranslations("documents.library");
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationKey: CANCEL_SYNC_KEY,
+    mutationFn: cancelSharePointSync,
+    onSuccess: async (res) => {
+      handleApiResponse(res, { successMessage: t("syncCancelled") });
+      await queryClient.invalidateQueries({ queryKey: documentLibraryKeys.allSyncLogs() });
+    },
+    onError: () => toast.error(t("cancelSyncFailed")),
   });
 };

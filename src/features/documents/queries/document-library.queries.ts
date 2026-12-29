@@ -8,12 +8,16 @@ import {
 } from "../services/document-library.service";
 import type { DocumentListParams } from "../types/document-library.type";
 
+/** Còn phiên đồng bộ đang chạy thì tự hỏi lại BE để trạng thái không đứng yên. */
+const RUNNING_SYNC_POLL_MS = 5_000;
+
 export const documentLibraryKeys = {
   all: ["document-library"] as const,
   tree: (isActive?: boolean) => [...documentLibraryKeys.all, "tree", isActive ?? "all"] as const,
   list: (params: DocumentListParams) => [...documentLibraryKeys.all, "list", params] as const,
+  allSyncLogs: () => [...documentLibraryKeys.all, "sync-logs"] as const,
   syncLogs: (page: number, pageSize: number) =>
-    [...documentLibraryKeys.all, "sync-logs", page, pageSize] as const,
+    [...documentLibraryKeys.allSyncLogs(), page, pageSize] as const,
   sharePointConfig: () => [...documentLibraryKeys.all, "sharepoint-config"] as const,
 };
 
@@ -42,5 +46,9 @@ export const documentLibraryQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getDocumentSyncLogs({ page, pageSize }, { signal })),
       placeholderData: keepPreviousData,
+      refetchInterval: (query) =>
+        query.state.data?.items.some((log) => log.status === "RUNNING")
+          ? RUNNING_SYNC_POLL_MS
+          : false,
     }),
 };

@@ -48,6 +48,8 @@ export interface EntityLogoProps {
   alt: string;
   fallbackIcon: LucideIcon;
   size?: keyof typeof SIZE_CLASSES;
+  /** `false`: chỉ hiện ảnh logo, không viền, không nền, không bo góc. */
+  framed?: boolean;
   className?: string;
 }
 
@@ -56,6 +58,7 @@ export const EntityLogo = ({
   alt,
   fallbackIcon: FallbackIcon,
   size = "md",
+  framed = true,
   className,
 }: EntityLogoProps) => {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -66,8 +69,9 @@ export const EntityLogo = ({
     return (
       <div
         className={cn(
-          "border-border/80 bg-background flex shrink-0 items-center justify-center overflow-hidden border p-1",
+          "flex shrink-0 items-center justify-center",
           dims.box,
+          framed ? "border-border/80 bg-background overflow-hidden border p-1" : "rounded-none",
           className,
         )}
       >

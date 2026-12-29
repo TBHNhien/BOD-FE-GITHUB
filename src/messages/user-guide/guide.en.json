@@ -1923,6 +1923,7 @@
               "formula": "Number beside a folder = documents you may see in that folder and all its subfolders; folders without documents show no number",
               "calc": [
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
+                "While a sync is running, Cancel sync appears next to Sync SharePoint (sync permission required). After cancelling, that run shows Failed in the sync history tab and you can sync again right away.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
                 "When the screen opens, only top-level branches with documents are expanded; click a folder name or its arrow to open deeper levels. Files placed directly in a folder that has subfolders appear in the tree, once that folder is open, below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right. On phones and tablets, tapping a folder name slides to that folder's file list (subfolders included); tap “Back” to return to the folder tree. The arrow only expands or collapses the levels inside.",

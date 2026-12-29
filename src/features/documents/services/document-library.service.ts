@@ -47,6 +47,9 @@ export const syncSharePointDocuments = () =>
     timeout: LONG_TIMEOUT_MS,
   });
 
+export const cancelSharePointSync = () =>
+  callApi<null>(ROUTES.CANCEL_SYNC_SHAREPOINT, undefined, "post");
+
 export const getSharePointConfig = (options?: RequestOptions) =>
   callApi<SharePointConfigResponse>(ROUTES.SHAREPOINT_CONFIG, undefined, "get", options);
 

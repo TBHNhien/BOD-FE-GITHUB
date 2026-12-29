@@ -18,5 +18,5 @@ export const ProductDisplayLogo = ({
     logoFileId === undefined
       ? ApiRouters.PRODUCTS.LOGO(productId)
       : getProductLogoUrl(productId, logoFileId);
-  return <EntityLogo src={src} alt={name} fallbackIcon={Package} />;
+  return <EntityLogo src={src} alt={name} fallbackIcon={Package} framed={false} />;
 };
