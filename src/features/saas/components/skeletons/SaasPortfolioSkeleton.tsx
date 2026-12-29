@@ -1,7 +1,6 @@
 import { LegendDonutCardSkeleton, PortfolioPnlSkeleton } from "@/features/project-base";
 import { Can } from "@/shared/auth/Can";
 import {
-  CardMetricGridSkeleton,
   FilterToolbarSkeleton,
   OverviewGroupSkeleton,
   Skeleton,
@@ -9,24 +8,23 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-/** Khớp `SaasProductCard`: tên và trạng thái → 4 chỉ số tài chính → Xem chi tiết. */
+/** Khớp `SaasProductCard`: tên → lợi nhuận và chi phí → thanh đã thu. */
 const ProductCardSkeleton = () => (
-  <div className="border-border bg-card @container w-full space-y-3.5 rounded-2xl border p-5 shadow-2xs">
-    <div className="flex items-center justify-between gap-3">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <Skeleton className="size-10 shrink-0 rounded-xl" />
-        <Skeleton className="h-5 w-32 max-w-full" />
-      </div>
-      <Skeleton className="h-5 w-20 shrink-0 rounded-full" />
-    </div>
-
-    <div className="border-border space-y-2.5 border-t pt-3">
-      <CardMetricGridSkeleton />
+  <div className="border-border bg-card flex w-full flex-col gap-4 rounded-2xl border p-5 shadow-2xs">
+    <div className="flex items-center gap-3">
+      <Skeleton className="size-10 shrink-0 rounded-xl" />
+      <Skeleton className="h-5 w-32 max-w-full" />
       <Can policy="Product.Read">
-        <div className="border-border flex justify-end border-t pt-3">
-          <Skeleton className="h-8 w-24 rounded-full" />
-        </div>
+        <Skeleton className="ml-auto size-4 shrink-0 rounded-full" />
       </Can>
+    </div>
+    <div className="flex h-8 items-center justify-between gap-3">
+      <Skeleton className="h-3 w-16" />
+      <Skeleton className="h-7 w-24" />
+    </div>
+    <div className="space-y-2">
+      <Skeleton className="h-1.5 w-full rounded-full" />
+      <Skeleton className="h-4 w-36" />
     </div>
   </div>
 );

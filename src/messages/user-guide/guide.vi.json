@@ -1241,8 +1241,11 @@
               ],
               "formula": "Lợi Nhuận = Đã Thu − Chi Phí. Chi Phí = chi phí ban đầu + chi phí triển khai + hoa hồng.",
               "calc": [
-                "Thẻ hiển thị Giá Trị, Đã Thu, Chi Phí và Lợi Nhuận lũy kế của từng sản phẩm đến ngày chốt theo số liệu API. Chỉ số chưa có dữ liệu hiện 0.",
-                "Bấm Xem chi tiết để mở trang của sản phẩm khi có quyền xem chi tiết.",
+                "Số liệu lũy kế của từng sản phẩm đến ngày chốt. Số lớn nhất trên thẻ là Lợi Nhuận: lãi màu xanh, lỗ màu đỏ.",
+                "Thanh ngang là phần Đã Thu trên Giá Trị hợp đồng: % = Đã Thu ÷ Giá Trị × 100. Sản phẩm chưa có giá trị hợp đồng hiện Chưa có hợp đồng.",
+                "Chi Phí chỉ hiện khi khác 0. Còn khoản chưa nhập chi phí thì thẻ hiện Chưa đủ chi phí thay cho Lợi Nhuận.",
+                "Nhãn trạng thái chỉ hiện với sản phẩm Đang Triển Khai hoặc Phát Triển.",
+                "Bấm vào thẻ để mở trang của sản phẩm khi có quyền xem chi tiết.",
                 "Thẻ lấy logo đã tải tại Logo Sản Phẩm qua endpoint ảnh private của sản phẩm; sản phẩm chưa có logo hiện biểu tượng mặc định."
               ],
               "example": {
@@ -1257,7 +1260,7 @@
                   ["Chi Phí", "0,12 tỷ", 120],
                   ["Lợi Nhuận", "0,12 tỷ", 120]
                 ],
-                "result": "Bấm Xem chi tiết trên thẻ CRM để mở trang chi tiết CRM."
+                "result": "Thẻ CRM hiện Lợi Nhuận 0,12 tỷ màu xanh, thanh Đã thu 0,24 / 0,48 tỷ đầy 50%. Bấm vào thẻ để mở trang chi tiết CRM."
               }
             }
           ]
@@ -1265,7 +1268,7 @@
         {
           "key": "productDetail",
           "title": "3.2 Chi Tiết Sản Phẩm",
-          "path": "MebiOS → Tổng Quan → Danh Sách Sản Phẩm → Xem chi tiết",
+          "path": "MebiOS → Tổng Quan → Danh Sách Sản Phẩm → bấm vào thẻ",
           "blocks": [
             {
               "key": "productPackages",
@@ -1916,12 +1919,12 @@
                 "BOD Sales → Tổng Quan → nút Đồng bộ SharePoint",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → nút Cấu hình SharePoint (dán link thư mục SharePoint cần đồng bộ)"
               ],
-              "formula": "Số bên cạnh thư mục = số tài liệu bạn được phép xem trong thư mục đó và mọi thư mục con",
+              "formula": "Số bên cạnh thư mục = số tài liệu bạn được phép xem trong thư mục đó và mọi thư mục con; thư mục chưa có tài liệu thì không hiện số",
               "calc": [
                 "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
                 "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
-                "File nằm trực tiếp trong một thư mục có thư mục con thì hiện ngay trong cây, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải.",
+                "Khi mở màn, chỉ các nhánh gốc có tài liệu được mở sẵn; bấm tên thư mục hoặc mũi tên để mở các cấp bên trong. File nằm trực tiếp trong một thư mục có thư mục con thì hiện trong cây khi mở thư mục đó, dưới các thư mục con; bấm tên file để mở. Thư mục không có thư mục con thì bấm vào thư mục để xem file ở khung bên phải.",
                 "Xem tài liệu SharePoint trong khung bên phải dùng trình xem của Microsoft, nên file nặng vẫn mở được; nút Tải về lấy file thẳng từ SharePoint. Tài liệu upload tay vẫn mở và tải qua hệ thống.",
                 "Mỗi tài khoản chỉ thấy tài liệu có cấp bảo mật bằng hoặc thấp hơn cấp của mình.",
                 "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha."

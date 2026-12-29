@@ -2419,6 +2419,9 @@
     },
     "card": {
       "customers": "Khách đang dùng",
+      "costIncomplete": "Chưa đủ chi phí",
+      "collectedOf": "Đã thu {collected} / {total}",
+      "noContract": "Chưa có hợp đồng",
       "revenue": "Tổng giá trị",
       "mrr": "Thuê bao/tháng (MRR)",
       "arr": "ARR (Năm)",
@@ -4065,7 +4068,7 @@
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật.",
     "library": {
-      "treeTitle": "Cây Thư Mục Tài Liệu",
+      "treeTitle": "Tài Liệu",
       "searchPlaceholder": "Tìm tài liệu...",
       "empty": "Không có tài liệu nào khớp bộ lọc.",
       "updatedLabel": "Cập Nhật",
@@ -4692,7 +4695,6 @@
     "allowedFiles": "PDF, PNG/JPEG, Excel, Word, CSV, TXT · Tối đa 20 MB/file.",
     "noFiles": "Chưa có hồ sơ hoặc chứng từ đính kèm.",
     "invalidFile": "File “{name}” không hợp lệ. Chọn định dạng được hỗ trợ, dung lượng lớn hơn 0 và không quá 20 MB.",
-    "previewUnavailable": "Không hỗ trợ xem trước định dạng này. Vui lòng tải file để mở.",
     "fileError": "Không thể tải file. Vui lòng thử lại.",
     "lastSaved": "Cập nhật: {date}",
     "saved": "Đã lưu kế hoạch.",

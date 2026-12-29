@@ -1235,8 +1235,11 @@
               ],
               "formula": "Profit = Collected − Cost. Cost = initial cost + implementation cost + commission.",
               "calc": [
-                "The card shows cumulative Value, Collected, Cost and Profit per product through the cutoff date using API figures. Missing values show 0.",
-                "Select View details to open the product page if you have permission to view product details.",
+                "Figures are cumulative per product through the cutoff date. The largest number on the card is Profit: green for a gain, red for a loss.",
+                "The bar is the Collected share of the contract Value: % = Collected ÷ Value × 100. Products without contract value show No contract yet.",
+                "Cost appears only when it is not 0. If any cost has not been entered, the card shows Cost incomplete instead of Profit.",
+                "The status label appears only for products that are being deployed or developed.",
+                "Select the card to open the product page if you have permission to view product details.",
                 "Cards display the logo uploaded in Product Logo through the product’s private image endpoint; products without a logo show a default icon."
               ],
               "example": {
@@ -1251,7 +1254,7 @@
                   ["Cost", "VND 0.12 billion", 120],
                   ["Profit", "VND 0.12 billion", 120]
                 ],
-                "result": "Select View details on the CRM card to open the CRM detail page."
+                "result": "The CRM card shows a green Profit of VND 0.12 billion and a bar for Collected 0.24 / 0.48 that is 50% full. Select the card to open the CRM detail page."
               }
             }
           ]
@@ -1259,7 +1262,7 @@
         {
           "key": "productDetail",
           "title": "3.2 Product Detail",
-          "path": "MebiOS → Overview → Product List → View details",
+          "path": "MebiOS → Overview → Product List → select the card",
           "blocks": [
             {
               "key": "productPackages",
@@ -1915,12 +1918,12 @@
                 "BOD Sales → Overview → Sync SharePoint button",
                 "System Settings → Data Entry → Document Management → SharePoint settings button (paste the SharePoint folder link to sync)"
               ],
-              "formula": "Number beside a folder = documents you may see in that folder and all its subfolders",
+              "formula": "Number beside a folder = documents you may see in that folder and all its subfolders; folders without documents show no number",
               "calc": [
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
-                "Files placed directly in a folder that has subfolders appear in the tree below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right.",
+                "When the screen opens, only top-level branches with documents are expanded; click a folder name or its arrow to open deeper levels. Files placed directly in a folder that has subfolders appear in the tree, once that folder is open, below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right.",
                 "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "Each account sees only documents at or below its own security level.",
                 "A subfolder inherits the stricter level of its parent."

@@ -1,15 +1,16 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import { Download, Eye, FileText, Paperclip, Pencil, Trash2, Upload } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { FilePreviewSheet } from "@/features/accounting-documents";
+import { ApiRouters } from "@/shared/api/api-routes";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import {
   AppButton,
-  DetailSheet,
   FormDrawer,
   InputField,
   ErrorState,
@@ -31,77 +32,6 @@ import {
 } from "../services/aop.service";
 import type { AopDocument } from "../types/aop.type";
 const ALLOWED = /\.(pdf|png|jpe?g|xlsx?|docx?|csv|txt)$/i;
-
-const FileObject = ({ file, mime, name }: { file: Blob; mime: string; name: string }) => {
-  const t = useTranslations("aop");
-  const ref = useRef<HTMLObjectElement>(null);
-  useEffect(() => {
-    const url = URL.createObjectURL(new Blob([file], { type: mime }));
-    const node = ref.current;
-    if (node) node.data = url;
-    return () => {
-      node?.removeAttribute("data");
-      URL.revokeObjectURL(url);
-    };
-  }, [file, mime]);
-  return (
-    <object ref={ref} type={mime} aria-label={name} className="h-96 w-full">
-      <p className="text-sm">{t("previewUnavailable")}</p>
-    </object>
-  );
-};
-
-const DocumentPreview = ({
-  year,
-  document,
-  onClose,
-}: {
-  year: number;
-  document: AopDocument;
-  onClose: () => void;
-}) => {
-  const t = useTranslations("aop");
-  const userId = useAuthStore((state) => state.user?.id ?? "");
-  const query = useQuery(aopQueries.document(year, userId, document));
-  const extension = document.originalFileName.split(".").pop()?.toLowerCase();
-  const previewTypes: Record<string, string> = {
-    pdf: "application/pdf",
-    png: "image/png",
-    jpg: "image/jpeg",
-    jpeg: "image/jpeg",
-  };
-  const mime = document.canPreview ? previewTypes[extension ?? ""] : undefined;
-  return (
-    <DetailSheet
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-      title={document.displayName || document.originalFileName}
-      footer={
-        <AppButton
-          variant="outline"
-          disabled={!query.data}
-          onClick={() => {
-            if (query.data) saveBlobAsFile(query.data, document.originalFileName);
-          }}
-          leftIcon={<Download className="size-4" />}
-        >
-          {t("download")}
-        </AppButton>
-      }
-    >
-      {query.isLoading && <Skeleton className="h-96 w-full" />}
-      {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
-      {query.data &&
-        (mime ? (
-          <FileObject file={query.data} mime={mime} name={document.originalFileName} />
-        ) : (
-          <p className="text-muted-foreground text-sm">{t("previewUnavailable")}</p>
-        ))}
-    </DetailSheet>
-  );
-};
 
 const documentSchema = z.object({ displayName: z.string().trim().min(1).max(255) });
 type DocumentValues = z.infer<typeof documentSchema>;
@@ -310,9 +240,16 @@ export const AopDocuments = ({
           {content}
         </SectionCard>
       )}
-      {preview && (
-        <DocumentPreview year={year} document={preview} onClose={() => setPreview(null)} />
-      )}
+      <FilePreviewSheet
+        target={
+          preview && {
+            title: preview.displayName || preview.originalFileName,
+            fileName: preview.originalFileName,
+            url: ApiRouters.AOP.FILE(year, preview.fileId),
+          }
+        }
+        onClose={() => setPreview(null)}
+      />
       <FormDrawer
         open={editor !== undefined}
         onOpenChange={(open) => {

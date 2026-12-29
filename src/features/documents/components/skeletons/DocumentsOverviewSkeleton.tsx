@@ -45,19 +45,20 @@ export const DocumentsOverviewSkeleton = () => (
     className="grid grid-cols-1 gap-5 lg:grid-cols-12"
   >
     <SectionCardSkeleton className="lg:col-span-4 xl:col-span-3">
-      <div className="space-y-1.5">
+      <div className="divide-border divide-y">
         {SUB_FOLDER_COUNTS.map((subCount, folderIdx) => (
-          <div key={folderIdx} className="space-y-1">
-            <div className="flex items-center gap-2 px-2 py-2">
-              <Skeleton className="size-4 shrink-0" />
+          <div key={folderIdx} className="py-2 first:pt-0 last:pb-0">
+            <div className="flex items-center gap-2 py-1.5 pr-2 pl-7">
+              <Skeleton className="size-8 shrink-0 rounded-lg" />
               <Skeleton className="h-5 w-28" />
-              <Skeleton className="ml-auto h-4 w-4 shrink-0" />
+              <Skeleton className="ml-auto h-5 w-7 shrink-0 rounded-full" />
             </div>
-            <div className="border-border ml-5 space-y-0.5 border-l pl-2.5">
+            <div className="border-border ml-3 border-l pl-1.5">
               {times(subCount).map((subIdx) => (
-                <div key={subIdx} className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+                <div key={subIdx} className="flex items-center gap-2 py-2 pr-2 pl-7">
+                  <Skeleton className="size-4 shrink-0" />
                   <Skeleton className="h-4 w-32 max-w-full" />
-                  <Skeleton className="h-4 w-3 shrink-0" />
+                  <Skeleton className="ml-auto h-4 w-3 shrink-0" />
                 </div>
               ))}
             </div>

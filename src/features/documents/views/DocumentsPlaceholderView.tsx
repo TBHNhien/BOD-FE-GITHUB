@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ChevronDown,
   ChevronRight,
   ExternalLink,
   FileSpreadsheet,
@@ -143,9 +142,9 @@ const FolderFiles = ({
   return data?.items.map((doc) => (
     <li
       key={`file-${doc.id}`}
-      className="text-muted-foreground flex items-start gap-2 px-1.5 py-1.5 text-xs [&_svg]:size-3.5"
+      className="text-foreground flex items-start gap-2 py-2 pr-2 pl-7 text-xs"
     >
-      <span className="mt-px shrink-0">
+      <span className="text-muted-foreground shrink-0">
         <FileTypeIcon fileType={doc.fileType} />
       </span>
       <span className="min-w-0 wrap-anywhere">
@@ -160,69 +159,92 @@ interface FolderTreeProps {
   /** Thư mục chứa `nodes`; bỏ trống ở cấp gốc. */
   parent?: DocumentFolderTreeNode;
   selectedId: number | null;
-  collapsed: Record<number, boolean>;
+  /** Nhánh người dùng đã tự mở/đóng; chưa đụng tới thì chỉ mở nhánh gốc có tài liệu. */
+  expanded: Record<number, boolean>;
   onSelect: (id: number) => void;
-  onToggle: (id: number) => void;
+  onToggle: (id: number, open: boolean) => void;
   onPreview: (doc: CompanyDocument) => void;
 }
 
-/** Cây thư mục đệ quy: nhánh gốc chữ đậm + icon riêng, nhánh con thụt vào sau đường kẻ dọc. */
+/** Cây thư mục đệ quy: nhánh gốc có ô icon + số đếm, nhánh con thụt vào sau đường kẻ dọc; thư mục trống chữ mờ, không hiện số 0. */
 const FolderTree = ({ nodes, parent, ...rest }: FolderTreeProps) => {
-  const { selectedId, collapsed, onSelect, onToggle, onPreview } = rest;
+  const { selectedId, expanded, onSelect, onToggle, onPreview } = rest;
   const isRoot = !parent;
 
   return (
-    <ul className={isRoot ? "space-y-1.5" : "border-border ml-5 space-y-0.5 border-l pl-2.5"}>
+    <ul className={isRoot ? "divide-border divide-y" : "border-border ml-3 border-l pl-1.5"}>
       {nodes.map((node) => {
         const isSelected = selectedId === node.id;
         const hasChildren = node.children.length > 0;
-        const isExpanded = hasChildren && !collapsed[node.id];
-        const NodeIcon = isRoot ? folderIconOf(node.icon) : Folder;
+        const isEmpty = node.totalDocumentCount === 0;
+        const isExpanded = hasChildren && (expanded[node.id] ?? (isRoot && !isEmpty));
+        const FolderStateIcon = isExpanded ? FolderOpen : Folder;
+        const NodeIcon = isRoot ? folderIconOf(node.icon) : FolderStateIcon;
 
         return (
-          <li key={node.id} className="space-y-1">
+          <li key={node.id} className={cn(isRoot && "py-2 first:pt-0 last:pb-0")}>
             <div
               className={cn(
-                "flex items-center gap-1 rounded-xl transition-colors",
-                isRoot ? "px-2 py-2 text-sm font-semibold" : "px-1.5 py-1.5 text-xs",
-                isSelected
-                  ? "bg-primary/10 text-primary font-semibold"
-                  : isRoot
-                    ? "text-foreground hover:bg-muted/60"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                "flex items-center gap-1 rounded-xl pr-2 transition-colors",
+                isSelected ? "bg-primary/10" : "hover:bg-muted/60",
               )}
             >
-              {hasChildren && (
+              {hasChildren ? (
                 <button
                   type="button"
-                  onClick={() => onToggle(node.id)}
+                  onClick={() => onToggle(node.id, !isExpanded)}
                   aria-expanded={isExpanded}
                   aria-label={node.name}
-                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-md p-0.5 focus-visible:ring-2 focus-visible:outline-none"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-6 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  {isExpanded ? (
-                    <ChevronDown className="size-4" aria-hidden />
-                  ) : (
-                    <ChevronRight className="size-4" aria-hidden />
-                  )}
+                  <ChevronRight
+                    className={cn(
+                      "size-4 transition-transform motion-reduce:transition-none",
+                      isExpanded && "rotate-90",
+                    )}
+                    aria-hidden
+                  />
                 </button>
+              ) : (
+                <span className="size-6 shrink-0" aria-hidden />
               )}
               <button
                 type="button"
                 onClick={() => onSelect(node.id)}
                 aria-current={isSelected ? "true" : undefined}
-                className="focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md text-left focus-visible:ring-2 focus-visible:outline-none"
+                className={cn(
+                  "focus-visible:ring-ring flex min-w-0 flex-1 items-center gap-2 rounded-md text-left focus-visible:ring-2 focus-visible:outline-none",
+                  isRoot ? "py-1.5 text-sm font-semibold" : "py-2 text-xs",
+                  isEmpty && !isRoot ? "text-muted-foreground" : "text-foreground",
+                  isSelected && "text-primary font-semibold",
+                )}
               >
-                <span className="inline-flex min-w-0 items-center gap-2">
+                {isRoot ? (
+                  <span className="bg-primary/10 text-primary inline-flex size-8 shrink-0 items-center justify-center rounded-lg">
+                    <NodeIcon className="size-4" aria-hidden />
+                  </span>
+                ) : (
                   <NodeIcon
-                    className={cn("shrink-0", isRoot ? "text-primary size-4" : "size-3.5")}
+                    className={cn(
+                      "size-4 shrink-0",
+                      isEmpty ? "text-muted-foreground" : "text-primary fill-primary/15",
+                    )}
                     aria-hidden
                   />
-                  <span className="truncate">{node.name}</span>
-                </span>
-                <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
-                  {node.totalDocumentCount}
-                </span>
+                )}
+                <span className="min-w-0 flex-1 wrap-anywhere">{node.name}</span>
+                {!isEmpty && (
+                  <span
+                    className={cn(
+                      "shrink-0 text-xs font-medium tabular-nums",
+                      isRoot
+                        ? "bg-muted text-foreground rounded-full px-2 py-0.5"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {node.totalDocumentCount}
+                  </span>
+                )}
               </button>
             </div>
 
@@ -296,7 +318,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const { can } = usePermissions();
 
   const [pickedFolderId, setPickedFolderId] = useState<number | null>(null);
-  const [collapsed, setCollapsed] = useState<Record<number, boolean>>({});
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
   const [search, setSearch] = useState("");
   const [fileType, setFileType] = useState("");
   const [page, setPage] = useState(1);
@@ -329,6 +351,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
 
   const selectFolder = (id: number) => {
     setPickedFolderId(id);
+    setExpanded((prev) => ({ ...prev, [id]: true }));
     setPage(1);
   };
 
@@ -392,9 +415,9 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                 <FolderTree
                   nodes={tree}
                   selectedId={activeFolder?.id ?? null}
-                  collapsed={collapsed}
+                  expanded={expanded}
                   onSelect={selectFolder}
-                  onToggle={(id) => setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }))}
+                  onToggle={(id, open) => setExpanded((prev) => ({ ...prev, [id]: open }))}
                   onPreview={openPreview}
                 />
               </nav>

@@ -63,6 +63,11 @@ const BlobImage = ({ blob, title }: { blob: Blob; title: string }) => {
   );
 };
 
+// Trình xem trong iframe (SharePoint, trình PDF của trình duyệt với file rất nhiều trang) sinh thanh
+// trượt ngang dư ở đáy: cho iframe cao hơn khung đúng bằng thanh trượt rồi cắt đi.
+const FRAME_BOX = "border-border relative min-h-56 w-full flex-1 overflow-hidden rounded-xl border";
+const CROPPED_FRAME = "absolute top-0 left-0 h-[calc(100%+17px)] w-full";
+
 /**
  * Component con chỉ mount bên trong Portal của `DetailSheet` khi đã có `Blob`,
  * đảm bảo `iframeRef.current` luôn tồn tại lúc `useEffect` gán `blob:#navpanes=0&view=FitH`.
@@ -83,11 +88,9 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
   }, [blob]);
 
   return (
-    <iframe
-      ref={iframeRef}
-      title={title}
-      className="border-border min-h-56 w-full flex-1 rounded-xl border"
-    />
+    <div className={FRAME_BOX}>
+      <iframe ref={iframeRef} title={title} className={CROPPED_FRAME} />
+    </div>
   );
 };
 
@@ -95,16 +98,14 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
 const EmbedFrame = ({ url, title }: { url: string; title: string }) => {
   const [loaded, setLoaded] = useState(false);
   return (
-    // Trình xem SharePoint (khác domain) luôn sinh thanh trượt ngang dư ở đáy: cho iframe cao hơn
-    // khung đúng bằng thanh trượt rồi cắt đi.
-    <div className="border-border relative min-h-56 w-full flex-1 overflow-hidden rounded-xl border">
+    <div className={FRAME_BOX}>
       {!loaded && <Skeleton className="absolute inset-0 rounded-xl" />}
       <iframe
         src={url}
         title={title}
         allowFullScreen
         onLoad={() => setLoaded(true)}
-        className="absolute top-0 left-0 h-[calc(100%+17px)] w-full"
+        className={CROPPED_FRAME}
       />
     </div>
   );
