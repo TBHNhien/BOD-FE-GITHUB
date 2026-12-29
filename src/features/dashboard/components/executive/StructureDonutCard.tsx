@@ -1,6 +1,6 @@
 "use client";
 
-import { formatDonutShare } from "@/shared/utils/donut.utils";
+import { formatDonutShare, hasDonutValue } from "@/shared/utils/donut.utils";
 
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -65,21 +65,28 @@ export const StructureDonutCard = ({
 }: StructureDonutCardProps) => {
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const formatValue = unitless ? formatBillionValue : formatBillionVnd;
-  // Kỳ chưa có số liệu vẫn phải hiện 0, không để trống chú giải (BOD 23/12).
+  // Giữ số tổng ở tâm vòng khi không có dữ liệu; không tạo dòng legend bằng 0.
   const isEmpty = sourceItems.length === 0;
   const items: readonly RevenueStructureItem[] = isEmpty
     ? [{ key: "empty", label: centerLabel, valueBillion: unavailable ? null : 0, percent: 0 }]
     : sourceItems;
-  const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
+  const hasAnyValue = items.some((item) => hasDonutValue(item.valueBillion));
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
   const isBelowSplit = legendLayout === "below-split";
-  const legendItems: DonutLegendItem[] = items.map((item, i) => ({
-    key: item.key,
-    label: item.label,
-    color: colors[i % colors.length],
-    value: unavailable ? "—" : formatValue(item.valueBillion),
-    share: unavailable ? undefined : formatDonutShare(item.percent),
-  }));
+  const legendItems: DonutLegendItem[] = items.flatMap((item, i) =>
+    !unavailable && hasDonutValue(item.valueBillion)
+      ? [
+          {
+            key: item.key,
+            label: item.label,
+            color: colors[i % colors.length],
+            value: formatValue(item.valueBillion),
+            share: formatDonutShare(item.percent),
+          },
+        ]
+      : [],
+  );
+  const hasLegend = legendItems.length > 0;
   const legendProps = {
     hoveredLabel,
     onHoverChange: setHoveredLabel,
@@ -99,6 +106,7 @@ export const StructureDonutCard = ({
           className={cn(
             "grid grid-cols-1 items-center justify-items-center gap-4",
             !isBelowSplit &&
+              hasLegend &&
               "sm:@min-[18rem]:grid-cols-2 sm:@min-[18rem]:justify-items-stretch sm:@min-[18rem]:gap-4",
           )}
         >
@@ -130,25 +138,26 @@ export const StructureDonutCard = ({
               }
             />
           </div>
-          {isBelowSplit ? (
-            <div className="border-border w-full border-t pt-3">
-              <DonutLegend columns={2} items={legendItems} {...legendProps} />
-            </div>
-          ) : (
-            <div
-              className={cn(
-                "flex w-full min-w-0 items-center",
-                splitDivider &&
-                  "sm:@min-[18rem]:border-border sm:@min-[18rem]:border-l sm:@min-[18rem]:border-dashed sm:@min-[18rem]:pl-4",
-              )}
-            >
-              <DonutLegend
-                className="w-full grid-cols-[minmax(0,1fr)_auto]"
-                items={legendItems}
-                {...legendProps}
-              />
-            </div>
-          )}
+          {hasLegend &&
+            (isBelowSplit ? (
+              <div className="border-border w-full border-t pt-3">
+                <DonutLegend columns={2} items={legendItems} {...legendProps} />
+              </div>
+            ) : (
+              <div
+                className={cn(
+                  "flex w-full min-w-0 items-center",
+                  splitDivider &&
+                    "sm:@min-[18rem]:border-border sm:@min-[18rem]:border-l sm:@min-[18rem]:border-dashed sm:@min-[18rem]:pl-4",
+                )}
+              >
+                <DonutLegend
+                  className="w-full grid-cols-[minmax(0,1fr)_auto]"
+                  items={legendItems}
+                  {...legendProps}
+                />
+              </div>
+            ))}
         </div>
       </div>
     </SectionCard>

@@ -8,6 +8,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
   clearAuthCookies,
+  fetchBackendMe,
   isHttpsRequest,
   refreshBackendTokensDeduplicated,
   resolveAuthLocale,
@@ -17,6 +18,7 @@ import { ApiRouters, BackendApiPaths } from "@/shared/api/api-routes";
 import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME } from "@/shared/auth/auth.types";
 import { BOD_AI_AGENT_ID } from "@/shared/config/ai-agent";
 import { getServerEnv } from "@/shared/config/env";
+import { ActiveRunRunner } from "../_active-run-runner";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -149,19 +151,9 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
 
   let currentToken = accessToken!;
 
-  const authenticatedFetch: HttpAgentFetchFn = async (url, requestInit) => {
-    const adaptedBody = adaptAgUiImagesForBackend(requestInit.body);
-    const firstResponse = await fetch(url, {
-      ...requestInit,
-      body: adaptedBody,
-      headers: buildUpstreamHeaders(currentToken, requestInit.headers),
-      cache: "no-store",
-    });
-
-    if (firstResponse.status !== 401 || alreadyRefreshed || !refreshToken) {
-      return firstResponse;
-    }
-
+  /** Làm mới phiên, nhiều nhất một lần mỗi request. `false` khi không có token mới. */
+  const refreshSession = async (): Promise<boolean> => {
+    if (alreadyRefreshed || !refreshToken) return false;
     const refreshOutcome = await refreshBackendTokensDeduplicated(refreshToken, locale);
     alreadyRefreshed = true;
 
@@ -173,7 +165,7 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
           // Bỏ qua nếu response headers đã được gửi đi.
         }
       }
-      return firstResponse;
+      return false;
     }
 
     currentToken = refreshOutcome.tokens.accessToken;
@@ -182,6 +174,21 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
     } catch {
       // Bỏ qua nếu response headers đã được gửi đi.
     }
+    return true;
+  };
+
+  const authenticatedFetch: HttpAgentFetchFn = async (url, requestInit) => {
+    const adaptedBody = adaptAgUiImagesForBackend(requestInit.body);
+    const firstResponse = await fetch(url, {
+      ...requestInit,
+      body: adaptedBody,
+      headers: buildUpstreamHeaders(currentToken, requestInit.headers),
+      cache: "no-store",
+    });
+
+    if (firstResponse.status !== 401 || !(await refreshSession())) {
+      return firstResponse;
+    }
 
     return fetch(url, {
       ...requestInit,
@@ -189,6 +196,16 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
       headers: buildUpstreamHeaders(currentToken, requestInit.headers),
       cache: "no-store",
     });
+  };
+
+  // Lượt đang chạy có thể xem lại qua `connect`, nên phải biết chắc ai đang hỏi: cookie chưa được `bod-api` kiểm tra.
+  const identifyUser = async () => {
+    let me = await fetchBackendMe(currentToken, locale);
+    if (me.kind === "unauthorized" && (await refreshSession())) {
+      me = await fetchBackendMe(currentToken, locale);
+    }
+    if (me.kind !== "ok") throw new Error(`Cannot identify the user: ${me.kind} ${me.status}`);
+    return { id: String(me.user.id), name: me.user.fullName };
   };
 
   const bodAgent = new HttpAgent({
@@ -210,6 +227,8 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
 
   const copilotRuntime = new CopilotRuntime({
     agents: runtimeAgents,
+    runner: new ActiveRunRunner(),
+    identifyUser,
     sseKeepAliveIntervalSeconds: 15,
   });
 

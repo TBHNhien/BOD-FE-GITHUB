@@ -24,6 +24,7 @@ import {
   prependSentExchange,
   toThread,
 } from "../queries/ai-chat.queries";
+import { useAiChatRunStore } from "../stores/useAiChatRunStore";
 import { sendAiChat } from "../services/ai-chat.service";
 import type { AiChatExchange, AiChatThreadProps } from "../types/ai-chat.type";
 import {
@@ -110,7 +111,11 @@ const AiConversationWorkspace = ({ userId, latestId }: { userId: string; latestI
   const tAi = useTranslations("documents.ai");
   const queryClient = useQueryClient();
   // Chỉ lấy cuộc gần nhất lúc mở trang; danh sách tải lại sau đó không được tự đổi cuộc đang mở.
-  const [conversationId, setConversationId] = useState(() => latestId ?? crypto.randomUUID());
+  // Rời trang khi AI đang trả lời thì mở lại đúng cuộc đó: BE chỉ đưa vào danh sách khi trả lời xong.
+  const [conversationId, setConversationId] = useState(() => {
+    const { running } = useAiChatRunStore.getState();
+    return (running?.userId === userId ? running.conversationId : latestId) ?? crypto.randomUUID();
+  });
   const [busy, setBusy] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const Thread = ENV.AI_AGUI_ENABLED ? AiAguiChatThread : AiChatThread;

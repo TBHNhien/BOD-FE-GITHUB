@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartNoAxesCombined, TrendingUp, Wallet } from "lucide-react";
+import { ChartNoAxesCombined, Scale, TrendingUp, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { OverviewGroup } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -21,30 +21,33 @@ export const AopPlanBalance = ({ report }: { report: AopReportResponse }) => {
     ? formatVndCurrency(Number(summary.plannedExpenseVnd))
     : t("notEntered");
   let balanceTone = "text-foreground";
-  let headline = t("balanceHeadlineUnknown");
-  if (balanceKnown) {
-    headline = t("balanceHeadlineEven");
-    if (balance > 0) {
-      balanceTone = "text-success";
-      headline = t("balanceHeadlineSurplus");
-    }
-    if (balance < 0) {
-      balanceTone = "text-destructive";
-      headline = t("balanceHeadlineDeficit");
-    }
-  }
+  if (balanceKnown && balance > 0) balanceTone = "text-success";
+  if (balanceKnown && balance < 0) balanceTone = "text-destructive";
   const metrics = [
+    {
+      label: toTitleCase(t("cost")),
+      value: costValue,
+      isMissing: !summary.hasExpenseData,
+      icon: Wallet,
+      tone: "text-brand",
+      valueTone: "text-foreground",
+    },
+
     {
       label: toTitleCase(t("revenue")),
       value: revenueValue,
+      isMissing: !summary.hasRevenueData,
       icon: TrendingUp,
       tone: "text-success",
+      valueTone: "text-foreground",
     },
     {
-      label: toTitleCase(t("totalCost")),
-      value: costValue,
-      icon: Wallet,
-      tone: "text-brand",
+      label: t("profit"),
+      value: balanceKnown ? formatVndCurrency(balance) : t("notEntered"),
+      icon: Scale,
+      tone: balanceTone,
+      valueTone: balanceTone,
+      isMissing: !balanceKnown,
     },
   ];
   return (
@@ -57,32 +60,26 @@ export const AopPlanBalance = ({ report }: { report: AopReportResponse }) => {
       icon={ChartNoAxesCombined}
     >
       <div className="@container">
-        <div className="grid grid-cols-1 items-start gap-5 @min-[40rem]:grid-cols-2">
-          <div className="flex flex-col items-start gap-2 @min-[40rem]:flex-row @min-[40rem]:flex-wrap @min-[40rem]:items-baseline @min-[40rem]:gap-x-4">
-            <p className="text-lg leading-snug font-semibold">{headline}</p>
-            <p
-              className={cn(
-                "tracking-hero text-3xl leading-tight font-extrabold tabular-nums",
-                balanceTone,
-              )}
-            >
-              {balanceKnown ? formatVndCurrency(Math.abs(balance)) : "—"}
-            </p>
-          </div>
-          <dl className="grid max-w-xl grid-cols-1 items-start gap-4 @min-[18rem]:grid-cols-2 @min-[40rem]:max-w-none">
-            {metrics.map(({ label, value, icon: Icon, tone }) => (
-              <div key={label} className="min-w-0">
-                <dt className="text-muted-foreground inline-flex items-start gap-2 text-xs font-medium">
-                  <Icon aria-hidden className={cn("size-4 shrink-0", tone)} />
-                  {label}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums @min-[40rem]:text-lg">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="grid grid-cols-1 items-start gap-5 @min-[40rem]:grid-cols-3">
+          {metrics.map(({ label, value, icon: Icon, tone, valueTone, isMissing }) => (
+            <div key={label} className="min-w-0">
+              <dt className="text-muted-foreground inline-flex items-start gap-2 text-xs font-medium">
+                <Icon aria-hidden className={cn("size-4 shrink-0", tone)} />
+                {label}
+              </dt>
+              <dd
+                className={cn(
+                  "mt-1 min-h-8 tabular-nums",
+                  isMissing
+                    ? "text-muted-foreground text-xs font-medium"
+                    : cn("text-2xl font-bold", valueTone),
+                )}
+              >
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </OverviewGroup>
   );

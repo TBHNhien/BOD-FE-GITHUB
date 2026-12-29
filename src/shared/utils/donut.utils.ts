@@ -1,5 +1,9 @@
 import { formatDecimal } from "@/shared/utils/format.utils";
 
+/** Only positive, finite values produce visible donut slices and legend rows. */
+export const hasDonutValue = (value: number | null | undefined): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0;
+
 /** Prefer the percentage supplied by the API; missing data never becomes a fabricated zero. */
 export const formatDonutShare = (percentage: number | null | undefined): string | undefined =>
   typeof percentage === "number" && Number.isFinite(percentage)

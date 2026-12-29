@@ -29,6 +29,7 @@ import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { useKeepBottomOnResize } from "../hooks/use-keep-bottom-on-resize";
 import { useSpeechDictation } from "../hooks/use-speech-dictation";
 import { aiChatQueries, toThread } from "../queries/ai-chat.queries";
+import { useAiChatRunStore } from "../stores/useAiChatRunStore";
 import type { AiChatThreadProps } from "../types/ai-chat.type";
 import { collectAiDocuments } from "../utils/ai-document-rows.utils";
 import { toSavedReplyMessages } from "../utils/ai-saved-reply.utils";
@@ -310,7 +311,15 @@ const AiAguiChatSurface = ({
   const searchParams = useSearchParams();
   const userRole = useAuthStore((s) => s.user?.roleName);
 
-  const history = useInfiniteQuery(aiChatQueries.history(userId, conversationId));
+  // Rời trang khi AI đang trả lời: lượt đó vẫn chạy ở BFF, mở lại thì nối vào. Lịch sử chỉ tải sau khi biết lượt đó còn
+  // chạy (chưa có trong lịch sử) hay đã xong (đã có), để không sót mà cũng không hiện hai lần.
+  const [resuming, setResuming] = useState(
+    () => useAiChatRunStore.getState().running?.conversationId === conversationId,
+  );
+  const history = useInfiniteQuery({
+    ...aiChatQueries.history(userId, conversationId),
+    enabled: !resuming,
+  });
   const persistedThread = useMemo(() => toThread(history.data), [history.data]);
   const savedThread = useMemo(
     () =>
@@ -320,7 +329,7 @@ const AiAguiChatSurface = ({
   const historyPageCount = history.data?.pages.length ?? 0;
 
   const { copilotkit } = useCopilotKit();
-  const { agent } = useAgent({
+  const { agent, isReady } = useAgent({
     agentId: localAgentId,
     runtimeAgentId: BOD_AI_AGENT_ID,
     threadId: conversationId,
@@ -354,8 +363,6 @@ const AiAguiChatSurface = ({
   const nextAttachmentId = useRef(0);
   const prependAnchorRef = useRef<number | null>(null);
   const attachmentsRef = useRef<LocalAttachment[]>([]);
-  const lastSentTextRef = useRef("");
-  const runErrorShownRef = useRef(false);
 
   useEffect(() => {
     attachmentsRef.current = attachments;
@@ -371,16 +378,47 @@ const AiAguiChatSurface = ({
   );
 
   // BE phát RUN_ERROR kèm `code` (RATE_LIMITED, GATEWAY_TIMEOUT…) → báo đúng lỗi và trả lại câu hỏi vào ô nhập.
+  // Lỗi mạng / HTTP trước khi stream bắt đầu chỉ tới `onRunFailed`: `copilotkit.runAgent` không ném ra ngoài.
   useEffect(() => {
+    let errorShown = false;
+    const returnQuestion = (
+      messageKey: ReturnType<typeof runErrorMessageKey>,
+      runMessages: readonly Message[],
+    ) => {
+      const question = runMessages.findLast((msg) => msg.role === "user");
+      if (!question) return;
+      // `id`: rời trang rồi quay lại thì cả lần mở trước cũng nhận lỗi này.
+      toast.error(tAi(messageKey), undefined, `ai-run-error-${conversationId}`);
+      setInput((current) => current || extractUserMessageParts(question).text);
+    };
     const subscription = agent.subscribe({
-      onRunErrorEvent: ({ event }) => {
-        runErrorShownRef.current = true;
-        toast.error(tAi(runErrorMessageKey(event.code)));
-        setInput((current) => current || lastSentTextRef.current);
+      onRunInitialized: () => {
+        errorShown = false;
+      },
+      onRunErrorEvent: ({ event, messages: runMessages }) => {
+        errorShown = true;
+        returnQuestion(runErrorMessageKey(event.code), runMessages);
+      },
+      onRunFailed: ({ messages: runMessages }) => {
+        if (!errorShown) returnQuestion("errors.unavailable", runMessages);
       },
     });
     return () => subscription.unsubscribe();
-  }, [agent, tAi]);
+  }, [agent, conversationId, tAi]);
+
+  useEffect(() => {
+    if (!resuming || !isReady) return;
+    let active = true;
+    const stopWaiting = () => {
+      if (active) setResuming(false);
+    };
+    const subscription = agent.subscribe({ onRunStartedEvent: stopWaiting });
+    void copilotkit.connectAgent({ agent: coreAgent }).finally(stopWaiting);
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [agent, copilotkit, coreAgent, isReady, resuming]);
 
   useEffect(() => {
     if (!searchParams.has(ASK_PARAM)) return;
@@ -390,7 +428,13 @@ const AiAguiChatSurface = ({
 
   const messages = agent.messages;
   const isRunning = agent.isRunning;
-  const isBusy = isRunning || encodingImages;
+  const isBusy = isRunning || encodingImages || resuming;
+
+  useEffect(() => {
+    const { markRunning, markDone } = useAiChatRunStore.getState();
+    if (isRunning) markRunning(userId, conversationId);
+    else if (!resuming) markDone(conversationId);
+  }, [conversationId, isRunning, resuming, userId]);
 
   useEffect(() => {
     onBusyChange(isBusy);
@@ -526,20 +570,9 @@ const AiAguiChatSurface = ({
     setAttachments((current) => current.filter((item) => item.id !== id));
   };
 
-  const sendMessage = async (text: string, content: string | InputContent[]) => {
-    lastSentTextRef.current = text;
-    runErrorShownRef.current = false;
+  const sendMessage = async (content: string | InputContent[]) => {
     agent.addMessage({ id: crypto.randomUUID(), role: "user", content });
-
-    try {
-      await copilotkit.runAgent({ agent: coreAgent });
-    } catch {
-      // RUN_ERROR đã báo đúng mã ở subscriber; còn lại là lỗi mạng / HTTP trước khi stream bắt đầu.
-      if (!runErrorShownRef.current) {
-        toast.error(tAi("errors.unavailable"));
-        setInput((current) => current || text);
-      }
-    }
+    await copilotkit.runAgent({ agent: coreAgent });
   };
 
   const handleSend = async () => {
@@ -570,13 +603,13 @@ const AiAguiChatSurface = ({
     // Ảnh dán trong lúc đang mã hoá thuộc câu hỏi sau.
     setAttachments((current) => current.filter((item) => !sentAttachments.includes(item)));
 
-    await sendMessage(trimmed, content);
+    await sendMessage(content);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
   const sendFromCard = (text: string) => {
     const trimmed = text.trim().slice(0, MESSAGE_MAX_LENGTH);
-    if (trimmed && !isBusy) void sendMessage(trimmed, trimmed);
+    if (trimmed && !isBusy) void sendMessage(trimmed);
   };
 
   const handleStop = () => {
@@ -585,7 +618,7 @@ const AiAguiChatSurface = ({
   };
 
   const renderBody = () => {
-    if (history.isLoading && visibleMessages.length === 0) {
+    if ((resuming || history.isLoading) && visibleMessages.length === 0) {
       return <AiChatThreadSkeleton />;
     }
     if (history.isError && persistedThread.length === 0 && visibleMessages.length === 0) {

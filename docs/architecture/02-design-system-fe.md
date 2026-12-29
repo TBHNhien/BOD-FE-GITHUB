@@ -259,14 +259,18 @@ AOP đã chuyển từ mock/IndexedDB sang BFF và API `/api/v1/aop`. Khối th�
 
 Tổng quan và tháng luôn giữ biểu đồ cột 12 tháng bên trái, donut chi phí bên phải (`grid-cols-1 gap-5 xl:grid-cols-2`). Chọn tháng cập nhật số liệu cùng phạm vi và làm mờ cột khác; không đổi thành hàng ba chart. Khi chọn tháng, phía dưới hiện donut doanh thu + hồ sơ tháng với cùng grid; năm chỉ hiện hồ sơ năm. Không lặp danh sách dự chi hoặc ghi chú trên báo cáo.
 
+Cân Đối Kế Hoạch hiển thị Dự Chi → Doanh Thu Dự Kiến → Lợi Nhuận. Lợi Nhuận dùng `summary.plannedBalanceVnd` từ BE và giữ dấu âm khi lỗ.
+
 Hai donut AOP dùng `StructureDonutCard legendLayout="below-split"`, 160px/dày 32px, một DonutLegend hai cột; số tiền và tỷ trọng do BE cung cấp. Nhóm chi phí động theo API, màu theo CHART_PALETTE và nhóm Khác theo CHART_OTHER_COLOR. Skeleton phản chiếu hai hàng này.
 
 Hồ sơ dùng FormDrawer chuẩn 578px, InputField tên hồ sơ và chọn file; lưu hồ sơ riêng theo tháng, độc lập form số liệu. Danh sách phẳng, tên hiển thị đầy đủ, ngày cập nhật và Xem/Tải file; tổng quan năm thêm thông tin tháng. Không tự chia nhóm hoặc tạo card con.
 
-**Đồng bộ ba mục AOP:** Cân Đối Kế Hoạch, Kế Hoạch Theo Tháng và Hồ Sơ & Chứng Từ trên báo cáo cùng dùng `OverviewGroup` cho tiêu đề, icon, khung, padding, sticky và thu gọn. Nội dung cân đối và danh sách tài liệu nằm trực tiếp trong nhóm, không thêm `SectionCard` lồng. Màn nhập liệu giữ `SectionCard`; skeleton báo cáo dùng `OverviewGroupSkeleton` tương ứng.
+**Đồng bộ ba mục AOP:** Cân Đối Kế Hoạch, Kế Hoạch Theo Tháng và Hồ sơ Kế Hoạch trên báo cáo cùng dùng `OverviewGroup` cho tiêu đề, icon, khung, padding, sticky và thu gọn. Nội dung cân đối và danh sách tài liệu nằm trực tiếp trong nhóm, không thêm `SectionCard` lồng. Màn nhập liệu giữ `SectionCard`; skeleton báo cáo dùng `OverviewGroupSkeleton` tương ứng.
 
 **Label legend AOP (yêu cầu trực tiếp):** `SeriesLegend` và legend donut ở AOP viết hoa chữ đầu mỗi từ bằng `toTitleCase`, giữ nguyên MebiOS và các chữ viết tắt hợp lệ và chữ viết tắt của nhóm chi phí. Ba nguồn doanh thu dùng cùng nhãn i18n với form (Dự Án / MebiOS / Chuyển Đổi Số), không lấy tên SaaS dài từ BE. Chỉ đổi label truyền vào, không đổi typography hoặc component legend dùng chung.
 
 **Nhãn AOP:** không viết tắt Chuyển Đổi Số thành CĐS. Nhãn field, tab nhập liệu, chỉ số tổng hợp, tâm donut và legend dùng `toTitleCase` chung. Câu thông báo/trạng thái và nút hành động giữ kiểu câu; tên tài liệu/tên file do người dùng cung cấp giữ nguyên.
 
 **Chọn tháng AOP:** biểu đồ cột giữ màu doanh thu/dự chi cho tháng được chọn; cột các tháng khác đổi sang `CHART_OTHER_COLOR` qua prop `inactiveBarColor` của ComboChart. Chỉ áp dụng khi có selectedIndex; bỏ chọn phục hồi màu chuỗi. Không đổi hành vi chart ở các màn khác.
+
+**Legend chart cơ cấu:** `StructureDonutCard` chỉ hiện chú giải cho giá trị hữu hạn lớn hơn 0 qua `hasDonutValue` dùng chung. Giá trị 0/null không tạo dòng legend; không còn mục nào thì ẩn cả vùng legend và đường phân cách. Lọc sau khi gán màu theo vị trí gốc để giữ màu giữa vòng và legend. Skeleton giữ số dòng dự kiến vì chưa biết dữ liệu khi tải.
