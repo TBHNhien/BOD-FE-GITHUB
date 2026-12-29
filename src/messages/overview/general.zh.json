@@ -1,0 +1,168 @@
+{
+  "title": "经营业务",
+  "subtitle": "按项目、MebiOS产品和客户划分的收入、结构与经营表现",
+  "kpi": {
+    "totalRevenue": "总收入",
+    "projectRevenue": "项目收入",
+    "saasRevenue": "MebiOS收入",
+    "customers": "客户",
+    "newContract": "新增合同金额",
+    "recurring": "经常性收入占比（MebiOS、服务）",
+    "vsPrevious": "对比上一期间",
+    "pointsUnit": "点"
+  },
+  "monthly": {
+    "title": "月度收入",
+    "unit": "十亿越南盾",
+    "unitCumulative": "十亿越南盾（累计）",
+    "project": "项目",
+    "saas": "MebiOS",
+    "other": "其他服务",
+    "cumulative": "累计"
+  },
+  "revenueMix": {
+    "title": "收入结构",
+    "center": "收入",
+    "aria": "收入结构环形图",
+    "project": "项目",
+    "saas": "MebiOS",
+    "other": "其他服务"
+  },
+  "contractMix": {
+    "title": "合同金额结构",
+    "center": "新合同",
+    "aria": "合同金额结构环形图"
+  },
+  "link": {
+    "title": "项目 – MebiOS – 客户关联",
+    "project": "项目",
+    "saas": "MebiOS",
+    "other": "其他服务",
+    "customers": "客户"
+  },
+  "fields": {
+    "title": "按行业划分的收入增长",
+    "agri": "农业与水产",
+    "manufacturing": "制造业",
+    "commerce": "贸易与服务",
+    "government": "公共部门",
+    "otherField": "其他行业"
+  },
+  "efficiency": {
+    "title": "经营表现",
+    "revenue": "收入增长",
+    "customers": "客户增长",
+    "renewal": "MebiOS续订率",
+    "conversion": "线索 → 客户转化",
+    "avg": "客均收入"
+  },
+  "projectPillar": {
+    "kpi": {
+      "active": "进行中项目",
+      "onScheduleHint": "{onSchedule} 个按期",
+      "acceptedRevenue": "验收收入",
+      "pipelineRevenue": "项目合同总金额",
+      "attention": "需关注项目",
+      "attentionHint": "{atRisk} 个有风险 · {delayed} 个延期"
+    },
+    "pnlCard": {
+      "title": "项目损益与验收 · 文档",
+      "revenue": "项目收入",
+      "cost": "交付成本",
+      "profit": "项目利润",
+      "marginHint": "利润率 {value}%",
+      "acceptanceTitle": "验收金额占合同总额比例",
+      "acceptanceAria": "项目验收率",
+      "docsTitle": "项目文档",
+      "docs": {
+        "contract": "合同",
+        "appendix": "附录",
+        "sow": "SoW",
+        "acceptance": "验收记录"
+      }
+    },
+    "crmCard": {
+      "title": "项目CRM与组合健康度",
+      "openOpps": "进行中项目商机",
+      "pipelineValue": "项目管线金额",
+      "winRate": "赢单率",
+      "wonInPeriod": "期间赢单",
+      "scheduleTitle": "项目进度状态",
+      "onTrack": "按计划进行",
+      "atRisk": "有风险",
+      "delayed": "延期",
+      "notAssessed": "未评估",
+      "projectCount": "{count} 个项目"
+    }
+  },
+  "saasPillar": {
+    "portfolioCard": {
+      "title": "MebiOS产品组合",
+      "totalProducts": "MebiOS产品",
+      "revenueProductsHint": "{count} 个产生收入",
+      "totalArr": "ARR总额",
+      "growth": "增长",
+      "topTitle": "按ARR排名的热门产品",
+      "emptyProducts": "本期间没有产生ARR的产品。",
+      "linkedUnits": "{count} 个部署"
+    },
+    "customerGroupCard": {
+      "title": "MebiOS客户分组",
+      "current": "当前",
+      "new": "新值",
+      "renewed": "已续订",
+      "churned": "已流失",
+      "activeTotal": "活跃客户",
+      "nrr": "净留存率（NRR）"
+    },
+    "pnlPricingCard": {
+      "title": "产品损益与定价档位",
+      "revenue": "产品收入",
+      "cost": "运营成本",
+      "profit": "毛利润",
+      "marginHint": "毛利率 {value}%",
+      "pricingTitle": "按定价档位细分",
+      "customersCount": "{count} 客户",
+      "tiers": {
+        "starter": "Starter",
+        "pro": "Pro",
+        "enterprise": "Enterprise套餐"
+      }
+    }
+  },
+  "sections": {
+    "revenueByPillar": "收入",
+    "customerDistribution": "客户"
+  },
+  "pillars": {
+    "projectTitle": "项目",
+    "saasTitle": "MebiOS",
+    "dxProvinceTitle": "数字化转型",
+    "centerRevenue": "收入",
+    "otherProjects": "其他",
+    "otherProducts": "其他",
+    "projectShort": "项目",
+    "saasShort": "MebiOS",
+    "dxShort": "数字化转型"
+  },
+  "provinces": {
+    "tayNinh": "西宁",
+    "dongThap": "同塔",
+    "longAn": "隆安",
+    "canTho": "芹苴"
+  },
+  "customerDistribution": {
+    "title": "按业务支柱划分的客户",
+    "subtitle": "比较项目、MebiOS和数字化转型的活跃客户覆盖面",
+    "totalLabel": "客户总数",
+    "customerUnit": "{count} 位客户",
+    "provinceUnit": "{count} 个省份"
+  },
+  "subsystemAccounts": {
+    "title": "按子系统划分的账户",
+    "totalLabel": "账户总数",
+    "accountUnit": "{count} 个账户",
+    "empty": "系统暂无按子系统划分的月度账户数据。",
+    "emptyLegend": "暂无可用的MebiOS子系统。"
+  }
+}

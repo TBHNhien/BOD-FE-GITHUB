@@ -28,7 +28,7 @@ export const OrgUnitCardList = ({
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {items.map((unit) => {
-        const label = locale.startsWith("en") && unit.nameEn ? unit.nameEn : unit.name;
+        const label = !locale.startsWith("vi") && unit.nameEn ? unit.nameEn : unit.name;
         const hasChildrenHint = Boolean(unit.parentName);
         return (
           <div

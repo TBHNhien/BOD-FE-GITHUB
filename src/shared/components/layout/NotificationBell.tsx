@@ -105,7 +105,7 @@ export const NotificationBell = ({ className }: { className?: string }) => {
   }, [open]);
 
   const visibleItems = filterTab === "unread" ? items.filter((item) => !item.isRead) : items;
-  const isEn = locale === "en";
+  const isEn = locale !== "vi";
 
   const handleItemClick = (id: string, isRead: boolean, targetHref: string) => {
     if (!isRead) {

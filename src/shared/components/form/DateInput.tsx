@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { CalendarDays, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { enUS, vi } from "react-day-picker/locale";
+import { enUS, vi, zhCN } from "react-day-picker/locale";
 import { Calendar } from "@/shared/ui/calendar";
 import { Input } from "@/shared/ui/input";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
@@ -209,7 +209,7 @@ export const DateInput = ({
       >
         <Calendar
           mode="single"
-          locale={locale === "vi" ? vi : enUS}
+          locale={{ vi, en: enUS, "zh-CN": zhCN }[locale] ?? vi}
           captionLayout="dropdown"
           startMonth={new Date(thisYear - YEARS_BACK, 0)}
           endMonth={new Date(thisYear + YEARS_AHEAD, 11)}
@@ -220,7 +220,7 @@ export const DateInput = ({
             formatMonthDropdown: (date) =>
               locale === "vi"
                 ? `Tháng ${date.getMonth() + 1}`
-                : date.toLocaleString("en", { month: "short" }),
+                : date.toLocaleString(locale, { month: "short" }),
           }}
           onSelect={(date) => {
             choose(date ? dayjs(date).format(URL_DATE_FORMAT) : "");

@@ -1,0 +1,226 @@
+{
+  "title": "人力资源",
+  "subtitle": "员工概况、组织结构、分配、技能和人员风险",
+  "filters": {
+    "compare": "对比",
+    "comparePrevious": "上季度",
+    "department": "部门",
+    "all": "全部",
+    "unit": "单位",
+    "unitAll": "全Mebisoft",
+    "reset": "重置筛选",
+    "download": "下载数据"
+  },
+  "export": {
+    "fileName": "人力报告",
+    "colSection": "部分",
+    "colMetric": "指标",
+    "colValue": "金额",
+    "colSource": "来源",
+    "sourceMock": "示例数据",
+    "sectionKpi": "关键指标",
+    "sectionDepartments": "部门",
+    "sectionActivities": "活动",
+    "sectionLevels": "级别",
+    "sectionTenures": "司龄",
+    "sectionSkills": "技能（%）",
+    "sectionProjects": "项目"
+  },
+  "kpi": {
+    "headcount": "员工总数",
+    "hires": "新入职",
+    "leavers": "离职",
+    "attritionRate": "流失率",
+    "avgCost": "平均人员费用",
+    "coreStaff": "核心团队（≥ 2年）",
+    "productivity": "人均收入"
+  },
+  "noData": {
+    "title": "暂无人力数据",
+    "description": "本期间尚未从HRM同步任何员工。同步数据后，员工数、入职、离职、部门和司龄将显示在此。"
+  },
+  "hiresLeavers": {
+    "title": "招聘与流失",
+    "hires": "新入职",
+    "leavers": "离职",
+    "previous": {
+      "quarter": "上季度",
+      "year": "上一年"
+    },
+    "current": {
+      "quarter": "本季度",
+      "year": "本年度"
+    }
+  },
+  "delta": {
+    "points": "{value} 点",
+    "pointsPercent": "{value} 个百分点",
+    "withPercent": "{count}（{percent}）"
+  },
+  "tabs": {
+    "aria": "跳转到人力报告的某一部分",
+    "overview": "总览",
+    "orgChart": "组织架构图",
+    "allocation": "资源分配",
+    "trend": "变动与趋势",
+    "skills": "技能与级别",
+    "hiring": "职位空缺与招聘"
+  },
+  "people": "{count} 人",
+  "departments": {
+    "KD": "销售",
+    "SP": "产品",
+    "CN": "技术",
+    "TK": "交付",
+    "VH": "运营",
+    "TC": "财务"
+  },
+  "orgChart": {
+    "title": "组织架构图",
+    "empty": "暂无组织架构数据",
+    "directHeadcount": "直属：{count}",
+    "collapseBranch": "收起分支",
+    "expandBranch": "展开分支",
+    "zoom": {
+      "in": "放大",
+      "out": "缩小",
+      "fit": "适应视图"
+    },
+    "members": "{count} 名成员"
+  },
+  "structure": {
+    "title": "部门",
+    "subtitle": "按部门",
+    "center": "人数",
+    "aria": "按部门划分人数的环形图"
+  },
+  "activities": {
+    "title": "按活动划分的人数",
+    "subtitle": "各业务线投入的产能",
+    "aria": "按活动划分人数的环形图",
+    "project": "项目（Project Base）",
+    "saas": "MebiOS产品",
+    "rnd": "研发 / AI引擎",
+    "sales": "销售与客户服务",
+    "ops": "内部运营"
+  },
+  "projectStaffing": {
+    "title": "按项目划分的人数（前5）",
+    "share": "占员工数 {value}%",
+    "aria": "项目占员工比例",
+    "viewAll": "查看全部",
+    "statusPlanned": "准备中"
+  },
+  "turnover": {
+    "title": "月度员工变动",
+    "subtitle": "员工数、入职、离职和流失率",
+    "headcount": "人数",
+    "opening": "期初员工数",
+    "hires": "新入职",
+    "leavers": "离职",
+    "attrition": "流失率（%）",
+    "aria": "12个月员工变动的柱状与折线图"
+  },
+  "skills": {
+    "title": "技能结构",
+    "subtitle": "按技能组划分的覆盖度",
+    "aria": "技能覆盖度",
+    "software": "软件开发",
+    "dataAi": "数据与AI",
+    "delivery": "交付与咨询",
+    "product": "产品管理",
+    "sales": "销售与客户成功",
+    "ops": "运营与支持"
+  },
+  "tenures": {
+    "title": "司龄",
+    "subtitle": "按服务年限",
+    "aria": "按司龄划分人数的环形图",
+    "under3m": "3个月以下",
+    "from3to6m": "6个月以下",
+    "from6to12m": "1年以下",
+    "over1y": "1年以上"
+  },
+  "openings": {
+    "title": "开放职位（前5）",
+    "quantity": "{count} 个空缺",
+    "priority": {
+      "high": "高",
+      "medium": "中"
+    }
+  },
+  "keyPeople": {
+    "title": "关键人员",
+    "tenure": "{years} 年",
+    "rating": "评分 {value}"
+  },
+  "alerts": {
+    "title": "人力提醒与风险",
+    "attritionRisk": {
+      "title": "高流失风险",
+      "badge": "{value} 人",
+      "detail": "风险评分 > 70%（基于敬业度、历史、工作量）"
+    },
+    "projectShortage": {
+      "title": "项目人员短缺",
+      "badge": "{value} 个项目",
+      "detail": "缺5人（开发：3、BA：1、QC：1）"
+    },
+    "overload": {
+      "title": "产能超负荷",
+      "badge": "{value} 人",
+      "detail": "利用率超过120%"
+    },
+    "attritionRise": {
+      "title": "流失率上升",
+      "badge": "+{value} 个百分点",
+      "detail": "从1.9%（Q3）升至3.3%（Q4）"
+    },
+    "keyPosition": {
+      "title": "缺乏继任者的关键职位",
+      "badge": "{value} 个职位",
+      "detail": "CTO和交付负责人尚无继任者"
+    },
+    "severity": {
+      "high": "高",
+      "medium": "中",
+      "info": "信息"
+    }
+  },
+  "insights": {
+    "title": "给BOD的总结与建议",
+    "stable": "员工数稳步增长：较Q3 +{value}%。",
+    "fillRate": "填补率 {value}%，敬业度8.4/10（良好）。",
+    "rebalance": "再向重点项目调配 {value} 人。",
+    "hiring": "优先招聘高级后端、AI/ML和项目经理。",
+    "succession": "为关键职位制定继任计划。"
+  },
+  "costBreakdown": {
+    "title": "人均成本与薪酬结构",
+    "perEmployeePeriod": "人均成本（期间）",
+    "perEmployeeMonthly": "人均 / 月",
+    "categories": {
+      "salary": "基本工资",
+      "bonus": "奖金与津贴",
+      "benefits": "保险与福利",
+      "trainingRecruit": "培训与招聘"
+    }
+  },
+  "sections": {
+    "info": "员工指标与均值",
+    "structure": "总览",
+    "orgChart": "组织架构图"
+  },
+  "headcountFlow": {
+    "title": "员工构成",
+    "aria": "现有员工分为员工与非员工的环形图",
+    "employee": "员工",
+    "nonEmployee": "非员工",
+    "unclassified": "未分类",
+    "existing": "现有人数",
+    "hires": "新入职",
+    "leavers": "离职",
+    "avgCostLabel": "平均工资",
+    "avgCostUnit": "/ 人 / 月"
+  }
+}

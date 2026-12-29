@@ -1,6 +1,7 @@
 import { Skeleton } from "@/shared/ui/skeleton";
 import { cn } from "@/shared/utils/cn";
 import { DashboardSkeleton } from "./DashboardSkeleton";
+import { Literal } from "./Literal";
 
 export interface TableSkeletonProps {
   rows?: number;
@@ -9,7 +10,9 @@ export interface TableSkeletonProps {
 
 export const TableSkeleton = ({ rows = 6, showPagination = true }: TableSkeletonProps) => (
   <div role="status" aria-busy="true" aria-live="polite" className="space-y-3">
-    <span className="sr-only">Đang tải dữ liệu danh sách...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải dữ liệu danh sách..." />
+    </span>
 
     <div className="border-border bg-card overflow-hidden rounded-2xl border shadow-2xs">
       <div className="border-border bg-muted/40 flex h-11 items-center gap-4 border-b px-4">
@@ -66,7 +69,9 @@ export const KanbanSkeleton = ({ columns = 4, cardsPerColumn = 3 }: KanbanSkelet
     aria-live="polite"
     className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
   >
-    <span className="sr-only">Đang tải bảng Kanban...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải bảng Kanban..." />
+    </span>
     {Array.from({ length: columns }).map((_, colIdx) => (
       <div key={colIdx} className="bg-muted/35 flex flex-col rounded-2xl p-3.5">
         <div className="mb-3 flex items-center justify-between px-1">
@@ -119,7 +124,9 @@ export const DataCardSkeleton = ({
     aria-live="polite"
     className={cn("grid", CARD_GRID_CLASS[columns])}
   >
-    <span className="sr-only">Đang tải danh sách thẻ...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải danh sách thẻ..." />
+    </span>
     {Array.from({ length: count }).map((_, idx) => (
       <div
         key={idx}
@@ -162,7 +169,9 @@ export const DataCardSkeleton = ({
 
 export const DetailFormSkeleton = () => (
   <div role="status" aria-busy="true" aria-live="polite" className="space-y-4">
-    <span className="sr-only">Đang tải thông tin chi tiết...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải thông tin chi tiết..." />
+    </span>
 
     <div className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="space-y-2.5">
@@ -214,7 +223,9 @@ export const DetailFormSkeleton = () => (
 
 export const NotificationListSkeleton = ({ rows = 4 }: { rows?: number }) => (
   <div role="status" aria-busy="true" className="divide-border/70 divide-y">
-    <span className="sr-only">Đang tải thông báo...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải thông báo..." />
+    </span>
     {Array.from({ length: rows }).map((_, idx) => (
       <div key={idx} className="flex items-start gap-3 px-4 py-3">
         <Skeleton className="mt-0.5 size-8 shrink-0 rounded-full" />

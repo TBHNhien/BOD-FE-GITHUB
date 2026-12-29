@@ -31,6 +31,7 @@ import {
   CrmTrendChartSkeleton,
 } from "../components/skeletons/CrmFunnelSkeleton";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 /** 12 tháng của năm hiện tại: mỗi tháng một khoảng `fromDate`–`toDate` (YYYY-MM-DD) để gọi API phễu. */
 const buildMonthRanges = (year: number) =>
@@ -39,7 +40,7 @@ const buildMonthRanges = (year: number) =>
     const lastDay = new Date(year, index + 1, 0).getDate();
     return {
       month: index + 1,
-      label: `T${index + 1}`,
+      label: formatMonthShort(index + 1),
       fromDate: `${year}-${month}-01`,
       toDate: `${year}-${month}-${String(lastDay).padStart(2, "0")}`,
     };

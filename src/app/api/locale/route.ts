@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME } from "@/i18n/config";
+import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME, pickByLocale } from "@/i18n/config";
 import { ENV } from "@/shared/config/env";
 
 interface SetLocalePayload {
@@ -29,7 +29,11 @@ export async function POST(request: Request) {
   return NextResponse.json({
     result: true,
     data: { locale },
-    message: locale === "vi" ? "Đã chuyển sang Tiếng Việt" : "Switched to English",
+    message: pickByLocale(locale, {
+      vi: "Đã chuyển sang Tiếng Việt",
+      en: "Switched to English",
+      "zh-CN": "已切换为简体中文",
+    }),
     statusCode: 200,
   });
 }

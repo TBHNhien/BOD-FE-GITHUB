@@ -4,6 +4,7 @@ export { OverviewGroup, type OverviewGroupProps } from "./layout/OverviewGroup";
 export { CollapsibleContent, type CollapsibleContentProps } from "./layout/CollapsibleContent";
 export { BrandMark } from "./layout/BrandMark";
 export { ThemeToggle } from "./layout/ThemeToggle";
+export { LanguageSwitch } from "./layout/LanguageSwitch";
 export { NotificationBell } from "./layout/NotificationBell";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./layout/AppTabs";
 

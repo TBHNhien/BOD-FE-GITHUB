@@ -6,6 +6,7 @@ import { ENV } from "@/shared/config/env";
 import { APP_METADATA } from "@/shared/config/app-metadata";
 import { AppProviders } from "./_providers/AppProviders";
 import "./globals.css";
+import { tl } from "@/shared/utils/literal.utils";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -21,29 +22,33 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(ENV.APP_URL),
-  applicationName: APP_METADATA.name,
-  title: {
-    default: APP_METADATA.name,
-    template: `%s | ${APP_METADATA.name}`,
-  },
-  description: APP_METADATA.description,
-  openGraph: {
-    type: "website",
-    siteName: APP_METADATA.name,
-    title: APP_METADATA.name,
-    description: APP_METADATA.description,
-  },
-  twitter: {
-    card: "summary",
-    title: APP_METADATA.name,
-    description: APP_METADATA.description,
-  },
-  appleWebApp: {
-    title: APP_METADATA.name,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const description = tl(APP_METADATA.description, await getLocale());
+
+  return {
+    metadataBase: new URL(ENV.APP_URL),
+    applicationName: APP_METADATA.name,
+    title: {
+      default: APP_METADATA.name,
+      template: `%s | ${APP_METADATA.name}`,
+    },
+    description,
+    openGraph: {
+      type: "website",
+      siteName: APP_METADATA.name,
+      title: APP_METADATA.name,
+      description,
+    },
+    twitter: {
+      card: "summary",
+      title: APP_METADATA.name,
+      description,
+    },
+    appleWebApp: {
+      title: APP_METADATA.name,
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

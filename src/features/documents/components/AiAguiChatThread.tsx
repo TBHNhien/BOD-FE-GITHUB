@@ -443,7 +443,7 @@ const AiAguiChatSurface = ({
 
   const locale = useLocale();
   const dictation = useSpeechDictation({
-    lang: locale === "en" ? "en-US" : "vi-VN",
+    lang: { vi: "vi-VN", en: "en-US", "zh-CN": "zh-CN" }[locale] ?? "vi-VN",
     onText: (text) =>
       setInput((current) => {
         const separator = current && !/\s$/.test(current) ? " " : "";

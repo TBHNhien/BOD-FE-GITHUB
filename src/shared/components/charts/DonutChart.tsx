@@ -3,6 +3,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal } from "@/shared/utils/format.utils";
+import { tl } from "@/shared/utils/literal.utils";
 
 export interface DonutSegment {
   label: string;
@@ -112,7 +113,7 @@ export const DonutChart = ({
               className="size-2 shrink-0 rounded-full"
               style={{ backgroundColor: hoveredArc!.seg.color }}
             />
-            <span className="font-semibold">{hoveredArc!.seg.label}</span>
+            <span className="font-semibold">{tl(hoveredArc!.seg.label)}</span>
           </div>
           <p className="mt-0.5 font-bold text-nowrap tabular-nums">
             {hoveredArc!.seg.tooltipValue ? (
@@ -250,7 +251,7 @@ export const DonutChart = ({
               >
                 {hoveredArc.seg.tooltipValue ?? `${formatDecimal(hoveredArc.fraction * 100)}%`}
               </span>
-              <span className="text-muted-foreground font-medium">{hoveredArc.seg.label}</span>
+              <span className="text-muted-foreground font-medium">{tl(hoveredArc.seg.label)}</span>
             </div>
           )}
         </div>

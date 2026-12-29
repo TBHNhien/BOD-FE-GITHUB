@@ -1,0 +1,194 @@
+{
+  "pageTitle": "经营管理",
+  "pageSubtitle": "所选期间的收入、成本、利润、现金流和经营成果",
+  "filters": {
+    "unit": "单位",
+    "unitAll": "全Mebisoft",
+    "source": "来源",
+    "status": "状态",
+    "all": "全部",
+    "refresh": "刷新数据",
+    "compare": "对比"
+  },
+  "kpi": {
+    "revenue": "收入",
+    "cost": "总成本",
+    "costRatio": "占收入 {value}",
+    "profit": "利润",
+    "margin": "利润率",
+    "marginTarget": "年度目标 {value}",
+    "vsPrevious": "对比上一期间",
+    "pointsUnit": "点",
+    "newContract": "新增合同金额",
+    "netCashflow": "净现金流"
+  },
+  "trend": {
+    "title": "月度收入 – 利润",
+    "unit": "十亿越南盾",
+    "revenue": "收入",
+    "profit": "利润",
+    "margin": "利润率"
+  },
+  "revenueStructure": {
+    "title": "收入",
+    "center": "收入"
+  },
+  "costStructure": {
+    "title": "成本",
+    "center": "总成本"
+  },
+  "business": {
+    "title": "按板块划分的业务",
+    "projects": "交付项目",
+    "projectsHint": "{count} 个进行中项目",
+    "saas": "MebiOS",
+    "saasHint": "{products} 个产品 | {customers} 位客户",
+    "customers": "客户",
+    "customersHint": "{count} 位活跃客户",
+    "customersTotal": "总收入"
+  },
+  "cashflow": {
+    "title": "应收账款与回款",
+    "collected": "已收",
+    "upcoming": "即将到来",
+    "upcomingHint": "（≤ 90天）",
+    "overdue": "未收",
+    "overdueHint": "（> 90天）",
+    "totalContract": "合同总金额"
+  },
+  "groups": {
+    "finance": "财务",
+    "accounting": "会计",
+    "cashflow": "现金流",
+    "financeAccounting": "财务",
+    "hr": "人力资源",
+    "business": "经营业务",
+    "viewDetails": "查看详情",
+    "collapse": "收起",
+    "expand": "展开"
+  },
+  "profitability": {
+    "title": "毛利率与税前/税后利润",
+    "grossMargin": "毛利率",
+    "grossProfitHint": "毛利润 {value}",
+    "profitBeforeTax": "税前利润",
+    "ebtMarginHint": "占收入 {value}%",
+    "profitAfterTax": "税后利润",
+    "taxHint": "企业所得税 {rate}%（{amount}）",
+    "pointsUnit": "点"
+  },
+  "accounting": {
+    "bctc": {
+      "title": "财务报表",
+      "status": {
+        "closed": "已结账",
+        "reconciling": "核对中",
+        "open": "未结账"
+      },
+      "totalAssets": "资产总计",
+      "currentAssetsHint": "流动 {value}",
+      "totalLiabilities": "负债合计",
+      "debtRatioHint": "占资产 {value}%",
+      "equity": "所有者权益",
+      "period": "{period} · 更新于 {date}",
+      "currentRatio": "流动比率 {value}倍"
+    },
+    "funds": {
+      "title": "现金与银行资金",
+      "totalLabel": "资金总余额",
+      "bank": "银行存款",
+      "cash": "库存现金",
+      "bankAria": "银行存款占资金总额比例",
+      "cashAria": "库存现金占资金总额比例"
+    }
+  },
+  "hrSummary": {
+    "headcountTitle": "员工概况",
+    "costTitle": "人员费用",
+    "headcount": "员工总数",
+    "hires": "新入职（年初至今）",
+    "leavers": "离职（年初至今）",
+    "attritionRate": "流失率",
+    "coreStaff": "核心员工（≥ 2年）",
+    "productivity": "人均收入",
+    "personnelCost": "人员费用总额",
+    "shareOfTotalCost": "占总成本 {value}%",
+    "shareOfRevenue": "占收入比例",
+    "progressAria": "人员费用占总成本比例",
+    "pointsUnit": "点"
+  },
+  "businessSummary": {
+    "customerTitle": "客户与商业效率",
+    "totalCustomers": "客户总数",
+    "renewalRate": "MebiOS续订率",
+    "recurringRevenue": "经常性收入",
+    "leadConversion": "线索 → 客户转化",
+    "avgRevenue": "客均收入",
+    "pointsUnit": "点"
+  },
+  "financialTrend": {
+    "title": "财务趋势",
+    "unit": "十亿越南盾",
+    "revenue": "收入",
+    "cost": "成本",
+    "profit": "利润"
+  },
+  "growth": {
+    "title": "同比增长",
+    "revenue": "收入",
+    "cost": "成本",
+    "profit": "利润",
+    "margin": "利润率",
+    "points": "{value} 个百分点"
+  },
+  "level": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "pnlOverview": {
+    "title": "财务表现",
+    "revenue": "收入",
+    "cost": "成本",
+    "tax": "税额",
+    "profitAfterTax": "利润",
+    "opportunity": "商机金额"
+  },
+  "revenueSources": {
+    "saas": "MebiOS",
+    "project": "项目",
+    "digitalTransformation": "数字化转型",
+    "training": "培训",
+    "other": "其他"
+  },
+  "costCategories": {
+    "personnel": "人员",
+    "operations": "运营",
+    "infrastructure": "基础设施",
+    "commission": "佣金",
+    "other": "其他"
+  },
+  "accountingSection": {
+    "documentsTitle": "会计资料",
+    "viewPdf": "查看文件",
+    "downloadFile": "下载文件",
+    "downloadError": "无法下载文件，请重试。",
+    "updatedDateLabel": "更新日期",
+    "docStatus": {
+      "RECONCILING": "核对中",
+      "CLOSED": "已结账"
+    },
+    "revenueCostTitle": "收入与成本",
+    "revenue": "收入",
+    "cost": "成本",
+    "missingFinance": "{count} {count, plural, one {个项目} other {个项目}}暂无财务数据，数字不完整",
+    "documentsEmpty": "{year}年暂无会计资料。"
+  },
+  "cashflowSection": {
+    "title": "月度实际现金流入与流出对比",
+    "subtitle": "按月直接对比实际收款与付款（不含计划支出和结转应收款）",
+    "actualIn": "实际现金流入",
+    "actualOut": "实际现金流出",
+    "netDiff": "净现金流"
+  }
+}

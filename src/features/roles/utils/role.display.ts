@@ -14,7 +14,7 @@ const pick = (value: string | null | undefined): string | undefined => {
 export const policyDisplayName = (
   policy: RolePolicyDisplayMeta & { name: string },
   locale: string,
-): string => (locale === "en" ? (pick(policy.nameEn) ?? policy.name) : policy.name);
+): string => (locale !== "vi" ? (pick(policy.nameEn) ?? policy.name) : policy.name);
 
 /**
  * Tên phân hệ theo ngôn ngữ lấy từ BE (`moduleName` / `moduleNameEn`).
@@ -26,6 +26,6 @@ export const moduleDisplayName = (
   fallback: () => string,
 ): string => {
   const vi = pick(policy?.moduleName);
-  const label = locale === "en" ? (pick(policy?.moduleNameEn) ?? vi) : vi;
+  const label = locale !== "vi" ? (pick(policy?.moduleNameEn) ?? vi) : vi;
   return label ?? fallback();
 };

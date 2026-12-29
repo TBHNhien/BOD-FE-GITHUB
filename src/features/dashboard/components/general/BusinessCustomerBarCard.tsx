@@ -8,6 +8,7 @@ import { buildAreaPath, niceAxisMax, polylineLength } from "@/shared/utils/chart
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import type { CustomerSegmentCode, CustomerSegmentMonthlyPoint } from "../../types/dashboard.type";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 export interface CustomerPillarItem {
   key: CustomerSegmentCode;
@@ -103,7 +104,7 @@ export const BusinessCustomerBarCard = ({
       ? [...monthlyTrend]
       : Array.from({ length: 12 }, (_, i) => ({
           month: i + 1,
-          label: `T${i + 1}`,
+          label: formatMonthShort(i + 1),
           projectCount: 0,
           saasCount: 0,
           digitalTransformationCount: 0,

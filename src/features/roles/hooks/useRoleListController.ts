@@ -97,7 +97,7 @@ export const useRoleListController = () => {
   );
 
   const localeName = useCallback(
-    (record: RoleListItem) => (locale === "en" ? record.nameEn || record.name : record.name),
+    (record: RoleListItem) => (locale !== "vi" ? record.nameEn || record.name : record.name),
     [locale],
   );
 

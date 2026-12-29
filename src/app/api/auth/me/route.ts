@@ -1,3 +1,4 @@
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME } from "@/shared/auth/auth.types";
@@ -22,7 +23,11 @@ export async function GET(request: Request) {
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Not authenticated." : "Chưa đăng nhập.",
+        message: pickByLocale(locale, {
+          vi: "Chưa đăng nhập.",
+          en: "Not authenticated.",
+          "zh-CN": "尚未登录。",
+        }),
         statusCode: 401,
       },
       { status: 401 },
@@ -56,7 +61,11 @@ export async function GET(request: Request) {
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Session expired." : "Phiên đăng nhập đã hết hạn.",
+        message: pickByLocale(locale, {
+          vi: "Phiên đăng nhập đã hết hạn.",
+          en: "Session expired.",
+          "zh-CN": "登录会话已过期。",
+        }),
         statusCode: 401,
       },
       { status: 401 },

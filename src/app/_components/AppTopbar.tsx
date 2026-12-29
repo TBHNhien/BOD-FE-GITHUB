@@ -2,13 +2,19 @@
 
 import { SHOW_NOTIFICATION_BELL } from "@/shared/config/ui-flags";
 import Link from "next/link";
-import { Globe, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 // Tạm ẩn (có thể bật lại): import { CircleHelp, QrCode, Search } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { AppButton, BrandMark, NotificationBell, ThemeToggle } from "@/shared/components";
+import { useTranslations } from "next-intl";
+import {
+  AppButton,
+  BrandMark,
+  LanguageSwitch,
+  NotificationBell,
+  ThemeToggle,
+} from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
-import { UserMenu, useSwitchLocale } from "./UserMenu";
+import { UserMenu } from "./UserMenu";
 
 /**
  * Thanh header desktop (theo ảnh sếp): ô tìm kiếm bên trái; bên phải gom chuông thông báo, ngôn ngữ,
@@ -16,10 +22,8 @@ import { UserMenu, useSwitchLocale } from "./UserMenu";
  * shortcut: ô tìm kiếm mới là giao diện, chưa có API tìm kiếm toàn cục — nối khi BE có endpoint.
  */
 export const AppTopbar = () => {
-  const locale = useLocale();
   const tNav = useTranslations("nav");
-  const tCommon = useTranslations("common");
-  const switchLocale = useSwitchLocale();
+  // Tạm ẩn (bật lại cùng ô tìm kiếm / nút Trợ giúp bên dưới): const tCommon = useTranslations("common");
 
   const hidden = useSidebarStore((s) => s.hidden);
   const collapsed = useSidebarStore((s) => s.collapsed);
@@ -86,16 +90,7 @@ export const AppTopbar = () => {
           </button>
         ))}
         */}
-        <button
-          type="button"
-          onClick={() => void switchLocale()}
-          title={tCommon("language")}
-          aria-label={tCommon("language")}
-          className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors"
-        >
-          <Globe className="size-3.5" />
-          <span className="font-mono uppercase">{locale}</span>
-        </button>
+        <LanguageSwitch />
         <ThemeToggle />
 
         <UserMenu />

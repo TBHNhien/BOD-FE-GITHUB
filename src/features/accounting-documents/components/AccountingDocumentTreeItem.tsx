@@ -12,6 +12,7 @@ import { formatFileSize } from "@/shared/utils/download.utils";
 import { accountingDocumentQueries } from "../queries/accounting-document.queries";
 import type { AccountingDocument } from "../types/accounting-document.type";
 import { ACCOUNTING_STATUS_TONE } from "../utils/accounting-document.utils";
+import { categoryLabel } from "../utils/category-label.utils";
 
 export interface AccountingDocumentTreeActions {
   onView: (doc: AccountingDocument) => void;
@@ -90,7 +91,9 @@ export const AccountingDocumentTreeItem = ({
           <p className="text-muted-foreground text-xs break-all">{doc.fileName}</p>
           <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
             {showCategory && (
-              <span className="text-foreground/85 font-medium">{doc.categoryName}</span>
+              <span className="text-foreground/85 font-medium">
+                {categoryLabel(doc.categoryName)}
+              </span>
             )}
             {Boolean(doc.periodLabel) && <span>{doc.periodLabel}</span>}
             <span>{formatFileSize(doc.fileSizeBytes)}</span>

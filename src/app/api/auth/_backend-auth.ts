@@ -1,3 +1,4 @@
+import { toBackendLocale } from "@/i18n/config";
 import type { cookies } from "next/headers";
 import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME, type AppLocale } from "@/i18n/config";
 import { BackendApiPaths } from "@/shared/api/api-routes";
@@ -97,6 +98,9 @@ export const resolveAuthLocale = (cookieStore: CookieStore, request?: Request): 
   const acceptLang = request?.headers.get("accept-language")?.toLowerCase() ?? "";
   if (acceptLang.startsWith("en")) {
     return "en";
+  }
+  if (acceptLang.startsWith("zh")) {
+    return "zh-CN";
   }
   return DEFAULT_LOCALE;
 };
@@ -204,6 +208,14 @@ const fallbackStatusMessage = (status: number, locale: AppLocale): string => {
     if (status === 403) return "Your account does not have permission to access this system.";
     if (status === 429) return "Too many sign-in attempts (limit 5/min). Please try again shortly.";
     return "Unable to reach the BOD authentication server. Please try again.";
+  }
+
+  if (locale === "zh-CN") {
+    if (status === 400 || status === 422) return "邮箱或密码不正确，请重新检查。";
+    if (status === 401) return "登录会话无效或已过期。";
+    if (status === 403) return "您的账户被拒绝访问或尚未获得授权。";
+    if (status === 429) return "登录次数超出限制（每分钟最多 5 次），请几分钟后再试。";
+    return "无法连接到 BOD 认证服务器，请稍后再试。";
   }
 
   if (status === 400 || status === 422) {
@@ -335,7 +347,7 @@ export const postBackendLogin = async (
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
         ...buildForwardedClientHeaders(request),
       },
       body: JSON.stringify({ email, password }),
@@ -391,7 +403,7 @@ export const postBackendChangePassword = async (
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
         Authorization: `Bearer ${tokens.accessToken}`,
         ...buildForwardedClientHeaders(request),
       },
@@ -422,7 +434,7 @@ export const fetchBackendMe = async (
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${accessToken}`,
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
       },
       cache: "no-store",
       signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
@@ -478,7 +490,7 @@ const executeRefreshRequest = async (
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
       },
       body: JSON.stringify({ refreshToken }),
       cache: "no-store",
@@ -591,7 +603,7 @@ export const postBackendLogout = async (
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
       },
       body: JSON.stringify({ refreshToken }),
       cache: "no-store",

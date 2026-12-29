@@ -1,0 +1,4752 @@
+{
+  "placeholders": {
+    "acceptanceCriteriaText": "例如：运行稳定，无严重缺陷",
+    "acceptanceName": "例如：第一阶段验收记录",
+    "acceptanceNumber": "例如：NT-01/2026",
+    "acceptedContent": "例如：客户管理模块已完成",
+    "addendumName": "例如：进度延期补充协议",
+    "addendumNumber": "例如：PL-01/2026",
+    "addendumReason": "例如：客户要求追加范围",
+    "address": "例如：胡志明市第一郡阮惠街123号",
+    "allocationReason": "例如：按已完成工作量比例分摊",
+    "caption": "例如：已签署合同扫描件",
+    "changeSummary": "例如：交付时间延长2个月",
+    "companyName": "例如：XYZ股份公司",
+    "confirmationDescription": "例如：客户于15/12通过邮件确认",
+    "contractName": "例如：软件实施合同",
+    "contractNumber": "例如：HD-2026/001",
+    "correctionReason": "例如：初始合同金额录入有误",
+    "costNote": "例如：12月基础设施费用",
+    "currency": "例如：越南盾",
+    "customerName": "例如：ABC有限公司",
+    "customerResponsibilitiesText": "例如：提供数据和测试联系人",
+    "deliverablesText": "例如：源代码、使用说明、部署环境",
+    "documentName": "例如：用户指南",
+    "documentName2": "例如：营业执照",
+    "email": "例如：name@company.com",
+    "itemName": "例如：实施费用",
+    "lifecycleReason": "例如：客户要求暂停项目",
+    "lostReason": "例如：客户选择了其他供应商",
+    "missingSignedCopyReason": "例如：尚未收到客户的签署件",
+    "money": "例如：500,000,000",
+    "monthlyBudget": "例如：500",
+    "notes": "例如：客户希望在上午联系",
+    "opportunityName": "例如：为ABC公司实施MebiCRM",
+    "outOfScopeText": "例如：与第三方会计系统集成",
+    "paymentTerms": "例如：分3期：30% – 40% – 30%",
+    "personName": "例如：张伟",
+    "phaseName": "例如：第一阶段 – 调研",
+    "phone": "例如：0901 234 567",
+    "probability": "例如：50",
+    "projectDescription": "例如：客户管理系统上线",
+    "projectName": "例如：MebiCRM平台",
+    "quantity": "例如：3",
+    "remainingIssues": "例如：剩余2个轻微界面问题",
+    "reopenReason": "例如：客户要求追加范围",
+    "resultSummary": "例如：第一阶段范围已全部完成",
+    "scheduleTitle": "例如：第1期 – 预付款",
+    "scopeText": "例如：开发客户、商机和报表功能",
+    "signerTitle": "例如：总监",
+    "sortOrder": "例如：1",
+    "sowName": "例如：第一阶段SOW",
+    "sowSummary": "例如：客户管理模块开发",
+    "taxCode": "例如：0312345678",
+    "unitCost": "例如：30,000,000",
+    "validDays": "例如：30",
+    "valueDelta": "例如：50,000,000",
+    "year": "例如：2026"
+  },
+  "fieldTooltips": {
+    "subscription": {
+      "partner": "订阅对应的CRM客户。用于MebiOS页面的“客户状态”区块。",
+      "product": "客户订阅的MebiOS产品。用于“按子系统划分的收入与客户数”区块。",
+      "startDate": "自该日期起订阅视为运行中，其MRR计入MebiOS收入。",
+      "commissionAmount": "仅在商机赢单后可用。一次性支付：系统记入开始日期所在月份，并计入MebiOS成本和经营总览中的佣金。续订时不再重复计算。",
+      "endDate": "订阅到期日。MebiOS页面的“需续订”分组使用该日期。",
+      "status": "只有处于开始日期与结束日期之间的“新建”“有效”或“已续订”订阅才算运行中。已取消或停用的不计入。",
+      "renewedAt": "最近一次续订日期，仅供参考。“需续订”分组使用结束日期，而非此字段。",
+      "package": "客户购买的套餐。将“MRR / 周期”留空，系统会根据套餐或成交金额自动计算。",
+      "category": "客户签约的套餐，来自所选产品的套餐列表。其月价用于推荐MRR。",
+      "mrr": "折扣后的每月订阅收入。订阅运行的每个月都计入MebiOS收入。",
+      "closeWonProduct": "客户购买的MebiOS产品。下面的套餐来自该产品。"
+    },
+    "saasFinance": {
+      "dueDate": "客户应支付该应收款的日期。",
+      "receivedDate": "实际收到款项的日期。",
+      "serviceFrom": "该应收款服务期的开始日期，仅供参考。",
+      "serviceTo": "该应收款服务期的结束日期，仅供参考。",
+      "contractValue": "MebiOS合同金额，用于MebiOS页面的“财务总览”区块。",
+      "mode": "创建合同：客户签署的金额。创建付款计划：客户将应付的金额。登记收款：实际收到的款项。请按此顺序操作。",
+      "subscription": "要录入财务数据的订阅。下面的合同和付款计划均属于它。",
+      "contract": "仅列出所选订阅的已确认合同。",
+      "scheduleAmount": "客户在本付款计划中应付的金额。登记收款前不计为已收。",
+      "schedule": "本次付款对应的付款计划。仅列出仍有未收余额的计划。",
+      "receiptAmount": "本次收到的金额。可小于未收余额，但不能超过。计入“累计已收”。",
+      "signedAt": "合同签署日期。MebiOS页面的“总金额”按此日期统计合同。"
+    },
+    "project": {
+      "customer": "项目的主要客户，用于“客户”区块和客户360°。数字化转型客户（带省份）会把项目收入归入数字化转型板块。",
+      "status": "项目生命周期状态，用于项目页面的“状态”区块。",
+      "startDate": "项目启动日期，用于“按板块划分的客户分布”区块。",
+      "plannedEndDate": "必须不早于启动日期。",
+      "commissionAmount": "赢单后填写。一次性支付：系统记入开始日期所在月份，并计入项目的成本结构和经营总览中的佣金。填写百分比或金额其一，另一项按税前合同金额计算。",
+      "phaseContractValue": "阶段的合同金额（不含增值税）。",
+      "receivedAmount": "该阶段已收款项（不含增值税）。收入 = 验收日期落在期间内的各阶段已收金额之和。任一阶段缺少已收金额的项目会在收入图表中跳过。",
+      "actualAcceptanceDate": "决定阶段收入确认在哪个月。若留空，该阶段暂不确认收入。",
+      "acceptedDate": "决定阶段已收金额计入哪个月。不影响收入确认月份。",
+      "contractValue": "不含税合同金额。BOD页面上的计算以该合同数字为准。",
+      "signedDate": "主合同签署日期。当项目没有开始日期时，“按板块划分的客户”使用该日期。",
+      "valueDelta": "增加（+）或减少（−）合同金额的数额。",
+      "progressPercent": "实际完成百分比，显示在项目列表的进度条上。",
+      "scheduleStatus": "与计划相比的状态，用于项目页面的“状态”区块。",
+      "personnelCost": "无需手动输入：系统按人员配置中各角色的“数量 × 默认成本”之和计算。",
+      "otherCost": "其他项目费用，计入成本明细总额。",
+      "infraCloudCost": "项目的基础设施、服务器和云费用。保存后保留你的数值；清空该字段并保存即可恢复建议值。",
+      "operationsCost": "分摊到项目的运营费用。保存后保留你的数值；清空该字段并保存即可恢复建议值。",
+      "actualEndDate": "项目实际结束日期。填写后，BOD页面显示该日期而非计划结束日期。",
+      "description": "项目范围和背景的简要说明。当项目目标为空时，BOD页面使用它。",
+      "objective": "项目必须达成的成果，显示在BOD页面的“项目信息”中。若为空，则显示项目说明。",
+      "contractStatus": "主合同状态。除草稿外均需签署日期；生效状态还需生效日期。",
+      "contractEffectiveDate": "合同开始生效的日期。状态为“生效”时必填。仅供参考，不参与计算。",
+      "phaseAcceptanceStatus": "已验收阶段在BOD页面显示为绿色实线，其他状态为灰色虚线。它不决定收入确认月份。",
+      "plannedProgress": "按计划应达到的百分比。没有计划可留空。BOD页面只显示实际百分比。",
+      "progressSummary": "报告期内已完成工作的摘要。保存在进度历史中，不在BOD页面显示。",
+      "progressBlockers": "导致项目放缓的因素及所需支持。保存在进度历史中，不在BOD页面显示。",
+      "documentType": "决定在BOD页面中的分组：SoW归入SOW组，其他类型归入合同文件。",
+      "documentStatus": "文件的签署或核对状态，用于跟踪书面手续。",
+      "documentPhase": "本验收记录所属的阶段。",
+      "fileRole": "草稿：尚未签署。签署件：带签名的文件。确认凭证：邮件或其他同意证明。辅助材料：补充资料。"
+    },
+    "catalog": {
+      "resourceRoleCost": "该角色一名成员的成本。修改后会更新所有使用该角色的项目的人员成本。",
+      "packagePrice": "每个计费周期的套餐价格，显示在服务套餐的套餐卡片上。",
+      "packageBillingCycle": "套餐标价适用的周期。",
+      "orgParent": "组织架构图中的上级单位。根单位请选择“无”。",
+      "expensePeriodType": "按月：费用归属某一个月。仅按年：费用覆盖整年，不绑定月份。",
+      "userRole": "角色决定用户可以查看和操作哪些页面。",
+      "sortOrder": "数字越小越靠前显示。",
+      "packageProduct": "该套餐所属产品。只有该产品的订阅才能选择此套餐。",
+      "resourceRoleSortOrder": "数字越小，在项目表单中越靠前。"
+    },
+    "addendum": {
+      "affectsValue": "如果补充协议增加或减少合同金额，请开启并填写金额调整值。",
+      "effectiveDate": "补充协议生效日期。登记其签署前必填。",
+      "newExpiryDate": "合同新的到期日。仅当补充协议延长或缩短期限时填写。"
+    },
+    "acceptance": {
+      "basisAddendumIds": "本验收记录所依据的已签补充协议。若仅依据主合同可留空。",
+      "valueKind": "含金额：与金额一起验收。仅技术：确认满足要求，不含金额。",
+      "acceptedValue": "本记录中该阶段验收的金额。它不是已收款项；已收款请填写在阶段的已收金额中。",
+      "sowVersionIds": "验收时对照的SOW版本。只能选择该阶段已确认的版本。",
+      "completesPhaseScope": "若本次验收完成了整个阶段范围请开启；部分验收请保持关闭。",
+      "remainingIssues": "验收后仍需解决的事项。若无可留空。",
+      "issueDueDate": "遗留问题必须解决的期限。"
+    },
+    "sow": {
+      "number": "SOW（工作说明书）编号。留空则由系统生成（SOW-01、SOW-02…）。",
+      "phaseIds": "本SOW覆盖的阶段。确认前至少需要一个。",
+      "basisAddendumId": "创建或变更该范围的补充协议。若范围依据主合同可留空。",
+      "scopeText": "Mebisoft根据本SOW必须完成的工作。",
+      "deliverablesText": "交付给客户的具体内容：软件、文档、培训课程等。",
+      "acceptanceCriteriaText": "客户验收工作的条件。请使用可衡量或可检查的标准。",
+      "outOfScopeText": "不包含在SOW内的工作。请明确写明，避免协议外的额外工作。",
+      "customerResponsibilitiesText": "客户需提供或完成的事项：数据、账户、联系人等。"
+    },
+    "sign": {
+      "signedDate": "双方签署日期，以文件上所写为准。",
+      "confirmedDate": "客户确认同意本内容的日期。",
+      "effectiveDate": "已签内容生效日期，可与签署日期不同。",
+      "confirmationMethod": "客户的确认方式。签署文件：还需填写文件签署日期。其他：需填写确认说明。",
+      "documentSignedDate": "已签确认文件上所写日期。",
+      "confirmationDescription": "确认人、确认渠道和要点。确认方式为“其他”时必填。",
+      "missingSignedCopyReason": "仅在暂时无法附上签署件时填写。系统会记录该文件缺少签署件及原因。"
+    },
+    "product": {
+      "status": "产品运营状态，显示在产品信息中。",
+      "pricingModel": "产品收费方式，用于分组和筛选。实际价格在各MebiOS套餐上设置。",
+      "initialCost": "产品初始开发成本。按产品创建日期计入MebiOS页面的总成本。",
+      "industryIds": "产品服务的行业。这与在CRM中设置的客户行业不同。",
+      "partnerIds": "参与该产品的合作伙伴。每个伙伴的角色可在产品创建后修改。",
+      "documentType": "产品介绍或合同模板；决定文件显示在哪个分组。",
+      "allowAiRead": "开启后，AI助手可在回答中使用本文件内容。"
+    },
+    "accounting": {
+      "category": "记录所属分组。经营页面的“会计资料”区块按此分组。",
+      "year": "选择该年份时记录显示在经营页面，与文件日期无关。",
+      "periodLabel": "便于识别的期间名称，例如Q1。不在BOD页面显示。",
+      "documentDate": "文件上的日期，用于将较新记录排在前面。新增时留空则使用今天。",
+      "status": "核对中：数字仍在核查。已结账：数字已最终确定。不在BOD页面显示。",
+      "categorySortOrder": "数字越小，在经营页面上越靠前。"
+    },
+    "expense": {
+      "PERSONNEL": "全公司的工资、奖金、保险及其他人员费用。计入成本图表的“人员”部分。",
+      "INFRASTRUCTURE_CLOUD": "服务器、云、域名和共享软件。计入成本图表的“基础设施”部分，并按活跃天数分摊为进行中项目/数字化转型项目的建议成本。",
+      "EQUIPMENT_IOT": "设备和物联网硬件。计入成本图表的“基础设施”部分，不按项目分摊。",
+      "OPERATIONS": "办公、水电等公司运营费用。计入成本图表的“运营”部分，并按活跃天数分摊为进行中项目/数字化转型项目的建议成本。",
+      "COMMISSION": "销售佣金。计入成本图表的“佣金”部分，不按项目分摊。",
+      "OTHER": "不属于以上任何组别的费用。计入成本图表的“其他”部分。有金额时必须填写备注。",
+      "custom": "自定义费用组。仍计入总成本，并合并到成本图表的“其他”部分。"
+    },
+    "crm": {
+      "digitalTransformation": "数字化转型中的政府客户请开启，然后选择省份。该客户的项目收入计入数字化转型。",
+      "onboardedDate": "客户首次购买日期，用于统计期间内新客户。若为空，商机赢单时以成交日期填入。",
+      "expectedCloseDate": "预计客户签约的日期，用于跟踪和排序商机；不改变月度图表。",
+      "leadCreatedAt": "线索进入日期；线索按该月统计。新建时留空表示今天，历史线索可选择原始日期。",
+      "leadConvertedAt": "线索转为商机的日期；商机按该月统计。留空表示今天。不能早于线索创建日期。",
+      "leadConvertedAtEdit": "线索转为商机的日期。",
+      "opportunityCreatedAt": "商机开始日期。",
+      "opportunityClosedAt": "商机成交日期。",
+      "closeWonProject": "商机赢单后关联的项目。",
+      "closeWonProjectName": "将要创建的项目名称。留空则使用商机名称。",
+      "closeWonStartDate": "新项目开始日期，用于在“按板块划分的客户”中按月统计客户。",
+      "closeWonManager": "负责交付新项目的人员。可留空，稍后指派。",
+      "closeWonProvince": "该数字化转型客户尚未设置省份，因此必须填写。按省份划分的收入使用此字段。",
+      "costNote": "说明实施费用包含的内容，仅供参考。",
+      "lostReason": "客户未购买的主要原因，例如价格、竞争对手、预算推迟。用于总结经验。"
+    },
+    "document": {
+      "parentId": "包含本文件夹的上级文件夹。当上级更严格时，子文件夹沿用上级访问级别。",
+      "folderAccessLevel": "可以查看本文件夹及其全部内容的最低角色。若上级文件夹更严格，则适用上级级别。",
+      "accessLevel": "可以查看本文件的最低角色。若所在文件夹更严格，则适用文件夹级别。",
+      "sharePointUrl": "系统读取文件的SharePoint文件夹。",
+      "syncImmediately": "开启后，保存时立即从新链接获取文件。关闭时仅保存链接，不立即同步。"
+    },
+    "workflow": {
+      "documentStatus": "本文件的准备进度。",
+      "itemCategory": "报价项目所属分组，用于按组汇总成本。",
+      "sentDate": "报价发送给客户的日期。尚未发送请留空。",
+      "validDays": "报价自发送日起的有效天数。",
+      "approver": "部署前有权审批合同的人员。"
+    },
+    "ai": {
+      "monthlyBudget": "该产品每月AI支出上限，以美元计（AI供应商的收费币种）。",
+      "overBudgetAction": "支出超过预算100%时的处理：仅提醒、切换到更便宜的模型、等待BOD批准，或拒绝新请求。"
+    },
+    "partner": {
+      "type": "伙伴的主要类别：客户、实施、技术、经销商或供应商。",
+      "status": "合作中：目前正在合作。潜在：尚无正式合作。已停止：不再合作。",
+      "relationType": "伙伴在该产品或项目中的角色，可与通用伙伴类型不同。"
+    }
+  },
+  "common": {
+    "brandSubtitle": "透明 • 专业 • 高效",
+    "searchPlaceholder": "按名称快速搜索...",
+    "filter": "筛选",
+    "filterWithCount": "筛选（{count}）",
+    "clearFilter": "全部清除",
+    "clearSearch": "清除搜索",
+    "applyFilter": "应用",
+    "create": "新建",
+    "save": "保存更改",
+    "createSubmit": "创建",
+    "cancel": "取消",
+    "close": "关闭",
+    "rowActions": "行操作",
+    "back": "返回",
+    "edit": "编辑",
+    "delete": "删除",
+    "retry": "重试",
+    "autofill": "快速填充（本地）",
+    "exportExcel": "导出报告",
+    "exportPreparing": "正在准备项目组合导出...",
+    "loading": "数据加载中...",
+    "emptyTitle": "未找到记录",
+    "emptyDescription": "没有符合当前搜索或筛选条件的项目。",
+    "errorTitle": "无法加载数据",
+    "errorDescription": "连接服务器时出错，请重试。",
+    "forbiddenTitle": "拒绝访问",
+    "forbiddenDescription": "您的账户无权查看此资源，请联系管理员。",
+    "notFoundTitle": "未找到记录",
+    "notFoundDescription": "该记录不存在或已被删除。请返回列表并选择其他记录。",
+    "confirmDeleteTitle": "确认删除",
+    "confirmDeleteDescription": "此操作无法撤销。确定要继续吗？",
+    "confirmOk": "永久删除",
+    "readOnlyBanner": "只读模式 — 您的账户仅有查看权限，无法修改此记录。",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "showingRange": "显示第 {from}–{to} 条，共 {total} 条",
+    "rowsPerPage": "{size} 条/页",
+    "previous": "上一页",
+    "next": "下一页",
+    "all": "全部",
+    "viewTable": "表格",
+    "viewKanban": "看板",
+    "language": "语言",
+    "help": "帮助",
+    "helpSoon": "帮助中心正在建设中。",
+    "qrCode": "手机打开二维码",
+    "qrSoon": "二维码功能正在建设中。",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "theme": "外观",
+    "lightMode": "浅色模式",
+    "darkMode": "深色模式",
+    "logout": "退出登录",
+    "loadMore": "加载更多",
+    "loadMoreError": "无法加载下一页。",
+    "moneyReadable": "≈ {value}",
+    "commission": {
+      "percentLabel": "{label} – 百分比",
+      "base": "%基于税前合同金额 {value}",
+      "outdated": "当前合同金额的 {percent}% = {value}",
+      "apply": "应用"
+    },
+    "datePlaceholder": "日/月/年",
+    "pickDate": "选择日期",
+    "clearDate": "清除日期",
+    "today": "今天",
+    "monthPlaceholder": "月/年",
+    "pickMonth": "选择月份",
+    "clearMonth": "清除月份",
+    "thisMonth": "本月",
+    "previousYear": "上一年",
+    "nextYear": "下一年",
+    "selectPlaceholder": "请选择...",
+    "removeItem": "移除 {name}",
+    "noMatch": "无匹配结果。",
+    "selectedCount": "已选 {count} 项",
+    "clearSelection": "全部清除",
+    "selectAll": "全选",
+    "editLinks": "编辑关联",
+    "noLinks": "暂无关联。",
+    "add": "添加",
+    "optionsLoadError": "无法加载目录。",
+    "view": "查看详情",
+    "logo": {
+      "upload": "上传徽标",
+      "replace": "更换徽标",
+      "remove": "移除徽标",
+      "hint": "PNG、JPG、WEBP或GIF图片，最大5 MB。",
+      "invalidType": "仅支持PNG、JPG、WEBP或GIF图片。",
+      "tooLarge": "徽标图片不得超过5 MB。",
+      "projectLabel": "项目徽标",
+      "projectFallbackHint": "尚无自定义项目徽标——默认显示客户徽标。支持PNG、JPG、WEBP、GIF（最大5 MB）。",
+      "customerLabel": "客户徽标",
+      "customerHint": "显示在客户档案中，并作为没有自定义徽标的项目的备用徽标（PNG、JPG、WEBP、GIF · 最大5 MB）。"
+    },
+    "chartAxis": {
+      "month": "月",
+      "year": "年",
+      "billionVnd": "十亿越南盾",
+      "billionVndNote": "（单位：十亿越南盾）",
+      "percent": "%",
+      "progress": "进度（%）",
+      "marginPercent": "利润率（%）",
+      "billionVndPercent": "十亿越南盾 · %",
+      "people": "人数",
+      "count": "数量",
+      "millionVnd": "百万越南盾"
+    }
+  },
+  "nav": {
+    "sectionOperations": "运营",
+    "financeAccounting": "财务 - 会计",
+    "overview": "总览",
+    "projects": "项目管理",
+    "products": "MebiOS",
+    "crm": "合作伙伴与客户",
+    "ai": "AI",
+    "systemStable": "系统运行正常",
+    "uptimeWindow": "30天正常运行时间",
+    "userRole": "董事会",
+    "collapseSidebar": "收起侧边栏",
+    "expandSidebar": "展开侧边栏",
+    "hideSidebar": "隐藏侧边栏",
+    "showSidebar": "显示侧边栏",
+    "industries": "行业",
+    "resourceRoles": "项目人员配置",
+    "saasCategories": "MebiOS套餐类别",
+    "settings": "系统配置",
+    "roles": "权限",
+    "users": "账户",
+    "audits": "审计日志",
+    "overviewGroup": "总览",
+    "overviewExecutive": "经营管理",
+    "overviewStrategy": "战略与OKR",
+    "overviewOperations": "运营与财务",
+    "overviewHr": "人力资源",
+    "overviewGeneral": "经营业务",
+    "overviewRisk": "风险与决策",
+    "saas": "MebiOS",
+    "projectBase": "项目",
+    "govDigitalTransform": "数字化转型",
+    "documents": "BOD销售",
+    "documentsAi": "AI交互",
+    "subOverview": "总览",
+    "subDetail": "详情",
+    "settingsAccess": "用户与权限",
+    "settingsCatalog": "项目管理",
+    "settingsCrm": "CRM管理",
+    "settingsAudit": "审计与安全",
+    "companyExpenses": "公司费用",
+    "dataEntry": "数据录入",
+    "digitalTransformRevenue": "数字化转型收入",
+    "settingsOrg": "组织与架构图",
+    "orgChart": "组织架构图",
+    "settingsWorkflow": "流程与审批",
+    "crmOverview": "总览",
+    "crmLeads": "线索",
+    "crmOpportunities": "商机",
+    "crmClosedWon": "赢单",
+    "crmCustomers": "客户",
+    "crmPartners": "合作伙伴",
+    "leads": "线索",
+    "opportunities": "商机",
+    "workflows": "申请流程",
+    "userGuide": "使用指南",
+    "accountingDocuments": "会计资料",
+    "documentLibrary": "文件管理",
+    "digitalTransformProvinces": "数字化转型省份显示",
+    "digitalTransformProjects": "数字化转型",
+    "overviewAop": "年度经营计划",
+    "aopPlans": "年度经营计划编制"
+  },
+  "settings": {
+    "title": "系统配置",
+    "subtitle": "管理系统权限、登录账户、共享目录和审计日志。"
+  },
+  "audits": {
+    "title": "系统审计日志",
+    "subtitle": "跟踪登录事件和数据变更（只读）。",
+    "searchPlaceholder": "搜索表、字段、值、IP或操作者...",
+    "detailTitle": "变更详情",
+    "maskedActor": "未知",
+    "maskedValue": "已隐藏",
+    "categories": {
+      "all": "全部分组",
+      "auth": "身份验证",
+      "data": "数据"
+    },
+    "actions": {
+      "Create": "创建",
+      "Update": "更新",
+      "Delete": "删除",
+      "Login": "登录",
+      "LoginFailed": "登录失败",
+      "Logout": "登出"
+    },
+    "entities": {
+      "ApplicationRole": "角色",
+      "ApplicationUser": "账户",
+      "Partner": "合作伙伴",
+      "Product": "产品",
+      "Project": "项目",
+      "Industry": "行业"
+    },
+    "filters": {
+      "category": "事件分组",
+      "actions": "操作",
+      "entityTables": "数据表",
+      "from": "开始日期",
+      "to": "结束日期",
+      "entityId": "记录ID",
+      "fieldName": "字段名",
+      "ipAddress": "IP地址",
+      "sortDir": "时间排序"
+    },
+    "placeholders": {
+      "entityId": "例如：15",
+      "fieldName": "例如：Status",
+      "ipAddress": "例如：127.0.0.1"
+    },
+    "sort": {
+      "desc": "最新优先",
+      "asc": "最早优先"
+    },
+    "fields": {
+      "timeCol": "时间",
+      "actorCol": "操作者",
+      "actionCol": "动作",
+      "entityCol": "实体",
+      "fieldsCol": "变更字段",
+      "ipCol": "IP",
+      "oldValue": "旧值",
+      "newValue": "新值"
+    }
+  },
+  "notifications": {
+    "title": "高管通知",
+    "titleWithUnread": "通知（{count} 条未读）",
+    "markAllRead": "全部标为已读",
+    "tabAll": "全部（{count}）",
+    "tabUnread": "未读（{count}）",
+    "emptyUnread": "您已读完所有未读的高管提醒。"
+  },
+  "auth": {
+    "title": "登录 Mebisoft OS",
+    "subtitle": "企业级MebiOS产品组合与自主AI代理编排平台",
+    "loginHeading": "登录",
+    "changePasswordHeading": "修改密码",
+    "email": "工作邮箱",
+    "emailPlaceholder": "you@mebisoft.vn",
+    "password": "密码",
+    "passwordPlaceholder": "请输入您的BOD账户密码",
+    "currentPassword": "当前密码",
+    "currentPasswordPlaceholder": "请输入当前密码",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "请输入新密码",
+    "confirmPassword": "确认新密码",
+    "confirmPasswordPlaceholder": "请再次输入新密码",
+    "rememberMe": "记住我",
+    "switchToChangePassword": "修改密码",
+    "backToLoginPrompt": "返回登录",
+    "loginButton": "登录",
+    "changePasswordButton": "修改密码",
+    "loginSuccess": "登录成功！",
+    "logoutSuccess": "已退出系统。",
+    "logoutUnconfirmed": "已清除浏览器会话，但无法确认服务器端会话已撤销。"
+  },
+  "dashboard": {
+    "title": "经营运营报告",
+    "subtitle": "所选期间的运营表现",
+    "periodMonth": "月",
+    "periodQuarter": "季度",
+    "periodYear": "年",
+    "periodFilterLabel": "报告期间",
+    "periodPickerTitle": "选择报告期间",
+    "monthOption": "{month}月",
+    "monthLabel": "{year}年{month}月",
+    "quarterOption": "第{quarter}季度",
+    "quarterMonthRange": "{from} – {to}月",
+    "quarterLabel": "{year}年第{quarter}季度",
+    "yearLabel": "{year}年",
+    "compareQuarter": "对比{year}年第{quarter}季度",
+    "compareYear": "对比{year}年",
+    "previousPeriod": "上一期间",
+    "nextPeriod": "下一期间",
+    "previousYear": "上一年",
+    "nextYear": "下一年",
+    "selectYear": "选择年份",
+    "previousDecade": "上一个十年",
+    "nextDecade": "下一个十年",
+    "currentPeriodBadge": "当前期间",
+    "currentShort": "当前",
+    "goPreviousMonth": "上月",
+    "goPreviousQuarter": "上季度",
+    "goPreviousYear": "上一年",
+    "goCurrentPeriod": "回到当前",
+    "finance": {
+      "title": "财务表现",
+      "subtitle": "所选期间的收入、成本和净利润",
+      "revenue": "收入",
+      "cost": "成本",
+      "pnl": "损益",
+      "vsLastPeriod": "较上期 {value}",
+      "percentOfRevenue": "占收入 {value}"
+    },
+    "margin": {
+      "title": "利润率",
+      "subtitle": "实际与年度目标",
+      "netMargin": "净利率",
+      "annualTarget": "年度目标",
+      "exceededPoints": "高于目标 {points} 个百分点",
+      "belowTargetPoints": "低于目标 {points} 个百分点",
+      "onTarget": "达成目标",
+      "grossProfit": "毛利润",
+      "operatingCost": "运营成本",
+      "netProfit": "净利润"
+    },
+    "portfolio": {
+      "title": "重点项目组合",
+      "subtitle": "所选期间启动的项目（按开始日期）",
+      "emptyTitle": "没有启动的项目",
+      "emptyDescription": "所选期间内没有项目的开始日期。",
+      "viewAll": "查看全部 {count} 个项目",
+      "colProject": "项目 / 领域",
+      "colValue": "金额",
+      "colProgress": "进度",
+      "colStatus": "状态",
+      "totalPipeline": "管线总额",
+      "acceptedValue": "已验收金额",
+      "risksPending": "待处理风险"
+    },
+    "productPerf": {
+      "title": "产品表现",
+      "subtitle": "ARR与客户增长",
+      "customersCount": "{count} 位客户"
+    },
+    "agentLive": {
+      "title": "AI代理",
+      "subtitle": "月度编排效率",
+      "completionRate": "完成率",
+      "running": "运行中",
+      "training": "训练中",
+      "needsAttention": "需处理",
+      "tasksProcessed": "已处理 {count} 项任务",
+      "hoursSaved": "节省 {hours} 小时",
+      "comingSoon": "即将推出",
+      "comingSoonDescription": "AI代理编排模块正在开发中，即将上线。"
+    },
+    "topPartners": {
+      "title": "重点合作伙伴",
+      "subtitle": "{count} 家已连接组织",
+      "manage": "管理",
+      "projectsCount": "{count} 个项目",
+      "coverageTitle": "生态覆盖",
+      "coverageIndustries": "{current} / {total} 个目标行业",
+      "coverageGrowth": "今年新增2个行业"
+    }
+  },
+  "projects": {
+    "searchPlaceholder": "按项目名称搜索...",
+    "title": "项目组合",
+    "subtitle": "将项目交付标准化为可复用的MebiOS产品资产",
+    "createTitle": "创建新项目",
+    "createButton": "新项目",
+    "createdSuccess": "项目创建成功！",
+    "updatedSuccess": "项目更新成功！",
+    "deletedSuccess": "项目已从组合中移除。",
+    "financeSaved": "财务快照已记录。",
+    "contractSaved": "项目合同已保存。",
+    "progressSaved": "进度报告已记录。",
+    "progressLabel": "进度：{progress}%",
+    "tabs": {
+      "info": "基本信息与财务",
+      "delivery": "合同与阶段",
+      "documents": "文件与文档",
+      "contract": "合同",
+      "phases": "阶段",
+      "finance": "财务与损益",
+      "progress": "进度历史",
+      "overview": "档案概览",
+      "addenda": "补充协议",
+      "sows": "范围（SOW）",
+      "acceptances": "验收",
+      "infoShort": "概况",
+      "deliveryShort": "合同",
+      "documentsShort": "文档"
+    },
+    "financeSummary": {
+      "revenue": "收入",
+      "pnl": "利润（P&L）",
+      "margin": "计划利润率：{value}",
+      "marginUnknown": "未确定",
+      "revenueNote": "合同金额",
+      "cost": "预算成本",
+      "costActualNote": "实际 {value} · 占预算 {percent}",
+      "timeline": "交付时间线",
+      "timelineValue": "{months} 个月",
+      "timelineRange": "{from} → {to}",
+      "pnlForecast": "完工预测：{value}",
+      "previewPnl": "计划损益",
+      "previewCostUsed": "已支出",
+      "costPerManMonth": "≈ {value} 百万 / 人月",
+      "effortNote": "{headcount} 人，{manMonths} 人月",
+      "emptyTitle": "暂无财务数据",
+      "emptyDescription": "项目财务由各阶段快照汇总。",
+      "historyTitle": "快照历史",
+      "currencyNote": "数值单位：十亿越南盾",
+      "actual": "实际累计成本",
+      "estimatedRemainingCost": "预计剩余成本",
+      "estimatedRemainingCostHint": "尚未估算请留空。预计不再发生成本请填0。",
+      "forecast": "预测损益",
+      "forecastPreview": "预测损益（预览）",
+      "breakEven": "0 ₫ · 盈亏平衡",
+      "notes": "备注",
+      "save": "记录快照",
+      "saveTitle": "更新财务",
+      "saveDescription": "每次保存都会新增一个快照，之前的快照保持不变。",
+      "contractRevenue": "合同收入",
+      "actualShort": "实际累计",
+      "forecastHint": "没有预测请留空。允许负值。",
+      "usage": "预算使用情况",
+      "usageUnknown": "未确定",
+      "plannedPnl": "计划损益",
+      "forecastPnl": "预测损益",
+      "noForecast": "暂无预测",
+      "currency": "币种",
+      "writeCurrencyNote": "金额以越南盾记录。系统在每个新快照上设置币种。",
+      "currencyRaw": "单位 {currency}",
+      "unknownAuthor": "未知",
+      "recordedBy": "记录人：{name}",
+      "historyEmpty": "暂无财务快照。",
+      "latestError": "无法加载最新财务数据",
+      "noSnapshotHint": "暂无财务数据。请输入数字以创建第一个快照。",
+      "sourceRollup": "阶段汇总",
+      "sourceLegacy": "旧版手工数据",
+      "completeness": "完整度",
+      "complete": "完整",
+      "incomplete": "不完整",
+      "writeViaPhases": "在每个阶段录入财务数据。",
+      "goToPhases": "打开“合同与阶段”标签页"
+    },
+    "contract": {
+      "emptyTitle": "暂无合同",
+      "emptyDescription": "每个项目最多一份主合同。录入阶段财务前请先添加合同。",
+      "add": "添加合同",
+      "formTitle": "主合同",
+      "save": "保存合同",
+      "taxHint": "未知请留空。税额为零请填0。",
+      "totalHint": "含税总额（只读）",
+      "lockedHint": "该合同已签署，无法直接编辑。请通过补充协议修改条款。",
+      "fields": {
+        "contractNumber": "合同编号",
+        "name": "合同名称",
+        "description": "描述",
+        "contractValue": "税前金额",
+        "taxAmount": "税额",
+        "totalValue": "含税总额",
+        "currency": "币种",
+        "status": "状态",
+        "signedDate": "签署日期",
+        "effectiveDate": "生效日期",
+        "expiryDate": "到期日期",
+        "paymentTerms": "付款条款",
+        "notes": "备注"
+      }
+    },
+    "contractStatus": {
+      "DRAFT": "草稿",
+      "SIGNED": "已签署",
+      "EFFECTIVE": "生效中",
+      "EXPIRED": "已过期",
+      "LIQUIDATED": "已清算",
+      "TERMINATED": "已终止"
+    },
+    "phases": {
+      "listTitle": "项目阶段",
+      "emptyTitle": "暂无阶段",
+      "emptyDescription": "录入财务前，请按执行顺序添加阶段。",
+      "add": "添加阶段",
+      "edit": "编辑",
+      "delete": "删除",
+      "createTitle": "添加阶段",
+      "editTitle": "编辑阶段",
+      "createdSuccess": "阶段已创建。",
+      "updatedSuccess": "阶段已更新。",
+      "deletedSuccess": "阶段已删除。",
+      "deleteTitle": "删除阶段“{name}”？",
+      "deleteDescription": "只能删除未验收且没有日期和金额的阶段。",
+      "deleteConfirm": "删除阶段",
+      "save": "保存阶段",
+      "copyFromContract": "从合同复制",
+      "copyFromContractHint": "根据主合同预填名称、合同金额、开始日期（生效或签署日期）和结束日期（到期日期）。点击“保存阶段”前不会保存任何内容。",
+      "noData": "无数据",
+      "groups": {
+        "basic": "基本信息",
+        "value": "金额",
+        "dates": "日期"
+      },
+      "fields": {
+        "name": "阶段名称",
+        "sequence": "顺序",
+        "status": "状态",
+        "acceptanceStatus": "验收状态",
+        "paymentStatus": "付款状态",
+        "progressPercent": "进度（%）",
+        "description": "描述",
+        "notes": "备注",
+        "plannedStartDate": "计划开始",
+        "plannedEndDate": "计划结束",
+        "actualStartDate": "开始（参考）",
+        "actualEndDate": "结束（参考）",
+        "actualAcceptanceDate": "验收日期",
+        "acceptedDate": "收款日期",
+        "contractValue": "阶段合同金额（不含增值税）",
+        "receivable": "阶段应收款",
+        "receivedAmount": "已收（不含增值税）"
+      },
+      "noChanges": "没有可保存的更改。",
+      "legacyNotice": "该阶段仍保留旧的财务数字（可能含增值税）。“已收”字段留空；请输入不含增值税的净额以迁移到新模型。旧数字保留在历史中。",
+      "acceptanceDateMissing": "未填写验收日期",
+      "datesHint": "验收日期决定收入月份，收款日期决定回款月份。两个日期相互独立且为选填。"
+    },
+    "phaseStatus": {
+      "PLANNED": "已计划（旧版）",
+      "IN_PROGRESS": "进行中（旧版）",
+      "PENDING_ACCEPTANCE": "待验收",
+      "ACCEPTED": "已验收",
+      "ON_HOLD": "暂停（旧版）",
+      "CANCELLED": "已取消（旧版）",
+      "NOT_ACCEPTED": "未验收",
+      "UAT": "UAT中",
+      "PARTIALLY_ACCEPTED": "部分验收"
+    },
+    "phasePaymentStatus": {
+      "NONE": "未选择",
+      "NOT_RECEIVED": "未付款",
+      "PARTIAL": "部分付款",
+      "COLLECTED": "已全额付款（无应收款）"
+    },
+    "milestonesSummary": {
+      "step1": "项目启动及通用/应用层架构签核",
+      "step2": "MVP交付与MebiOS代理集成",
+      "step3": "最终验收与MebiOS产品资产打包",
+      "timelineLabel": "目标日期：{date}",
+      "done": "已完成",
+      "inProgress": "进行中"
+    },
+    "fields": {
+      "name": "项目名称",
+      "domain": "行业领域",
+      "pmName": "项目经理（PM）",
+      "contractValue": "合同收入（十亿越南盾）",
+      "costBudget": "预算成本（十亿越南盾）",
+      "manMonths": "总工作量（人月）",
+      "progress": "完成度（%）",
+      "status": "运营状态",
+      "startDate": "开始日期",
+      "endDate": "目标验收日期",
+      "techStack": "技术栈",
+      "actualCost": "迄今实际成本（十亿越南盾）",
+      "headcount": "人数",
+      "architecture": "系统架构",
+      "objective": "项目目标",
+      "usage": "用例 / 交付价值",
+      "description": "描述",
+      "manager": "项目总监",
+      "sales": "销售负责人",
+      "industries": "行业",
+      "businessValue": "交付价值",
+      "plannedEndDate": "计划结束日期",
+      "plannedAcceptanceDate": "计划验收日期",
+      "progressMethod": "进度计算方式",
+      "delayWarningDays": "延期预警（天）",
+      "notificationEnabled": "通知",
+      "project": "项目",
+      "resources": "资源",
+      "timeline": "时间线",
+      "pmShort": "项目经理",
+      "progressCost": "进度 / 成本",
+      "statusShort": "状态",
+      "revenueShort": "收入",
+      "timelineShort": "时间线",
+      "actualEndDate": "实际结束日期",
+      "commissionAmount": "佣金（一次性）",
+      "lifecycleStatus": "项目状态",
+      "statusChangeReason": "状态变更原因",
+      "customer": "客户",
+      "customerRepresentative": "公司代表",
+      "dxCustomer": "数字化转型客户"
+    },
+    "status": {
+      "on_track": "按计划进行",
+      "watching": "需关注",
+      "almost_done": "即将完成",
+      "completed": "已验收",
+      "PLANNED": "未开始",
+      "IN_PROGRESS": "交付中",
+      "ON_HOLD": "暂停",
+      "ACCEPTED": "已验收",
+      "CANCELLED": "已取消"
+    },
+    "schedule": {
+      "NOT_ASSESSED": "未评估",
+      "ON_TRACK": "按计划进行",
+      "AT_RISK": "需关注",
+      "DELAYED": "延期"
+    },
+    "filters": {
+      "status": "生命周期状态",
+      "schedule": "进度安排",
+      "industry": "行业",
+      "manager": "项目总监",
+      "sales": "销售负责人",
+      "domain": "领域",
+      "minValue": "最小金额",
+      "minRevenue": "收入从",
+      "maxRevenue": "收入到",
+      "startFrom": "开始从",
+      "startTo": "开始到",
+      "province": "省份"
+    },
+    "architecture": {
+      "modular_monolith": "模块化单体",
+      "microservices": "微服务",
+      "multi_tenant_saas": "多租户MebiOS",
+      "event_driven": "事件驱动 / IoT",
+      "data_platform": "数据平台",
+      "ai_agent_platform": "AI代理平台"
+    },
+    "sections": {
+      "generalTitle": "基本信息",
+      "profileTitle": "项目档案",
+      "groupTech": "技术",
+      "groupGoal": "目标与用例",
+      "groupPeople": "资源",
+      "financeTitle": "项目财务",
+      "financeDescription": "收入、成本、交付时间线和利润（P&L）。",
+      "planTitle": "进度与设置",
+      "notificationDescription": "当项目超过设定的延期阈值时发送通知。"
+    },
+    "tooltips": {
+      "customerRepresentative": "公司代表，读取自客户档案。请在“CRM管理 → 客户”中更新。",
+      "sales": "选择一位或多位销售负责人，用于归属收入和销售报表。",
+      "industry": "项目所属行业，用于仪表板上的行业统计。",
+      "headcount": "默认为0。只需填写项目用到的角色人数。保持为0的角色不会保存到项目。预计人员成本 = 数量 × 角色默认成本。"
+    },
+    "staffing": {
+      "title": "人员配置",
+      "total": "共 {count} 人",
+      "headcount": "人数",
+      "subtotal": "估算：{value}",
+      "totalCost": "预计人员成本 {value}",
+      "noRoles": "暂无启用的资源角色。请在“系统配置 → 目录 → 项目人员配置”中添加。",
+      "inactiveRole": "已停用"
+    },
+    "milestones": {
+      "title": "项目进度",
+      "status": "状态",
+      "planned": "计划",
+      "actual": "实际",
+      "tooltips": {
+        "status": "每个里程碑需手动选择：未开始、进行中或已完成。填写日期不会改变状态。编号圆环和卡片边框颜色随所选状态变化。",
+        "planned": "该里程碑按计划的日期。",
+        "actual": "该里程碑的实际日期。填写日期不会自动改变状态。"
+      },
+      "saved": "项目进度已保存。",
+      "steps": {
+        "kickoff": "启动",
+        "finalRequirement": "最终需求",
+        "develop": "开发",
+        "uat": "UAT",
+        "golive": "上线"
+      },
+      "states": {
+        "done": "已完成",
+        "current": "进行中",
+        "pending": "未开始"
+      },
+      "noPhase": "暂无阶段",
+      "loadError": "无法加载该阶段的进度。"
+    },
+    "financialDetails": {
+      "costTitle": "成本结构",
+      "arTitle": "应收款（各阶段之和）",
+      "notes": "备注",
+      "breakdownTotal": "结构总额 {value}",
+      "costSaved": "成本结构已保存。",
+      "categories": {
+        "PERSONNEL": "人员",
+        "INFRA_CLOUD": "基础设施与云",
+        "EQUIPMENT_IOT": "设备与物联网",
+        "OUTSOURCE": "外包",
+        "OPERATIONS": "运营",
+        "OTHER": "其他"
+      },
+      "arUnknown": "数据不足",
+      "arReadOnlyHint": "只读：服务器汇总各阶段应收款（合同金额 − 实收净额），不含未分配的通用项。请在“合同与阶段”标签页录入。",
+      "arPartial": "仅 {known}/{total} 个阶段有数据，暂无法计算总额。",
+      "breakdownTotalIncomplete": "明细合计（部分组缺失） {value}",
+      "suggestedAmount": "（建议金额：{value}）",
+      "useSuggested": "使用建议值",
+      "suggestedHint": "{month} 建议值：{value}（在 {count} 个进行中项目/数字化转型项目中平均分摊）。",
+      "suggestedFormula": "建议值 = 公司费用 × 项目活跃天数 ÷ 总活跃天数，{months, plural, =1 {针对 {period}} other {按 {period} 累加}}：",
+      "suggestedFormulaMonth": "{period} 月：{expense} × 本项目活跃天数 {projectDays} ÷ 所有项目/数字化转型项目活跃天数 {totalDays} = {result}",
+      "suggestedFormulaByCount": "建议值 = 公司费用 ÷ 项目数量，{months, plural, =1 {针对 {period}} other {按 {period} 累加}}：",
+      "suggestedFormulaMonthByCount": "{period} 月：{expense} ÷ {count} 个进行中项目/数字化转型项目 = {result}",
+      "suggestedNeedStartDate": "请输入项目开始日期以获得建议成本。",
+      "suggestedFormulaNoExpense": "{period} 月：未录入公司费用",
+      "suggestedMissing": "{month} 尚未录入公司费用。"
+    },
+    "documents": {
+      "add": "添加文档",
+      "createTitle": "添加文档",
+      "editTitle": "编辑文档",
+      "filterType": "类型",
+      "allTypes": "全部",
+      "emptyTitle": "暂无文档",
+      "emptyDescription": "将合同、补充协议、SoW或验收记录统一上传到一个列表。",
+      "fileRequired": "请选择文档文件。",
+      "fileInvalidType": "仅接受PDF或Word文件（.pdf、.doc、.docx）。",
+      "fileTooLarge": "文件最大20 MB。",
+      "fileHint": "PDF或Word（.pdf、.doc、.docx），最大20 MB。",
+      "chooseFile": "选择文件",
+      "created": "文档已添加。",
+      "updated": "文档已更新。",
+      "deleted": "文档已移除。",
+      "deleteTitle": "移除文档“{name}”？",
+      "deleteDescription": "该文档将从本项目的文件列表中移除。",
+      "download": "下载",
+      "downloadFailed": "无法下载文档。",
+      "statusUnset": "未设置",
+      "noDate": "无日期",
+      "noPhase": "无关联阶段",
+      "fields": {
+        "type": "文档类型",
+        "file": "文件",
+        "displayName": "显示名称",
+        "status": "状态",
+        "date": "文件日期",
+        "phase": "关联阶段",
+        "notes": "备注"
+      },
+      "types": {
+        "CONTRACT": "合同",
+        "ADDENDUM": "补充协议",
+        "SOW": "SoW",
+        "ACCEPTANCE": "验收记录",
+        "LIQUIDATION": "清算记录",
+        "INVOICE": "发票",
+        "PAYMENT_REQUEST": "付款申请"
+      },
+      "statuses": {
+        "UNSIGNED": "未签署",
+        "SIGNED": "已签署",
+        "RECONCILING": "核对中"
+      }
+    },
+    "hints": {
+      "manMonthsSuggest": "建议：{headcount} 人 × {months} 个月 ≈ {value} 人月",
+      "objectivePlaceholder": "项目必须为客户和Mebisoft实现什么？",
+      "usagePlaceholder": "系统为用户解决什么问题，效果如何？",
+      "descriptionPlaceholder": "范围和交付背景的简要说明。",
+      "noManager": "未分配",
+      "salesPlaceholder": "选择销售",
+      "salesSearch": "搜索销售",
+      "noSales": "没有销售账户",
+      "noCustomer": "未选择客户",
+      "customerLocked": "存在合同或财务快照后，客户不可更改。",
+      "noIndustries": "暂无行业目录。",
+      "noIndustry": "未选择行业",
+      "noArchitecture": "未选择架构",
+      "multiIndustryWarning": "该项目目前有多个行业（{names}）。请选择一个进行修改；不改动直接保存会保留现有行业。",
+      "industriesLoadError": "无法加载行业目录。",
+      "lifecycleReadOnly": "请从看板更改状态。",
+      "statusChangeReasonPlaceholder": "例如：重新打开以添加阶段并补录财务快照。",
+      "statusChangeReasonHint": "项目已关闭（已验收/已取消）。后端要求填写原因才能更改状态。",
+      "statusChangeReasonNeedCorrect": "您的账户需要 Project.DocumentCorrect 权限才能重新打开已关闭的项目。",
+      "statusChangeReasonRequired": "请填写状态变更原因。",
+      "addIndustry": "添加行业",
+      "industryPlaceholder": "选择行业",
+      "industrySearch": "搜索行业...",
+      "commissionNoContract": "暂无合同金额，无法显示%。请在“合同与阶段”标签页录入。"
+    },
+    "listMeta": {
+      "headcount": "{value} 人",
+      "manMonths": "{value} 人月",
+      "duration": "{value} 个月",
+      "pnl": "损益 {value}",
+      "costShort": "已支出 {value}%"
+    },
+    "health": {
+      "progress": "进度 {value}%",
+      "costUsed": "已使用预算 {value}%",
+      "ariaLabel": "进度 {progress}%，已使用预算 {cost}%",
+      "legend": "填充条表示进度；竖线表示已用预算。竖线远超填充条说明成本超支。",
+      "overrunWarning": "支出快于进度。按当前消耗速度，完工损益将从 {planned} 降至 {forecast}。",
+      "status": "进度状态",
+      "schedule": "项目状态",
+      "costUnknown": "暂无成本数据",
+      "pnlForecast": "预测损益",
+      "deadlineRemaining": "{days} 天后到验收期限",
+      "deadlineToday": "今天到验收期限",
+      "deadlineOverdue": "验收已逾期 {days} 天",
+      "deadlineUnset": "无验收期限",
+      "noForecast": "暂无预测",
+      "costUsageUnknown": "预算使用：未确定",
+      "noContract": "暂无合同",
+      "phaseCounts": "{total} {total, plural, one {个阶段} other {个阶段}} · {inProgress} 个进行中 · {accepted} 个已验收"
+    },
+    "progressHistory": {
+      "percent": "{value}%",
+      "percentLabel": "进度百分比",
+      "scheduleLabel": "进度状态",
+      "summary": "摘要",
+      "blockers": "阻碍因素",
+      "empty": "暂无进度报告。",
+      "save": "记录进度",
+      "saveTitle": "进度报告",
+      "saveDescription": "报告更新百分比和进度状态，不改变项目生命周期。",
+      "historyTitle": "进度历史",
+      "unknownAuthor": "未知",
+      "plannedLabel": "计划进度（%）",
+      "updateButton": "更新进度",
+      "summaryPlaceholder": "例如：报表模块已完成，集成测试进行中。",
+      "blockersPlaceholder": "例如：等待客户提供数据。"
+    },
+    "progressMethod": {
+      "MANUAL": "手动录入"
+    },
+    "links": {
+      "subscriptions": "MebiOS订阅",
+      "legacyProducts": "旧版关联产品",
+      "unknownSubscription": "订阅未识别",
+      "noSubscriptions": "未关联订阅",
+      "customerRequired": "请先保存主要客户再关联订阅。",
+      "noAvailableSubscriptions": "主要客户没有可关联的空闲订阅。",
+      "noPlan": "无套餐信息",
+      "noEndDate": "无结束日期",
+      "period": "{start} → {end}",
+      "saveSubscriptions": "保存订阅",
+      "savedSubscriptions": "项目MebiOS订阅已保存。",
+      "subscriptionsUnsavedHint": "勾选要关联的订阅。点击“保存订阅”后更改才会保存。每个订阅只能属于一个项目。",
+      "subscriptionStatus": {
+        "ACTIVE": "有效",
+        "NEW": "新值",
+        "RENEWED": "已续订",
+        "INACTIVE": "已停用",
+        "CANCELED": "已取消"
+      }
+    },
+    "kanbanMove": "移至{status}",
+    "kanbanMoveLabel": "更改状态：",
+    "productRelations": {
+      "DEVELOPMENT": "开发",
+      "IMPLEMENTATION": "实施",
+      "INTEGRATION": "集成",
+      "MAINTENANCE": "维护"
+    },
+    "statusMoved": "项目状态已更新。",
+    "statusMovingTo": "正在移至“{status}”…",
+    "statusIncoming": "正在接收项目 {name}…",
+    "statusChangeReasonTitle": "请输入状态变更原因",
+    "statusChangeReasonDescription": "“{name}”：{from} → {to}。已关闭项目需要填写原因。",
+    "statusChangeReasonConfirm": "确认状态变更",
+    "dossier": {
+      "status": {
+        "DRAFT": "草稿",
+        "SUBMITTED": "已提交",
+        "PENDING_SIGNATURE": "待签署",
+        "PENDING_CONFIRMATION": "待确认",
+        "SIGNED": "已签署",
+        "CONFIRMED": "已确认",
+        "CANCELLED": "已取消",
+        "VOIDED": "已作废",
+        "SUPERSEDED": "已被取代"
+      },
+      "missingSignedCopy": "缺少签署件",
+      "fileCount": "{count} 个文件",
+      "sign": {
+        "signedDate": "签署日期",
+        "confirmedDate": "确认日期",
+        "effectiveDate": "生效日期",
+        "confirmationMethod": "确认方式",
+        "documentSignedDate": "文件签署日期",
+        "confirmationDescription": "确认说明",
+        "methods": {
+          "SIGNED_DOCUMENT": "签署文件",
+          "EMAIL": "电子邮件",
+          "OTHER": "其他"
+        },
+        "missingSignedCopyReason": "缺少签署件的原因"
+      },
+      "files": {
+        "title": "附件",
+        "empty": "暂无附件。",
+        "pick": "选择文件",
+        "selected": "已选 {count} 个文件",
+        "noneSelected": "未选择文件",
+        "removeSelected": "移除所选文件 {name}",
+        "role": "文件角色",
+        "caption": "说明文字",
+        "roles": {
+          "DRAFT": "草稿",
+          "SIGNED_COPY": "签署件",
+          "CONFIRMATION_EVIDENCE": "确认凭证",
+          "SUPPORTING": "辅助材料"
+        },
+        "upload": "上传并附加",
+        "uploadSuccess": "已附加 {count} 个文件。",
+        "download": "下载 {name}",
+        "downloadFailed": "无法下载文件。",
+        "detach": "解除 {name} 附件",
+        "detachTitle": "解除该文件？",
+        "detachDescription": "“{name}”将从本文件中解除关联。",
+        "detachConfirm": "解除附件",
+        "detachSuccess": "文件已解除。",
+        "lockedHint": "只有文件处于草稿状态时才能解除附件。"
+      },
+      "lifecycle": {
+        "actions": {
+          "submit": "提交签署",
+          "returnToDraft": "退回草稿",
+          "cancel": "取消文件",
+          "void": "作废",
+          "replacementDraft": "创建替代草稿"
+        },
+        "reason": "原因",
+        "success": {
+          "submit": "文件已提交。",
+          "returnToDraft": "文件已退回草稿。",
+          "cancel": "文件已取消。",
+          "void": "文件已作废。",
+          "replacementDraft": "替代草稿已创建。"
+        }
+      },
+      "signPreview": {
+        "loading": "正在检查影响…",
+        "noPermission": "您无权签署/确认该文件。",
+        "blockersTitle": "无法签署",
+        "blockedTitle": "暂时无法签署",
+        "blockedNoReason": "系统暂不允许签署该文件。",
+        "warningsTitle": "请注意",
+        "impactTitle": "签署后的影响（之前 → 之后）",
+        "contractValue": "合同金额",
+        "acceptedAmount": "确认的验收金额",
+        "arrow": "变为",
+        "affectedPhases": "受影响阶段",
+        "financeChanges": "{count} 个阶段的财务数字将变化。",
+        "ready": "可以签署。"
+      },
+      "contractCorrection": {
+        "button": "更正合同",
+        "title": "更正已签合同",
+        "reason": "更正原因",
+        "noChanges": "尚未更改任何字段——仅修改需要更正的字段。",
+        "changedCount": "将提交 {count} 个变更字段。",
+        "baselineContractValue": "基准金额（不含税）",
+        "ourSignerName": "我方签署人",
+        "ourSignerTitle": "我方签署人职务",
+        "customerSignerName": "客户签署人",
+        "customerSignerTitle": "客户签署人职务",
+        "submit": "保存更正",
+        "success": "合同更正已记录。"
+      },
+      "contractSign": {
+        "button": "记录签署",
+        "title": "记录合同签署",
+        "success": "合同签署已记录。",
+        "saveFirst": "记录签署前请先保存合同更改。"
+      },
+      "contractValues": {
+        "baseline": "基准金额",
+        "addendumDelta": "补充协议调整",
+        "current": "当前金额"
+      },
+      "phaseAccept": {
+        "button": "完成验收",
+        "title": "完成阶段验收",
+        "pick": "请选择一份标记为完成本阶段范围的已签验收记录。",
+        "empty": "尚无已签验收记录完成本阶段范围。",
+        "amount": "已验收金额",
+        "submit": "确认验收",
+        "success": "阶段验收完成。"
+      },
+      "phaseReopen": {
+        "button": "重新打开验收",
+        "title": "重新打开阶段验收",
+        "reason": "重新打开原因",
+        "submit": "重新打开验收",
+        "success": "阶段验收已重新打开。"
+      }
+    },
+    "overview": {
+      "title": "项目档案概览",
+      "allocationComplete": "所有阶段均已分配",
+      "metrics": {
+        "contractValue": "当前合同（不含税）",
+        "acceptedAmount": "已确认验收",
+        "recognizedRevenue": "已确认收入",
+        "actualCost": "实际成本",
+        "remainingCost": "预计剩余成本",
+        "received": "已收现金",
+        "paid": "已付现金",
+        "forecastPnL": "当前预测损益",
+        "allocated": "分配金额"
+      },
+      "counts": {
+        "addenda": "补充协议",
+        "sows": "SOW",
+        "acceptances": "验收记录",
+        "pendingSignature": "待签署（补充协议/验收记录）"
+      }
+    },
+    "allocations": {
+      "title": "各阶段价值分配",
+      "save": "保存分配",
+      "saved": "阶段价值分配已保存。",
+      "contractValue": "合同金额",
+      "allocatedTotal": "已分配",
+      "unallocated": "未分配",
+      "complete": "已全部分配",
+      "incomplete": "未全部分配",
+      "percentOfContract": "合同金额的 {percent}%",
+      "acceptedAmount": "已验收",
+      "fields": {
+        "allocatedValue": "分配金额",
+        "reason": "变更原因（选填）"
+      }
+    },
+    "addenda": {
+      "listTitle": "合同补充协议",
+      "emptyTitle": "暂无补充协议",
+      "emptyDescription": "使用补充协议修改已签合同的金额或条款。",
+      "add": "添加补充协议",
+      "createTitle": "添加补充协议",
+      "editTitle": "编辑补充协议",
+      "viewTitle": "补充协议详情",
+      "createdSuccess": "补充协议已创建（草稿）。",
+      "updatedSuccess": "补充协议已更新。",
+      "sign": "记录签署",
+      "signTitle": "记录补充协议签署",
+      "signedSuccess": "补充协议签署已记录。",
+      "valueDelta": "金额调整",
+      "signedDate": "签署日期",
+      "effectiveDate": "生效日期",
+      "lockedHint": "只能编辑草稿状态的补充协议。",
+      "fields": {
+        "addendumNumber": "补充协议编号",
+        "title": "补充协议名称",
+        "description": "变更摘要",
+        "reason": "原因",
+        "affectsValue": "变更合同金额",
+        "valueDelta": "金额调整（+/−）",
+        "effectiveDate": "生效日期",
+        "newExpiryDate": "新的到期日"
+      }
+    },
+    "sows": {
+      "listTitle": "工作说明书（SOW）",
+      "emptyTitle": "暂无SOW",
+      "emptyDescription": "创建SOW以锁定项目或阶段的范围与交付物。",
+      "add": "添加SOW",
+      "createTitle": "添加SOW",
+      "createdSuccess": "SOW已创建（草稿版本）。",
+      "currentVersion": "当前版本",
+      "versionLabel": "v{number}",
+      "noVersion": "暂无版本",
+      "noConfirmedYet": "尚未确认",
+      "plannedStartDate": "计划开始",
+      "confirm": "确认版本 v{number}",
+      "confirmTitle": "确认SOW版本",
+      "confirmedSuccess": "SOW版本已确认。",
+      "scope": "适用范围",
+      "wholeProject": "整个项目",
+      "versionsButton": "版本与文件",
+      "versionsTitle": "SOW版本",
+      "versionsEmpty": "该SOW暂无版本。",
+      "addVersion": "添加版本",
+      "editVersion": "编辑",
+      "createVersionTitle": "添加SOW版本",
+      "editVersionTitle": "编辑版本 v{number}",
+      "versionCreatedSuccess": "SOW版本已创建（草稿）。",
+      "versionUpdatedSuccess": "SOW版本已更新。",
+      "effectiveDate": "生效日期",
+      "confirmedDate": "确认日期",
+      "autoNumber": "自动生成",
+      "fields": {
+        "number": "SOW编号",
+        "name": "SOW名称",
+        "summary": "摘要",
+        "phaseIds": "覆盖阶段",
+        "phaseIdsEmpty": "暂无阶段。",
+        "basisAddendumId": "依据补充协议",
+        "noBasisAddendum": "无依据补充协议",
+        "scopeText": "工作范围",
+        "deliverablesText": "交付物",
+        "acceptanceCriteriaText": "验收标准",
+        "outOfScopeText": "范围外事项",
+        "customerResponsibilitiesText": "客户责任",
+        "plannedStartDate": "计划开始日期",
+        "plannedEndDate": "计划结束日期"
+      }
+    },
+    "acceptances": {
+      "listTitle": "验收记录",
+      "emptyTitle": "暂无验收记录",
+      "emptyDescription": "按阶段起草验收记录，记录签署后计入已验收金额。",
+      "add": "添加记录",
+      "createTitle": "添加验收记录",
+      "editTitle": "编辑验收记录",
+      "viewTitle": "验收记录详情",
+      "createdSuccess": "验收记录已创建（草稿）。",
+      "updatedSuccess": "验收记录已更新。",
+      "sign": "记录签署",
+      "signTitle": "记录验收签署",
+      "signedSuccess": "验收签署已记录。",
+      "acceptedValueThisTime": "本次验收金额",
+      "acceptanceDate": "验收日期",
+      "phases": "阶段",
+      "linesTitle": "验收阶段",
+      "addLine": "添加阶段",
+      "removeLine": "移除阶段",
+      "lockedHint": "只能编辑草稿状态的验收记录。",
+      "fields": {
+        "number": "记录编号",
+        "name": "记录名称",
+        "acceptanceDate": "验收日期",
+        "resultSummary": "结果摘要",
+        "phaseId": "阶段",
+        "acceptedContent": "验收内容",
+        "valueKind": "金额类型",
+        "valueKindMonetary": "含金额",
+        "valueKindTechnicalOnly": "仅技术验收",
+        "acceptedValue": "已验收金额",
+        "completesPhaseScope": "完成阶段范围",
+        "sowVersionIds": "关联SOW版本",
+        "sowVersionIdsEmpty": "该阶段暂无已确认的SOW版本。",
+        "remainingIssues": "遗留问题",
+        "issueDueDate": "问题解决期限",
+        "basisAddendumIds": "依据补充协议",
+        "basisAddendumIdsEmpty": "暂无已签补充协议。"
+      }
+    },
+    "dx": {
+      "title": "数字化转型",
+      "subtitle": "政府数字化转型项目：表单、合同、阶段和财务与项目管理相同。主要客户必须是数字化转型客户。",
+      "customerRequired": "请为项目选择一个数字化转型客户。"
+    },
+    "contacts": {
+      "label": "项目联系人",
+      "tooltip": "从该客户的通讯录中选择一人或多人。取消选择仅将其从本项目移除。",
+      "placeholder": "选择联系人",
+      "selectCustomerFirst": "请先选择客户",
+      "search": "搜索姓名、职务、电话...",
+      "empty": "该客户没有联系人。请在此处或客户档案中添加。",
+      "addQuick": "快速添加联系人",
+      "needRead": "需要项目读取权限才能加载联系人。",
+      "title": "项目联系人",
+      "none": "本项目未指派联系人。"
+    }
+  },
+  "products": {
+    "initialCostForm": {
+      "amount": "初始成本"
+    },
+    "title": "MebiOS产品组合",
+    "subtitle": "管理软件产品、定价模式、产品负责人和在线演示环境",
+    "createTitle": "创建新产品",
+    "createButton": "新产品",
+    "createdSuccess": "产品创建成功！",
+    "updatedSuccess": "产品更新成功！",
+    "deletedSuccess": "产品已从组合中移除。",
+    "openDemo": "打开演示",
+    "fields": {
+      "name": "产品名称",
+      "status": "运营状态",
+      "pricingModel": "定价模式",
+      "ownerUserId": "产品负责人",
+      "demoUrl": "演示链接",
+      "description": "描述",
+      "productCol": "产品",
+      "pricingModelShort": "定价",
+      "ownerShort": "负责人",
+      "demoShort": "在线演示",
+      "updatedAtShort": "已更新",
+      "statusShort": "状态",
+      "createdAt": "创建日期",
+      "lastModifiedAt": "最后更新",
+      "industries": "行业",
+      "industriesShort": "行业",
+      "partners": "关联合作伙伴"
+    },
+    "filters": {
+      "status": "状态",
+      "pricingModel": "定价模式",
+      "ownerUserId": "产品负责人",
+      "ownerIdPlaceholder": "输入负责人用户ID",
+      "industryId": "行业"
+    },
+    "status": {
+      "Active": "有效",
+      "Development": "开发中",
+      "Beta": "Beta",
+      "Inactive": "已停用"
+    },
+    "pricing": {
+      "Subscription": "订阅制",
+      "UsageBased": "按用量",
+      "License": "永久授权",
+      "Freemium": "免费增值",
+      "Enterprise": "企业合同"
+    },
+    "sections": {
+      "generalTitle": "标识与分类",
+      "generalDescription": "商业名称、状态、定价模式和产品负责人。",
+      "detailsTitle": "说明与演示环境",
+      "detailsDescription": "核心价值主张摘要和在线演示环境链接。"
+    },
+    "hints": {
+      "namePlaceholder": "例如：Mebisoft项目管理云",
+      "demoUrlPlaceholder": "https://demo.mebisoft.vn",
+      "demoUrlHelper": "没有演示链接请留空（必须以 http:// 或 https:// 开头）。",
+      "descriptionPlaceholder": "概述业务问题和目标客户群...",
+      "ownerIdPlaceholder": "留空或输入正整数用户ID",
+      "notSet": "未设置",
+      "noOwner": "未分配",
+      "industriesHelper": "点击选择或取消；可选多个行业。全部取消则移除所有关联。",
+      "noIndustries": "行业目录为空。",
+      "industryInactive": "已停用",
+      "noIndustryLinked": "未关联行业",
+      "industryPlaceholder": "选择行业",
+      "industrySearch": "搜索行业...",
+      "addIndustry": "添加行业",
+      "industriesNoPermission": "您的账户无法读取行业目录；已关联行业保持不变。",
+      "industriesLoadError": "无法加载行业目录。",
+      "partnerPlaceholder": "选择关联合作伙伴",
+      "partnerSearch": "搜索合作伙伴...",
+      "partnersHelper": "选择活跃合作伙伴，在创建产品时立即关联（默认角色：Partner）。",
+      "noPartners": "没有可用的活跃合作伙伴。",
+      "partnersNoPermission": "您的账户无法加载合作伙伴目录。",
+      "partnersLoadError": "无法加载合作伙伴目录。"
+    },
+    "analytics": {
+      "subtitle": "按产品查看收入和关联项目",
+      "kpi": {
+        "catalog": "产品目录",
+        "catalogHint": "{active} 个活跃",
+        "revenue": "项目收入",
+        "revenueHint": "来自 {products} 个有项目的产品",
+        "linkedProjects": "关联项目",
+        "linkedProjectsHint": "涉及 {products} 个产品"
+      },
+      "matrix": {
+        "title": "各产品经营表现",
+        "subtitle": "{period} 内 {count} 个产品 — 点击产品打开详情页",
+        "modes": {
+          "revenue": "项目收入",
+          "projects": "本期项目"
+        },
+        "emptyTitle": "没有匹配的产品",
+        "emptyDescription": "调整当前筛选条件或创建新产品。",
+        "partnersCount": "{count} 个合作伙伴",
+        "tooltipRevenue": "收入：{value}",
+        "clickToOpen": "点击快速查看",
+        "sortBy": "排序方式",
+        "revenueAllTime": "累计 {value}",
+        "insightNotOperating": "已启用但尚无关联项目",
+        "ownerLabel": "负责人：{owner}",
+        "industriesLabel": "行业",
+        "viewDetail": "查看详情",
+        "projectsTotal": "共 {total} 个项目"
+      },
+      "breakdowns": {
+        "empty": "本期间无数据。",
+        "industryTitle": "按行业细分",
+        "industrySubtitle": "产品数量与项目收入",
+        "statusTitle": "按状态细分",
+        "statusSubtitle": "按运营状态统计的产品数量",
+        "productCount": "{count} 个产品"
+      }
+    },
+    "documents": {
+      "title": "产品文档",
+      "add": "添加文档",
+      "createTitle": "添加产品文档",
+      "editTitle": "编辑产品文档",
+      "types": {
+        "INTRODUCTION": "产品介绍",
+        "CONTRACT_TEMPLATE": "合同模板"
+      },
+      "fields": {
+        "type": "文档类型",
+        "displayName": "文档名称",
+        "date": "文件日期",
+        "notes": "备注",
+        "allowAiRead": "允许AI读取本文档"
+      },
+      "nameRequired": "请输入文档名称。",
+      "nameTooLong": "文档名称不得超过255个字符。",
+      "notesTooLong": "备注不得超过2000个字符。",
+      "fileRequired": "请选择文档文件。",
+      "uploadFailed": "上传未返回文件。",
+      "fileInvalidType": "不支持该文件格式。",
+      "fileTooLarge": "每个文件不得超过20 MB。",
+      "fileNameTooLong": "文件名不得超过255个字符。",
+      "saved": "产品文档已保存。",
+      "deleted": "产品文档已删除。",
+      "deleteTitle": "删除文档“{name}”？",
+      "download": "下载文件",
+      "downloadFailed": "无法下载文档。",
+      "chooseFile": "选择文件",
+      "fileHint": "PDF、Word、Excel、PowerPoint、CSV或图片；每个文件最大20 MB。每个文档对应一个文件。",
+      "empty": "暂无文档。",
+      "aiEnabled": "AI可读取本文档",
+      "aiDisabled": "AI不可读取本文档",
+      "pendingHint": "在此添加文档；文件将在创建产品时上传。",
+      "queueSave": "保存到待处理列表"
+    },
+    "logo": {
+      "title": "产品徽标",
+      "hint": "PNG、JPG、WEBP或GIF；最大5 MB。",
+      "upload": "上传徽标",
+      "replace": "更换徽标",
+      "remove": "移除徽标",
+      "invalidType": "请选择PNG、JPG、WEBP或GIF图片。",
+      "tooLarge": "徽标不得超过5 MB。",
+      "saved": "产品徽标已更新。",
+      "deleteTitle": "移除产品徽标？"
+    },
+    "retryAssets": "重试剩余项",
+    "assetsIncomplete": "产品已创建。部分文件或服务套餐尚未保存；点击“重试剩余项”继续处理本产品。请保持本页打开以保留已输入内容。"
+  },
+  "ai": {
+    "title": "AI",
+    "subtitle": "按产品跟踪AI用量与成本，设置预算和配额，并管理AI代理",
+    "tabs": {
+      "overview": "总览",
+      "products": "按产品",
+      "providers": "供应商与模型",
+      "budgets": "预算与提醒",
+      "agents": "代理"
+    },
+    "filters": {
+      "stage": "阶段",
+      "allStages": "全部阶段",
+      "provider": "供应商",
+      "allProviders": "全部供应商",
+      "product": "产品",
+      "allProducts": "全部产品",
+      "searchProduct": "按产品名称搜索...",
+      "searchTenant": "搜索客户、行业、套餐...",
+      "searchModel": "搜索供应商、模型、产品..."
+    },
+    "periods": {
+      "month": "本月",
+      "last7Days": "最近7天",
+      "last30Days": "最近30天"
+    },
+    "stages": {
+      "demo": "演示（售前）",
+      "trial": "试用",
+      "paid": "付费"
+    },
+    "budgetStatus": {
+      "within": "预算内",
+      "near": "接近上限",
+      "over": "超出预算",
+      "noBudget": "未设置预算",
+      "unused": "无AI用量"
+    },
+    "quotaStatus": {
+      "within": "正常",
+      "near": "接近上限",
+      "over": "超出配额"
+    },
+    "kpi": {
+      "productsUsingAi": "使用AI的产品",
+      "productsUsingAiHint": "{count} 个产品尚未使用AI",
+      "totalCost": "AI总成本",
+      "vsPreviousPeriod": "对比上一期间",
+      "usage": "AI请求数",
+      "usageHint": "{tokens}百万tokens · {agents} 个活跃代理",
+      "successRate": "成功率",
+      "stable": "稳定",
+      "watch": "观察",
+      "failedRequests": "≈ {count} 次失败请求"
+    },
+    "overview": {
+      "setBudget": "设置预算",
+      "dailyChart": {
+        "title": "每日AI成本",
+        "weekday": "工作日",
+        "weekend": "周末",
+        "dailyBudget": "每日预算 {value}"
+      },
+      "monthBudget": {
+        "title": "本月AI预算",
+        "subtitle": "当前筛选下产品的合计预算",
+        "forecast": "月末预测：",
+        "forecastOver": "超出 {value}",
+        "noBudget": "当前筛选下的产品未设置预算。"
+      },
+      "ranking": {
+        "title": "各产品AI成本",
+        "subtitle": "点击产品查看按模型和客户的明细"
+      },
+      "alerts": {
+        "title": "近期提醒",
+        "subtitle": "产品预算与许可套餐配额",
+        "viewAll": "查看全部"
+      }
+    },
+    "stageBreakdown": {
+      "title": "按客户阶段划分的成本",
+      "nonRevenueNote": "演示 + 试用：{value} — 尚未产生收入的AI成本。"
+    },
+    "alerts": {
+      "productOverBudget": "{product} 超出月度预算",
+      "productNearBudget": "{product} 已使用月度预算的 {percent}",
+      "tenantOverQuota": "{tenant} 超出 {plan} 套餐的AI配额",
+      "actions": {
+        "blocked": "新请求已暂停",
+        "throttled": "已限流",
+        "pendingApproval": "等待BOD批准",
+        "downgraded": "已切换到更便宜的模型"
+      }
+    },
+    "plans": {
+      "demo": "演示（售前）",
+      "trial": "试用",
+      "sme": "中小企业",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "planActions": {
+      "block": "暂停",
+      "throttle": "限制为每小时50次请求",
+      "chargeOverage": "提醒 + 收取超额费用",
+      "alertOnly": "仅提醒"
+    },
+    "overBudgetActions": {
+      "alertOnly": "仅提醒",
+      "downgradeModel": "切换到更便宜的模型",
+      "requireApproval": "提醒 + 需BOD批准",
+      "blockRequests": "暂停新请求"
+    },
+    "products": {
+      "viewDetail": "查看详情",
+      "budgetNote": "成本、请求数和tokens随所选期间和阶段变化；月度预算始终覆盖整个当月。",
+      "columns": {
+        "product": "产品",
+        "requests": "请求数",
+        "tokens": "Tokens（百万）",
+        "cost": "成本",
+        "share": "占比",
+        "change": "较上期",
+        "successRate": "成功率",
+        "monthBudget": "月度预算",
+        "status": "状态"
+      }
+    },
+    "productDetail": {
+      "editBudget": "编辑预算",
+      "overBudgetAction": "超额时：{action}",
+      "stats": {
+        "cost": "AI成本",
+        "requests": "请求数",
+        "tokens": "{value}百万tokens",
+        "successRate": "成功率",
+        "period": "{from} – {to}",
+        "monthBudget": "月度预算",
+        "budgetHint": "{used} / {budget} · 预测 {forecast}"
+      },
+      "models": {
+        "title": "按供应商/模型划分的成本",
+        "subtitle": "该产品AI成本在各模型间的分布"
+      },
+      "tenants": {
+        "title": "按客户（租户）划分的AI成本",
+        "subtitle": "与各客户许可套餐的AI配额对比"
+      },
+      "tenantColumns": {
+        "tenant": "客户",
+        "industry": "行业",
+        "stage": "阶段",
+        "plan": "许可套餐",
+        "requests": "请求数",
+        "cost": "成本",
+        "quota": "套餐配额（月）",
+        "status": "状态"
+      }
+    },
+    "providers": {
+      "total": "总成本",
+      "providerHint": "占总额 {share} · {count} 个模型",
+      "costNote": "成本 = 用量 × 配置的模型单价（按token或按分钟）。",
+      "units": {
+        "millionTokens": "{value}百万tokens",
+        "minutes": "{value} 分钟"
+      },
+      "columns": {
+        "provider": "供应商",
+        "model": "模型",
+        "products": "使用方",
+        "usage": "用量",
+        "cost": "成本",
+        "share": "占比",
+        "successRate": "成功率"
+      }
+    },
+    "budgets": {
+      "productTitle": "各产品AI预算 · {month}",
+      "forecastNote": "月末预测 = 当前成本 ÷ 已过 {elapsed} 天 × 当月共 {total} 天。",
+      "edit": "编辑",
+      "setBudget": "设置预算",
+      "columns": {
+        "product": "产品",
+        "monthlyBudget": "月度预算",
+        "used": "已使用",
+        "usage": "用量",
+        "forecast": "月末预测",
+        "status": "状态",
+        "overBudgetAction": "超出预算时"
+      },
+      "planTitle": "按许可套餐划分的AI配额",
+      "planSubtitle": "按客户（租户）应用；超额客户见各产品详情。",
+      "planColumns": {
+        "plan": "套餐",
+        "quota": "AI配额",
+        "tenants": "租户",
+        "overQuota": "超出配额",
+        "action": "超出配额时"
+      },
+      "quotaPerMonth": "{value} / 租户 / 月",
+      "quotaPerTrial": "{value} / 租户 / 试用期",
+      "overQuotaTenants": "{count} 个租户",
+      "historyTitle": "提醒历史",
+      "historySubtitle": "{month}",
+      "rules": {
+        "title": "提醒规则",
+        "subtitle": "通过通知铃铛和邮件发送",
+        "savedSuccess": "提醒规则已保存。",
+        "enabled": "开",
+        "disabled": "关"
+      }
+    },
+    "alertRules": {
+      "budget80Percent": {
+        "title": "预算达80%时提醒",
+        "description": "通知该产品的产品负责人。"
+      },
+      "budget100Percent": {
+        "title": "超出预算时提醒",
+        "description": "通知BOD和产品负责人；执行各产品的超预算操作。"
+      },
+      "forecastOverBudget": {
+        "title": "基于预测的预警",
+        "description": "当月末预测超过预算110%时。"
+      },
+      "tenantOverQuota": {
+        "title": "客户超出许可套餐配额",
+        "description": "通知该客户的客户经理。"
+      },
+      "errorRateSpike": {
+        "title": "1小时内请求错误率超过3%",
+        "description": "通知工程团队检查供应商/模型。"
+      }
+    },
+    "budgetForm": {
+      "title": "月度AI预算",
+      "savedSuccess": "AI预算已保存。",
+      "currentUsage": "本月已使用 {used}，月末预测 {forecast}。",
+      "monthlyBudget": "月度预算",
+      "overBudgetAction": "超出预算时",
+      "actionHint": "80%和100%提醒遵循提醒规则；上述操作仅在超过100%时执行。"
+    }
+  },
+  "aiAgents": {
+    "title": "AI代理编排（MebiOS）",
+    "subtitle": "管理代理角色、技能、知识库和跨组织协议",
+    "protocolPlaceholder": "MebiOS协议",
+    "protocolOrgToOrg": "组织间（跨企业）",
+    "protocolCloudIot": "云-物联网（工厂）",
+    "personaLabel": "角色：",
+    "completionLabel": "完成度：",
+    "tasksLabel": "任务：",
+    "hoursSaved": "-{hours} 小时",
+    "status": {
+      "running": "实时 • 运行中",
+      "training": "训练中",
+      "attention": "需关注"
+    },
+    "aiCost": "{model} · {cost}/月"
+  },
+  "partners": {
+    "title": "合作伙伴生态",
+    "subtitle": "与项目关联的客户、实施伙伴和供应商",
+    "createTitle": "添加合作伙伴",
+    "createButton": "添加伙伴",
+    "createdSuccess": "合作伙伴已添加。",
+    "updatedSuccess": "合作伙伴详情已保存。",
+    "deletedSuccess": "合作伙伴已从目录中移除。",
+    "fields": {
+      "name": "合作伙伴名称",
+      "partnerType": "伙伴类型",
+      "status": "状态",
+      "email": "公司邮箱",
+      "phone": "公司电话",
+      "address": "地址",
+      "notes": "备注",
+      "createdAt": "创建时间",
+      "updatedAt": "最后更新",
+      "partnerCol": "合作伙伴",
+      "contactCol": "联系人",
+      "typeShort": "类型",
+      "statusShort": "状态",
+      "createdShort": "创建时间",
+      "updatedShort": "已更新",
+      "usageCol": "产品 / 项目",
+      "representativeName": "公司代表"
+    },
+    "filters": {
+      "partnerType": "伙伴类型",
+      "status": "状态",
+      "allTypes": "全部类型",
+      "allStatuses": "全部状态",
+      "product": "产品",
+      "project": "项目",
+      "allProducts": "全部产品",
+      "allProjects": "全部项目"
+    },
+    "types": {
+      "CUSTOMER": "客户",
+      "IMPLEMENTATION": "实施伙伴",
+      "TECHNOLOGY": "技术伙伴",
+      "RESELLER": "经销商",
+      "SUPPLIER": "供应商"
+    },
+    "status": {
+      "ACTIVE": "合作中",
+      "PROSPECT": "潜在",
+      "INACTIVE": "已停止合作"
+    },
+    "sections": {
+      "generalTitle": "合作伙伴详情",
+      "generalDescription": "名称、伙伴类型和合作状态。",
+      "contactTitle": "代表与公司信息",
+      "contactDescription": "公司代表和公司基本信息。"
+    },
+    "hints": {
+      "namePlaceholder": "例如：DAT Solar股份公司",
+      "emailPlaceholder": "contact@example.com",
+      "phonePlaceholder": "例如：0900000000",
+      "addressPlaceholder": "例如：胡志明市",
+      "notesPlaceholder": "与该伙伴合作时值得了解的事项...",
+      "representativeNamePlaceholder": "例如：张伟",
+      "noRepresentative": "无代表"
+    },
+    "relations": {
+      "CUSTOMER": "客户",
+      "IMPLEMENTATION": "实施",
+      "TECHNOLOGY": "技术",
+      "RESELLER": "分销",
+      "SUPPLIER": "供应商"
+    },
+    "links": {
+      "title": "关联合作伙伴",
+      "saved": "关联合作伙伴已更新。",
+      "saveLinks": "保存关联",
+      "relation": "角色",
+      "notes": "备注",
+      "notesPlaceholder": "例如：主要伙伴，第一阶段实施",
+      "removeLink": "移除 {name}",
+      "addPartnerTitle": "添加合作伙伴",
+      "searchPartnerPlaceholder": "按名称搜索合作伙伴...",
+      "noPartnerFound": "没有匹配的合作伙伴。",
+      "noPartnerPermission": "您的账户无法读取合作伙伴目录，因此无法添加新伙伴。您仍可修改角色、备注或移除现有关联。",
+      "emptyEditing": "尚未关联合作伙伴。请在下方搜索并添加。",
+      "unsavedHint": "点击“保存关联”后更改才会保存。"
+    },
+    "sort": {
+      "label": "排序方式",
+      "updatedDesc": "最近更新",
+      "updatedAsc": "最早更新",
+      "nameAsc": "名称 A → Z",
+      "nameDesc": "名称 Z → A"
+    },
+    "searchPlaceholder": "搜索伙伴、产品或项目名称...",
+    "usage": {
+      "none": "未关联",
+      "products": "{count} 个产品",
+      "projects": "{count} 个项目",
+      "productsTitle": "产品",
+      "projectsTitle": "参与项目",
+      "noProducts": "未关联任何产品。",
+      "noProjects": "未关联任何项目。"
+    },
+    "companyReadOnlyBanner": "公司信息为只读。下方联系人目录可由有更新权限者管理。"
+  },
+  "industries": {
+    "title": "行业",
+    "subtitle": "项目和产品共用的行业目录。",
+    "createButton": "添加行业",
+    "createTitle": "添加行业",
+    "createDescription": "新行业立即可用于项目和产品。",
+    "editTitle": "编辑行业",
+    "searchPlaceholder": "按行业名称搜索...",
+    "createdSuccess": "行业已添加。",
+    "updatedSuccess": "行业已更新。",
+    "deletedSuccess": "行业已从目录中移除。",
+    "activatedSuccess": "行业已重新启用。",
+    "deactivatedSuccess": "行业已停用。",
+    "deleteTitle": "删除行业“{name}”？",
+    "deleteDescription": "该行业将从目录及已关联的项目和产品中消失。如只想暂停使用，请选择“停用”。",
+    "fields": {
+      "name": "行业名称",
+      "description": "描述",
+      "isActive": "使用中",
+      "industryCol": "行业",
+      "descriptionCol": "描述",
+      "statusCol": "状态",
+      "updatedCol": "已更新"
+    },
+    "placeholders": {
+      "name": "例如：旅游",
+      "description": "该行业的范围与解决方案类型。"
+    },
+    "hints": {
+      "isActive": "关闭即停用。已关联的项目和产品保留其关联。"
+    },
+    "status": {
+      "active": "使用中",
+      "inactive": "已停用"
+    },
+    "statusFilter": {
+      "active": "使用中",
+      "inactive": "已停用"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部状态"
+    },
+    "actions": {
+      "activate": "重新启用",
+      "deactivate": "停用"
+    }
+  },
+  "resourceRoles": {
+    "title": "项目人员配置",
+    "createButton": "添加角色",
+    "createTitle": "添加资源角色",
+    "createDescription": "新角色立即可用于项目人员配置。",
+    "editTitle": "编辑资源角色",
+    "searchPlaceholder": "按角色名称搜索...",
+    "createdSuccess": "资源角色已添加。",
+    "updatedSuccess": "资源角色已更新。",
+    "deletedSuccess": "资源角色已删除。",
+    "activatedSuccess": "角色已重新启用。",
+    "deactivatedSuccess": "角色已停用。",
+    "deleteTitle": "删除角色“{name}”？",
+    "deleteDescription": "该角色将从目录中移除。如只想在新项目中隐藏，请选择“停用”。",
+    "assignedProjects": "用于 {count} 个项目",
+    "sortOrderLabel": "顺序 {value}",
+    "costImpactWarning": "该角色用于 {count} 个项目。保存新的单位成本会重新计算这些项目的人员成本。",
+    "fields": {
+      "name": "角色名称",
+      "defaultUnitCost": "每名成员默认成本",
+      "sortOrder": "显示顺序",
+      "description": "描述",
+      "isActive": "启用"
+    },
+    "placeholders": {
+      "name": "例如：开发人员",
+      "description": "工作范围、费率确定方式..."
+    },
+    "hints": {
+      "isActive": "关闭后在新项目中隐藏。已使用的项目保留该角色和成本。"
+    },
+    "status": {
+      "active": "有效",
+      "inactive": "已停用"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部状态"
+    },
+    "actions": {
+      "activate": "重新启用",
+      "deactivate": "停用"
+    }
+  },
+  "saasCategories": {
+    "subtitle": "关联到各产品的MebiOS套餐（Free、Basic、Pro、Plus、Enterprise...）。",
+    "createButton": "添加套餐",
+    "createTitle": "添加MebiOS套餐",
+    "createDescription": "为订阅选择该产品时显示启用中的套餐。",
+    "createForProductDescription": "直接为 {product} 添加新套餐。",
+    "editTitle": "编辑MebiOS套餐",
+    "searchPlaceholder": "按套餐名称搜索...",
+    "createdSuccess": "MebiOS套餐已添加。",
+    "updatedSuccess": "MebiOS套餐已更新。",
+    "deletedSuccess": "MebiOS套餐已删除。",
+    "activatedSuccess": "套餐已重新启用。",
+    "deactivatedSuccess": "套餐已停用。",
+    "deleteTitle": "删除套餐“{name}”？",
+    "deleteDescription": "该套餐将不再出现在新订阅的选择中。现有订阅保留此名称。",
+    "sortLabel": "顺序 {order}",
+    "freePlanLabel": "免费",
+    "quickPresets": "快捷档位预设",
+    "productSectionTitle": "MebiOS套餐（{count}）",
+    "productEmptyTitle": "暂无套餐",
+    "productEmptyDescription": "添加套餐（如Free、Basic、Pro、Plus、Enterprise），以便在为该产品记录MebiOS订阅时选择。",
+    "pendingHint": "在此添加套餐；它们将与产品一起创建。",
+    "newProductName": "新产品",
+    "fields": {
+      "product": "MebiOS产品",
+      "name": "套餐名称",
+      "description": "描述",
+      "price": "标价",
+      "billingCycle": "计费周期",
+      "sortOrder": "排序顺序",
+      "isActive": "有效"
+    },
+    "placeholders": {
+      "product": "选择MebiOS产品...",
+      "name": "例如：Free、Basic、Pro、Enterprise...",
+      "description": "套餐权益、用户上限或包含功能。",
+      "sortOrder": "0"
+    },
+    "billingCycle": {
+      "MONTHLY": "按月",
+      "QUARTERLY": "按季度",
+      "YEARLY": "按年",
+      "ONE_TIME": "一次性"
+    },
+    "hints": {
+      "isActive": "关闭后在新订阅中隐藏。现有订阅保留此套餐。",
+      "productsNoAccess": "无产品目录访问权限——无法为该套餐选择产品。",
+      "monthlyEquivalent": "约合 ≈ {value}/月"
+    },
+    "status": {
+      "active": "有效",
+      "inactive": "已停用"
+    },
+    "statusFilter": {
+      "active": "有效",
+      "inactive": "已停用"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部状态"
+    },
+    "actions": {
+      "activate": "重新启用",
+      "deactivate": "停用"
+    }
+  },
+  "roles": {
+    "title": "权限",
+    "subtitle": "管理系统角色并附加模块策略。",
+    "createButton": "创建角色",
+    "createTitle": "创建新角色",
+    "editTitle": "编辑角色",
+    "searchPlaceholder": "按角色名称搜索...",
+    "createdSuccess": "角色已创建。刷新列表以获取新ID。",
+    "updatedSuccess": "角色已更新。",
+    "deletedSuccess": "角色已删除。",
+    "activatedSuccess": "角色已重新启用。",
+    "deactivatedSuccess": "角色已锁定。",
+    "deleteTitle": "删除角色“{name}”？",
+    "deleteDescription": "当仍有用户直接分配该角色时删除会失败，且SUPERADMINISTRATOR等系统角色无法删除。如只想暂停，请选择“锁定”。",
+    "fullAccessBadge": "完全访问",
+    "systemRoleBanner": "系统角色——仅可查看。不允许编辑、锁定和删除。",
+    "notFoundTitle": "无法打开该角色",
+    "notFoundDescription": "该角色不存在、已被移除，或您的账户无权查看其详情（例如系统角色）。",
+    "fields": {
+      "name": "越南语名称",
+      "nameEn": "英语名称",
+      "description": "描述",
+      "isActive": "有效",
+      "roleCol": "角色",
+      "descriptionCol": "描述",
+      "statusCol": "状态",
+      "createdCol": "创建时间"
+    },
+    "placeholders": {
+      "name": "例如：董事会 – 仅查看",
+      "nameEn": "例如：BOD Viewer",
+      "description": "该角色的职责范围与权限。"
+    },
+    "hints": {
+      "isActive": "关闭即锁定角色。仍有用户分配时后端会拒绝更改。",
+      "policiesLocked": "策略目录或角色详情加载失败——为避免清空权限，保存已锁定。",
+      "policiesNoPermission": "您的账户缺少 Role.ReadAll，无法加载策略表格。只能编辑元数据。",
+      "policiesReadOnly": "仅查看已附加策略。编辑需要 Role.Update 权限。",
+      "unmappedPolicies": "详情包含目录中缺失的策略——策略保存将保持锁定直至一致。"
+    },
+    "sections": {
+      "generalTitle": "角色详情",
+      "generalDescription": "显示名称和启用状态。",
+      "policiesTitle": "附加策略",
+      "policiesDescription": "按模块分组。ReadAll 与 Read 相互独立。保存将替换全部已选集合。",
+      "assignedPoliciesTitle": "已附加策略",
+      "assignedPoliciesDescription": "来自角色详情的策略（无勾选表格）。",
+      "systemPoliciesDescription": "完全访问——仅可查看。策略不可编辑。"
+    },
+    "policies": {
+      "selectedCount": "已选 {count} 项",
+      "emptyCatalog": "策略目录为空。",
+      "emptyAssigned": "该角色暂无策略。",
+      "moduleOther": "其他",
+      "selectModule": "选择整组",
+      "clearModule": "清除整组",
+      "rowSelected": "{selected}/{total}",
+      "actionColumns": {
+        "ReadAll": "列表",
+        "Read": "查看",
+        "Create": "添加",
+        "Update": "编辑",
+        "Delete": "删除",
+        "Export": "导出",
+        "ExecutiveRead": "经营管理",
+        "Approve": "审批",
+        "Convert": "转换",
+        "Close": "关闭",
+        "Sync": "同步",
+        "FunnelRead": "漏斗",
+        "DocumentConfirm": "确认文件",
+        "DocumentCorrect": "更正文件",
+        "FinanceUpdate": "编辑财务",
+        "Chat": "聊天"
+      },
+      "modules": {
+        "AuditLog": "系统审计日志",
+        "Dashboard": "经营 / 总览",
+        "Hr": "人力资源",
+        "Project": "项目",
+        "Product": "产品",
+        "Partner": "合作伙伴",
+        "Industry": "行业",
+        "CompanyExpense": "公司费用",
+        "CompanyExpenseCategory": "费用类别",
+        "MonthlyMetric": "月度数据",
+        "SaasSubscription": "MebiOS订阅",
+        "OrgUnit": "组织架构图",
+        "Role": "权限",
+        "User": "账户",
+        "UserGroup": "用户组",
+        "Setting": "系统设置",
+        "Menu": "菜单",
+        "AiAgent": "AI代理",
+        "Ai": "AI助手",
+        "CrmLead": "CRM线索",
+        "CrmOpportunity": "CRM商机",
+        "CrmCustomer": "CRM客户",
+        "CrmAnalytics": "CRM分析",
+        "DigitalTransformationRevenue": "数字化转型收入",
+        "AccountingDocument": "会计资料",
+        "Document": "文档",
+        "DocumentFolder": "文档文件夹"
+      },
+      "areaHint": "在左侧选择与侧边栏对应的模块，然后勾选单项操作或整个分组/模块。",
+      "areasLabel": "模块",
+      "editingFor": "正在分配权限给",
+      "selectScreen": "全选",
+      "selectArea": "选择整个模块",
+      "clearArea": "清除模块",
+      "noScreenPolicies": "该页面暂无专属权限，无需勾选；访问遵循默认规则。",
+      "catalogNote": "项目、产品、线索、商机和合作伙伴目录使用各自模块的权限。",
+      "screens": {
+        "dashboards": "查看3个总览页面（经营 · 人力 · 业务）",
+        "hr": "人力 – HRM数据",
+        "general": "业务 – 数字化转型收入",
+        "projects": "项目（总览 · 详情）",
+        "products": "MebiOS产品（总览 · 详情）",
+        "aiAgents": "AI代理",
+        "documents": "BOD销售 – 总览",
+        "documentsAi": "BOD销售 – AI聊天",
+        "crmOverview": "总览（CRM漏斗）",
+        "crmLeads": "线索",
+        "crmOpportunities": "商机",
+        "crmCustomers": "客户",
+        "crmPartners": "合作伙伴",
+        "settingsOrg": "组织与架构图",
+        "settingsAccess": "用户与权限",
+        "settingsCatalog": "项目管理与目录",
+        "dataEntry": "数据录入",
+        "settingsWorkflow": "流程与审批",
+        "settingsAudit": "日志与安全",
+        "other": "尚未归入模块的权限"
+      }
+    },
+    "status": {
+      "active": "有效",
+      "inactive": "已锁定"
+    },
+    "statusFilter": {
+      "active": "有效",
+      "inactive": "已锁定"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部状态"
+    },
+    "actions": {
+      "activate": "重新启用",
+      "deactivate": "锁定"
+    }
+  },
+  "users": {
+    "title": "账户",
+    "subtitle": "管理系统登录账户并分配角色。",
+    "createButton": "创建账户",
+    "createTitle": "创建账户",
+    "editTitle": "编辑账户",
+    "detailSubtitle": "账户 {username}",
+    "searchPlaceholder": "按邮箱、姓名或电话搜索...",
+    "systemUserBadge": "系统",
+    "systemUserBanner": "系统账户——仅可查看。后端保留其角色和状态。",
+    "disableTitle": "停用账户“{name}”？",
+    "disableDescription": "账户将变为停用状态，重新启用前无法登录。",
+    "selfChangeTitle": "更改自己账户的访问权限？",
+    "selfChangeDescription": "更改您的角色或停用当前登录账户，可能在会话刷新后撤销访问权限。继续前请确认。",
+    "deleteTitle": "删除账户“{name}”？",
+    "deleteDescription": "这是软删除：账户被停用，并记录删除时间和操作人。无法删除当前登录的账户。如只想暂停访问，请使用停用。",
+    "fields": {
+      "username": "用户名",
+      "email": "电子邮件",
+      "firstName": "名",
+      "lastName": "姓",
+      "phoneNumber": "电话号码",
+      "password": "密码",
+      "confirmPassword": "确认密码",
+      "role": "角色",
+      "status": "有效",
+      "accountCol": "账户",
+      "emailCol": "电子邮件",
+      "roleCol": "角色",
+      "statusCol": "状态"
+    },
+    "placeholders": {
+      "username": "例如：bod_viewer",
+      "email": "例如：bod.viewer@mebisoft.vn",
+      "firstName": "例如：Executive",
+      "lastName": "例如：Board",
+      "phoneNumber": "例如：0901234567",
+      "password": "至少8个字符",
+      "confirmPassword": "再次输入密码",
+      "role": "选择一个角色"
+    },
+    "hints": {
+      "username": "仅限ASCII字母、数字或下划线。创建后不可更改。",
+      "usernameReadOnly": "无法通过此API编辑用户名。",
+      "emailReadOnly": "无法通过此API编辑邮箱。",
+      "password": "8–32个字符；含大写、小写、数字、特殊字符；不含空格。",
+      "phoneNumber": "选填。若填写，须为有效的越南手机号。",
+      "status": "关闭即停用账户。保存时始终提交，避免意外重新启用。",
+      "roleNoPermission": "缺少 Role.ReadAll，无法加载可分配的角色目录。",
+      "roleCatalogError": "角色目录加载失败——为避免错误分配，创建已锁定。",
+      "roleAmbiguous": "无法从详情中唯一匹配角色——保存前请选择一个。",
+      "roleUnmatched": "详情中的角色与启用的目录角色不匹配——请重新选择。",
+      "readOnly": "仅可查看。编辑需要 User.Update 权限。"
+    },
+    "avatar": {
+      "title": "头像",
+      "hint": "PNG、JPG、WEBP或GIF；最大5 MB。选择后立即保存。",
+      "upload": "上传照片",
+      "replace": "更换照片",
+      "remove": "移除照片",
+      "invalidType": "请选择PNG、JPG、WEBP或GIF图片。",
+      "tooLarge": "照片不得超过5 MB。",
+      "saved": "头像已更新。",
+      "removed": "头像已移除。",
+      "deleteTitle": "移除头像？"
+    },
+    "sections": {
+      "accountTitle": "账户详情",
+      "accountDescription": "登录身份和基本个人信息。",
+      "accessTitle": "角色与访问",
+      "accessDescription": "每个账户仅有一个启用角色。此处无法分配 SUPERADMINISTRATOR。"
+    },
+    "status": {
+      "verified": "有效",
+      "disabled": "已停用"
+    },
+    "statusFilter": {
+      "verified": "有效",
+      "disabled": "已停用"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部状态",
+      "role": "角色",
+      "allRoles": "全部角色"
+    },
+    "actions": {
+      "enable": "重新启用",
+      "disable": "停用"
+    }
+  },
+  "saas": {
+    "title": "MebiOS",
+    "subtitle": "MebiOS产品组合的收入、客户和商业状态。",
+    "periodLabel": "期间",
+    "periodYear": "{year}年",
+    "compareLabel": "对比",
+    "statusLabel": "状态：",
+    "groupFilter": "产品组",
+    "allGroups": "全部分组",
+    "ungrouped": "未分组",
+    "other": "其他",
+    "noData": "暂无数据",
+    "tierFilter": "细分市场",
+    "tier": {
+      "all": "全部",
+      "key": "重点（≥20）",
+      "growing": "增长中（<20）"
+    },
+    "sections": {
+      "overview": "总览",
+      "pnl": "财务表现",
+      "growthAndCustomers": "结构与MebiOS增长",
+      "productList": "产品列表"
+    },
+    "pnl": {
+      "summaryTitle": "财务总览",
+      "contractValue": "总金额",
+      "collectedAmount": "累计已收",
+      "totalCost": "总成本",
+      "missingCost": "{count} 项缺少成本。",
+      "chartTitle": "回款 – 成本 – 利润",
+      "collected": "已收",
+      "revenue": "收入",
+      "portfolioMrr": "月度经常性收入（MRR）",
+      "mrrAsOf": "截至 {date}",
+      "mrr": "MRR（月）",
+      "arr": "ARR（年）",
+      "cost": "成本",
+      "grossProfit": "毛利润",
+      "profit": "利润",
+      "noData": "本期间暂无MebiOS收入数据。",
+      "noCostSource": "MebiOS成本和利润尚无后端数据源；图表仅显示实际收入。"
+    },
+    "searchPlaceholder": "搜索产品...",
+    "status": {
+      "all": "全部",
+      "active": "在售",
+      "deploying": "部署中",
+      "developing": "开发中"
+    },
+    "kpi": {
+      "label": "MebiOS产品组合KPI",
+      "products": "MebiOS产品总数",
+      "customers": "使用中客户总数",
+      "revenue": "MebiOS收入（年初至今）",
+      "mrr": "MRR（月）",
+      "arr": "ARR（年）",
+      "growth": "MebiOS收入增长（同比）",
+      "millionValue": "{value}百万",
+      "billionValue": "{value}十亿"
+    },
+    "chart": {
+      "revenueTitle": "MebiOS月度收入增长",
+      "revenueSubtitle": "柱：MebiOS收入（十亿越南盾）",
+      "revenueSeries": "MebiOS收入",
+      "growthSeries": "增长率（%）",
+      "productMixTitle": "按子系统划分的收入",
+      "revenueLabel": "收入",
+      "customerMixTitle": "客户数量",
+      "customerLabel": "客户"
+    },
+    "customerStatus": {
+      "title": "客户状态",
+      "centerLabel": "使用中",
+      "chartCaption": "按状态划分的客户数",
+      "totalUsing": "使用中客户总数：{count}",
+      "active": "活跃客户",
+      "new": "新客户",
+      "returning": "回归客户",
+      "renewal": "待续订",
+      "churned": "流失客户",
+      "short": {
+        "active": "现有",
+        "new": "新客户",
+        "renewal": "续订",
+        "churned": "已流失"
+      }
+    },
+    "card": {
+      "customers": "活跃客户",
+      "costIncomplete": "成本不完整",
+      "collectedOf": "已收 {collected} / {total}",
+      "noContract": "暂无合同",
+      "revenue": "总金额",
+      "mrr": "月度经常性收入（MRR）",
+      "arr": "ARR（年）",
+      "billion": "{value}十亿",
+      "million": "{value}百万"
+    },
+    "preview": {
+      "openDetail": "打开详情",
+      "monthlyTrendTitle": "12个月收入趋势（十亿越南盾）",
+      "group": "产品组",
+      "customers": "活跃客户",
+      "revenue": "累计收入",
+      "mrr": "MRR（月均）",
+      "margin": "利润率",
+      "version": "当前版本"
+    },
+    "list": {
+      "label": "MebiOS产品列表"
+    },
+    "empty": {
+      "title": "暂无MebiOS产品",
+      "description": "没有符合当前筛选条件的产品。"
+    },
+    "detail": {
+      "pageTitle": "MebiOS详情 – 产品详情",
+      "backToPortfolio": "MebiOS产品组合",
+      "productPicker": "产品",
+      "prev": "上一个产品",
+      "next": "下一个产品",
+      "sections": {
+        "product360": "产品360°",
+        "customer360": "客户360°",
+        "pnl": "财务360°",
+        "cashflow": "合同360°"
+      },
+      "heroLabel": "产品概览",
+      "versionBadge": "版本：{version}",
+      "kpiFinancialLabel": "产品财务指标",
+      "kpiCustomerLabel": "产品客户指标",
+      "marginDelta": "+{value} 个百分点",
+      "notFoundTitle": "未找到MebiOS产品",
+      "notFoundDescription": "该产品在当前目录中不存在。",
+      "viewCustomer360": "查看客户档案",
+      "openDoc": "打开文档",
+      "openDocToast": "正在打开示例文档组：{name}。",
+      "tabs": {
+        "overview": "总览",
+        "product": "产品",
+        "customer": "客户",
+        "pnl": "财务表现",
+        "contracts": "合同",
+        "usage": "使用情况与质量",
+        "roadmap": "版本与路线图",
+        "documents": "文档"
+      },
+      "kpi": {
+        "revenue": "累计收入",
+        "mrr": "MRR（月均）",
+        "arr": "ARR（2026）",
+        "margin": "利润率",
+        "customers": "客户总数",
+        "newCustomers": "新增（年初至今）",
+        "renewalDue": "待续订",
+        "churned": "已流失"
+      },
+      "product360": "产品信息",
+      "packages": {
+        "title": "服务套餐",
+        "monthlyTitle": "月度服务套餐",
+        "activeAccounts": "使用中账户",
+        "activeAccountsShort": "使用中",
+        "loadError": "无法加载服务套餐"
+      },
+      "fields": {
+        "group": "产品组",
+        "pricingModel": "收入模式",
+        "status": "状态"
+      },
+      "customerFilterAll": "全部",
+      "customerGroupTitle": "客户分组（点击筛选）",
+      "customer360ListTitle": "重点客户档案（客户360°）",
+      "customerCard": {
+        "plan": "套餐",
+        "expiry": "到期：{date}",
+        "contact": "公司代表"
+      },
+      "customer360": "客户档案",
+      "customer360Fields": {
+        "company": "重点客户",
+        "revenue": "收入",
+        "projects": "项目",
+        "products": "产品",
+        "since": "成为客户时间"
+      },
+      "pnlTitle": "财务表现",
+      "pnl": {
+        "revenue": "收入",
+        "totalCost": "总成本",
+        "directCost": "直接成本",
+        "opex": "运营成本",
+        "profit": "利润",
+        "margin": "利润率"
+      },
+      "cashflow": {
+        "filesUnavailable": "{count, plural, one {# 个文件不可用。} other {# 个文件不可用。}}",
+        "actualIn": "现金流入",
+        "actualOut": "现金流出",
+        "upcomingRenewal": "即将续订",
+        "docsTitle": "法律文件与PDF凭证",
+        "viewPdf": "查看PDF",
+        "fileCount": "{count} 个文件",
+        "activeStatus": "有效",
+        "confirmedStatus": "已验收",
+        "reconcilingStatus": "核对中",
+        "updatedLabel": "已更新",
+        "placeholderHint": "文档摘要预览。连接后端文档存储后，原始扫描PDF文件将直接在此显示。",
+        "docs": {
+          "contract": "订阅合同 – {name}",
+          "addendum": "定价与SLA补充协议 – {name}",
+          "acceptance": "服务验收记录 – {name}",
+          "invoice": "增值税发票与付款凭证 – {name}"
+        }
+      },
+      "revenueTitle": "月度收入",
+      "revenueSubtitle": "柱：收入（十亿越南盾）· 线：利润率（~{margin}%）",
+      "revenueSeries": "收入",
+      "packageTitle": "按套餐划分的收入",
+      "revenueLabel": "收入",
+      "mixEmpty": "{year}年无数据",
+      "industryTitle": "按经营行业划分的客户",
+      "customerHealthTitle": "产品客户健康度",
+      "contractsTitle": "合同与收入",
+      "contracts": {
+        "total": "合同总数",
+        "active": "生效合同",
+        "activeValue": "生效合同金额",
+        "revenue2026": "2026年收入（年初至今）"
+      },
+      "docsTitle": "文档与链接"
+    }
+  },
+  "projectBase": {
+    "unit": "十亿",
+    "chartUnit": "十亿越南盾",
+    "allValue": "全部",
+    "salesFilter": "销售",
+    "status": {
+      "inProgress": "进行中",
+      "completed": "已完成",
+      "delayed": "延期"
+    },
+    "health": {
+      "onTrack": "按期",
+      "atRisk": "有风险",
+      "delayed": "延期"
+    },
+    "sectors": {
+      "digital": "数字化转型",
+      "aiot": "AIoT / 水产养殖",
+      "infra": "基础设施 / AIDC",
+      "agri": "绿色农业",
+      "other": "其他"
+    },
+    "portfolio": {
+      "title": "项目",
+      "subtitle": "项目组合总览：结构、进度、财务及各项目状态。",
+      "sections": {
+        "overview": "总览",
+        "pnl": "项目财务表现",
+        "list": "项目列表"
+      },
+      "filters": {
+        "time": "期间",
+        "year": "2026年",
+        "yearOption": "{year}年",
+        "sector": "行业",
+        "client": "客户",
+        "pm": "项目经理",
+        "status": "状态"
+      },
+      "kpi": {
+        "total": "项目总数"
+      },
+      "sectorCard": {
+        "title": "项目行业",
+        "center": "项目",
+        "aria": "项目行业",
+        "empty": "无数据"
+      },
+      "financeCard": {
+        "title": "项目组合财务总览",
+        "contract": "总金额",
+        "revenue": "累计已收",
+        "cost": "总成本",
+        "grossProfit": "总利润",
+        "grossProfitNote": "（累计已收 − 总成本）",
+        "missingFinance": "{count} {count, plural, one {个项目} other {个项目}}暂无财务数据，数字不完整",
+        "noData": "无数据",
+        "currencyGroup": "币种 {currency}",
+        "marginCoverage": "利润率仅基于 {counted}/{total} 个数据完整的项目",
+        "unassignedPhases": "{count} {count, plural, one {个阶段} other {个阶段}}尚未完成，当前总计可能与图表各月之和不同",
+        "legacyPhases": "{count} {count, plural, one {个阶段} other {个阶段}}仍保留旧财务数字；请复核并确认不含增值税的实收金额"
+      },
+      "pnlCard": {
+        "title": "收入 – 成本 – 利润",
+        "aria": "按月收入、成本和利润",
+        "revenue": "收入",
+        "cost": "成本",
+        "profit": "利润",
+        "revenueCumulative": "累计收入",
+        "titleCumulative": "累计收入 – 成本 – 利润",
+        "costCumulative": "累计成本",
+        "profitCumulative": "累计利润",
+        "noData": "本期间暂无收入与成本数据。",
+        "multiCurrency": "项目组合包含多种币种，因此不绘制合并图表。请在左侧卡片查看各币种。",
+        "noMonthlyCost": "月度成本没有输入来源，图表仅显示有实际数据的点。"
+      },
+      "statusCard": {
+        "title": "项目状态",
+        "center": "项目",
+        "aria": "项目状态",
+        "other": "其他"
+      },
+      "list": {
+        "title": "项目列表",
+        "tabAll": "全部",
+        "empty": "该状态下没有项目。",
+        "contract": "金额",
+        "revenue": "已收",
+        "cost": "成本",
+        "profit": "利润",
+        "noCustomer": "未关联客户",
+        "customerGroup": "{customer}（{count, plural, one {# 个项目} other {# 个项目}}）",
+        "noIndustry": "未分类",
+        "provinceGroup": "{province}（{count, plural, one {# 个项目} other {# 个项目}}）",
+        "noProvince": "无省份",
+        "quarterGroup": "第{quarter}季度（{count, plural, one {# 个项目} other {# 个项目}}）",
+        "quarterLabel": "第{quarter}季度",
+        "noStartDateGroup": "无开始日期（{count, plural, one {# 个项目} other {# 个项目}}）",
+        "noStartDateLabel": "无开始日期",
+        "projectCount": "{count, plural, one {# 个项目} other {# 个项目}}",
+        "collapsedBadge": "已收起",
+        "pageSummary": "第 {page}/{totalPages} 页 · {total} 个项目",
+        "prevPage": "上一页",
+        "nextPage": "下一页"
+      },
+      "customerCard": {
+        "title": "按客户划分的项目",
+        "others": "其他（{count}）",
+        "none": "无客户"
+      },
+      "dxTitle": "数字化转型",
+      "provinceRevenueCard": {
+        "title": "按省份划分的收入",
+        "aria": "按省份划分的收入",
+        "center": "收入"
+      },
+      "dxIndustryRevenueCard": {
+        "title": "按行业划分的收入",
+        "aria": "按行业划分的收入"
+      },
+      "dxProvinceProjectsCard": {
+        "title": "按省份划分的项目",
+        "aria": "按省份划分的项目"
+      }
+    },
+    "detail": {
+      "title": "项目详情",
+      "subtitle": "360°项目档案：客户、团队、财务、验收和文档。",
+      "backToPortfolio": "项目组合",
+      "pick": "项目",
+      "prev": "上一个项目",
+      "next": "下一个项目",
+      "notFound": "未找到项目。",
+      "sections": {
+        "project360": "项目360°",
+        "customer360": "客户360°",
+        "pnl": "项目财务表现",
+        "cashflow": "现金流",
+        "finance360": "财务360°",
+        "contract360": "合同360°"
+      },
+      "head": {
+        "client": "客户：{value}",
+        "days": "{start} – {end}（{days} 天）",
+        "type": "类型：{value}",
+        "pm": "项目经理：{value}"
+      },
+      "customer": {
+        "title": "客户信息",
+        "segment": "所属领域",
+        "address": "总部",
+        "representative": "公司代表",
+        "none": "该项目尚无客户。请在“项目管理 → 基本信息”中关联。",
+        "province": "省份"
+      },
+      "relation": {
+        "title": "客户合计",
+        "projects": "项目",
+        "totalValue": "总金额",
+        "recognizedRevenue": "已确认收入",
+        "receivable": "应收账款（AR）",
+        "totalCollected": "累计已收",
+        "totalCost": "总成本",
+        "totalProfit": "总利润"
+      },
+      "clientPortfolio": {
+        "title": "客户项目",
+        "center": "总金额",
+        "aria": "按合同金额划分的项目",
+        "noData": "合同金额数据不足，无法绘制图表。"
+      },
+      "p360": {
+        "title": "项目360 – {name}",
+        "cardTitle": "项目信息",
+        "name": "项目名称",
+        "client": "客户名称",
+        "pm": "项目经理",
+        "goal": "项目目标",
+        "value": "金额",
+        "form": "合作方式",
+        "period": "时间线",
+        "status": "状态",
+        "periodValue": "{start} – {end}（{days} 天）",
+        "sales": "销售负责人",
+        "periodNoDays": "{start} – {end}",
+        "industry": "行业",
+        "representative": "公司代表"
+      },
+      "team": {
+        "title": "项目团队（{count} 人）",
+        "center": "人数",
+        "aria": "按角色划分的团队",
+        "titleNoCount": "项目团队结构",
+        "incomplete": "尚未录入人员配置（已录入 {known} 名成员）。请在“系统配置 → 项目管理 → 打开项目 → 人员配置”中录入。"
+      },
+      "workstream": {
+        "title": "工作流 / 交付产品",
+        "empty": "本项目尚未关联产品或阶段。",
+        "fromPhases": "尚未关联产品——显示项目阶段。",
+        "phaseTag": "阶段 ·"
+      },
+      "pnl": {
+        "title": "项目财务表现",
+        "contract": "合同金额",
+        "revenue": "已确认收入",
+        "cost": "总成本",
+        "grossProfit": "毛利润",
+        "margin": "利润率",
+        "chartTitle": "收入 – 成本 – 利润（累计）",
+        "aria": "按月累计收入、成本和利润",
+        "revenueLegend": "收入",
+        "costLegend": "成本",
+        "profitLegend": "利润",
+        "noData": "本年度暂无累计财务数据。",
+        "unassigned": "{count} {count, plural, one {个阶段} other {个阶段}}没有验收日期或收款日期，因此只计入当前总计，不计入任何月份。"
+      },
+      "costs": {
+        "title": "成本结构",
+        "center": "成本",
+        "aria": "项目成本结构",
+        "groups": {
+          "staff": "员工",
+          "infra": "基础设施与云",
+          "device": "设备与物联网",
+          "outsource": "外包",
+          "operation": "运营",
+          "commission": "佣金",
+          "other": "其他"
+        },
+        "incomplete": "成本组尚未全部录入。请在“项目管理 → 基本信息与财务 标签页 → 成本结构”中录入。",
+        "suggestedLabel": "{name}（建议值）"
+      },
+      "acceptance": {
+        "title": "验收与付款",
+        "receivable": "阶段应收款：{amount}",
+        "empty": "本项目尚无验收阶段。",
+        "overdue": "付款逾期"
+      },
+      "cash": {
+        "title": "项目现金流",
+        "barTitle": "项目月度现金流入与流出",
+        "barAria": "项目月度现金流入流出柱状图",
+        "actualIn": "现金流入",
+        "actualOut": "现金流出",
+        "remainingIn": "剩余应收款",
+        "total": "总金额",
+        "cumulativeNote": "每根柱仅代表当月。没有数据的月份留空。",
+        "overCollected": "超出合同收款：{amount}",
+        "noData": "本年度暂无现金流入/流出数据。"
+      },
+      "docs": {
+        "title": "法律文件与PDF凭证",
+        "viewPdf": "查看PDF",
+        "fileCount": "{count} 个文件",
+        "fileCountLabel": "文档数量",
+        "signed": "已签署",
+        "confirmed": "已确认",
+        "reconciling": "核对中",
+        "updatedLabel": "已更新",
+        "empty": "本项目暂无文档。",
+        "openFailed": "无法打开文件，请稍后重试。",
+        "kind": {
+          "CONTRACT": "合同",
+          "ADDENDUM": "补充协议",
+          "SOW": "SoW",
+          "ACCEPTANCE": "验收"
+        }
+      },
+      "noData": "暂无数据",
+      "empty": "暂无可显示的项目。请在“系统配置 → 目录 → 项目管理”中创建。",
+      "warnings": {
+        "CONTRACT_MISSING": "项目没有合同信息。",
+        "CUSTOMER_MISSING": "项目没有客户。",
+        "FINANCE_INCOMPLETE": "一个或多个阶段缺少合同金额、已收金额或成本。",
+        "PHASE_VALUES_DIFFER_FROM_CONTRACT": "阶段分配金额之和尚未等于合同金额。",
+        "GENERAL_FINANCE_UNALLOCATED_ONLY": "项目有一条未分配到任何阶段的通用财务记录。",
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "部分阶段仍使用旧财务模型。请打开“合同与阶段”标签页复核并输入不含增值税的实收金额。",
+        "MONTHLY_COST_AND_PAID_AMOUNT_UNAVAILABLE": "月度成本和已付金额尚不可用（仅录入了阶段收款），因此月度成本/已付列可能为空。"
+      },
+      "dxTitle": "数字化转型详情",
+      "progress": {
+        "title": "进度",
+        "phasesAria": "项目阶段",
+        "planned": "计划",
+        "actual": "实际",
+        "aria": "项目五个里程碑",
+        "states": {
+          "done": "已完成",
+          "current": "进行中",
+          "pending": "未开始"
+        },
+        "steps": {
+          "kickoff": "启动",
+          "finalRequirement": "最终需求",
+          "develop": "开发",
+          "uat": "UAT",
+          "golive": "上线"
+        }
+      },
+      "finance": {
+        "overviewTitle": "总览",
+        "value": "金额",
+        "collected": "已收",
+        "cost": "成本",
+        "profit": "利润",
+        "efficiencyTitle": "效益",
+        "aria": "按月累计成本、预计利润和已收金额",
+        "costLegend": "成本",
+        "profitLegend": "预计利润",
+        "collectedLegend": "已收",
+        "valueLine": "项目金额",
+        "noData": "本年度无累计成本数据。"
+      },
+      "contract": {
+        "docsTitle": "文档",
+        "sow": "SOW",
+        "contractDocs": "合同文件",
+        "updated": "更新日期",
+        "viewFile": "查看文件",
+        "downloadFile": "下载文件",
+        "groupEmpty": "暂无文档。",
+        "kind": {
+          "CONTRACT": "合同",
+          "ADDENDUM": "合同补充协议",
+          "SOW": "SOW",
+          "ACCEPTANCE": "验收记录",
+          "LIQUIDATION": "清算记录",
+          "INVOICE": "发票",
+          "PAYMENT_REQUEST": "付款申请"
+        }
+      }
+    },
+    "provinceFilter": "省份"
+  },
+  "companyExpenses": {
+    "subtitle": "按类别和期间录入公司费用——经营总览中“成本结构”的数据来源。",
+    "tabs": {
+      "expenses": "费用数据",
+      "categories": "类别目录"
+    },
+    "manageCategories": "管理类别",
+    "categories": {
+      "subtitle": "管理年度表格和成本结构使用的费用类别目录。",
+      "createButton": "添加类别",
+      "createTitle": "添加费用类别",
+      "createDescription": "新类别立即可在年度表格中使用。",
+      "editTitle": "编辑费用类别",
+      "searchPlaceholder": "按名称搜索...",
+      "createdSuccess": "费用类别已添加。",
+      "updatedSuccess": "费用类别已更新。",
+      "deletedSuccess": "费用类别已从目录中移除。",
+      "activatedSuccess": "费用类别已重新启用。",
+      "deactivatedSuccess": "费用类别已停用。",
+      "deleteTitle": "删除类别“{name}”？",
+      "deleteDescription": "该类别将从目录及关联费用记录中消失。如只想暂时停用，请选择“停用”。",
+      "sortOrderLabel": "显示顺序：{value}",
+      "noReadPermission": "您的账户无法查看费用类别目录。",
+      "fields": {
+        "name": "类别名称",
+        "sortOrder": "显示顺序",
+        "isActive": "有效"
+      },
+      "placeholders": {
+        "name": "例如：人员"
+      },
+      "hints": {
+        "isActive": "关闭即停用。关联的费用记录保留其关联。"
+      },
+      "status": {
+        "active": "有效",
+        "inactive": "已停用"
+      },
+      "filters": {
+        "status": "状态",
+        "allStatuses": "全部状态"
+      },
+      "actions": {
+        "activate": "重新启用",
+        "deactivate": "停用"
+      }
+    },
+    "createButton": "添加费用",
+    "createTitle": "添加费用",
+    "createDescription": "每个类别在每个期间只能有一条记录。",
+    "editTitle": "编辑费用",
+    "createdSuccess": "费用已添加。",
+    "updatedSuccess": "费用已更新。",
+    "deletedSuccess": "费用已删除。",
+    "deleteTitle": "删除“{category}”费用 — {period}？",
+    "deleteDescription": "该数字将不再计入成本结构。此操作无法撤销。",
+    "notEntered": "未录入",
+    "summaryTitle": "成本结构",
+    "noSummary": "所选期间无数据。",
+    "totalLabel": "费用总额",
+    "yearOption": "{year}年",
+    "monthOption": "{month}月",
+    "monthShort": "{month}月",
+    "monthHeader": "月",
+    "gridTitle": "{year}年费用",
+    "gridHint": "录入全部5类 × 12个月。空白 = 未录入；0 = 无费用。“其他”有金额时必须填写备注。",
+    "gridLoadError": "无法加载年度费用表格。",
+    "retry": "重试",
+    "rowTotal": "类别合计",
+    "colTotal": "月度合计",
+    "saveChanges": "保存更改（{count}）",
+    "saveChangesIdle": "保存更改",
+    "discardChanges": "放弃更改",
+    "batchSavedSuccess": "已保存 {count} 个费用单元格。",
+    "batchSavedPartial": "{failed}/{total} 个单元格保存失败。数据已刷新。",
+    "otherNotesRequired": "“其他”有金额时必须填写备注（使用单元格上的备注图标）。",
+    "notesForCell": "备注 — {category} · {year}年{month}月",
+    "noCreatePermission": "您无权添加费用。",
+    "noUpdatePermission": "您无权编辑现有费用。",
+    "filters": {
+      "year": "年",
+      "allYears": "全部年份",
+      "category": "类别",
+      "allCategories": "全部类别",
+      "month": "月",
+      "allMonths": "全部月份"
+    },
+    "periodLabel": {
+      "MONTH": "{year}年{month}月",
+      "YEAR": "{year}年"
+    },
+    "periodType": {
+      "MONTH": "按月",
+      "YEAR": "仅按年记录"
+    },
+    "category": {
+      "PERSONNEL": "人员",
+      "INFRASTRUCTURE_CLOUD": "基础设施与云",
+      "EQUIPMENT_IOT": "设备与物联网",
+      "OPERATIONS": "运营",
+      "OTHER": "其他"
+    },
+    "fields": {
+      "periodType": "期间类型",
+      "year": "年",
+      "month": "月",
+      "category": "类别",
+      "amount": "金额（越南盾）",
+      "notes": "备注"
+    },
+    "hints": {
+      "amount": "尚未录入请留空。填0表示确认本期无费用。"
+    },
+    "placeholders": {
+      "notes": "费用用途（“其他”有金额时必填）。"
+    },
+    "monthlyTitle": "月度费用",
+    "history": {
+      "created": "添加于 {time}",
+      "modified": "编辑于 {time}"
+    },
+    "saveRow": "保存费用",
+    "columns": {
+      "category": "类别与期间",
+      "categoryShort": "类别",
+      "amount": "金额",
+      "notes": "备注",
+      "history": "历史"
+    }
+  },
+  "crm": {
+    "breadcrumbRoot": "合作伙伴与客户",
+    "subNav": {
+      "overview": "总览",
+      "leads": "线索",
+      "opportunities": "商机与销售管线",
+      "customers": "客户",
+      "partners": "合作伙伴"
+    },
+    "common": {
+      "noOwner": "尚无负责人",
+      "all": "全部",
+      "filter": "筛选",
+      "filterWithCount": "筛选（{count}）",
+      "openDetail": "打开详情",
+      "autofill": "自动填充示例",
+      "noneOption": "无",
+      "selfDefaultOption": "默认（当前账户）"
+    },
+    "notFound": {
+      "title": "未找到记录",
+      "description": "请求的记录不存在或已被删除。"
+    },
+    "tooltips": {
+      "billingCycle": "客户支付MebiOS订阅的频率。选择“按套餐 / 自动”让系统根据所选套餐计算。",
+      "closedAt": "商机结束日期。赢单时，实施费用按该日期计入。",
+      "convertPartner": "留空则保持线索当前客户。草稿客户在商机赢单时变为启用。",
+      "customerIndustry": "客户行业，用于MebiOS页面的“按行业划分的客户”区块。",
+      "customerProvince": "数字化转型客户所在省份，用于“按省份划分的收入”和“按省份划分的项目”区块。",
+      "customerStatus": "草稿：由线索自动创建；商机赢单时变为启用。",
+      "expectedValue": "商机成功时的预计合同金额。与概率结合计算加权金额。",
+      "finalValue": "赢单时的实际合同金额；可能与原预计金额不同。",
+      "implementationCost": "该MebiOS客户的实施费用，按赢单日期计入MebiOS页面的成本。",
+      "leadIndustry": "线索的行业。如果线索创建新（草稿）客户，第一个行业会分配给该客户。",
+      "leadNeed": "客户需求：项目、MebiOS、数字化转型或其他。对新客户，选择带省份的数字化转型会自动创建政府客户（草稿）。",
+      "leadPartner": "选择现有CRM客户。留空则按公司名称创建新的草稿客户。",
+      "leadProvince": "用于数字化转型需求：系统为所选省份创建政府客户（草稿）。",
+      "leadStatus": "线索处理状态，用于“合作伙伴与客户”页面的“线索结构”区块。",
+      "mrr": "MRR：每月收取的订阅收入（月度经常性收入）。",
+      "needDescription": "客户需求：项目、MebiOS、数字化转型或其他。",
+      "oppPartner": "商机客户；必须是现有CRM客户。",
+      "opportunityType": "新业务：向从未购买过的客户销售。交叉销售：向现有客户销售其他产品/服务。追加销售：升级或扩展客户已在使用的内容。",
+      "owner": "负责跟进该记录的人员。",
+      "priority": "线索处理优先级：高、中、低。高优先级线索显示在“优先线索”区块。",
+      "probability": "赢单可能性，0到100的整数（%）。加权金额 = 预计金额 × 概率。",
+      "source": "线索来源渠道：网站、推荐、活动、导入、OCR…",
+      "stage": "销售进展：需求调研 → 方案提议 → 已发报价 → 谈判。最终结果（赢单/丢单）在关闭商机时选择。"
+    },
+    "enums": {
+      "leadSource": {
+        "WEBSITE": "网站",
+        "MANUAL": "手动",
+        "IMPORT": "导入",
+        "OCR": "OCR",
+        "REFERRAL": "推荐",
+        "EVENT": "活动",
+        "OTHER": "其他"
+      },
+      "priority": {
+        "HIGH": "高",
+        "MEDIUM": "中",
+        "LOW": "低"
+      },
+      "leadStatus": {
+        "NEW": "新建",
+        "CONTACTED": "已联系",
+        "QUALIFIED": "已确认资格",
+        "CONVERTED": "已转换",
+        "DISQUALIFIED": "不合格"
+      },
+      "leadConversion": {
+        "opty": "转为商机",
+        "won": "转为赢单",
+        "lost": "商机 · 丢单"
+      },
+      "leadNeed": {
+        "PROJECT": "项目",
+        "SAAS": "MebiOS",
+        "DIGITAL_TRANSFORMATION": "数字化转型",
+        "OTHER": "其他"
+      },
+      "opportunityType": {
+        "NEW_BUSINESS": "新业务",
+        "CROSS_SELL": "交叉销售",
+        "UPSELL": "追加销售"
+      },
+      "stage": {
+        "DISCOVERY": "需求调研",
+        "PROPOSAL": "方案提议",
+        "QUOTATION": "已发报价",
+        "NEGOTIATION": "谈判",
+        "CLOSED_WON": "赢单",
+        "CLOSED_LOST": "丢单"
+      },
+      "workflowStep": {
+        "QUALIFY": "调研",
+        "PROPOSAL": "提案",
+        "NEGOTIATE": "谈判",
+        "CONTRACT": "赢单"
+      }
+    },
+    "overview": {
+      "title": "合作伙伴与客户",
+      "subtitle": "面向董事会的销售漏斗总览、商机和客户组合。",
+      "kpiAria": "合作伙伴与客户经营指标",
+      "filterTitle": "筛选转化漏斗",
+      "filters": {
+        "fromDate": "开始日期",
+        "toDate": "结束日期"
+      },
+      "kpi": {
+        "leads": "线索",
+        "leadToOpty": "转化为商机：{rate}%",
+        "opportunities": "商机",
+        "optyToCustomer": "成交为客户：{rate}%",
+        "customers": "现有客户",
+        "newCustomers": "+{count} 位新客户",
+        "pipelineValue": "预计商机金额",
+        "weightedPipeline": "加权：{value}",
+        "wonValue": "赢单金额",
+        "wonCount": "{won} 赢单 · {lost} 丢单 · {projects} 个项目 · {saas} MebiOS"
+      },
+      "funnel": {
+        "title": "转化漏斗（总计）",
+        "leads": "线索",
+        "opportunities": "商机",
+        "customers": "客户",
+        "won": "赢单",
+        "steps": {
+          "leadToOpty": "线索 → 商机",
+          "optyToWon": "商机 → 赢单",
+          "leadToWon": "线索 → 赢单"
+        },
+        "note": "转化率按所选报告期间计算。"
+      },
+      "trend": {
+        "title": "月度转化漏斗"
+      },
+      "priorityLeads": {
+        "title": "优先线索",
+        "viewAll": "查看全部",
+        "empty": "暂无高优先级线索。"
+      },
+      "portfolio": {
+        "title": "客户组合",
+        "total": "客户总数",
+        "new": "新客户",
+        "newValue": "+{count}",
+        "open": "打开客户组合"
+      },
+      "conversion": {
+        "title": "转化与管线表现",
+        "convertedLeads": "已转化线索",
+        "openPipeline": "进行中商机",
+        "weightedValue": "加权管线",
+        "wonLost": "成交结果"
+      },
+      "statusBreakdown": {
+        "title": "线索 · 商机 · 客户结构",
+        "leads": "线索结构",
+        "opportunities": "商机结构",
+        "customers": "客户结构",
+        "leadsCenter": "线索",
+        "opportunitiesCenter": "商机",
+        "leadStatuses": {
+          "NEW": "新值",
+          "CONTACTED": "已联系",
+          "QUALIFIED": "已确认资格",
+          "DISQUALIFIED": "不合格",
+          "CONVERTED": "已转换"
+        },
+        "opportunityStages": {
+          "DISCOVERY": "需求调研",
+          "PROPOSAL": "方案提议",
+          "QUOTATION": "已发报价",
+          "NEGOTIATION": "谈判",
+          "CLOSED_WON": "赢单",
+          "CLOSED_LOST": "丢单"
+        },
+        "customersCenter": "客户"
+      }
+    },
+    "leads": {
+      "title": "线索",
+      "subtitle": "获取来访需求、确定重点客户优先级并转化为商机。",
+      "detailTitle": "线索详情",
+      "searchPlaceholder": "按公司、联系人、邮箱、电话搜索...",
+      "createButton": "创建线索",
+      "createTitle": "创建新线索",
+      "createDescription": "选择现有客户，或留空自动创建草稿客户（DRAFT）。",
+      "editTitle": "编辑线索",
+      "filterTitle": "筛选线索",
+      "sort": {
+        "label": "排序",
+        "createdNewest": "最新创建",
+        "createdOldest": "最早创建",
+        "updatedNewest": "最近更新",
+        "valueHighest": "预计金额最高",
+        "convertedNewest": "最近转化"
+      },
+      "emptyTitle": "未找到线索",
+      "emptyDescription": "没有符合当前筛选条件的线索。",
+      "backToList": "返回线索列表",
+      "quickCall": "致电",
+      "quickEmail": "发送邮件",
+      "classificationSection": "分类",
+      "needAndNotes": "需求与备注",
+      "linkedOpportunities": "已转化的商机",
+      "noOpportunities": "该线索尚未转化为任何商机。",
+      "convertButton": "转为商机",
+      "convertTitle": "线索转为商机",
+      "convertSubmit": "确认转换",
+      "convertSuccess": "线索已成功转为商机。",
+      "convertSuccessActivated": "已转为商机，客户已启用为正式状态。",
+      "convertToCustomerButton": "转为客户",
+      "convertToCustomerTitle": "线索转为客户",
+      "convertToCustomerSubmit": "确认转为客户",
+      "convertToCustomerSuccess": "线索已成功转为客户。",
+      "convertedLockedNotice": "该线索已转为商机，只能编辑名称，且不能删除。商机名称跟随线索名称。",
+      "renameButton": "重命名",
+      "renameTitle": "重命名线索",
+      "createSuccess": "线索创建成功。",
+      "createSuccessWithDraft": "线索已创建，并关联草稿客户（DRAFT）。",
+      "updateSuccess": "线索更新成功。",
+      "deleteTitle": "删除线索？",
+      "deleteDescription": "确定要删除线索“{name}”吗？此操作无法撤销。",
+      "deleteSuccess": "线索删除成功。",
+      "duplicateTitle": "可能重复的线索",
+      "duplicateDescription": "已存在同名公司或邮箱的线索。仍要创建吗？",
+      "duplicateConfirm": "仍然创建",
+      "fields": {
+        "name": "线索名称",
+        "companyName": "公司名称",
+        "contactName": "联系人",
+        "email": "电子邮件",
+        "phone": "电话",
+        "source": "来源",
+        "priority": "优先级",
+        "status": "状态",
+        "industry": "行业",
+        "owner": "负责人",
+        "partner": "CRM客户",
+        "project": "关联项目",
+        "needDescription": "需求类型",
+        "notes": "备注",
+        "finalValue": "成交合同金额",
+        "closedAt": "成交日期",
+        "createdAt": "创建时间",
+        "updatedAt": "最后更新",
+        "createdAtLead": "线索创建日期",
+        "convertedAt": "转为商机日期"
+      },
+      "sections": {
+        "customerInfo": "客户信息",
+        "customerInfoNewDesc": "这些字段保存到草稿客户档案，转换时启用。",
+        "customerInfoExistingDesc": "关联到现有客户——详情从客户档案填入，并可编辑。",
+        "customerDraftBadge": "保存到客户",
+        "customerLinkedBadge": "现有客户",
+        "leadInfo": "线索详情"
+      },
+      "placeholders": {
+        "name": "例如：为连锁零售实施CRM...",
+        "partner": "选择CRM客户...",
+        "partnerNewDraft": "新客户（自动创建草稿）",
+        "keepCurrentPartner": "保持线索当前客户"
+      },
+      "partnerRetired": "{name}（已停用）",
+      "hints": {
+        "partnerRequired": "必须先选择一个CRM客户（isCustomer）。",
+        "partnerSelected": "详情来自 {name} 档案。此处修改仅更改本线索，不改客户档案。",
+        "partnerNewDraft": "将自动创建草稿客户（DRAFT），转换时启用。",
+        "partnerDraftSync": "关联到草稿客户——本线索的更新会自动同步到草稿。",
+        "provinceForDt": "选择数字化转型的省份以自动创建政府草稿客户。",
+        "companyNameFromProvince": "选填——留空则使用所选省份名称。",
+        "convertKeepPartner": "留空则保持当前客户（{name}）。草稿客户在商机赢单时变为启用。",
+        "partnerNoAccess": "无CRM客户访问权限——无法创建线索。",
+        "needDescription": "当一个客户有多条线索时，请清楚描述需求。",
+        "inheritFromCustomer": "选填——留空则沿用所选客户的信息。",
+        "industryPlaceholder": "选择行业",
+        "industrySearch": "搜索行业...",
+        "industryEmpty": "行业目录为空。",
+        "industryInheritFromCustomer": "留空则继承所选客户的全部行业。第一个为主要行业。",
+        "industryPrimary": "可选择多个行业。第一个为主要行业（用于图表）。",
+        "convertedAtSync": "修改此项也会更新来源商机的创建日期和月度图表。"
+      },
+      "kpiAria": "线索总览指标",
+      "kpi": {
+        "converted": "已转为商机",
+        "conversionRate": "线索 → 商机转化率"
+      },
+      "openConvertedOpportunity": "打开转化后的商机",
+      "editDatesButton": "编辑日期",
+      "datesTitle": "编辑线索日期",
+      "datesUpdateSuccess": "线索日期已更新。",
+      "companyInfoSection": "线索与公司信息",
+      "representativeSection": "公司代表",
+      "companyContactsSection": "公司联系人",
+      "noLinkedCompany": "该线索未关联CRM客户。"
+    },
+    "opportunities": {
+      "saasCostForm": {
+        "amount": "实施费用",
+        "note": "实施费用备注",
+        "unavailable": "赢单时暂不支持录入费用。"
+      },
+      "title": "商机与销售管线",
+      "closedWonTitle": "赢单",
+      "closedWonEmptyTitle": "暂无赢单商机",
+      "closedWonEmptyDescription": "赢单商机将显示在此。",
+      "subtitle": "在4个进行中阶段管理交易，拖动推进阶段并签订合同。",
+      "detailTitle": "商机详情",
+      "searchPlaceholder": "按商机名称、客户搜索...",
+      "createButton": "创建商机",
+      "createTitle": "创建新商机",
+      "createDescription": "向管线看板添加新交易。",
+      "editTitle": "编辑商机",
+      "renameButton": "重命名",
+      "renameTitle": "重命名商机",
+      "filterTitle": "筛选商机",
+      "kpiAria": "管线汇总指标",
+      "kpi": {
+        "openCount": "进行中商机",
+        "totalValue": "管线总金额",
+        "weightedValue": "加权管线金额"
+      },
+      "weightedShort": "加权：{value}",
+      "emptyTitle": "没有进行中的商机",
+      "emptyDescription": "创建新商机或转化现有线索。",
+      "backToList": "返回管线",
+      "workflowTitle": "交易流程进度",
+      "quickMoveStage": "快速移动阶段",
+      "infoSection": "商机详情",
+      "stageHistoryTitle": "阶段历史",
+      "noStageHistory": "尚无阶段变更记录。",
+      "stageUpdated": "商机阶段已更新。",
+      "createSuccess": "商机创建成功。",
+      "updateSuccess": "商机更新成功。",
+      "deleteTitle": "删除商机？",
+      "deleteDescription": "确定要删除商机“{name}”吗？",
+      "deleteSuccess": "商机删除成功。",
+      "closeWonButton": "赢单",
+      "closeWonTitle": "商机赢单关闭",
+      "closeWonSubmit": "确认赢单",
+      "contactsRetry": "继续保存联系人",
+      "contactsPending": "赢单已成功。请保存项目联系人以完成；成交信息已锁定。如果关闭本表单，请在项目中更新联系人，不要再次关闭商机。",
+      "contactsPermission": "此处选择联系人需要项目读取和更新权限。您仍可关闭商机，稍后再添加项目联系人。",
+      "closeWonSuccess": "商机已赢单关闭。",
+      "closeWonCreated": "商机赢单，客户“{name}”已自动创建。",
+      "closeWonPartnerActivated": "客户“{name}”已启用（ACTIVE）。",
+      "closeWonProjectCreated": "赢单并创建项目“{name}”（已计划）。",
+      "closeWonProjectLinked": "赢单并关联到现有项目。",
+      "closeWonSaasCreated": "赢单并创建MebiOS订阅“{name}”。",
+      "projectCreateNew": "创建新项目（PLANNED）",
+      "saasSection": "关联的MebiOS订阅",
+      "saasStatus": {
+        "NEW": "新值",
+        "ACTIVE": "有效"
+      },
+      "placeholders": {
+        "province": "选择省份",
+        "saasProduct": "选择MebiOS产品",
+        "saasCategory": "选择套餐",
+        "billingCycle": "按套餐 / 自动"
+      },
+      "validation": {
+        "saasProductRequired": "关闭MebiOS商机时请选择MebiOS产品。",
+        "saasCategoryRequired": "关闭MebiOS商机时请选择MebiOS套餐。",
+        "provinceRequired": "选择省份以在合作伙伴上启用数字化转型。"
+      },
+      "hints": {
+        "closeWonCustomer": "客户：{name} — 已在商机上关联。",
+        "closeWonNeed": "需求类型：{need}。",
+        "saasMode": "MRR/计费周期留空，由后端根据套餐或成交金额计算。",
+        "createdAtSync": "修改此项也会更新来源线索的转化日期和月度图表。",
+        "closedAtSync": "修改成交日期会更新阶段历史和MebiOS合同签署日期（如有）。",
+        "projectMode": "默认创建新项目。仅在需要重新关联时选择现有项目。"
+      },
+      "closeLostButton": "丢单",
+      "closeLostTitle": "商机丢单关闭",
+      "closeLostSubmit": "确认丢单",
+      "closeLostSuccess": "商机已按丢单关闭。",
+      "fields": {
+        "name": "商机名称",
+        "type": "商机类型",
+        "stage": "阶段",
+        "expectedValue": "预计金额",
+        "weightedValue": "加权金额",
+        "probability": "概率（%）",
+        "expectedCloseDate": "预计成交日期",
+        "finalValue": "最终金额",
+        "closedAt": "成交日期",
+        "customerName": "客户名称",
+        "taxCode": "税号",
+        "project": "项目",
+        "projectName": "新项目名称",
+        "projectDescription": "项目描述",
+        "projectStartDate": "项目开始日期",
+        "managerUserId": "项目经理",
+        "provinceId": "省份（数字化转型）",
+        "saasProduct": "MebiOS产品",
+        "saasCategory": "MebiOS套餐",
+        "saasSubscription": "MebiOS订阅",
+        "billingCycle": "计费周期",
+        "mrr": "MRR",
+        "saasStartDate": "订阅开始日期",
+        "saasEndDate": "订阅结束日期",
+        "saasStatus": "订阅状态",
+        "lostReason": "丢单原因",
+        "customerOrLead": "客户 / 公司",
+        "createdAtOpty": "创建 / 由线索转化日期"
+      },
+      "dealsCount": "{count} 笔交易",
+      "closedOn": "成交 {date}",
+      "noValue": "暂无金额",
+      "probabilityShort": "概率 {value}%",
+      "stepStatus": {
+        "done": "已完成",
+        "current": "进行中",
+        "upcoming": "即将到来"
+      },
+      "editDatesButton": "编辑日期",
+      "datesTitle": "编辑商机日期",
+      "datesUpdateSuccess": "商机日期已更新。"
+    },
+    "customers": {
+      "title": "客户组合",
+      "subtitle": "跟踪客户收入、进行中项目、MebiOS使用情况和交叉销售机会。",
+      "detailTitle": "客户360档案",
+      "searchPlaceholder": "按客户名称、税号、联系人搜索...",
+      "filterTitle": "筛选客户",
+      "showDraft": "显示草稿客户",
+      "createButton": "添加客户",
+      "createTitle": "添加CRM客户",
+      "createSubmit": "创建客户",
+      "createSuccess": "CRM客户创建成功。",
+      "editTitle": "编辑客户",
+      "updateSuccess": "CRM客户更新成功。",
+      "deleteTitle": "删除客户“{name}”？",
+      "deleteDescription": "客户与合作伙伴是同一记录，将被软删除。关联的线索和商机保留，但失去伙伴关联。",
+      "deleteProjectHint": "该卡片关联 {count} 个项目。如果它是某个进行中项目的主要客户，系统将拒绝删除。",
+      "deletedSuccess": "客户已删除。",
+      "yearLabel": "年",
+      "yearOption": "{year}年",
+      "kpiAria": "客户组合指标",
+      "revenueSummaryAria": "客户收入汇总",
+      "kpi": {
+        "total": "客户总数",
+        "newInPeriod": "期间新客户",
+        "annualRevenue": "{year}年收入",
+        "openCrossSell": "进行中的交叉销售交易"
+      },
+      "revenue": {
+        "total": "总收入",
+        "projectContract": "项目合同收入",
+        "nonProjectWon": "非项目赢单金额",
+        "openPipeline": "进行中管线金额",
+        "crossSellCount": "{count} 笔交叉/追加销售交易"
+      },
+      "statusOptions": {
+        "ACTIVE": "有效",
+        "DRAFT": "草稿",
+        "INACTIVE": "已停用"
+      },
+      "emptyTitle": "未找到客户",
+      "emptyDescription": "没有符合当前筛选条件的客户。",
+      "backToList": "返回客户组合",
+      "tabs": {
+        "profile": "档案",
+        "projects": "项目（{count}）",
+        "saas": "MebiOS产品（{count}）",
+        "opportunities": "商机与交叉销售（{count}）",
+        "leads": "线索（{count}）"
+      },
+      "profileSection": "客户档案",
+      "projectsSection": "实施项目",
+      "saasSection": "使用中的MebiOS产品",
+      "opportunitiesSection": "商机与交叉销售",
+      "leadsSection": "线索历史",
+      "emptyProjects": "该客户没有关联项目。",
+      "emptySaas": "该客户没有关联的MebiOS产品。",
+      "emptyOpportunities": "该客户没有记录商机。",
+      "emptyLeads": "该客户没有关联线索。",
+      "crossSellButton": "创建交叉销售 / 追加销售",
+      "crossSellTitle": "创建交叉销售 / 追加销售商机",
+      "crossSellSuccess": "交叉/追加销售商机已添加到管线。",
+      "saasAttach": {
+        "button": "附加MebiOS套餐",
+        "createTitle": "为客户附加MebiOS套餐",
+        "editTitle": "编辑MebiOS订阅",
+        "submit": "附加套餐",
+        "createSuccess": "MebiOS套餐已附加到客户。",
+        "updateSuccess": "MebiOS订阅已更新。",
+        "deleteTitle": "删除MebiOS套餐“{product}”？",
+        "deleteDescription": "该MebiOS订阅将从客户和MRR报表中软删除。",
+        "deleteSuccess": "MebiOS订阅已删除。",
+        "noAccess": "您的账户无权查看MebiOS订阅。",
+        "monthUnit": "月"
+      },
+      "fields": {
+        "name": "客户名称",
+        "digitalTransformation": "数字化转型",
+        "province": "省份",
+        "taxCode": "税号",
+        "status": "状态",
+        "partnerType": "类型",
+        "address": "地址",
+        "onboardedDate": "上线日期",
+        "totalRevenue": "总收入",
+        "projects": "项目",
+        "saas": "MebiOS",
+        "openOpportunities": "进行中交易",
+        "representativeName": "公司代表",
+        "companyPhone": "公司电话",
+        "companyEmail": "公司邮箱"
+      }
+    },
+    "createFlow": {
+      "resume": "继续保存",
+      "companySaved": "客户已创建。部分附加信息尚未保存；请检查后继续。已保存的内容会保留。",
+      "leadSaved": "线索已创建。联系人尚未完全保存；请检查后继续。已保存的内容会保留。",
+      "savingContacts": "记录已创建。正在保存附加信息…",
+      "noContactPermission": "您无权管理客户联系人。您可以先创建客户，获得权限后再添加联系人。",
+      "missingId": "服务器未返回新记录ID。再次创建前请先检查列表。",
+      "autoContactMissing": "线索已创建，但无法识别自动创建的联系人。继续前请检查公司通讯录。",
+      "noRepresentativePermission": "您无权更新公司代表。",
+      "representativeReadOnly": "代表信息来自公司档案。请在客户档案中更新。"
+    }
+  },
+  "orgChart": {
+    "treeTitle": "组织架构图",
+    "unitsTitle": "组织单位",
+    "createButton": "添加单位",
+    "createTitle": "添加单位 / 部门",
+    "createDescription": "新单位立即显示在架构图和列表中。",
+    "editTitle": "编辑单位",
+    "searchPlaceholder": "按代码或名称搜索...",
+    "emptyTree": "暂无组织架构数据。",
+    "emptyDepartments": "CEO下暂无部门。",
+    "createdSuccess": "组织单位已创建。",
+    "updatedSuccess": "组织单位已更新。",
+    "deletedSuccess": "组织单位已删除。",
+    "deleteTitle": "删除单位“{name}”？",
+    "deleteDescription": "该单位将从架构图中软删除。有下级的单位无法删除。",
+    "fields": {
+      "name": "单位名称",
+      "nameEn": "英语名称",
+      "parentId": "上级单位",
+      "parentRoot": "无（根节点）",
+      "headcount": "人数",
+      "displayOrder": "显示顺序",
+      "isActive": "有效"
+    },
+    "placeholders": {
+      "name": "例如：市场部",
+      "nameEn": "例如：市场部",
+      "parentId": "选择上级单位"
+    },
+    "hints": {
+      "isActive": "关闭后在查看架构图中隐藏该单位（配置中仍列出）。",
+      "headcount": "取自“数据录入 → 人力资源 → 各部门人数”的最新月份。请在那里修改。"
+    },
+    "status": {
+      "active": "有效",
+      "inactive": "已隐藏"
+    },
+    "list": {
+      "headcount": "人数",
+      "directHeadcount": "直属：{count}",
+      "parent": "汇报给：{name}",
+      "rootUnit": "根单位"
+    },
+    "actions": {
+      "edit": "编辑"
+    },
+    "zoom": {
+      "in": "放大",
+      "out": "缩小",
+      "fit": "适应视图"
+    }
+  },
+  "approvalWorkflows": {
+    "subtitle": "客户申请流程：受理 → 文件 → 报价 → 合同 → 项目实施（示例数据）。",
+    "createButton": "添加流程",
+    "createTitle": "添加流程",
+    "createDescription": "输入客户和提案名称；其他步骤在详情页填写。",
+    "progress": "{done}/{total} 步完成",
+    "currentStep": "当前步骤：{step}",
+    "saveStep": "保存步骤",
+    "completeStep": "完成步骤",
+    "reopenStep": "重新打开步骤",
+    "addDocument": "添加文档",
+    "addItem": "添加明细行",
+    "removeRow": "移除行",
+    "emptyDocuments": "暂无文件。请添加本提案需准备的文件。",
+    "emptyQuotation": "暂无报价项目。请添加项目及其成本。",
+    "quotationTotal": "报价总额",
+    "contractValue": "按报价的合同金额：{value}",
+    "dayUnit": "天",
+    "filters": {
+      "step": "当前步骤",
+      "allSteps": "全部步骤"
+    },
+    "steps": {
+      "PROPOSAL": {
+        "title": "提案受理",
+        "hint": "记录客户的提案。"
+      },
+      "DOCUMENTS": {
+        "title": "准备文件",
+        "hint": "需准备的文件及其状态。"
+      },
+      "QUOTATION": {
+        "title": "发送报价",
+        "hint": "按明细项和类别列出成本的报价。"
+      },
+      "CONTRACT": {
+        "title": "合同",
+        "hint": "实施前起草并审批合同。"
+      },
+      "DEPLOYMENT": {
+        "title": "项目实施",
+        "hint": "合同批准后的项目详情。"
+      }
+    },
+    "stepStatus": {
+      "pending": "未开始",
+      "in_progress": "进行中",
+      "done": "完成"
+    },
+    "documentStatus": {
+      "draft": "草稿",
+      "final": "终稿"
+    },
+    "approval": {
+      "draft": "起草中",
+      "pending": "待审批",
+      "approved": "已批准",
+      "rejected": "已拒绝"
+    },
+    "fields": {
+      "customerName": "客户",
+      "title": "提案名称",
+      "receivedDate": "收到日期",
+      "owner": "负责人",
+      "contactPerson": "客户联系人",
+      "requirement": "客户提案",
+      "documentName": "文档名称",
+      "documentStatus": "状态",
+      "itemName": "明细项",
+      "itemCategory": "成本类别",
+      "itemAmount": "金额",
+      "sentDate": "报价发送日期",
+      "validDays": "报价有效期",
+      "contractNo": "合同编号",
+      "signedDate": "签署日期",
+      "approvalStatus": "审批状态",
+      "approver": "审批人",
+      "projectName": "项目名称",
+      "manager": "项目经理",
+      "startDate": "开始日期",
+      "plannedEndDate": "计划结束日期"
+    },
+    "placeholders": {
+      "customerName": "例如：ABC公司",
+      "title": "例如：企业管理系统上线",
+      "requirement": "描述客户的需求、范围和期望。"
+    },
+    "blockers": {
+      "previousNotDone": "请先完成上一步。",
+      "needRequirement": "请填写客户提案。",
+      "needDocuments": "请至少添加一个文件。",
+      "needQuotationItems": "请至少添加一个报价项目。",
+      "contractNotApproved": "合同须为“已批准”才能完成此步骤。"
+    },
+    "savedSuccess": "步骤已保存。",
+    "reopenedSuccess": "步骤已重新打开。",
+    "createdSuccess": "流程已添加。",
+    "deletedSuccess": "流程已删除。",
+    "deleteTitle": "删除流程“{name}”？",
+    "deleteDescription": "所有步骤数据将被删除。此操作无法撤销。",
+    "pipelineTitle": "按步骤划分的申请",
+    "kpi": {
+      "running": "进行中",
+      "awaitingApproval": "等待合同审批",
+      "completed": "已完成",
+      "totalValue": "报价总额"
+    },
+    "durationDays": "{days} 天",
+    "contractValueTitle": "按报价的合同金额",
+    "pipelineCenter": "条申请"
+  },
+  "dataEntry": {
+    "saasFinance": {
+      "title": "MebiOS财务",
+      "addTitle": "录入财务数据",
+      "save": "保存",
+      "cancel": "返回",
+      "entryType": "录入类型",
+      "createContract": "创建合同",
+      "recordReceipt": "登记收款",
+      "subscription": "订阅",
+      "contractValue": "合同金额",
+      "signedAt": "签署日期",
+      "billingCycle": "计费周期",
+      "cycles": {
+        "MONTHLY": "按月",
+        "QUARTERLY": "按季度",
+        "YEARLY": "按年",
+        "ONE_TIME": "一次性"
+      },
+      "contract": "合同",
+      "contractOption": "合同 #{id} · {date} · {amount}",
+      "schedule": "付款计划",
+      "scheduleOption": "{title} · {date} · 剩余 {amount}",
+      "amount": "收款金额",
+      "receivedDate": "收款日期",
+      "loading": "加载中…",
+      "noContracts": "该订阅没有已确认的合同。",
+      "noSchedules": "该合同没有未收余额的付款计划。",
+      "contractSaved": "合同已创建。",
+      "receiptSaved": "收款已记录。",
+      "errors": {
+        "required": "请填写必填字段。",
+        "money": "请输入最多15位的越南盾数字。",
+        "positive": "金额必须大于零。",
+        "date": "请选择有效日期。",
+        "aboveRemaining": "收款金额超过未收余额。",
+        "schedule": "请选择有未收余额的付款计划。",
+        "dateOrder": "服务结束日期不得早于开始日期。"
+      },
+      "createSchedule": "创建付款计划",
+      "scheduleTitle": "计划标题",
+      "scheduleAmount": "应付金额",
+      "dueDate": "到期日",
+      "serviceFrom": "服务开始日期",
+      "serviceTo": "服务结束日期",
+      "notes": "备注",
+      "scheduleSaved": "付款计划已创建。",
+      "dueInMonth": "{month} 到期的付款计划（越南盾）",
+      "receiptsInMonth": "{month} 收款（越南盾）",
+      "contractId": "合同 #{id}",
+      "overdue": "逾期",
+      "schedulePaid": "本计划已收（至今）",
+      "scheduleRemaining": "计划余额",
+      "receivedOn": "收款日期：{date}",
+      "noMonthlySchedules": "所选月份没有到期的付款计划。",
+      "noMonthlyReceipts": "所选月份没有有效收款。",
+      "deleteSchedule": "删除付款计划",
+      "deleteScheduleLabel": "从合同 #{contractId} 删除“{title}”",
+      "deleteScheduleConfirm": "从合同 #{contractId} 删除付款计划“{title}”？",
+      "scheduleDeleted": "付款计划已删除。",
+      "scheduleDeleteFailed": "无法删除付款计划。"
+    },
+    "title": "数据录入",
+    "monthLabel": "{year}年{month}月",
+    "shortMonth": "{month}月",
+    "prevMonth": "上月",
+    "nextMonth": "下月",
+    "thisMonth": "本月",
+    "copyFromPrev": "复制上月数据",
+    "copyPrevConfirmTitle": "覆盖当前值？",
+    "copyPrevConfirmDescription": "部分字段已有数值。是否用上月数据覆盖？",
+    "copyPrevOverwrite": "全部覆盖",
+    "copyPrevCopied": "已从 {month} 复制数据。",
+    "copyPrevEmpty": "{month} 没有可复制的已保存数据。",
+    "copyPrevFilledEmptyOnly": "已从 {month} 填入 {count} 个空字段。",
+    "save": "保存",
+    "addRow": "添加行",
+    "unsaved": "未保存",
+    "savedAt": "保存于 {time}",
+    "notEntered": "未录入",
+    "notEnteredPlaceholder": "未录入",
+    "clearField": "将“{label}”清为未录入",
+    "clearCard": "清除“{title}”中的全部字段",
+    "discardTitle": "未保存的更改",
+    "discardDescription": "您有未保存的更改。现在离开将丢弃已输入的内容。",
+    "discardConfirm": "放弃更改",
+    "stayHere": "留在本页",
+    "summaryProgress": "{year}年{month}月：已录入 {done}/{total} 个部分",
+    "yearGridLabel": "{year}年12个月录入状态",
+    "status": {
+      "complete": "完整",
+      "partial": "录入中",
+      "empty": "未录入"
+    },
+    "tabs": {
+      "finance": "财务",
+      "accounting": "会计",
+      "hr": "人力资源",
+      "saas": "MebiOS"
+    },
+    "finance": {
+      "revenueCard": "按收入来源划分的收入",
+      "cogsCard": "按来源划分的销货成本",
+      "savedSuccess": "已保存 {month} 的财务数据。",
+      "fields": {
+        "revProject": "项目收入",
+        "revSaas": "MebiOS",
+        "revService": "服务",
+        "revTraining": "培训收入",
+        "revOther": "其他收入",
+        "cogsProject": "项目销货成本",
+        "cogsSaas": "MebiOS销货成本",
+        "cogsService": "服务销货成本",
+        "cogsOther": "其他销货成本",
+        "notes": "其他收入备注"
+      },
+      "tooltips": {
+        "revTraining": "当月培训收入，计入“收入”区块的“培训”板块。",
+        "revOther": "主要板块之外的收入，计入“收入”区块的“其他”板块。填写时须填写其他收入备注。",
+        "notes": "有其他收入时必填。仅供存档，不在BOD页面显示。"
+      },
+      "placeholders": {
+        "notes": "有其他收入时必填——例如资产处置、短期咨询费..."
+      },
+      "extraRevenueCard": "培训与其他收入",
+      "kpi": {
+        "companyRevenueTotal": "公司总收入",
+        "totalRevenue": "各收入来源合计",
+        "totalCogs": "各销货成本来源合计",
+        "grossProfit": "毛利润",
+        "grossMargin": "毛利率",
+        "afterTaxRef": "税后（参考）"
+      },
+      "cardTotal": "合计 {value}"
+    },
+    "accounting": {
+      "balanceSheetCard": "资产负债表",
+      "cashFundCard": "现金与银行资金",
+      "taxCard": "应税损益",
+      "asOfDate": "截至 {date}",
+      "savedSuccess": "已保存 {month} 的会计数据。",
+      "closingStatus": {
+        "OPEN": "未结账",
+        "CLOSING": "结账中",
+        "CLOSED": "已结账"
+      },
+      "fields": {
+        "currentAssets": "流动资产",
+        "nonCurrentAssets": "非流动资产",
+        "currentLiabilities": "流动负债",
+        "longTermLiabilities": "长期负债",
+        "equity": "所有者权益",
+        "closingStatus": "结账状态",
+        "bankBalance": "银行余额",
+        "cashOnHand": "库存现金",
+        "fundLoan": "借出资金",
+        "taxableProfit": "应税损益"
+      },
+      "tooltips": {
+        "currentAssets": "资产负债表月末余额。用于在表单上直接核对“资产总计 = 负债合计 + 所有者权益”。",
+        "nonCurrentAssets": "资产负债表月末余额。用于在表单上直接核对“资产总计 = 负债合计 + 所有者权益”。",
+        "currentLiabilities": "资产负债表月末余额。用于在表单上直接核对“资产总计 = 负债合计 + 所有者权益”。",
+        "longTermLiabilities": "资产负债表月末余额。用于在表单上直接核对“资产总计 = 负债合计 + 所有者权益”。",
+        "equity": "资产负债表月末余额，可为负。用于在表单上直接核对“资产总计 = 负债合计 + 所有者权益”。",
+        "closingStatus": "当月会计结账状态。",
+        "bankBalance": "月末银行存款余额。暂未在BOD页面显示。",
+        "cashOnHand": "月末库存现金。暂未在BOD页面显示。",
+        "fundLoan": "月末借出资金金额。暂未在BOD页面显示。",
+        "taxableProfit": "当月应税利润；亏损请输入负数。财务表现中的税额 = 期间各月应税损益合计的20%，合计为负时为0。"
+      },
+      "kpi": {
+        "totalAssets": "资产总计",
+        "totalLiabilities": "负债合计",
+        "debtToAsset": "资产负债率",
+        "currentRatio": "流动比率",
+        "totalCash": "现金资金总额"
+      },
+      "imbalanceWarning": "资产总计（{assets}）与负债加权益（{rhs}）相差 {diff}。仍可保存，但请复核。"
+    },
+    "hr": {
+      "flowCard": "本月人数与变动",
+      "tenureCard": "司龄（月末）",
+      "departmentCard": "各部门人数（月末）",
+      "headcountMismatch": "{group, select, tenure {司龄} other {部门}}合计（{total} 人）比现有人数（{headcount} 人）{direction, select, missing {少} other {多}} {diff}。仍可保存；如有需要请复核。",
+      "officialExceeds": "正式员工（{official} 人）超过现有人数（{headcount} 人）。保存前请修正两个字段之一。",
+      "costCard": "月度人员费用",
+      "savedSuccess": "已保存 {month} 的人力数据。",
+      "fields": {
+        "existingHeadcount": "现有人数",
+        "officialHeadcount": "正式员工",
+        "nonOfficialHeadcount": "非正式员工",
+        "hires": "本月新入职",
+        "leavers": "本月离职",
+        "tenureUnder3Months": "不足3个月",
+        "tenure3To6Months": "不足6个月（3 – 6个月以下）",
+        "tenure6To12Months": "不足1年（6 – 12个月以下）",
+        "tenureOver1Year": "1年以上",
+        "baseSalary": "平均工资",
+        "bonusAllowance": "奖金与津贴",
+        "insuranceWelfare": "保险与福利",
+        "trainingRecruiting": "培训与招聘"
+      },
+      "tooltips": {
+        "existingHeadcount": "月末在职的所有人员，包括新员工，不含已离职人员。它是“员工构成”图表中心的数字；系统不做任何加减。",
+        "officialHeadcount": "现有人数中的正式员工。在“员工构成”图表中显示为“员工”部分。",
+        "nonOfficialHeadcount": "自动计算 = 现有人数 − 正式员工。在“员工构成”图表中显示为“非员工”部分。",
+        "hires": "当月入职人员。仅在图表上显示，不计入现有人数。按期间查看时，系统对各月求和。",
+        "leavers": "当月离职人员。仅在图表上显示，不从现有人数中扣减。按期间查看时，系统对各月求和；在“员工构成”图例中单独显示。",
+        "tenureUnder3Months": "司龄不足3个月的员工。“司龄”图表目前仅绘制“> 6个月”和“> 1年”两档。",
+        "tenure3To6Months": "司龄3至6个月以下的员工。“司龄”图表目前仅绘制“> 6个月”和“> 1年”两档。",
+        "tenure6To12Months": "司龄6至12个月以下的员工，在“司龄”图表中显示为“> 6个月”部分（最近有数据的月份）。",
+        "tenureOver1Year": "司龄1年及以上的员工，在“司龄”图表中显示为“> 1年”部分（最近有数据的月份）。",
+        "baseSalary": "当月人均工资。按年查看时为各月之和除以12。",
+        "bonusAllowance": "当月奖金和津贴总额。仅供存档，暂未在BOD页面显示。",
+        "insuranceWelfare": "当月社会保险和福利总额。仅供存档，暂未在BOD页面显示。",
+        "trainingRecruiting": "当月培训和招聘总费用。仅供存档，暂未在BOD页面显示。",
+        "department": "月末部门人数。人力页面的“部门”环形图和组织架构图均使用该数字（截至期末该部门最近录入的月份）。留空沿用上月；无人时填0。"
+      },
+      "units": {
+        "people": "人"
+      },
+      "kpi": {
+        "totalCost": "人员费用总额",
+        "costPerHead": "人均成本"
+      }
+    },
+    "saas": {
+      "subscriptionsCard": "MebiOS订阅",
+      "saveRow": "保存行",
+      "allStatuses": "全部状态",
+      "tiers": {
+        "STARTER": "Starter",
+        "PRO": "Pro",
+        "ENTERPRISE": "大型企业"
+      },
+      "status": {
+        "ACTIVE": "有效",
+        "NEW": "新值",
+        "RENEWED": "已续订",
+        "INACTIVE": "已停用",
+        "CANCELED": "已取消"
+      },
+      "fields": {
+        "product": "产品",
+        "customerName": "客户",
+        "planTier": "套餐等级",
+        "category": "MebiOS套餐",
+        "listPrice": "签约标价",
+        "mrr": "月度MRR",
+        "commissionAmount": "佣金（一次性）",
+        "startDate": "开始日期",
+        "endDate": "结束日期",
+        "status": "状态",
+        "renewedAt": "续订日期",
+        "notes": "备注"
+      },
+      "placeholders": {
+        "product": "选择产品...",
+        "customerName": "选择合作伙伴 / 客户...",
+        "notes": "订阅备注..."
+      },
+      "comboBadge": "组合套餐",
+      "createCustomer": "添加客户",
+      "createCategory": "添加套餐",
+      "partnerRetired": "{name}（已停用）",
+      "productRetired": "{name}（已停用）",
+      "hints": {
+        "partnerNoAccess": "无合作伙伴目录访问权限（/api/partners）——无法创建订阅。",
+        "mrrSuggested": "按套餐建议：{value}/月（可编辑以应用折扣）。",
+        "productRequired": "请选择产品（通用套餐或定制订阅）。"
+      },
+      "kpi": {
+        "activeMrr": "有效MRR",
+        "activeArr": "年化ARR（×12）",
+        "activeCount": "有效订阅",
+        "canceledCount": "已取消"
+      },
+      "deleteTitle": "删除订阅“{customer}”？",
+      "deleteDescription": "该订阅将被永久移除。",
+      "createdSuccess": "订阅已添加。",
+      "updatedSuccess": "订阅已更新。",
+      "deletedSuccess": "订阅已删除。",
+      "emptyTitle": "暂无MebiOS订阅",
+      "emptyDescription": "添加客户订阅以计算MRR、ARR和经常性收入占比。",
+      "uncategorized": "未分类",
+      "pickProductFirst": "请先选择产品...",
+      "noProductPackages": "该产品没有套餐",
+      "freeShort": "免费",
+      "categoryRetired": "{name}（已停用）"
+    },
+    "pickMonth": "选择录入月份",
+    "monthShort": "{month, select, 1 {1月} 2 {2月} 3 {3月} 4 {4月} 5 {5月} 6 {6月} 7 {7月} 8 {8月} 9 {9月} 10 {10月} 11 {11月} other {12月}}",
+    "totalMismatch": {
+      "revenue": "{month}月总收入为 {total}，各部分合计为 {parts}，相差 {diff}。",
+      "financeHint": "总额在“数据录入 → 公司费用”中填写。仅为提醒，仍可保存。"
+    }
+  },
+  "digitalTransformRevenue": {
+    "provinceConfig": {
+      "button": "配置显示省份",
+      "title": "配置显示省份",
+      "field": "始终显示的省/市",
+      "placeholder": "选择省/市...",
+      "search": "搜索省/市...",
+      "empty": "未找到省/市。",
+      "hint": "全系统生效。没有项目的所选省份仍显示，项目数和收入为0。",
+      "retainedHint": "如果省份有项目或非草稿的数字化转型客户，取消选择不会隐藏它。清除全部选择则只显示有实际数据的省份。",
+      "saved": "省份显示设置已保存。",
+      "noReadTitle": "需要配置读取权限",
+      "noRead": "编辑前需要 DigitalTransformationRevenue.Read 权限才能加载省份。"
+    },
+    "title": "按省份划分的数字化转型收入",
+    "drillTitle": "省级项目",
+    "emptyProjectsTitle": "无项目",
+    "emptyProjectsDescription": "该省份在本期间没有数字化转型项目。",
+    "addProvinceButton": "添加省份",
+    "addProvinceTitle": "添加省份 — 录入12个月",
+    "addProvinceHint": "选择一个省份，录入月度收入，然后一次性保存。",
+    "editProvinceTitle": "编辑月度收入",
+    "saveProvinceYear": "保存12个月",
+    "createSuccess": "省级数字化转型收入已添加。",
+    "updateSuccess": "数字化转型收入已更新。",
+    "deleteProvinceTitle": "删除该省份收入？",
+    "deleteProvinceDescription": "删除{year}年“{province}”的全部数据？此操作无法撤销。",
+    "deleteProvinceSuccess": "该省份全年收入已删除。",
+    "searchPlaceholder": "按省份、备注搜索...",
+    "emptyTitle": "尚未录入省份",
+    "emptyDescription": "点击“添加省份”选择省份并录入12个月收入。",
+    "monthShort": "{month}月",
+    "monthCountLabel": "{count}/12 个月有数据",
+    "monthsHint": "留空 = 未录入/清空单元格；0 = 零收入。",
+    "monthsRequired": "请至少录入一个月的数值。",
+    "noChanges": "没有可保存的更改。",
+    "fields": {
+      "province": "省 / 市",
+      "periodMonth": "月",
+      "year": "年",
+      "months": "月度收入",
+      "revenue": "全年合计",
+      "notes": "共用备注"
+    }
+  },
+  "documents": {
+    "overviewTitle": "总览 - 文档",
+    "overviewSubtitle": "按文件夹树组织的文档库，从SharePoint同步。",
+    "aiTitle": "AI交互 — BOD销售",
+    "aiSubtitle": "用于客户研究、方案匹配和提案准备的AI助手。",
+    "developingTitle": "开发中",
+    "developingDescription": "该页面正在开发中，即将上线。",
+    "library": {
+      "treeTitle": "文档",
+      "searchPlaceholder": "搜索文档...",
+      "empty": "未找到匹配文档。",
+      "updatedLabel": "已更新",
+      "askAi": "询问AI助手",
+      "askAiShort": "询问AI →",
+      "askAiPrompt": "请告诉我文档“{title}”的主要内容。",
+      "emptyTree": "暂无文档文件夹。",
+      "preview": "预览文档",
+      "syncSharePoint": "同步SharePoint",
+      "synced": "SharePoint已同步。",
+      "syncedDetail": "已更新文件夹：{folders} · 新增文档：{created} · 更新：{updated} · 移除：{deleted}。",
+      "syncFailed": "SharePoint同步失败，请重试。",
+      "cancelSync": "取消同步",
+      "cancelSyncTitle": "取消 SharePoint 同步？",
+      "cancelSyncDescription": "正在进行的同步将停止。您可以随时重新同步。",
+      "keepSyncing": "继续同步",
+      "syncCancelled": "已取消 SharePoint 同步。",
+      "cancelSyncFailed": "无法取消 SharePoint 同步，请重试。",
+      "syncNotRun": "新链接已保存但文档未同步（可能有另一个同步正在进行）。请几分钟后点击“同步SharePoint”。",
+      "fileType": "文件类型",
+      "allFileTypes": "全部文件类型",
+      "openSharePoint": "SharePoint",
+      "openFolderSharePoint": "在SharePoint中打开文件夹",
+      "openSharePointHint": "在SharePoint中打开（需公司Microsoft 365登录）",
+      "sharePointConfig": {
+        "button": "SharePoint设置",
+        "title": "SharePoint数据源设置",
+        "source": {
+          "DATABASE": "正在使用自定义链接",
+          "DEFAULT_CONFIG": "正在使用默认配置",
+          "NONE": "未配置"
+        },
+        "serverDisabled": "服务器上的SharePoint同步已关闭",
+        "urlLabel": "SharePoint文件夹链接",
+        "urlPlaceholder": "https://tenant.sharepoint.com/sites/SiteName/Shared Documents/Folder",
+        "syncImmediately": "保存后立即同步文档",
+        "replaceWarning": "切换到另一个SharePoint文件夹时，从旧文件夹同步的文档将被新文件夹替换。手动上传的文档不受影响。",
+        "saved": "SharePoint设置已保存。",
+        "reset": "恢复默认",
+        "resetTitle": "恢复默认SharePoint配置？",
+        "resetDescription": "自定义链接将被移除，系统恢复为服务器默认配置。",
+        "resetDone": "默认SharePoint配置已恢复。",
+        "preview": {
+          "site": "站点",
+          "drive": "库",
+          "root": "根文件夹",
+          "wholeLibrary": "整个库",
+          "schedule": "自动同步计划",
+          "daily": "每天 {time}（{zone}）",
+          "webhook": "即时同步（Webhook）",
+          "on": "开",
+          "off": "关"
+        },
+        "urlHint": "在SharePoint中打开文件夹，直接从浏览器地址栏复制链接（不要用“复制链接”分享按钮）。"
+      }
+    },
+    "manage": {
+      "tabs": {
+        "documents": "文档",
+        "folders": "文件夹",
+        "syncLogs": "同步历史"
+      },
+      "inactive": "已停用",
+      "source": {
+        "SHAREPOINT": "SharePoint",
+        "MANUAL": "手动上传"
+      },
+      "accessLevel": {
+        "ALL": "所有人",
+        "MANAGER": "经理及以上",
+        "ADMIN": "管理员（Admin）",
+        "SUPER_ADMIN": "高级管理员（SuperAdmin）"
+      },
+      "aiRead": {
+        "allowed": "AI可读取",
+        "blocked": "AI不可读取"
+      },
+      "filters": {
+        "fileType": "文件类型",
+        "allFileTypes": "全部文件类型",
+        "source": "来源",
+        "allSources": "全部来源",
+        "accessLevel": "访问级别",
+        "allAccessLevels": "全部访问级别",
+        "aiRead": "AI读取",
+        "allAiRead": "任意AI读取设置"
+      },
+      "documents": {
+        "createButton": "上传文档",
+        "createTitle": "上传文档",
+        "editTitle": "编辑文档",
+        "createdSuccess": "文档已添加。",
+        "updatedSuccess": "文档已更新。",
+        "deletedSuccess": "文档已删除。",
+        "deleteTitle": "删除文档“{title}”？",
+        "deleteDescription": "该文档将不再显示在“总览 - 文档”中。",
+        "view": "查看文件"
+      },
+      "folders": {
+        "createButton": "添加文件夹",
+        "createTitle": "添加文件夹",
+        "editTitle": "编辑文件夹",
+        "createdSuccess": "文件夹已添加。",
+        "updatedSuccess": "文件夹已更新。",
+        "deletedSuccess": "文件夹已删除。",
+        "deleteTitle": "删除文件夹“{name}”？",
+        "deleteDescription": "文件夹只有在没有子文件夹和文档时才能删除。",
+        "loading": "正在加载文件夹...",
+        "documentCount": "{count} 个文档",
+        "sortLabel": "顺序：{value}",
+        "noParent": "无（根文件夹）"
+      },
+      "syncLogs": {
+        "loading": "正在加载同步历史...",
+        "trigger": {
+          "MANUAL": "手动",
+          "SCHEDULED": "自动（08:00）",
+          "WEBHOOK": "自动（SharePoint Webhook）"
+        },
+        "folderStats": "文件夹：+{created} · 更新 {updated} · 移除 {deleted}",
+        "documentStats": "文档：+{created} · 更新 {updated} · 跳过 {skipped} · 移除 {deleted}",
+        "status": {
+          "RUNNING": "运行中",
+          "SUCCESS": "成功",
+          "FAILED": "失败"
+        }
+      },
+      "fields": {
+        "folder": "文件夹",
+        "title": "文档标题",
+        "summary": "简短说明",
+        "accessLevel": "访问级别",
+        "sortOrder": "显示顺序",
+        "allowAiRead": "允许AI读取",
+        "isActive": "有效",
+        "file": "文档文件",
+        "name": "文件夹名称",
+        "parent": "上级文件夹",
+        "description": "描述",
+        "icon": "图标"
+      },
+      "placeholders": {
+        "folder": "选择文件夹",
+        "title": "例如：CRM与呼叫中心能力简介",
+        "summary": "概述文档内容",
+        "folderName": "例如：董事会内部文档",
+        "description": "该文件夹存放的内容"
+      },
+      "hints": {
+        "documentActive": "关闭后，该文档在“总览 - 文档”中隐藏。",
+        "folderActive": "关闭后，该文件夹在“总览 - 文档”中隐藏。",
+        "file": "最大20 MB。支持PDF、Word、Excel、PowerPoint、PNG/JPG/WebP图片、TXT、MD。",
+        "sharePointFile": "文件“{name}”由SharePoint管理，无法在此替换；仅可编辑上方信息。",
+        "sharePointFolder": "从SharePoint同步：名称和位置由SharePoint决定；其他设置在每次同步后保留。"
+      },
+      "currentFile": "当前文件：{name} · {size}",
+      "removeFile": "移除所选文件",
+      "replaceFile": "替换文件",
+      "pickFile": "选择文件",
+      "icons": {
+        "default": "默认（文件夹）",
+        "layers": "图层",
+        "lightbulb": "灯泡",
+        "handshake": "握手",
+        "shield": "盾牌"
+      }
+    },
+    "ai": {
+      "assistantName": "BOD销售助手",
+      "noTextReply": "助手在此显示了卡片或表单，没有文字回复。",
+      "unansweredCard": "该卡片未作答，现仅可查看。如仍需要请重新提问。",
+      "diagram": {
+        "label": "图表"
+      },
+      "conversations": {
+        "open": "对话",
+        "new": "新对话",
+        "title": "您的对话",
+        "untitled": "未命名",
+        "empty": "暂无对话",
+        "emptyDescription": "对话在首次回复后显示在此。",
+        "busyHint": "切换对话前请等待回复或点击停止。",
+        "rename": "重命名",
+        "nameLabel": "对话名称",
+        "nameRequired": "请输入对话名称。",
+        "renamed": "对话已重命名。",
+        "deleteTitle": "删除“{title}”？",
+        "deleteDescription": "该对话将从列表中消失且无法重新打开。",
+        "deleted": "对话已删除。"
+      },
+      "welcomeTitle": "今天需要助手帮您做什么？",
+      "welcomeShort": "询问项目、产品或客户——聊天记录保存在您的账户中。",
+      "copy": "复制",
+      "copiedAnswer": "回复已复制到剪贴板。",
+      "copyFailed": "无法复制到剪贴板。",
+      "thinking": "助手正在回复...",
+      "work": {
+        "working": "处理中...",
+        "done": "已完成 · {count, plural, one {# 个步骤} other {# 个步骤}}",
+        "writing": "正在撰写回答...",
+        "drawingCard": "正在绘制结果卡片...",
+        "preparingForm": "正在准备表单...",
+        "preparingConfirm": "正在准备需您批准的内容...",
+        "approved": "正在执行您批准的操作...",
+        "readingForm": "正在读取您填写的内容...",
+        "reviewing": {
+          "documents": "正在查阅 {count, plural, one {# 个文档} other {# 个文档}}...",
+          "document": "正在读取：{name}...",
+          "templates": "正在从 {count, plural, one {# 个文档模板} other {# 个文档模板}}中选择...",
+          "template": "正在查看模板：{name}...",
+          "images": "正在从 {count, plural, one {# 张图片} other {# 张图片}}中选择...",
+          "image": "正在查看图片：{name}...",
+          "customers": "正在查阅 {count, plural, one {# 个客户或线索} other {# 个客户和线索}}...",
+          "customer": "正在分析档案：{name}...",
+          "catalog": "正在选择合适的解决方案...",
+          "knowledge": "正在读取解决方案文档中的 {count, plural, one {# 段内容} other {# 段内容}}...",
+          "revenue": "正在分析收入数据...",
+          "users": "正在查阅 {count, plural, one {# 位用户} other {# 位用户}}...",
+          "cover": "正在撰写文档..."
+        }
+      },
+      "stop": "停止",
+      "inputPlaceholder": "向AI助手提问...",
+      "send": "发送",
+      "tools": {
+        "fileCard": {
+          "preparing": "正在准备文档...",
+          "preview": "预览",
+          "openProject": "打开项目",
+          "download": "下载",
+          "invalidUrl": "文档链接无效或不安全。"
+        },
+        "backend": {
+          "searchingDocuments": "正在搜索BOD文档...",
+          "searchingWithQuery": "正在搜索与“{query}”相关的文档...",
+          "foundDocuments": "找到 {count} 个匹配文档",
+          "moreDocuments": "还有 {count} 项",
+          "collapseDocuments": "收起",
+          "readingDocument": "正在读取文档内容...",
+          "readDocument": "文档读取完成",
+          "readDocumentNamed": "已读取文档：<doc>{name}</doc>",
+          "documentTooLarge": "文件过大，未读取：<doc>{name}</doc>",
+          "documentNoText": "仅有扫描页面，无可读取文字：<doc>{name}</doc>",
+          "documentUnparsed": "无法读取文件内容：<doc>{name}</doc>",
+          "unreadDocument": "无法读取该文档",
+          "unreadDocumentNamed": "无法读取文档：{name}",
+          "fileMissing": "存储中缺少该文件。请重新上传或联系管理员。",
+          "fileReadFailed": "文件存储返回错误。请稍后重试。",
+          "documentNotFound": "该文档不存在或您无权访问。",
+          "openFile": "打开文件",
+          "readingUser": "正在检查您的账户信息...",
+          "identifiedUser": "已识别：{name}",
+          "identifiedUserAnonymous": "已检查您的账户信息",
+          "readingRevenue": "正在收集收入数据...",
+          "readRevenue": "已获取收入数据",
+          "searchingUsers": "正在搜索用户...",
+          "foundUsers": "找到 {count} 位用户",
+          "searchingCustomers": "正在搜索客户...",
+          "foundCustomers": "找到 {count} 个客户和线索",
+          "readingCustomer": "正在读取客户档案...",
+          "readCustomer": "已读取档案：{name}",
+          "readCustomerAnonymous": "已读取客户档案",
+          "readingCatalog": "正在读取解决方案目录...",
+          "readCatalog": "已读取解决方案目录（{count} 个文档）",
+          "searchingKnowledge": "正在搜索解决方案文档...",
+          "foundKnowledge": "找到 {count} 段相关内容",
+          "searchingTemplates": "正在搜索文档模板...",
+          "foundTemplates": "找到 {count} 个文档模板",
+          "readingTemplate": "正在获取文档模板...",
+          "readTemplate": "已获取文档模板",
+          "readTemplateNamed": "已获取模板：<doc>{name}</doc>",
+          "searchingImages": "正在搜索图片...",
+          "foundImages": "找到 {count} 张图片",
+          "readingImage": "正在获取图片...",
+          "readImage": "已获取图片",
+          "readImageNamed": "已获取图片：<doc>{name}</doc>",
+          "documentWrongKind": "该文件不是AI需要的模板或图片。",
+          "documentOverLimit": "文件过大，AI无法使用：模板最大10 MB，图片最大5 MB。",
+          "filesOverStepLimit": "本步骤的文件合计过大，无法一起发送，因此此文件未包含。",
+          "creatingCover": "正在创建封面页...",
+          "createdCover": "已创建封面页"
+        }
+      },
+      "composerHint": "按Enter发送，Shift + Enter换行。可将图片粘贴到输入框。",
+      "attachImage": "附加图片",
+      "removeImage": "移除 {name}",
+      "imageHint": "图片需配合问题。最多 {max} 张JPEG、PNG或WebP图片，每张 {mb} MB。",
+      "imageAlt": "附图 {index}",
+      "imageLoadFailed": "无法加载图片。",
+      "imageErrors": {
+        "badType": "仅接受JPEG、PNG或WebP图片：{names}",
+        "empty": "图片为空：{names}",
+        "tooLarge": "图片超过 {max} MB：{names}",
+        "tooMany": "每个问题最多附加 {max} 张图片。"
+      },
+      "errors": {
+        "rateLimited": "AI服务正在限流。请几分钟后重试。",
+        "conversationNotFound": "该对话已不存在。点击“新对话”继续。",
+        "failed": "AI服务出错。您的消息仍在输入框中，可重新发送。",
+        "unavailable": "AI服务暂时不可用。您的消息仍在输入框中，可重新发送。",
+        "timeout": "AI助手回复超时。您的消息仍在输入框中，可重新发送。",
+        "imageTooLarge": "有图片超出大小或分辨率限制。请移除或换较小的图片后重新发送。",
+        "imageUnsupported": "有图片已损坏或格式不支持。请检查所选图片后重新发送。",
+        "fileUnreadable": "无法读取所选文件。请检查文件后重新发送。"
+      },
+      "attachFile": "附加图片或文档",
+      "removeFile": "移除文件 {name}",
+      "fileHint": "附件需配合问题。最多 {max} 个文件（图片、PDF、Word、Excel、PowerPoint、TXT、MD、CSV、JSON、XML），合计 {mb} MB。",
+      "fileErrors": {
+        "type": "仅接受JPEG/PNG/WebP图片、PDF、Word、Excel、PowerPoint、TXT、MD、CSV、JSON或XML：{names}",
+        "empty": "文件为空：{names}",
+        "size": "文件超过 {mb} MB：{names}",
+        "count": "每个问题最多附加 {max} 个文件。",
+        "total": "附件合计超过 {mb} MB：{names}"
+      },
+      "genui": {
+        "invalid": "{name} 组件数据无效，无法显示。",
+        "yes": "是",
+        "no": "否",
+        "rowCount": "{count} 行",
+        "noRows": "暂无数据。",
+        "download": "下载",
+        "downloadNamed": "下载 {name}",
+        "select": "选择",
+        "selectRow": "选择第 {index} 行",
+        "selectedCount": "已选 {count} 项",
+        "actionChosen": "已选择：{action}",
+        "submit": "提交",
+        "selectionSent": "已提交 {count} 项选择",
+        "onlyDifferences": "仅显示差异",
+        "showAll": "显示全部",
+        "recommended": "推荐",
+        "choose": "选用",
+        "chosen": "已选：{name}",
+        "open": "打开",
+        "progress": "进度",
+        "priority": {
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "urgent": "紧急"
+        },
+        "reviews": "（{count} 条评价）",
+        "inStock": "有货",
+        "outOfStock": "缺货",
+        "stepStatus": {
+          "pending": "待处理",
+          "active": "进行中",
+          "done": "完成",
+          "failed": "失败",
+          "skipped": "已跳过"
+        },
+        "doneCount": "已完成 {done}/{total}",
+        "stage": "阶段 {n}",
+        "waitsFor": "等待：{steps}",
+        "axisX": "横轴：{label}",
+        "axisY": "纵轴：{label}",
+        "unit": "单位：{unit}",
+        "chartAsTable": "{type}图表以表格形式显示。",
+        "chartTable": {
+          "series": "分组",
+          "label": "标签",
+          "date": "日期",
+          "task": "任务",
+          "start": "开始",
+          "end": "结束"
+        },
+        "risk": {
+          "low": "低风险",
+          "medium": "需要批准",
+          "high": "高风险"
+        },
+        "commentPlaceholder": "给助手添加备注（选填）...",
+        "approve": "审批",
+        "reject": "拒绝",
+        "approved": "已批准",
+        "rejected": "已拒绝",
+        "commentPrefix": "备注：{comment}",
+        "decline": "跳过",
+        "submitted": "信息已发送",
+        "declined": "已跳过",
+        "required": "请填写此字段。",
+        "plan": {
+          "title": "咨询方案：{customer}",
+          "scenario": {
+            "upsell": "追加销售",
+            "roadmap": "新客户"
+          },
+          "currentSystems": "现用系统",
+          "needs": "需求",
+          "solutions": "建议方案",
+          "roadmap": "交付阶段",
+          "questions": "调研问题",
+          "attachments": "需发送的文件",
+          "nextStep": "下一步",
+          "subsystems": "包含：{names}",
+          "package": "套餐：{name}",
+          "openDocument": "打开文档 {title}",
+          "priority": {
+            "high": "高优先级",
+            "medium": "中优先级",
+            "low": "低优先级"
+          },
+          "attachmentKind": {
+            "solution": "解决方案",
+            "profile": "公司简介",
+            "document": "文档",
+            "quote": "报价单"
+          }
+        },
+        "bodView": {
+          "customer": "为 {customer} 提供的解决方案",
+          "steps": "解决方案步骤",
+          "step": "步骤 {number}",
+          "stepTitle": {
+            "first": "满足需求",
+            "second": "首次扩展",
+            "third": "下一步扩展"
+          },
+          "role": "角色：{text}",
+          "benefit": "收益：{text}",
+          "connectsTo": "连接到：{name}",
+          "when": "时机：{condition}",
+          "package": "套餐：{name}",
+          "nextActions": "当前应做什么"
+        },
+        "upgradePath": {
+          "title": "升级路径：{customer}",
+          "startingSolution": "起点",
+          "items": "下一步可添加内容",
+          "connectsTo": "连接到：{name}",
+          "when": "时机：{condition}",
+          "package": "套餐：{name}"
+        }
+      },
+      "voiceStart": "语音输入问题",
+      "voiceStop": "停止语音输入",
+      "voiceListening": "正在聆听…请说出问题，再次点击麦克风停止",
+      "voiceErrors": {
+        "denied": "浏览器未允许访问麦克风",
+        "failed": "无法识别语音，请重试"
+      }
+    }
+  },
+  "revenueCostTotals": {
+    "title": "{year}年总收入与商机",
+    "itemColumn": "项目",
+    "monthHeader": "{month}月",
+    "total": "全年合计",
+    "rows": {
+      "revenueTotal": "总收入",
+      "opportunityTotal": "商机总数"
+    },
+    "save": "保存合计（{count} 个月）",
+    "saveIdle": "保存合计",
+    "discard": "放弃更改",
+    "saved": "已保存{year}年总收入和商机总数。",
+    "mismatchHint": "仅为提醒，仍可保存。收入部分 = “数据录入 → 财务”中的 项目 + MebiOS + 服务 + 其他。"
+  },
+  "accountingDocuments": {
+    "tabs": {
+      "documents": "文档",
+      "categories": "类别"
+    },
+    "categoryTabs": {
+      "all": "全部"
+    },
+    "createButton": "添加文档",
+    "createTitle": "添加会计资料",
+    "editTitle": "编辑会计资料",
+    "createdSuccess": "会计资料已添加。",
+    "updatedSuccess": "会计资料已更新。",
+    "deletedSuccess": "会计资料已删除。",
+    "deleteTitle": "删除“{title}”？",
+    "deleteDescription": "它将从本页面及经营页面的“会计资料”中消失。",
+    "searchPlaceholder": "按标题、期间标签或文件名搜索...",
+    "yearOption": "{year}年",
+    "viewPdf": "查看PDF",
+    "pickFile": "选择文件",
+    "replaceFile": "替换文件",
+    "removeFile": "移除所选文件",
+    "currentFile": "当前文件：{name}（{size}）",
+    "children": {
+      "add": "添加子文档",
+      "createTitle": "添加子文档",
+      "createdSuccess": "子文档已添加。",
+      "parentLabel": "所属",
+      "expand": "显示“{title}”的子文档",
+      "collapse": "隐藏“{title}”的子文档",
+      "empty": "暂无子文档。",
+      "deleteBlocked": "“{title}”仍有子文档。请先删除子文档。"
+    },
+    "status": {
+      "RECONCILING": "核对中",
+      "CLOSED": "已结账"
+    },
+    "filters": {
+      "year": "年",
+      "category": "类别",
+      "allCategories": "全部类别",
+      "status": "状态",
+      "allStatuses": "全部状态"
+    },
+    "fields": {
+      "category": "类别",
+      "title": "标题",
+      "year": "显示年份",
+      "periodLabel": "期间标签",
+      "documentDate": "文件日期",
+      "status": "状态",
+      "file": "记录文件"
+    },
+    "placeholders": {
+      "category": "选择类别",
+      "title": "例如：2026年第4季度财务报表",
+      "periodLabel": "例如：Q4/2026、T11/2026"
+    },
+    "hints": {
+      "file": "PDF、Word、Excel、PNG、JPG（.pdf、.doc、.docx、.xls、.xlsx、.png、.jpg、.jpeg），最大20 MB。"
+    },
+    "categories": {
+      "createButton": "添加类别",
+      "createTitle": "添加文件类别",
+      "editTitle": "编辑文件类别",
+      "createdSuccess": "类别已添加。",
+      "updatedSuccess": "类别已更新。",
+      "deletedSuccess": "类别已删除。",
+      "deleteTitle": "删除类别“{name}”？",
+      "deleteDescription": "该类别下的文档保留，仍显示旧类别名称。",
+      "active": "有效",
+      "inactive": "已隐藏",
+      "sortLabel": "顺序 {value}",
+      "fields": {
+        "name": "类别名称",
+        "sortOrder": "显示顺序",
+        "isActive": "有效"
+      },
+      "placeholders": {
+        "name": "例如：审计报告"
+      },
+      "hints": {
+        "isActive": "关闭后新文档无法选择该类别；现有文档仍显示。"
+      }
+    },
+    "preview": {
+      "openTab": "在新标签页中打开",
+      "download": "下载",
+      "downloadedOffice": "此文件类型无法预览，已下载。"
+    }
+  },
+  "companyContacts": {
+    "title": "公司联系人",
+    "add": "添加联系人",
+    "createTitle": "添加联系人",
+    "editTitle": "编辑联系人",
+    "fields": {
+      "name": "姓名",
+      "title": "职务",
+      "phone": "电话",
+      "email": "电子邮件",
+      "notes": "备注"
+    },
+    "created": "联系人已添加。",
+    "updated": "联系人已更新。",
+    "deleted": "联系人已删除。",
+    "empty": "暂无联系人",
+    "emptyDescription": "该通讯录由公司的各项目共用。",
+    "deleteTitle": "删除联系人",
+    "deleteDescription": "从公司通讯录删除“{name}”会使其在所有关联项目中隐藏。若只从某个项目移除，请在该项目中取消选择。",
+    "deleteFailed": "无法删除联系人，请重试。",
+    "draftTitle": "联系人 {number}",
+    "saved": "已保存",
+    "removeDraft": "从表单移除联系人 {number}"
+  },
+  "aop": {
+    "monthTitle": "{month}月",
+    "fullYear": "{year}年全年",
+    "enteredExpenseCategories": "已录入 {count} 个费用类别",
+    "monthlyDocuments": "计划文件 · {month}月",
+    "addDocument": "添加文档",
+    "editDocument": "编辑文件",
+    "saveDocument": "保存文件",
+    "documentSaved": "文件已保存。",
+    "displayName": "文档名称",
+    "chooseFile": "选择文件",
+    "cancel": "取消",
+    "saveConflict": "该计划已在别处更新。您的编辑已保留；保存前请与最新计划比较。",
+    "reloadPlan": "重新加载计划",
+    "revenueAreas": {
+      "project": "项目",
+      "mebios": "MebiOS",
+      "dx": "数字化转型"
+    },
+    "updatedDate": "已更新",
+    "planBalance": "计划结余",
+    "balanceHeadlineSurplus": "计划盈余",
+    "balanceHeadlineDeficit": "计划赤字",
+    "balanceHeadlineEven": "收支平衡计划",
+    "balanceHeadlineUnknown": "数据不足",
+    "year": "年",
+    "month": "月",
+    "monthShort": "{month}月",
+    "monthLabel": "{year}年{month}月",
+    "managementTitle": "年度经营计划编制",
+    "annualPlan": "月度计划",
+    "revenue": "预计收入",
+    "cost": "计划支出",
+    "totalCost": "计划支出总额",
+    "profit": "利润",
+    "balance": "计划结余",
+    "costStructure": "计划支出明细",
+    "monthlyChart": "收入与计划支出",
+    "documents": "计划文件",
+    "entryTitle": "{month}月计划",
+    "monthlySummary": "月度计划",
+    "save": "保存更改",
+    "unsaved": "未保存的更改",
+    "notEntered": "未录入",
+    "viewReport": "查看报告",
+    "product": "产品 / 服务",
+    "quantity": "预计数量",
+    "unitPrice": "适用单价",
+    "lineTotal": "行合计",
+    "addRevenue": "添加收入项",
+    "removeLine": "移除该行",
+    "noRevenue": "暂无收入项。",
+    "note": "月度规划备注",
+    "fileGroup": "文件分组",
+    "upload": "添加文件",
+    "view": "查看",
+    "download": "下载",
+    "removeFile": "移除文件 {name}",
+    "confirmRemoveFile": "从计划中移除“{name}”？",
+    "allowedFiles": "PDF、PNG/JPEG、Excel、Word、CSV、TXT · 每个文件最大20 MB。",
+    "noFiles": "暂无附件。",
+    "invalidFile": "“{name}”无效。请使用支持的格式，大小大于0且不超过20 MB。",
+    "fileError": "无法下载文件，请重试。",
+    "lastSaved": "更新时间：{date}",
+    "saved": "计划已保存。",
+    "readOnly": "您无权编辑该计划。",
+    "leaveTitle": "放弃未保存的更改？",
+    "leaveDescription": "您未保存的更改将丢失。",
+    "discardChanges": "放弃更改",
+    "categories": {
+      "salary": "工资 / 人员",
+      "operations": "运营",
+      "infrastructure": "基础设施",
+      "commission": "佣金",
+      "other": "其他"
+    },
+    "documentGroups": {
+      "plan": "计划",
+      "quotation": "报价单",
+      "voucher": "凭证",
+      "other": "其他"
+    },
+    "reportView": "报告视图",
+    "yearView": "年",
+    "monthView": "月",
+    "viewMonth": "月度详情",
+    "revenueDetail": "收入明细",
+    "monthNotes": "月度规划备注",
+    "largestCost": "最大计划支出",
+    "noPositiveCost": "未录入正数支出",
+    "missingRevenue": "未录入收入",
+    "missingCost": "未录入支出",
+    "hasNotes": "有备注",
+    "amountComparisonLabel": "{label}：{value}，按同一数值刻度比较",
+    "monthComparison": "月度收支结余",
+    "costDetail": "计划支出详情",
+    "planDetail": "计划详情",
+    "planBasis": "辅助信息",
+    "annualDocuments": "计划文件",
+    "noMonthNotes": "本月暂无备注。",
+    "incompleteMonth": "需同时有收入和支出才能确定计划结余。",
+    "deficitExplanation": "计划支出超过预计收入 {value}。",
+    "surplusExplanation": "预计收入覆盖计划支出，结余 {value}。",
+    "revenueLineCount": "{count} 条预计收入明细",
+    "costCategoryCount": "已录入 {count}/5 个费用类别"
+  }
+}

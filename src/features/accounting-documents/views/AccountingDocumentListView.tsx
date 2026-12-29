@@ -46,6 +46,7 @@ import type {
   AccountingDocumentStatus,
 } from "../types/accounting-document.type";
 import { FilePreviewSheet, type FilePreviewTarget } from "../components/FilePreviewSheet";
+import { categoryLabel } from "../utils/category-label.utils";
 
 const TABS = ["documents", "categories"] as const;
 const ALL_CATEGORY_TAB = "all";
@@ -228,7 +229,7 @@ export const AccountingDocumentListView = () => {
             <TabsTrigger value={ALL_CATEGORY_TAB}>{t("categoryTabs.all")}</TabsTrigger>
             {categories.map((category) => (
               <TabsTrigger key={category.id} value={String(category.id)}>
-                {category.name}
+                {categoryLabel(category.name)}
               </TabsTrigger>
             ))}
           </TabsList>

@@ -9,6 +9,7 @@ import { Button } from "@/shared/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/shared/ui/sheet";
 import { AppSidebarContent } from "./AppSidebar";
 import { UserMenu } from "./UserMenu";
+import { tl } from "@/shared/utils/literal.utils";
 
 export const MobileTopbar = () => {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ export const MobileTopbar = () => {
             <AppButton
               variant="outline"
               size="icon"
-              aria-label="Open menu"
+              aria-label={tl("Mở menu")}
               className="text-brand hover:text-brand"
             >
               <Menu className="size-4" />

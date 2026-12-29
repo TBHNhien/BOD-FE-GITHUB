@@ -47,6 +47,7 @@ import { LegendDonutCard } from "./LegendDonutCard";
 import { ProjectCumulativeChart } from "./ProjectCumulativeChart";
 import { type MilestoneStep } from "./ProjectMilestoneTimeline";
 import { ProjectPhaseArrowTimeline } from "./ProjectPhaseArrowTimeline";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 const BILLION = 1_000_000_000;
 type ProjectDocumentItem = ProjectOverview["documents"][number];
@@ -467,7 +468,7 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
   const months = shownMonths(overview);
   // `monthlyFinance` là số LŨY KẾ (isCumulative): Chi Phí = `cost`, Đã Thu = `receivedAmount` (không phải `revenue`).
   const points = months.map((m) => ({
-    label: `T${m.month}`,
+    label: formatMonthShort(m.month),
     cost: toBillion(m.cost),
     collected: toBillion(m.receivedAmount),
   }));

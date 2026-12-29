@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { cn } from "@/shared/utils/cn";
 import { CARD_METRIC_GRID_CLASS } from "../data-display/CardMetricGrid";
+import { Literal } from "./Literal";
 
 /**
  * Khối dựng skeleton theo ĐÚNG khung của component thật (`Page`, `OverviewGroup`, `SectionCard`, donut…).
@@ -20,7 +21,9 @@ export const SkeletonStatus = ({
   children: ReactNode;
 }) => (
   <div role="status" aria-busy="true" aria-live="polite" className={className}>
-    <span className="sr-only">{label}</span>
+    <span className="sr-only">
+      <Literal text={label} />
+    </span>
     {children}
   </div>
 );

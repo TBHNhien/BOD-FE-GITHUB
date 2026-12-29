@@ -8,6 +8,8 @@ import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { buildAreaPath, niceAxisMax, polylineLength } from "@/shared/utils/chart-axis.utils";
 import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
+import { formatMonthShort } from "@/shared/utils/active-locale";
+import { tl } from "@/shared/utils/literal.utils";
 
 export interface SubsystemAccountSeries {
   key: string;
@@ -27,7 +29,7 @@ const PAD = { left: 46, right: 20, top: 44, bottom: 52 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
-const DEFAULT_MONTHS = Array.from({ length: 12 }, (_, i) => `T${i + 1}`);
+const getDefaultMonths = () => Array.from({ length: 12 }, (_, i) => formatMonthShort(i + 1));
 
 interface PlotCoord {
   x: number;
@@ -70,7 +72,7 @@ const buildPositiveRuns = (
  */
 export const MebiOsSubsystemAccountLineCard = ({
   series = [],
-  monthLabels = DEFAULT_MONTHS,
+  monthLabels = getDefaultMonths(),
   totalAccounts = 0,
   className,
 }: {
@@ -93,7 +95,8 @@ export const MebiOsSubsystemAccountLineCard = ({
     color: item.color ?? CHART_PALETTE[idx % CHART_PALETTE.length]!,
   }));
 
-  const months = monthLabels.length > 0 ? monthLabels : DEFAULT_MONTHS;
+  const months =
+    monthLabels.length > 0 ? monthLabels.map((label) => tl(label)) : getDefaultMonths();
   const dataSignature = coloredSeries.map((s) => `${s.key}:${s.monthlyCounts.join(",")}`).join("|");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>(dataSignature);
 

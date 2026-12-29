@@ -8,6 +8,7 @@ import {
 } from "@/shared/components";
 import { formatVndCompact } from "@/shared/utils/format.utils";
 import type { SaasCategoryRecord } from "../types/saas-category.type";
+import { tl } from "@/shared/utils/literal.utils";
 
 interface SaasCategoryCardListProps {
   items: readonly SaasCategoryRecord[];
@@ -84,7 +85,10 @@ export const SaasCategoryCardList = ({
             {!isFree &&
               category.billingCycle !== "MONTHLY" &&
               category.monthlyEquivalentPrice != null && (
-                <span>≈ {formatVndCompact(category.monthlyEquivalentPrice)}/tháng</span>
+                <span>
+                  ≈ {formatVndCompact(category.monthlyEquivalentPrice)}
+                  {tl("/tháng")}
+                </span>
               )}
             <span>{sortLabel(category.sortOrder)}</span>
           </div>

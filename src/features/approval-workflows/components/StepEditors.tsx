@@ -62,6 +62,7 @@ import type { ContractApproval, WorkflowProcess } from "../types/workflow.type";
 import { quotationTotal } from "../utils/workflow.utils";
 import { ProgressRing } from "./ProgressRing";
 import { StepShell } from "./StepShell";
+import { getDongSymbol } from "@/shared/utils/active-locale";
 
 interface StepEditorProps {
   process: WorkflowProcess;
@@ -386,7 +387,7 @@ export const QuotationStepEditor = ({ process }: StepEditorProps) => {
                 name={`items.${index}.amount`}
                 placeholder={tPh("money")}
                 type="number"
-                unit="đ"
+                unit={getDongSymbol()}
                 label={t("fields.itemAmount")}
               />
               {canEdit && (

@@ -26,7 +26,7 @@
       "Each block below is told in 3 steps: (1) where you enter it → (2) how the system calculates → (3) what the screen shows.",
       "An empty field means no figure yet. Entering 0 means the value is confirmed as 0. The system treats the two differently when calculating, but cards, legends and lists show 0 for both. A — is used only for empty text or dates, and for figures that could not be loaded.",
       "Structure donuts retain all legend rows, including zero or missing values (shown as 0). Only Planned Expense Structure in AOP hides zero or missing items; when no rows remain, its legend and divider are hidden while the center total and original colors are preserved. AOP Revenue Detail and all other charts do not apply this filtering.",
-      "Money is entered in dong as plain digits: 1500000000 shows as 1.500.000.000. On BOD screens every amount is shown in billions with up to 3 decimals (241.405.000 → 0,241 bn); only amounts under 1 million show in dong. Service plan prices are the exception and show in millions (2.000.000 → 2 triệu). System Settings screens still show billions or millions with up to 3 decimals (2.450.000 → 2,45 triệu).",
+      "Money is entered in dong as plain digits: 1500000000 shows as 1,500,000,000. On BOD screens every amount is shown in billions with up to 3 decimals (241,405,000 → 0.241B); only amounts under 1 million show in dong. Service plan prices are the exception and show in millions (2,000,000 → 2M). System Settings screens still show billions or millions with up to 3 decimals (2,450,000 → 2.45M). Number input fields keep the Vietnamese format (1.234.567,89) in every language.",
       "Each tab ends with an “Entered But Not Displayed” table: fields you can enter that no screen uses yet."
     ]
   },
@@ -68,13 +68,13 @@
                   ["Other revenue", "1.100.000.000"]
                 ],
                 "outputs": [
-                  ["Projects", "8.2 bn", 8.2],
-                  ["MebiOS", "2.8 bn", 2.8],
-                  ["DX", "8 bn", 8],
-                  ["Training", "0.3 bn", 0.3],
-                  ["Other", "1.1 bn", 1.1]
+                  ["Projects", "8.2B", 8.2],
+                  ["MebiOS", "2.8B", 2.8],
+                  ["DX", "8B", 8],
+                  ["Training", "0.3B", 0.3],
+                  ["Other", "1.1B", 1.1]
                 ],
-                "result": "The centre shows the total, 20.4 bn."
+                "result": "The centre shows the total, 20.4B."
               },
               "notes": [
                 "If one phase of a project has no Collected figure, the whole project is skipped.",
@@ -111,12 +111,12 @@
                   ["Other", "400.000.000"]
                 ],
                 "outputs": [
-                  ["Personnel", "6.8 bn", 6.8],
-                  ["Operations", "3.9 bn", 3.9],
-                  ["Infrastructure", "2 bn", 2],
-                  ["Other", "0.4 bn", 0.4]
+                  ["Personnel", "6.8B", 6.8],
+                  ["Operations", "3.9B", 3.9],
+                  ["Infrastructure", "2B", 2],
+                  ["Other", "0.4B", 0.4]
                 ],
-                "result": "The centre shows the total, 13.1 bn."
+                "result": "The centre shows the total, 13.1B."
               },
               "notes": ["Accounts without permission to view Company Expenses see an empty card."]
             },
@@ -147,11 +147,11 @@
                   ["Taxable PnL Oct", "3.000.000.000"]
                 ],
                 "outputs": [
-                  ["Cost", "2 bn", 2],
-                  ["Tax", "0.6 bn", 0.6],
-                  ["Profit", "2.4 bn", 2.4]
+                  ["Cost", "2B", 2],
+                  ["Tax", "0.6B", 0.6],
+                  ["Profit", "2.4B", 2.4]
                 ],
-                "result": "Centre +2.4. Cost 40%, Tax 12%, Profit 48% of the 5 bn Revenue."
+                "result": "Centre +2.4. Cost 40%, Tax 12%, Profit 48% of the 5B Revenue."
               },
               "notes": [
                 "The Corporate income tax paid field has been removed. Tax figures entered earlier are no longer used; enter Taxable PnL to get a tax amount.",
@@ -378,11 +378,11 @@
                   ["3 small projects", "1.000.000.000"]
                 ],
                 "outputs": [
-                  ["Project A", "6 bn", 6],
-                  ["Project B", "4 bn", 4],
-                  ["Project C", "2.5 bn", 2.5],
-                  ["Project D", "1.5 bn", 1.5],
-                  ["Other", "1 bn", 1]
+                  ["Project A", "6B", 6],
+                  ["Project B", "4B", 4],
+                  ["Project C", "2.5B", 2.5],
+                  ["Project D", "1.5B", 1.5],
+                  ["Other", "1B", 1]
                 ]
               }
             },
@@ -406,10 +406,10 @@
                   ["DAT: 4 subscriptions × 10 m", "MRR 40 m"]
                 ],
                 "outputs": [
-                  ["CRM", "0.6 bn", 600],
-                  ["DAT", "0.48 bn", 480]
+                  ["CRM", "0.6B", 600],
+                  ["DAT", "0.48B", 480]
                 ],
-                "result": "Year filter: CRM 50 m × 12 = 600 m, shown as 0.6 bn."
+                "result": "Year filter: CRM 50 m × 12 = 600 m, shown as 0.6B."
               }
             },
             {
@@ -432,8 +432,8 @@
                   ["Customer in Binh Duong", "3.000.000.000"]
                 ],
                 "outputs": [
-                  ["Dong Nai", "5 bn", 5],
-                  ["Binh Duong", "3 bn", 3]
+                  ["Dong Nai", "5B", 5],
+                  ["Binh Duong", "3B", 3]
                 ]
               }
             },
@@ -966,7 +966,7 @@
                   ["Cost", "4 billion", 4],
                   ["Estimated Profit", "6 billion", 6]
                 ],
-                "result": "The June column is 10 billion tall: 4 bn orange + 6 bn dark green."
+                "result": "The June column is 10 billion tall: 4B orange + 6B dark green."
               }
             },
             {
@@ -1092,7 +1092,7 @@
                   ["Total Collected", "0,8 tỷ"],
                   ["Total Cost", "0,3 tỷ"]
                 ],
-                "outputs": [["Profit", "0,5 tỷ", 0.5]],
+                "outputs": [["Profit", "0.5B", 0.5]],
                 "result": "Collections of VND 0.8 billion less VND 0.3 billion in costs leave VND 0.5 billion in profit."
               }
             },
@@ -1140,7 +1140,7 @@
                   ["Subscription A running at cutoff", "50,000,000 per month"],
                   ["Subscription B running at cutoff", "40,000,000 per month"]
                 ],
-                "outputs": [["Portfolio MRR", "0,09 tỷ", 90]],
+                "outputs": [["Portfolio MRR", "0.09B", 90]],
                 "result": "The recurring revenue at the cutoff is VND 0.09 billion per month."
               }
             },
@@ -1167,7 +1167,7 @@
                   ["March collections", "0,2 tỷ"],
                   ["March cost", "0,1 tỷ"]
                 ],
-                "outputs": [["March profit", "0,1 tỷ", 0.1]]
+                "outputs": [["March profit", "0.1B", 0.1]]
               }
             },
             {
@@ -1186,10 +1186,10 @@
               "example": {
                 "inputs": [["Customers with subscriptions", "1 active and due for renewal"]],
                 "outputs": [
-                  ["Active", "0 (0,0%)", 0],
-                  ["New", "0 (0,0%)", 0],
-                  ["Renewal", "1 (100,0%)", 1],
-                  ["Churned", "0 (0,0%)", 0]
+                  ["Active", "0 (0.0%)", 0],
+                  ["New", "0 (0.0%)", 0],
+                  ["Renewal", "1 (100.0%)", 1],
+                  ["Churned", "0 (0.0%)", 0]
                 ],
                 "result": "The center shows 1 Active."
               },
@@ -1216,9 +1216,9 @@
                   ["Customer count CRM / DAT / HRM / DMS", "6 / 3 / 1 / 0"]
                 ],
                 "outputs": [
-                  ["CRM", "0.6 bn (50%)", 600],
-                  ["DAT", "0.48 bn (40%)", 480],
-                  ["HRM", "0.12 bn (10%)", 120],
+                  ["CRM", "0.6B (50%)", 600],
+                  ["DAT", "0.48B (40%)", 480],
+                  ["HRM", "0.12B (10%)", 120],
                   ["DMS", "0 VND (0%)", 0]
                 ],
                 "result": "DMS appears as 0 VND (0%) in the revenue legend and 0 (0%) in the customer legend. CRM has 6 of the 10 customers, so it appears as 6 (60%)."
@@ -1276,7 +1276,7 @@
               ],
               "formula": "The backend sums account counts for subscriptions on the plan that are undeleted, have status NEW, ACTIVE, or RENEWED, and are in effect today.",
               "calc": [
-                "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the list price on one line, not converted to billions (2.450.000 → 2,45 triệu), and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
+                "In Product Info, Service Plans uses up to four columns when space permits, two at medium widths, and one on phones. Each card shows the list price on one line, not converted to billions (2,450,000 → 2.45M), and In use beside the count. When every plan bills monthly, the Monthly service plans heading gives the shared billing cycle. If the list includes a quarterly or annual plan, each positive price shows its billing cycle below. The full Accounts in use label appears on hover or focus. Counts come from the plan catalog API and reflect current usage regardless of the reporting period.",
                 "Missing prices or account counts display as 0."
               ],
               "example": {
@@ -1286,7 +1286,7 @@
                     "VND 12 million per month, with 25 and 40 accounts on two current subscriptions"
                   ]
                 ],
-                "outputs": [["Pro", "12 triệu · 65 accounts (Monthly service plans)"]]
+                "outputs": [["Pro", "12M · 65 accounts (Monthly service plans)"]]
               },
               "notes": ["The section requires permission to list service plans."]
             },
@@ -1315,7 +1315,7 @@
                   ["Total Collected", "0,8 tỷ"],
                   ["Total Cost", "0,3 tỷ"]
                 ],
-                "outputs": [["Profit", "0,5 tỷ", 0.5]],
+                "outputs": [["Profit", "0.5B", 0.5]],
                 "result": "Collections of VND 0.8 billion less VND 0.3 billion in costs leave VND 0.5 billion in profit."
               }
             },
@@ -1334,7 +1334,7 @@
               ],
               "example": {
                 "inputs": [["MRR", "20.000.000 VND"]],
-                "outputs": [["MRR", "0,02 tỷ", 0.02]]
+                "outputs": [["MRR", "0.02B", 0.02]]
               }
             },
             {
@@ -1346,7 +1346,7 @@
               ],
               "formula": "The API uses each package’s share of revenue in the period. When total revenue is zero, it uses the share of subscriptions.",
               "calc": [
-                "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0,04 tỷ. Percentages remain as provided by the API, for example 0,04 tỷ (100,0%). Zero revenue or missing data displays as 0 tỷ.",
+                "The donut center and each plan’s revenue in the legend both use billions of VND, with up to three decimal places; for example, VND 40,000,000 displays as 0.04B. Percentages remain as provided by the API, for example 0.04B (100.0%). Zero revenue or missing data displays as 0B.",
                 "Uses the same 160 ring, 32 thickness and two-column legend as MebiOS Overview donuts.",
                 "Every entry returned by the API appears in the legend, including zero values and zero shares. When all shares are zero, the ring stays empty and the centre still shows the total from the API. Only an empty API list displays “No data for {year}”."
               ],
@@ -1530,7 +1530,7 @@
               ],
               "example": {
                 "inputs": [["Collected across 4 projects (no industry)", "10.000.000.000"]],
-                "outputs": [["Uncategorized", "10 bn (100%)", 10]]
+                "outputs": [["Uncategorized", "10B (100%)", 10]]
               }
             },
             {
@@ -1555,9 +1555,9 @@
                   ["1 project in Tay Ninh", "2.000.000.000"]
                 ],
                 "outputs": [
-                  ["Dong Nai", "5 bn (50%)", 5],
-                  ["Binh Duong", "3 bn (30%)", 3],
-                  ["Tay Ninh", "2 bn (20%)", 2]
+                  ["Dong Nai", "5B (50%)", 5],
+                  ["Binh Duong", "3B (30%)", 3],
+                  ["Tay Ninh", "2B (20%)", 2]
                 ]
               }
             },
@@ -1606,10 +1606,10 @@
                   ["Cost structure", "4.000.000.000"]
                 ],
                 "outputs": [
-                  ["Total Value", "10 bn", 10],
-                  ["Total Cost", "4 bn", 4],
-                  ["Total Collected", "6 bn", 6],
-                  ["Total Profit", "2 bn (33.3%)", 2]
+                  ["Total Value", "10B", 10],
+                  ["Total Cost", "4B", 4],
+                  ["Total Collected", "6B", 6],
+                  ["Total Profit", "2B (33.3%)", 2]
                 ]
               }
             },
@@ -1664,10 +1664,10 @@
                   ["Public service portal project", "Contract 6 bn, collected 3 bn, cost 2 bn"]
                 ],
                 "outputs": [
-                  ["Value", "6 bn", 6],
-                  ["Cost", "2 bn", 2],
-                  ["Collected", "3 bn", 3],
-                  ["Profit", "1 bn", 1]
+                  ["Value", "6B", 6],
+                  ["Cost", "2B", 2],
+                  ["Collected", "3B", 3],
+                  ["Profit", "1B", 1]
                 ]
               }
             }
@@ -1706,7 +1706,7 @@
                 "inputs": [["Value before tax", "6.000.000.000"]],
                 "outputs": [
                   ["Project Name", "Public service portal", 1],
-                  ["Value", "6 bn", 6]
+                  ["Value", "6B", 6]
                 ]
               }
             },
@@ -1788,8 +1788,8 @@
               "example": {
                 "inputs": [["The department has 2 projects", "Contracts 6 bn and 4 bn"]],
                 "outputs": [
-                  ["Service portal", "6 bn (60%)", 6],
-                  ["Data warehouse", "4 bn (40%)", 4]
+                  ["Service portal", "6B (60%)", 6],
+                  ["Data warehouse", "4B (40%)", 4]
                 ]
               }
             },
@@ -1813,8 +1813,8 @@
               "example": {
                 "inputs": [["Value / Collected / Cost", "10 bn / 6 bn / 4 bn"]],
                 "outputs": [
-                  ["Profit (Overview)", "2 bn", 2],
-                  ["Estimated Profit (chart)", "6 bn", 6]
+                  ["Profit (Overview)", "2B", 2],
+                  ["Estimated Profit (chart)", "6B", 6]
                 ]
               }
             },
@@ -1843,10 +1843,10 @@
                   ["Personnel / Infra / Operations / Other", "1.2 bn / 0.4 bn / 0.3 bn / 0.1 bn"]
                 ],
                 "outputs": [
-                  ["Personnel", "1.2 bn", 1.2],
-                  ["Infrastructure & cloud", "0.4 bn", 0.4],
-                  ["Operations", "0.3 bn", 0.3],
-                  ["Other", "0.1 bn", 0.1]
+                  ["Personnel", "1.2B", 1.2],
+                  ["Infrastructure & cloud", "0.4B", 0.4],
+                  ["Operations", "0.3B", 0.3],
+                  ["Other", "0.1B", 0.1]
                 ]
               }
             },
@@ -1926,6 +1926,7 @@
                 "While a sync is running, Cancel sync appears next to Sync SharePoint (sync permission required). After cancelling, that run shows Failed in the sync history tab and you can sync again right away.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
+                "The “Use SharePoint documents” switch in SharePoint settings (sync permission required) applies to the whole system. When off, all SharePoint folders and documents are hidden from every user and the AI assistant, leaving only manually uploaded documents; nothing is deleted. Turning it on syncs right away and shows them again.",
                 "When the screen opens, only top-level branches with documents are expanded; click a folder name or its arrow to open deeper levels. Files placed directly in a folder that has subfolders appear in the tree, once that folder is open, below those subfolders; click the file name to open it. For a folder without subfolders, click the folder to see its files on the right. On phones and tablets, tapping a folder name slides to that folder's file list (subfolders included); tap “Back” to return to the folder tree. The arrow only expands or collapses the levels inside.",
                 "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "Each account sees only documents at or below its own security level.",
@@ -2159,9 +2160,9 @@
                   ["Lead Company C (Medium)", "Opty 5 bn"]
                 ],
                 "outputs": [
-                  ["Company A", "3 bn", 3],
-                  ["Company B", "1.5 bn", 1.5],
-                  ["Company C", "5 bn", 5]
+                  ["Company A", "3B", 3],
+                  ["Company B", "1.5B", 1.5],
+                  ["Company C", "5B", 5]
                 ],
                 "result": "Company C ranks after A and B because its priority is lower, despite the larger value; it only moves up when there are not enough High Leads."
               }
@@ -2180,14 +2181,14 @@
                 "Lead: the priority carries a flag (only High is red). A phone number adds a Call button and an email adds a Send Email button; the block is hidden when there is no contact. The bottom right shows source, industry and created date.",
                 "Opty: the coloured label is the stage. Open opportunities also show a 4-part bar (the 4 open stages) and the probability; Closed Won and Closed Lost show the label only.",
                 "Won: the green figure is the closed value, with the closed date below.",
-                "When no value has been entered, the card shows \"No value yet\" instead of 0 đ.",
+                "When no value has been entered, the card shows \"No value yet\" instead of 0 ₫.",
                 "The owner photo comes from System Settings → Accounts → select an account → Profile photo. If no photo is set or the photo fails to load, the card shows the default person avatar."
               ],
               "example": {
                 "inputs": [["Opty Company A", "2 bn, Quotation Sent, probability 60%"]],
                 "outputs": [
                   ["Stage bar", "3 of 4 parts", 3],
-                  ["Expected value", "2 bn", 2]
+                  ["Expected value", "2B", 2]
                 ]
               }
             },

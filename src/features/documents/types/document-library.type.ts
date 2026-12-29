@@ -102,7 +102,12 @@ export type SharePointConfigSource = "DATABASE" | "DEFAULT_CONFIG" | "NONE";
 
 /** `GET/PUT/DELETE /api/documents/sharepoint-config` (DASHBO-179). BE không bao giờ trả secrets. */
 export interface SharePointConfigResponse {
+  /** `serverEnabled && userEnabled`. */
   enabled: boolean;
+  /** Máy chủ có bật lịch tự động / Webhook không. */
+  serverEnabled: boolean;
+  /** Công tắc trong Cấu hình SharePoint, chung cho cả hệ thống. Tắt thì BE ẩn mọi thư mục, tài liệu SharePoint. */
+  userEnabled: boolean;
   isConfigured: boolean;
   source: SharePointConfigSource;
   sharePointUrl: string | null;

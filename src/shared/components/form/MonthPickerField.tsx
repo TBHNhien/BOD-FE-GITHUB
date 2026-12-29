@@ -3,6 +3,7 @@
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { FieldLabel } from "./FieldLabel";
 import { MonthInput } from "./MonthInput";
+import { tlOptional } from "@/shared/utils/literal.utils";
 
 export interface MonthPickerFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -33,7 +34,7 @@ export const MonthPickerField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = fieldState.error?.message;
+        const errorMessage = tlOptional(fieldState.error?.message);
 
         return (
           <div className="space-y-1.5" data-field={name}>

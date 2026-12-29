@@ -13,6 +13,7 @@ import { formatChartBillionValue, formatNumber } from "@/shared/utils/format.uti
 import type { ChartAxisKind } from "./chart-axis";
 import { useChartReveal } from "./use-chart-reveal";
 import { useChartViewWidth } from "./use-chart-view-width";
+import { tl } from "@/shared/utils/literal.utils";
 
 export interface ComboBarSeries {
   label: string;
@@ -74,7 +75,7 @@ const formatTipValue = (value: number | null | undefined, axis: ChartAxisKind) =
  * - Rê chuột, chạm hoặc Tab → vạch gióng dọc (crosshair) + tooltip bám mượt theo từng tháng.
  */
 export const ComboChart = ({
-  labels,
+  labels: rawLabels,
   selectedIndex,
   inactiveBarColor,
   onSelectIndex,
@@ -91,6 +92,7 @@ export const ComboChart = ({
   xAxis,
   yAxis,
 }: ComboChartProps) => {
+  const labels = rawLabels.map((label) => tl(label));
   const tAxis = useTranslations("common.chartAxis");
   const chartId = useId().replace(/:/g, "");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>();

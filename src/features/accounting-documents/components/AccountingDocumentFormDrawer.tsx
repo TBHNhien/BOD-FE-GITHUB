@@ -33,6 +33,8 @@ import {
   updateAccountingDocument,
 } from "../services/accounting-document.service";
 import type { AccountingDocument } from "../types/accounting-document.type";
+import { tl } from "@/shared/utils/literal.utils";
+import { categoryLabel } from "../utils/category-label.utils";
 
 const FORM_ID = "accounting-document-form";
 
@@ -75,10 +77,16 @@ const AccountingDocumentFormBody = ({
 
   // Danh mục đang dùng; khi sửa giữ được danh mục cũ dù đã tắt (BE cho phép giữ nguyên).
   const categoriesQuery = useQuery(accountingDocumentQueries.categories(true));
-  const options = (categoriesQuery.data ?? []).map((c) => ({ value: String(c.id), label: c.name }));
+  const options = (categoriesQuery.data ?? []).map((c) => ({
+    value: String(c.id),
+    label: categoryLabel(c.name),
+  }));
   const keptCategory = record ?? parent;
   if (keptCategory && !options.some((o) => o.value === String(keptCategory.categoryId))) {
-    options.push({ value: String(keptCategory.categoryId), label: keptCategory.categoryName });
+    options.push({
+      value: String(keptCategory.categoryId),
+      label: categoryLabel(keptCategory.categoryName),
+    });
   }
 
   const form = useForm<AccountingDocumentFormValues>({
@@ -133,8 +141,8 @@ const AccountingDocumentFormBody = ({
                 ...form.getValues(),
                 categoryId: parent ? String(parent.categoryId) : (options[0]?.value ?? ""),
                 title: parent
-                  ? `Báo cáo quý 1/${parent.year}`
-                  : `Báo cáo tài chính Quý 4/${defaultYear}`,
+                  ? tl(`Báo cáo quý 1/${parent.year}`)
+                  : tl(`Báo cáo tài chính Quý 4/${defaultYear}`),
                 periodLabel: parent ? `Q1/${parent.year}` : `Q4/${defaultYear}`,
                 documentDate: `${parent?.year ?? defaultYear}-12-02`,
                 status: "RECONCILING",
@@ -257,7 +265,9 @@ const AccountingDocumentFormBody = ({
               </AppButton>
               <p className="text-muted-foreground text-xs">{t("hints.file")}</p>
               {Boolean(fieldState.error?.message) && (
-                <p className="text-destructive text-xs font-medium">{fieldState.error!.message}</p>
+                <p className="text-destructive text-xs font-medium">
+                  {tl(fieldState.error!.message ?? "")}
+                </p>
               )}
             </div>
           )}

@@ -6,6 +6,8 @@ import { Controller, useFormContext, type FieldValues, type Path } from "react-h
 import { AppButton, AppTooltip, FieldLabel, NumericInput } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndReadable } from "@/shared/utils/format.utils";
+import { getDongSymbol } from "@/shared/utils/active-locale";
+import { tlOptional } from "@/shared/utils/literal.utils";
 
 export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -46,7 +48,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
   const tCommon = useTranslations("common");
   const { control } = useFormContext<TValues>();
 
-  const resolvedUnit = unit ?? (mode === "money" ? "đ" : undefined);
+  const resolvedUnit = unit ?? (mode === "money" ? getDongSymbol() : undefined);
   const resolvedMaxIntegerDigits = maxIntegerDigits ?? (mode === "money" ? 17 : 7);
 
   return (
@@ -55,7 +57,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = fieldState.error?.message;
+        const errorMessage = tlOptional(fieldState.error?.message);
         const canonical = typeof field.value === "string" ? field.value : "";
         const hasValue = canonical !== "";
         const readable = mode === "money" ? formatVndReadable(canonical) : null;

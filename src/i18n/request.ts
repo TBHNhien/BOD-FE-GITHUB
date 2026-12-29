@@ -9,8 +9,12 @@ export default getRequestConfig(async () => {
   const rawLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
   const locale = isAppLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
-  const messagesModule =
-    locale === "en" ? await import("../messages/en.json") : await import("../messages/vi.json");
+  const loadMessages = {
+    vi: () => import("../messages/vi.json"),
+    en: () => import("../messages/en.json"),
+    "zh-CN": () => import("../messages/zh.json"),
+  };
+  const messagesModule = await loadMessages[locale]();
 
   return {
     locale,

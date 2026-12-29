@@ -1,3 +1,5 @@
+import { toBackendLocale } from "@/i18n/config";
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
@@ -41,7 +43,11 @@ export const forwardBackendBinary = async (options: {
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Authentication required." : "Vui lòng đăng nhập để tiếp tục.",
+        message: pickByLocale(locale, {
+          vi: "Vui lòng đăng nhập để tiếp tục.",
+          en: "Authentication required.",
+          "zh-CN": "请先登录后再继续。",
+        }),
         statusCode: 401,
       },
       { status: 401 },
@@ -71,7 +77,7 @@ export const forwardBackendBinary = async (options: {
       headers: {
         Accept: "*/*",
         Authorization: `Bearer ${token}`,
-        "Accept-Language": locale,
+        "Accept-Language": toBackendLocale(locale),
       },
       cache: "no-store",
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),

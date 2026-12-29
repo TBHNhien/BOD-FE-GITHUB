@@ -82,7 +82,7 @@ export const MonthInput = ({
   inputRef,
 }: MonthInputProps) => {
   const t = useTranslations("common");
-  const isVi = useLocale() === "vi";
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [draftInvalid, setDraftInvalid] = useState(false);
@@ -256,7 +256,11 @@ export const MonthInput = ({
                   setOpen(false);
                 }}
               >
-                {isVi ? `Tháng ${index + 1}` : EN_MONTHS[index]}
+                {
+                  { vi: `Tháng ${index + 1}`, "zh-CN": `${index + 1}月`, en: EN_MONTHS[index] }[
+                    locale
+                  ]
+                }
               </Button>
             );
           })}

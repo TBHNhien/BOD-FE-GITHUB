@@ -1,6 +1,7 @@
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatDecimal, formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import type { GenUiValueFormat } from "./genui.schema";
+import { getNumberLocale } from "@/shared/utils/active-locale";
 
 const isVnd = ({ format, currency }: GenUiValueFormat) =>
   (format === "currency" || Boolean(currency)) && (currency ?? "VND").toUpperCase() === "VND";
@@ -19,7 +20,7 @@ export const formatGenUiValue = (value: number, fmt: GenUiValueFormat, compact =
     text = formatVndCompact(value);
   } else if (fmt.format === "currency" || fmt.currency) {
     try {
-      text = new Intl.NumberFormat("vi-VN", {
+      text = new Intl.NumberFormat(getNumberLocale(), {
         style: "currency",
         currency: (fmt.currency ?? "USD").toUpperCase(),
         notation: compact ? "compact" : "standard",
@@ -29,9 +30,10 @@ export const formatGenUiValue = (value: number, fmt: GenUiValueFormat, compact =
       text = `${formatNumber(value)} ${fmt.currency ?? ""}`.trim();
     }
   } else if (compact && Math.abs(value) >= 10_000) {
-    text = new Intl.NumberFormat("vi-VN", { notation: "compact", maximumFractionDigits: 1 }).format(
-      value,
-    );
+    text = new Intl.NumberFormat(getNumberLocale(), {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }).format(value);
   } else {
     text = formatNumber(Math.round(value * 100) / 100);
   }

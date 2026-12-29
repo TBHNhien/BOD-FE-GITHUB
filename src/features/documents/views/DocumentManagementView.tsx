@@ -37,7 +37,7 @@ import {
   ManagedFolderTreeSkeleton,
   ManagedRowListSkeleton,
 } from "../components/skeletons/DocumentManagementSkeleton";
-import { useSyncSharePoint } from "../hooks/use-sync-sharepoint";
+import { useSharePointEnabled, useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { SharePointConfigButton } from "../components/SharePointConfigButton";
 import { documentLibraryKeys, documentLibraryQueries } from "../queries/document-library.queries";
 import { deleteDocument, deleteDocumentFolder } from "../services/document-library.service";
@@ -94,6 +94,7 @@ export const DocumentManagementView = () => {
   const { can, isSuperAdmin } = usePermissions();
   const { confirmDestructive } = useConfirm();
   const syncMutation = useSyncSharePoint();
+  const sharePointOff = useSharePointEnabled(can("Document.Sync")) === false;
 
   const [params, setParams] = useQueryStates(searchParsers, {
     history: "replace",
@@ -112,6 +113,9 @@ export const DocumentManagementView = () => {
   const [draft, setDraft] = useState(EMPTY_FILTERS);
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
+  // SharePoint tắt thì chỉ còn tài liệu upload tay: bỏ lọc nguồn, kể cả giá trị còn trên URL.
+  const source = sharePointOff ? "" : params.source;
+
   // Bỏ trống `isActive`: màn quản trị thấy cả thư mục / tài liệu đã tắt.
   const treeQuery = useQuery(documentLibraryQueries.tree());
   const folders = flattenFolders(treeQuery.data ?? []);
@@ -120,7 +124,7 @@ export const DocumentManagementView = () => {
     ...documentLibraryQueries.list({
       q: params.q.trim() || undefined,
       fileType: params.fileType || undefined,
-      source: isSource(params.source) ? params.source : undefined,
+      source: isSource(source) ? source : undefined,
       accessLevel: isAccessLevel(params.accessLevel) ? params.accessLevel : undefined,
       allowAiRead: params.allowAiRead ? params.allowAiRead === "true" : undefined,
       page: params.page,
@@ -154,7 +158,7 @@ export const DocumentManagementView = () => {
   ];
   const activeFilterCount = [
     params.fileType,
-    params.source,
+    source,
     params.accessLevel,
     params.allowAiRead,
   ].filter(Boolean).length;
@@ -178,15 +182,17 @@ export const DocumentManagementView = () => {
         allLabel={t("filters.allFileTypes")}
         className={withLabel ? undefined : "w-36"}
       />
-      <FilterSelect
-        label={withLabel ? t("filters.source") : undefined}
-        value={values.source}
-        onChange={(source) => onChange({ source })}
-        options={sourceOptions}
-        placeholder={t("filters.source")}
-        allLabel={t("filters.allSources")}
-        className={withLabel ? undefined : "w-40"}
-      />
+      {!sharePointOff && (
+        <FilterSelect
+          label={withLabel ? t("filters.source") : undefined}
+          value={values.source}
+          onChange={(next) => onChange({ source: next })}
+          options={sourceOptions}
+          placeholder={t("filters.source")}
+          allLabel={t("filters.allSources")}
+          className={withLabel ? undefined : "w-40"}
+        />
+      )}
       <FilterSelect
         label={withLabel ? t("filters.accessLevel") : undefined}
         value={values.accessLevel}
@@ -236,9 +242,15 @@ export const DocumentManagementView = () => {
 
   const syncButton = can("Document.Sync") && (
     <>
+      {sharePointOff && (
+        <StatusBadge tone="warning" dot>
+          {tLibrary("sharePointConfig.toggle.badge")}
+        </StatusBadge>
+      )}
       <SharePointConfigButton />
       <AppButton
         variant="outline"
+        disabled={sharePointOff}
         loading={syncMutation.isPending}
         leftIcon={<RefreshCw className="size-4" />}
         onClick={() => syncMutation.mutate()}
@@ -318,7 +330,7 @@ export const DocumentManagementView = () => {
               onOpenFilter={() => {
                 setDraft({
                   fileType: params.fileType,
-                  source: params.source,
+                  source,
                   accessLevel: params.accessLevel,
                   allowAiRead: params.allowAiRead,
                 });

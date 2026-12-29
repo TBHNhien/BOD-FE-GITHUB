@@ -1,17 +1,28 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { toast } from "@/shared/components";
 import type { ApiResponse } from "@/shared/types/api.type";
-import { documentLibraryKeys } from "../queries/document-library.queries";
+import { documentLibraryKeys, documentLibraryQueries } from "../queries/document-library.queries";
 import {
   cancelSharePointSync,
   syncSharePointDocuments,
 } from "../services/document-library.service";
 
 const CANCEL_SYNC_KEY = ["document-library", "cancel-sync"] as const;
+/** Tắt SharePoint cũng hủy phiên đang chạy nên nằm dưới khóa hủy đồng bộ. */
+export const TOGGLE_SHAREPOINT_KEY = [...CANCEL_SYNC_KEY, "toggle"] as const;
+
+/** Công tắc SharePoint đang bật không; `undefined` khi chưa biết. Chỉ hỏi BE khi có quyền `Document.Sync`. */
+export const useSharePointEnabled = (canSync: boolean): boolean | undefined => {
+  const { data, isPending } = useQuery({
+    ...documentLibraryQueries.sharePointConfig(),
+    enabled: canSync,
+  });
+  return isPending ? undefined : data?.userEnabled !== false;
+};
 
 /** Nút "Đồng bộ SharePoint" (quyền `Document.Sync`): báo thống kê rồi tải lại cây, danh sách, lịch sử. */
 export const useSyncSharePoint = () => {
@@ -23,8 +34,9 @@ export const useSyncSharePoint = () => {
     onMutate: () => ({ startedAt: Date.now() }),
     onSuccess: async (res, _variables, { startedAt }) => {
       // Bị hủy giữa chừng thì BE trả 502 cho lệnh này; người bấm Hủy đã có thông báo riêng.
-      const cancel = queryClient.getMutationCache().find<ApiResponse<null>>({
+      const cancel = queryClient.getMutationCache().find<ApiResponse<unknown>>({
         mutationKey: CANCEL_SYNC_KEY,
+        exact: false,
         predicate: ({ state }) => state.submittedAt >= startedAt && state.status !== "error",
       });
       const wasCancelled = Boolean(cancel) && cancel?.state.data?.result !== false;

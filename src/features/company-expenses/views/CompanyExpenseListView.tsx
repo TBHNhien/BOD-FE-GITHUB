@@ -49,6 +49,7 @@ import {
   type ExpenseGridCell,
   type ExpenseGridCellKey,
 } from "../utils/expense-year-grid.utils";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 const currentYear = new Date().getFullYear();
 const TAB_VALUES = ["expenses", "categories"] as const;
@@ -293,7 +294,7 @@ export const CompanyExpenseListView = ({
                   xAxis="month"
                   yAxis="millionVnd"
                   ariaLabel={t("monthlyTitle")}
-                  labels={monthly.map((point) => `T${Number(point.periodStart.split("-")[1])}`)}
+                  labels={monthly.map((point) => formatMonthShort(point.periodStart.split("-")[1]))}
                   height={220}
                   bars={[
                     {

@@ -1,5 +1,6 @@
 import { parseDecimalString, shiftDecimalString } from "@/shared/utils/decimal-string";
 import { formatVndCompact } from "@/shared/utils/format.utils";
+import { getNumberLocale } from "@/shared/utils/active-locale";
 
 export const DEFAULT_CURRENCY = "VND";
 const MAX_INTEGER_DIGITS = 17;
@@ -37,13 +38,13 @@ const signOf = (value: number, signed: boolean): string => {
 
 const foreignFormatter = (currency: string) => {
   try {
-    return new Intl.NumberFormat("vi-VN", {
+    return new Intl.NumberFormat(getNumberLocale(), {
       style: "currency",
       currency,
       maximumFractionDigits: 2,
     });
   } catch {
-    return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+    return new Intl.NumberFormat(getNumberLocale(), { maximumFractionDigits: 2 });
   }
 };
 
@@ -81,6 +82,5 @@ export const computeForecastPnlPreview = (
   return Math.round((rev - actual - remaining) * 100) / 100;
 };
 
-const percentFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
-
-export const formatPercentTwoDecimals = (value: number): string => percentFormatter.format(value);
+export const formatPercentTwoDecimals = (value: number): string =>
+  new Intl.NumberFormat(getNumberLocale(), { maximumFractionDigits: 2 }).format(value);

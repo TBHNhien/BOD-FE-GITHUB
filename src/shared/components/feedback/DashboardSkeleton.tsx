@@ -1,10 +1,13 @@
 import { Skeleton } from "@/shared/ui/skeleton";
+import { Literal } from "./Literal";
 
 const BAR_HEIGHTS = ["h-24", "h-28", "h-32", "h-28", "h-36", "h-40"] as const;
 
 export const DashboardSkeleton = () => (
   <div role="status" aria-busy="true" aria-live="polite" className="space-y-7">
-    <span className="sr-only">Đang tải dữ liệu báo cáo điều hành...</span>
+    <span className="sr-only">
+      <Literal text="Đang tải dữ liệu báo cáo điều hành..." />
+    </span>
 
     {/* Zone 1: Financial Performance (8 cols) + Profit Margin Gauge (4 cols) */}
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">

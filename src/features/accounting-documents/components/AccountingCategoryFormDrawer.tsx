@@ -22,6 +22,7 @@ import {
   updateAccountingDocumentCategory,
 } from "../services/accounting-document.service";
 import type { AccountingDocumentCategory } from "../types/accounting-document.type";
+import { tl } from "@/shared/utils/literal.utils";
 
 const FORM_ID = "accounting-category-form";
 
@@ -85,7 +86,7 @@ const CategoryFormBody = ({
             leftIcon={<Sparkles className="size-4" />}
             onClick={() =>
               form.reset({
-                name: SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0],
+                name: tl(SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0]),
                 sortOrder: String(nextSortOrder),
                 isActive: true,
               })

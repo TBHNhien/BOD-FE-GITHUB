@@ -2564,8 +2564,8 @@
     }
   },
   "projectBase": {
-    "unit": "bn",
-    "chartUnit": "VND bn",
+    "unit": "B",
+    "chartUnit": "VND B",
     "allValue": "All",
     "salesFilter": "Sales",
     "status": {
@@ -4062,7 +4062,7 @@
   },
   "documents": {
     "overviewTitle": "Overview - Documents",
-    "overviewSubtitle": "Document library organised as a folder tree, synced from SharePoint.",
+    "overviewSubtitle": "Document library organised as a folder tree.",
     "aiTitle": "AI Interaction — BOD Sales",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
     "developingTitle": "Under Development",
@@ -4096,6 +4096,20 @@
       "sharePointConfig": {
         "button": "SharePoint settings",
         "title": "SharePoint Source Settings",
+        "toggle": {
+          "label": "Use SharePoint documents",
+          "on": "SharePoint documents are shown and kept up to date.",
+          "off": "Off: only manually uploaded documents are shown.",
+          "turningOn": "Turning on and syncing documents...",
+          "turningOff": "Turning off...",
+          "confirmTitle": "Turn off SharePoint sync?",
+          "confirmDescription": "All SharePoint folders and documents will be hidden from every user, including the AI assistant, and will stop receiving updates. Only manually uploaded documents remain. They come back when you turn it on again.",
+          "confirm": "Turn off SharePoint",
+          "enabled": "SharePoint turned on.",
+          "disabled": "SharePoint turned off.",
+          "failed": "Could not change the SharePoint setting. Please try again.",
+          "badge": "SharePoint is off"
+        },
         "source": {
           "DATABASE": "Using a custom link",
           "DEFAULT_CONFIG": "Using the default configuration",

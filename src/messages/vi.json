@@ -4062,7 +4062,7 @@
   },
   "documents": {
     "overviewTitle": "Tổng Quan - Tài Liệu",
-    "overviewSubtitle": "Thư viện tài liệu theo cây thư mục, đồng bộ từ SharePoint.",
+    "overviewSubtitle": "Thư viện tài liệu theo cây thư mục.",
     "aiTitle": "Tương Tác AI — BOD Sales",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
     "developingTitle": "Đang Phát Triển",
@@ -4096,6 +4096,20 @@
       "sharePointConfig": {
         "button": "Cấu hình SharePoint",
         "title": "Cấu Hình Nguồn SharePoint",
+        "toggle": {
+          "label": "Dùng tài liệu SharePoint",
+          "on": "Đang hiện tài liệu SharePoint và nhận cập nhật mới.",
+          "off": "Đang tắt: hệ thống chỉ hiện tài liệu upload tay.",
+          "turningOn": "Đang bật và đồng bộ tài liệu...",
+          "turningOff": "Đang tắt...",
+          "confirmTitle": "Tắt đồng bộ SharePoint?",
+          "confirmDescription": "Toàn bộ thư mục và tài liệu từ SharePoint sẽ bị ẩn với mọi người dùng, kể cả trợ lý AI, và ngừng nhận cập nhật mới. Chỉ còn tài liệu upload tay. Dữ liệu sẽ hiện lại khi bạn bật lại.",
+          "confirm": "Tắt SharePoint",
+          "enabled": "Đã bật SharePoint.",
+          "disabled": "Đã tắt SharePoint.",
+          "failed": "Không đổi được trạng thái SharePoint. Vui lòng thử lại.",
+          "badge": "SharePoint đang tắt"
+        },
         "source": {
           "DATABASE": "Đang dùng link tùy chỉnh",
           "DEFAULT_CONFIG": "Đang dùng cấu hình mặc định",

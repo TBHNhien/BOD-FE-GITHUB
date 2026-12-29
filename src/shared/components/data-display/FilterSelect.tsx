@@ -3,6 +3,7 @@
 import { Label } from "@/shared/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { cn } from "@/shared/utils/cn";
+import { tl } from "@/shared/utils/literal.utils";
 
 const ALL_OPTION_VALUE = "__all__";
 
@@ -62,7 +63,7 @@ export const FilterSelect = ({
         <SelectContent position="popper">
           {showAllOption && (
             <SelectItem value={ALL_OPTION_VALUE} className="text-xs">
-              {allLabel}
+              {tl(allLabel)}
             </SelectItem>
           )}
           {options.map((opt) => (

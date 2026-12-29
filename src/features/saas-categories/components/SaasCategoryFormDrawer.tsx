@@ -40,6 +40,7 @@ import {
 } from "../schemas/saas-category.schema";
 import { createSaasCategory, updateSaasCategory } from "../services/saas-category.service";
 import type { SaasCategoryRecord } from "../types/saas-category.type";
+import { tl } from "@/shared/utils/literal.utils";
 
 const FORM_ID = "saas-category-form";
 
@@ -215,7 +216,7 @@ const SaasCategoryFormBody = ({
                 ...SAAS_CATEGORY_FORM_DEFAULTS,
                 productId: firstProductId,
                 name: preset.name,
-                description: `Gói ${preset.name} dành cho khách hàng MebiOS.`,
+                description: tl(`Gói ${preset.name} dành cho khách hàng MebiOS.`),
                 price: preset.price || String(randomInt(2, 15) * 1_000_000),
                 billingCycle: "MONTHLY",
                 sortOrder: String(Math.max(0, defaultSortOrder)),

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { niceAxisMax } from "@/shared/utils/chart-axis.utils";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
+import { formatBillionValue } from "@/shared/utils/format.utils";
 
 const WIDTH = 640;
 const HEIGHT = 260;
@@ -85,7 +86,7 @@ export const ProjectCumulativeChart = ({
               textAnchor="end"
               className="fill-muted-foreground text-base tabular-nums"
             >
-              {String(Math.round(tick * 1000) / 1000).replace(".", ",")}
+              {formatBillionValue(Math.round(tick * 1000) / 1000)}
             </text>
           </g>
         ))}

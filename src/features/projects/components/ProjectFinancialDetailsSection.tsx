@@ -19,6 +19,7 @@ import type { ProjectFormValues } from "../schemas/project.schema";
 import { saveProjectFinancialDetails } from "../services/project.service";
 import type { ProjectCostBreakdownItem, ProjectSuggestedCostMonth } from "../types/project.type";
 import { ProjectCommissionField } from "./form/ProjectCommissionField";
+import { getDongSymbol } from "@/shared/utils/active-locale";
 
 /** Nút "Lưu thay đổi" đầu trang chi tiết dự án gọi qua handle này; khối không còn nút lưu riêng. */
 export interface ProjectCostSaveHandle {
@@ -328,7 +329,9 @@ export const ProjectFinancialDetailsSection = ({
             {suggestedText !== null && (
               // Số tiền đề xuất đầy đủ (làm tròn đồng) cạnh nhãn, thay cho tag "Đang dùng đề xuất" (BOD 21/12/2026).
               <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                {t("suggestedAmount", { value: `${formatNumber(Number(suggestedText))} đ` })}
+                {t("suggestedAmount", {
+                  value: `${formatNumber(Number(suggestedText))} ${getDongSymbol()}`,
+                })}
               </span>
             )}
             {canUpdate && suggestedText !== null && costValues[category] !== suggestedText && (
@@ -398,7 +401,7 @@ export const ProjectFinancialDetailsSection = ({
               label={t("categories.PERSONNEL")}
               type="number"
               min={0}
-              unit="đ"
+              unit={getDongSymbol()}
               disabled
               className="disabled:bg-muted disabled:text-muted-foreground caret-transparent select-none disabled:border-solid"
             />
@@ -411,7 +414,7 @@ export const ProjectFinancialDetailsSection = ({
               label={t("categories.OTHER")}
               type="number"
               min={0}
-              unit="đ"
+              unit={getDongSymbol()}
             />
             <FormProvider {...projectForm}>
               <ProjectCommissionField contractValue={contractValue} />

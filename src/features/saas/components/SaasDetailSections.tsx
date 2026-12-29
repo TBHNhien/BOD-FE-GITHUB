@@ -25,6 +25,7 @@ import { SaasCustomerCard } from "./SaasCustomerCard";
 import { SaasContractDocuments } from "./SaasContractDocuments";
 import { mapSaasProductStatus } from "./SaasProductCard";
 import { SaasProductPackagesSection } from "./SaasProductPackagesSection";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 const BILLION = 1_000_000_000;
 
@@ -265,8 +266,8 @@ export const SaasPnlSection = ({ overview }: { overview: SaasProductOverviewResp
 
   const monthLabels =
     monthlyFinance.length > 0
-      ? monthlyFinance.map((m) => `T${m.month}`)
-      : Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`);
+      ? monthlyFinance.map((m) => formatMonthShort(m.month))
+      : Array.from({ length: 12 }, (_, idx) => formatMonthShort(idx + 1));
   const revenueSeries = monthlyFinance.map((m) => toBillionOrNull(m.cashIn));
   const costSeries = monthlyFinance.map((m) => toBillionOrNull(m.cost));
   const profitSeries = monthlyFinance.map((m) => toBillionOrNull(m.profit));

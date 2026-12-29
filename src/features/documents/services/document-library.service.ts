@@ -64,6 +64,12 @@ export const resetSharePointConfig = () =>
     timeout: LONG_TIMEOUT_MS,
   });
 
+/** Bật thì BE đồng bộ xong mới trả lời nên dùng timeout dài. */
+export const toggleSharePoint = (enabled: boolean) =>
+  callApi<SharePointConfigResponse>(ROUTES.TOGGLE_SHAREPOINT, { enabled }, "patch", {
+    timeout: LONG_TIMEOUT_MS,
+  });
+
 export const getDocumentSyncLogs = (
   params: { page: number; pageSize: number },
   options?: RequestOptions,

@@ -10,6 +10,7 @@ import { ENV } from "@/shared/config/env";
 import { Toaster } from "@/shared/ui/sonner";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { PointerClickRipple } from "../_components/PointerClickRipple";
+import { ActiveLocaleSync } from "./ActiveLocaleSync";
 
 export const AppProviders = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
@@ -31,7 +32,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
         <NuqsAdapter>
           <TooltipProvider delayDuration={200}>
             <ConfirmProvider>
-              {children}
+              <ActiveLocaleSync>{children}</ActiveLocaleSync>
               <Toaster richColors position="top-right" />
               <PointerClickRipple />
             </ConfirmProvider>

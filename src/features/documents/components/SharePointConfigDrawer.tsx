@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarClock, FolderTree, Info, Library, Webhook } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
@@ -11,6 +11,7 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import {
   AppButton,
   ErrorState,
+  FilterSwitch,
   FormDrawer,
   InfoFieldList,
   InputField,
@@ -21,9 +22,11 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { TOGGLE_SHAREPOINT_KEY } from "../hooks/use-sync-sharepoint";
 import { documentLibraryKeys, documentLibraryQueries } from "../queries/document-library.queries";
 import {
   resetSharePointConfig,
+  toggleSharePoint,
   updateSharePointConfig,
 } from "../services/document-library.service";
 import type { SharePointConfigResponse } from "../types/document-library.type";
@@ -69,17 +72,17 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
     defaultValues: { sharePointUrl: "", syncImmediately: true },
   });
 
+  // Chỉ theo link đã lưu: gạt công tắc cũng làm mới `config` nhưng không được xóa link đang gõ dở.
+  const savedUrl = config?.sharePointUrl ?? "";
   useEffect(() => {
-    if (open && config) {
-      form.reset({ sharePointUrl: config.sharePointUrl ?? "", syncImmediately: true });
-    }
-  }, [config, form, open]);
+    if (open) form.reset({ sharePointUrl: savedUrl, syncImmediately: true });
+  }, [savedUrl, form, open]);
 
   const afterChange = async (data: SharePointConfigResponse, expectSync = false) => {
     const stats = data.syncResult;
     if (!stats && expectSync) {
       // BE vẫn lưu link khi không chạy được đồng bộ (đang có lượt đồng bộ khác, chưa cấu hình đủ…) nên phải báo rõ.
-      toast.error(data.syncSkippedReason || t("syncNotRun"));
+      toast.warning(data.syncSkippedReason || t("syncNotRun"));
     } else if (stats?.status === "FAILED") {
       toast.error(stats.errorMessage || t("syncFailed"));
     } else if (stats) {
@@ -97,17 +100,59 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
     await queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
   };
 
+  const toggleMutation = useMutation({
+    mutationKey: TOGGLE_SHAREPOINT_KEY,
+    mutationFn: toggleSharePoint,
+    onSuccess: (res, enabled) => {
+      if (
+        handleApiResponse(res, {
+          successMessage: tc(enabled ? "toggle.enabled" : "toggle.disabled"),
+        })
+      ) {
+        queryClient.setQueryData(documentLibraryKeys.sharePointConfig(), res.data);
+        void afterChange(res.data, enabled);
+        return;
+      }
+      // Hết giờ chờ khi đang bật thì BE vẫn có thể đã lưu: hỏi lại để công tắc đúng thực tế.
+      void queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
+    },
+    onError: () => {
+      toast.error(tc("toggle.failed"));
+      void queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
+    },
+  });
+  const sharePointOn = toggleMutation.isPending
+    ? toggleMutation.variables
+    : config?.userEnabled !== false;
+  const toggleText = sharePointOn ? "on" : "off";
+  const togglePendingText = sharePointOn ? "turningOn" : "turningOff";
+
+  const requestToggle = (enabled: boolean) => {
+    if (enabled) {
+      toggleMutation.mutate(true);
+      return;
+    }
+    confirmDestructive({
+      title: tc("toggle.confirmTitle"),
+      description: tc("toggle.confirmDescription"),
+      confirmText: tc("toggle.confirm"),
+      onConfirm: async () => {
+        await toggleMutation.mutateAsync(false);
+      },
+    });
+  };
+
   const { submitForm, isPending } = useFormAction<ConfigFormValues, SharePointConfigResponse>({
     form,
     action: (values) =>
       updateSharePointConfig({
         sharePointUrl: values.sharePointUrl.trim(),
         validateConnection: true,
-        syncImmediately: values.syncImmediately,
+        syncImmediately: values.syncImmediately && sharePointOn,
       }),
     successMessage: tc("saved"),
     onSuccess: (data) => {
-      void afterChange(data, form.getValues("syncImmediately"));
+      void afterChange(data, form.getValues("syncImmediately") && sharePointOn);
       onOpenChange(false);
     },
   });
@@ -169,12 +214,21 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
             <StatusBadge tone={config!.source === "DATABASE" ? "success" : "neutral"} dot>
               {tc(`source.${config!.source}`)}
             </StatusBadge>
-            {!config!.enabled && (
+            {!config!.serverEnabled && (
               <StatusBadge tone="warning" dot>
                 {tc("serverDisabled")}
               </StatusBadge>
             )}
           </div>
+
+          <FilterSwitch
+            id="sharepoint-enabled"
+            label={tc("toggle.label")}
+            description={tc(`toggle.${toggleMutation.isPending ? togglePendingText : toggleText}`)}
+            checked={sharePointOn}
+            onCheckedChange={requestToggle}
+            disabled={toggleMutation.isPending}
+          />
 
           <FormProvider {...form}>
             <form
@@ -197,6 +251,7 @@ export const SharePointConfigDrawer = ({ open, onOpenChange }: SharePointConfigD
                 name="syncImmediately"
                 tooltip={tTip("document.syncImmediately")}
                 label={tc("syncImmediately")}
+                disabled={!sharePointOn}
               />
             </form>
           </FormProvider>

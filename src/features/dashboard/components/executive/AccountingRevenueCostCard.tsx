@@ -12,6 +12,7 @@ import {
   type ExecutiveDashboardFilterParams,
 } from "../../types/dashboard.type";
 import { SeriesLegend } from "./chart-parts";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 const BILLION = 1_000_000_000;
 const REVENUE_COLOR = CHART_PALETTE[0];
@@ -55,7 +56,7 @@ export const AccountingRevenueCostCard = ({
           )}
         >
           <ComboChart
-            labels={points.map((p) => `T${p.month}`)}
+            labels={points.map((p) => formatMonthShort(p.month))}
             bars={[
               {
                 label: t("revenue"),

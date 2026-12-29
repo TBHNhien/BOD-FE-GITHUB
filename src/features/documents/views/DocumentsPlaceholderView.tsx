@@ -42,7 +42,7 @@ import {
   DocumentsOverviewSkeleton,
 } from "../components/skeletons/DocumentsOverviewSkeleton";
 import { useFolderDrillIn } from "../hooks/use-folder-drill-in";
-import { useSyncSharePoint } from "../hooks/use-sync-sharepoint";
+import { useSharePointEnabled, useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { documentLibraryQueries } from "../queries/document-library.queries";
 import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
 import {
@@ -362,6 +362,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const total = listQuery.data?.total ?? 0;
 
   const syncMutation = useSyncSharePoint();
+  const sharePointEnabled = useSharePointEnabled(can("Document.Sync"));
   const { containerRef, filesRef, paneProps, openFiles, backToTree } = useFolderDrillIn();
   const treePane = paneProps("tree");
   const filesPane = paneProps("files");
@@ -409,7 +410,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       titleIcon={isAi ? Sparkles : FileText}
       actions={
         <>
-          {can("Document.Sync") && (
+          {can("Document.Sync") && sharePointEnabled && (
             <>
               <AppButton
                 variant="outline"

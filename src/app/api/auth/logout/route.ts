@@ -1,3 +1,4 @@
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME } from "@/shared/auth/auth.types";
@@ -62,11 +63,16 @@ export async function POST(request: Request) {
     clearAuthCookies(cookieStore);
   }
 
-  const successMsg = locale === "en" ? "Signed out successfully." : "Đã đăng xuất khỏi hệ thống.";
-  const unconfirmedMsg =
-    locale === "en"
-      ? "Local session cleared, but server token revocation could not be confirmed."
-      : "Đã xoá phiên trên trình duyệt, nhưng chưa xác nhận được thu hồi phiên trên máy chủ.";
+  const successMsg = pickByLocale(locale, {
+    vi: "Đã đăng xuất khỏi hệ thống.",
+    en: "Signed out successfully.",
+    "zh-CN": "已退出系统。",
+  });
+  const unconfirmedMsg = pickByLocale(locale, {
+    vi: "Đã xoá phiên trên trình duyệt, nhưng chưa xác nhận được thu hồi phiên trên máy chủ.",
+    en: "Local session cleared, but server token revocation could not be confirmed.",
+    "zh-CN": "已清除浏览器会话，但无法确认服务器端会话已撤销。",
+  });
 
   return NextResponse.json({
     result: true,

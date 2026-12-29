@@ -29,7 +29,7 @@ export const resolveOrgNodeLabel = (
   node: Pick<OrgChartNode, "name" | "nameEn">,
   locale: string,
 ): string => {
-  if (locale.startsWith("en") && node.nameEn) return node.nameEn;
+  if (!locale.startsWith("vi") && node.nameEn) return node.nameEn;
   return node.name;
 };
 

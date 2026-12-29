@@ -7,6 +7,8 @@ import { formatVndCompact, formatVndReadable } from "@/shared/utils/format.utils
 import { AppButton } from "../data-display/AppButton";
 import { FieldLabel } from "./FieldLabel";
 import { NumericInput } from "./NumericInput";
+import { getDongSymbol, getNumberLocale } from "@/shared/utils/active-locale";
+import { tlOptional } from "@/shared/utils/literal.utils";
 
 export interface CommissionFieldProps<TValues extends FieldValues> {
   /** Field số tiền, chuỗi chuẩn (`"50000000"`) — số dùng để tính chi phí. */
@@ -51,8 +53,9 @@ export const CommissionField = <TValues extends FieldValues>({
   const derivedPercent = base === null ? "" : commissionPercentOf(amount, base);
   const percent = storedPercent || derivedPercent;
   const disabled = amountControl.formState.disabled;
-  const errorMessage =
-    amountControl.fieldState.error?.message ?? percentControl.fieldState.error?.message;
+  const errorMessage = tlOptional(
+    amountControl.fieldState.error?.message ?? percentControl.fieldState.error?.message,
+  );
 
   const suggestedAmount =
     base !== null && storedPercent !== "" ? commissionAmountOf(storedPercent, base) : amount;
@@ -102,7 +105,7 @@ export const CommissionField = <TValues extends FieldValues>({
             disabled={disabled}
             aria-invalid={Boolean(errorMessage)}
             placeholder={placeholder ?? "0"}
-            unit="đ"
+            unit={getDongSymbol()}
             maxFractionDigits={0}
             maxIntegerDigits={MAX_AMOUNT_DIGITS}
             className="bg-background h-9 pr-8"
@@ -124,7 +127,7 @@ export const CommissionField = <TValues extends FieldValues>({
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-foreground text-xs tabular-nums">
             {t("commission.outdated", {
-              percent: storedPercent.replace(".", ","),
+              percent: Number(storedPercent).toLocaleString(getNumberLocale()),
               value: formatVndCompact(Number(suggestedAmount)),
             })}
           </p>

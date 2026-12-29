@@ -1,3 +1,5 @@
+import { toBackendLocale } from "@/i18n/config";
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import type { AppLocale } from "@/i18n/config";
@@ -43,7 +45,7 @@ const buildForwardedHeaders = (
   const headers: Record<string, string> = {
     Accept: "application/json",
     Authorization: `Bearer ${accessToken}`,
-    "Accept-Language": locale,
+    "Accept-Language": toBackendLocale(locale),
   };
 
   if (hasJsonBody) {
@@ -115,7 +117,11 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Authentication required." : "Vui lòng đăng nhập để tiếp tục.",
+        message: pickByLocale(locale, {
+          vi: "Vui lòng đăng nhập để tiếp tục.",
+          en: "Authentication required.",
+          "zh-CN": "请先登录后再继续。",
+        }),
         statusCode: 401,
       },
       { status: 401 },
@@ -201,7 +207,11 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
   }
 
   if (!hasBody || upstreamResponse.status === 204) {
-    const defaultSuccess = locale === "en" ? "Completed successfully." : "Thực hiện thành công.";
+    const defaultSuccess = pickByLocale(locale, {
+      vi: "Thực hiện thành công.",
+      en: "Completed successfully.",
+      "zh-CN": "操作成功。",
+    });
     return NextResponse.json(
       {
         result: true,

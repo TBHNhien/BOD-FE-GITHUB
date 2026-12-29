@@ -1,3 +1,5 @@
+import { toBackendLocale } from "@/i18n/config";
+import { pickByLocale } from "@/i18n/config";
 import { HttpAgent, type HttpAgentFetchFn } from "@ag-ui/client";
 import {
   CopilotRuntime,
@@ -109,7 +111,11 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Authentication required." : "Vui lòng đăng nhập để tiếp tục.",
+        message: pickByLocale(locale, {
+          vi: "Vui lòng đăng nhập để tiếp tục.",
+          en: "Authentication required.",
+          "zh-CN": "请先登录后再继续。",
+        }),
         statusCode: 401,
       },
       { status: 401 },
@@ -139,7 +145,7 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
   const buildUpstreamHeaders = (token: string, existing?: HeadersInit): Headers => {
     const headers = new Headers(existing);
     headers.set("Authorization", `Bearer ${token}`);
-    headers.set("Accept-Language", locale);
+    headers.set("Accept-Language", toBackendLocale(locale));
     if (clientIp) {
       headers.set("X-Forwarded-For", clientIp);
     }
@@ -214,7 +220,7 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
     url: upstreamUrl,
     headers: {
       Authorization: `Bearer ${currentToken}`,
-      "Accept-Language": locale,
+      "Accept-Language": toBackendLocale(locale),
     },
     fetch: authenticatedFetch,
   });

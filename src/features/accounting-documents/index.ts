@@ -12,3 +12,4 @@ export type {
   AccountingDocumentStatus,
 } from "./types/accounting-document.type";
 export { AccountingDocumentListPageSkeleton } from "./components/skeletons/AccountingDocumentListSkeleton";
+export { categoryLabel } from "./utils/category-label.utils";

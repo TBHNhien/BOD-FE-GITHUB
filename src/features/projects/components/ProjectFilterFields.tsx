@@ -8,6 +8,7 @@ import { PROJECT_LIFECYCLE_LIST, PROJECT_SCHEDULE_LIST } from "../constants/proj
 import { useProjectScope } from "../context/project-scope";
 import { projectQueries } from "../queries/project.queries";
 import type { ProjectFilterDraft } from "../types/project.type";
+import { getDongSymbol } from "@/shared/utils/active-locale";
 
 interface ProjectFilterFieldsProps {
   values: ProjectFilterDraft;
@@ -95,7 +96,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
           label={tFilters("minRevenue")}
           type="number"
           min={0}
-          unit="đ"
+          unit={getDongSymbol()}
           placeholder="0"
           value={values.minRevenue}
           onChange={(minRevenue) => onChange({ ...values, minRevenue })}
@@ -104,7 +105,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
           label={tFilters("maxRevenue")}
           type="number"
           min={0}
-          unit="đ"
+          unit={getDongSymbol()}
           placeholder="0"
           value={values.maxRevenue}
           onChange={(maxRevenue) => onChange({ ...values, maxRevenue })}

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, Eye, FileSpreadsheet, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
+  categoryLabel,
   accountingDocumentQueries,
   FilePreviewSheet,
   type AccountingDocument,
@@ -25,7 +26,11 @@ import { toTitleCase } from "@/shared/utils/label.utils";
 /** BOD 22/12: tên nhóm bỏ phần viết tắt trong ngoặc ở cuối ("Báo cáo tài chính (BCTC)" → "Báo cáo tài chính"). */
 /** BOD 22/12: tên nhóm viết hoa chữ cái đầu mỗi từ như các tiêu đề khác ("Báo cáo tài chính" → "Báo Cáo Tài Chính"). */
 const groupTitle = (name: string) =>
-  toTitleCase(name.replace(/\s*\([^()]*\)\s*$/, "").trim() || name);
+  toTitleCase(
+    categoryLabel(name)
+      .replace(/\s*\([^()]*\)\s*$/, "")
+      .trim() || name,
+  );
 
 export const AccountingDocumentsCard = ({
   year,

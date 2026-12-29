@@ -1,3 +1,4 @@
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
@@ -33,14 +34,37 @@ export async function POST(request: Request) {
       {
         result: false,
         data: null,
-        message:
-          locale === "en"
-            ? "Please enter your email and password."
-            : "Vui lòng nhập đầy đủ email và mật khẩu.",
+        message: pickByLocale(locale, {
+          vi: "Vui lòng nhập đầy đủ email và mật khẩu.",
+          en: "Please enter your email and password.",
+          "zh-CN": "请输入邮箱和密码。",
+        }),
         statusCode: 400,
         errors: [
-          ...(!email ? [{ field: "email", message: "Vui lòng nhập email công việc." }] : []),
-          ...(!password ? [{ field: "password", message: "Vui lòng nhập mật khẩu." }] : []),
+          ...(!email
+            ? [
+                {
+                  field: "email",
+                  message: pickByLocale(locale, {
+                    vi: "Vui lòng nhập email công việc.",
+                    en: "Enter your work email.",
+                    "zh-CN": "请输入工作邮箱。",
+                  }),
+                },
+              ]
+            : []),
+          ...(!password
+            ? [
+                {
+                  field: "password",
+                  message: pickByLocale(locale, {
+                    vi: "Vui lòng nhập mật khẩu.",
+                    en: "Enter your password.",
+                    "zh-CN": "请输入密码。",
+                  }),
+                },
+              ]
+            : []),
         ],
       },
       { status: 400 },
@@ -67,7 +91,11 @@ export async function POST(request: Request) {
   return NextResponse.json({
     result: true,
     data: meOutcome.user,
-    message: locale === "en" ? "Signed in successfully!" : "Đăng nhập thành công!",
+    message: pickByLocale(locale, {
+      vi: "Đăng nhập thành công!",
+      en: "Signed in successfully!",
+      "zh-CN": "登录成功！",
+    }),
     statusCode: 200,
   });
 }

@@ -1,3 +1,4 @@
+import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { REFRESH_COOKIE_NAME } from "@/shared/auth/auth.types";
@@ -21,7 +22,11 @@ export async function POST(request: Request) {
       {
         result: false,
         data: null,
-        message: locale === "en" ? "Session expired." : "Phiên đăng nhập đã hết hạn.",
+        message: pickByLocale(locale, {
+          vi: "Phiên đăng nhập đã hết hạn.",
+          en: "Session expired.",
+          "zh-CN": "登录会话已过期。",
+        }),
         statusCode: 401,
       },
       { status: 401 },
@@ -44,7 +49,11 @@ export async function POST(request: Request) {
   return NextResponse.json({
     result: true,
     data: { refreshed: true },
-    message: locale === "en" ? "Session refreshed." : "Làm mới phiên thành công.",
+    message: pickByLocale(locale, {
+      vi: "Làm mới phiên thành công.",
+      en: "Session refreshed.",
+      "zh-CN": "会话刷新成功。",
+    }),
     statusCode: 200,
   });
 }

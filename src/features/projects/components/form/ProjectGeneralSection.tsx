@@ -27,6 +27,7 @@ import { LEGACY_MULTI_INDUSTRY, type ProjectFormValues } from "../../schemas/pro
 import { deleteProjectLogo, uploadProjectLogo } from "../../services/project.service";
 import type { ProjectDetail } from "../../types/project.type";
 import { ProjectContactsField } from "./ProjectContactsField";
+import { tl } from "@/shared/utils/literal.utils";
 
 interface ProjectGeneralSectionProps {
   project?: ProjectDetail;
@@ -183,7 +184,7 @@ export const ProjectGeneralSection = ({
         <InputField<ProjectFormValues>
           name="name"
           label={tFields("name")}
-          placeholder="VD: Nền tảng MebiCRM Đa Ngành"
+          placeholder={tl("VD: Nền tảng MebiCRM Đa Ngành")}
           required
         />
         {Boolean(project) && (

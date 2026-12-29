@@ -3,12 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Globe, LogOut } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
-import { callApi, handleApiResponse } from "@/shared/api/handle-api";
+import { callApi } from "@/shared/api/handle-api";
 import { prepareForLogout } from "@/shared/api/http-client";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
-import { Skeleton, toast, TruncatedText, UserAvatar } from "@/shared/components";
+import { LanguageSwitch, Skeleton, toast, TruncatedText, UserAvatar } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import {
   DropdownMenu,
@@ -17,24 +17,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-
-export const useSwitchLocale = () => {
-  const router = useRouter();
-  const locale = useLocale();
-
-  return async () => {
-    const nextLocale = locale === "vi" ? "en" : "vi";
-    const res = await callApi(ApiRouters.LOCALE.SET, { locale: nextLocale }, "post");
-    if (handleApiResponse(res, { showSuccess: false })) router.refresh();
-  };
-};
+import { tl } from "@/shared/utils/literal.utils";
 
 /** Menu tài khoản dùng chung cho thanh trên desktop và mobile/tablet. */
 export const UserMenu = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const locale = useLocale();
-  const switchLocale = useSwitchLocale();
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const tAuth = useTranslations("auth");
@@ -78,7 +66,7 @@ export const UserMenu = () => {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Account menu"
+          aria-label={tl("Menu tài khoản")}
           className="focus-visible:ring-ring/50 hover:bg-muted/60 flex cursor-pointer items-center gap-2.5 rounded-full text-left outline-none focus-visible:ring-2 lg:py-1 lg:pr-2 lg:pl-1"
         >
           <UserAvatar
@@ -131,14 +119,13 @@ export const UserMenu = () => {
           </>
         )}
         {/* Dưới lg không có nút ngôn ngữ riêng trên thanh trên nên đặt trong menu này. */}
-        <DropdownMenuItem
-          onClick={() => void switchLocale()}
-          className="cursor-pointer gap-2 text-xs lg:hidden"
-        >
+        <div className="flex items-center gap-2 px-2 py-1 text-xs lg:hidden">
           <Globe className="size-3.5" />
           {tCommon("language")}
-          <span className="ml-auto font-mono font-semibold uppercase">{locale}</span>
-        </DropdownMenuItem>
+          <span className="ml-auto">
+            <LanguageSwitch inMenu />
+          </span>
+        </div>
         <DropdownMenuItem
           variant="destructive"
           onClick={() => void handleLogout()}

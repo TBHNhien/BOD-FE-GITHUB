@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
-import type { ReactNode } from "react";
+import { getLocale } from "next-intl/server";
+import { Fragment, type ReactNode } from "react";
 import { AiAssistantFab } from "@/app/_components/AiAssistantFab";
 import { AppSidebar } from "@/app/_components/AppSidebar";
 import { AppTopbar } from "@/app/_components/AppTopbar";
@@ -9,6 +10,7 @@ import { fetchBackendMe, resolveAuthLocale } from "@/app/api/auth/_backend-auth"
 import { SESSION_COOKIE_NAME, type AuthUser } from "@/shared/auth/auth.types";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
@@ -29,7 +31,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <AppSidebar />
         <main className="mx-auto w-full max-w-[1920px] min-w-0 flex-1 p-4 max-lg:pb-20">
-          {children}
+          {/* Đổi ngôn ngữ thì dựng lại nội dung trang để mọi con số được định dạng lại. */}
+          <Fragment key={locale}>{children}</Fragment>
         </main>
       </div>
       <AiAssistantFab />

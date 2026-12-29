@@ -7,6 +7,7 @@ import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { projectQueries } from "../queries/project.queries";
 import type { ProjectDocumentKind } from "../types/project-dossier.type";
 import { EM_DASH } from "../utils/project.metrics";
+import { tl } from "@/shared/utils/literal.utils";
 
 export const ProjectRecordDocuments = ({
   projectId,
@@ -37,7 +38,10 @@ export const ProjectRecordDocuments = ({
       </div>
 
       {items.length === 0 ? (
-        <EmptyState title="Chưa có hồ sơ" description="Chưa có tài liệu thuộc nhóm này." />
+        <EmptyState
+          title={tl("Chưa có hồ sơ")}
+          description={tl("Chưa có tài liệu thuộc nhóm này.")}
+        />
       ) : (
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {items.map((item) => (

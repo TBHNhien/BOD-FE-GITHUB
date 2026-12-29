@@ -6,6 +6,8 @@ import { Controller, useFormContext, type FieldValues, type Path } from "react-h
 import { FieldLabel } from "./FieldLabel";
 import { formatVndReadable } from "@/shared/utils/format.utils";
 import { NumericInput } from "./NumericInput";
+import { getDongSymbol } from "@/shared/utils/active-locale";
+import { tlOptional } from "@/shared/utils/literal.utils";
 
 export interface MoneyFieldProps<TValues extends FieldValues> {
   /** Field chứa số tiền dạng chuỗi chuẩn (`"20350000000"`), rỗng là `""`. */
@@ -53,7 +55,7 @@ export const MoneyField = <TValues extends FieldValues>({
       name={name}
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
-        const errorMessage = fieldState.error?.message;
+        const errorMessage = tlOptional(fieldState.error?.message);
         const canonical = typeof field.value === "string" ? field.value : "";
         const readable = isVnd ? formatVndReadable(canonical) : null;
 
@@ -73,7 +75,7 @@ export const MoneyField = <TValues extends FieldValues>({
               disabled={isDisabled}
               aria-invalid={Boolean(errorMessage)}
               placeholder={placeholder ?? "0"}
-              unit={isVnd ? "đ" : code}
+              unit={isVnd ? getDongSymbol() : code}
               allowNegative={allowNegative}
               maxFractionDigits={maxFractionDigits ?? (isVnd ? 0 : 2)}
               maxIntegerDigits={MAX_MONEY_INTEGER_DIGITS}

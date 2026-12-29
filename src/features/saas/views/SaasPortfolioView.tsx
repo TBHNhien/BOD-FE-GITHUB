@@ -52,6 +52,7 @@ import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProduct
 import { SaasPortfolioSkeleton } from "../components/skeletons/SaasPortfolioSkeleton";
 import { saasQueries } from "../queries/saas.queries";
 import { formatSaasFinancialAmount, saasMoneyInBillions } from "../utils/saas-financials";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 
 const BILLION = 1_000_000_000;
 const UNGROUPED_KEY = "__ungrouped__";
@@ -229,8 +230,8 @@ export const SaasPortfolioView = () => {
   const monthlyLabels = useMemo(
     () =>
       (data?.monthlyTrend ?? []).length > 0
-        ? data!.monthlyTrend.map((point) => `T${point.month}`)
-        : Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`),
+        ? data!.monthlyTrend.map((point) => formatMonthShort(point.month))
+        : Array.from({ length: 12 }, (_, idx) => formatMonthShort(idx + 1)),
     [data],
   );
 
