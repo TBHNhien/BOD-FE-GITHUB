@@ -524,7 +524,7 @@
                   ["Tổng dự chi", "700.000.000"]
                 ],
                 "outputs": [["Chênh lệch kế hoạch", "0,2 tỷ", 0.2]],
-                "result": "Thặng dư kế hoạch là nhận định chính; mức chênh lệch 0,2 tỷ màu xanh. Dự thu 0,9 tỷ và dự chi 0,7 tỷ nằm bên dưới."
+                "result": "Ba thẻ Dự Chi 0,7 tỷ, Doanh Thu Dự Kiến 0,9 tỷ và Lợi Nhuận 0,2 tỷ màu xanh cùng cỡ chữ; nhãn và số căn giữa trong từng thẻ, cả cụm căn giữa, xếp ba cột khi đủ rộng và xếp dọc trên màn hẹp. Chưa đủ dữ liệu thì chỉ số hiện Chưa nhập bằng chữ nhỏ màu xám. Lợi Nhuận lấy từ máy chủ và giữ dấu âm khi lỗ."
               },
               "notes": []
             },

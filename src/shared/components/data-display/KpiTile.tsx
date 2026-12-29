@@ -31,6 +31,8 @@ interface KpiTileProps {
   /** Dùng bề mặt chuẩn, vẫn giữ data-mock khi cần trình bày dữ liệu mẫu trung tính. */
   highlightMock?: boolean;
   className?: string;
+  align?: "start" | "center";
+  valueClassName?: string;
   /** Đổi màu số neo + icon (VD ô "Chậm tiến độ" tông cam). */
   accent?: "warning";
 }
@@ -48,6 +50,8 @@ export const KpiTile = ({
   mock = false,
   highlightMock = true,
   className,
+  align = "start",
+  valueClassName,
   accent,
 }: KpiTileProps) => {
   const isGood = invertDelta ? deltaValue <= 0 : deltaValue >= 0;
@@ -62,10 +66,11 @@ export const KpiTile = ({
           ? "border-warning/90 bg-warning-soft/25 border-dashed"
           : "border-border",
         accent === "warning" && "border-warning/50 bg-warning-soft/70",
+        align === "center" && "items-center text-center",
         className,
       )}
     >
-      <div className="flex w-full items-start gap-2">
+      <div className={cn("flex w-full items-start gap-2", align === "center" && "justify-center")}>
         {Boolean(icon) && (
           <span
             className={cn(
@@ -76,7 +81,12 @@ export const KpiTile = ({
             {icon}
           </span>
         )}
-        <p className="text-muted-foreground min-w-0 flex-1 text-xs leading-snug font-medium whitespace-pre-line">
+        <p
+          className={cn(
+            "text-muted-foreground min-w-0 text-xs leading-snug font-medium whitespace-pre-line",
+            align === "start" && "flex-1",
+          )}
+        >
           {breakLabelNote(label)}
         </p>
       </div>
@@ -84,6 +94,7 @@ export const KpiTile = ({
         className={cn(
           "mt-2 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums",
           accent === "warning" ? "text-warning" : "text-foreground",
+          valueClassName,
         )}
       >
         {value}

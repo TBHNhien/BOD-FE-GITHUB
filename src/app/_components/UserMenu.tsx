@@ -84,7 +84,7 @@ export const UserMenu = () => {
           <UserAvatar
             name={user?.fullName ?? ""}
             src={user?.avatarUrl}
-            className="size-9 border-0 bg-linear-to-br from-[#199e68] to-[#0a754a] text-white shadow-2xs lg:size-10"
+            className="from-brand size-9 border-0 bg-linear-to-br to-[color-mix(in_srgb,var(--brand),black_18%)] text-white shadow-2xs lg:size-10"
           />
           <span className="hidden max-w-44 min-w-0 leading-tight xl:block">
             {user ? (

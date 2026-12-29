@@ -524,7 +524,7 @@
                   ["Total planned expenses", "700,000,000"]
                 ],
                 "outputs": [["Planned balance", "0.2 billion VND", 0.2]],
-                "result": "Expected revenue exceeds planned expenses is the main insight, with a green amount of 0.2 billion VND. Revenue of 0.9 billion VND and expenses of 0.7 billion VND appear below."
+                "result": "Three equal cards show Planned Expense 0.7 billion, Expected Revenue 0.9 billion and Profit 0.2 billion in green at the same font size. Labels and values are centered within each card, and the card group is centered, with three columns when space allows and a vertical stack on narrow screens. Missing data shows Not entered in small muted text. Profit comes from the server and keeps its negative sign for a loss."
               },
               "notes": []
             },

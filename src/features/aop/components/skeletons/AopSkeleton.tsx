@@ -11,14 +11,17 @@ import {
 const AopPlanBalanceSkeleton = () => (
   <OverviewGroupSkeleton>
     <div className="@container">
-      <div className="grid grid-cols-1 items-start gap-5 @min-[40rem]:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
         {Array.from({ length: 3 }, (_, index) => (
-          <div key={index} className="min-w-0">
-            <div className="inline-flex items-start gap-2">
+          <div
+            key={index}
+            className="bg-card border-border flex min-w-0 flex-col items-center rounded-2xl border px-4 py-3.5 shadow-2xs"
+          >
+            <div className="inline-flex items-start justify-center gap-2">
               <Skeleton className="size-4 shrink-0" />
               <Skeleton className="h-4 w-36 max-w-full" />
             </div>
-            <Skeleton className="mt-1 h-8 w-40 max-w-full" />
+            <Skeleton className="mt-2 h-8 w-40 max-w-full" />
           </div>
         ))}
       </div>

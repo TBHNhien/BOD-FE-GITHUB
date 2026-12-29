@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { ENV } from "@/shared/config/env";
+import { APP_METADATA } from "@/shared/config/app-metadata";
 import { AppProviders } from "./_providers/AppProviders";
 import "./globals.css";
 
@@ -21,9 +22,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mebisoft OS — Quản trị Sản phẩm MebiOS & Điều phối AI Agent",
-  description:
-    "Hệ thống Báo cáo Điều hành BOD, Quản lý Dự án, Danh mục Sản phẩm MebiOS và Điều phối AI Agent trên nền tảng MebiOS.",
+  metadataBase: new URL(ENV.APP_URL),
+  applicationName: APP_METADATA.name,
+  title: {
+    default: APP_METADATA.name,
+    template: `%s | ${APP_METADATA.name}`,
+  },
+  description: APP_METADATA.description,
+  openGraph: {
+    type: "website",
+    siteName: APP_METADATA.name,
+    title: APP_METADATA.name,
+    description: APP_METADATA.description,
+  },
+  twitter: {
+    card: "summary",
+    title: APP_METADATA.name,
+    description: APP_METADATA.description,
+  },
+  appleWebApp: {
+    title: APP_METADATA.name,
+  },
 };
 
 export default async function RootLayout({

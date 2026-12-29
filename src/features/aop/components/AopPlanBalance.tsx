@@ -2,7 +2,7 @@
 
 import { ChartNoAxesCombined, Scale, TrendingUp, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { OverviewGroup } from "@/shared/components";
+import { KpiTile, OverviewGroup } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { toTitleCase } from "@/shared/utils/label.utils";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
@@ -60,26 +60,22 @@ export const AopPlanBalance = ({ report }: { report: AopReportResponse }) => {
       icon={ChartNoAxesCombined}
     >
       <div className="@container">
-        <dl className="grid grid-cols-1 items-start gap-5 @min-[40rem]:grid-cols-3">
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-stretch gap-4 @min-[40rem]:grid-cols-3">
           {metrics.map(({ label, value, icon: Icon, tone, valueTone, isMissing }) => (
-            <div key={label} className="min-w-0">
-              <dt className="text-muted-foreground inline-flex items-start gap-2 text-xs font-medium">
-                <Icon aria-hidden className={cn("size-4 shrink-0", tone)} />
-                {label}
-              </dt>
-              <dd
-                className={cn(
-                  "mt-1 min-h-8 tabular-nums",
-                  isMissing
-                    ? "text-muted-foreground text-xs font-medium"
-                    : cn("text-2xl font-bold", valueTone),
-                )}
-              >
-                {value}
-              </dd>
-            </div>
+            <KpiTile
+              key={label}
+              label={label}
+              value={value}
+              icon={<Icon aria-hidden className={tone} />}
+              align="center"
+              className="min-w-0"
+              valueClassName={cn(
+                "min-h-8",
+                isMissing ? "text-muted-foreground text-xs font-medium" : valueTone,
+              )}
+            />
           ))}
-        </dl>
+        </div>
       </div>
     </OverviewGroup>
   );

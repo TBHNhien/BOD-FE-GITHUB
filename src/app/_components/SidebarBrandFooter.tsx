@@ -12,25 +12,25 @@ const Hills = () => (
   >
     <path
       d="M0 70 C40 40 70 90 120 60 S200 30 240 55 V140 H0 Z"
-      className="fill-primary-foreground/10"
+      className="fill-brand-foreground/10"
     />
     <path d="M0 95 C50 70 90 115 140 90 S210 75 240 88 V140 H0 Z" className="fill-foreground/10" />
     <path
       d="M0 118 C60 100 120 130 180 112 S225 108 240 114 V140 H0 Z"
       className="fill-foreground/15"
     />
-    <circle cx="205" cy="26" r="5" className="fill-primary-foreground/30" />
+    <circle cx="205" cy="26" r="5" className="fill-brand-foreground/30" />
   </svg>
 );
 
 /**
- * Chân sidebar có thương hiệu: nền xanh đồi núi, logo "R" nhỏ + tên Mebisoft, dòng 2 "BOD Workspace", dòng 3 phiên bản.
+ * Chân sidebar có thương hiệu: nền cam đồi núi, logo "R" nhỏ + tên Mebisoft, dòng 2 "BOD Workspace", dòng 3 phiên bản.
  * Thu gọn thì chỉ còn ô logo.
  */
 export const SidebarBrandFooter = ({ collapsed }: { collapsed: boolean }) => (
   <div
     className={cn(
-      "bg-primary text-primary-foreground relative overflow-hidden shadow-2xs",
+      "bg-brand text-brand-foreground relative overflow-hidden shadow-2xs",
       collapsed ? "flex size-12 items-center justify-center rounded-2xl" : "w-full px-4 pt-4 pb-5",
     )}
   >
@@ -51,7 +51,7 @@ export const SidebarBrandFooter = ({ collapsed }: { collapsed: boolean }) => (
       {!collapsed && (
         <div className="flex items-center gap-2">
           <p className="text-sm font-semibold whitespace-nowrap">BOD Workspace</p>
-          <p className="text-primary-foreground/75 text-xs whitespace-nowrap tabular-nums">
+          <p className="text-brand-foreground/85 text-xs whitespace-nowrap tabular-nums">
             {APP_VERSION}
           </p>
         </div>
