@@ -1,6 +1,6 @@
 import { ProductDocumentsSkeleton } from "./ProductDocumentsSkeleton";
 import type { ReactNode } from "react";
-import { PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+import { PageSkeleton, SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
 
 const FormSectionSkeleton = ({ children }: { children: ReactNode }) => (
   <div className="border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs">
@@ -39,10 +39,15 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       </div>
     )}
 
-    <div className="space-y-4">
-      <Skeleton className="h-4 w-32" />
-      <Skeleton className="h-16 w-full rounded-xl" />
-    </div>
+    <SectionCardSkeleton>
+      <div className="flex flex-wrap items-start gap-4">
+        <Skeleton className="size-12 shrink-0" />
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <Skeleton className="h-8 w-32 rounded-full" />
+          <Skeleton className="h-3 w-64 max-w-full" />
+        </div>
+      </div>
+    </SectionCardSkeleton>
     <FormSectionSkeleton>
       <FieldSkeleton />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -67,14 +72,9 @@ export const ProductFormSkeleton = ({ summary = false }: { summary?: boolean }) 
       <FieldSkeleton tall />
     </FormSectionSkeleton>
     {!summary && (
-      // Khối Gói Dịch Vụ lưu tạm của màn tạo: tiêu đề + nút Thêm gói + dòng gợi ý.
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Skeleton className="h-4 w-44" />
-          <Skeleton className="h-9 w-28 rounded-full" />
-        </div>
+      <SectionCardSkeleton headerRight>
         <Skeleton className="h-4 w-80 max-w-full" />
-      </div>
+      </SectionCardSkeleton>
     )}
     <ProductDocumentsSkeleton />
     {summary && (

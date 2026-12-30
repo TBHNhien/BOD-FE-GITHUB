@@ -5,12 +5,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FileText, Pencil, Plus, Trash2, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
-import { AppButton, FormDrawer } from "@/shared/components";
+import { AppButton, FormDrawer, SectionCard } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
   makeProductDocumentSchema,
   PRODUCT_DOCUMENT_DEFAULTS,
+  PRODUCT_DOCUMENT_TYPES,
   type ProductDocumentFormValues,
 } from "../schemas/product-document.schema";
 import { buildProductDocumentAutofillValues } from "../utils/product.autofill";
@@ -29,6 +30,7 @@ export const ProductPendingDocuments = ({
   const t = useTranslations("products.documents");
   const common = useTranslations("common");
   const [editor, setEditor] = useState<PendingProductDocument | null | undefined>();
+  const [source, setSource] = useState<"device" | "library">("device");
   const [file, setFile] = useState<File | null>(null);
   const form = useForm<ProductDocumentFormValues>({
     resolver: zodResolver(
@@ -43,6 +45,7 @@ export const ProductPendingDocuments = ({
   const { submitForm, isPending } = useFormAction<ProductDocumentFormValues, null>({
     form,
     action: async (values) => {
+      if (source === "library") throw new Error(t("libraryUiHint"));
       if (disabled) throw new Error(common("readOnlyBanner"));
       if (!file) throw new Error(t("fileRequired"));
       const draft = { key: editor?.key ?? crypto.randomUUID(), values, file };
@@ -54,17 +57,16 @@ export const ProductPendingDocuments = ({
     onSuccess: () => setEditor(undefined),
   });
   const open = (item: PendingProductDocument | null) => {
+    setSource("device");
     form.reset(item?.values ?? PRODUCT_DOCUMENT_DEFAULTS);
     setFile(item?.file ?? null);
     setEditor(item);
   };
   return (
-    <section className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
-          <FileText aria-hidden className="text-primary size-4" />
-          {t("title")}
-        </h2>
+    <SectionCard
+      title={t("title")}
+      titleIcon={FileText}
+      headerRight={
         <AppButton
           type="button"
           disabled={disabled}
@@ -73,41 +75,55 @@ export const ProductPendingDocuments = ({
         >
           {t("add")}
         </AppButton>
-      </div>
-      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {items.map((item) => (
-          <li key={item.key} className="border-border bg-card space-y-3 rounded-2xl border p-5">
-            <p className="text-foreground text-sm font-semibold break-all">
-              {item.values.displayName}
-            </p>
-            <p className="text-muted-foreground text-sm break-all">{item.file.name}</p>
-            <p className="text-muted-foreground text-xs">{t(`types.${item.values.type}`)}</p>
-            <div className="flex flex-wrap gap-2">
-              <AppButton
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={disabled}
-                leftIcon={<Pencil className="size-4" />}
-                onClick={() => open(item)}
-              >
-                {common("edit")}
-              </AppButton>
-              <AppButton
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={disabled}
-                leftIcon={<Trash2 className="size-4" />}
-                onClick={() => onChange(items.filter((other) => other.key !== item.key))}
-              >
-                {common("delete")}
-              </AppButton>
-            </div>
-          </li>
+      }
+    >
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {PRODUCT_DOCUMENT_TYPES.map((type) => (
+          <div key={type} className="min-w-0 space-y-3">
+            <h3 className="text-foreground text-sm font-semibold">{t(`types.${type}`)}</h3>
+            <ul className="divide-border divide-y">
+              {items
+                .filter((item) => item.values.type === type)
+                .map((item) => (
+                  <li key={item.key} className="min-w-0 space-y-3 py-3">
+                    <p className="text-foreground text-sm font-semibold break-all">
+                      {item.values.displayName}
+                    </p>
+                    <p className="text-muted-foreground text-sm break-all">{item.file.name}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <AppButton
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={disabled}
+                        leftIcon={<Pencil className="size-4" />}
+                        onClick={() => open(item)}
+                      >
+                        {common("edit")}
+                      </AppButton>
+                      <AppButton
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={disabled}
+                        leftIcon={<Trash2 className="size-4" />}
+                        onClick={() => onChange(items.filter((other) => other.key !== item.key))}
+                      >
+                        {common("delete")}
+                      </AppButton>
+                    </div>
+                  </li>
+                ))}
+            </ul>
+            {!items.some((item) => item.values.type === type) && (
+              <p className="text-muted-foreground py-3 text-sm">{t("empty")}</p>
+            )}
+          </div>
         ))}
-      </ul>
-      {items.length === 0 && <p className="text-muted-foreground text-sm">{t("pendingHint")}</p>}
+      </div>
+      {items.length === 0 && (
+        <p className="text-muted-foreground mt-4 text-sm">{t("pendingHint")}</p>
+      )}
       <FormDrawer
         open={editor !== undefined}
         onOpenChange={(next) => {
@@ -134,7 +150,7 @@ export const ProductPendingDocuments = ({
               type="submit"
               form="pending-product-document-form"
               loading={isPending}
-              disabled={disabled}
+              disabled={disabled || source === "library"}
             >
               {t("queueSave")}
             </AppButton>
@@ -146,15 +162,21 @@ export const ProductPendingDocuments = ({
             id="pending-product-document-form"
             onSubmit={(event) => {
               event.preventDefault();
-              if (!disabled) submitForm();
+              if (!disabled && source === "device") submitForm();
             }}
           >
             <fieldset disabled={disabled || isPending} className="min-w-0 space-y-4">
-              <ProductDocumentFields fileName={file?.name} onPickFile={setFile} />
+              <ProductDocumentFields
+                source={source}
+                onSourceChange={setSource}
+                required
+                fileName={file?.name}
+                onPickFile={setFile}
+              />
             </fieldset>
           </form>
         </FormProvider>
       </FormDrawer>
-    </section>
+    </SectionCard>
   );
 };

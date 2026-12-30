@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { ImagePlus, Trash2, Upload, type LucideIcon } from "lucide-react";
 import { AppButton } from "../data-display/AppButton";
+import { SectionCard } from "../data-display/SectionCard";
+import { cn } from "@/shared/utils/cn";
 import { EntityLogo } from "../data-display/EntityLogo";
 import { toast } from "../feedback/toast";
 
@@ -12,6 +14,8 @@ const ACCEPTED_EXTENSIONS = /\.(png|jpe?g|webp|gif)$/i;
 
 export interface LogoUploadFieldProps {
   label: string;
+  /** Khung section độc lập; mặc định giữ bố cục field để dùng trong form/drawer. */
+  asSection?: boolean;
   hint?: string;
   /** URL logo hiện tại đã lưu trên server (nếu có). */
   currentUrl?: string | null;
@@ -34,6 +38,7 @@ export interface LogoUploadFieldProps {
 
 export const LogoUploadField = ({
   label,
+  asSection = false,
   hint,
   currentUrl,
   pendingFile = null,
@@ -50,6 +55,8 @@ export const LogoUploadField = ({
   onSelectFile,
   onRemove,
 }: LogoUploadFieldProps) => {
+  const hintId = useId();
+  const FallbackIcon = fallbackIcon;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const previewUrl = useMemo(
     () => (pendingFile ? URL.createObjectURL(pendingFile) : null),
@@ -80,50 +87,86 @@ export const LogoUploadField = ({
     void onSelectFile(file);
   };
 
-  return (
-    <div className="space-y-1.5">
-      <p className="text-foreground text-sm font-medium">{label}</p>
-      <div className="border-border bg-muted/20 flex flex-wrap items-center gap-3.5 rounded-xl border p-3">
-        {preview ?? (
-          <EntityLogo src={effectiveUrl} alt={alt} fallbackIcon={fallbackIcon} size="lg" />
-        )}
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              ref={inputRef}
-              type="file"
-              accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
-              className="hidden"
-              disabled={disabled || loading}
-              onChange={handleFileChange}
-            />
+  const content = (
+    <div
+      className={cn(
+        "flex flex-wrap items-start gap-4",
+        !asSection && "border-border bg-muted/20 items-center gap-3.5 rounded-xl border p-3",
+      )}
+    >
+      {preview ??
+        (asSection && !hasLogo ? (
+          <FallbackIcon aria-hidden className="text-primary size-6 shrink-0" />
+        ) : (
+          <EntityLogo
+            src={effectiveUrl}
+            alt={alt}
+            fallbackIcon={fallbackIcon}
+            size="lg"
+            framed={!asSection}
+          />
+        ))}
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={inputRef}
+            type="file"
+            accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
+            className="hidden"
+            aria-label={label}
+            disabled={disabled || loading}
+            onChange={handleFileChange}
+          />
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            loading={loading}
+            leftIcon={<Upload className="size-3.5" />}
+            aria-describedby={hint ? hintId : undefined}
+            onClick={() => inputRef.current?.click()}
+          >
+            {hasLogo ? replaceLabel : uploadLabel}
+          </AppButton>
+          {hasLogo && onRemove && !disabled && (
             <AppButton
               type="button"
               size="sm"
               variant="outline"
-              disabled={disabled}
-              loading={loading}
-              leftIcon={<Upload className="size-3.5" />}
-              onClick={() => inputRef.current?.click()}
+              disabled={loading}
+              leftIcon={<Trash2 className="size-3.5" />}
+              onClick={() => void onRemove()}
             >
-              {hasLogo ? replaceLabel : uploadLabel}
+              {removeLabel}
             </AppButton>
-            {hasLogo && onRemove && !disabled && (
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={loading}
-                leftIcon={<Trash2 className="size-3.5" />}
-                onClick={() => void onRemove()}
-              >
-                {removeLabel}
-              </AppButton>
-            )}
-          </div>
-          {hint && <p className="text-muted-foreground text-xs">{hint}</p>}
+          )}
         </div>
+        {asSection && pendingFile && (
+          <p aria-live="polite" className="text-foreground text-sm font-medium break-all">
+            {pendingFile.name}
+          </p>
+        )}
+        {hint && (
+          <p id={hintId} className="text-muted-foreground text-xs">
+            {hint}
+          </p>
+        )}
       </div>
+    </div>
+  );
+
+  if (asSection)
+    return (
+      <SectionCard title={label} titleIcon={fallbackIcon}>
+        {content}
+      </SectionCard>
+    );
+
+  return (
+    <div className="space-y-1.5">
+      <p className="text-foreground text-sm font-medium">{label}</p>
+      {content}
     </div>
   );
 };

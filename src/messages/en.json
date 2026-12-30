@@ -1511,6 +1511,10 @@
       }
     },
     "documents": {
+      "sourceLabel": "Document source",
+      "fromDevice": "From device",
+      "fromLibrary": "From system",
+      "libraryUiHint": "Saving system documents is being completed. You can search and select a document to review the interface.",
       "title": "Product Documents",
       "add": "Add document",
       "createTitle": "Add product document",
@@ -1520,6 +1524,7 @@
         "CONTRACT_TEMPLATE": "Contract template"
       },
       "fields": {
+        "file": "Document file",
         "type": "Document type",
         "displayName": "Document name",
         "date": "Document date",
@@ -5286,5 +5291,20 @@
       "loadingUserInformation": "Loading user information...",
       "loadingUserList": "Loading user list..."
     }
+  },
+  "documentLibraryPicker": {
+    "expandFolder": "Expand folder {name}",
+    "collapseFolder": "Collapse folder {name}",
+    "emptyFolder": "This folder has no documents.",
+    "search": "Search by document title or file name...",
+    "loading": "Loading documents...",
+    "listLabel": "Available system documents",
+    "selected": "Selected",
+    "select": "Select",
+    "selectNamed": "Select document {name}",
+    "noPermission": "You do not have permission to browse system documents.",
+    "noResults": "No matching documents. Try another search.",
+    "empty": "No system documents yet.",
+    "total": "{count} documents"
   }
 }

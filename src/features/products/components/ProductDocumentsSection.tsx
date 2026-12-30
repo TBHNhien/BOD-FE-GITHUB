@@ -16,7 +16,14 @@ import {
 } from "../schemas/product-document.schema";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { AppButton, ErrorState, FormDrawer, toast, useConfirm } from "@/shared/components";
+import {
+  AppButton,
+  ErrorState,
+  FormDrawer,
+  SectionCard,
+  toast,
+  useConfirm,
+} from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatFileSize, saveBlobAsFile } from "@/shared/utils/download.utils";
@@ -50,6 +57,7 @@ export const ProductDocumentsSection = ({
   const query = useQuery({ ...productQueries.documents(productId), enabled: canRead });
   const { confirmDestructive } = useConfirm();
   const [editor, setEditor] = useState<ProductDocument | null | undefined>();
+  const [source, setSource] = useState<"device" | "library">("device");
   const [file, setFile] = useState<File | null>(null);
   const [downloading, setDownloading] = useState<number | null>(null);
   const operationId = useRef<string | null>(null);
@@ -68,6 +76,7 @@ export const ProductDocumentsSection = ({
   const { submitForm, isPending } = useFormAction<Values, unknown>({
     form,
     action: async (values) => {
+      if (source === "library") throw new Error(t("libraryUiHint"));
       if (!canUpdate) throw new Error(common("readOnlyBanner"));
       if (!editor && !file) throw new Error(t("fileRequired"));
       if (file && stagedId.current == null) {
@@ -99,6 +108,7 @@ export const ProductDocumentsSection = ({
     },
   });
   const openEditor = (item: ProductDocument | null) => {
+    setSource("device");
     setFile(null);
     stagedId.current = null;
     operationId.current = null;
@@ -142,13 +152,11 @@ export const ProductDocumentsSection = ({
   if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
 
   return (
-    <section className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
-          <FileText className="text-primary size-4" aria-hidden />
-          {t("title")}
-        </h2>
-        {canUpdate && (
+    <SectionCard
+      title={t("title")}
+      titleIcon={FileText}
+      headerRight={
+        canUpdate && (
           <AppButton
             type="button"
             leftIcon={<Plus className="size-4" />}
@@ -156,8 +164,9 @@ export const ProductDocumentsSection = ({
           >
             {t("add")}
           </AppButton>
-        )}
-      </div>
+        )
+      }
+    >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {TYPES.map((type) => (
           <div key={type} className="min-w-0 space-y-3">
@@ -252,7 +261,12 @@ export const ProductDocumentsSection = ({
               >
                 {common("cancel")}
               </AppButton>
-              <AppButton type="submit" form="product-document-form" loading={isPending}>
+              <AppButton
+                type="submit"
+                form="product-document-form"
+                loading={isPending}
+                disabled={source === "library"}
+              >
                 {common("save")}
               </AppButton>
             </>
@@ -264,11 +278,14 @@ export const ProductDocumentsSection = ({
               className="space-y-4"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (canUpdate && !isPending) submitForm();
+                if (canUpdate && !isPending && source === "device") submitForm();
               }}
             >
               <fieldset disabled={isPending} className="min-w-0 space-y-4">
                 <ProductDocumentFields
+                  source={source}
+                  onSourceChange={setSource}
+                  required={!editor}
                   fileName={file?.name ?? editor?.file.fileName}
                   onPickFile={(picked) => {
                     setFile(picked);
@@ -281,6 +298,6 @@ export const ProductDocumentsSection = ({
           </FormProvider>
         </FormDrawer>
       )}
-    </section>
+    </SectionCard>
   );
 };

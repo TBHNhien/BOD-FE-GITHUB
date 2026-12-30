@@ -1511,6 +1511,10 @@
       }
     },
     "documents": {
+      "sourceLabel": "文档来源",
+      "fromDevice": "从设备上传",
+      "fromLibrary": "从系统选择",
+      "libraryUiHint": "系统文档的保存功能正在完善。您可以搜索并选择文档以预览界面。",
       "title": "产品文档",
       "add": "添加文档",
       "createTitle": "添加产品文档",
@@ -1520,6 +1524,7 @@
         "CONTRACT_TEMPLATE": "合同模板"
       },
       "fields": {
+        "file": "文档文件",
         "type": "文档类型",
         "displayName": "文档名称",
         "date": "文件日期",
@@ -5286,5 +5291,20 @@
       "loadingUserInformation": "正在加载用户信息...",
       "loadingUserList": "正在加载用户列表..."
     }
+  },
+  "documentLibraryPicker": {
+    "expandFolder": "展开文件夹 {name}",
+    "collapseFolder": "收起文件夹 {name}",
+    "emptyFolder": "此文件夹暂无文档。",
+    "search": "按文档标题或文件名搜索...",
+    "loading": "正在加载文档...",
+    "listLabel": "系统中可用的文档",
+    "selected": "已选择",
+    "select": "选择",
+    "selectNamed": "选择文档 {name}",
+    "noPermission": "您没有浏览系统文档的权限。",
+    "noResults": "未找到匹配的文档，请尝试其他关键词。",
+    "empty": "系统中暂无文档。",
+    "total": "{count} 个文档"
   }
 }

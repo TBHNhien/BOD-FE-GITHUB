@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { AppButton } from "@/shared/components";
+import { AppButton, SectionCard, StatusBadge } from "@/shared/components";
 import { formatVndCompact } from "@/shared/utils/format.utils";
 import type { SaasCategoryFormValues } from "../schemas/saas-category.schema";
 import { SaasCategoryFormDrawer } from "./SaasCategoryFormDrawer";
@@ -52,12 +52,10 @@ export const PendingSaasPackagesSection = ({
   };
 
   return (
-    <section className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
-          <Layers aria-hidden className="text-primary size-4" />
-          {t("productSectionTitle", { count: items.length })}
-        </h2>
+    <SectionCard
+      title={t("productSectionTitle", { count: items.length })}
+      titleIcon={Layers}
+      headerRight={
         <AppButton
           type="button"
           disabled={disabled}
@@ -66,17 +64,22 @@ export const PendingSaasPackagesSection = ({
         >
           {t("createButton")}
         </AppButton>
-      </div>
-      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      }
+    >
+      <ul className="divide-border divide-y">
         {items.map((item) => (
-          <li key={item.key} className="border-border bg-card space-y-3 rounded-2xl border p-5">
-            <p className="text-foreground text-sm font-semibold">{item.values.name}</p>
+          <li key={item.key} className="min-w-0 space-y-3 py-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <p className="text-foreground min-w-0 text-sm font-semibold wrap-anywhere">
+                {item.values.name}
+              </p>
+              <StatusBadge tone={item.values.isActive ? "success" : "neutral"}>
+                {item.values.isActive ? t("status.active") : t("status.inactive")}
+              </StatusBadge>
+            </div>
             <p className="text-foreground text-sm font-semibold tabular-nums">
               {formatPrice(item.values)}
             </p>
-            {!item.values.isActive && (
-              <p className="text-muted-foreground text-xs">{t("status.inactive")}</p>
-            )}
             <div className="flex flex-wrap gap-2">
               <AppButton
                 type="button"
@@ -113,6 +116,6 @@ export const PendingSaasPackagesSection = ({
         defaultSortOrder={nextSortOrder}
         draft={{ values: editor?.values, onSave: save }}
       />
-    </section>
+    </SectionCard>
   );
 };

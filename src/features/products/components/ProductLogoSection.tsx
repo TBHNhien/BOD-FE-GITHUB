@@ -9,6 +9,7 @@ import {
   EntityLogo,
   getProductLogoUrl,
   LogoUploadField,
+  SectionCard,
   toast,
   useConfirm,
 } from "@/shared/components";
@@ -49,6 +50,7 @@ export const ProductLogoSection = ({ product }: { product: ProductRecord }) => {
     <section className="space-y-4">
       {can("Product.Update") ? (
         <LogoUploadField
+          asSection
           label={t("title")}
           hint={t("hint")}
           currentUrl={url}
@@ -69,13 +71,19 @@ export const ProductLogoSection = ({ product }: { product: ProductRecord }) => {
           }
         />
       ) : (
-        <div className="space-y-4">
-          <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
-            <Package aria-hidden className="text-primary size-4" />
-            {t("title")}
-          </h2>
-          <EntityLogo src={url} alt={product.name} fallbackIcon={Package} size="lg" />
-        </div>
+        <SectionCard title={t("title")} titleIcon={Package}>
+          {url ? (
+            <EntityLogo
+              src={url}
+              alt={product.name}
+              fallbackIcon={Package}
+              size="lg"
+              framed={false}
+            />
+          ) : (
+            <Package aria-hidden className="text-primary size-6" />
+          )}
+        </SectionCard>
       )}
     </section>
   );

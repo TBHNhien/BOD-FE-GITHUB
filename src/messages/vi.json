@@ -1511,6 +1511,10 @@
       }
     },
     "documents": {
+      "sourceLabel": "Nguồn tài liệu",
+      "fromDevice": "Từ thiết bị",
+      "fromLibrary": "Từ hệ thống",
+      "libraryUiHint": "Đang hoàn thiện chức năng lưu tài liệu từ hệ thống. Bạn có thể tìm và chọn tài liệu để xem trước giao diện.",
       "title": "Tài Liệu Sản Phẩm",
       "add": "Thêm tài liệu",
       "createTitle": "Thêm tài liệu sản phẩm",
@@ -1520,6 +1524,7 @@
         "CONTRACT_TEMPLATE": "Hợp đồng mẫu"
       },
       "fields": {
+        "file": "Tệp tài liệu",
         "type": "Loại tài liệu",
         "displayName": "Tên tài liệu",
         "date": "Ngày tài liệu",
@@ -5286,5 +5291,20 @@
       "loadingUserInformation": "Đang tải thông tin người dùng...",
       "loadingUserList": "Đang tải danh sách người dùng..."
     }
+  },
+  "documentLibraryPicker": {
+    "expandFolder": "Mở thư mục {name}",
+    "collapseFolder": "Thu gọn thư mục {name}",
+    "emptyFolder": "Thư mục chưa có tài liệu.",
+    "search": "Tìm theo tên tài liệu hoặc tên tệp...",
+    "loading": "Đang tải tài liệu...",
+    "listLabel": "Tài liệu có sẵn trong hệ thống",
+    "selected": "Đã chọn",
+    "select": "Chọn",
+    "selectNamed": "Chọn tài liệu {name}",
+    "noPermission": "Bạn chưa có quyền xem danh sách tài liệu trong hệ thống.",
+    "noResults": "Không tìm thấy tài liệu phù hợp. Thử tìm với từ khóa khác.",
+    "empty": "Chưa có tài liệu trong hệ thống.",
+    "total": "{count} tài liệu"
   }
 }

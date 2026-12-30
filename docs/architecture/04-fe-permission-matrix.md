@@ -109,7 +109,7 @@ Hai mục dùng chung màn hình, API và quyền `Project.*` (không có policy
 | Tải / thay / xóa logo                             | `POST` / `DELETE /api/products/{id}/logo`                                                | `Product.Update` | chỉ hiển thị logo                                            |
 | Xem ảnh logo                                      | `GET /api/products/{id}/logo`                                                            | Đã đăng nhập     | BFF chuyển tiếp phiên xác thực; 404 dùng biểu tượng mặc định |
 
-Tài liệu Product chỉ có `INTRODUCTION` và `CONTRACT_TEMPLATE`; không dùng quyền `Document.*`, `Project.*` hoặc revision của Dự án. Contract 360° đã bỏ hồ sơ thư viện cũ, chỉ dùng hai nhóm tài liệu Product. Các CTA mới dùng `Product.Update`, đã có trong `CTA_GATED_POLICIES`.
+Tài liệu Product chỉ có `INTRODUCTION` và `CONTRACT_TEMPLATE`; luồng tải từ thiết bị không dùng quyền `Document.*`, `Project.*` hoặc revision của Dự án. Bộ chọn nguồn hệ thống mới cần riêng `Document.ReadAll` để đọc thư viện (xem phần UI cuối tài liệu). Contract 360° đã bỏ hồ sơ thư viện cũ, chỉ dùng hai nhóm tài liệu Product. Các CTA mới dùng `Product.Update`, đã có trong `CTA_GATED_POLICIES`.
 
 ## Đối tác — CRM chỉ xem `/crm/partners`
 
@@ -435,3 +435,7 @@ Theo `FE_AOP_INTEGRATION_GUIDE.md` do BE cung cấp ngày 28/12/2026, FE gọi `
 Menu/route/CTA sử dụng ba quyền độc lập này. `Aop.Update` nằm trong `CTA_GATED_POLICIES`. Không dùng `MonthlyMetric.*` hoặc `Dashboard.ExecutiveRead` thay quyền AOP. Người chỉ có `Aop.ReportRead` vẫn truy cập mục AOP trong Tài Chính - Kế Toán, không hiện các màn tổng quan khác nếu thiếu quyền. Màn báo cáo không có nút ghi dữ liệu.
 
 Kế Hoạch AOP là menu riêng thuộc Cấu Hình Hệ Thống, ngang cấp Nhập Số Liệu; `/aop-plans` không còn là tab của nhóm Nhập Số Liệu. Menu riêng tiếp tục yêu cầu `Aop.Read`.
+
+### Bộ chọn tài liệu có sẵn trong form sản phẩm (UI, 29/12/2026)
+
+Hai nguồn dùng chung form tạo/sửa tài liệu sản phẩm. Tab Từ hệ thống dùng `DocumentLibraryPicker` qua public barrel `@/features/documents`; chỉ đọc cây `GET /api/document-folders/tree` và danh sách `GET /api/documents` khi có `Document.ReadAll` và tab đang mở. Cây dùng thư mục hoạt động, hiển thị các cấp và số đếm BE trả về; chỉ tải tệp trực tiếp khi mở thư mục (`includeSubFolders=false`), phân trang riêng từng thư mục. Tìm kiếm giữ các nhánh cha của tài liệu khớp trên trang kết quả. Không có quyền thì hiện thông báo, không gọi API. Giữ quyền ghi từ thiết bị theo Product hiện có. Nguồn hệ thống mới cho tìm/chọn ở UI; nút lưu và submit bị chặn ở cả hai form cho đến khi xác nhận hợp đồng BE gắn tài liệu thư viện vào sản phẩm. Không tải lại tệp, không chuyển document id thành fileAttachmentId, không gọi API ghi ở chế độ này.

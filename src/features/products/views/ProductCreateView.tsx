@@ -186,6 +186,7 @@ export const ProductCreateView = () => {
         )}
         {canUpload && (
           <LogoUploadField
+            asSection
             label={tLogo("title")}
             hint={tLogo("hint")}
             alt={tProducts("createTitle")}
