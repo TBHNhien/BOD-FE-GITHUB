@@ -61,6 +61,27 @@ export const buildPolicy = <R extends PolicyResource, A extends (typeof POLICY_C
   action: A,
 ): `${R}.${A}` => `${resource}.${action}`;
 
+const VIEW_ACTIONS: readonly string[] = [
+  "ReadAll",
+  "Read",
+  "ExecutiveRead",
+  "ReportRead",
+  "FunnelRead",
+  "Chat",
+];
+
+/**
+ * Quyền xem báo cáo (phân hệ 1–6), khác với quyền nhập liệu ở Cấu Hình Hệ Thống.
+ * `Aop.Read` mở màn Kế Hoạch AOP nên tính là quyền cấu hình; báo cáo AOP dùng `Aop.ReportRead`.
+ */
+export const isViewPolicy = (code: string): boolean =>
+  code !== "Aop.Read" && VIEW_ACTIONS.includes(code.slice(code.indexOf(".") + 1));
+
+export const writePolicies = (resource: Exclude<PolicyResource, "Menu">): PolicyCode[] =>
+  POLICY_CATALOG[resource]
+    .map((action) => `${resource}.${action}` as PolicyCode)
+    .filter((code) => !isViewPolicy(code));
+
 export const readPolicies = (resource: Exclude<PolicyResource, "Menu">): PolicyCode[] => {
   const actions = POLICY_CATALOG[resource] as readonly string[];
   const result: PolicyCode[] = [];

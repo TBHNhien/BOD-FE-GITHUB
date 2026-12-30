@@ -1,12 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { redirect, usePathname } from "next/navigation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import { ErrorState } from "@/shared/components/feedback/ErrorState";
 import { PageLoading } from "@/shared/components/feedback/Skeletons";
 import { PATHS } from "@/shared/config/paths";
 import type { PolicyCode } from "@/shared/config/policies";
+import { findSettingsTab } from "@/shared/config/settings-groups";
 import type { AuthUser } from "./auth.types";
 import { useAuthStore } from "./use-auth-store";
 import { usePermissions } from "./use-permissions";
@@ -26,6 +28,7 @@ export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuard
   const setAuthError = useAuthStore((s) => s.setAuthError);
   const clearAuth = useAuthStore((s) => s.clearAuth);
   const { canAny } = usePermissions();
+  const pathname = usePathname();
 
   const handleRetrySession = async () => {
     setLoading();
@@ -67,6 +70,14 @@ export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuard
   }
 
   if (!canAny(policies)) {
+    return <ErrorState error={{ statusCode: 403, errorCode: "FORBIDDEN" }} />;
+  }
+
+  // Màn Cấu Hình Hệ Thống: chỉ có quyền xem báo cáo thì không vào được.
+  const settingsTab = findSettingsTab(pathname);
+  if (settingsTab && !canAny(settingsTab.manage)) {
+    const id = /\/(\d+)$/.exec(pathname)?.[1];
+    if (id && settingsTab.viewDetail) redirect(settingsTab.viewDetail(id));
     return <ErrorState error={{ statusCode: 403, errorCode: "FORBIDDEN" }} />;
   }
 

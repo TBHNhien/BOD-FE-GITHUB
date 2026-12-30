@@ -2169,7 +2169,8 @@
         "DocumentConfirm": "Xác nhận HS",
         "DocumentCorrect": "Sửa HS",
         "FinanceUpdate": "Sửa tài chính",
-        "Chat": "Chat"
+        "Chat": "Chat",
+        "ReportRead": "Báo cáo"
       },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
@@ -2198,19 +2199,19 @@
         "DigitalTransformationRevenue": "Doanh Thu Chuyển Đổi Số",
         "AccountingDocument": "Hồ sơ kế toán",
         "Document": "Tài liệu",
-        "DocumentFolder": "Thư mục tài liệu"
+        "DocumentFolder": "Thư mục tài liệu",
+        "Aop": "Kế hoạch AOP"
       },
-      "areaHint": "Chọn phân hệ bên trái giống menu sidebar, rồi tick từng thao tác hoặc chọn cả nhóm / cả phân hệ.",
+      "areaHint": "Các phân hệ báo cáo chỉ có quyền xem; quyền thêm, sửa, xoá nằm ở Cấu Hình Hệ Thống. Vai trò chỉ xem (BOD): để trống Cấu Hình Hệ Thống thì không thấy phân hệ này.",
       "areasLabel": "Phân hệ",
       "editingFor": "Đang phân quyền cho phân hệ",
       "selectScreen": "Chọn tất cả",
       "selectArea": "Chọn cả phân hệ",
       "clearArea": "Bỏ chọn phân hệ",
       "noScreenPolicies": "Màn này chưa có quyền riêng từ hệ thống nên không cần tick; truy cập đang theo quy tắc mặc định.",
-      "catalogNote": "Danh mục Dự án, Sản phẩm, Lead, Cơ hội, Đối tác dùng quyền ở phân hệ tương ứng.",
       "screens": {
-        "dashboards": "Xem 3 màn tổng quan (Quản trị · Nhân sự · Kinh doanh)",
-        "hr": "Nhân sự – dữ liệu HRM",
+        "dashboards": "Điều hành, chi phí và hồ sơ kế toán",
+        "hr": "Nhân sự và sơ đồ tổ chức",
         "general": "Kinh Doanh – Doanh Thu Chuyển Đổi Số",
         "projects": "Dự án (Tổng quan · Chi tiết)",
         "products": "Sản phẩm MebiOS (Tổng quan · Chi tiết)",
@@ -2228,8 +2229,12 @@
         "dataEntry": "Nhập số liệu",
         "settingsWorkflow": "Workflow & Phê duyệt",
         "settingsAudit": "Nhật ký & bảo mật",
-        "other": "Quyền chưa xếp vào phân hệ"
-      }
+        "other": "Quyền chưa xếp vào phân hệ",
+        "aop": "Báo cáo AOP",
+        "settingsCrm": "Quản lý CRM",
+        "aopPlans": "Kế hoạch AOP"
+      },
+      "settingsNote": "Người nhập liệu cần thêm quyền xem ở phân hệ tương ứng: ví dụ muốn sửa dự án thì tick cả Xem DS và Xem ở phân hệ Dự Án."
     },
     "status": {
       "active": "Đang hoạt động",

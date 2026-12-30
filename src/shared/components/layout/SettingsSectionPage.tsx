@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { findSettingsGroup } from "@/shared/config/settings-groups";
+import { canOpenSettingsTab, findSettingsGroup } from "@/shared/config/settings-groups";
 import { Page, type BreadcrumbItem } from "./Page";
 import { SectionTabs, type SectionTabItem } from "./SectionTabs";
 
@@ -20,7 +20,7 @@ export interface SettingsSectionPageProps {
 
 /**
  * Khung chung Phân hệ 7 — Cấu hình hệ thống: menu con trên sidebar chọn nhóm (7.2 / 7.3 / 7.6),
- * tab ở đầu trang chuyển giữa các màn trong nhóm đó. Chỉ hiện tab mà tài khoản có quyền `*.ReadAll`.
+ * tab ở đầu trang chuyển giữa các màn trong nhóm đó. Chỉ hiện tab mà tài khoản mở được.
  */
 export const SettingsSectionPage = ({
   title,
@@ -36,7 +36,7 @@ export const SettingsSectionPage = ({
   const { can } = usePermissions();
 
   const items: SectionTabItem[] = (findSettingsGroup(pathname)?.tabs ?? [])
-    .filter((tab) => can(tab.policy))
+    .filter((tab) => canOpenSettingsTab(tab, can))
     .map((tab) => ({ href: tab.href, label: tNav(tab.labelKey) }));
 
   return (

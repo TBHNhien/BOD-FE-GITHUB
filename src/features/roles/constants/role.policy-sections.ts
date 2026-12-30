@@ -1,6 +1,8 @@
 /**
  * Cây phân quyền = cây sidebar: Phân hệ (menu cha) → Màn (menu con) → nhóm quyền BE (`module`).
  * Thứ tự phân hệ và màn đúng thứ tự trên sidebar (APP_NAVIGATION + SETTINGS_GROUPS).
+ * Module có mặt ở cả hai nơi được tách: quyền xem (`isViewPolicy`) ở phân hệ báo cáo, còn lại ở
+ * Cấu Hình Hệ Thống. Module chỉ nằm một nơi thì hiện đủ quyền ở đó.
  * Module BE không nằm trong cây → phân hệ "Khác" cuối danh sách.
  */
 export type PolicyAreaKey =
@@ -27,9 +29,10 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     key: "financeAccounting",
     icon: "landmark",
     screens: [
-      { key: "dashboards", modules: ["Dashboard"] },
-      { key: "hr", modules: ["Hr"] },
+      { key: "dashboards", modules: ["Dashboard", "CompanyExpense", "AccountingDocument"] },
+      { key: "hr", modules: ["Hr", "OrgUnit"] },
       { key: "general", modules: ["DigitalTransformationRevenue"] },
+      { key: "aop", modules: ["Aop"] },
     ],
   },
   {
@@ -41,7 +44,7 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     key: "saas",
     icon: "layers",
     screens: [
-      { key: "products", modules: ["Product"] },
+      { key: "products", modules: ["Product", "SaasCategory"] },
       { key: "aiAgents", modules: ["AiAgent"] },
     ],
   },
@@ -60,7 +63,6 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
       { key: "crmOverview", modules: ["CrmAnalytics"] },
       { key: "crmLeads", modules: ["CrmLead"] },
       { key: "crmOpportunities", modules: ["CrmOpportunity"] },
-      { key: "crmCustomers", modules: ["CrmCustomer"] },
       { key: "crmPartners", modules: ["Partner"] },
     ],
   },
@@ -68,8 +70,23 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     key: "settings",
     icon: "settings",
     screens: [
-      { key: "settingsOrg", modules: ["OrgUnit"] },
-      { key: "settingsCatalog", modules: ["Industry"] },
+      { key: "settingsOrg", modules: ["OrgUnit", "Hr"] },
+      {
+        key: "settingsCatalog",
+        modules: [
+          "Project",
+          "Product",
+          "SaasCategory",
+          "Industry",
+          "DigitalTransformationRevenue",
+          "ResourceRole",
+        ],
+      },
+      // Hồ sơ khách hàng (/crm/customers) chỉ có ở Cấu Hình Hệ Thống nên cả quyền xem cũng nằm đây.
+      {
+        key: "settingsCrm",
+        modules: ["CrmLead", "CrmOpportunity", "CrmCustomer", "Partner"],
+      },
       {
         key: "dataEntry",
         modules: [
@@ -80,8 +97,10 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
           "AccountingDocument",
           // Mở màn Quản lý tài liệu (Nhập Số Liệu); BOD Sales chỉ cần Document.ReadAll.
           "DocumentFolder",
+          "Document",
         ],
       },
+      { key: "aopPlans", modules: ["Aop"] },
       // shortcut: BE chưa có Workflow.* — màn đang mở theo quyền Role.ReadAll.
       { key: "settingsWorkflow", modules: [] },
       { key: "settingsAudit", modules: ["AuditLog", "Setting", "Menu"] },
@@ -99,6 +118,7 @@ export const POLICY_ACTION_ORDER: readonly string[] = [
   "Delete",
   "Export",
   "ExecutiveRead",
+  "ReportRead",
   "Approve",
   "Convert",
   "Close",

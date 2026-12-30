@@ -2169,7 +2169,8 @@
         "DocumentConfirm": "Confirm docs",
         "DocumentCorrect": "Correct docs",
         "FinanceUpdate": "Edit finance",
-        "Chat": "Chat"
+        "Chat": "Chat",
+        "ReportRead": "Report"
       },
       "modules": {
         "AuditLog": "System audit log",
@@ -2198,19 +2199,19 @@
         "DigitalTransformationRevenue": "Digital transformation revenue",
         "AccountingDocument": "Accounting documents",
         "Document": "Documents",
-        "DocumentFolder": "Document folders"
+        "DocumentFolder": "Document folders",
+        "Aop": "AOP planning"
       },
-      "areaHint": "Pick a module on the left, matching the sidebar, then tick single actions or a whole group / module.",
+      "areaHint": "Report modules only have view permissions; add, edit and delete are under System Settings. For a view-only role (BOD), leave System Settings empty and that module stays hidden.",
       "areasLabel": "Modules",
       "editingFor": "Assigning permissions for",
       "selectScreen": "Select all",
       "selectArea": "Select whole module",
       "clearArea": "Clear module",
       "noScreenPolicies": "This screen has no dedicated permission yet, so nothing to tick; access follows the default rule.",
-      "catalogNote": "Project, Product, Lead, Opportunity and Partner catalogs use the permissions of their own module.",
       "screens": {
-        "dashboards": "View the 3 overview screens (Executive · HR · Business)",
-        "hr": "HR – HRM data",
+        "dashboards": "Executive, expenses and accounting documents",
+        "hr": "HR and org chart",
         "general": "Business – digital transformation revenue",
         "projects": "Projects (Overview · Detail)",
         "products": "MebiOS products (Overview · Detail)",
@@ -2228,8 +2229,12 @@
         "dataEntry": "Data entry",
         "settingsWorkflow": "Workflow & approvals",
         "settingsAudit": "Logs & security",
-        "other": "Permissions not yet placed in a module"
-      }
+        "other": "Permissions not yet placed in a module",
+        "aop": "AOP report",
+        "settingsCrm": "CRM management",
+        "aopPlans": "AOP planning"
+      },
+      "settingsNote": "People who enter data also need view permission in the matching module: to edit projects, tick both view permissions under Projects as well."
     },
     "status": {
       "active": "Active",

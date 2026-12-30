@@ -2301,6 +2301,10 @@
         [
           "Data was changed by someone else",
           "Someone just edited the same record. Reload the page and enter again."
+        ],
+        [
+          "The System Settings menu is missing",
+          "Your role can only view reports. To enter data, ask an administrator to update the role in System Settings → Users & Permissions → Permissions: tick view permission in the matching module, and add or edit permission under System Settings."
         ]
       ]
     }

@@ -168,6 +168,9 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
               >
                 {areaLabel(active)}
               </h3>
+              {active.key === "settings" && (
+                <p className="text-muted-foreground mt-1 text-xs">{t("settingsNote")}</p>
+              )}
             </div>
             {active.policies.length > 0 && (
               <AppButton
@@ -205,9 +208,6 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                           </span>
                         )}
                       </h4>
-                      {screen.key === "settingsCatalog" && (
-                        <p className="text-muted-foreground mt-0.5 text-xs">{t("catalogNote")}</p>
-                      )}
                     </div>
                     {screenPolicies.length > 0 && (
                       <label

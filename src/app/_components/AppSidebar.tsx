@@ -24,6 +24,7 @@ import {
   isNavChildActive,
   isNavChildVisible,
   isNavItemActive,
+  isNavItemVisible,
   resolveNavChildHref,
   resolveNavHref,
   type NavigationItem,
@@ -223,7 +224,7 @@ export const AppSidebarContent = ({
 }: AppSidebarContentProps) => {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
-  const { can, canAny } = usePermissions();
+  const { can } = usePermissions();
   const navListRef = useRef<HTMLDivElement | null>(null);
   const [railPill, setRailPill] = useState<{ top: number; ready: boolean; animate: boolean }>({
     top: 0,
@@ -237,7 +238,7 @@ export const AppSidebarContent = ({
   });
   const collapsedKeys = collapsedState.pathname === pathname ? collapsedState.keys : [];
 
-  const visibleItems = APP_NAVIGATION.filter((item) => !item.hidden && canAny(item.policies));
+  const visibleItems = APP_NAVIGATION.filter((item) => isNavItemVisible(item, can));
   const activeItemKey = visibleItems.find((item) => isNavItemActive(item, pathname))?.key ?? null;
 
   const [prevCollapsed, setPrevCollapsed] = useState(collapsed);

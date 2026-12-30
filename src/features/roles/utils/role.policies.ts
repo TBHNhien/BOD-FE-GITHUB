@@ -1,7 +1,9 @@
+import { isViewPolicy } from "@/shared/config/policies";
 import { roleScopedPermissions } from "@/shared/config/user-ai-permissions";
 import {
   POLICY_ACTION_ORDER,
   POLICY_AREAS,
+  type PolicyAreaDef,
   type PolicyAreaIcon,
   type PolicyAreaKey,
 } from "../constants/role.policy-sections";
@@ -49,6 +51,16 @@ const byModule = (catalog: RolePolicyCatalogItem[]): Map<string, RolePolicyCatal
   return map;
 };
 
+const modulesIn = (areas: readonly PolicyAreaDef[]) =>
+  new Set(areas.flatMap((area) => area.screens.flatMap((screen) => screen.modules)));
+const REPORT_MODULES = modulesIn(POLICY_AREAS.filter((area) => area.key !== "settings"));
+const SETTINGS_MODULES = modulesIn(POLICY_AREAS.filter((area) => area.key === "settings"));
+
+/** Module dùng chung cho báo cáo và cấu hình: mỗi nơi chỉ hiện phần quyền của mình. */
+const belongsToArea = (area: PolicyAreaKey, module: string, code: string): boolean =>
+  !(REPORT_MODULES.has(module) && SETTINGS_MODULES.has(module)) ||
+  isViewPolicy(code) === (area !== "settings");
+
 /** Gom catalog quyền theo cây sidebar; mọi quyền xuất hiện đúng một lần. */
 export const groupPoliciesByArea = (catalog: RolePolicyCatalogItem[]): RolePolicyArea[] => {
   catalog = roleScopedPermissions(catalog);
@@ -59,10 +71,11 @@ export const groupPoliciesByArea = (catalog: RolePolicyCatalogItem[]): RolePolic
     const screens = def.screens.map((screen) => ({
       key: screen.key,
       groups: screen.modules.flatMap((module) => {
-        const items = modules.get(module);
-        if (!items) return [];
         used.add(module);
-        return [{ module, items }];
+        const items = (modules.get(module) ?? []).filter((item) =>
+          belongsToArea(def.key, module, item.code),
+        );
+        return items.length > 0 ? [{ module, items }] : [];
       }),
     }));
     return {

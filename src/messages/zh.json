@@ -2169,7 +2169,8 @@
         "DocumentConfirm": "确认文件",
         "DocumentCorrect": "更正文件",
         "FinanceUpdate": "编辑财务",
-        "Chat": "聊天"
+        "Chat": "聊天",
+        "ReportRead": "报告"
       },
       "modules": {
         "AuditLog": "系统审计日志",
@@ -2198,19 +2199,19 @@
         "DigitalTransformationRevenue": "数字化转型收入",
         "AccountingDocument": "会计资料",
         "Document": "文档",
-        "DocumentFolder": "文档文件夹"
+        "DocumentFolder": "文档文件夹",
+        "Aop": "年度经营计划编制"
       },
-      "areaHint": "在左侧选择与侧边栏对应的模块，然后勾选单项操作或整个分组/模块。",
+      "areaHint": "报表模块只有查看权限；新增、编辑、删除权限位于“系统设置”。仅查看的角色（BOD）：不勾选“系统设置”中的任何权限，就看不到该模块。",
       "areasLabel": "模块",
       "editingFor": "正在分配权限给",
       "selectScreen": "全选",
       "selectArea": "选择整个模块",
       "clearArea": "清除模块",
       "noScreenPolicies": "该页面暂无专属权限，无需勾选；访问遵循默认规则。",
-      "catalogNote": "项目、产品、线索、商机和合作伙伴目录使用各自模块的权限。",
       "screens": {
-        "dashboards": "查看3个总览页面（经营 · 人力 · 业务）",
-        "hr": "人力 – HRM数据",
+        "dashboards": "经营、费用与会计档案",
+        "hr": "人力与组织架构",
         "general": "业务 – 数字化转型收入",
         "projects": "项目（总览 · 详情）",
         "products": "MebiOS产品（总览 · 详情）",
@@ -2228,8 +2229,12 @@
         "dataEntry": "数据录入",
         "settingsWorkflow": "流程与审批",
         "settingsAudit": "日志与安全",
-        "other": "尚未归入模块的权限"
-      }
+        "other": "尚未归入模块的权限",
+        "aop": "年度经营计划报告",
+        "settingsCrm": "CRM管理",
+        "aopPlans": "年度经营计划编制"
+      },
+      "settingsNote": "录入人员还需要相应模块的查看权限：例如要编辑项目，请同时勾选项目模块中的两个查看权限。"
     },
     "status": {
       "active": "有效",

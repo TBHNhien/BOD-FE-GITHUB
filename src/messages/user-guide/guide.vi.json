@@ -2300,6 +2300,10 @@
         [
           "Dữ liệu đã bị người khác thay đổi",
           "Có người vừa sửa cùng bản ghi. Tải lại trang rồi nhập lại."
+        ],
+        [
+          "Không thấy menu Cấu Hình Hệ Thống",
+          "Vai trò của bạn chỉ có quyền xem báo cáo. Cần nhập liệu thì nhờ quản trị cấp quyền: Cấu Hình Hệ Thống → Người Dùng & Phân Quyền → Phân quyền → mở vai trò, tick quyền xem ở phân hệ tương ứng và quyền thêm, sửa ở mục Cấu Hình Hệ Thống."
         ]
       ]
     }

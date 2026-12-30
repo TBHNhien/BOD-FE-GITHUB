@@ -124,6 +124,13 @@ Tài liệu Product chỉ có `INTRODUCTION` và `CONTRACT_TEMPLATE`; luồng t�
 
 Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Workflow / Audit). Nhóm **Danh mục** gồm Lĩnh vực, Dự án, Sản phẩm, Chi phí DN, **Lead** (`/leads`), **Cơ hội** (`/opportunities`), Các màn danh sách dùng `SettingsSectionPage` + tab theo nhóm. CRM (`/crm/leads`, `/crm/opportunities`, `/crm/closed-won`) chỉ xem cho BOD, kể cả chi tiết: ẩn Tạo / Sửa / Xoá / Chuyển đổi / Chốt thắng-thua / Đổi giai đoạn.
 
+### Vai trò chỉ xem (BOD) không vào Cấu Hình Hệ Thống
+
+- Màn dùng chung quyền xem với phân hệ 1–6 (Dự án, Sản phẩm, Lead, Opty, Won, Org Chart, Nhập số liệu, Hồ sơ kế toán, Tỉnh hiển thị CĐS, Hướng dẫn) khai báo thêm `manage` trong `SETTINGS_GROUPS`: mở được khi có quyền xem **và** ít nhất một quyền trong `manage`. Menu, tab (`canOpenSettingsTab`) và route (`PolicyGuard`) dùng chung luật này.
+- Thiếu `manage` mà mở link chi tiết (`/projects/12`, `/products/12`, `/leads/12`, `/opportunities/12`) → chuyển sang màn chỉ xem tương ứng (`viewDetail`); các màn khác báo thiếu quyền.
+- Màn phân quyền: phân hệ báo cáo chỉ hiện quyền xem (`isViewPolicy`), quyền thêm / sửa / xoá của cùng dữ liệu nằm ở Cấu Hình Hệ Thống. Để trống Cấu Hình Hệ Thống = không thấy phân hệ này. Mỗi quyền chỉ hiện một nơi; test `tests/settings-access.test.mts` giữ luật.
+- Đây là chặn ở giao diện. BE vẫn cho người có quyền xem đọc dữ liệu qua API, và chặn ghi theo quyền ghi.
+
 ## Lĩnh vực — `/industries`
 
 | Thao tác                                   | API                          | Policy             | Khi thiếu quyền                                      |
@@ -272,7 +279,7 @@ Thiếu `Dashboard.ExecutiveRead` thì `/` tự chuyển sang màn đầu tiên 
 | Bật cờ chuyển đổi số + chọn tỉnh khi tạo/sửa khách | `POST` / `PUT /api/crm/customers`, `GET /provinces`                                 | `CrmCustomer.Create` / `CrmCustomer.Update` | ẩn form         |
 | Danh mục dự án doanh nghiệp                        | `GET /api/projects/dashboard?isDigitalTransformation=false`                         | `Project.ReadAll`                           | ẩn menu         |
 
-Segment **Tỉnh Hiển Thị CĐS** (`/digital-transformation-provinces`) nằm trong **Cấu Hình Hệ Thống → Quản Lý Dự Án**, ngang cấp với **Danh Mục Lĩnh Vực**. Menu, segment và route gate theo `DigitalTransformationRevenue.Read`. Màn hình gọi `GET /api/digital-transformation/provinces` → `GET /api/v1/digital-transformation/provinces`; người chỉ có Read xem cấu hình ở chế độ chỉ đọc. Nút Lưu và Huỷ thay đổi chỉ hiện với `DigitalTransformationRevenue.Update` (đã đăng ký trong `CTA_GATED_POLICIES`). Lưu dùng `PUT` cùng route, cần `DigitalTransformationRevenue.Update`, thay thế toàn bộ `{ provinceIds }`, cho phép `[]`. Response cập nhật cache cấu hình; invalidate summary và mọi query dashboard CĐS có `meta.refreshOnDxProvinceChange`. Danh mục `/provinces` hiện có vẫn độc lập với cấu hình ghim. Tổng quan `/gov-dx` không chứa hành động cấu hình.
+Segment **Tỉnh Hiển Thị CĐS** (`/digital-transformation-provinces`) nằm trong **Cấu Hình Hệ Thống → Quản Lý Dự Án**, ngang cấp với **Danh Mục Lĩnh Vực**. Menu, segment và route cần `DigitalTransformationRevenue.Read` và một quyền ghi `DigitalTransformationRevenue.*`. Màn hình gọi `GET /api/digital-transformation/provinces` → `GET /api/v1/digital-transformation/provinces`; người chỉ có Read xem cấu hình ở chế độ chỉ đọc. Nút Lưu và Huỷ thay đổi chỉ hiện với `DigitalTransformationRevenue.Update` (đã đăng ký trong `CTA_GATED_POLICIES`). Lưu dùng `PUT` cùng route, cần `DigitalTransformationRevenue.Update`, thay thế toàn bộ `{ provinceIds }`, cho phép `[]`. Response cập nhật cache cấu hình; invalidate summary và mọi query dashboard CĐS có `meta.refreshOnDxProvinceChange`. Danh mục `/provinces` hiện có vẫn độc lập với cấu hình ghim. Tổng quan `/gov-dx` không chứa hành động cấu hình.
 
 Cấu hình áp dụng toàn hệ thống, không cần tạo khách hàng. Tỉnh bỏ chọn vẫn xuất hiện nếu có dự án hoặc khách hàng CĐS khác Nháp. Backend cần migration `20261225020522_AddDigitalTransformationFeaturedToVietnamProvinces`.
 
@@ -314,7 +321,7 @@ Contract 360° chỉ hiển thị `INTRODUCTION` (Tài Liệu Sản Phẩm) và 
 | Bật / tắt tài liệu SharePoint cho cả hệ thống               | `PATCH /api/documents/sharepoint-config/toggle`                                                                             | `Document.Sync`                                                       | ẩn nút Cấu hình SharePoint (chỉ ở Quản Lý Tài Liệu) |
 | Upload / thay file tài liệu trên 20 MB (tối đa 1,5 GB)      | `POST /api/documents/upload/init`, `POST /api/documents/upload/commit`, `PUT /api/documents/{id}/upload/commit`             | tạo: `Document.Create`; thay file: `Document.Update`                  | ẩn nút Upload / Sửa                                 |
 
-**Quản Lý Tài Liệu** (`/document-library`, Cấu Hình Hệ Thống → Nhập Số Liệu): menu và route cần `DocumentFolder.ReadAll`, không dùng `Document.ReadAll` để role chỉ có BOD Sales không thấy màn quản trị. Danh sách tài liệu trong màn vẫn cần thêm `Document.ReadAll` (`GET /api/documents`); cây thư mục nhận một trong hai quyền. Ở màn phân quyền, nhóm **Thư mục tài liệu** nằm dưới Cấu Hình Hệ Thống → Nhập Số Liệu; nhóm **Tài liệu** vẫn ở BOD Sales. Đây là chặn ở giao diện: người có `Document.ReadAll` vẫn đọc dữ liệu tài liệu qua API vì BOD Sales cần quyền đó.
+**Quản Lý Tài Liệu** (`/document-library`, Cấu Hình Hệ Thống → Nhập Số Liệu): menu và route cần `DocumentFolder.ReadAll`, không dùng `Document.ReadAll` để role chỉ có BOD Sales không thấy màn quản trị. Danh sách tài liệu trong màn vẫn cần thêm `Document.ReadAll` (`GET /api/documents`); cây thư mục nhận một trong hai quyền. Ở màn phân quyền, nhóm **Thư mục tài liệu** nằm dưới Cấu Hình Hệ Thống → Nhập Số Liệu; nhóm **Tài liệu** có quyền xem ở BOD Sales, quyền thêm / sửa / xoá / đồng bộ ở Nhập Số Liệu. Đây là chặn ở giao diện: người có `Document.ReadAll` vẫn đọc dữ liệu tài liệu qua API vì BOD Sales cần quyền đó.
 
 ## Đối Tác & Khách Hàng — CRM chỉ xem + Quản Lý CRM nhập liệu
 

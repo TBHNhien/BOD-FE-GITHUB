@@ -1,6 +1,7 @@
 import { MENU_POLICY_KEYS, menuPolicies, type PolicyCode } from "@/shared/config/policies";
 import { PATHS } from "@/shared/config/paths";
 import {
+  canOpenSettingsTab,
   SETTINGS_GROUPS,
   type SettingsGroupLabelKey,
   type SettingsTab,
@@ -57,6 +58,7 @@ export interface NavigationItem {
     | "handshake"
     | "scroll"
     | "settings";
+  /** Bỏ trống → hiện khi có ít nhất một menu con hiện (Cấu Hình Hệ Thống). */
   policies?: PolicyCode[];
   /** Prefix path kích hoạt menu (VD settings gồm `/roles`, `/users`, `/industries`, `/audits`). */
   matchPrefixes?: readonly string[];
@@ -285,7 +287,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.ROLES.ROOT,
     labelKey: "settings",
     iconName: "settings",
-    policies: SETTINGS_GROUPS.flatMap((group) => group.tabs.map((tab) => tab.policy)),
     matchPrefixes: SETTINGS_GROUPS.flatMap((group) => group.tabs.map((tab) => tab.href)),
     children: SETTINGS_GROUPS.map((group) => ({
       key: group.key,
@@ -297,7 +298,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
 ];
 
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>
-  tabs.find((tab) => can(tab.policy));
+  tabs.find((tab) => canOpenSettingsTab(tab, can));
 
 /** Href thực tế khi click menu cha — tự chọn màn con đầu tiên mà tài khoản có quyền xem. */
 export const resolveNavHref = (
@@ -335,7 +336,7 @@ export const resolveNavHref = (
 /** Màn mở đầu tiên: Điều Hành nếu có quyền, không thì màn đầu tiên trên menu mà tài khoản xem được. */
 export const resolveHomeHref = (can: (policy: PolicyCode) => boolean): string => {
   if (can("Dashboard.ExecutiveRead")) return PATHS.HOME;
-  const first = APP_NAVIGATION.find((item) => !item.hidden && item.policies?.some(can));
+  const first = APP_NAVIGATION.find((item) => isNavItemVisible(item, can));
   return first ? resolveNavHref(first, can) : PATHS.HOME;
 };
 
@@ -344,9 +345,18 @@ export const isNavChildVisible = (
   child: NavigationChild,
   can: (policy: PolicyCode) => boolean,
 ): boolean => {
-  if (child.tabs) return child.tabs.some((tab) => can(tab.policy));
+  if (child.tabs) return child.tabs.some((tab) => canOpenSettingsTab(tab, can));
   if (child.policy) return can(child.policy);
   return true;
+};
+
+export const isNavItemVisible = (
+  item: NavigationItem,
+  can: (policy: PolicyCode) => boolean,
+): boolean => {
+  if (item.hidden) return false;
+  if (item.policies) return item.policies.some(can);
+  return (item.children ?? []).some((child) => isNavChildVisible(child, can));
 };
 
 export const resolveNavChildHref = (
