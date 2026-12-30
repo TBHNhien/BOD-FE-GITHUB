@@ -3,12 +3,12 @@ import { useTranslations } from "next-intl";
 import { AppButton, ProgressBar } from "@/shared/components";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { tm } from "@/shared/utils/message.utils";
-import type { BatchItem } from "../hooks/use-batch-upload";
+import type { BatchItem, BatchProgress } from "../hooks/use-batch-upload";
 import { uploadIssueOf } from "../utils/upload-files.utils";
 
 interface BatchUploadListProps {
   items: readonly BatchItem[];
-  progress: { done: number; total: number } | null;
+  progress: BatchProgress | null;
   onRemove: (item: BatchItem) => void;
 }
 
@@ -21,12 +21,12 @@ export const BatchUploadList = ({ items, progress, onRemove }: BatchUploadListPr
     <div className="space-y-2">
       <p className="text-foreground text-xs font-medium" aria-live="polite">
         {progress
-          ? t("batch.uploading", { current: progress.done + 1, total: progress.total })
+          ? t("batch.uploading", { done: progress.done, total: progress.total })
           : t("batch.summary", { count: items.length - skipped, skipped })}
       </p>
       {progress && (
         <ProgressBar
-          value={(progress.done / progress.total) * 100}
+          value={progress.percent}
           className="h-1.5"
           ariaLabel={t("documents.createTitle")}
         />
@@ -34,6 +34,7 @@ export const BatchUploadList = ({ items, progress, onRemove }: BatchUploadListPr
       <ul className="border-border divide-border max-h-64 divide-y overflow-y-auto rounded-xl border">
         {items.map((item, index) => {
           const issue = uploadIssueOf(item.file);
+          const state = progress?.states.get(item.file);
           const problem = issue ? t(`batch.issue.${issue}`) : item.error && tm(item.error);
           return (
             <li
@@ -46,7 +47,15 @@ export const BatchUploadList = ({ items, progress, onRemove }: BatchUploadListPr
                 </p>
                 <p className="text-muted-foreground">
                   {formatFileSize(item.file.size)}
-                  {Boolean(problem) && (
+                  {state !== undefined && (
+                    <span className="text-foreground font-medium">
+                      {" · "}
+                      {typeof state === "number"
+                        ? t("batch.sending", { percent: state })
+                        : t(`batch.state.${state}`)}
+                    </span>
+                  )}
+                  {state === undefined && Boolean(problem) && (
                     <span className="text-destructive font-medium"> · {problem}</span>
                   )}
                 </p>

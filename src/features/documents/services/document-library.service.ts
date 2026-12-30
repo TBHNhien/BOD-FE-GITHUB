@@ -17,6 +17,7 @@ import type {
   SharePointConfigResponse,
   UpdateSharePointConfigRequest,
 } from "../types/document-library.type";
+import { uploadInBlocks, type FileUploadOptions } from "../utils/block-upload.utils";
 
 const ROUTES = ApiRouters.DOCUMENTS;
 
@@ -39,12 +40,12 @@ export const deleteDocumentFolder = (id: number) =>
 export const getDocuments = (params: DocumentListParams, options?: RequestOptions) =>
   callApi<PaginatedData<CompanyDocument>>(ROUTES.ROOT, params, "get", options);
 
-/** File > 20 MB: xin link, trình duyệt gửi thẳng file lên kho lưu trữ, rồi báo BE lưu tài liệu. */
+/** File > 20 MB: xin link, trình duyệt gửi thẳng file lên kho lưu trữ theo từng block, rồi báo BE lưu tài liệu. */
 const saveLargeDocument = async (
   values: DocumentFormValues,
   file: File,
   id: number | null,
-  signal?: AbortSignal,
+  options?: FileUploadOptions,
 ): Promise<ApiResponse<CompanyDocument>> => {
   const folderId = Number(values.folderId);
   const { accessLevel } = values;
@@ -55,19 +56,13 @@ const saveLargeDocument = async (
   );
   if (!init.result) return { ...init, data: null as unknown as CompanyDocument };
 
-  // Dùng `fetch` trần: `httpClient` gắn thêm header và giới hạn 30 giây, kho lưu trữ không nhận.
-  const stored = await fetch(init.data.uploadUrl, {
-    method: "PUT",
-    headers: init.data.requiredHeaders,
-    body: file,
-    signal,
-  }).catch(() => null);
-  if (!stored?.ok) {
+  const status = await uploadInBlocks(init.data.uploadUrl, file, options);
+  if (status < 200 || status >= 300) {
     return {
       result: false,
       data: null as unknown as CompanyDocument,
       message: "labels.documents.storageUploadFailed",
-      statusCode: stored?.status ?? 0,
+      statusCode: status,
     };
   }
 
@@ -88,14 +83,14 @@ const saveLargeDocument = async (
   );
 };
 
-/** Tạo (`id = null`) hoặc sửa tài liệu. `signal` chỉ dừng lúc đang gửi file lớn lên kho lưu trữ. */
+/** Tạo (`id = null`) hoặc sửa tài liệu. `upload` chỉ có tác dụng với file lớn gửi lên kho lưu trữ. */
 export const saveDocument = (
   values: DocumentFormValues,
   id: number | null,
-  signal?: AbortSignal,
+  upload?: FileUploadOptions,
 ): Promise<ApiResponse<CompanyDocument>> => {
   if (values.file && values.file.size > MAX_MULTIPART_FILE_BYTES)
-    return saveLargeDocument(values, values.file, id, signal);
+    return saveLargeDocument(values, values.file, id, upload);
   const payload = toDocumentFormData(values);
   const options = { timeout: LONG_TIMEOUT_MS };
   return id === null

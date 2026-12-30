@@ -4252,7 +4252,12 @@
         "dropHint": "Kéo thả file hoặc cả thư mục vào đây. Thư mục con được giữ nguyên.",
         "dropFilesHint": "Kéo thả một hoặc nhiều file vào đây.",
         "summary": "{count} file sẽ tải lên{skipped, plural, =0 {} other { · bỏ qua # file}}",
-        "uploading": "Đang tải lên {current}/{total}...",
+        "uploading": "Đang tải lên, xong {done}/{total} file...",
+        "sending": "Đang tải{percent, plural, =0 {} other { #%}}",
+        "state": {
+          "done": "Đã xong",
+          "failed": "Lỗi"
+        },
         "success": "Đã tải lên {count} file.",
         "partial": "Đã tải lên {count} file, {failed} file lỗi. Bấm Tạo mới để thử lại các file lỗi.",
         "stopped": "Đã dừng tải lên. {count} file đã được lưu.",

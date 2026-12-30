@@ -10,6 +10,7 @@ import {
   AppButton,
   FormDrawer,
   InputField,
+  ProgressBar,
   SelectField,
   SwitchField,
   TextareaField,
@@ -66,6 +67,7 @@ const DocumentFormBody = ({
   const fileRef = useRef<HTMLInputElement>(null);
   const directoryRef = useRef<HTMLInputElement>(null);
   const [isDragging, setDragging] = useState(false);
+  const [filePercent, setFilePercent] = useState(0);
   const batch = useBatchUpload(folders);
   const isBatch = batch.items.length > 0;
   // Chỉ toàn thư mục thì đặt được ở gốc; file lẻ luôn phải nằm trong một thư mục.
@@ -86,7 +88,10 @@ const DocumentFormBody = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => saveDocument(values, record?.id ?? null),
+    action: (values) => {
+      setFilePercent(0);
+      return saveDocument(values, record?.id ?? null, { onProgress: setFilePercent });
+    },
     fieldMapping: DOCUMENT_FIELD_MAP,
     successMessage: isEdit ? t("documents.updatedSuccess") : t("documents.createdSuccess"),
     onSuccess: async () => {
@@ -331,6 +336,18 @@ const DocumentFormBody = ({
                     >
                       <X className="size-3.5" />
                     </AppButton>
+                  </div>
+                )}
+                {isPending && filePercent > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-foreground text-xs font-medium">
+                      {t("batch.sending", { percent: filePercent })}
+                    </p>
+                    <ProgressBar
+                      value={filePercent}
+                      className="h-1.5"
+                      ariaLabel={isEdit ? t("documents.editTitle") : t("documents.createTitle")}
+                    />
                   </div>
                 )}
                 {isBatch && (

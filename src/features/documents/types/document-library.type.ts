@@ -150,5 +150,4 @@ export interface DocumentSyncResult {
 export interface DocumentUploadTicket {
   storageKey: string;
   uploadUrl: string;
-  requiredHeaders: Record<string, string>;
 }

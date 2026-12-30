@@ -4252,7 +4252,12 @@
         "dropHint": "Drag files or a whole folder here. Subfolders are kept.",
         "dropFilesHint": "Drag one or more files here.",
         "summary": "{count, plural, one {# file} other {# files}} to upload{skipped, plural, =0 {} other { · # skipped}}",
-        "uploading": "Uploading {current}/{total}...",
+        "uploading": "Uploading, {done}/{total} files done...",
+        "sending": "Uploading{percent, plural, =0 {} other { #%}}",
+        "state": {
+          "done": "Done",
+          "failed": "Failed"
+        },
         "success": "{count, plural, one {# file} other {# files}} uploaded.",
         "partial": "{count} uploaded, {failed} failed. Select Create to retry the failed files.",
         "stopped": "Upload stopped. {count, plural, one {# file was} other {# files were}} saved.",
