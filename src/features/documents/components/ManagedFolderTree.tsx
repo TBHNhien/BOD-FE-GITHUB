@@ -75,7 +75,8 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
                   onClick={() => onToggle(node.id)}
                   aria-expanded={isExpanded}
                   aria-label={node.name}
-                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring relative inline-flex size-5 shrink-0 items-center justify-center rounded-md after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:outline-none"
+                  // `after:inset-0` phủ cả dòng (cha `relative`): bấm chỗ nào cũng mở / thu thư mục.
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <ChevronRight
                     aria-hidden
@@ -111,10 +112,12 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
                 </div>
               </div>
               {Boolean(onEdit || onDelete) && (
-                <RowActionsMenu
-                  onEdit={onEdit ? () => onEdit(node) : undefined}
-                  onDelete={onDelete ? () => onDelete(node) : undefined}
-                />
+                <div className="relative">
+                  <RowActionsMenu
+                    onEdit={onEdit ? () => onEdit(node) : undefined}
+                    onDelete={onDelete ? () => onDelete(node) : undefined}
+                  />
+                </div>
               )}
             </div>
             {hasChildren && (

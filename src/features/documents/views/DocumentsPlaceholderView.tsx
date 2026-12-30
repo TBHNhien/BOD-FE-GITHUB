@@ -95,11 +95,14 @@ interface DocumentTitleProps {
   onPreview: (doc: CompanyDocument) => void;
 }
 
-/** Tên tài liệu bấm được: file Office mở SharePoint, file khác mở khung xem trước. */
+/**
+ * Tên tài liệu bấm được: file Office mở SharePoint, file khác mở khung xem trước.
+ * `after:inset-0` phủ cả thẻ / dòng chứa nó (cha phải `relative`) nên bấm chỗ nào cũng mở.
+ */
 const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
   const t = useTranslations("documents");
   const className =
-    "hover:text-primary focus-visible:ring-ring rounded-sm text-left transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none";
+    "hover:text-primary focus-visible:ring-ring cursor-pointer rounded-sm text-left transition-colors after:absolute after:inset-0 hover:underline focus-visible:ring-2 focus-visible:outline-none";
 
   return opensOnSharePoint(doc) ? (
     <a
@@ -147,7 +150,7 @@ const FolderFiles = ({
   return data?.items.map((doc) => (
     <li
       key={`file-${doc.id}`}
-      className="text-foreground flex items-start gap-2 py-2 pr-2 pl-7 text-xs"
+      className="text-foreground hover:bg-muted/60 relative flex items-start gap-2 rounded-xl py-2 pr-2 pl-7 text-xs transition-colors"
     >
       <span className="text-muted-foreground shrink-0">
         <FileTypeIcon fileType={doc.fileType} />
@@ -166,7 +169,7 @@ interface FolderTreeProps {
   selectedId: number | null;
   /** Nhánh người dùng đã tự mở/đóng; chưa đụng tới thì chỉ mở nhánh gốc có tài liệu. */
   expanded: Record<number, boolean>;
-  onSelect: (id: number) => void;
+  onSelect: (id: number, isExpanded: boolean) => void;
   onToggle: (id: number, open: boolean) => void;
   onPreview: (doc: CompanyDocument) => void;
 }
@@ -190,17 +193,17 @@ const FolderTree = ({ nodes, parent, ...rest }: FolderTreeProps) => {
           <li key={node.id} className={cn(isRoot && "py-2 first:pt-0 last:pb-0")}>
             <div
               className={cn(
-                "flex items-center gap-1 rounded-xl pr-2 transition-colors",
+                "flex items-center rounded-xl transition-colors",
                 isSelected ? "bg-primary/10" : "hover:bg-muted/60",
               )}
             >
-              {hasChildren ? (
+              {hasChildren && (
                 <button
                   type="button"
                   onClick={() => onToggle(node.id, !isExpanded)}
                   aria-expanded={isExpanded}
                   aria-label={node.name}
-                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-6 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-6 w-6 shrink-0 cursor-pointer items-center justify-center self-stretch rounded-md focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <ChevronRight
                     className={cn(
@@ -210,15 +213,15 @@ const FolderTree = ({ nodes, parent, ...rest }: FolderTreeProps) => {
                     aria-hidden
                   />
                 </button>
-              ) : (
-                <span className="size-6 shrink-0" aria-hidden />
               )}
               <button
                 type="button"
-                onClick={() => onSelect(node.id)}
+                onClick={() => onSelect(node.id, isExpanded)}
                 aria-current={isSelected ? "true" : undefined}
                 className={cn(
-                  "focus-visible:ring-ring flex min-w-0 flex-1 items-center gap-2 rounded-md text-left focus-visible:ring-2 focus-visible:outline-none",
+                  "focus-visible:ring-ring flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md pr-2 text-left focus-visible:ring-2 focus-visible:outline-none",
+                  // Không có mũi tên thì nút phủ luôn chỗ trống đó, để cả dòng đều bấm được.
+                  hasChildren ? "pl-1" : "pl-7",
                   isRoot ? "py-1.5 text-sm font-semibold" : "py-2 text-xs",
                   isEmpty && !isRoot ? "text-muted-foreground" : "text-foreground",
                   isSelected && "text-primary font-semibold",
@@ -269,7 +272,7 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
   const fileSize = formatFileSize(doc.fileSize);
 
   return (
-    <article className="border-border bg-card hover:border-primary/40 flex flex-col gap-2.5 rounded-xl border p-4 transition-colors">
+    <article className="border-border bg-card hover:border-primary/40 relative flex flex-col gap-2.5 rounded-xl border p-4 transition-colors">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
           <span className="bg-primary/10 text-primary inline-flex size-9 shrink-0 items-center justify-center rounded-xl">
@@ -294,7 +297,7 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
           {t("library.updatedLabel")}: {formatDisplayDate(doc.updatedAt)}
           {fileSize ? ` · ${fileSize}` : ""}
         </span>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="relative flex shrink-0 items-center gap-3">
           <SharePointLink doc={doc} />
           {doc.allowAiRead && (
             <Link
@@ -363,7 +366,8 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
 
   const syncMutation = useSyncSharePoint();
   const sharePointEnabled = useSharePointEnabled(can("Document.Sync"));
-  const { containerRef, filesRef, paneProps, openFiles, backToTree } = useFolderDrillIn();
+  const { containerRef, filesRef, paneProps, openFiles, backToTree, isSinglePane } =
+    useFolderDrillIn();
   const treePane = paneProps("tree");
   const filesPane = paneProps("files");
 
@@ -371,7 +375,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
    * Tải xong mới đổi thư mục, để màn hình chỉ đổi một lần thay vì chớp khung chờ.
    * Mạng chậm quá `SWITCH_WAIT_MS` thì đổi luôn và hiện khung chờ.
    */
-  const selectFolder = async (id: number) => {
+  const selectFolder = async (id: number, slideToFiles = true) => {
     latestPick.current = id;
     setPendingFolderId(id);
     setExpanded((prev) => ({ ...prev, [id]: true }));
@@ -389,7 +393,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
     setPendingFolderId(null);
     setPickedFolderId(id);
     setPage(1);
-    openFiles();
+    if (slideToFiles) openFiles();
   };
 
   const openPreview = (doc: CompanyDocument) =>
@@ -401,6 +405,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
     });
 
+  const selectedId = pendingFolderId ?? activeFolder?.id ?? null;
   const ActiveIcon = activeFolder ? folderIconOf(activeFolder.icon) : Folder;
 
   return (
@@ -464,10 +469,19 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                 <nav aria-label={t("library.treeTitle")}>
                   <FolderTree
                     nodes={tree}
-                    selectedId={pendingFolderId ?? activeFolder?.id ?? null}
+                    selectedId={selectedId}
                     expanded={expanded}
-                    onSelect={(id) => void selectFolder(id)}
-                    onToggle={(id, open) => setExpanded((prev) => ({ ...prev, [id]: open }))}
+                    onSelect={(id, isExpanded) => {
+                      // Bấm lại thư mục đang xem thì thu gọn; trên điện thoại bấm dòng luôn sang danh sách file.
+                      if (isExpanded && id === selectedId && !isSinglePane()) {
+                        setExpanded((prev) => ({ ...prev, [id]: false }));
+                      } else void selectFolder(id);
+                    }}
+                    onToggle={(id, open) => {
+                      setExpanded((prev) => ({ ...prev, [id]: open }));
+                      // Mũi tên cũng mở thư mục; trên điện thoại vẫn ở lại cây để đi tiếp cấp trong.
+                      if (open) void selectFolder(id, false);
+                    }}
                     onPreview={openPreview}
                   />
                 </nav>

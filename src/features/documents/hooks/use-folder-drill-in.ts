@@ -92,5 +92,6 @@ export const useFolderDrillIn = () => {
       show("files");
     },
     backToTree: () => show("tree"),
+    isSinglePane: () => window.matchMedia(SINGLE_PANE_QUERY).matches,
   };
 };
