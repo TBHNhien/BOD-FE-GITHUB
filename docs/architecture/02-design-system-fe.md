@@ -269,7 +269,7 @@ Hai donut AOP dùng `StructureDonutCard legendLayout="below-split"`, 160px/dày 
 
 Hồ sơ dùng FormDrawer chuẩn 578px, InputField tên hồ sơ và chọn file; lưu hồ sơ riêng theo tháng, độc lập form số liệu. Danh sách phẳng, tên hiển thị đầy đủ, ngày cập nhật và Xem/Tải file; tổng quan năm thêm thông tin tháng. Không tự chia nhóm hoặc tạo card con.
 
-**Xem tài liệu (mọi màn, chủ dự án yêu cầu 29/12/2026):** dùng chung `FilePreviewSheet` (`@/features/accounting-documents`), cùng khung với Tổng Quan - Tài Liệu. Màn hình chỉ truyền `title`, `fileName`, `url` (và `previewApiUrl` / `downloadApiUrl` với tài liệu SharePoint). PDF và ảnh xem tại chỗ; Word, Excel và định dạng khác tải về máy kèm thông báo. Cấm tự dựng khung xem bằng `<object>` / `<embed>` / `<iframe>` riêng trong feature.
+**Xem tài liệu (mọi màn, chủ dự án yêu cầu 29/12/2026):** dùng chung `FilePreviewSheet` (`@/features/accounting-documents`), cùng khung với Tổng Quan - Tài Liệu. Màn hình chỉ truyền `title`, `fileName`, `url` (và `previewApiUrl` / `downloadApiUrl` với tài liệu SharePoint). PDF, ảnh, Word `.docx` và Excel `.xlsx` (≤ 20 MB) xem tại chỗ; Excel chỉ hiện số liệu (500 dòng × 50 cột đầu mỗi sheet); PowerPoint, định dạng cũ và file không đọc được tải về máy kèm thông báo. Cấm tự dựng khung xem bằng `<object>` / `<embed>` / `<iframe>` riêng trong feature.
 
 **Đồng bộ ba mục AOP:** Cân Đối Kế Hoạch, Kế Hoạch Theo Tháng và Hồ sơ Kế Hoạch trên báo cáo cùng dùng `OverviewGroup` cho tiêu đề, icon, khung, padding, sticky và thu gọn. Nội dung cân đối và danh sách tài liệu nằm trực tiếp trong nhóm, không thêm `SectionCard` lồng. Màn nhập liệu giữ `SectionCard`; skeleton báo cáo dùng `OverviewGroupSkeleton` tương ứng.
 

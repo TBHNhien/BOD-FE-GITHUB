@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Download, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { callApi, callBlob, unwrapApiResult } from "@/shared/api/handle-api";
 import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
 import { saveBlobAsFile, saveUrlAsFile } from "@/shared/utils/download.utils";
+import { ExcelPreview, WordPreview } from "./OfficePreview";
 
 export interface FilePreviewTarget {
   title: string;
@@ -44,22 +45,39 @@ const loadPreviewContent = async (
   return { blob: await callBlob(url, { signal }) };
 };
 
-type PreviewKind = "pdf" | "image" | "download";
+type PreviewKind = "pdf" | "image" | "word" | "excel" | "download";
 
-/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF/ảnh xem trực tiếp, Word/Excel tải xuống. */
+const OFFICE_MIME = "application/vnd.openxmlformats-officedocument.";
+/** Đọc file Office ngay trong trình duyệt, nặng hơn mức này dễ treo tab nên tải về máy. */
+const MAX_OFFICE_BYTES = 20 * 1024 * 1024;
+
+/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF, ảnh, .docx, .xlsx xem trực tiếp, còn lại tải xuống. */
 const resolvePreviewKind = (blob: Blob): PreviewKind => {
   const mime = blob.type.split(";")[0]!.trim().toLowerCase();
   if (mime === "application/pdf") return "pdf";
   if (mime === "image/png" || mime === "image/jpeg") return "image";
+  if (blob.size > MAX_OFFICE_BYTES) return "download";
+  if (mime === `${OFFICE_MIME}wordprocessingml.document`) return "word";
+  if (mime === `${OFFICE_MIME}spreadsheetml.sheet`) return "excel";
   return "download";
 };
 
 const BlobImage = ({ blob, title }: { blob: Blob; title: string }) => {
-  const url = useMemo(() => URL.createObjectURL(blob), [blob]);
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Tạo link trong effect: Strict Mode chạy lại effect nên link tạo lúc render sẽ bị thu hồi trước khi ảnh kịp tải.
+  useEffect(() => {
+    const node = imgRef.current;
+    if (!node) return;
+
+    const objectUrl = URL.createObjectURL(blob);
+    node.src = objectUrl;
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [blob]);
+
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt={title} className="mx-auto min-h-56 max-w-full flex-1 object-contain" />
+    <img ref={imgRef} alt={title} className="mx-auto min-h-56 max-w-full flex-1 object-contain" />
   );
 };
 
@@ -140,9 +158,12 @@ export const FilePreviewSheet = ({
   const content = contentQuery.data;
   const embedUrl = content && "embedUrl" in content ? content.embedUrl : null;
   const normalizedBlob = content && "blob" in content ? content.blob : null;
-  const kind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
+  const [unreadableBlob, setUnreadableBlob] = useState<Blob | null>(null);
+  const previewKind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
+  const kind = normalizedBlob && normalizedBlob === unreadableBlob ? "download" : previewKind;
+  const isOffice = kind === "word" || kind === "excel";
 
-  // Word/Excel: tải xuống một lần rồi đóng khung xem.
+  // Định dạng không xem được: tải xuống một lần rồi đóng khung xem.
   const downloadedRef = useRef<Blob | null>(null);
   useEffect(() => {
     if (!normalizedBlob || !target || kind !== "download") return;
@@ -186,7 +207,7 @@ export const FilePreviewSheet = ({
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      size="half"
+      size="wide"
       title={target?.title ?? ""}
       description={target?.fileName}
     >
@@ -194,15 +215,17 @@ export const FilePreviewSheet = ({
         // Khung xem chiếm đúng phần còn lại của ngăn: màn thấp không bị hai lớp cuộn dọc.
         <div className="flex h-full flex-col gap-3">
           <div className="flex flex-wrap justify-end gap-2">
-            <AppButton
-              variant="outline"
-              size="sm"
-              disabled={!normalizedBlob && !embedUrl}
-              leftIcon={<ExternalLink className="size-3.5" />}
-              onClick={handleOpenTab}
-            >
-              {t("openTab")}
-            </AppButton>
+            {!isOffice && (
+              <AppButton
+                variant="outline"
+                size="sm"
+                disabled={!normalizedBlob && !embedUrl}
+                leftIcon={<ExternalLink className="size-3.5" />}
+                onClick={handleOpenTab}
+              >
+                {t("openTab")}
+              </AppButton>
+            )}
             <AppButton
               variant="outline"
               size="sm"
@@ -229,6 +252,20 @@ export const FilePreviewSheet = ({
           )}
           {!contentQuery.isLoading && !contentQuery.isError && kind === "image" && (
             <BlobImage blob={normalizedBlob!} title={target!.title} />
+          )}
+          {!contentQuery.isLoading && !contentQuery.isError && kind === "word" && (
+            <WordPreview
+              blob={normalizedBlob!}
+              title={target!.title}
+              onUnreadable={setUnreadableBlob}
+            />
+          )}
+          {!contentQuery.isLoading && !contentQuery.isError && kind === "excel" && (
+            <ExcelPreview
+              blob={normalizedBlob!}
+              title={target!.title}
+              onUnreadable={setUnreadableBlob}
+            />
           )}
         </div>
       )}

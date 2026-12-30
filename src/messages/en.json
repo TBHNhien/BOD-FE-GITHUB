@@ -4654,7 +4654,10 @@
     "preview": {
       "openTab": "Open in new tab",
       "download": "Download",
-      "downloadedOffice": "This file type can't be previewed, so it was downloaded."
+      "downloadedOffice": "This file type can't be previewed, so it was downloaded.",
+      "excelNote": "Quick view shows data only, without colors or charts. Use Download for the full file.",
+      "excelCut": "Quick view shows the first {rows} rows and {columns} columns only, without colors or charts. Use Download for the full file.",
+      "excelEmpty": "This sheet has no data."
     }
   },
   "companyContacts": {

@@ -4654,7 +4654,10 @@
     "preview": {
       "openTab": "Mở tab mới",
       "download": "Tải về",
-      "downloadedOffice": "Định dạng này không xem trực tiếp được, file đã tải về máy."
+      "downloadedOffice": "Định dạng này không xem trực tiếp được, file đã tải về máy.",
+      "excelNote": "Bản xem nhanh chỉ hiện số liệu, không có màu và biểu đồ. Bấm Tải về để xem đầy đủ.",
+      "excelCut": "Bản xem nhanh chỉ hiện {rows} dòng và {columns} cột đầu, không có màu và biểu đồ. Bấm Tải về để xem đầy đủ.",
+      "excelEmpty": "Sheet này chưa có dữ liệu."
     }
   },
   "companyContacts": {
