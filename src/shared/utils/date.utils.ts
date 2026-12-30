@@ -53,7 +53,7 @@ const partsOf = (date: Date): Record<string, string> =>
 const HAS_ZONE = /(Z|[+-]\d{2}:?\d{2})$/i;
 
 /** Timestamp BE lưu UTC; chuỗi không ghi múi giờ được hiểu là UTC. */
-const parseApiTimestamp = (value: string | Date): Date =>
+export const parseApiTimestamp = (value: string | Date): Date =>
   value instanceof Date ? value : new Date(HAS_ZONE.test(value) ? value : `${value}Z`);
 
 /** Timestamp từ API → `DD/MM/YYYY HH:mm` theo giờ Việt Nam, không phụ thuộc múi giờ máy. */

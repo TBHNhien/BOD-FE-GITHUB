@@ -145,3 +145,10 @@ export interface DocumentSyncResult {
   startedAt: string;
   completedAt: string | null;
 }
+
+/** `POST /api/documents/upload/init`: link ghi có hạn 30 phút tới kho lưu trữ. */
+export interface DocumentUploadTicket {
+  storageKey: string;
+  uploadUrl: string;
+  requiredHeaders: Record<string, string>;
+}

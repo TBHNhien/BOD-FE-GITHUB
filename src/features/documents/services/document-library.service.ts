@@ -1,6 +1,11 @@
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
-import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
+import type { ApiResponse, PaginatedData, RequestOptions } from "@/shared/types/api.type";
+import {
+  MAX_MULTIPART_FILE_BYTES,
+  toDocumentFormData,
+  type DocumentFormValues,
+} from "../schemas/document-library.schema";
 import type {
   CompanyDocument,
   DocumentFolderTreeNode,
@@ -8,6 +13,7 @@ import type {
   DocumentListParams,
   DocumentSyncLog,
   DocumentSyncResult,
+  DocumentUploadTicket,
   SharePointConfigResponse,
   UpdateSharePointConfigRequest,
 } from "../types/document-library.type";
@@ -33,12 +39,69 @@ export const deleteDocumentFolder = (id: number) =>
 export const getDocuments = (params: DocumentListParams, options?: RequestOptions) =>
   callApi<PaginatedData<CompanyDocument>>(ROUTES.ROOT, params, "get", options);
 
-/** `multipart/form-data` — field theo §4.2d (`file` bắt buộc khi tạo). */
-export const createDocument = (payload: FormData) =>
-  callApi<CompanyDocument>(ROUTES.ROOT, payload, "post", { timeout: LONG_TIMEOUT_MS });
+/** File > 20 MB: xin link, trình duyệt gửi thẳng file lên kho lưu trữ, rồi báo BE lưu tài liệu. */
+const saveLargeDocument = async (
+  values: DocumentFormValues,
+  file: File,
+  id: number | null,
+  signal?: AbortSignal,
+): Promise<ApiResponse<CompanyDocument>> => {
+  const folderId = Number(values.folderId);
+  const { accessLevel } = values;
+  const init = await callApi<DocumentUploadTicket>(
+    ROUTES.UPLOAD_INIT,
+    { folderId, fileName: file.name, fileSize: file.size, accessLevel, documentId: id },
+    "post",
+  );
+  if (!init.result) return { ...init, data: null as unknown as CompanyDocument };
 
-export const updateDocument = (id: number, payload: FormData) =>
-  callApi<CompanyDocument>(ROUTES.DETAIL(id), payload, "put", { timeout: LONG_TIMEOUT_MS });
+  // Dùng `fetch` trần: `httpClient` gắn thêm header và giới hạn 30 giây, kho lưu trữ không nhận.
+  const stored = await fetch(init.data.uploadUrl, {
+    method: "PUT",
+    headers: init.data.requiredHeaders,
+    body: file,
+    signal,
+  }).catch(() => null);
+  if (!stored?.ok) {
+    return {
+      result: false,
+      data: null as unknown as CompanyDocument,
+      message: "labels.documents.storageUploadFailed",
+      statusCode: stored?.status ?? 0,
+    };
+  }
+
+  return callApi<CompanyDocument>(
+    id === null ? ROUTES.UPLOAD_COMMIT : ROUTES.UPLOAD_COMMIT_REPLACE(id),
+    {
+      storageKey: init.data.storageKey,
+      folderId,
+      title: values.title.trim(),
+      summary: values.summary.trim(),
+      fileName: file.name,
+      accessLevel,
+      allowAiRead: values.allowAiRead,
+      sortOrder: Number(values.sortOrder),
+      isActive: values.isActive,
+    },
+    id === null ? "post" : "put",
+  );
+};
+
+/** Tạo (`id = null`) hoặc sửa tài liệu. `signal` chỉ dừng lúc đang gửi file lớn lên kho lưu trữ. */
+export const saveDocument = (
+  values: DocumentFormValues,
+  id: number | null,
+  signal?: AbortSignal,
+): Promise<ApiResponse<CompanyDocument>> => {
+  if (values.file && values.file.size > MAX_MULTIPART_FILE_BYTES)
+    return saveLargeDocument(values, values.file, id, signal);
+  const payload = toDocumentFormData(values);
+  const options = { timeout: LONG_TIMEOUT_MS };
+  return id === null
+    ? callApi<CompanyDocument>(ROUTES.ROOT, payload, "post", options)
+    : callApi<CompanyDocument>(ROUTES.DETAIL(id), payload, "put", options);
+};
 
 export const deleteDocument = (id: number) => callApi<null>(ROUTES.DETAIL(id), undefined, "delete");
 

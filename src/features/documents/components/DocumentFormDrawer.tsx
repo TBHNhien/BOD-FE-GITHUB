@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { FileText, Paperclip, Save, Sparkles, X } from "lucide-react";
+import { FileText, FolderUp, Paperclip, Save, Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import {
@@ -13,24 +13,30 @@ import {
   SelectField,
   SwitchField,
   TextareaField,
+  toast,
 } from "@/shared/components";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { uniqueSuffix } from "@/shared/utils/autofill.utils";
 import { formatFileSize } from "@/shared/utils/download.utils";
+import { cn } from "@/shared/utils/cn";
+import { useBatchUpload, type BatchItem } from "../hooks/use-batch-upload";
 import { documentLibraryKeys } from "../queries/document-library.queries";
 import {
   DOCUMENT_FIELD_MAP,
   DOCUMENT_FILE_ACCEPT,
   documentSchema,
-  toDocumentFormData,
+  NONE_OPTION,
   toDocumentFormValues,
   type DocumentFormValues,
 } from "../schemas/document-library.schema";
-import { createDocument, updateDocument } from "../services/document-library.service";
+import { saveDocument } from "../services/document-library.service";
 import type { CompanyDocument, DocumentAccessLevel } from "../types/document-library.type";
 import type { FlatFolder } from "../utils/document-library.utils";
 import { folderOptionLabel } from "../utils/document-library.utils";
+import { filesFromDrop, filesFromInput, uploadIssueOf } from "../utils/upload-files.utils";
+import { BatchUploadList } from "./BatchUploadList";
 import { tm } from "@/shared/utils/message.utils";
 
 const FORM_ID = "document-library-form";
@@ -55,7 +61,15 @@ const DocumentFormBody = ({
   const tCommon = useTranslations("common");
   const tTip = useTranslations("fieldTooltips");
   const queryClient = useQueryClient();
+  const { can } = usePermissions();
+  const canCreateFolder = can("DocumentFolder.Create");
   const fileRef = useRef<HTMLInputElement>(null);
+  const directoryRef = useRef<HTMLInputElement>(null);
+  const [isDragging, setDragging] = useState(false);
+  const batch = useBatchUpload(folders);
+  const isBatch = batch.items.length > 0;
+  // Chỉ toàn thư mục thì đặt được ở gốc; file lẻ luôn phải nằm trong một thư mục.
+  const canUseRoot = isBatch && batch.items.every((item) => item.folders.length > 0);
   const isEdit = record !== null;
   // File của tài liệu SharePoint do SharePoint quản lý: chỉ sửa được thông tin nội bộ (§4.2e).
   const canPickFile = record?.source !== "SHAREPOINT";
@@ -72,10 +86,7 @@ const DocumentFormBody = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => {
-      const payload = toDocumentFormData(values);
-      return isEdit ? updateDocument(record.id, payload) : createDocument(payload);
-    },
+    action: (values) => saveDocument(values, record?.id ?? null),
     fieldMapping: DOCUMENT_FIELD_MAP,
     successMessage: isEdit ? t("documents.updatedSuccess") : t("documents.createdSuccess"),
     onSuccess: async () => {
@@ -84,7 +95,57 @@ const DocumentFormBody = ({
     },
   });
 
-  useEffect(() => onPendingChange(isPending), [isPending, onPendingChange]);
+  const isUploading = batch.progress !== null;
+  const isBusy = isPending || isUploading;
+  useEffect(() => onPendingChange(isBusy), [isBusy, onPendingChange]);
+
+  /** Một file lẻ thì nhập tên, mô tả như cũ; nhiều file hoặc có thư mục thì tải theo danh sách. */
+  const applyItems = (next: BatchItem[]) => {
+    const single = next.length === 1 && next[0].folders.length === 0 ? next[0].file : null;
+    batch.setItems(single ? [] : next);
+    form.setValue("file", single, { shouldValidate: single !== null });
+    const allInFolders = !single && next.length > 0 && next.every((i) => i.folders.length > 0);
+    if (!allInFolders && form.getValues("folderId") === NONE_OPTION) form.setValue("folderId", "");
+  };
+
+  const addItems = (picked: BatchItem[]) => {
+    const allowed = canCreateFolder ? picked : picked.filter((item) => item.folders.length === 0);
+    if (allowed.length < picked.length) toast.error(t("batch.noFolderPermission"));
+    else if (picked.length === 0) toast.warning(t("batch.empty"));
+    if (allowed.length === 0) return;
+    const current = form.getValues("file");
+    applyItems([...(current ? [{ file: current, folders: [] }] : batch.items), ...allowed]);
+  };
+
+  const submitBatch = async () => {
+    if (!batch.items.some(({ file }) => uploadIssueOf(file) === null)) {
+      toast.error(t("batch.nothingToUpload"));
+      return;
+    }
+    if (!(await form.trigger(["folderId", "sortOrder"], { shouldFocus: true }))) return;
+    const { uploaded, failed, stopped } = await batch.upload(form.getValues());
+    if (stopped) toast.warning(t("batch.stopped", { count: uploaded }));
+    else if (failed > 0) toast.warning(t("batch.partial", { count: uploaded, failed }));
+    else {
+      toast.success(t("batch.success", { count: uploaded }));
+      onClose();
+    }
+  };
+
+  const acceptsDrop = (event: DragEvent) =>
+    !isEdit && !isBusy && event.dataTransfer.types.includes("Files");
+
+  const handleDrop = async (event: DragEvent) => {
+    // Luôn chặn: thả hụt lúc đang tải thì trình duyệt sẽ mở file và mất trang.
+    event.preventDefault();
+    setDragging(false);
+    if (!acceptsDrop(event)) return;
+    try {
+      addItems(await filesFromDrop(event.dataTransfer));
+    } catch {
+      toast.error(t("batch.readFailed"));
+    }
+  };
 
   return (
     <FormProvider {...form}>
@@ -93,9 +154,18 @@ const DocumentFormBody = ({
         onSubmit={(event) => {
           event.preventDefault();
           event.stopPropagation();
-          submitForm();
+          if (isBatch) void submitBatch();
+          else submitForm();
         }}
-        className="space-y-5"
+        onDragOver={(event) => {
+          event.preventDefault();
+          if (acceptsDrop(event)) setDragging(true);
+        }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+        }}
+        onDrop={(event) => void handleDrop(event)}
+        className="min-h-full space-y-5"
       >
         {ENV.IS_LOCAL && !isEdit && (
           <AppButton
@@ -104,6 +174,7 @@ const DocumentFormBody = ({
             leftIcon={<Sparkles className="size-4" />}
             onClick={() => {
               const suffix = uniqueSuffix();
+              batch.setItems([]);
               form.reset({
                 ...form.getValues(),
                 folderId: folderOptions[0]?.value ?? "",
@@ -122,21 +193,29 @@ const DocumentFormBody = ({
         <SelectField<DocumentFormValues>
           name="folderId"
           label={t("fields.folder")}
-          options={folderOptions}
+          options={
+            canUseRoot
+              ? [{ value: NONE_OPTION, label: t("folders.noParent") }, ...folderOptions]
+              : folderOptions
+          }
           placeholder={t("placeholders.folder")}
           required
         />
-        <InputField<DocumentFormValues>
-          name="title"
-          label={t("fields.title")}
-          placeholder={t("placeholders.title")}
-          required
-        />
-        <TextareaField<DocumentFormValues>
-          name="summary"
-          label={t("fields.summary")}
-          placeholder={t("placeholders.summary")}
-        />
+        {!isBatch && (
+          <>
+            <InputField<DocumentFormValues>
+              name="title"
+              label={t("fields.title")}
+              placeholder={t("placeholders.title")}
+              required
+            />
+            <TextareaField<DocumentFormValues>
+              name="summary"
+              label={t("fields.summary")}
+              placeholder={t("placeholders.summary")}
+            />
+          </>
+        )}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <SelectField<DocumentFormValues>
             name="accessLevel"
@@ -181,7 +260,13 @@ const DocumentFormBody = ({
             control={form.control}
             name="file"
             render={({ field, fieldState }) => (
-              <div className="space-y-2">
+              <div
+                className={cn(
+                  "space-y-2",
+                  !isEdit && "border-border rounded-2xl border border-dashed p-4 transition-colors",
+                  isDragging && "border-primary bg-primary/5",
+                )}
+              >
                 <p className="text-foreground text-sm font-medium">
                   {t("fields.file")}
                   {!isEdit && <span className="text-destructive ml-0.5">*</span>}
@@ -190,14 +275,37 @@ const DocumentFormBody = ({
                   ref={fileRef}
                   type="file"
                   accept={DOCUMENT_FILE_ACCEPT}
+                  multiple={!isEdit}
                   className="sr-only"
                   tabIndex={-1}
                   aria-hidden
                   onChange={(event) => {
-                    field.onChange(event.target.files?.[0] ?? null);
+                    if (isEdit) field.onChange(event.target.files?.[0] ?? null);
+                    else if (event.target.files?.length)
+                      addItems(filesFromInput(event.target.files));
                     event.target.value = "";
                   }}
                 />
+                {!isEdit && canCreateFolder && (
+                  <input
+                    ref={directoryRef}
+                    type="file"
+                    // React chưa khai báo kiểu cho thuộc tính chọn cả thư mục.
+                    {...{ webkitdirectory: "" }}
+                    className="sr-only"
+                    tabIndex={-1}
+                    aria-hidden
+                    onChange={(event) => {
+                      if (event.target.files?.length) addItems(filesFromInput(event.target.files));
+                      event.target.value = "";
+                    }}
+                  />
+                )}
+                {!isEdit && (
+                  <p className="text-muted-foreground text-xs">
+                    {canCreateFolder ? t("batch.dropHint") : t("batch.dropFilesHint")}
+                  </p>
+                )}
                 {isEdit && !field.value && (
                   <p className="text-muted-foreground flex items-start gap-2 text-xs">
                     <FileText aria-hidden className="mt-0.5 size-3.5 shrink-0" />
@@ -225,14 +333,35 @@ const DocumentFormBody = ({
                     </AppButton>
                   </div>
                 )}
-                <AppButton
-                  type="button"
-                  variant="outline"
-                  leftIcon={<Paperclip className="size-4" />}
-                  onClick={() => fileRef.current?.click()}
-                >
-                  {isEdit ? t("replaceFile") : t("pickFile")}
-                </AppButton>
+                {isBatch && (
+                  <BatchUploadList
+                    items={batch.items}
+                    progress={batch.progress}
+                    onRemove={(item) => applyItems(batch.items.filter((other) => other !== item))}
+                  />
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    disabled={isBusy}
+                    leftIcon={<Paperclip className="size-4" />}
+                    onClick={() => fileRef.current?.click()}
+                  >
+                    {isEdit ? t("replaceFile") : t("pickFile")}
+                  </AppButton>
+                  {!isEdit && canCreateFolder && (
+                    <AppButton
+                      type="button"
+                      variant="outline"
+                      disabled={isBusy}
+                      leftIcon={<FolderUp className="size-4" />}
+                      onClick={() => directoryRef.current?.click()}
+                    >
+                      {t("batch.pickFolder")}
+                    </AppButton>
+                  )}
+                </div>
                 <p className="text-muted-foreground text-xs">{t("hints.file")}</p>
                 {Boolean(fieldState.error?.message) && (
                   <p className="text-destructive text-xs font-medium">

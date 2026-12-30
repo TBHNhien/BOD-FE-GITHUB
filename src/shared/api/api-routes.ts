@@ -278,6 +278,10 @@ export const ApiRouters = {
     FILE: (id: string | number) => `/api/documents/${id}/file`,
     PREVIEW: (id: string | number) => `/api/documents/${id}/preview`,
     DOWNLOAD_URL: (id: string | number) => `/api/documents/${id}/download-url`,
+    /** Gửi file lớn thẳng lên kho lưu trữ: xin link → PUT file → lưu tài liệu. */
+    UPLOAD_INIT: "/api/documents/upload/init",
+    UPLOAD_COMMIT: "/api/documents/upload/commit",
+    UPLOAD_COMMIT_REPLACE: (id: string | number) => `/api/documents/${id}/upload/commit`,
     SYNC_SHAREPOINT: "/api/documents/sync-sharepoint",
     CANCEL_SYNC_SHAREPOINT: "/api/documents/sync-sharepoint/cancel",
     SHAREPOINT_CONFIG: "/api/documents/sharepoint-config",
@@ -611,6 +615,10 @@ export const BackendApiPaths = {
     FILE: (id: string | number) => `/api/documents/${id}/file`,
     PREVIEW: (id: string | number) => `/api/documents/${id}/preview`,
     DOWNLOAD_URL: (id: string | number) => `/api/documents/${id}/download-url`,
+    /** Gửi file lớn thẳng lên kho lưu trữ: xin link → PUT file → lưu tài liệu. */
+    UPLOAD_INIT: "/api/documents/upload/init",
+    UPLOAD_COMMIT: "/api/documents/upload/commit",
+    UPLOAD_COMMIT_REPLACE: (id: string | number) => `/api/documents/${id}/upload/commit`,
     SYNC_SHAREPOINT: "/api/documents/sync-sharepoint",
     CANCEL_SYNC_SHAREPOINT: "/api/documents/sync-sharepoint/cancel",
     SHAREPOINT_CONFIG: "/api/documents/sharepoint-config",

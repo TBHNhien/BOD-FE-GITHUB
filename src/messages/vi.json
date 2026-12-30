@@ -4234,7 +4234,7 @@
       "hints": {
         "documentActive": "Tắt thì tài liệu không hiện ở màn Tổng Quan - Tài Liệu.",
         "folderActive": "Tắt thì thư mục không hiện ở màn Tổng Quan - Tài Liệu.",
-        "file": "Tối đa 20 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG/WebP, TXT, MD.",
+        "file": "Tối đa 500 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG/WebP, TXT, MD.",
         "sharePointFile": "File “{name}” do SharePoint quản lý nên không thay ở đây; chỉ sửa được thông tin bên trên.",
         "sharePointFolder": "Thư mục đồng bộ từ SharePoint: tên và vị trí do SharePoint quyết định, các thiết lập còn lại được giữ sau mỗi lần đồng bộ."
       },
@@ -4242,6 +4242,25 @@
       "removeFile": "Bỏ file đã chọn",
       "replaceFile": "Thay file",
       "pickFile": "Chọn file",
+      "batch": {
+        "pickFolder": "Chọn thư mục",
+        "dropHint": "Kéo thả file hoặc cả thư mục vào đây. Thư mục con được giữ nguyên.",
+        "dropFilesHint": "Kéo thả một hoặc nhiều file vào đây.",
+        "summary": "{count} file sẽ tải lên{skipped, plural, =0 {} other { · bỏ qua # file}}",
+        "uploading": "Đang tải lên {current}/{total}...",
+        "success": "Đã tải lên {count} file.",
+        "partial": "Đã tải lên {count} file, {failed} file lỗi. Bấm Tạo mới để thử lại các file lỗi.",
+        "stopped": "Đã dừng tải lên. {count} file đã được lưu.",
+        "nothingToUpload": "Không có file nào tải lên được.",
+        "empty": "Thư mục không có file nào.",
+        "readFailed": "Không đọc được file vừa kéo vào. Vui lòng thử lại.",
+        "networkError": "Mất kết nối hoặc quá thời gian chờ. Kiểm tra danh sách tài liệu trước khi thử lại.",
+        "noFolderPermission": "Bạn chưa có quyền thêm thư mục nên chỉ tải được từng file.",
+        "issue": {
+          "type": "Định dạng không hỗ trợ, sẽ bỏ qua",
+          "size": "File trống hoặc quá 500 MB, sẽ bỏ qua"
+        }
+      },
       "icons": {
         "default": "Mặc định (thư mục)",
         "layers": "Các lớp",
@@ -4252,15 +4271,15 @@
     },
     "ai": {
       "assistantName": "Trợ lý BOD Sales",
-      "noTextReply": "Trợ lý đã hiện thẻ hoặc biểu mẫu ở lượt này, không có câu trả lời bằng chữ.",
-      "unansweredCard": "Thẻ này chưa được trả lời và giờ chỉ còn để xem. Nhắn lại yêu cầu nếu bạn vẫn cần.",
+      "noTextReply": "Em đã hiện thẻ hoặc biểu mẫu ở lượt này, không có câu trả lời bằng chữ.",
+      "unansweredCard": "Thẻ này chưa được trả lời và giờ chỉ còn để xem. Sếp nhắn lại yêu cầu nếu vẫn cần.",
       "diagram": {
         "label": "Sơ đồ"
       },
       "conversations": {
         "open": "Cuộc trò chuyện",
         "new": "Trò chuyện mới",
-        "title": "Cuộc trò chuyện của bạn",
+        "title": "Cuộc trò chuyện của Sếp",
         "untitled": "Chưa đặt tên",
         "empty": "Chưa có cuộc trò chuyện nào",
         "emptyDescription": "Cuộc trò chuyện xuất hiện ở đây sau câu trả lời đầu tiên.",
@@ -4273,21 +4292,21 @@
         "deleteDescription": "Cuộc trò chuyện sẽ biến mất khỏi danh sách và không mở lại được.",
         "deleted": "Đã xoá cuộc trò chuyện."
       },
-      "welcomeTitle": "Bạn cần trợ lý hỗ trợ gì hôm nay?",
-      "welcomeShort": "Hỏi về dự án, sản phẩm hoặc khách hàng — lịch sử trò chuyện được lưu riêng cho tài khoản của bạn.",
+      "welcomeTitle": "Em chào Sếp! Hôm nay Sếp cần em hỗ trợ gì ạ?",
+      "welcomeShort": "Sếp cứ hỏi em về dự án, sản phẩm hoặc khách hàng. Lịch sử trò chuyện được lưu riêng cho tài khoản của Sếp.",
       "copy": "Sao chép",
       "copiedAnswer": "Đã sao chép nội dung trả lời.",
       "copyFailed": "Không thể sao chép vào bộ nhớ tạm.",
-      "thinking": "Trợ lý đang trả lời...",
+      "thinking": "Em đang trả lời Sếp...",
       "work": {
         "working": "Đang xử lý...",
         "done": "Đã xử lý · {count} bước",
         "writing": "Đang soạn câu trả lời...",
         "drawingCard": "Đang vẽ thẻ kết quả...",
         "preparingForm": "Đang chuẩn bị biểu mẫu...",
-        "preparingConfirm": "Đang chuẩn bị nội dung cần bạn duyệt...",
-        "approved": "Đang thực hiện việc bạn vừa duyệt...",
-        "readingForm": "Đang xem thông tin bạn vừa điền...",
+        "preparingConfirm": "Đang chuẩn bị nội dung cần Sếp duyệt...",
+        "approved": "Đang thực hiện việc Sếp vừa duyệt...",
+        "readingForm": "Đang xem thông tin Sếp vừa điền...",
         "reviewing": {
           "documents": "Đang xem {count} tài liệu vừa tìm được...",
           "document": "Đang đọc: {name}...",
@@ -4331,9 +4350,9 @@
           "unreadDocumentNamed": "Không đọc được tài liệu: {name}",
           "fileMissing": "Không tìm thấy tệp trong kho lưu trữ. Hãy tải tệp lên lại hoặc báo quản trị viên.",
           "fileReadFailed": "Kho lưu trữ đang gặp lỗi. Vui lòng thử lại sau.",
-          "documentNotFound": "Tài liệu không tồn tại hoặc bạn không có quyền xem.",
+          "documentNotFound": "Tài liệu không tồn tại hoặc Sếp không có quyền xem.",
           "openFile": "Mở tài liệu",
-          "readingUser": "Đang xem thông tin tài khoản của bạn...",
+          "readingUser": "Đang xem thông tin tài khoản của Sếp...",
           "identifiedUser": "Đã nhận diện: {name}",
           "identifiedUserAnonymous": "Đã xem thông tin tài khoản",
           "readingRevenue": "Đang tổng hợp doanh thu...",
@@ -4381,9 +4400,9 @@
       "errors": {
         "rateLimited": "Dịch vụ AI đang giới hạn lượt gọi. Vui lòng thử lại sau ít phút.",
         "conversationNotFound": "Cuộc trò chuyện này không còn nữa. Hãy bấm Trò chuyện mới để tiếp tục.",
-        "failed": "Dịch vụ AI gặp lỗi. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
-        "unavailable": "Dịch vụ AI tạm chưa sẵn sàng. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
-        "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của bạn vẫn còn trong ô nhập để gửi lại.",
+        "failed": "Dịch vụ AI gặp lỗi. Nội dung của Sếp vẫn còn trong ô nhập để gửi lại.",
+        "unavailable": "Dịch vụ AI tạm chưa sẵn sàng. Nội dung của Sếp vẫn còn trong ô nhập để gửi lại.",
+        "timeout": "Trợ lý AI phản hồi quá lâu. Nội dung của Sếp vẫn còn trong ô nhập để gửi lại.",
         "imageTooLarge": "Ảnh vượt giới hạn dung lượng hoặc độ phân giải. Hãy bỏ bớt hoặc chọn ảnh nhỏ hơn rồi gửi lại.",
         "imageUnsupported": "Có ảnh bị hỏng hoặc định dạng không được hỗ trợ. Hãy kiểm tra các ảnh đã chọn rồi gửi lại.",
         "fileUnreadable": "Không đọc được tệp đã chọn. Hãy kiểm tra lại tệp rồi gửi lại."
@@ -4520,7 +4539,7 @@
       },
       "voiceStart": "Nói để nhập câu hỏi",
       "voiceStop": "Dừng nhập bằng giọng nói",
-      "voiceListening": "Đang nghe… nói câu hỏi của bạn, bấm micro lần nữa để dừng",
+      "voiceListening": "Đang nghe… Sếp nói câu hỏi, bấm micro lần nữa để dừng",
       "voiceErrors": {
         "denied": "Trình duyệt chưa cho phép dùng micro",
         "failed": "Không nhận được giọng nói, hãy thử lại"
@@ -4857,6 +4876,7 @@
       "folderDeleted": "Đã xoá thư mục."
     },
     "documents": {
+      "fileSizeLimit": "Dung lượng file phải lớn hơn 0 và không vượt quá 500 MB.",
       "documentAdded": "Đã thêm tài liệu.",
       "documentUpdated": "Đã cập nhật tài liệu.",
       "documentDeleted": "Đã xoá tài liệu.",
@@ -5207,6 +5227,7 @@
       "loadingDisplayedProvinceSettings": "Đang tải cấu hình tỉnh hiển thị..."
     },
     "documents": {
+      "storageUploadFailed": "Không gửi được file lên kho lưu trữ. Vui lòng thử lại.",
       "loadingChatHistory": "Đang tải lịch sử trò chuyện...",
       "loadingAiChat": "Đang tải trò chuyện AI...",
       "loadingDocuments": "Đang tải tài liệu...",

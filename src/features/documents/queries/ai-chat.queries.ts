@@ -27,7 +27,7 @@ export const aiChatQueries = {
       queryFn: ({ signal }) => getAiChatImage(url, { signal }),
       staleTime: Infinity,
     }),
-  // Not kept after leaving the page: the next visit must open the conversation used last.
+  // Not kept after leaving the page: the next visit needs the current last conversation to decide what to open.
   conversations: (userId: string) =>
     infiniteQueryOptions({
       queryKey: aiChatKeys.conversations(userId),

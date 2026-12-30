@@ -4234,7 +4234,7 @@
       "hints": {
         "documentActive": "When off, the document is hidden from Overview - Documents.",
         "folderActive": "When off, the folder is hidden from Overview - Documents.",
-        "file": "Up to 20 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG/WebP images, TXT, MD.",
+        "file": "Up to 500 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG/WebP images, TXT, MD.",
         "sharePointFile": "The file “{name}” is managed in SharePoint and cannot be replaced here; only the details above can be edited.",
         "sharePointFolder": "Synced from SharePoint: its name and location are set by SharePoint; the other settings are kept after each sync."
       },
@@ -4242,6 +4242,25 @@
       "removeFile": "Remove selected file",
       "replaceFile": "Replace file",
       "pickFile": "Choose file",
+      "batch": {
+        "pickFolder": "Choose folder",
+        "dropHint": "Drag files or a whole folder here. Subfolders are kept.",
+        "dropFilesHint": "Drag one or more files here.",
+        "summary": "{count, plural, one {# file} other {# files}} to upload{skipped, plural, =0 {} other { · # skipped}}",
+        "uploading": "Uploading {current}/{total}...",
+        "success": "{count, plural, one {# file} other {# files}} uploaded.",
+        "partial": "{count} uploaded, {failed} failed. Select Create to retry the failed files.",
+        "stopped": "Upload stopped. {count, plural, one {# file was} other {# files were}} saved.",
+        "nothingToUpload": "None of these files can be uploaded.",
+        "empty": "This folder has no files.",
+        "readFailed": "Could not read the dropped files. Please try again.",
+        "networkError": "Connection lost or timed out. Check the document list before retrying.",
+        "noFolderPermission": "You do not have permission to add folders, so you can only upload files.",
+        "issue": {
+          "type": "Unsupported format, will be skipped",
+          "size": "Empty or over 500 MB, will be skipped"
+        }
+      },
       "icons": {
         "default": "Default (folder)",
         "layers": "Layers",
@@ -4857,6 +4876,7 @@
       "folderDeleted": "Folder deleted."
     },
     "documents": {
+      "fileSizeLimit": "File size must be greater than 0 and no more than 500 MB.",
       "documentAdded": "Document added.",
       "documentUpdated": "Document updated.",
       "documentDeleted": "Document deleted.",
@@ -5207,6 +5227,7 @@
       "loadingDisplayedProvinceSettings": "Loading displayed province settings..."
     },
     "documents": {
+      "storageUploadFailed": "Could not send the file to storage. Please try again.",
       "loadingChatHistory": "Loading chat history...",
       "loadingAiChat": "Loading AI chat...",
       "loadingDocuments": "Loading documents...",

@@ -16,7 +16,7 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { AppButton, ErrorState, LoadMoreButton, Page, toast } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
-import { formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { formatDisplayDateTime, parseApiTimestamp } from "@/shared/utils/date.utils";
 import { useKeepBottomOnResize } from "../hooks/use-keep-bottom-on-resize";
 import {
   aiChatKeys,
@@ -26,7 +26,7 @@ import {
 } from "../queries/ai-chat.queries";
 import { useAiChatRunStore } from "../stores/useAiChatRunStore";
 import { sendAiChat } from "../services/ai-chat.service";
-import type { AiChatExchange, AiChatThreadProps } from "../types/ai-chat.type";
+import type { AiChatConversation, AiChatExchange, AiChatThreadProps } from "../types/ai-chat.type";
 import {
   AI_CHAT_IMAGE_ACCEPT,
   AI_CHAT_IMAGE_MAX_COUNT,
@@ -34,6 +34,7 @@ import {
   pickAcceptedImages,
   pickPastedFiles,
 } from "../utils/ai-chat-images.utils";
+import { pickRecentConversationId } from "../utils/ai-chat-resume.utils";
 import { withoutOpenUiBlocks } from "../utils/openui-blocks.utils";
 import { AiAguiChatThread } from "../components/AiAguiChatThread";
 import { AiChatImageStrip, AiChatLocalImage, AiChatStoredImage } from "../components/AiChatImages";
@@ -71,7 +72,8 @@ interface Attachment {
 }
 
 /**
- * 5.2 Tương Tác AI — BOD Sales: the account's own conversations (`Ai.Chat`). Opens the one used last.
+ * 5.2 Tương Tác AI — BOD Sales: the account's own conversations (`Ai.Chat`). Opens the one used last,
+ * or the greeting screen when that one has been quiet for more than 30 minutes.
  * - Khi `NEXT_PUBLIC_AI_AGUI_ENABLED=true`: dùng CopilotKit (AG-UI + SSE + GenUI Frontend Tools).
  * - Mặc định (`false`): giữ luồng REST `/api/ai/chat` hoạt động ổn định trong lúc BE triển khai endpoint AG-UI.
  */
@@ -90,10 +92,7 @@ const AiConversationLoader = ({ userId }: { userId: string }) => {
 
   if (conversations.data) {
     return (
-      <AiConversationWorkspace
-        userId={userId}
-        latestId={conversations.data.pages[0]?.items[0]?.id}
-      />
+      <AiConversationWorkspace userId={userId} latest={conversations.data.pages[0]?.items[0]} />
     );
   }
   if (conversations.isError) {
@@ -106,15 +105,34 @@ const AiConversationLoader = ({ userId }: { userId: string }) => {
   return <AiChatPageSkeleton />;
 };
 
-const AiConversationWorkspace = ({ userId, latestId }: { userId: string; latestId?: string }) => {
+const AiConversationWorkspace = ({
+  userId,
+  latest,
+}: {
+  userId: string;
+  latest?: AiChatConversation;
+}) => {
   const t = useTranslations("documents");
   const tAi = useTranslations("documents.ai");
   const queryClient = useQueryClient();
-  // Chỉ lấy cuộc gần nhất lúc mở trang; danh sách tải lại sau đó không được tự đổi cuộc đang mở.
+  // Chỉ chọn cuộc lúc mở trang; danh sách tải lại sau đó không được tự đổi cuộc đang mở.
   // Rời trang khi AI đang trả lời thì mở lại đúng cuộc đó: BE chỉ đưa vào danh sách khi trả lời xong.
+  // Không còn cuộc nào đủ mới thì vào cuộc mới với màn chào; cuộc cũ vẫn mở lại được từ danh sách.
   const [conversationId, setConversationId] = useState(() => {
     const { running } = useAiChatRunStore.getState();
-    return (running?.userId === userId ? running.conversationId : latestId) ?? crypto.randomUUID();
+    const recentId = pickRecentConversationId(
+      [
+        running?.userId === userId
+          ? { id: running.conversationId, activeAt: running.seenAt }
+          : undefined,
+        latest && {
+          id: latest.id,
+          activeAt: parseApiTimestamp(latest.lastMessageAt).getTime(),
+        },
+      ],
+      Date.now(),
+    );
+    return recentId ?? crypto.randomUUID();
   });
   const [busy, setBusy] = useState(false);
   const [listOpen, setListOpen] = useState(false);
