@@ -1,3 +1,7 @@
+export type {
+  UserAiPermissionsResponse,
+  UserAiPermissionsPayload,
+} from "./schemas/user-ai-permissions.schema";
 export { UserListView } from "./views/UserListView";
 export { UserCreateView } from "./views/UserCreateView";
 export { UserDetailView } from "./views/UserDetailView";

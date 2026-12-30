@@ -1,6 +1,7 @@
 "use client";
 
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
+import { cn } from "@/shared/utils/cn";
 import { Switch } from "@/shared/ui/switch";
 import { FieldLabel } from "./FieldLabel";
 
@@ -11,6 +12,8 @@ export interface SwitchFieldProps<TValues extends FieldValues> {
   tooltip?: string;
   description?: string;
   disabled?: boolean;
+  /** Flat divided rows inside an existing section card. */
+  variant?: "default" | "plain";
 }
 
 export const SwitchField = <TValues extends FieldValues>({
@@ -19,6 +22,7 @@ export const SwitchField = <TValues extends FieldValues>({
   tooltip,
   description,
   disabled,
+  variant = "default",
 }: SwitchFieldProps<TValues>) => {
   const { control } = useFormContext<TValues>();
 
@@ -32,7 +36,10 @@ export const SwitchField = <TValues extends FieldValues>({
         return (
           <div
             data-field={name}
-            className="border-border bg-background flex items-center justify-between gap-4 rounded-xl border p-3"
+            className={cn(
+              "flex items-center justify-between gap-4",
+              variant === "plain" ? "py-3" : "border-border bg-background rounded-xl border p-3",
+            )}
           >
             <div className="space-y-0.5">
               <FieldLabel htmlFor={name} label={label} tooltip={tooltip} />

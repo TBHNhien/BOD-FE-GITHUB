@@ -2337,6 +2337,20 @@
     "actions": {
       "enable": "Re-enable",
       "disable": "Disable"
+    },
+    "aiPermissions": {
+      "title": "AI Assistant Permissions",
+      "save": "Save AI permissions",
+      "noChat": "This account's role does not have permission to chat with the AI assistant yet. You can still configure the permissions below in advance.",
+      "superAdmin": "Super administrator accounts have all AI assistant permissions. These permissions are read-only.",
+      "codes": {
+        "ReadCompanyDocument": "Allow AI to read company documents",
+        "ReadProjectContract": "Allow AI to read project contracts and addenda",
+        "ReadProjectDelivery": "Allow AI to read project SoW and acceptance documents",
+        "ReadAllProjects": "Allow AI to read documents across all projects",
+        "ReadAccountingDocument": "Allow AI to read accounting documents",
+        "SendEmail": "Allow AI to send emails"
+      }
     }
   },
   "saas": {
@@ -4244,7 +4258,7 @@
       "hints": {
         "documentActive": "When off, the document is hidden from Overview - Documents.",
         "folderActive": "When off, the folder is hidden from Overview - Documents.",
-        "file": "Up to 500 MB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG/WebP images, TXT, MD.",
+        "file": "Up to 1.5 GB. Accepts PDF, Word, Excel, PowerPoint, PNG/JPG/WebP images, MP4 videos, TXT, MD.",
         "sharePointFile": "The file “{name}” is managed in SharePoint and cannot be replaced here; only the details above can be edited.",
         "sharePointFolder": "Synced from SharePoint: its name and location are set by SharePoint; the other settings are kept after each sync."
       },
@@ -4273,7 +4287,7 @@
         "noFolderPermission": "You do not have permission to add folders, so you can only upload files.",
         "issue": {
           "type": "Unsupported format, will be skipped",
-          "size": "Empty or over 500 MB, will be skipped"
+          "size": "Empty or over 1.5 GB, will be skipped"
         }
       },
       "icons": {
@@ -4669,6 +4683,7 @@
       "excelCut": "Quick view shows the first {rows} rows and {columns} columns only, without colors or charts. Use Download for the full file.",
       "excelEmpty": "This sheet has no data to show. Use Download for the full file.",
       "reload": "Reload",
+      "videoFailed": "This video can't be played in the browser. Click Reload to try again, or Download to open it on your device.",
       "downloadOnly": "This format or file size cannot be previewed. Download it to open on your device."
     }
   },
@@ -4896,7 +4911,7 @@
       "folderDeleted": "Folder deleted."
     },
     "documents": {
-      "fileSizeLimit": "File size must be greater than 0 and no more than 500 MB.",
+      "fileSizeLimit": "File size must be greater than 0 and no more than 1.5 GB.",
       "documentAdded": "Document added.",
       "documentUpdated": "Document updated.",
       "documentDeleted": "Document deleted.",
@@ -5107,7 +5122,9 @@
       "passwordMustBeAtLeast8Characters": "Password must be at least 8 characters.",
       "requiresUppercaseLowercaseNumberAndSpecialCharacter": "Requires uppercase, lowercase, number and special character; no spaces.",
       "confirmThePassword": "Please confirm the password.",
-      "theConfirmationPasswordDoesNotMatch": "The confirmation password does not match."
+      "theConfirmationPasswordDoesNotMatch": "The confirmation password does not match.",
+      "aiPermissionsUpdated": "AI assistant permissions updated.",
+      "invalidAiPermissionsResponse": "Invalid AI assistant permissions data. Please reload or contact an administrator."
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "Amount must be a whole number from 0 to VND 1,000 billion.",
@@ -5307,7 +5324,8 @@
     },
     "users": {
       "loadingUserInformation": "Loading user information...",
-      "loadingUserList": "Loading user list..."
+      "loadingUserList": "Loading user list...",
+      "loadingAiPermissions": "Loading AI assistant permissions"
     }
   },
   "documentLibraryPicker": {

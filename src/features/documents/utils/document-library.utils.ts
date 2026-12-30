@@ -30,6 +30,7 @@ export const DOCUMENT_FILE_TYPES = [
   "PNG",
   "JPG",
   "JPEG",
+  "MP4",
   "TXT",
   "MD",
 ] as const;

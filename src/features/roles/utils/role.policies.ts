@@ -1,3 +1,4 @@
+import { roleScopedPermissions } from "@/shared/config/user-ai-permissions";
 import {
   POLICY_ACTION_ORDER,
   POLICY_AREAS,
@@ -50,6 +51,7 @@ const byModule = (catalog: RolePolicyCatalogItem[]): Map<string, RolePolicyCatal
 
 /** Gom catalog quyền theo cây sidebar; mọi quyền xuất hiện đúng một lần. */
 export const groupPoliciesByArea = (catalog: RolePolicyCatalogItem[]): RolePolicyArea[] => {
+  catalog = roleScopedPermissions(catalog);
   const modules = byModule(catalog);
   const used = new Set<string>();
 
@@ -95,11 +97,11 @@ export const resolveSelectedPolicyIds = (
   detail: RoleDetail,
   catalog: RolePolicyCatalogItem[],
 ): { selectedPolicyIds: number[]; unmappedCodes: string[] } => {
-  const byCode = new Map(catalog.map((item) => [item.code, item.id]));
+  const byCode = new Map(roleScopedPermissions(catalog).map((item) => [item.code, item.id]));
   const selectedPolicyIds: number[] = [];
   const unmappedCodes: string[] = [];
 
-  for (const policy of detail.rolePolicies ?? []) {
+  for (const policy of roleScopedPermissions(detail.rolePolicies ?? [])) {
     const id = byCode.get(policy.code);
     if (id === undefined) {
       unmappedCodes.push(policy.code);

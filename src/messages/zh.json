@@ -2337,6 +2337,20 @@
     "actions": {
       "enable": "重新启用",
       "disable": "停用"
+    },
+    "aiPermissions": {
+      "title": "AI 助手权限",
+      "save": "保存 AI 权限",
+      "noChat": "此账户的角色尚无与 AI 助手聊天的权限。您仍可预先配置以下权限。",
+      "superAdmin": "超级管理员账户拥有全部 AI 助手权限，此处仅供查看。",
+      "codes": {
+        "ReadCompanyDocument": "允许 AI 读取公司文档",
+        "ReadProjectContract": "允许 AI 读取项目合同及补充协议",
+        "ReadProjectDelivery": "允许 AI 读取项目工作说明书及验收文档",
+        "ReadAllProjects": "允许 AI 读取所有项目文档",
+        "ReadAccountingDocument": "允许 AI 读取会计文档",
+        "SendEmail": "允许 AI 发送电子邮件"
+      }
     }
   },
   "saas": {
@@ -4244,7 +4258,7 @@
       "hints": {
         "documentActive": "关闭后，该文档在“总览 - 文档”中隐藏。",
         "folderActive": "关闭后，该文件夹在“总览 - 文档”中隐藏。",
-        "file": "最大500 MB。支持PDF、Word、Excel、PowerPoint、PNG/JPG/WebP图片、TXT、MD。",
+        "file": "最大1.5 GB。支持PDF、Word、Excel、PowerPoint、PNG/JPG/WebP图片、MP4视频、TXT、MD。",
         "sharePointFile": "文件“{name}”由SharePoint管理，无法在此替换；仅可编辑上方信息。",
         "sharePointFolder": "从SharePoint同步：名称和位置由SharePoint决定；其他设置在每次同步后保留。"
       },
@@ -4273,7 +4287,7 @@
         "noFolderPermission": "您没有添加文件夹的权限，只能上传文件。",
         "issue": {
           "type": "不支持的格式，将跳过",
-          "size": "文件为空或超过500 MB，将跳过"
+          "size": "文件为空或超过1.5 GB，将跳过"
         }
       },
       "icons": {
@@ -4669,6 +4683,7 @@
       "excelCut": "快速预览仅显示前 {rows} 行和前 {columns} 列，不含颜色和图表。请点击“下载”查看完整文件。",
       "excelEmpty": "此工作表没有可显示的数据。请点击“下载”查看完整文件。",
       "reload": "重新加载",
+      "videoFailed": "浏览器无法播放此视频。请点击重新加载重试，或下载后在设备上打开。",
       "downloadOnly": "此格式或文件大小不支持预览，请下载后在设备上打开。"
     }
   },
@@ -4896,7 +4911,7 @@
       "folderDeleted": "已删除文件夹。"
     },
     "documents": {
-      "fileSizeLimit": "文件大小必须大于 0 且不超过 500 MB。",
+      "fileSizeLimit": "文件大小必须大于 0 且不超过 1.5 GB。",
       "documentAdded": "已添加文件。",
       "documentUpdated": "已更新文件。",
       "documentDeleted": "已删除文件。",
@@ -5107,7 +5122,9 @@
       "passwordMustBeAtLeast8Characters": "密码至少 8 个字符。",
       "requiresUppercaseLowercaseNumberAndSpecialCharacter": "须包含大写字母、小写字母、数字和特殊字符，且不含空格。",
       "confirmThePassword": "请确认密码。",
-      "theConfirmationPasswordDoesNotMatch": "确认密码不一致。"
+      "theConfirmationPasswordDoesNotMatch": "确认密码不一致。",
+      "aiPermissionsUpdated": "AI 助手权限已更新。",
+      "invalidAiPermissionsResponse": "AI 助手权限数据无效。请重新加载或联系管理员。"
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "金额必须是 0 到 1 万亿越南盾之间的整数。",
@@ -5307,7 +5324,8 @@
     },
     "users": {
       "loadingUserInformation": "正在加载用户信息...",
-      "loadingUserList": "正在加载用户列表..."
+      "loadingUserList": "正在加载用户列表...",
+      "loadingAiPermissions": "正在加载 AI 助手权限"
     }
   },
   "documentLibraryPicker": {

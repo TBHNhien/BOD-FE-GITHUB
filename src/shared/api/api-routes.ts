@@ -48,6 +48,7 @@ export const ApiRouters = {
   USERS: {
     ROOT: "/api/users",
     DETAIL: (id: string | number) => `/api/users/${id}`,
+    AI_PERMISSIONS: (id: string | number) => `/api/users/${id}/ai-permissions`,
     AVATAR: (id: string | number) => `/api/users/${id}/avatar`,
     OPTIONS: "/api/users/options",
   },
@@ -388,6 +389,7 @@ export const BackendApiPaths = {
   USERS: {
     ROOT: "/users",
     DETAIL: (id: string | number) => `/users/${id}`,
+    AI_PERMISSIONS: (id: string | number) => `/users/${id}/ai-permissions`,
     AVATAR: (id: string | number) => `/users/${id}/avatar`,
   },
   DASHBOARD: {

@@ -1,5 +1,12 @@
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
+import {
+  userAiPermissionsResponseSchema,
+  userAiPermissionsPayloadSchema,
+  type UserAiPermissionsResponse,
+  type UserAiPermissionsPayload,
+} from "../schemas/user-ai-permissions.schema";
+import type { ApiResponse } from "@/shared/types/api.type";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
   UserCreatePayload,
@@ -45,3 +52,44 @@ export const deleteUserAvatar = (id: string | number) =>
 
 export const deleteUser = (id: string | number) =>
   callApi<null>(ApiRouters.USERS.DETAIL(id), undefined, "delete");
+
+const validateAiPermissionsResult = (
+  id: string | number,
+  response: ApiResponse<UserAiPermissionsResponse>,
+): ApiResponse<UserAiPermissionsResponse> => {
+  if (!response.result) return response;
+  const parsed = userAiPermissionsResponseSchema.safeParse(response.data);
+  if (!parsed.success || String(parsed.data.userId) !== String(id)) {
+    return {
+      ...response,
+      result: false,
+      statusCode: 502,
+      message: "validation.users.invalidAiPermissionsResponse",
+    };
+  }
+  return { ...response, data: parsed.data };
+};
+
+export const getUserAiPermissions = async (id: string | number, options?: RequestOptions) =>
+  validateAiPermissionsResult(
+    id,
+    await callApi<UserAiPermissionsResponse>(
+      ApiRouters.USERS.AI_PERMISSIONS(id),
+      undefined,
+      "get",
+      options,
+    ),
+  );
+
+export const updateUserAiPermissions = async (
+  id: string | number,
+  payload: UserAiPermissionsPayload,
+) =>
+  validateAiPermissionsResult(
+    id,
+    await callApi<UserAiPermissionsResponse>(
+      ApiRouters.USERS.AI_PERMISSIONS(id),
+      userAiPermissionsPayloadSchema.parse(payload),
+      "put",
+    ),
+  );

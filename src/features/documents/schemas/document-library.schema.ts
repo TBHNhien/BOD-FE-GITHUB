@@ -8,8 +8,8 @@ import type {
 } from "../types/document-library.type";
 import { DOCUMENT_ACCESS_LEVELS } from "../utils/document-library.utils";
 
-/** BE chặn > 500 MB; FE chặn trước để khỏi tải lên rồi mới báo lỗi. */
-export const MAX_DOCUMENT_FILE_BYTES = 500 * 1024 * 1024;
+/** BE chặn > 1,5 GB; FE chặn trước để khỏi tải lên rồi mới báo lỗi. */
+export const MAX_DOCUMENT_FILE_BYTES = 1536 * 1024 * 1024;
 
 /** Lớn hơn mức này BE không nhận qua API (§4.2d): phải gửi thẳng lên kho lưu trữ. */
 export const MAX_MULTIPART_FILE_BYTES = 20 * 1024 * 1024;
@@ -26,6 +26,7 @@ export const DOCUMENT_FILE_EXTENSIONS = [
   ".jpg",
   ".jpeg",
   ".webp",
+  ".mp4",
   ".txt",
   ".md",
 ] as const;

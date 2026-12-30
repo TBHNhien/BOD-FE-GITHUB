@@ -7,7 +7,12 @@ import { useTranslations } from "next-intl";
 import { callApi, callBlob, unwrapApiResult } from "@/shared/api/handle-api";
 import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
 import { saveBlobAsFile, saveUrlAsFile } from "@/shared/utils/download.utils";
-import { directPreviewKind, MAX_OFFICE_BYTES, OFFICE_MIME } from "../utils/file-preview.utils";
+import {
+  directPreviewKind,
+  isVideoFile,
+  MAX_OFFICE_BYTES,
+  OFFICE_MIME,
+} from "../utils/file-preview.utils";
 import { ExcelPreview, PowerPointPreview, WordPreview } from "./OfficePreview";
 
 export interface FilePreviewTarget {
@@ -36,12 +41,27 @@ interface DocumentDownloadUrlResponse {
   fallbackFileUrl?: string;
 }
 
-type PreviewContent = { embedUrl: string } | { blob: Blob } | { downloadOnly: true };
+type PreviewContent =
+  { embedUrl: string } | { videoUrl: string } | { blob: Blob } | { downloadOnly: true };
+
+/** Link video thẳng từ kho lưu trữ, để trình duyệt tải tới đâu phát tới đó và tua được. */
+const loadVideoUrl = async (
+  { url, downloadApiUrl }: FilePreviewTarget,
+  signal: AbortSignal,
+): Promise<string> => {
+  if (!downloadApiUrl) return url;
+  const info = unwrapApiResult(
+    await callApi<DocumentDownloadUrlResponse>(downloadApiUrl, undefined, "get", { signal }),
+  );
+  return (info.mode === "DIRECT_URL" && info.downloadUrl) || url;
+};
 
 const loadPreviewContent = async (
-  { url, previewApiUrl }: FilePreviewTarget,
+  target: FilePreviewTarget,
   signal: AbortSignal,
 ): Promise<PreviewContent> => {
+  const { url, fileName, previewApiUrl } = target;
+  const isVideo = isVideoFile(fileName);
   if (previewApiUrl) {
     const preview = unwrapApiResult(
       await callApi<DocumentPreviewResponse>(previewApiUrl, undefined, "get", { signal }),
@@ -51,6 +71,7 @@ const loadPreviewContent = async (
       const mime = preview.contentType?.split(";")[0]?.trim().toLowerCase() ?? "";
       const directKind = directPreviewKind(preview.contentType, preview.size);
       if (directKind === "embed") return { embedUrl: preview.downloadUrl };
+      if (directKind === "video") return { videoUrl: preview.downloadUrl };
       if (directKind === "office") {
         const response = await fetch(preview.downloadUrl, {
           signal,
@@ -63,8 +84,9 @@ const loadPreviewContent = async (
       }
       return { downloadOnly: true };
     }
-    return { blob: await callBlob(preview.fallbackFileUrl || url, { signal }) };
+    if (!isVideo) return { blob: await callBlob(preview.fallbackFileUrl || url, { signal }) };
   }
+  if (isVideo) return { videoUrl: await loadVideoUrl(target, signal) };
   return { blob: await callBlob(url, { signal }) };
 };
 
@@ -137,6 +159,44 @@ const PdfBlobFrame = ({ blob, title }: { blob: Blob; title: string }) => {
   );
 };
 
+/** Phát video từ link trực tiếp; máy không giải mã được hoặc link hết hạn thì hiện lời nhắc tải xuống. */
+const VideoPlayer = ({ url, title }: { url: string; title: string }) => {
+  const t = useTranslations("accountingDocuments.preview");
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  // Gỡ `src` khi đóng khung, nếu không trình duyệt vẫn tải tiếp video ở nền.
+  useEffect(() => {
+    const node = videoRef.current;
+    if (!node) return;
+
+    node.src = url;
+    return () => {
+      node.removeAttribute("src");
+      node.load();
+    };
+  }, [url]);
+
+  if (failed) {
+    return (
+      <p role="status" className="text-muted-foreground text-sm">
+        {t("videoFailed")}
+      </p>
+    );
+  }
+  return (
+    <video
+      ref={videoRef}
+      controls
+      playsInline
+      preload="metadata"
+      aria-label={title}
+      onError={() => setFailed(true)}
+      className="aspect-video w-full rounded-xl bg-black"
+    />
+  );
+};
+
 /** Trình xem của Microsoft cần thêm 1–2 giây sau khi có link nên giữ khung chờ tới lúc iframe tải xong. */
 const EmbedFrame = ({ url, title }: { url: string; title: string }) => {
   const [loaded, setLoaded] = useState(false);
@@ -183,6 +243,7 @@ export const FilePreviewSheet = ({
 
   const content = contentQuery.data;
   const embedUrl = content && "embedUrl" in content ? content.embedUrl : null;
+  const videoUrl = content && "videoUrl" in content ? content.videoUrl : null;
   const normalizedBlob = content && "blob" in content ? content.blob : null;
   const [unreadableBlob, setUnreadableBlob] = useState<Blob | null>(null);
   const previewKind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
@@ -242,7 +303,7 @@ export const FilePreviewSheet = ({
         // Khung xem chiếm đúng phần còn lại của ngăn: màn thấp không bị hai lớp cuộn dọc.
         <div className="flex h-full flex-col gap-3">
           <div className="flex flex-wrap justify-end gap-2">
-            {target?.previewApiUrl && (
+            {Boolean(target?.previewApiUrl || videoUrl) && (
               <AppButton
                 variant="outline"
                 size="sm"
@@ -253,7 +314,7 @@ export const FilePreviewSheet = ({
                 {t("reload")}
               </AppButton>
             )}
-            {!isOffice && (
+            {!isOffice && !videoUrl && (
               <AppButton
                 variant="outline"
                 size="sm"
@@ -289,6 +350,9 @@ export const FilePreviewSheet = ({
 
           {!contentQuery.isError && embedUrl && (
             <EmbedFrame key={embedUrl} url={embedUrl} title={target!.title} />
+          )}
+          {!contentQuery.isError && videoUrl && (
+            <VideoPlayer key={videoUrl} url={videoUrl} title={target!.title} />
           )}
           {!contentQuery.isLoading && !contentQuery.isError && kind === "pdf" && (
             <PdfBlobFrame blob={normalizedBlob!} title={target!.title} />

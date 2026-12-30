@@ -103,7 +103,11 @@ export const RoleDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateRole(id, toRoleUpdatePayload(values, { includePolicies })),
+    action: (values) =>
+      updateRole(
+        id,
+        toRoleUpdatePayload(values, { includePolicies, catalog: policiesQuery.data ?? [] }),
+      ),
     fieldMapping: ROLE_FORM_FIELD_MAP,
     onSuccess: async () => {
       form.reset(form.getValues());

@@ -51,7 +51,7 @@ export const RoleCreateView = () => {
   const { submitForm, isPending } = useFormAction({
     form,
     action: (values) => {
-      const payload = toRoleCreatePayload(values);
+      const payload = toRoleCreatePayload(values, policiesQuery.data ?? []);
       return createRole({
         ...payload,
         selectedPolicyIds: canSubmitPolicies ? payload.selectedPolicyIds : [],

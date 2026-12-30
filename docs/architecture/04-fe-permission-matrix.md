@@ -312,7 +312,7 @@ Contract 360° chỉ hiển thị `INTRODUCTION` (Tài Liệu Sản Phẩm) và 
 | Hủy đồng bộ SharePoint đang chạy                            | `POST /api/documents/sync-sharepoint/cancel`                                                                                | `Document.Sync`                                                       | ẩn nút                                              |
 | Xem / đổi / khôi phục link SharePoint (Cấu hình SharePoint) | `GET`, `PUT`, `DELETE /api/documents/sharepoint-config`                                                                     | `Document.Sync`                                                       | ẩn nút Cấu hình SharePoint (chỉ ở Quản Lý Tài Liệu) |
 | Bật / tắt tài liệu SharePoint cho cả hệ thống               | `PATCH /api/documents/sharepoint-config/toggle`                                                                             | `Document.Sync`                                                       | ẩn nút Cấu hình SharePoint (chỉ ở Quản Lý Tài Liệu) |
-| Upload / thay file tài liệu trên 20 MB (tối đa 500 MB)      | `POST /api/documents/upload/init`, `POST /api/documents/upload/commit`, `PUT /api/documents/{id}/upload/commit`             | tạo: `Document.Create`; thay file: `Document.Update`                  | ẩn nút Upload / Sửa                                 |
+| Upload / thay file tài liệu trên 20 MB (tối đa 1,5 GB)      | `POST /api/documents/upload/init`, `POST /api/documents/upload/commit`, `PUT /api/documents/{id}/upload/commit`             | tạo: `Document.Create`; thay file: `Document.Update`                  | ẩn nút Upload / Sửa                                 |
 
 **Quản Lý Tài Liệu** (`/document-library`, Cấu Hình Hệ Thống → Nhập Số Liệu): menu và route cần `DocumentFolder.ReadAll`, không dùng `Document.ReadAll` để role chỉ có BOD Sales không thấy màn quản trị. Danh sách tài liệu trong màn vẫn cần thêm `Document.ReadAll` (`GET /api/documents`); cây thư mục nhận một trong hai quyền. Ở màn phân quyền, nhóm **Thư mục tài liệu** nằm dưới Cấu Hình Hệ Thống → Nhập Số Liệu; nhóm **Tài liệu** vẫn ở BOD Sales. Đây là chặn ở giao diện: người có `Document.ReadAll` vẫn đọc dữ liệu tài liệu qua API vì BOD Sales cần quyền đó.
 
@@ -447,3 +447,16 @@ Kế Hoạch AOP là menu riêng thuộc Cấu Hình Hệ Thống, ngang cấp N
 | Xem / tải qua SAS hoặc stream dự phòng     | `GET /api/products/{id}/document-files/{fileId}/download-url?inline=true/false`                  | `Product.Read`                                                 | Không hiển thị thao tác xem/tải                         |
 
 Bộ chọn dùng public barrel `@/features/documents`, giữ lựa chọn và metadata xuyên phân trang/tìm kiếm. Cả truy vấn theo thư mục và tìm kiếm đều gửi `source=MANUAL&isActive=true`; không suy ra fileAttachmentId từ companyDocumentId. Ngày và quyền AI chung áp dụng cho batch. Nguồn hệ thống không nhập tên/ghi chú; mỗi item chỉ gửi companyDocumentId và BE lấy tên tài liệu nguồn. BE copy server-side, không tải lại file. Tạo sản phẩm mới gửi batch sau khi có ID. POST import tắt tự retry mạng; batch đã thành công được bỏ qua khi tiếp tục phần khác. Batch mất kết nối/5xx được giữ trạng thái chưa xác định để kiểm tra danh sách trước khi thêm lại. Các điểm BE chưa xác nhận ghi tại [FE_PRODUCT_DOCUMENTS_IMPLEMENTATION.md](FE_PRODUCT_DOCUMENTS_IMPLEMENTATION.md).
+
+## Quyền Trợ Lý AI Theo User (30/12/2026)
+
+| Thao tác                                      | Endpoint BE (BFF thêm `/api`)    | Policy                             | Không đủ quyền           |
+| --------------------------------------------- | -------------------------------- | ---------------------------------- | ------------------------ |
+| Xem cấu hình AI của user                      | `GET /users/{id}/ai-permissions` | `User.Read` **hoặc** `User.Update` | Không gọi GET            |
+| Lưu toàn bộ quyền AI (kể cả bỏ hết bằng `[]`) | `PUT /users/{id}/ai-permissions` | `User.Update`                      | Chỉ xem, ẩn Lưu quyền AI |
+
+Role chỉ giữ `Ai.Chat`; sáu quyền `Ai.ReadCompanyDocument`, `Ai.ReadProjectContract`, `Ai.ReadProjectDelivery`, `Ai.ReadAllProjects`, `Ai.ReadAccountingDocument`, `Ai.SendEmail` thuộc cấu hình user, không thuộc catalog RBAC Role.
+
+`/users/[id]` cho `User.Read` hoặc `User.Update`: người chỉ có Update được xem/lưu riêng khối quyền AI, không gọi GET hồ sơ (`User.Read`) hoặc tải catalog Role. Khi có Read, trang giữ form hồ sơ và thêm khối AI với thao tác lưu độc lập. Khối AI không phụ thuộc `Role.ReadAll`.
+
+`isSuperAdministrator` từ API khóa khối AI và hiển thị toàn bộ đang bật, không suy ra từ id/role name. `hasAiChat=false` cảnh báo nhưng vẫn cho cấu hình trước. Quyền đọc tài liệu/cấp bảo mật/phạm vi PM-Sales và gửi email do BE thực thi ở lượt chat tiếp theo. FE không chuyển quyền Role cũ thành quyền User.

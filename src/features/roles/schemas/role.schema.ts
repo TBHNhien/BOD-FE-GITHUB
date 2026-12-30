@@ -1,6 +1,12 @@
+import { roleScopedPermissions } from "@/shared/config/user-ai-permissions";
 import type { Path } from "react-hook-form";
 import { z } from "zod";
-import type { RoleCreatePayload, RoleDetail, RoleUpdatePayload } from "../types/role.type";
+import type {
+  RoleCreatePayload,
+  RoleDetail,
+  RoleUpdatePayload,
+  RolePolicyCatalogItem,
+} from "../types/role.type";
 
 const NULL_CHAR = /\0/;
 
@@ -64,16 +70,24 @@ export const toRoleFormValues = (
   selectedPolicyIds,
 });
 
-export const toRoleCreatePayload = (values: RoleFormValues): RoleCreatePayload => ({
+const selectedRoleIds = (ids: number[], catalog: RolePolicyCatalogItem[]) => {
+  const allowed = new Set(roleScopedPermissions(catalog).map((item) => item.id));
+  return [...new Set(ids)].filter((id) => allowed.has(id));
+};
+
+export const toRoleCreatePayload = (
+  values: RoleFormValues,
+  catalog: RolePolicyCatalogItem[],
+): RoleCreatePayload => ({
   name: values.name.trim(),
   nameEn: values.nameEn.trim(),
   description: values.description.trim() || null,
-  selectedPolicyIds: [...new Set(values.selectedPolicyIds)],
+  selectedPolicyIds: selectedRoleIds(values.selectedPolicyIds, catalog),
 });
 
 export const toRoleUpdatePayload = (
   values: RoleFormValues,
-  options: { includePolicies: boolean },
+  options: { includePolicies: boolean; catalog: RolePolicyCatalogItem[] },
 ): RoleUpdatePayload => {
   const payload: RoleUpdatePayload = {
     name: values.name.trim(),
@@ -82,7 +96,7 @@ export const toRoleUpdatePayload = (
     isActive: values.isActive,
   };
   if (options.includePolicies) {
-    payload.selectedPolicyIds = [...new Set(values.selectedPolicyIds)];
+    payload.selectedPolicyIds = selectedRoleIds(values.selectedPolicyIds, options.catalog);
   }
   return payload;
 };

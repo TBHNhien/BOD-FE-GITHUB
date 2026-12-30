@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Bot, Save, Trash2, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { roleQueries } from "@/features/roles";
@@ -16,6 +16,8 @@ import { AppButton, ErrorState, Page, StatusBadge, useConfirm } from "@/shared/c
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { UserFormSkeleton } from "../components/skeletons/UserFormSkeleton";
+import { UserAiPermissionsSection } from "../components/UserAiPermissionsSection";
+import { UserAiPermissionsSkeleton } from "../components/skeletons/UserAiPermissionsSkeleton";
 import { UserAvatarSection } from "../components/UserAvatarSection";
 import { UserFormFields } from "../components/UserFormFields";
 import { isSystemUserId } from "../constants/user.constants";
@@ -31,7 +33,7 @@ import {
 import { deleteUser, updateUser } from "../services/user.service";
 import { filterAssignableRoles, resolveAssignedRoleId } from "../utils/user.roles";
 
-export const UserDetailView = ({ id }: { id: string }) => {
+const UserProfileDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const t = useTranslations("users");
@@ -135,6 +137,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
   if (detailQuery.isLoading) {
     return (
       <Page
+        titleIcon={UserRound}
         title={t("editTitle")}
         subtitle={t("subtitle")}
         // Giữ breadcrumb ngay khi đang tải để tiêu đề không bị đẩy xuống lúc dữ liệu về.
@@ -143,7 +146,10 @@ export const UserDetailView = ({ id }: { id: string }) => {
           { label: t("editTitle") },
         ]}
       >
-        <UserFormSkeleton hasAvatar />
+        <div className="space-y-5">
+          <UserFormSkeleton hasAvatar />
+          <UserAiPermissionsSkeleton canUpdate={canUpdate} />
+        </div>
       </Page>
     );
   }
@@ -151,6 +157,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
   if (detailQuery.isError || !detailQuery.data) {
     return (
       <Page
+        titleIcon={UserRound}
         title={t("editTitle")}
         subtitle={t("subtitle")}
         actions={
@@ -176,6 +183,7 @@ export const UserDetailView = ({ id }: { id: string }) => {
 
   return (
     <Page
+      titleIcon={UserRound}
       title={user.fullName}
       subtitle={user.email}
       breadcrumb={[
@@ -237,25 +245,59 @@ export const UserDetailView = ({ id }: { id: string }) => {
         </div>
       )}
 
-      <FormProvider {...form}>
-        <form
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            handleSave();
-          }}
-        >
-          <UserFormFields
-            mode="edit"
-            email={user.email}
-            roleOptions={roleOptions}
-            canPickRole={canReadRoles && !rolesQuery.isError}
-            roleHint={roleHint}
-            systemUser={isSystemUser}
-            avatar={<UserAvatarSection user={user} canEdit={canEdit} />}
-          />
-        </form>
-      </FormProvider>
+      <div className="space-y-5">
+        <FormProvider {...form}>
+          <form
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSave();
+            }}
+          >
+            <UserFormFields
+              mode="edit"
+              email={user.email}
+              roleOptions={roleOptions}
+              canPickRole={canReadRoles && !rolesQuery.isError}
+              roleHint={roleHint}
+              systemUser={isSystemUser}
+              avatar={<UserAvatarSection user={user} canEdit={canEdit} />}
+            />
+          </form>
+        </FormProvider>
+        <UserAiPermissionsSection key={id} id={id} />
+      </div>
+    </Page>
+  );
+};
+
+export const UserDetailView = ({ id }: { id: string }) => {
+  const { can } = usePermissions();
+  const t = useTranslations("users");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+  if (can("User.Read")) return <UserProfileDetailView key={id} id={id} />;
+  return (
+    <Page
+      title={t("aiPermissions.title")}
+      titleIcon={Bot}
+      breadcrumb={[
+        { label: t("title"), href: can("User.ReadAll") ? PATHS.USERS.ROOT : undefined },
+        { label: t("aiPermissions.title") },
+      ]}
+      actions={
+        can("User.ReadAll") ? (
+          <AppButton
+            variant="outline"
+            leftIcon={<ArrowLeft className="size-4" />}
+            onClick={() => router.push(PATHS.USERS.ROOT)}
+          >
+            {tCommon("back")}
+          </AppButton>
+        ) : undefined
+      }
+    >
+      <UserAiPermissionsSection key={id} id={id} />
     </Page>
   );
 };

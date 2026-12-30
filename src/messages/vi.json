@@ -2337,6 +2337,20 @@
     "actions": {
       "enable": "Kích hoạt lại",
       "disable": "Khoá"
+    },
+    "aiPermissions": {
+      "title": "Quyền Trợ Lý AI",
+      "save": "Lưu quyền AI",
+      "noChat": "Vai trò của tài khoản này chưa có quyền Chat với trợ lý AI. Bạn vẫn có thể cấu hình trước các quyền bên dưới.",
+      "superAdmin": "Tài khoản quản trị tối cao có toàn bộ quyền Trợ lý AI. Các quyền này chỉ để xem.",
+      "codes": {
+        "ReadCompanyDocument": "AI đọc Kho Tài Liệu Công Ty",
+        "ReadProjectContract": "AI đọc Hợp đồng & Phụ lục dự án",
+        "ReadProjectDelivery": "AI đọc SoW & Biên bản nghiệm thu dự án",
+        "ReadAllProjects": "AI đọc tài liệu tất cả dự án",
+        "ReadAccountingDocument": "AI đọc Hồ sơ kế toán",
+        "SendEmail": "AI gửi email"
+      }
     }
   },
   "saas": {
@@ -4244,7 +4258,7 @@
       "hints": {
         "documentActive": "Tắt thì tài liệu không hiện ở màn Tổng Quan - Tài Liệu.",
         "folderActive": "Tắt thì thư mục không hiện ở màn Tổng Quan - Tài Liệu.",
-        "file": "Tối đa 500 MB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG/WebP, TXT, MD.",
+        "file": "Tối đa 1,5 GB. Nhận PDF, Word, Excel, PowerPoint, ảnh PNG/JPG/WebP, video MP4, TXT, MD.",
         "sharePointFile": "File “{name}” do SharePoint quản lý nên không thay ở đây; chỉ sửa được thông tin bên trên.",
         "sharePointFolder": "Thư mục đồng bộ từ SharePoint: tên và vị trí do SharePoint quyết định, các thiết lập còn lại được giữ sau mỗi lần đồng bộ."
       },
@@ -4273,7 +4287,7 @@
         "noFolderPermission": "Bạn chưa có quyền thêm thư mục nên chỉ tải được từng file.",
         "issue": {
           "type": "Định dạng không hỗ trợ, sẽ bỏ qua",
-          "size": "File trống hoặc quá 500 MB, sẽ bỏ qua"
+          "size": "File trống hoặc quá 1,5 GB, sẽ bỏ qua"
         }
       },
       "icons": {
@@ -4669,6 +4683,7 @@
       "excelCut": "Bản xem nhanh chỉ hiện {rows} dòng và {columns} cột đầu, không có màu và biểu đồ. Bấm Tải về để xem đầy đủ.",
       "excelEmpty": "Sheet này không có số liệu để hiện. Bấm Tải về để xem đầy đủ.",
       "reload": "Tải lại",
+      "videoFailed": "Không phát được video này trên trình duyệt. Bấm Tải lại để thử lại, hoặc Tải về để mở trên máy.",
       "downloadOnly": "Định dạng hoặc dung lượng này không hỗ trợ xem trực tiếp. Bấm Tải xuống để mở trên máy."
     }
   },
@@ -4896,7 +4911,7 @@
       "folderDeleted": "Đã xoá thư mục."
     },
     "documents": {
-      "fileSizeLimit": "Dung lượng file phải lớn hơn 0 và không vượt quá 500 MB.",
+      "fileSizeLimit": "Dung lượng file phải lớn hơn 0 và không vượt quá 1,5 GB.",
       "documentAdded": "Đã thêm tài liệu.",
       "documentUpdated": "Đã cập nhật tài liệu.",
       "documentDeleted": "Đã xoá tài liệu.",
@@ -5107,7 +5122,9 @@
       "passwordMustBeAtLeast8Characters": "Mật khẩu tối thiểu 8 ký tự.",
       "requiresUppercaseLowercaseNumberAndSpecialCharacter": "Cần chữ hoa, chữ thường, số, ký tự đặc biệt; không chứa khoảng trắng.",
       "confirmThePassword": "Vui lòng xác nhận mật khẩu.",
-      "theConfirmationPasswordDoesNotMatch": "Mật khẩu xác nhận không khớp."
+      "theConfirmationPasswordDoesNotMatch": "Mật khẩu xác nhận không khớp.",
+      "aiPermissionsUpdated": "Đã cập nhật quyền Trợ lý AI.",
+      "invalidAiPermissionsResponse": "Dữ liệu quyền Trợ lý AI không hợp lệ. Vui lòng tải lại hoặc liên hệ quản trị viên."
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "Số tiền phải là số nguyên từ 0 đến 1.000 tỷ đồng.",
@@ -5307,7 +5324,8 @@
     },
     "users": {
       "loadingUserInformation": "Đang tải thông tin người dùng...",
-      "loadingUserList": "Đang tải danh sách người dùng..."
+      "loadingUserList": "Đang tải danh sách người dùng...",
+      "loadingAiPermissions": "Đang tải quyền Trợ lý AI"
     }
   },
   "documentLibraryPicker": {

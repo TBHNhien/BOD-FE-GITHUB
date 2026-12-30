@@ -12,7 +12,10 @@ export default async function UserDetailPage({ params }: UserDetailPageProps) {
   const fallback = <UserFormPageSkeleton />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("User", "Read")]} loadingFallback={fallback}>
+    <PolicyGuard
+      policies={[buildPolicy("User", "Read"), buildPolicy("User", "Update")]}
+      loadingFallback={fallback}
+    >
       <Suspense fallback={fallback}>
         <UserDetailView id={id} />
       </Suspense>

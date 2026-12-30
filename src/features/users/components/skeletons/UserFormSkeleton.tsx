@@ -1,3 +1,7 @@
+"use client";
+
+import { usePermissions } from "@/shared/auth/use-permissions";
+import { UserAiPermissionsSkeleton } from "./UserAiPermissionsSkeleton";
 import type { ReactNode } from "react";
 import { PageSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
 
@@ -50,11 +54,18 @@ export const UserFormSkeleton = ({ hasAvatar = false }: { hasAvatar?: boolean })
 );
 
 /** Fallback cấp route cho màn chi tiết và màn tạo người dùng: breadcrumb + tiêu đề + 3 nút + form. */
-export const UserFormPageSkeleton = () => (
-  <div className="space-y-6">
-    <Skeleton className="h-4 w-48" />
-    <PageSkeleton actions={3}>
-      <UserFormSkeleton />
-    </PageSkeleton>
-  </div>
-);
+export const UserFormPageSkeleton = ({ isCreate = false }: { isCreate?: boolean }) => {
+  const { can } = usePermissions();
+  const aiOnly = !isCreate && !can("User.Read");
+  return (
+    <div className="space-y-6">
+      <Skeleton className="h-4 w-48" />
+      <PageSkeleton withIcon={!isCreate} actions={aiOnly ? Number(can("User.ReadAll")) : 3}>
+        <div className="space-y-5">
+          {!aiOnly && <UserFormSkeleton hasAvatar={!isCreate} />}
+          {!isCreate && <UserAiPermissionsSkeleton canUpdate={can("User.Update")} />}
+        </div>
+      </PageSkeleton>
+    </div>
+  );
+};
