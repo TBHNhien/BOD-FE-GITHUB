@@ -332,6 +332,13 @@ export const resolveNavHref = (
   return tab?.href ?? item.href;
 };
 
+/** Màn mở đầu tiên: Điều Hành nếu có quyền, không thì màn đầu tiên trên menu mà tài khoản xem được. */
+export const resolveHomeHref = (can: (policy: PolicyCode) => boolean): string => {
+  if (can("Dashboard.ExecutiveRead")) return PATHS.HOME;
+  const first = APP_NAVIGATION.find((item) => !item.hidden && item.policies?.some(can));
+  return first ? resolveNavHref(first, can) : PATHS.HOME;
+};
+
 /** Menu con chỉ hiện khi có quyền (menu con không khai báo `tabs`/`policy` → luôn hiện). */
 export const isNavChildVisible = (
   child: NavigationChild,

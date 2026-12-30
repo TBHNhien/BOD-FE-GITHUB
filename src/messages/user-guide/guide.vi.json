@@ -1417,16 +1417,19 @@
               "chart": "list",
               "input": [
                 "Cấu Hình Hệ Thống → Quản Lý Dự Án → MebiOS → Tạo sản phẩm hoặc Chi tiết sản phẩm → Logo Sản Phẩm / Tài Liệu Sản Phẩm.",
-                "Thêm tài liệu: Loại tài liệu, Tên tài liệu (bắt buộc, tối đa 255 ký tự), Ngày tài liệu, Ghi chú (tối đa 2000 ký tự), Cho phép AI đọc tài liệu và Chọn tệp."
+                "Thêm tài liệu có hai nguồn: Từ thiết bị (tệp tối đa 20 MB) hoặc Từ hệ thống (Kho Công Ty, chỉ tài liệu nhập tay đang hoạt động, tối đa 50 tài liệu mỗi lần). Nguồn hệ thống chỉ chọn tài liệu, Loại tài liệu, Ngày tài liệu và Cho phép AI đọc tài liệu dùng chung; không nhập Tên tài liệu hoặc Ghi chú. Nguồn thiết bị giữ các trường tên và ghi chú như hiện tại."
               ],
               "formula": "Hiển thị trực tiếp tài liệu và logo đã lưu; không tính toán số liệu.",
               "calc": [
                 "Tài liệu chia thành Giới thiệu sản phẩm và Hợp đồng mẫu; mỗi nhóm có thể có nhiều tài liệu. Không phụ thuộc bộ lọc kỳ báo cáo.",
-                "Mỗi lần thêm một tài liệu gắn một tệp: tải tệp private lên trước rồi lưu thông tin. Hỗ trợ PDF, Word, Excel, PowerPoint, CSV và ảnh; tối đa 20 MB/tệp, tên tệp tối đa 255 ký tự.",
+                "Từ thiết bị: mỗi tài liệu gắn một tệp, tải tệp private lên trước rồi lưu thông tin. Hỗ trợ PDF, Word, Excel, PowerPoint, CSV và ảnh; tối đa 20 MB/tệp, tên tệp tối đa 255 ký tự.",
                 "Sửa có thể thay tệp; xóa Ngày tài liệu hoặc Ghi chú sẽ xóa giá trị đã lưu. Cho phép AI đọc tài liệu mặc định bật khi tạo mới. Xóa tài liệu là xóa mềm, tài liệu biến mất khỏi danh sách.",
                 "MebiOS → Chi tiết sản phẩm → Contract 360° chỉ hiển thị Tài Liệu Sản Phẩm (Giới thiệu sản phẩm) và Hợp đồng mẫu. Xem/tải tệp cần Product.Read; thêm/sửa/xóa tài liệu và tải/thay/xóa logo cần Product.Update.",
                 "Logo nhận PNG, JPG, WEBP, GIF tối đa 5 MB; hiển thị trên thẻ Danh Sách Sản Phẩm, thông tin sản phẩm ở màn nhập và Product 360°. Sản phẩm chưa có logo dùng biểu tượng mặc định.",
-                "Ở Tạo sản phẩm, chọn logo và thêm nhiều tài liệu vào danh sách chờ trước khi bấm Tạo. Nút Lưu vào danh sách chờ trong drawer chỉ thêm/sửa tài liệu chờ, chưa tải tệp lên. Khi tạo, hệ thống lưu sản phẩm trước rồi tải logo và từng tài liệu. Nếu lỗi sau khi sản phẩm đã tạo, giữ trang mở và bấm Thử lại tải tệp; hệ thống tiếp tục phần chưa xong, không tạo lại sản phẩm hoặc tài liệu đã lưu thành công. Chọn logo/tài liệu cần Product.Update bên cạnh Product.Create."
+                "Ở Tạo sản phẩm, chọn logo và thêm nhiều tài liệu vào danh sách chờ trước khi bấm Tạo. Nút Lưu vào danh sách chờ trong drawer chỉ thêm/sửa tài liệu chờ, chưa tải tệp lên. Khi tạo, hệ thống lưu sản phẩm trước rồi tải logo và từng tài liệu. Nếu lỗi sau khi sản phẩm đã tạo, giữ trang mở và bấm Thử lại tải tệp; hệ thống tiếp tục phần chưa xong, không tạo lại sản phẩm hoặc tài liệu đã lưu thành công. Chọn logo/tài liệu cần Product.Update bên cạnh Product.Create.",
+                "Từ hệ thống: tìm theo từ khóa, mở thư mục và chọn/bỏ chọn nhiều tài liệu; lựa chọn được giữ khi đổi trang hoặc từ khóa. Tên tài liệu được máy chủ lấy từ tài liệu gốc, không cần nhập lại tên hoặc ghi chú. Máy chủ sao chép tệp sang kho riêng của sản phẩm; sửa hoặc xóa bản gốc không đổi bản đã gắn. Cần Product.Update và quyền xem Kho Công Ty (Document.ReadAll); máy chủ kiểm tra cấp bảo mật từng tài liệu.",
+                "Xem trước và Tải xuống xin liên kết mới qua phiên đăng nhập. PDF/ảnh của sản phẩm trên Azure mở trực tiếp từ kho, hỗ trợ file lớn đến 500 MB theo hợp đồng API; liên kết có hạn 15 phút, bấm Tải lại trong khung xem để xin lại. Word/Excel đến 20 MB giữ trình xem hiện có; định dạng khác hoặc file Office lớn hơn hiện nút tải xuống. Khi không có Azure, hệ thống dùng luồng file dự phòng.",
+                "Ở Tạo sản phẩm, tài liệu từ kho được giữ trong danh sách chờ và chỉ sao chép sau khi có ID sản phẩm. Lần thử tiếp theo bỏ qua batch đã thành công. Nếu mất kết nối hoặc máy chủ lỗi khiến chưa xác định kết quả, hệ thống không gửi lại batch đó; bấm Kiểm tra tài liệu sản phẩm trước khi thêm lại. Một batch lỗi kiểm tra dữ liệu/quyền được giữ để sửa hoặc kiểm tra lại."
               ],
               "example": {
                 "inputs": [
@@ -1440,7 +1443,7 @@
                 ]
               },
               "notes": [
-                "Tệp lưu private, tải qua phiên đăng nhập; không dùng liên kết /files công khai."
+                "Tệp vẫn private. Máy chủ cấp URL SAS chỉ đọc có hạn cho Azure; khi không có Azure, nội dung đi qua BFF có xác thực. Việc sao chép, cấp quyền và quyền AI của bản sao do máy chủ xử lý."
               ]
             }
           ]

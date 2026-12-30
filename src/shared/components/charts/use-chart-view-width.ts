@@ -25,3 +25,30 @@ export const useChartViewWidth = (ref: RefObject<SVGSVGElement | null>) => {
 
   return viewWidth;
 };
+
+/** Dưới mức này (thẻ trên điện thoại) chữ trong SVG 640 bị thu quá nhỏ. */
+const COMPACT_BELOW = 420;
+
+/**
+ * Cho biểu đồ tự vẽ: thẻ hẹp thì 1 đơn vị viewBox = 1px thật (chữ giữ đúng cỡ),
+ * thẻ rộng giữ nguyên viewBox 640.
+ */
+export const useCompactChartWidth = (
+  ref: RefObject<SVGSVGElement | null>,
+  compactBelow = COMPACT_BELOW,
+) => {
+  const [viewWidth, setViewWidth] = useState(MAX_VIEW_WIDTH);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width > 0) setViewWidth(width < compactBelow ? width : MAX_VIEW_WIDTH);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, compactBelow]);
+
+  return { viewWidth, compact: viewWidth < compactBelow };
+};

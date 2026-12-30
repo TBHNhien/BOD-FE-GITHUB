@@ -1,18 +1,23 @@
 import type { SaasCategoryWritePayload } from "@/features/saas-categories";
 import type { ApiResponse } from "@/shared/types/api.type";
 import type { ProductDocumentFormValues } from "../schemas/product-document.schema";
-import type { CreateProductDocumentRequest } from "../types/product-document.type";
+import type {
+  CreateProductDocumentRequest,
+  ImportProductDocumentsFromCompanyRequest,
+} from "../types/product-document.type";
+import { toProductCompanyImport, toProductDocumentMetadata } from "./product-document.utils";
 import type { ProductUpsertPayload } from "../types/product.type";
 
 export interface PendingProductDocument {
   key: string;
-  file: File;
+  source: "device" | "library";
+  file: File | null;
   values: ProductDocumentFormValues;
 }
 export interface ProductCreateProgress {
   productId?: number;
   logoSaved?: boolean;
-  documents: Record<string, { fileAttachmentId?: number; saved?: boolean }>;
+  documents: Record<string, { fileAttachmentId?: number; saved?: boolean; uncertain?: boolean }>;
   /** key gói dịch vụ đã tạo xong, để bấm thử lại không tạo trùng. */
   packages?: Record<string, boolean>;
 }
@@ -28,6 +33,10 @@ interface ProductCreateApi {
     files: readonly File[],
     operationId: string,
   ) => Promise<ApiResponse<{ files: { fileAttachmentId: number }[] }>>;
+  importDocuments: (
+    id: number,
+    payload: ImportProductDocumentsFromCompanyRequest,
+  ) => Promise<ApiResponse<unknown>>;
   document: (id: number, payload: CreateProductDocumentRequest) => Promise<ApiResponse<unknown>>;
   package: (payload: SaasCategoryWritePayload) => Promise<ApiResponse<unknown>>;
 }
@@ -42,6 +51,7 @@ export const createProductWithAssets = async (options: {
   api: ProductCreateApi;
   onCreated: () => void;
   uploadFailedMessage?: string;
+  importUncertainMessage?: string;
 }): Promise<ApiResponse<unknown>> => {
   const { progress, api } = options;
   if (progress.productId == null) {
@@ -59,6 +69,29 @@ export const createProductWithAssets = async (options: {
   for (const draft of options.documents) {
     const item = (progress.documents[draft.key] ??= {});
     if (item.saved) continue;
+    const uncertain = (): ApiResponse<unknown> => ({
+      result: false,
+      statusCode: 0,
+      data: null,
+      message: options.importUncertainMessage ?? "labels.products.importOutcomeUnknown",
+    });
+    if (item.uncertain) return uncertain();
+    if (draft.source === "library") {
+      item.uncertain = true;
+      let imported: ApiResponse<unknown>;
+      try {
+        imported = await api.importDocuments(id, toProductCompanyImport(draft.values));
+      } catch {
+        return uncertain();
+      }
+      if (!imported.result && (imported.statusCode >= 500 || !imported.statusCode))
+        return uncertain();
+      item.uncertain = false;
+      if (!imported.result) return imported;
+      item.saved = true;
+      continue;
+    }
+    if (!draft.file) throw new Error(options.uploadFailedMessage ?? "labels.products.uploadFailed");
     if (item.fileAttachmentId == null) {
       const staged = await api.upload(id, [draft.file], draft.key);
       if (!staged.result) return staged;
@@ -68,10 +101,7 @@ export const createProductWithAssets = async (options: {
       item.fileAttachmentId = file.fileAttachmentId;
     }
     const saved = await api.document(id, {
-      ...draft.values,
-      displayName: draft.values.displayName.trim(),
-      documentDate: draft.values.documentDate || null,
-      notes: draft.values.notes.trim() || null,
+      ...toProductDocumentMetadata(draft.values),
       fileAttachmentId: item.fileAttachmentId,
     });
     if (!saved.result) return saved;

@@ -3,6 +3,8 @@ import { callApi, callBlob } from "@/shared/api/handle-api";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
   ProductDocument,
+  ImportProductDocumentsFromCompanyRequest,
+  ProductDocumentDownloadUrlResponse,
   ProductDocumentFile,
   ProductDocumentType,
   CreateProductDocumentRequest,
@@ -49,3 +51,23 @@ export const uploadProductLogo = (id: Id, file: File) => {
 };
 export const deleteProductLogo = (id: Id) =>
   callApi<null>(ApiRouters.PRODUCTS.LOGO(id), undefined, "delete");
+
+export const importProductDocumentsFromCompany = (
+  id: Id,
+  payload: ImportProductDocumentsFromCompanyRequest,
+) =>
+  callApi<ProductDocument[]>(ApiRouters.PRODUCTS.DOCUMENTS_FROM_COMPANY(id), payload, "post", {
+    retry: 0,
+  });
+export const getProductDocumentDownloadUrl = (
+  id: Id,
+  fileId: Id,
+  inline = false,
+  options?: RequestOptions,
+) =>
+  callApi<ProductDocumentDownloadUrlResponse>(
+    ApiRouters.PRODUCTS.DOCUMENT_FILE_DOWNLOAD_URL(id, fileId),
+    { inline },
+    "get",
+    options,
+  );

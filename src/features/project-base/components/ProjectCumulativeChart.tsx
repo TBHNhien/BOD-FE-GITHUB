@@ -1,12 +1,14 @@
 "use client";
 
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useCompactChartWidth } from "@/shared/components";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { niceAxisMax } from "@/shared/utils/chart-axis.utils";
+import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import { formatBillionValue } from "@/shared/utils/format.utils";
 
-const WIDTH = 640;
 const HEIGHT = 260;
 // Có tên trục đứng → PAD.top >= 44 (luật Vertical Axis Clearance).
 const PAD = { left: 52, right: 16, top: 44, bottom: 64 };
@@ -53,7 +55,11 @@ export const ProjectCumulativeChart = ({
     ...points.flatMap((p) => [p.cost ?? 0, p.collected ?? 0]),
   );
   const ceiling = niceAxisMax(maxVal);
-  const plotW = WIDTH - PAD.left - PAD.right;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const { viewWidth, compact } = useCompactChartWidth(svgRef);
+  const tickClass = compact ? "text-xs" : "text-base";
+  const titleClass = compact ? "text-xs" : "text-sm";
+  const plotW = viewWidth - PAD.left - PAD.right;
   const plotH = HEIGHT - PAD.top - PAD.bottom;
   const step = plotW / Math.max(1, points.length);
   const groupW = Math.min(step * 0.72, 40);
@@ -65,7 +71,8 @@ export const ProjectCumulativeChart = ({
   return (
     <div className="@container">
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        ref={svgRef}
+        viewBox={`0 0 ${viewWidth} ${HEIGHT}`}
         role="img"
         aria-label={ariaLabel}
         className="mx-auto h-auto w-full max-w-2xl overflow-visible"
@@ -74,7 +81,7 @@ export const ProjectCumulativeChart = ({
           <g key={tick}>
             <line
               x1={PAD.left}
-              x2={WIDTH - PAD.right}
+              x2={viewWidth - PAD.right}
               y1={toY(tick)}
               y2={toY(tick)}
               stroke="var(--border)"
@@ -84,21 +91,26 @@ export const ProjectCumulativeChart = ({
               x={PAD.left - 6}
               y={toY(tick) + 5}
               textAnchor="end"
-              className="fill-muted-foreground text-base tabular-nums"
+              className={cn("fill-muted-foreground tabular-nums", tickClass)}
             >
               {formatBillionValue(Math.round(tick * 1000) / 1000)}
             </text>
           </g>
         ))}
 
-        <text x={0} y={16} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        <text
+          x={0}
+          y={16}
+          textAnchor="start"
+          className={cn("fill-foreground font-semibold", titleClass)}
+        >
           {tAxis("billionVnd")}
         </text>
         <text
-          x={(PAD.left + WIDTH - PAD.right) / 2}
+          x={(PAD.left + viewWidth - PAD.right) / 2}
           y={HEIGHT - 6}
           textAnchor="middle"
-          className="fill-foreground text-sm font-semibold"
+          className={cn("fill-foreground font-semibold", titleClass)}
         >
           {tAxis("month")}
         </text>
@@ -172,9 +184,9 @@ export const ProjectCumulativeChart = ({
                 x={cx}
                 y={HEIGHT - 40}
                 textAnchor="middle"
-                className="fill-muted-foreground text-base"
+                className={cn("fill-muted-foreground", tickClass)}
               >
-                {point.label}
+                {!compact || step >= 28 || (points.length - 1 - i) % 2 === 0 ? point.label : ""}
               </text>
             </g>
           );
@@ -183,7 +195,7 @@ export const ProjectCumulativeChart = ({
         {valueY !== null && (
           <line
             x1={PAD.left}
-            x2={WIDTH - PAD.right}
+            x2={viewWidth - PAD.right}
             y1={valueY}
             y2={valueY}
             stroke="var(--foreground)"
@@ -192,7 +204,13 @@ export const ProjectCumulativeChart = ({
             strokeWidth={1.5}
           />
         )}
-        <line x1={PAD.left} x2={WIDTH - PAD.right} y1={baseY} y2={baseY} stroke="var(--border)" />
+        <line
+          x1={PAD.left}
+          x2={viewWidth - PAD.right}
+          y1={baseY}
+          y2={baseY}
+          stroke="var(--border)"
+        />
       </svg>
 
       {/* Thẻ đủ rộng: một hàng. Thẻ hẹp (một hàng sẽ phải cuộn ngang): 2×2. */}

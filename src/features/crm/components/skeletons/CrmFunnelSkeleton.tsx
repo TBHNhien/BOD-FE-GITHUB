@@ -41,7 +41,10 @@ const FunnelShape = () => (
 
 const TrendShape = () => (
   <div className="flex flex-col gap-4">
-    <ChartSkeleton bars={12} className="mx-auto aspect-[640/290] w-full max-w-2xl" />
+    <ChartSkeleton
+      bars={12}
+      className="mx-auto h-72.5 w-full max-w-2xl sm:aspect-[640/290] sm:h-auto"
+    />
     <div className="border-border grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-3">
       {times(3).map((idx) => (
         <div key={idx} className="flex items-center justify-between gap-2 py-1">

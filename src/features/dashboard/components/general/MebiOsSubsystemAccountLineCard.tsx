@@ -3,7 +3,13 @@
 import { useId, useState } from "react";
 import { Layers } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AnimatedNumber, DonutLegend, SectionCard, useChartReveal } from "@/shared/components";
+import {
+  AnimatedNumber,
+  DonutLegend,
+  SectionCard,
+  useChartReveal,
+  useCompactChartWidth,
+} from "@/shared/components";
 import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { buildAreaPath, niceAxisMax, polylineLength } from "@/shared/utils/chart-axis.utils";
 import { cn } from "@/shared/utils/cn";
@@ -26,7 +32,6 @@ export interface SubsystemAccountSeries {
 const W = 640;
 const H = 276;
 const PAD = { left: 46, right: 20, top: 44, bottom: 52 } as const;
-const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
 const getDefaultMonths = () => Array.from({ length: 12 }, (_, i) => formatMonthShort(i + 1));
@@ -99,21 +104,26 @@ export const MebiOsSubsystemAccountLineCard = ({
     monthLabels.length > 0 ? monthLabels.map((label) => tm(label)) : getDefaultMonths();
   const dataSignature = coloredSeries.map((s) => `${s.key}:${s.monthlyCounts.join(",")}`).join("|");
   const { ref: svgRef, revealed } = useChartReveal<SVGSVGElement>(dataSignature);
+  const { viewWidth, compact } = useCompactChartWidth(svgRef, W);
+  const plotW = viewWidth - PAD.left - PAD.right;
 
   const maxVal = Math.max(0, ...coloredSeries.flatMap((s) => s.monthlyCounts));
   const hasAnyPoint = maxVal > 0;
   const ceiling = niceAxisMax(maxVal, { integer: true });
   const n = Math.max(1, months.length);
-  const xAt = (i: number) => (n === 1 ? PAD.left + PLOT_W / 2 : PAD.left + (PLOT_W * i) / (n - 1));
+  const xAt = (i: number) => (n === 1 ? PAD.left + plotW / 2 : PAD.left + (plotW * i) / (n - 1));
   const yAt = (ratio: number) => PAD.top + (1 - ratio) * PLOT_H;
   const baseY = yAt(0);
-  const stepW = n > 1 ? PLOT_W / (n - 1) : PLOT_W;
+  const stepW = n > 1 ? plotW / (n - 1) : plotW;
+  // Thẻ hẹp: nhãn tháng cách một để không dính nhau.
+  const showMonthLabel = (i: number) =>
+    !compact || stepW >= 28 || (months.length - 1 - i) % 2 === 0;
 
   const hoveredIdx = hoverState.visible && hoverState.idx < months.length ? hoverState.idx : null;
   const displayIdx = Math.min(hoverState.idx, Math.max(0, months.length - 1));
   const isTipVisible = hasAnyPoint && hoveredIdx !== null && months.length > 0;
   const activeX = months.length > 0 ? xAt(displayIdx) : PAD.left;
-  const activeXPct = (activeX / W) * 100;
+  const activeXPct = (activeX / viewWidth) * 100;
   const isRightHalf = displayIdx >= months.length / 2;
   const bandW = Math.min(stepW * 0.52, 26);
 
@@ -135,7 +145,7 @@ export const MebiOsSubsystemAccountLineCard = ({
         <div className="relative mx-auto w-full max-w-2xl">
           <svg
             ref={svgRef}
-            viewBox={`0 0 ${W} ${H}`}
+            viewBox={`0 0 ${viewWidth} ${H}`}
             role="group"
             aria-label={t("title")}
             className="mx-auto h-auto w-full overflow-visible"
@@ -169,7 +179,7 @@ export const MebiOsSubsystemAccountLineCard = ({
                 <g key={i}>
                   <line
                     x1={PAD.left}
-                    x2={W - PAD.right}
+                    x2={viewWidth - PAD.right}
                     y1={yAt(ratio)}
                     y2={yAt(ratio)}
                     stroke="var(--border)"
@@ -314,7 +324,7 @@ export const MebiOsSubsystemAccountLineCard = ({
                       isHovered ? "fill-foreground font-semibold" : "fill-muted-foreground",
                     )}
                   >
-                    {label}
+                    {showMonthLabel(i) ? label : ""}
                   </text>
                   {hasAnyPoint && (
                     <rect
@@ -340,7 +350,7 @@ export const MebiOsSubsystemAccountLineCard = ({
             })}
 
             <text
-              x={PAD.left + PLOT_W / 2}
+              x={PAD.left + plotW / 2}
               y={H - 8}
               textAnchor="middle"
               className="fill-muted-foreground text-xs font-medium"

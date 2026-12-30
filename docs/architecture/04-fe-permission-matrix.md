@@ -255,6 +255,8 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 ## Tổng quan — `/`
 
+Thiếu `Dashboard.ExecutiveRead` thì `/` tự chuyển sang màn đầu tiên trên menu trái mà tài khoản xem được (`HomeRedirect` + `resolveHomeHref`). Không có quyền màn nào thì vẫn báo không có quyền.
+
 | Thao tác                          | API                                               | Policy                                           |
 | --------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
 | Toàn bộ dashboard điều hành       | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead`                        |
@@ -436,6 +438,12 @@ Menu/route/CTA sử dụng ba quyền độc lập này. `Aop.Update` nằm tron
 
 Kế Hoạch AOP là menu riêng thuộc Cấu Hình Hệ Thống, ngang cấp Nhập Số Liệu; `/aop-plans` không còn là tab của nhóm Nhập Số Liệu. Menu riêng tiếp tục yêu cầu `Aop.Read`.
 
-### Bộ chọn tài liệu có sẵn trong form sản phẩm (UI, 29/12/2026)
+### Bộ chọn tài liệu công ty trong form sản phẩm (30/12/2026)
 
-Hai nguồn dùng chung form tạo/sửa tài liệu sản phẩm. Tab Từ hệ thống dùng `DocumentLibraryPicker` qua public barrel `@/features/documents`; chỉ đọc cây `GET /api/document-folders/tree` và danh sách `GET /api/documents` khi có `Document.ReadAll` và tab đang mở. Cây dùng thư mục hoạt động, hiển thị các cấp và số đếm BE trả về; chỉ tải tệp trực tiếp khi mở thư mục (`includeSubFolders=false`), phân trang riêng từng thư mục. Tìm kiếm giữ các nhánh cha của tài liệu khớp trên trang kết quả. Không có quyền thì hiện thông báo, không gọi API. Giữ quyền ghi từ thiết bị theo Product hiện có. Nguồn hệ thống mới cho tìm/chọn ở UI; nút lưu và submit bị chặn ở cả hai form cho đến khi xác nhận hợp đồng BE gắn tài liệu thư viện vào sản phẩm. Không tải lại tệp, không chuyển document id thành fileAttachmentId, không gọi API ghi ở chế độ này.
+| Thao tác                                   | Endpoint                                                                                         | Quyền                                                          | Thiếu quyền                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- |
+| Duyệt cây / tìm tài liệu trong Kho Công Ty | `GET /api/document-folders/tree?isActive=true`, `GET /api/documents?source=MANUAL&isActive=true` | `Document.ReadAll` theo luồng kho hiện tại; BE lọc AccessLevel | Không gọi API, hiện thông báo thiếu quyền               |
+| Gắn 1–50 tài liệu công ty vào sản phẩm     | `POST /api/products/{id}/documents/from-company`                                                 | `Product.Update`; BE kiểm tra AccessLevel từng tài liệu        | Ẩn thao tác ghi; trang tạo còn yêu cầu `Product.Create` |
+| Xem / tải qua SAS hoặc stream dự phòng     | `GET /api/products/{id}/document-files/{fileId}/download-url?inline=true/false`                  | `Product.Read`                                                 | Không hiển thị thao tác xem/tải                         |
+
+Bộ chọn dùng public barrel `@/features/documents`, giữ lựa chọn và metadata xuyên phân trang/tìm kiếm. Cả truy vấn theo thư mục và tìm kiếm đều gửi `source=MANUAL&isActive=true`; không suy ra fileAttachmentId từ companyDocumentId. Ngày và quyền AI chung áp dụng cho batch. Nguồn hệ thống không nhập tên/ghi chú; mỗi item chỉ gửi companyDocumentId và BE lấy tên tài liệu nguồn. BE copy server-side, không tải lại file. Tạo sản phẩm mới gửi batch sau khi có ID. POST import tắt tự retry mạng; batch đã thành công được bỏ qua khi tiếp tục phần khác. Batch mất kết nối/5xx được giữ trạng thái chưa xác định để kiểm tra danh sách trước khi thêm lại. Các điểm BE chưa xác nhận ghi tại [FE_PRODUCT_DOCUMENTS_IMPLEMENTATION.md](FE_PRODUCT_DOCUMENTS_IMPLEMENTATION.md).

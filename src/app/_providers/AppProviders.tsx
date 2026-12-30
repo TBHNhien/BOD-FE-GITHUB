@@ -11,6 +11,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { PointerClickRipple } from "../_components/PointerClickRipple";
 import { ActiveLocaleSync } from "./ActiveLocaleSync";
+import { LocaleSwitchProvider } from "./LocaleSwitchProvider";
 
 export const AppProviders = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
@@ -29,15 +30,17 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <QueryClientProvider client={queryClient}>
-        <NuqsAdapter>
-          <TooltipProvider delayDuration={200}>
-            <ConfirmProvider>
-              <ActiveLocaleSync>{children}</ActiveLocaleSync>
-              <Toaster richColors position="top-right" />
-              <PointerClickRipple />
-            </ConfirmProvider>
-          </TooltipProvider>
-        </NuqsAdapter>
+        <LocaleSwitchProvider>
+          <NuqsAdapter>
+            <TooltipProvider delayDuration={200}>
+              <ConfirmProvider>
+                <ActiveLocaleSync>{children}</ActiveLocaleSync>
+                <Toaster richColors position="top-right" />
+                <PointerClickRipple />
+              </ConfirmProvider>
+            </TooltipProvider>
+          </NuqsAdapter>
+        </LocaleSwitchProvider>
         {ENV.IS_LOCAL && <ReactQueryDevtools initialIsOpen={false} />}
       </QueryClientProvider>
     </ThemeProvider>

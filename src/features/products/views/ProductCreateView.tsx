@@ -31,6 +31,7 @@ import {
 } from "../utils/product-create-workflow";
 import {
   createProductDocument,
+  importProductDocumentsFromCompany,
   uploadProductDocumentFiles,
   uploadProductLogo,
 } from "../services/product-document.service";
@@ -72,6 +73,7 @@ export const ProductCreateView = () => {
       createProductWithAssets({
         progress: progress.current,
         uploadFailedMessage: tDocuments("uploadFailed"),
+        importUncertainMessage: tDocuments("importOutcomeUnknown"),
         payload: {
           ...toProductUpsertPayload(values, { includePartners: true }),
           ...(values.initialCost != null && values.initialCost !== ""
@@ -91,6 +93,7 @@ export const ProductCreateView = () => {
           logo: uploadProductLogo,
           upload: uploadProductDocumentFiles,
           document: createProductDocument,
+          importDocuments: importProductDocumentsFromCompany,
           package: createSaasCategory,
         },
         onCreated: () => {
@@ -177,12 +180,23 @@ export const ProductCreateView = () => {
     >
       <div className="space-y-4">
         {createdId != null && !isPending && !completed && (
-          <p
-            role="status"
-            className="border-warning/50 bg-warning-soft text-foreground rounded-2xl border p-4 text-sm"
-          >
-            {tProducts("assetsIncomplete")}
-          </p>
+          <div className="space-y-4">
+            <p
+              role="status"
+              className="border-warning/50 bg-warning-soft text-foreground rounded-2xl border p-4 text-sm"
+            >
+              {tProducts("assetsIncomplete")}
+            </p>
+            {can("Product.Read") && (
+              <AppButton
+                type="button"
+                variant="outline"
+                onClick={() => router.push(PATHS.PRODUCTS.DETAIL(createdId))}
+              >
+                {tDocuments("checkProductDocuments")}
+              </AppButton>
+            )}
+          </div>
         )}
         {canUpload && (
           <LogoUploadField

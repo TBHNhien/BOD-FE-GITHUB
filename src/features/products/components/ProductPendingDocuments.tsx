@@ -34,21 +34,29 @@ export const ProductPendingDocuments = ({
   const [file, setFile] = useState<File | null>(null);
   const form = useForm<ProductDocumentFormValues>({
     resolver: zodResolver(
-      makeProductDocumentSchema({
-        nameRequired: t("nameRequired"),
-        nameTooLong: t("nameTooLong"),
-        notesTooLong: t("notesTooLong"),
-      }),
+      makeProductDocumentSchema(
+        {
+          nameRequired: t("nameRequired"),
+          nameTooLong: t("nameTooLong"),
+          notesTooLong: t("notesTooLong"),
+          selectionRequired: t("selectionRequired"),
+        },
+        source,
+      ),
     ),
     defaultValues: PRODUCT_DOCUMENT_DEFAULTS,
   });
   const { submitForm, isPending } = useFormAction<ProductDocumentFormValues, null>({
     form,
     action: async (values) => {
-      if (source === "library") throw new Error(t("libraryUiHint"));
       if (disabled) throw new Error(common("readOnlyBanner"));
-      if (!file) throw new Error(t("fileRequired"));
-      const draft = { key: editor?.key ?? crypto.randomUUID(), values, file };
+      if (source === "device" && !file) throw new Error(t("fileRequired"));
+      const draft = {
+        key: editor?.key ?? crypto.randomUUID(),
+        source,
+        values,
+        file: source === "device" ? file : null,
+      };
       onChange(
         editor ? items.map((item) => (item.key === editor.key ? draft : item)) : [...items, draft],
       );
@@ -57,7 +65,7 @@ export const ProductPendingDocuments = ({
     onSuccess: () => setEditor(undefined),
   });
   const open = (item: PendingProductDocument | null) => {
-    setSource("device");
+    setSource(item?.source ?? "device");
     form.reset(item?.values ?? PRODUCT_DOCUMENT_DEFAULTS);
     setFile(item?.file ?? null);
     setEditor(item);
@@ -87,9 +95,24 @@ export const ProductPendingDocuments = ({
                 .map((item) => (
                   <li key={item.key} className="min-w-0 space-y-3 py-3">
                     <p className="text-foreground text-sm font-semibold break-all">
-                      {item.values.displayName}
+                      {item.source === "library"
+                        ? t("selectedCount", { count: item.values.items.length })
+                        : item.values.displayName}
                     </p>
-                    <p className="text-muted-foreground text-sm break-all">{item.file.name}</p>
+                    {item.source === "library" &&
+                      item.values.items.map((document) => (
+                        <div key={document.companyDocumentId} className="space-y-1">
+                          <p className="text-foreground text-sm font-medium wrap-anywhere">
+                            {document.title}
+                          </p>
+                          <p className="text-muted-foreground text-sm break-all">
+                            {document.fileName}
+                          </p>
+                        </div>
+                      ))}
+                    {item.file && (
+                      <p className="text-muted-foreground text-sm break-all">{item.file.name}</p>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       <AppButton
                         type="button"
@@ -150,7 +173,7 @@ export const ProductPendingDocuments = ({
               type="submit"
               form="pending-product-document-form"
               loading={isPending}
-              disabled={disabled || source === "library"}
+              disabled={disabled}
             >
               {t("queueSave")}
             </AppButton>
@@ -162,7 +185,7 @@ export const ProductPendingDocuments = ({
             id="pending-product-document-form"
             onSubmit={(event) => {
               event.preventDefault();
-              if (!disabled && source === "device") submitForm();
+              if (!disabled && !isPending) submitForm();
             }}
           >
             <fieldset disabled={disabled || isPending} className="min-w-0 space-y-4">

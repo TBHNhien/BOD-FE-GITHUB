@@ -5,21 +5,20 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronRight, FileText, Folder, FolderOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import {
-  AppButton,
-  DataPagination,
-  ErrorState,
-  FilterToolbar,
-  StatusBadge,
-} from "@/shared/components";
+import { AppButton, DataPagination, ErrorState, FilterToolbar } from "@/shared/components";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { documentLibraryQueries } from "../queries/document-library.queries";
 import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
 import { DocumentLibraryPickerSkeleton } from "./skeletons/DocumentLibraryPickerSkeleton";
 
 interface SelectionProps {
-  value: CompanyDocument | null;
-  onSelect: (document: CompanyDocument) => void;
+  value?: CompanyDocument | null;
+  onSelect?: (document: CompanyDocument) => void;
+  selectedIds?: readonly number[];
+  onToggle?: (document: CompanyDocument) => void;
+  source?: CompanyDocument["source"];
+  maxSelection?: number;
+  disabled?: boolean;
 }
 
 /** Giữ đúng nhánh cha của các tài liệu tìm được, không tự tạo số đếm thư mục. */
@@ -38,12 +37,15 @@ const DocumentLeaf = ({
   document,
   value,
   onSelect,
+  selectedIds,
+  onToggle,
+  maxSelection = 50,
   disabled,
 }: SelectionProps & {
   document: CompanyDocument;
-  disabled: boolean;
 }) => {
   const t = useTranslations("documentLibraryPicker");
+  const selected = selectedIds ? selectedIds.includes(document.id) : value?.id === document.id;
   return (
     <li className="flex min-w-0 items-start gap-2 py-2 pl-10">
       <FileText aria-hidden className="text-muted-foreground mt-0.5 size-4 shrink-0" />
@@ -56,23 +58,25 @@ const DocumentLeaf = ({
           {document.fileType} · {formatFileSize(document.fileSize)}
         </p>
       </div>
-      {value?.id === document.id ? (
-        <StatusBadge tone="success">
-          <Check aria-hidden className="size-3.5" />
-          {t("selected")}
-        </StatusBadge>
-      ) : (
-        <AppButton
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={disabled}
-          aria-label={t("selectNamed", { name: document.title })}
-          onClick={() => onSelect(document)}
-        >
-          {t("select")}
-        </AppButton>
-      )}
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={
+          disabled ||
+          Boolean(!onToggle && selected) ||
+          Boolean(selectedIds && !selected && selectedIds.length >= maxSelection)
+        }
+        aria-pressed={Boolean(selected)}
+        aria-label={t(selected ? "removeNamed" : "selectNamed", { name: document.title })}
+        onClick={() => {
+          if (onToggle) onToggle(document);
+          else onSelect?.(document);
+        }}
+      >
+        {selected && <Check aria-hidden className="size-3.5" />}
+        {t(selected ? "selected" : "select")}
+      </AppButton>
     </li>
   );
 };
@@ -100,6 +104,7 @@ const FolderBranch = ({
   const expanded = isSearch || open;
   const query = useQuery({
     ...documentLibraryQueries.list({
+      source: selection.source,
       folderId: node.id,
       includeSubFolders: false,
       page,
@@ -174,8 +179,8 @@ const FolderBranch = ({
               <DocumentLeaf
                 key={document.id}
                 document={document}
-                disabled={searching || (!isSearch && query.isFetching)}
                 {...selection}
+                disabled={selection.disabled || searching || (!isSearch && query.isFetching)}
               />
             ))}
           </ul>
@@ -201,7 +206,7 @@ const FolderBranch = ({
   );
 };
 
-/** Bộ chọn một tài liệu theo cây thư mục; bên gọi chịu trách nhiệm lưu liên kết. */
+/** Bộ chọn tài liệu theo cây thư mục; bên gọi giữ lựa chọn xuyên trang và chịu trách nhiệm lưu. */
 export const DocumentLibraryPicker = (selection: SelectionProps) => {
   const t = useTranslations("documentLibraryPicker");
   const { can } = usePermissions();
@@ -211,6 +216,7 @@ export const DocumentLibraryPicker = (selection: SelectionProps) => {
   const tree = useQuery({ ...documentLibraryQueries.tree(true), enabled: canRead });
   const search = useQuery({
     ...documentLibraryQueries.list({
+      source: selection.source,
       q: q || undefined,
       page,
       pageSize: 10,
@@ -243,6 +249,14 @@ export const DocumentLibraryPicker = (selection: SelectionProps) => {
           setPage(1);
         }}
       />
+      {selection.selectedIds && (
+        <p role="status" className="text-muted-foreground text-xs tabular-nums">
+          {t("selectionCount", {
+            count: selection.selectedIds.length,
+            max: selection.maxSelection ?? 50,
+          })}
+        </p>
+      )}
       {loading && <DocumentLibraryPickerSkeleton />}
       {Boolean(error) && (
         <ErrorState

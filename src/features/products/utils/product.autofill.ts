@@ -49,4 +49,5 @@ export const buildProductDocumentAutofillValues = () => ({
   documentDate: "",
   notes: getRandomItem(PRODUCT_SAMPLE_DESCRIPTIONS),
   allowAiRead: true,
+  items: [],
 });

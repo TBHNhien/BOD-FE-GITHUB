@@ -1514,7 +1514,6 @@
       "sourceLabel": "文档来源",
       "fromDevice": "从设备上传",
       "fromLibrary": "从系统选择",
-      "libraryUiHint": "系统文档的保存功能正在完善。您可以搜索并选择文档以预览界面。",
       "title": "产品文档",
       "add": "添加文档",
       "createTitle": "添加产品文档",
@@ -1549,8 +1548,14 @@
       "empty": "暂无文档。",
       "aiEnabled": "AI可读取本文档",
       "aiDisabled": "AI不可读取本文档",
-      "pendingHint": "在此添加文档；文件将在创建产品时上传。",
-      "queueSave": "保存到待处理列表"
+      "pendingHint": "在此添加待处理文档；创建产品后将上传设备文件并复制公司文档。",
+      "queueSave": "保存到待处理列表",
+      "selectionRequired": "请选择 1 至 50 个不重复的文档。",
+      "selectedCount": "{count} 个公司文档",
+      "removeSelection": "取消选择",
+      "preview": "预览",
+      "checkProductDocuments": "检查产品文档",
+      "importOutcomeUnknown": "无法确定复制结果。请先检查产品文档，再决定是否重新导入，以免重复创建。"
     },
     "logo": {
       "title": "产品徽标",
@@ -4662,7 +4667,9 @@
       "downloadedOffice": "此文件类型无法预览，已下载。",
       "excelNote": "快速预览仅显示数据，不含颜色和图表。请点击“下载”查看完整文件。",
       "excelCut": "快速预览仅显示前 {rows} 行和前 {columns} 列，不含颜色和图表。请点击“下载”查看完整文件。",
-      "excelEmpty": "此工作表没有可显示的数据。请点击“下载”查看完整文件。"
+      "excelEmpty": "此工作表没有可显示的数据。请点击“下载”查看完整文件。",
+      "reload": "重新加载",
+      "downloadOnly": "此格式或文件大小不支持预览，请下载后在设备上打开。"
     }
   },
   "companyContacts": {
@@ -5259,7 +5266,10 @@
     },
     "products": {
       "loadingProductInformation": "正在加载产品信息...",
-      "loadingProductAnalytics": "正在加载产品分析..."
+      "loadingProductAnalytics": "正在加载产品分析...",
+      "importOutcomeUnknown": "无法确定复制结果。请先检查产品文档，再决定是否重新导入，以免重复创建。",
+      "uploadFailed": "上传未返回文件。",
+      "previewStorageFailed": "无法从存储加载文档，请重试。"
     },
     "projectBase": {
       "loadingProjectDetails": "正在加载项目详情...",
@@ -5313,6 +5323,8 @@
     "noPermission": "您没有浏览系统文档的权限。",
     "noResults": "未找到匹配的文档，请尝试其他关键词。",
     "empty": "系统中暂无文档。",
-    "total": "{count} 个文档"
+    "total": "{count} 个文档",
+    "selectionCount": "已选择 {count}/{max} 个文档",
+    "removeNamed": "取消选择 {name}"
   }
 }

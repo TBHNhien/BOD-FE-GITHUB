@@ -25,7 +25,7 @@ export const GeneralDashboardSkeleton = () => (
         {[0, 1].map((cardIdx) => (
           <SectionCardSkeleton key={cardIdx} headerRight className="h-full">
             <div className="flex flex-col gap-4 pt-1">
-              <ChartSkeleton bars={12} className="mx-auto aspect-[640/276] w-full max-w-2xl" />
+              <ChartSkeleton bars={12} className="mx-auto h-69 w-full max-w-2xl" />
               <div className="border-border divide-border/75 divide-y divide-dashed border-t pt-3">
                 {PILLAR_ROWS.map((row) => (
                   <div

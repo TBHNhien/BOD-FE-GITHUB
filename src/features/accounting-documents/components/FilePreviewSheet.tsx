@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { callApi, callBlob, unwrapApiResult } from "@/shared/api/handle-api";
 import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
 import { saveBlobAsFile, saveUrlAsFile } from "@/shared/utils/download.utils";
+import { directPreviewKind, MAX_OFFICE_BYTES, OFFICE_MIME } from "../utils/file-preview.utils";
 import { ExcelPreview, PowerPointPreview, WordPreview } from "./OfficePreview";
 
 export interface FilePreviewTarget {
@@ -14,23 +15,28 @@ export interface FilePreviewTarget {
   fileName: string;
   /** Route BFF cùng domain trả nội dung file PDF. */
   url: string;
-  /** Tài liệu SharePoint: hỏi BE link nhúng của Microsoft trước, không có mới tải file qua `url`. */
+  /** Hỏi BE link nhúng SharePoint hoặc SAS inline trước, FILE_STREAM dùng route BFF. */
   previewApiUrl?: string;
-  /** Tài liệu SharePoint: hỏi BE link tải thẳng, gọi ngay lúc bấm vì link có hạn ngắn. */
+  /** Hỏi BE link tải thẳng ngay lúc bấm vì link có hạn ngắn. */
   downloadApiUrl?: string;
 }
 
 interface DocumentPreviewResponse {
-  mode: "EMBED_URL" | "FILE_STREAM";
-  previewUrl: string | null;
+  mode: "EMBED_URL" | "DIRECT_URL" | "FILE_STREAM";
+  previewUrl?: string | null;
+  downloadUrl?: string | null;
+  fallbackFileUrl?: string;
+  contentType?: string;
+  size?: number;
 }
 
 interface DocumentDownloadUrlResponse {
   mode: "DIRECT_URL" | "FILE_STREAM";
   downloadUrl: string | null;
+  fallbackFileUrl?: string;
 }
 
-type PreviewContent = { embedUrl: string } | { blob: Blob };
+type PreviewContent = { embedUrl: string } | { blob: Blob } | { downloadOnly: true };
 
 const loadPreviewContent = async (
   { url, previewApiUrl }: FilePreviewTarget,
@@ -41,19 +47,33 @@ const loadPreviewContent = async (
       await callApi<DocumentPreviewResponse>(previewApiUrl, undefined, "get", { signal }),
     );
     if (preview.mode === "EMBED_URL" && preview.previewUrl) return { embedUrl: preview.previewUrl };
+    if (preview.mode === "DIRECT_URL" && preview.downloadUrl) {
+      const mime = preview.contentType?.split(";")[0]?.trim().toLowerCase() ?? "";
+      const directKind = directPreviewKind(preview.contentType, preview.size);
+      if (directKind === "embed") return { embedUrl: preview.downloadUrl };
+      if (directKind === "office") {
+        const response = await fetch(preview.downloadUrl, {
+          signal,
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        });
+        if (!response.ok) throw new Error("labels.products.previewStorageFailed");
+        const blob = await response.blob();
+        return { blob: new Blob([blob], { type: mime }) };
+      }
+      return { downloadOnly: true };
+    }
+    return { blob: await callBlob(preview.fallbackFileUrl || url, { signal }) };
   }
   return { blob: await callBlob(url, { signal }) };
 };
 
 type PreviewKind = "pdf" | "image" | "word" | "excel" | "powerpoint" | "download";
 
-const OFFICE_MIME = "application/vnd.openxmlformats-officedocument.";
-/** Đọc file Office ngay trong trình duyệt, nặng hơn mức này dễ treo tab nên tải về máy. */
-const MAX_OFFICE_BYTES = 20 * 1024 * 1024;
 /** Slide nhiều ảnh nên nặng hơn, đổi lại chỉ dựng những trang đang cuộn tới. */
 const MAX_POWERPOINT_BYTES = 50 * 1024 * 1024;
 
-/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF, ảnh, .docx, .xlsx, .pptx xem trực tiếp, còn lại tải xuống. */
+/** Chọn cách xử lý theo Content-Type: PDF, ảnh, .docx, .xlsx, .pptx xem trực tiếp. */
 const resolvePreviewKind = (blob: Blob): PreviewKind => {
   const mime = blob.type.split(";")[0]!.trim().toLowerCase();
   if (mime === "application/pdf") return "pdf";
@@ -127,6 +147,7 @@ const EmbedFrame = ({ url, title }: { url: string; title: string }) => {
         src={url}
         title={title}
         allowFullScreen
+        referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         className={CROPPED_FRAME}
       />
@@ -150,7 +171,7 @@ export const FilePreviewSheet = ({
   const t = useTranslations("accountingDocuments.preview");
 
   const contentQuery = useQuery({
-    queryKey: ["pdf-preview", target?.url ?? ""],
+    queryKey: ["pdf-preview", target?.url ?? "", target?.previewApiUrl ?? ""],
     queryFn: ({ signal }) => loadPreviewContent(target!, signal),
     enabled: Boolean(target),
     gcTime: 0,
@@ -192,16 +213,17 @@ export const FilePreviewSheet = ({
 
   const downloadMutation = useMutation({
     mutationFn: async ({ url, fileName, downloadApiUrl }: FilePreviewTarget) => {
-      if (normalizedBlob) {
-        saveBlobAsFile(normalizedBlob, fileName);
+      if (downloadApiUrl) {
+        const info = unwrapApiResult(await callApi<DocumentDownloadUrlResponse>(downloadApiUrl));
+        saveUrlAsFile(
+          info.mode === "DIRECT_URL" && info.downloadUrl
+            ? info.downloadUrl
+            : info.fallbackFileUrl || `${url}?download=true`,
+          fileName,
+        );
         return;
       }
-      if (!downloadApiUrl) return;
-      const info = unwrapApiResult(await callApi<DocumentDownloadUrlResponse>(downloadApiUrl));
-      saveUrlAsFile(
-        info.mode === "DIRECT_URL" && info.downloadUrl ? info.downloadUrl : `${url}?download=true`,
-        fileName,
-      );
+      if (normalizedBlob) saveBlobAsFile(normalizedBlob, fileName);
     },
     onError: (error) => toast.error(error.message),
   });
@@ -220,6 +242,17 @@ export const FilePreviewSheet = ({
         // Khung xem chiếm đúng phần còn lại của ngăn: màn thấp không bị hai lớp cuộn dọc.
         <div className="flex h-full flex-col gap-3">
           <div className="flex flex-wrap justify-end gap-2">
+            {target?.previewApiUrl && (
+              <AppButton
+                variant="outline"
+                size="sm"
+                loading={contentQuery.isFetching}
+                leftIcon={<RefreshCw className="size-3.5" />}
+                onClick={() => void contentQuery.refetch()}
+              >
+                {t("reload")}
+              </AppButton>
+            )}
             {!isOffice && (
               <AppButton
                 variant="outline"
@@ -243,6 +276,11 @@ export const FilePreviewSheet = ({
             </AppButton>
           </div>
 
+          {content && "downloadOnly" in content && (
+            <p role="status" className="text-muted-foreground text-sm">
+              {t("downloadOnly")}
+            </p>
+          )}
           {contentQuery.isLoading && <Skeleton className="min-h-56 w-full flex-1 rounded-xl" />}
 
           {contentQuery.isError && (

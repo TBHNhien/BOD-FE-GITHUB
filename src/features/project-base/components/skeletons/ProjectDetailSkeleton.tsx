@@ -109,7 +109,7 @@ export const ProjectDetailSkeleton = () => (
           <ValueTilesSkeleton className="space-y-2" />
         </SectionCardSkeleton>
         <SectionCardSkeleton className="lg:col-span-8 xl:col-span-5">
-          <ComboChartSkeleton series={4} />
+          <ComboChartSkeleton series={4} aspectClassName="h-65 sm:aspect-[640/260] sm:h-auto" />
         </SectionCardSkeleton>
         <LegendDonutCardSkeleton className="lg:col-span-12 xl:col-span-4" legendRows={6} />
       </div>

@@ -3,26 +3,57 @@ import { z } from "zod";
 export const PRODUCT_DOCUMENT_TYPES = ["INTRODUCTION", "CONTRACT_TEMPLATE"] as const;
 export const PRODUCT_DOCUMENT_ACCEPT =
   ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.png,.jpg,.jpeg,.webp,.gif,.svg";
+export interface ProductCompanyDocumentDraft {
+  companyDocumentId: number;
+  title: string;
+  fileName: string;
+}
 export const PRODUCT_DOCUMENT_DEFAULTS = {
   type: "INTRODUCTION" as (typeof PRODUCT_DOCUMENT_TYPES)[number],
   displayName: "",
   documentDate: "",
   notes: "",
   allowAiRead: true,
+  items: [] as ProductCompanyDocumentDraft[],
 };
 export type ProductDocumentFormValues = typeof PRODUCT_DOCUMENT_DEFAULTS;
-export const makeProductDocumentSchema = (messages: {
-  nameRequired: string;
-  nameTooLong: string;
-  notesTooLong: string;
-}) =>
-  z.object({
-    type: z.enum(PRODUCT_DOCUMENT_TYPES),
-    displayName: z.string().trim().min(1, messages.nameRequired).max(255, messages.nameTooLong),
-    documentDate: z.string(),
-    notes: z.string().max(2000, messages.notesTooLong),
-    allowAiRead: z.boolean(),
-  });
+export const makeProductDocumentSchema = (
+  messages: {
+    nameRequired: string;
+    nameTooLong: string;
+    notesTooLong: string;
+    selectionRequired: string;
+  },
+  source: "device" | "library" = "device",
+) =>
+  z
+    .object({
+      type: z.enum(PRODUCT_DOCUMENT_TYPES),
+      displayName:
+        source === "device" ? z.string().trim().max(255, messages.nameTooLong) : z.string(),
+      documentDate: z.string(),
+      notes: source === "device" ? z.string().max(2000, messages.notesTooLong) : z.string(),
+      allowAiRead: z.boolean(),
+      items: z
+        .array(
+          z.object({
+            companyDocumentId: z.number().int().positive(),
+            title: z.string(),
+            fileName: z.string(),
+          }),
+        )
+        .max(50, messages.selectionRequired),
+    })
+    .superRefine((values, ctx) => {
+      if (source === "device" && !values.displayName)
+        ctx.addIssue({ code: "custom", path: ["displayName"], message: messages.nameRequired });
+      if (
+        source === "library" &&
+        (!values.items.length ||
+          new Set(values.items.map((item) => item.companyDocumentId)).size !== values.items.length)
+      )
+        ctx.addIssue({ code: "custom", path: ["items"], message: messages.selectionRequired });
+    });
 export const productDocumentFileError = (
   file: Pick<File, "name" | "size">,
 ): "fileInvalidType" | "fileTooLarge" | "fileNameTooLong" | null => {

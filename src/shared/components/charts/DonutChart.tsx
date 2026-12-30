@@ -237,14 +237,14 @@ export const DonutChart = ({
           <div
             aria-hidden={showHoverCenter}
             className={cn(
-              "flex size-full flex-col items-center justify-center px-1 text-center transition-opacity duration-150 [&>span:first-of-type]:text-[clamp(0.75rem,10.5cqw,1.125rem)] [&>span:first-of-type]:leading-tight [&>span:first-of-type]:whitespace-nowrap [&>span:last-of-type]:max-w-full [&>span:last-of-type]:truncate [&>span:last-of-type]:text-[clamp(0.625rem,7.2cqw,0.75rem)] [&>span:last-of-type]:leading-tight [&>svg]:size-[clamp(0.875rem,11cqw,1.25rem)] [&>svg]:shrink-0",
+              "flex size-full flex-col items-center justify-center px-1 text-center transition-opacity duration-150 [&>span:first-of-type]:text-[clamp(0.75rem,10.5cqw,1.125rem)] [&>span:first-of-type]:leading-tight [&>span:first-of-type]:whitespace-nowrap [&>span:last-of-type]:line-clamp-2 [&>span:last-of-type]:max-w-full [&>span:last-of-type]:text-[clamp(0.625rem,7.2cqw,0.75rem)] [&>span:last-of-type]:leading-tight [&>span:last-of-type]:text-balance [&>svg]:size-[clamp(0.875rem,11cqw,1.25rem)] [&>svg]:shrink-0",
               showHoverCenter ? "opacity-0" : "opacity-100",
             )}
           >
             {center}
           </div>
           {showHoverCenter && hoveredArc && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-1 text-center transition-opacity duration-150 [&>span:first-of-type]:text-[clamp(0.75rem,10.5cqw,1.125rem)] [&>span:first-of-type]:leading-tight [&>span:first-of-type]:whitespace-nowrap [&>span:last-of-type]:max-w-full [&>span:last-of-type]:truncate [&>span:last-of-type]:text-[clamp(0.625rem,7.2cqw,0.75rem)] [&>span:last-of-type]:leading-tight">
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-1 text-center transition-opacity duration-150 [&>span:first-of-type]:text-[clamp(0.75rem,10.5cqw,1.125rem)] [&>span:first-of-type]:leading-tight [&>span:first-of-type]:whitespace-nowrap [&>span:last-of-type]:line-clamp-2 [&>span:last-of-type]:max-w-full [&>span:last-of-type]:text-[clamp(0.625rem,7.2cqw,0.75rem)] [&>span:last-of-type]:leading-tight [&>span:last-of-type]:text-balance">
               <span
                 className="font-extrabold tracking-tight tabular-nums"
                 style={{ color: hoveredArc.seg.color }}

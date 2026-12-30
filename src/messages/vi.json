@@ -1514,7 +1514,6 @@
       "sourceLabel": "Nguồn tài liệu",
       "fromDevice": "Từ thiết bị",
       "fromLibrary": "Từ hệ thống",
-      "libraryUiHint": "Đang hoàn thiện chức năng lưu tài liệu từ hệ thống. Bạn có thể tìm và chọn tài liệu để xem trước giao diện.",
       "title": "Tài Liệu Sản Phẩm",
       "add": "Thêm tài liệu",
       "createTitle": "Thêm tài liệu sản phẩm",
@@ -1549,8 +1548,14 @@
       "empty": "Chưa có tài liệu.",
       "aiEnabled": "AI được phép đọc tài liệu",
       "aiDisabled": "AI không được phép đọc tài liệu",
-      "pendingHint": "Thêm tài liệu tại đây; các tệp sẽ được tải lên khi tạo sản phẩm.",
-      "queueSave": "Lưu vào danh sách chờ"
+      "pendingHint": "Thêm tài liệu tại đây; tệp từ thiết bị sẽ được tải lên và tài liệu từ kho sẽ được sao chép sau khi tạo sản phẩm.",
+      "queueSave": "Lưu vào danh sách chờ",
+      "selectionRequired": "Chọn từ 1 đến 50 tài liệu, không trùng nhau.",
+      "selectedCount": "{count} tài liệu từ Kho Công Ty",
+      "removeSelection": "Bỏ chọn",
+      "preview": "Xem trước",
+      "checkProductDocuments": "Kiểm tra tài liệu sản phẩm",
+      "importOutcomeUnknown": "Chưa xác định được kết quả sao chép. Hãy kiểm tra tài liệu của sản phẩm trước khi thêm lại để tránh tạo bản sao."
     },
     "logo": {
       "title": "Logo Sản Phẩm",
@@ -4662,7 +4667,9 @@
       "downloadedOffice": "Định dạng này không xem trực tiếp được, file đã tải về máy.",
       "excelNote": "Bản xem nhanh chỉ hiện số liệu, không có màu và biểu đồ. Bấm Tải về để xem đầy đủ.",
       "excelCut": "Bản xem nhanh chỉ hiện {rows} dòng và {columns} cột đầu, không có màu và biểu đồ. Bấm Tải về để xem đầy đủ.",
-      "excelEmpty": "Sheet này không có số liệu để hiện. Bấm Tải về để xem đầy đủ."
+      "excelEmpty": "Sheet này không có số liệu để hiện. Bấm Tải về để xem đầy đủ.",
+      "reload": "Tải lại",
+      "downloadOnly": "Định dạng hoặc dung lượng này không hỗ trợ xem trực tiếp. Bấm Tải xuống để mở trên máy."
     }
   },
   "companyContacts": {
@@ -5259,7 +5266,10 @@
     },
     "products": {
       "loadingProductInformation": "Đang tải thông tin sản phẩm...",
-      "loadingProductAnalytics": "Đang tải phân tích sản phẩm..."
+      "loadingProductAnalytics": "Đang tải phân tích sản phẩm...",
+      "importOutcomeUnknown": "Chưa xác định được kết quả sao chép. Hãy kiểm tra tài liệu của sản phẩm trước khi thêm lại để tránh tạo bản sao.",
+      "uploadFailed": "Không nhận được tệp sau khi tải lên.",
+      "previewStorageFailed": "Không tải được tài liệu từ kho lưu trữ. Vui lòng thử lại."
     },
     "projectBase": {
       "loadingProjectDetails": "Đang tải chi tiết dự án...",
@@ -5313,6 +5323,8 @@
     "noPermission": "Bạn chưa có quyền xem danh sách tài liệu trong hệ thống.",
     "noResults": "Không tìm thấy tài liệu phù hợp. Thử tìm với từ khóa khác.",
     "empty": "Chưa có tài liệu trong hệ thống.",
-    "total": "{count} tài liệu"
+    "total": "{count} tài liệu",
+    "selectionCount": "Đã chọn {count}/{max} tài liệu",
+    "removeNamed": "Bỏ chọn {name}"
   }
 }

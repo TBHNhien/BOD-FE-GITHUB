@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
 import { FileText, FolderOpen, Upload } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DocumentLibraryPicker, type CompanyDocument } from "@/features/documents";
-import { useFormContext } from "react-hook-form";
+import { DocumentLibraryPicker } from "@/features/documents";
+import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import {
   AppButton,
   DatePickerField,
@@ -32,7 +32,9 @@ export const ProductDocumentFields = ({
   required = false,
   source,
   onSourceChange,
+  allowLibrary = true,
 }: {
+  allowLibrary?: boolean;
   source: "device" | "library";
   onSourceChange: (source: "device" | "library") => void;
   fileName?: string;
@@ -43,9 +45,10 @@ export const ProductDocumentFields = ({
   const tPh = useTranslations("placeholders");
   const tTip = useTranslations("fieldTooltips");
   const fileId = useId();
-  const [libraryDocument, setLibraryDocument] = useState<CompanyDocument | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const form = useFormContext<ProductDocumentFormValues>();
+  const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
+  const items = useWatch({ control: form.control, name: "items" }) ?? [];
   return (
     <>
       <Tabs
@@ -57,10 +60,12 @@ export const ProductDocumentFields = ({
             <Upload aria-hidden className="size-4" />
             {t("fromDevice")}
           </TabsTrigger>
-          <TabsTrigger value="library">
-            <FolderOpen aria-hidden className="size-4" />
-            {t("fromLibrary")}
-          </TabsTrigger>
+          {allowLibrary && (
+            <TabsTrigger value="library">
+              <FolderOpen aria-hidden className="size-4" />
+              {t("fromLibrary")}
+            </TabsTrigger>
+          )}
         </TabsList>
         <TabsContent value="device" className="space-y-2">
           <FieldLabel htmlFor={fileId} label={t("fields.file")} required={required} />
@@ -110,29 +115,38 @@ export const ProductDocumentFields = ({
           />
         </TabsContent>
         <TabsContent value="library" className="space-y-4">
-          {libraryDocument && (
-            <div
-              aria-live="polite"
-              className="border-success/50 bg-success-soft/45 space-y-2 rounded-xl border p-4"
-            >
-              <p className="text-success flex items-start gap-2 text-sm font-semibold">
-                <FileText aria-hidden className="mt-0.5 size-4 shrink-0" />
-                <span className="min-w-0 wrap-anywhere">{libraryDocument.title}</span>
-              </p>
-              <p className="text-foreground text-sm break-all">{libraryDocument.fileName}</p>
-            </div>
-          )}
           <DocumentLibraryPicker
-            value={libraryDocument}
-            onSelect={(document) => {
-              setLibraryDocument(document);
-              if (!form.getValues("displayName"))
-                form.setValue("displayName", document.title, { shouldDirty: true });
+            source="MANUAL"
+            selectedIds={items.map((item) => item.companyDocumentId)}
+            maxSelection={50}
+            disabled={form.formState.isSubmitting}
+            onToggle={(document) => {
+              const index = items.findIndex((item) => item.companyDocumentId === document.id);
+              if (index >= 0) remove(index);
+              else if (items.length < 50 && document.source === "MANUAL" && document.isActive)
+                append({
+                  companyDocumentId: document.id,
+                  title: document.title,
+                  fileName: document.fileName,
+                });
             }}
           />
-          <p role="status" className="text-muted-foreground text-xs">
-            {t("libraryUiHint")}
-          </p>
+          <div className="divide-border divide-y">
+            {fields.map((item, index) => (
+              <div key={item.id} className="space-y-4 py-4">
+                <p className="text-foreground text-sm font-semibold wrap-anywhere">{item.title}</p>
+                <p className="text-muted-foreground text-sm break-all">{item.fileName}</p>
+                <AppButton type="button" variant="outline" size="sm" onClick={() => remove(index)}>
+                  {t("removeSelection")}
+                </AppButton>
+              </div>
+            ))}
+          </div>
+          {form.formState.errors.items?.message && (
+            <p role="alert" className="text-destructive text-xs">
+              {form.formState.errors.items.message}
+            </p>
+          )}
         </TabsContent>
       </Tabs>
       <SelectField<ProductDocumentFormValues>
@@ -142,18 +156,22 @@ export const ProductDocumentFields = ({
         required
         options={PRODUCT_DOCUMENT_TYPES.map((type) => ({ value: type, label: t(`types.${type}`) }))}
       />
-      <InputField<ProductDocumentFormValues>
-        name="displayName"
-        placeholder={tPh("documentName")}
-        label={t("fields.displayName")}
-        required
-      />
+      {source === "device" && (
+        <InputField<ProductDocumentFormValues>
+          name="displayName"
+          placeholder={tPh("documentName")}
+          label={t("fields.displayName")}
+          required
+        />
+      )}
       <DatePickerField<ProductDocumentFormValues> name="documentDate" label={t("fields.date")} />
-      <TextareaField<ProductDocumentFormValues>
-        name="notes"
-        placeholder={tPh("notes")}
-        label={t("fields.notes")}
-      />
+      {source === "device" && (
+        <TextareaField<ProductDocumentFormValues>
+          name="notes"
+          placeholder={tPh("notes")}
+          label={t("fields.notes")}
+        />
+      )}
       <SwitchField<ProductDocumentFormValues>
         name="allowAiRead"
         tooltip={tTip("product.allowAiRead")}

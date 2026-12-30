@@ -1414,16 +1414,19 @@
               "chart": "list",
               "input": [
                 "System Configuration → Project Management → MebiOS → Create product or Product details → Product Logo / Product Documents.",
-                "Add document: Document type, Document name (required, up to 255 characters), Document date, Notes (up to 2000 characters), Allow AI to read this document and Choose file."
+                "Add documents from either From device (up to 20 MB/file) or From system (Company Library: active manual documents only, up to 50 per batch). From system only requires document selection and shared document type, date and AI reading settings; it has no document name or notes inputs. Device uploads retain their existing name and notes fields."
               ],
               "formula": "Display saved documents and logos directly; no metric calculation.",
               "calc": [
                 "Documents are grouped into Product introduction and Contract template; each group supports multiple documents. Reporting period filters do not affect documents.",
-                "Each new document has one file: upload the private file, then save metadata. PDF, Word, Excel, PowerPoint, CSV and images are supported; up to 20 MB/file and 255 characters per file name.",
+                "From device: each document has one file; upload the private file, then save metadata. PDF, Word, Excel, PowerPoint, CSV and images are supported; up to 20 MB/file and 255 characters per file name.",
                 "Editing can replace the file; clearing Document date or Notes removes the saved value. AI reading defaults to enabled on creation. Deletion is soft and removes the document from the list.",
                 "MebiOS → Product details → Contract 360° shows only Product Documents (Product introduction) and Contract template. Viewing/downloading requires Product.Read; adding/editing/deleting documents and uploading/replacing/removing logos require Product.Update.",
                 "Logos accept PNG, JPG, WEBP and GIF up to 5 MB; they appear on Product List cards, the configuration detail screen and Product 360°. Products without a logo use a default icon.",
-                "On Create product, select a logo and queue multiple documents before selecting Create. Save to pending list in the document drawer only updates the queue; it does not upload files. The system creates the product first, then uploads the logo and each document. If a later step fails, keep the page open and select Retry file uploads; only unfinished steps resume, without recreating the product or successfully saved documents. Logo/document selection requires Product.Update in addition to Product.Create."
+                "On Create product, select a logo and queue multiple documents before selecting Create. Save to pending list in the document drawer only updates the queue; it does not upload files. The system creates the product first, then uploads the logo and each document. If a later step fails, keep the page open and select Retry file uploads; only unfinished steps resume, without recreating the product or successfully saved documents. Logo/document selection requires Product.Update in addition to Product.Create.",
+                "From system: search, open folders and select/deselect multiple documents; selections persist across pages and searches. The server uses the source document title; no name or notes need to be re-entered. The server copies files to product storage; editing or deleting the original does not affect the copy. Requires Product.Update and company-library browsing permission (Document.ReadAll); the server checks each document access level.",
+                "Preview and Download request fresh links through the authenticated session. Product PDFs/images on Azure open directly from storage, supporting files up to 500 MB per the API contract; links expire after 15 minutes, and Reload requests a new preview link. Word/Excel up to 20 MB retain the existing viewer; other formats or larger Office files show a download action. Without Azure, the system uses the fallback file stream.",
+                "On Create product, library selections remain in the pending queue and are copied only after a product ID exists. Resuming skips successful batches. When a network/server failure leaves the outcome unknown, the system does not resend that batch; use Check product documents before importing again. Validation/permission failures retain the batch for correction or review."
               ],
               "example": {
                 "inputs": [
@@ -1437,7 +1440,7 @@
                 ]
               },
               "notes": [
-                "Files are private and downloaded using the authenticated session, without public /files links."
+                "Files remain private. The server grants time-limited read-only Azure SAS links; without Azure, content uses the authenticated BFF. Copy access and AI permissions are enforced by the server."
               ]
             }
           ]

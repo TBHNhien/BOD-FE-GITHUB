@@ -71,6 +71,7 @@ export const callApi = async <T>(
     method,
     json: hasBody && !isFormData ? payload : undefined,
     body: hasBody && isFormData ? payload : undefined,
+    ...(options?.retry === 0 ? { retry: 0 } : {}),
     signal: options?.signal,
     headers: options?.headers,
     // Only set when given: an explicit `undefined` would replace the client's 30s default.

@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useCompactChartWidth } from "@/shared/components";
 import type { AiDailyCostPoint } from "../types/ai-usage.type";
 import { formatDayMonth, formatIsoDate, formatUsd } from "../utils/ai-usage.format";
 
@@ -11,13 +13,13 @@ interface DailyCostChartProps {
   periodEnd: string;
 }
 
-const CHART_WIDTH = 640;
 const CHART_HEIGHT = 220;
 const PAD_LEFT = 44;
 const PAD_RIGHT = 12;
 const PAD_TOP = 16;
 const PAD_BOTTOM = 28;
 const MAX_X_LABELS = 10;
+const MIN_LABEL_SPACE = 40;
 
 export const DailyCostChart = ({
   points,
@@ -27,14 +29,17 @@ export const DailyCostChart = ({
 }: DailyCostChartProps) => {
   const t = useTranslations("ai.overview.dailyChart");
 
-  const plotW = CHART_WIDTH - PAD_LEFT - PAD_RIGHT;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const { viewWidth, compact } = useCompactChartWidth(svgRef);
+  const plotW = viewWidth - PAD_LEFT - PAD_RIGHT;
   const plotH = CHART_HEIGHT - PAD_TOP - PAD_BOTTOM;
   const maxValue = Math.max(1, dailyBudget ?? 0, ...points.map((point) => point.cost));
   const yCeiling = maxValue * 1.15;
   const stepX = plotW / Math.max(1, points.length);
   const barWidth = Math.min(22, stepX * 0.62);
   const baselineY = PAD_TOP + plotH;
-  const labelEvery = Math.ceil(points.length / MAX_X_LABELS);
+  const maxLabels = compact ? Math.floor(plotW / MIN_LABEL_SPACE) : MAX_X_LABELS;
+  const labelEvery = Math.max(1, Math.ceil(points.length / Math.max(1, maxLabels)));
   const toY = (value: number) => PAD_TOP + plotH - (value / yCeiling) * plotH;
   const gridTicks = [0, 0.5, 1];
 
@@ -67,8 +72,9 @@ export const DailyCostChart = ({
 
       <div className="mt-5 w-full overflow-x-auto">
         <svg
-          viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-          className="h-56 w-full min-w-[460px]"
+          ref={svgRef}
+          viewBox={`0 0 ${viewWidth} ${CHART_HEIGHT}`}
+          className="h-56 w-full"
           role="img"
           aria-label={t("title")}
         >
@@ -79,7 +85,7 @@ export const DailyCostChart = ({
                 <line
                   x1={PAD_LEFT}
                   y1={y}
-                  x2={CHART_WIDTH - PAD_RIGHT}
+                  x2={viewWidth - PAD_RIGHT}
                   y2={y}
                   stroke="currentColor"
                   className="text-border"
@@ -100,7 +106,9 @@ export const DailyCostChart = ({
           {points.map((point, idx) => {
             const centerX = PAD_LEFT + stepX * idx + stepX / 2;
             const y = toY(point.cost);
-            const showLabel = idx % labelEvery === 0 || idx === points.length - 1;
+            const isLast = idx === points.length - 1;
+            const nearLast = compact && points.length - 1 - idx < labelEvery;
+            const showLabel = isLast || (idx % labelEvery === 0 && !nearLast);
             return (
               <g key={point.date}>
                 <rect
@@ -131,7 +139,7 @@ export const DailyCostChart = ({
             <line
               x1={PAD_LEFT}
               y1={toY(dailyBudget)}
-              x2={CHART_WIDTH - PAD_RIGHT}
+              x2={viewWidth - PAD_RIGHT}
               y2={toY(dailyBudget)}
               stroke="var(--destructive)"
               strokeWidth={1.5}

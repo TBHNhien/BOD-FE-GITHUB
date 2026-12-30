@@ -1514,7 +1514,6 @@
       "sourceLabel": "Document source",
       "fromDevice": "From device",
       "fromLibrary": "From system",
-      "libraryUiHint": "Saving system documents is being completed. You can search and select a document to review the interface.",
       "title": "Product Documents",
       "add": "Add document",
       "createTitle": "Add product document",
@@ -1549,8 +1548,14 @@
       "empty": "No documents yet.",
       "aiEnabled": "AI may read this document",
       "aiDisabled": "AI may not read this document",
-      "pendingHint": "Add documents here; files will be uploaded when the product is created.",
-      "queueSave": "Save to pending list"
+      "pendingHint": "Queue documents here; device files are uploaded and library documents are copied after the product is created.",
+      "queueSave": "Save to pending list",
+      "selectionRequired": "Select 1 to 50 unique documents.",
+      "selectedCount": "{count} company documents",
+      "removeSelection": "Remove selection",
+      "preview": "Preview",
+      "checkProductDocuments": "Check product documents",
+      "importOutcomeUnknown": "The copy result is unknown. Check the product documents before importing again to avoid duplicates."
     },
     "logo": {
       "title": "Product Logo",
@@ -4662,7 +4667,9 @@
       "downloadedOffice": "This file type can't be previewed, so it was downloaded.",
       "excelNote": "Quick view shows data only, without colors or charts. Use Download for the full file.",
       "excelCut": "Quick view shows the first {rows} rows and {columns} columns only, without colors or charts. Use Download for the full file.",
-      "excelEmpty": "This sheet has no data to show. Use Download for the full file."
+      "excelEmpty": "This sheet has no data to show. Use Download for the full file.",
+      "reload": "Reload",
+      "downloadOnly": "This format or file size cannot be previewed. Download it to open on your device."
     }
   },
   "companyContacts": {
@@ -5259,7 +5266,10 @@
     },
     "products": {
       "loadingProductInformation": "Loading product information...",
-      "loadingProductAnalytics": "Loading product analytics..."
+      "loadingProductAnalytics": "Loading product analytics...",
+      "importOutcomeUnknown": "The copy result is unknown. Check the product documents before importing again to avoid duplicates.",
+      "uploadFailed": "The upload did not return a file.",
+      "previewStorageFailed": "Could not load the document from storage. Please try again."
     },
     "projectBase": {
       "loadingProjectDetails": "Loading project details...",
@@ -5313,6 +5323,8 @@
     "noPermission": "You do not have permission to browse system documents.",
     "noResults": "No matching documents. Try another search.",
     "empty": "No system documents yet.",
-    "total": "{count} documents"
+    "total": "{count} documents",
+    "selectionCount": "{count}/{max} documents selected",
+    "removeNamed": "Deselect {name}"
   }
 }

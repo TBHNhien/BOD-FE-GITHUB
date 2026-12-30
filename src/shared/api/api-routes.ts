@@ -198,6 +198,9 @@ export const ApiRouters = {
     DOCUMENTS: (id: string | number) => `/api/products/${id}/documents`,
     DOCUMENT: (id: string | number, documentId: string | number) =>
       `/api/products/${id}/documents/${documentId}`,
+    DOCUMENTS_FROM_COMPANY: (id: string | number) => `/api/products/${id}/documents/from-company`,
+    DOCUMENT_FILE_DOWNLOAD_URL: (id: string | number, fileId: string | number) =>
+      `/api/products/${id}/document-files/${fileId}/download-url`,
     DOCUMENT_FILES: (id: string | number) => `/api/products/${id}/document-files`,
     DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
       `/api/products/${id}/document-files/${fileId}/download`,
@@ -405,6 +408,9 @@ export const BackendApiPaths = {
     DOCUMENTS: (id: string | number) => `/api/products/${id}/documents`,
     DOCUMENT: (id: string | number, documentId: string | number) =>
       `/api/products/${id}/documents/${documentId}`,
+    DOCUMENTS_FROM_COMPANY: (id: string | number) => `/api/products/${id}/documents/from-company`,
+    DOCUMENT_FILE_DOWNLOAD_URL: (id: string | number, fileId: string | number) =>
+      `/api/products/${id}/document-files/${fileId}/download-url`,
     DOCUMENT_FILES: (id: string | number) => `/api/products/${id}/document-files`,
     DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
       `/api/products/${id}/document-files/${fileId}/download`,

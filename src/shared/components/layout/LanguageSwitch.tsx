@@ -1,11 +1,9 @@
 "use client";
 
-import { useOptimistic, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/config";
-import { ApiRouters } from "@/shared/api/api-routes";
-import { callApi, handleApiResponse } from "@/shared/api/handle-api";
+import { useSwitchLocale } from "@/shared/hooks/use-switch-locale";
 import { DropdownMenuItem } from "@/shared/ui/dropdown-menu";
 import { cn } from "@/shared/utils/cn";
 
@@ -20,19 +18,17 @@ const ORDER: readonly AppLocale[] = ["en", "vi", "zh-CN"];
 
 /** Nút gạt 3 ngôn ngữ. `inMenu` bọc từng nấc thành mục menu để dùng được bàn phím trong menu tài khoản. */
 export const LanguageSwitch = ({ inMenu = false }: { inMenu?: boolean }) => {
-  const router = useRouter();
   const locale = useLocale() as AppLocale;
   const tCommon = useTranslations("common");
-  const [isPending, startTransition] = useTransition();
-  const [selected, setSelected] = useOptimistic(locale);
+  const switchLocale = useSwitchLocale();
+  const [pending, setPending] = useState<AppLocale | null>(null);
+  const selected = pending ?? locale;
 
-  const select = (next: AppLocale) => {
-    if (next === selected || isPending) return;
-    startTransition(async () => {
-      setSelected(next);
-      const res = await callApi(ApiRouters.LOCALE.SET, { locale: next }, "post");
-      if (handleApiResponse(res, { showSuccess: false })) router.refresh();
-    });
+  const select = async (next: AppLocale) => {
+    if (next === selected || pending) return;
+    setPending(next);
+    await switchLocale(next);
+    setPending(null);
   };
 
   return (

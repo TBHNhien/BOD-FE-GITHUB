@@ -27,3 +27,25 @@ export interface CreateProductDocumentRequest {
   allowAiRead?: boolean;
 }
 export type UpdateProductDocumentRequest = Partial<CreateProductDocumentRequest>;
+
+export interface ImportProductDocumentFromCompanyItem {
+  companyDocumentId: number;
+  displayName?: string | null;
+  documentDate?: string | null;
+  notes?: string | null;
+  allowAiRead?: boolean | null;
+}
+export interface ImportProductDocumentsFromCompanyRequest {
+  type: ProductDocumentType;
+  documentDate?: string | null;
+  allowAiRead?: boolean;
+  items: ImportProductDocumentFromCompanyItem[];
+}
+export interface ProductDocumentDownloadUrlResponse {
+  mode: "DIRECT_URL" | "FILE_STREAM";
+  downloadUrl: string | null;
+  fallbackFileUrl: string;
+  fileName: string;
+  contentType: string;
+  size: number;
+}

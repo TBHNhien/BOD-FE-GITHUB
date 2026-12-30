@@ -139,6 +139,7 @@ export { toast } from "./feedback/toast";
 
 export { AnimatedNumber } from "./charts/AnimatedNumber";
 export { useChartReveal } from "./charts/use-chart-reveal";
+export { useCompactChartWidth } from "./charts/use-chart-view-width";
 export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { DonutLegend, type DonutLegendItem } from "./charts/DonutLegend";
 export { SeriesLegend } from "./charts/SeriesLegend";

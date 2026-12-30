@@ -2,7 +2,8 @@ import type { ProductDocumentFormValues } from "../schemas/product-document.sche
 import type { ProductDocument, UpdateProductDocumentRequest } from "../types/product-document.type";
 
 export const toProductDocumentMetadata = (values: ProductDocumentFormValues) => ({
-  ...values,
+  type: values.type,
+  allowAiRead: values.allowAiRead,
   displayName: values.displayName.trim(),
   documentDate: values.documentDate || null,
   notes: values.notes.trim() || null,
@@ -23,3 +24,10 @@ export const toProductDocumentPatch = (
   if (replacementFileId != null) patch.fileAttachmentId = replacementFileId;
   return patch;
 };
+
+export const toProductCompanyImport = (values: ProductDocumentFormValues) => ({
+  type: values.type,
+  documentDate: values.documentDate || null,
+  allowAiRead: values.allowAiRead,
+  items: values.items.map(({ companyDocumentId }) => ({ companyDocumentId })),
+});

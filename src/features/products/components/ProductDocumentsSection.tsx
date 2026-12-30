@@ -3,9 +3,11 @@
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, FileText, Pencil, Plus, Trash2, Zap } from "lucide-react";
+import { Download, Eye, FileText, Pencil, Plus, Trash2, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { FilePreviewSheet, type FilePreviewTarget } from "@/features/accounting-documents";
+import { ApiRouters } from "@/shared/api/api-routes";
 import { ENV } from "@/shared/config/env";
 import { buildProductDocumentAutofillValues } from "../utils/product.autofill";
 import {
@@ -14,7 +16,7 @@ import {
   makeProductDocumentSchema,
   type ProductDocumentFormValues as Values,
 } from "../schemas/product-document.schema";
-import { handleApiResponse } from "@/shared/api/handle-api";
+import { handleApiResponse, unwrapApiResult } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -26,16 +28,21 @@ import {
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatFileSize, saveBlobAsFile } from "@/shared/utils/download.utils";
+import { formatFileSize, saveUrlAsFile } from "@/shared/utils/download.utils";
 import { productKeys, productQueries } from "../queries/product.queries";
 import {
   createProductDocument,
   deleteProductDocument,
-  downloadProductDocument,
+  getProductDocumentDownloadUrl,
+  importProductDocumentsFromCompany,
   updateProductDocument,
   uploadProductDocumentFiles,
 } from "../services/product-document.service";
-import { toProductDocumentMetadata, toProductDocumentPatch } from "../utils/product-document.utils";
+import {
+  toProductCompanyImport,
+  toProductDocumentMetadata,
+  toProductDocumentPatch,
+} from "../utils/product-document.utils";
 import type { ProductDocument } from "../types/product-document.type";
 import { ProductDocumentFields } from "./ProductDocumentFields";
 import { ProductDocumentsSkeleton } from "./skeletons/ProductDocumentsSkeleton";
@@ -60,13 +67,19 @@ export const ProductDocumentsSection = ({
   const [source, setSource] = useState<"device" | "library">("device");
   const [file, setFile] = useState<File | null>(null);
   const [downloading, setDownloading] = useState<number | null>(null);
+  const [importUncertain, setImportUncertain] = useState(false);
+  const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
   const operationId = useRef<string | null>(null);
   const stagedId = useRef<number | null>(null);
-  const schema = makeProductDocumentSchema({
-    nameRequired: t("nameRequired"),
-    nameTooLong: t("nameTooLong"),
-    notesTooLong: t("notesTooLong"),
-  });
+  const schema = makeProductDocumentSchema(
+    {
+      nameRequired: t("nameRequired"),
+      nameTooLong: t("nameTooLong"),
+      notesTooLong: t("notesTooLong"),
+      selectionRequired: t("selectionRequired"),
+    },
+    source,
+  );
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: DEFAULTS,
@@ -76,8 +89,23 @@ export const ProductDocumentsSection = ({
   const { submitForm, isPending } = useFormAction<Values, unknown>({
     form,
     action: async (values) => {
-      if (source === "library") throw new Error(t("libraryUiHint"));
       if (!canUpdate) throw new Error(common("readOnlyBanner"));
+      if (source === "library") {
+        if (importUncertain) throw new Error(t("importOutcomeUnknown"));
+        try {
+          const result = await importProductDocumentsFromCompany(
+            productId,
+            toProductCompanyImport(values),
+          );
+          if (!result.result && (result.statusCode >= 500 || !result.statusCode))
+            throw new Error(t("importOutcomeUnknown"));
+          return result;
+        } catch {
+          setImportUncertain(true);
+          void refresh();
+          throw new Error(t("importOutcomeUnknown"));
+        }
+      }
       if (!editor && !file) throw new Error(t("fileRequired"));
       if (file && stagedId.current == null) {
         operationId.current ??= crypto.randomUUID();
@@ -109,6 +137,7 @@ export const ProductDocumentsSection = ({
   });
   const openEditor = (item: ProductDocument | null) => {
     setSource("device");
+    setImportUncertain(false);
     setFile(null);
     stagedId.current = null;
     operationId.current = null;
@@ -120,6 +149,7 @@ export const ProductDocumentsSection = ({
             documentDate: item.documentDate ?? "",
             notes: item.notes ?? "",
             allowAiRead: item.allowAiRead,
+            items: [],
           }
         : DEFAULTS,
     );
@@ -128,9 +158,12 @@ export const ProductDocumentsSection = ({
   const download = async (item: ProductDocument) => {
     setDownloading(item.id);
     try {
-      saveBlobAsFile(
-        await downloadProductDocument(productId, item.file.fileAttachmentId),
-        item.file.fileName,
+      const info = unwrapApiResult(
+        await getProductDocumentDownloadUrl(productId, item.file.fileAttachmentId),
+      );
+      saveUrlAsFile(
+        info.mode === "DIRECT_URL" && info.downloadUrl ? info.downloadUrl : info.fallbackFileUrl,
+        info.fileName,
       );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("downloadFailed"));
@@ -194,6 +227,26 @@ export const ProductDocumentsSection = ({
                         type="button"
                         variant="outline"
                         size="sm"
+                        leftIcon={<Eye className="size-4" />}
+                        onClick={() =>
+                          setPreview({
+                            title: item.displayName,
+                            fileName: item.file.fileName,
+                            url: ApiRouters.PRODUCTS.DOCUMENT_FILE_DOWNLOAD(
+                              productId,
+                              item.file.fileAttachmentId,
+                            ),
+                            previewApiUrl: `${ApiRouters.PRODUCTS.DOCUMENT_FILE_DOWNLOAD_URL(productId, item.file.fileAttachmentId)}?inline=true`,
+                            downloadApiUrl: `${ApiRouters.PRODUCTS.DOCUMENT_FILE_DOWNLOAD_URL(productId, item.file.fileAttachmentId)}?inline=false`,
+                          })
+                        }
+                      >
+                        {t("preview")}
+                      </AppButton>
+                      <AppButton
+                        type="button"
+                        variant="outline"
+                        size="sm"
                         leftIcon={<Download className="size-4" />}
                         loading={downloading === item.id}
                         onClick={() => void download(item)}
@@ -232,6 +285,7 @@ export const ProductDocumentsSection = ({
           </div>
         ))}
       </div>
+      <FilePreviewSheet target={preview} onClose={() => setPreview(null)} />
       {canUpdate && (
         <FormDrawer
           open={editor !== undefined}
@@ -265,7 +319,7 @@ export const ProductDocumentsSection = ({
                 type="submit"
                 form="product-document-form"
                 loading={isPending}
-                disabled={source === "library"}
+                disabled={source === "library" && importUncertain}
               >
                 {common("save")}
               </AppButton>
@@ -278,11 +332,17 @@ export const ProductDocumentsSection = ({
               className="space-y-4"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (canUpdate && !isPending && source === "device") submitForm();
+                if (canUpdate && !isPending) submitForm();
               }}
             >
+              {importUncertain && (
+                <p role="alert" className="text-destructive text-sm">
+                  {t("importOutcomeUnknown")}
+                </p>
+              )}
               <fieldset disabled={isPending} className="min-w-0 space-y-4">
                 <ProductDocumentFields
+                  allowLibrary={!editor}
                   source={source}
                   onSourceChange={setSource}
                   required={!editor}

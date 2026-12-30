@@ -133,7 +133,7 @@ export const LogoUploadField = ({
             <AppButton
               type="button"
               size="sm"
-              variant="outline"
+              variant="destructive"
               disabled={loading}
               leftIcon={<Trash2 className="size-3.5" />}
               onClick={() => void onRemove()}
