@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@ag-ui/client": "^1.0.5",
+    "@aiden0z/pptx-renderer": "1.4.0",
     "@copilotkit/react-core": "^1.92.1",
     "@copilotkit/runtime": "^1.92.1",
     "@dagrejs/dagre": "^3.1.5",

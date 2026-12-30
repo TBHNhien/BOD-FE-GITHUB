@@ -7,6 +7,7 @@ import { Skeleton, Tabs, TabsList, TabsTrigger } from "@/shared/components";
 import { getNumberLocale } from "@/shared/utils/active-locale";
 import { cn } from "@/shared/utils/cn";
 import { formatExcelCell, layoutMergedCells } from "../utils/excel-cell.utils";
+import { fixSlideXml } from "../utils/slide-xml.utils";
 
 interface OfficePreviewProps {
   blob: Blob;
@@ -78,6 +79,69 @@ export const WordPreview = ({ blob, title, onUnreadable }: OfficePreviewProps) =
         onLoad={() => setFrameReady(true)}
         className="absolute inset-0 size-full"
       />
+    </div>
+  );
+};
+
+/**
+ * Vẽ trong Shadow DOM thay cho iframe như Word: font đi kèm file nạp vào trang chính, iframe không dùng được.
+ * Thư viện tự dựng từng thẻ, không chèn HTML hay script của file.
+ */
+export const PowerPointPreview = ({ blob, title, onUnreadable }: OfficePreviewProps) => {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [rendered, setRendered] = useState(false);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    const scroll = scrollRef.current;
+    if (!host || !scroll) return;
+    const abort = new AbortController();
+    const slides = document.createElement("div");
+    slides.style.cssText = "all: initial; display: block";
+    (host.shadowRoot ?? host.attachShadow({ mode: "open" })).replaceChildren(slides);
+    let destroy: (() => void) | undefined;
+
+    const render = async () => {
+      try {
+        const { PptxViewer, RECOMMENDED_ZIP_LIMITS, buildPresentation, parseZipLazyMedia } =
+          await import("@aiden0z/pptx-renderer");
+        const files = await parseZipLazyMedia(await blob.arrayBuffer(), RECOMMENDED_ZIP_LIMITS);
+        if (abort.signal.aborted) return;
+        files.slides.forEach((xml, path) => files.slides.set(path, fixSlideXml(xml)));
+        // File do người khác soạn: không tự tải ảnh, video từ địa chỉ bên ngoài.
+        const viewer = new PptxViewer(slides, {
+          externalMedia: "block",
+          pdfjs: false,
+          scrollContainer: scroll,
+        });
+        destroy = () => viewer.destroy();
+        viewer.load(buildPresentation(files, { lazySlides: true }));
+        await viewer.renderList({ windowed: true });
+        if (!abort.signal.aborted) setRendered(true);
+      } catch {
+        if (!abort.signal.aborted) onUnreadable(blob);
+      }
+    };
+    void render();
+    return () => {
+      abort.abort();
+      destroy?.();
+    };
+  }, [blob, onUnreadable]);
+
+  return (
+    <div className="border-border relative min-h-56 w-full flex-1 overflow-hidden rounded-xl border">
+      {!rendered && <Skeleton className="absolute inset-0 rounded-xl" />}
+      <div
+        ref={scrollRef}
+        role="region"
+        aria-label={title}
+        tabIndex={0}
+        className="absolute inset-0 overflow-y-auto"
+      >
+        <div ref={hostRef} />
+      </div>
     </div>
   );
 };

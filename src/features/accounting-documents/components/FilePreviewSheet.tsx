@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { callApi, callBlob, unwrapApiResult } from "@/shared/api/handle-api";
 import { AppButton, DetailSheet, ErrorState, Skeleton, toast } from "@/shared/components";
 import { saveBlobAsFile, saveUrlAsFile } from "@/shared/utils/download.utils";
-import { ExcelPreview, WordPreview } from "./OfficePreview";
+import { ExcelPreview, PowerPointPreview, WordPreview } from "./OfficePreview";
 
 export interface FilePreviewTarget {
   title: string;
@@ -45,17 +45,22 @@ const loadPreviewContent = async (
   return { blob: await callBlob(url, { signal }) };
 };
 
-type PreviewKind = "pdf" | "image" | "word" | "excel" | "download";
+type PreviewKind = "pdf" | "image" | "word" | "excel" | "powerpoint" | "download";
 
 const OFFICE_MIME = "application/vnd.openxmlformats-officedocument.";
 /** Đọc file Office ngay trong trình duyệt, nặng hơn mức này dễ treo tab nên tải về máy. */
 const MAX_OFFICE_BYTES = 20 * 1024 * 1024;
+/** Slide nhiều ảnh nên nặng hơn, đổi lại chỉ dựng những trang đang cuộn tới. */
+const MAX_POWERPOINT_BYTES = 50 * 1024 * 1024;
 
-/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF, ảnh, .docx, .xlsx xem trực tiếp, còn lại tải xuống. */
+/** Chọn cách xử lý theo `Content-Type` BE trả về: PDF, ảnh, .docx, .xlsx, .pptx xem trực tiếp, còn lại tải xuống. */
 const resolvePreviewKind = (blob: Blob): PreviewKind => {
   const mime = blob.type.split(";")[0]!.trim().toLowerCase();
   if (mime === "application/pdf") return "pdf";
   if (mime === "image/png" || mime === "image/jpeg") return "image";
+  if (mime === `${OFFICE_MIME}presentationml.presentation`) {
+    return blob.size > MAX_POWERPOINT_BYTES ? "download" : "powerpoint";
+  }
   if (blob.size > MAX_OFFICE_BYTES) return "download";
   if (mime === `${OFFICE_MIME}wordprocessingml.document`) return "word";
   if (mime === `${OFFICE_MIME}spreadsheetml.sheet`) return "excel";
@@ -161,7 +166,7 @@ export const FilePreviewSheet = ({
   const [unreadableBlob, setUnreadableBlob] = useState<Blob | null>(null);
   const previewKind = normalizedBlob ? resolvePreviewKind(normalizedBlob) : null;
   const kind = normalizedBlob && normalizedBlob === unreadableBlob ? "download" : previewKind;
-  const isOffice = kind === "word" || kind === "excel";
+  const isOffice = kind === "word" || kind === "excel" || kind === "powerpoint";
 
   // Định dạng không xem được: tải xuống một lần rồi đóng khung xem.
   const downloadedRef = useRef<Blob | null>(null);
@@ -262,6 +267,13 @@ export const FilePreviewSheet = ({
           )}
           {!contentQuery.isLoading && !contentQuery.isError && kind === "excel" && (
             <ExcelPreview
+              blob={normalizedBlob!}
+              title={target!.title}
+              onUnreadable={setUnreadableBlob}
+            />
+          )}
+          {!contentQuery.isLoading && !contentQuery.isError && kind === "powerpoint" && (
+            <PowerPointPreview
               blob={normalizedBlob!}
               title={target!.title}
               onUnreadable={setUnreadableBlob}
