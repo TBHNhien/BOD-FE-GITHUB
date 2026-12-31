@@ -29,6 +29,7 @@ import {
 import { createDocumentFolder, updateDocumentFolder } from "../services/document-library.service";
 import type { DocumentAccessLevel, DocumentFolderTreeNode } from "../types/document-library.type";
 import {
+  DOCUMENT_LANGUAGES,
   FOLDER_ICON_NAMES,
   flattenFolders,
   folderOptionLabel,
@@ -167,18 +168,28 @@ const FolderFormBody = ({
             required
           />
           <SelectField<DocumentFolderFormValues>
+            name="language"
+            tooltip={tTip("document.language")}
+            label={t("fields.language")}
+            options={DOCUMENT_LANGUAGES.map((language) => ({
+              value: language,
+              label: t(`language.${language}`),
+            }))}
+            required
+          />
+          <SelectField<DocumentFolderFormValues>
             name="icon"
             label={t("fields.icon")}
             options={iconOptions}
           />
+          <InputField<DocumentFolderFormValues>
+            name="sortOrder"
+            tooltip={tTip("catalog.sortOrder")}
+            placeholder={tPh("sortOrder")}
+            label={t("fields.sortOrder")}
+            inputMode="numeric"
+          />
         </div>
-        <InputField<DocumentFolderFormValues>
-          name="sortOrder"
-          tooltip={tTip("catalog.sortOrder")}
-          placeholder={tPh("sortOrder")}
-          label={t("fields.sortOrder")}
-          inputMode="numeric"
-        />
         <SwitchField<DocumentFolderFormValues>
           name="isActive"
           label={t("fields.isActive")}

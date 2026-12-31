@@ -6,14 +6,15 @@ import {
   getDocumentSyncLogs,
   getSharePointConfig,
 } from "../services/document-library.service";
-import type { DocumentListParams } from "../types/document-library.type";
+import type { DocumentLanguage, DocumentListParams } from "../types/document-library.type";
 
 /** Còn phiên đồng bộ đang chạy thì tự hỏi lại BE để trạng thái không đứng yên. */
 const RUNNING_SYNC_POLL_MS = 5_000;
 
 export const documentLibraryKeys = {
   all: ["document-library"] as const,
-  tree: (isActive?: boolean) => [...documentLibraryKeys.all, "tree", isActive ?? "all"] as const,
+  tree: (isActive?: boolean, language?: DocumentLanguage) =>
+    [...documentLibraryKeys.all, "tree", isActive ?? "all", language ?? "all"] as const,
   list: (params: DocumentListParams) => [...documentLibraryKeys.all, "list", params] as const,
   allSyncLogs: () => [...documentLibraryKeys.all, "sync-logs"] as const,
   syncLogs: (page: number, pageSize: number) =>
@@ -23,11 +24,13 @@ export const documentLibraryKeys = {
 
 export const documentLibraryQueries = {
   /** `isActive = true` cho màn xem; bỏ trống cho màn quản trị (thấy cả thư mục đã tắt). */
-  tree: (isActive?: boolean) =>
+  tree: (isActive?: boolean, language?: DocumentLanguage) =>
     queryOptions({
-      queryKey: documentLibraryKeys.tree(isActive),
+      queryKey: documentLibraryKeys.tree(isActive, language),
       queryFn: async ({ signal }) =>
-        unwrapApiResult(await getDocumentFolderTree({ isActive }, { signal })),
+        unwrapApiResult(await getDocumentFolderTree({ isActive, language }, { signal })),
+      // Đổi ngôn ngữ thì giữ cây cũ tới khi có cây mới, không chớp khung chờ.
+      placeholderData: keepPreviousData,
     }),
   list: (params: DocumentListParams) =>
     queryOptions({

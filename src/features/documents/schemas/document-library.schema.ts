@@ -6,7 +6,7 @@ import type {
   DocumentFolderTreeNode,
   DocumentFolderWrite,
 } from "../types/document-library.type";
-import { DOCUMENT_ACCESS_LEVELS } from "../utils/document-library.utils";
+import { DOCUMENT_ACCESS_LEVELS, DOCUMENT_LANGUAGES } from "../utils/document-library.utils";
 
 /** BE chặn > 1,5 GB; FE chặn trước để khỏi tải lên rồi mới báo lỗi. */
 export const MAX_DOCUMENT_FILE_BYTES = 1536 * 1024 * 1024;
@@ -56,6 +56,7 @@ export const documentSchema = (requireFile: boolean) =>
         .trim()
         .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
       accessLevel: z.enum(DOCUMENT_ACCESS_LEVELS),
+      language: z.enum(DOCUMENT_LANGUAGES),
       allowAiRead: z.boolean(),
       sortOrder: sortOrderField,
       isActive: z.boolean(),
@@ -96,6 +97,7 @@ export const DOCUMENT_FIELD_MAP: Record<string, Path<DocumentFormValues>> = {
   Title: "title",
   Summary: "summary",
   AccessLevel: "accessLevel",
+  Language: "language",
   AllowAiRead: "allowAiRead",
   SortOrder: "sortOrder",
   IsActive: "isActive",
@@ -107,6 +109,7 @@ export const toDocumentFormValues = (record: CompanyDocument | null): DocumentFo
   title: record?.title ?? "",
   summary: record?.summary ?? "",
   accessLevel: record?.accessLevel ?? "ALL",
+  language: record?.language ?? "NONE",
   allowAiRead: record?.allowAiRead ?? true,
   sortOrder: String(record?.sortOrder ?? 0),
   isActive: record?.isActive ?? true,
@@ -120,6 +123,7 @@ export const toDocumentFormData = (values: DocumentFormValues): FormData => {
   data.append("title", values.title.trim());
   data.append("summary", values.summary.trim());
   data.append("accessLevel", values.accessLevel);
+  data.append("language", values.language);
   data.append("allowAiRead", String(values.allowAiRead));
   data.append("sortOrder", values.sortOrder.trim());
   data.append("isActive", String(values.isActive));
@@ -145,6 +149,7 @@ export const documentFolderSchema = z.object({
     .max(2000, "validation.documents.descriptionMustBeAtMost2000Characters"),
   icon: z.string(),
   accessLevel: z.enum(DOCUMENT_ACCESS_LEVELS),
+  language: z.enum(DOCUMENT_LANGUAGES),
   sortOrder: sortOrderField,
   isActive: z.boolean(),
 });
@@ -157,6 +162,7 @@ export const DOCUMENT_FOLDER_FIELD_MAP: Record<string, Path<DocumentFolderFormVa
   Description: "description",
   Icon: "icon",
   AccessLevel: "accessLevel",
+  Language: "language",
   SortOrder: "sortOrder",
   IsActive: "isActive",
 };
@@ -170,6 +176,7 @@ export const toDocumentFolderFormValues = (
   // Giữ nguyên tên icon BE đang lưu (kể cả tên FE chưa vẽ được) để không ghi đè khi sửa.
   icon: record?.icon || NONE_OPTION,
   accessLevel: record?.accessLevel ?? "ALL",
+  language: record?.language ?? "NONE",
   sortOrder: String(record?.sortOrder ?? 0),
   isActive: record?.isActive ?? true,
 });
@@ -180,6 +187,7 @@ export const toDocumentFolderWrite = (values: DocumentFolderFormValues): Documen
   description: values.description.trim() || null,
   icon: values.icon === NONE_OPTION ? null : values.icon,
   accessLevel: values.accessLevel,
+  language: values.language,
   sortOrder: Number(values.sortOrder),
   isActive: values.isActive,
 });

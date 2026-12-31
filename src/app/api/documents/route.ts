@@ -15,6 +15,7 @@ const ALLOWED_PARAMS = [
   "q",
   "fileType",
   "accessLevel",
+  "language",
   "allowAiRead",
   "source",
   "isActive",

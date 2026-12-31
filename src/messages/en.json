@@ -209,7 +209,8 @@
       "folderAccessLevel": "The lowest role that can see this folder and everything in it. If the parent folder is stricter, the parent's level applies.",
       "accessLevel": "The lowest role that can see this document. If its folder is stricter, the folder's level applies.",
       "sharePointUrl": "The SharePoint folder the system reads documents from.",
-      "syncImmediately": "Turn on to fetch documents from the new link as soon as you save. When off, only the link is saved, with no immediate sync."
+      "syncImmediately": "Turn on to fetch documents from the new link as soon as you save. When off, only the link is saved, with no immediate sync.",
+      "language": "Used to filter the Documents screen. “Follow parent folder” takes the language of the folder it sits in, so tagging the outer folder is enough."
     },
     "workflow": {
       "documentStatus": "How far this document has been prepared.",
@@ -4197,7 +4198,10 @@
         "accessLevel": "Access level",
         "allAccessLevels": "All access levels",
         "aiRead": "AI reading",
-        "allAiRead": "Any AI reading"
+        "allAiRead": "Any AI reading",
+        "language": "Language",
+        "allLanguages": "All languages",
+        "noLanguage": "No language set"
       },
       "documents": {
         "createButton": "Upload document",
@@ -4221,6 +4225,7 @@
         "deleteDescription": "A folder can only be deleted once it has no sub-folders and no documents.",
         "loading": "Loading folders...",
         "documentCount": "{count} documents",
+        "childCount": "{count, plural, one {# item} other {# items}}",
         "sortLabel": "Order: {value}",
         "noParent": "None (root folder)",
         "all": "All documents"
@@ -4252,7 +4257,8 @@
         "name": "Folder name",
         "parent": "Parent folder",
         "description": "Description",
-        "icon": "Icon"
+        "icon": "Icon",
+        "language": "Language"
       },
       "placeholders": {
         "folder": "Select a folder",
@@ -4302,6 +4308,12 @@
         "lightbulb": "Light bulb",
         "handshake": "Handshake",
         "shield": "Shield"
+      },
+      "language": {
+        "NONE": "Follow parent folder",
+        "VI": "Vietnamese",
+        "EN": "English",
+        "ZH": "Chinese"
       }
     },
     "ai": {

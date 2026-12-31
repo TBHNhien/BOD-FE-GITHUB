@@ -28,16 +28,19 @@ import {
 import { useFolderDrillIn } from "../hooks/use-folder-drill-in";
 import { useSharePointEnabled, useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { documentLibraryQueries } from "../queries/document-library.queries";
-import type { CompanyDocument } from "../types/document-library.type";
+import type { CompanyDocument, DocumentLanguage } from "../types/document-library.type";
 import {
   DOCUMENT_FILE_TYPE_OPTIONS,
+  TAGGED_LANGUAGES,
   buildAskAiHref,
   findFolderPath,
+  isDocumentLanguage,
   opensOnSharePoint,
   sharePointUrlOf,
 } from "../utils/document-library.utils";
 import { FileTypeIcon } from "../components/FileTypeIcon";
 import { FolderBreadcrumb, FolderCards } from "../components/FolderBrowser";
+import { LanguageBadge } from "../components/LanguageBadge";
 import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
 import { SharePointLink } from "../components/SharePointLink";
@@ -84,7 +87,12 @@ const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
   );
 };
 
-const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
+interface DocumentCardProps extends DocumentTitleProps {
+  /** Tên thư mục chứa file: chỉ cần khi tìm / lọc, vì kết quả gồm cả các thư mục bên trong. */
+  showFolder: boolean;
+}
+
+const DocumentCard = ({ doc, onPreview, showFolder }: DocumentCardProps) => {
   const t = useTranslations("documents");
   const fileSize = formatFileSize(doc.fileSize);
 
@@ -95,11 +103,14 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
           <span className="bg-primary/10 text-primary inline-flex size-9 shrink-0 items-center justify-center rounded-xl">
             <FileTypeIcon fileType={doc.fileType} />
           </span>
-          <div className="min-w-0">
+          <div className="flex min-h-9 min-w-0 flex-col justify-center">
             <h3 className="text-foreground text-sm leading-snug font-semibold wrap-anywhere">
               <DocumentTitle doc={doc} onPreview={onPreview} />
             </h3>
-            <p className="text-muted-foreground mt-0.5 text-xs">{doc.folderName}</p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 empty:hidden">
+              {showFolder && <p className="text-muted-foreground text-xs">{doc.folderName}</p>}
+              <LanguageBadge language={doc.effectiveLanguage} />
+            </div>
           </div>
         </div>
         <span className="bg-muted text-foreground shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold">
@@ -139,6 +150,7 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
  */
 export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSection }) => {
   const t = useTranslations("documents");
+  const tManage = useTranslations("documents.manage");
   const tCommon = useTranslations("common");
   const isAi = section === "ai";
   const { can } = usePermissions();
@@ -146,6 +158,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const [pickedFolderId, setPickedFolderId] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [fileType, setFileType] = useState("");
+  const [language, setLanguage] = useState<DocumentLanguage | undefined>();
   const [page, setPage] = useState(1);
   /** Thư mục vừa bấm, đang tải: tô sáng trong cây ngay để thấy đã nhận thao tác. */
   const [pendingFolderId, setPendingFolderId] = useState<number | null | undefined>();
@@ -153,7 +166,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const queryClient = useQueryClient();
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
-  const treeQuery = useQuery(documentLibraryQueries.tree(true));
+  const treeQuery = useQuery(documentLibraryQueries.tree(true, language));
   const tree = treeQuery.data ?? [];
   // Chưa chọn, hoặc thư mục đã chọn bị xoá sau khi đồng bộ, thì ở cấp ngoài cùng.
   const folderPath = findFolderPath(tree, pickedFolderId);
@@ -169,6 +182,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
     includeSubFolders: isSearching,
     q: search.trim() || undefined,
     fileType: fileType || undefined,
+    language,
     isActive: true,
     page: pageNumber,
     pageSize: PAGE_SIZE,
@@ -293,7 +307,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
           >
             {tree.length === 0 ? (
               <p className="text-muted-foreground py-8 text-center text-sm">
-                {t("library.emptyTree")}
+                {language ? t("library.empty") : t("library.emptyTree")}
               </p>
             ) : (
               <nav aria-label={t("library.treeTitle")}>
@@ -304,6 +318,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                   rowLeavesTree={isSinglePane}
                   showAll
                   isActive
+                  language={language}
                   renderFileName={(doc) => <DocumentTitle doc={doc} onPreview={openPreview} />}
                 />
               </nav>
@@ -358,6 +373,20 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                     allLabel={t("library.allFileTypes")}
                     className="w-36"
                   />
+                  <FilterSelect
+                    value={language ?? ""}
+                    onChange={(next) => {
+                      setLanguage(isDocumentLanguage(next) ? next : undefined);
+                      setPage(1);
+                    }}
+                    options={TAGGED_LANGUAGES.map((value) => ({
+                      value,
+                      label: tManage(`language.${value}`),
+                    }))}
+                    placeholder={tManage("filters.language")}
+                    allLabel={tManage("filters.allLanguages")}
+                    className="w-36"
+                  />
                   <AppSearchInput
                     value={search}
                     placeholder={t("library.searchPlaceholder")}
@@ -390,7 +419,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                 documents.length === 0 &&
                 subFolders.length === 0 && (
                   <p className="text-muted-foreground py-8 text-center text-sm">
-                    {isSearching ? t("library.empty") : t("library.emptyFolder")}
+                    {isSearching || language ? t("library.empty") : t("library.emptyFolder")}
                   </p>
                 )}
 
@@ -404,7 +433,12 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                   )}
                   <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
                     {documents.map((doc) => (
-                      <DocumentCard key={doc.id} doc={doc} onPreview={openPreview} />
+                      <DocumentCard
+                        key={doc.id}
+                        doc={doc}
+                        onPreview={openPreview}
+                        showFolder={isSearching}
+                      />
                     ))}
                   </div>
                   {documents.length > 0 && total > PAGE_SIZE && (

@@ -35,7 +35,7 @@ import {
 import { saveDocument } from "../services/document-library.service";
 import type { CompanyDocument, DocumentAccessLevel } from "../types/document-library.type";
 import type { FlatFolder } from "../utils/document-library.utils";
-import { folderOptionLabel } from "../utils/document-library.utils";
+import { DOCUMENT_LANGUAGES, folderOptionLabel } from "../utils/document-library.utils";
 import { filesFromDrop, filesFromInput, uploadIssueOf } from "../utils/upload-files.utils";
 import { BatchUploadList } from "./BatchUploadList";
 import { tm } from "@/shared/utils/message.utils";
@@ -238,14 +238,24 @@ const DocumentFormBody = ({
             }))}
             required
           />
-          <InputField<DocumentFormValues>
-            name="sortOrder"
-            tooltip={tTip("catalog.sortOrder")}
-            placeholder={tPh("sortOrder")}
-            label={t("fields.sortOrder")}
-            inputMode="numeric"
+          <SelectField<DocumentFormValues>
+            name="language"
+            tooltip={tTip("document.language")}
+            label={t("fields.language")}
+            options={DOCUMENT_LANGUAGES.map((language) => ({
+              value: language,
+              label: t(`language.${language}`),
+            }))}
+            required
           />
         </div>
+        <InputField<DocumentFormValues>
+          name="sortOrder"
+          tooltip={tTip("catalog.sortOrder")}
+          placeholder={tPh("sortOrder")}
+          label={t("fields.sortOrder")}
+          inputMode="numeric"
+        />
         <SwitchField<DocumentFormValues>
           name="allowAiRead"
           tooltip={tTip("product.allowAiRead")}

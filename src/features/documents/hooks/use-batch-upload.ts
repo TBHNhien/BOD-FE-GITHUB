@@ -74,6 +74,7 @@ export const useBatchUpload = (folders: readonly FlatFolder[]) => {
           description: null,
           icon: null,
           accessLevel: values.accessLevel,
+          language: values.language,
           sortOrder: 0,
           isActive: true,
         }).then((res) => {

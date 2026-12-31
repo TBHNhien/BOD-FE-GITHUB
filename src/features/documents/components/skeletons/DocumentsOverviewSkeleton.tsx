@@ -13,12 +13,9 @@ export const DocumentCardGridSkeleton = () => (
           className="border-border bg-card flex flex-col gap-2.5 rounded-xl border p-4"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 flex-1 items-start gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <Skeleton className="size-9 shrink-0 rounded-xl" />
-              <div className="min-w-0 flex-1 space-y-1">
-                <Skeleton className="h-5 w-48 max-w-full" />
-                <Skeleton className="h-4 w-24" />
-              </div>
+              <Skeleton className="h-5 w-48 max-w-full" />
             </div>
             <Skeleton className="h-5 w-10 shrink-0" />
           </div>
@@ -71,6 +68,7 @@ export const DocumentsOverviewSkeleton = () => (
           <Skeleton className="h-4 w-36" />
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Skeleton className="h-9 w-36 rounded-full" />
           <Skeleton className="h-9 w-36 rounded-full" />
           <Skeleton className="h-9 w-56 rounded-full sm:w-64" />
         </div>

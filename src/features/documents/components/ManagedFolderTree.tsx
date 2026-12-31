@@ -6,10 +6,16 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { RowActionsMenu, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { documentLibraryQueries } from "../queries/document-library.queries";
-import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
+import type {
+  CompanyDocument,
+  DocumentFolderTreeNode,
+  DocumentLanguage,
+} from "../types/document-library.type";
 import { findFolderPath } from "../utils/document-library.utils";
 import { FileTypeIcon } from "./FileTypeIcon";
+import { LanguageBadge } from "./LanguageBadge";
 
 const LINE = "border-muted-foreground/60 pointer-events-none absolute";
 
@@ -24,8 +30,12 @@ interface ManagedFolderTreeProps {
   showAll: boolean;
   /** Trùng bộ lọc của cây: `true` cho màn xem, bỏ trống thì gồm cả file đã tắt. */
   isActive?: boolean;
+  /** Trùng bộ lọc ngôn ngữ của cây. */
+  language?: DocumentLanguage;
   /** Tên file bấm được, phủ cả dòng (`after:inset-0`); bỏ trống thì cây chỉ hiện thư mục. */
   renderFileName?: (doc: CompanyDocument) => ReactNode;
+  /** Dòng số tài liệu, thứ tự, nguồn, quyền xem dưới tên: chỉ màn quản trị bật; màn 5.1 chỉ hiện tên và số mục con ở cuối dòng. */
+  showMeta?: boolean;
   onEdit?: (node: DocumentFolderTreeNode) => void;
   onDelete?: (node: DocumentFolderTreeNode) => void;
 }
@@ -43,19 +53,29 @@ interface FolderBranchProps extends Omit<ManagedFolderTreeProps, "showAll"> {
 const ROW_BUTTON =
   "focus-visible:after:ring-ring cursor-pointer text-left text-sm font-semibold wrap-break-word after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2";
 
-interface FolderFilesProps extends Pick<ManagedFolderTreeProps, "isActive" | "renderFileName"> {
+interface FolderFilesProps extends Pick<
+  ManagedFolderTreeProps,
+  "isActive" | "language" | "renderFileName"
+> {
   folderId: number;
   /** Chỉ tải khi nhánh đang mở. */
   enabled: boolean;
 }
 
 /** File nằm trực tiếp trong thư mục có thư mục con: đứng cùng cấp, dưới các thư mục con. */
-const FolderFiles = ({ folderId, enabled, isActive, renderFileName }: FolderFilesProps) => {
+const FolderFiles = ({
+  folderId,
+  enabled,
+  isActive,
+  language,
+  renderFileName,
+}: FolderFilesProps) => {
   const { data } = useQuery({
     ...documentLibraryQueries.list({
       folderId,
       includeSubFolders: false,
       isActive,
+      language,
       page: 1,
       // shortcut: tối đa 100 file mỗi thư mục (giới hạn của BE), thêm phân trang khi có thư mục vượt mức này.
       pageSize: 100,
@@ -91,7 +111,7 @@ const FolderFiles = ({ folderId, enabled, isActive, renderFileName }: FolderFile
 /** Một cấp của cây: mỗi thư mục con nối vào thư mục cha bằng nhánh `├` / `└`. */
 const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) => {
   const { expanded, onExpand, selectedId, onSelect, rowLeavesTree, onEdit, onDelete } = rest;
-  const { isActive, renderFileName } = rest;
+  const { isActive, language, renderFileName, showMeta } = rest;
   const t = useTranslations("documents.manage");
 
   return (
@@ -109,6 +129,7 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
         const isExpanded =
           hasChildren && (expanded[node.id] ?? (!nested && node.totalDocumentCount > 0));
         const isSelected = selectedId === node.id;
+        const childCount = node.children.length + node.directDocumentCount;
         const NodeIcon = isExpanded ? FolderOpen : Folder;
         const openRow = () => {
           // Bấm lại thư mục đang xem thì thu gọn.
@@ -190,22 +211,33 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
                 >
                   {node.name}
                 </button>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p className="text-muted-foreground flex flex-wrap gap-x-3 text-xs tabular-nums">
-                    <span>{t("folders.documentCount", { count: node.totalDocumentCount })}</span>
-                    <span>{t("folders.sortLabel", { value: node.sortOrder })}</span>
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <StatusBadge tone={node.source === "SHAREPOINT" ? "info" : "neutral"}>
-                      {t(`source.${node.source}`)}
-                    </StatusBadge>
-                    <StatusBadge tone={node.effectiveAccessLevel === "ALL" ? "neutral" : "warning"}>
-                      {t(`accessLevel.${node.effectiveAccessLevel}`)}
-                    </StatusBadge>
-                    {!node.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
+                {showMeta && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="text-muted-foreground flex flex-wrap gap-x-3 text-xs tabular-nums">
+                      <span>{t("folders.documentCount", { count: node.totalDocumentCount })}</span>
+                      <span>{t("folders.sortLabel", { value: node.sortOrder })}</span>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <StatusBadge tone={node.source === "SHAREPOINT" ? "info" : "neutral"}>
+                        {t(`source.${node.source}`)}
+                      </StatusBadge>
+                      <StatusBadge
+                        tone={node.effectiveAccessLevel === "ALL" ? "neutral" : "warning"}
+                      >
+                        {t(`accessLevel.${node.effectiveAccessLevel}`)}
+                      </StatusBadge>
+                      <LanguageBadge language={node.effectiveLanguage} />
+                      {!node.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
+              {!showMeta && childCount > 0 && (
+                <span className="text-muted-foreground mt-0.5 shrink-0 text-xs tabular-nums">
+                  <span aria-hidden>{formatNumber(childCount)}</span>
+                  <span className="sr-only">{t("folders.childCount", { count: childCount })}</span>
+                </span>
+              )}
               {Boolean(onEdit || onDelete) && (
                 <div className="relative z-10">
                   <RowActionsMenu
@@ -231,6 +263,7 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
                         folderId={node.id}
                         enabled={isExpanded}
                         isActive={isActive}
+                        language={language}
                         renderFileName={renderFileName}
                       />
                     )}

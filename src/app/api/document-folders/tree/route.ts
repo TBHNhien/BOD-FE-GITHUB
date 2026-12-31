@@ -5,7 +5,7 @@ import { forwardQueryParams } from "@/app/api/crm/_paginate";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
 export async function GET(request: NextRequest) {
-  const qs = forwardQueryParams(request.nextUrl.searchParams, ["isActive"]);
+  const qs = forwardQueryParams(request.nextUrl.searchParams, ["isActive", "language"]);
   return forwardBackendJson({
     request,
     backendPath: `${BackendApiPaths.DOCUMENTS.FOLDER_TREE}${qs}`,

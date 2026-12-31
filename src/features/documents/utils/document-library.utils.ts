@@ -2,6 +2,7 @@ import type {
   CompanyDocument,
   DocumentAccessLevel,
   DocumentFolderTreeNode,
+  DocumentLanguage,
   DocumentSource,
 } from "../types/document-library.type";
 
@@ -12,6 +13,19 @@ export const DOCUMENT_ACCESS_LEVELS = [
   "ADMIN",
   "SUPER_ADMIN",
 ] as const satisfies readonly DocumentAccessLevel[];
+
+export const DOCUMENT_LANGUAGES = [
+  "NONE",
+  "VI",
+  "EN",
+  "ZH",
+] as const satisfies readonly DocumentLanguage[];
+
+/** Bộ lọc màn xem: chỉ các ngôn ngữ có thật. */
+export const TAGGED_LANGUAGES = ["VI", "EN", "ZH"] as const satisfies readonly DocumentLanguage[];
+
+export const isDocumentLanguage = (value: string): value is DocumentLanguage =>
+  (DOCUMENT_LANGUAGES as readonly string[]).includes(value);
 
 export const DOCUMENT_SOURCES = [
   "SHAREPOINT",

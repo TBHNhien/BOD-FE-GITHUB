@@ -2,6 +2,7 @@ import { Folder, Handshake, Layers, Lightbulb, Shield, type LucideIcon } from "l
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import type { DocumentFolderTreeNode } from "../types/document-library.type";
+import { LanguageBadge } from "./LanguageBadge";
 
 /** `icon` BE trả là tên icon (nullable) — tên chưa khai báo thì dùng icon thư mục mặc định. */
 const FOLDER_ICONS: Record<string, LucideIcon> = {
@@ -45,6 +46,7 @@ export const FolderCards = ({ folders, onOpen }: FolderCardsProps) => {
                 {t("folders.documentCount", { count: folder.totalDocumentCount })}
               </p>
             </div>
+            <LanguageBadge language={folder.effectiveLanguage} />
             {!folder.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
           </li>
         );

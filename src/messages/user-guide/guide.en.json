@@ -1935,7 +1935,8 @@
                 "SharePoint documents open in the side panel with Microsoft's viewer, so large files also open; Download gets the file straight from SharePoint. Manually uploaded documents still open and download through the system.",
                 "The document viewer opens PDF, PNG/JPG images, Word (.docx) and Excel (.xlsx) files up to 20 MB, and PowerPoint (.pptx) files up to 50 MB directly. MP4 videos play in the panel while they load, and you can skip ahead. Excel shows data only, sheet by sheet, up to the first 500 rows and 50 columns, without colors or charts. PowerPoint shows the slides one after another without animations; text and shapes may differ slightly from the original. Older formats (.doc, .xls, .ppt) and larger files are downloaded.",
                 "Each account sees only documents at or below its own security level.",
-                "A subfolder inherits the stricter level of its parent."
+                "A subfolder inherits the stricter level of its parent.",
+                "Language (Vietnamese, English, Chinese) is set on a folder or on a single document in Document Management. “Follow parent folder” takes the language of the nearest tagged folder, so tagging the outer folder is enough; tag a file separately when it differs. Picking a language on this screen keeps only folders of that language or folders holding documents in it, and the number beside a folder counts only what matches. Untagged folders and documents appear only under “All languages”. This filter is separate from the interface language switch."
               ],
               "example": {
                 "inputs": [

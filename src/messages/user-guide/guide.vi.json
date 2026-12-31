@@ -1936,7 +1936,8 @@
                 "Xem tài liệu SharePoint trong khung bên phải dùng trình xem của Microsoft, nên file nặng vẫn mở được; nút Tải về lấy file thẳng từ SharePoint. Tài liệu upload tay vẫn mở và tải qua hệ thống.",
                 "Khung xem tài liệu mở trực tiếp PDF, ảnh PNG/JPG, Word (.docx) và Excel (.xlsx) đến 20 MB, PowerPoint (.pptx) đến 50 MB. Video MP4 phát ngay trong khung, tải tới đâu phát tới đó và tua được. Excel chỉ hiện số liệu theo từng sheet, tối đa 500 dòng và 50 cột đầu, không có màu và biểu đồ. PowerPoint hiện lần lượt các slide, không chạy hiệu ứng, chữ và hình có thể lệch nhẹ so với bản gốc. Định dạng cũ (.doc, .xls, .ppt) và file lớn hơn được tải về máy.",
                 "Mỗi tài khoản chỉ thấy tài liệu có cấp bảo mật bằng hoặc thấp hơn cấp của mình.",
-                "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha."
+                "Thư mục con kế thừa cấp bảo mật cao hơn của thư mục cha.",
+                "Ngôn ngữ (Tiếng Việt, Tiếng Anh, Tiếng Trung) gắn cho thư mục hoặc từng tài liệu trong Quản Lý Tài Liệu. Để “Theo thư mục cha” thì lấy ngôn ngữ của thư mục gần nhất đã gắn, nên chỉ cần gắn ở thư mục ngoài; file khác ngôn ngữ thì gắn riêng. Chọn ngôn ngữ ở màn này thì cây chỉ còn thư mục thuộc ngôn ngữ đó hoặc có tài liệu thuộc ngôn ngữ đó, số bên cạnh thư mục cũng chỉ đếm phần khớp. Thư mục, tài liệu chưa gắn chỉ hiện ở “Mọi ngôn ngữ”. Bộ lọc này không liên quan nút đổi ngôn ngữ giao diện."
               ],
               "example": {
                 "inputs": [

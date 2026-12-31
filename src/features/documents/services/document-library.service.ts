@@ -10,6 +10,7 @@ import type {
   CompanyDocument,
   DocumentFolderTreeNode,
   DocumentFolderWrite,
+  DocumentLanguage,
   DocumentListParams,
   DocumentSyncLog,
   DocumentSyncResult,
@@ -25,8 +26,10 @@ const ROUTES = ApiRouters.DOCUMENTS;
 const LONG_TIMEOUT_MS = 90_000;
 
 /** Bỏ trống `isActive` = màn quản trị (thấy cả thư mục đã tắt). */
-export const getDocumentFolderTree = (params: { isActive?: boolean }, options?: RequestOptions) =>
-  callApi<DocumentFolderTreeNode[]>(ROUTES.FOLDER_TREE, params, "get", options);
+export const getDocumentFolderTree = (
+  params: { isActive?: boolean; language?: DocumentLanguage },
+  options?: RequestOptions,
+) => callApi<DocumentFolderTreeNode[]>(ROUTES.FOLDER_TREE, params, "get", options);
 
 export const createDocumentFolder = (payload: DocumentFolderWrite) =>
   callApi<DocumentFolderTreeNode>(ROUTES.FOLDERS, payload, "post");
@@ -75,6 +78,7 @@ const saveLargeDocument = async (
       summary: values.summary.trim(),
       fileName: file.name,
       accessLevel,
+      language: values.language,
       allowAiRead: values.allowAiRead,
       sortOrder: Number(values.sortOrder),
       isActive: values.isActive,

@@ -209,7 +209,8 @@
       "folderAccessLevel": "Cấp thấp nhất được xem thư mục này và mọi nội dung bên trong. Nếu thư mục cha chặt hơn thì áp dụng theo thư mục cha.",
       "accessLevel": "Cấp thấp nhất được xem tài liệu này. Nếu thư mục chứa chặt hơn thì áp dụng theo thư mục.",
       "sharePointUrl": "Thư mục SharePoint dùng làm nguồn tài liệu của hệ thống.",
-      "syncImmediately": "Bật để lấy tài liệu từ link mới ngay khi lưu. Tắt thì chỉ lưu link, chưa đồng bộ ngay."
+      "syncImmediately": "Bật để lấy tài liệu từ link mới ngay khi lưu. Tắt thì chỉ lưu link, chưa đồng bộ ngay.",
+      "language": "Dùng để lọc ở màn Tài Liệu. Chọn “Theo thư mục cha” thì lấy ngôn ngữ của thư mục chứa nó, nên chỉ cần gắn ở thư mục ngoài."
     },
     "workflow": {
       "documentStatus": "Tài liệu này đã chuẩn bị tới đâu.",
@@ -4197,7 +4198,10 @@
         "accessLevel": "Cấp bảo mật",
         "allAccessLevels": "Mọi cấp bảo mật",
         "aiRead": "Quyền AI đọc",
-        "allAiRead": "Mọi quyền AI đọc"
+        "allAiRead": "Mọi quyền AI đọc",
+        "language": "Ngôn ngữ",
+        "allLanguages": "Mọi ngôn ngữ",
+        "noLanguage": "Chưa gắn ngôn ngữ"
       },
       "documents": {
         "createButton": "Upload tài liệu",
@@ -4221,6 +4225,7 @@
         "deleteDescription": "Chỉ xoá được thư mục không còn thư mục con và tài liệu.",
         "loading": "Đang tải thư mục...",
         "documentCount": "{count} tài liệu",
+        "childCount": "{count} mục con",
         "sortLabel": "Thứ tự: {value}",
         "noParent": "Không có (thư mục gốc)",
         "all": "Tất cả tài liệu"
@@ -4252,7 +4257,8 @@
         "name": "Tên thư mục",
         "parent": "Thư mục cha",
         "description": "Mô tả",
-        "icon": "Biểu tượng"
+        "icon": "Biểu tượng",
+        "language": "Ngôn ngữ"
       },
       "placeholders": {
         "folder": "Chọn thư mục",
@@ -4302,6 +4308,12 @@
         "lightbulb": "Bóng đèn",
         "handshake": "Bắt tay",
         "shield": "Tấm khiên"
+      },
+      "language": {
+        "NONE": "Theo thư mục cha",
+        "VI": "Tiếng Việt",
+        "EN": "Tiếng Anh",
+        "ZH": "Tiếng Trung"
       }
     },
     "ai": {

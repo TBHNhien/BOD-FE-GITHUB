@@ -1,5 +1,7 @@
 /** Thư viện tài liệu — DOCUMENT_LIBRARY_FE_GUIDE (14/12/2026). */
 export type DocumentAccessLevel = "ALL" | "MANAGER" | "ADMIN" | "SUPER_ADMIN";
+/** Cờ ngôn ngữ của thư mục / tài liệu; `NONE` = theo thư mục cha. */
+export type DocumentLanguage = "NONE" | "VI" | "EN" | "ZH";
 export type DocumentSource = "MANUAL" | "SHAREPOINT";
 export type DocumentSyncStatus = "RUNNING" | "SUCCESS" | "FAILED";
 
@@ -15,6 +17,10 @@ export interface DocumentFolderTreeNode {
   accessLevel: DocumentAccessLevel;
   accessLevelLabel: string;
   effectiveAccessLevel: DocumentAccessLevel;
+  /** Trống khi BE chưa có cờ ngôn ngữ. */
+  language?: DocumentLanguage;
+  /** Ngôn ngữ thực tế sau khi theo thư mục cha. */
+  effectiveLanguage?: DocumentLanguage;
   externalWebUrl: string | null;
   lastSyncedAt: string | null;
   sortOrder: number;
@@ -45,6 +51,10 @@ export interface CompanyDocument {
   accessLevel: DocumentAccessLevel;
   accessLevelLabel: string;
   effectiveAccessLevel: DocumentAccessLevel;
+  /** Trống khi BE chưa có cờ ngôn ngữ. */
+  language?: DocumentLanguage;
+  /** Ngôn ngữ thực tế sau khi theo thư mục cha. */
+  effectiveLanguage?: DocumentLanguage;
   allowAiRead: boolean;
   externalWebUrl: string | null;
   externalLastModifiedAt: string | null;
@@ -62,6 +72,8 @@ export interface DocumentListParams {
   fileType?: string;
   source?: DocumentSource;
   accessLevel?: DocumentAccessLevel;
+  /** Lọc theo ngôn ngữ thực tế (`effectiveLanguage`). */
+  language?: DocumentLanguage;
   allowAiRead?: boolean;
   isActive?: boolean;
   page: number;
@@ -77,6 +89,7 @@ export interface DocumentFolderWrite {
   description: string | null;
   icon: string | null;
   accessLevel: DocumentAccessLevel;
+  language: DocumentLanguage;
   sortOrder: number;
   isActive: boolean;
 }

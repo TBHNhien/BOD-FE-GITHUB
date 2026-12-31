@@ -209,7 +209,8 @@
       "folderAccessLevel": "可以查看本文件夹及其全部内容的最低角色。若上级文件夹更严格，则适用上级级别。",
       "accessLevel": "可以查看本文件的最低角色。若所在文件夹更严格，则适用文件夹级别。",
       "sharePointUrl": "系统读取文件的SharePoint文件夹。",
-      "syncImmediately": "开启后，保存时立即从新链接获取文件。关闭时仅保存链接，不立即同步。"
+      "syncImmediately": "开启后，保存时立即从新链接获取文件。关闭时仅保存链接，不立即同步。",
+      "language": "用于在“文档”页面筛选。选择“跟随上级文件夹”时采用所在文件夹的语言，因此只需标记外层文件夹。"
     },
     "workflow": {
       "documentStatus": "本文件的准备进度。",
@@ -4197,7 +4198,10 @@
         "accessLevel": "访问级别",
         "allAccessLevels": "全部访问级别",
         "aiRead": "AI读取",
-        "allAiRead": "任意AI读取设置"
+        "allAiRead": "任意AI读取设置",
+        "language": "语言",
+        "allLanguages": "全部语言",
+        "noLanguage": "未设置语言"
       },
       "documents": {
         "createButton": "上传文档",
@@ -4221,6 +4225,7 @@
         "deleteDescription": "文件夹只有在没有子文件夹和文档时才能删除。",
         "loading": "正在加载文件夹...",
         "documentCount": "{count} 个文档",
+        "childCount": "{count} 个子项",
         "sortLabel": "顺序：{value}",
         "noParent": "无（根文件夹）",
         "all": "全部文档"
@@ -4252,7 +4257,8 @@
         "name": "文件夹名称",
         "parent": "上级文件夹",
         "description": "描述",
-        "icon": "图标"
+        "icon": "图标",
+        "language": "语言"
       },
       "placeholders": {
         "folder": "选择文件夹",
@@ -4302,6 +4308,12 @@
         "lightbulb": "灯泡",
         "handshake": "握手",
         "shield": "盾牌"
+      },
+      "language": {
+        "NONE": "跟随上级文件夹",
+        "VI": "越南语",
+        "EN": "英语",
+        "ZH": "中文"
       }
     },
     "ai": {

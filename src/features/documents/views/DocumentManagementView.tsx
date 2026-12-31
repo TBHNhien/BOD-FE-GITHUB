@@ -32,6 +32,7 @@ import { DocumentFolderFormDrawer } from "../components/DocumentFolderFormDrawer
 import { DocumentFormDrawer } from "../components/DocumentFormDrawer";
 import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
 import { FolderBreadcrumb, FolderCards } from "../components/FolderBrowser";
+import { LanguageBadge } from "../components/LanguageBadge";
 import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { SharePointLink } from "../components/SharePointLink";
 import {
@@ -54,9 +55,11 @@ import type {
 import {
   DOCUMENT_ACCESS_LEVELS,
   DOCUMENT_FILE_TYPE_OPTIONS,
+  DOCUMENT_LANGUAGES,
   DOCUMENT_SOURCES,
   findFolderPath,
   flattenFolders,
+  isDocumentLanguage,
 } from "../utils/document-library.utils";
 
 const TABS = ["folders", "syncLogs"] as const;
@@ -70,11 +73,12 @@ const searchParsers = {
   fileType: parseAsString.withDefault(""),
   source: parseAsString.withDefault(""),
   accessLevel: parseAsString.withDefault(""),
+  language: parseAsString.withDefault(""),
   allowAiRead: parseAsString.withDefault(""),
   page: parseAsInteger.withDefault(1),
 };
 
-const EMPTY_FILTERS = { fileType: "", source: "", accessLevel: "", allowAiRead: "" };
+const EMPTY_FILTERS = { fileType: "", source: "", accessLevel: "", language: "", allowAiRead: "" };
 
 const isSource = (value: string): value is DocumentSource =>
   (DOCUMENT_SOURCES as readonly string[]).includes(value);
@@ -149,6 +153,7 @@ export const DocumentManagementView = () => {
     params.fileType,
     source,
     params.accessLevel,
+    params.language,
     params.allowAiRead,
   ].filter(Boolean).length;
   // Mở thư mục chỉ thấy thư mục con và file cùng cấp; đang tìm / lọc thì tìm cả các cấp bên trong.
@@ -166,6 +171,7 @@ export const DocumentManagementView = () => {
       fileType: params.fileType || undefined,
       source: isSource(source) ? source : undefined,
       accessLevel: isAccessLevel(params.accessLevel) ? params.accessLevel : undefined,
+      language: isDocumentLanguage(params.language) ? params.language : undefined,
       allowAiRead: params.allowAiRead ? params.allowAiRead === "true" : undefined,
       page: params.page,
       pageSize: PAGE_SIZE,
@@ -197,6 +203,10 @@ export const DocumentManagementView = () => {
   const accessLevelOptions = DOCUMENT_ACCESS_LEVELS.map((level) => ({
     value: level,
     label: t(`accessLevel.${level}`),
+  }));
+  const languageOptions = DOCUMENT_LANGUAGES.map((language) => ({
+    value: language,
+    label: language === "NONE" ? t("filters.noLanguage") : t(`language.${language}`),
   }));
   const aiReadOptions = [
     { value: "true", label: t("aiRead.allowed") },
@@ -362,7 +372,7 @@ export const DocumentManagementView = () => {
               error={treeQuery.error}
               isEmpty={folders.length === 0}
               onRetry={() => void treeQuery.refetch()}
-              loadingFallback={<ManagedFolderTreeSkeleton label={t("folders.loading")} />}
+              loadingFallback={<ManagedFolderTreeSkeleton label={t("folders.loading")} showMeta />}
               emptyAction={createFolderButton || undefined}
             >
               <ManagedFolderTree
@@ -371,6 +381,7 @@ export const DocumentManagementView = () => {
                 onSelect={selectFolder}
                 rowLeavesTree={() => showFiles && isSinglePane()}
                 showAll={showFiles}
+                showMeta
                 renderFileName={showFiles ? docTitle : undefined}
                 onEdit={
                   canEditFolder
@@ -425,6 +436,7 @@ export const DocumentManagementView = () => {
                         fileType: params.fileType,
                         source,
                         accessLevel: params.accessLevel,
+                        language: params.language,
                         allowAiRead: params.allowAiRead,
                       });
                       setFilterOpen(true);
@@ -488,6 +500,7 @@ export const DocumentManagementView = () => {
                           >
                             {t(`accessLevel.${doc.effectiveAccessLevel}`)}
                           </StatusBadge>
+                          <LanguageBadge language={doc.effectiveLanguage} />
                           <StatusBadge tone={doc.allowAiRead ? "success" : "neutral"}>
                             {doc.allowAiRead ? t("aiRead.allowed") : t("aiRead.blocked")}
                           </StatusBadge>
@@ -603,6 +616,14 @@ export const DocumentManagementView = () => {
           options={accessLevelOptions}
           placeholder={t("filters.accessLevel")}
           allLabel={t("filters.allAccessLevels")}
+        />
+        <FilterSelect
+          label={t("filters.language")}
+          value={draft.language}
+          onChange={(language) => setDraftField({ language })}
+          options={languageOptions}
+          placeholder={t("filters.language")}
+          allLabel={t("filters.allLanguages")}
         />
         <FilterSelect
           label={t("filters.aiRead")}
