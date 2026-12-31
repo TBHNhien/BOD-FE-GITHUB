@@ -255,6 +255,21 @@ export const DocumentManagementView = () => {
       downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
     });
 
+  /** Tên file bấm để xem trước; phủ cả thẻ / dòng chứa nó (cha `relative`). */
+  const docTitle = (doc: CompanyDocument, className?: string) => (
+    <button
+      type="button"
+      onClick={() => openPreview(doc)}
+      title={tLibrary("preview")}
+      className={cn(
+        "text-foreground hover:text-primary focus-visible:after:ring-ring cursor-pointer text-left text-sm wrap-anywhere transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2",
+        className,
+      )}
+    >
+      {doc.title}
+    </button>
+  );
+
   const syncButton = can("Document.Sync") && (
     <>
       {sharePointOff && (
@@ -356,6 +371,7 @@ export const DocumentManagementView = () => {
                 onSelect={selectFolder}
                 rowLeavesTree={() => showFiles && isSinglePane()}
                 showAll={showFiles}
+                renderFileName={showFiles ? docTitle : undefined}
                 onEdit={
                   canEditFolder
                     ? (node) => setFolderDrawer({ open: true, record: node })
@@ -439,14 +455,7 @@ export const DocumentManagementView = () => {
                         <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
                         <div className="min-w-0 flex-1 space-y-1">
                           {/* `after:inset-0` phủ cả thẻ: bấm chỗ nào cũng mở khung xem trước. */}
-                          <button
-                            type="button"
-                            onClick={() => openPreview(doc)}
-                            title={tLibrary("preview")}
-                            className="text-foreground hover:text-primary focus-visible:after:ring-ring cursor-pointer text-left text-sm font-semibold wrap-anywhere transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2"
-                          >
-                            {doc.title}
-                          </button>
+                          {docTitle(doc, "font-semibold")}
                           <p className="text-muted-foreground text-xs break-all">{doc.fileName}</p>
                           <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
                             <span className="text-foreground/85 font-medium">{doc.folderName}</span>

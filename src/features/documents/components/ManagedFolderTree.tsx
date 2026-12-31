@@ -2,11 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { ChevronRight, Files, Folder, FolderOpen } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { RowActionsMenu, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import type { DocumentFolderTreeNode } from "../types/document-library.type";
+import { documentLibraryQueries } from "../queries/document-library.queries";
+import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
 import { findFolderPath } from "../utils/document-library.utils";
+import { FileTypeIcon } from "./FileTypeIcon";
 
 const LINE = "border-muted-foreground/60 pointer-events-none absolute";
 
@@ -19,14 +22,20 @@ interface ManagedFolderTreeProps {
   rowLeavesTree: () => boolean;
   /** Dòng "Tất cả tài liệu" ở đầu cây; tắt khi tài khoản không xem được tài liệu. */
   showAll: boolean;
+  /** Trùng bộ lọc của cây: `true` cho màn xem, bỏ trống thì gồm cả file đã tắt. */
+  isActive?: boolean;
+  /** Tên file bấm được, phủ cả dòng (`after:inset-0`); bỏ trống thì cây chỉ hiện thư mục. */
+  renderFileName?: (doc: CompanyDocument) => ReactNode;
   onEdit?: (node: DocumentFolderTreeNode) => void;
   onDelete?: (node: DocumentFolderTreeNode) => void;
 }
 
 interface FolderBranchProps extends Omit<ManagedFolderTreeProps, "showAll"> {
-  collapsed: ReadonlySet<number>;
-  onCollapse: (id: number, collapsed: boolean) => void;
+  /** Nhánh đã tự mở / đóng; chưa đụng tới thì chỉ mở nhánh gốc có tài liệu. */
+  expanded: Readonly<Record<number, boolean>>;
+  onExpand: (id: number, expanded: boolean) => void;
   nested?: boolean;
+  /** Cấp gốc: dòng "Tất cả tài liệu" ở đầu. Cấp trong: file cùng cấp ở cuối. */
   children?: ReactNode;
 }
 
@@ -34,9 +43,55 @@ interface FolderBranchProps extends Omit<ManagedFolderTreeProps, "showAll"> {
 const ROW_BUTTON =
   "focus-visible:after:ring-ring cursor-pointer text-left text-sm font-semibold wrap-break-word after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2";
 
+interface FolderFilesProps extends Pick<ManagedFolderTreeProps, "isActive" | "renderFileName"> {
+  folderId: number;
+  /** Chỉ tải khi nhánh đang mở. */
+  enabled: boolean;
+}
+
+/** File nằm trực tiếp trong thư mục có thư mục con: đứng cùng cấp, dưới các thư mục con. */
+const FolderFiles = ({ folderId, enabled, isActive, renderFileName }: FolderFilesProps) => {
+  const { data } = useQuery({
+    ...documentLibraryQueries.list({
+      folderId,
+      includeSubFolders: false,
+      isActive,
+      page: 1,
+      // shortcut: tối đa 100 file mỗi thư mục (giới hạn của BE), thêm phân trang khi có thư mục vượt mức này.
+      pageSize: 100,
+      sortBy: "title",
+      sortDir: "asc",
+    }),
+    enabled,
+  });
+  const docs = data?.items ?? [];
+
+  return docs.map((doc, index) => (
+    <li key={`file-${doc.id}`} className="relative pl-3">
+      <span
+        aria-hidden
+        className={cn(LINE, "top-0 left-0 h-4.5 w-9 rounded-bl-md border-b border-l")}
+      />
+      {index < docs.length - 1 && (
+        <span aria-hidden className={cn(LINE, "inset-y-0 left-0 border-l")} />
+      )}
+      <div className="hover:bg-muted/60 relative flex items-start gap-2 rounded-xl px-2 py-2 transition-colors">
+        <span aria-hidden className="size-5 shrink-0" />
+        <span className="text-muted-foreground mt-0.5 shrink-0">
+          <FileTypeIcon fileType={doc.fileType} />
+        </span>
+        <span className="text-foreground min-w-0 text-sm wrap-anywhere">
+          {renderFileName?.(doc)}
+        </span>
+      </div>
+    </li>
+  ));
+};
+
 /** Một cấp của cây: mỗi thư mục con nối vào thư mục cha bằng nhánh `├` / `└`. */
 const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) => {
-  const { collapsed, onCollapse, selectedId, onSelect, rowLeavesTree, onEdit, onDelete } = rest;
+  const { expanded, onExpand, selectedId, onSelect, rowLeavesTree, onEdit, onDelete } = rest;
+  const { isActive, renderFileName } = rest;
   const t = useTranslations("documents.manage");
 
   return (
@@ -48,22 +103,23 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
           : "bg-card border-border divide-border divide-y rounded-2xl border shadow-2xs"
       }
     >
-      {children}
+      {!nested && children}
       {nodes.map((node, index) => {
         const hasChildren = node.children.length > 0;
-        const isExpanded = hasChildren && !collapsed.has(node.id);
+        const isExpanded =
+          hasChildren && (expanded[node.id] ?? (!nested && node.totalDocumentCount > 0));
         const isSelected = selectedId === node.id;
         const NodeIcon = isExpanded ? FolderOpen : Folder;
         const openRow = () => {
           // Bấm lại thư mục đang xem thì thu gọn.
-          if (isExpanded && isSelected && !rowLeavesTree()) onCollapse(node.id, true);
+          if (isExpanded && isSelected && !rowLeavesTree()) onExpand(node.id, false);
           else {
-            onCollapse(node.id, false);
+            onExpand(node.id, true);
             onSelect(node.id, true);
           }
         };
         const toggleArrow = () => {
-          onCollapse(node.id, isExpanded);
+          onExpand(node.id, !isExpanded);
           if (!isExpanded) onSelect(node.id, false);
         };
 
@@ -80,7 +136,7 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
                     hasChildren ? "w-4" : "w-9",
                   )}
                 />
-                {index < nodes.length - 1 && (
+                {(index < nodes.length - 1 || Boolean(children)) && (
                   <span aria-hidden className={cn(LINE, "inset-y-0 left-0 border-l")} />
                 )}
               </>
@@ -169,13 +225,23 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
                 )}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <FolderBranch {...rest} nodes={node.children} nested />
+                  <FolderBranch {...rest} nodes={node.children} nested>
+                    {Boolean(renderFileName) && node.directDocumentCount > 0 && (
+                      <FolderFiles
+                        folderId={node.id}
+                        enabled={isExpanded}
+                        isActive={isActive}
+                        renderFileName={renderFileName}
+                      />
+                    )}
+                  </FolderBranch>
                 </div>
               </div>
             )}
           </li>
         );
       })}
+      {nested && children}
     </ul>
   );
 };
@@ -183,28 +249,25 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
 /** Cây thư mục dùng chung cho màn 5.1 và màn quản trị: chọn thư mục để xem file, thu gọn / mở được từng thư mục. */
 export const ManagedFolderTree = ({ showAll, ...props }: ManagedFolderTreeProps) => {
   const t = useTranslations("documents.manage");
-  // Mặc định mở hết; chỉ nhớ những thư mục người dùng đã thu gọn.
-  const [collapsed, setCollapsed] = useState<ReadonlySet<number>>(new Set<number>());
+  const [expanded, setExpanded] = useState<Readonly<Record<number, boolean>>>({});
   const isAll = props.selectedId === null;
 
   // Mở thư mục từ khung bên phải thì mở luôn các nhánh dẫn tới nó trong cây.
   const [revealedId, setRevealedId] = useState(props.selectedId);
   if (props.selectedId !== revealedId) {
     setRevealedId(props.selectedId);
-    const path = new Set(findFolderPath(props.nodes, props.selectedId).map(({ id }) => id));
-    setCollapsed((current) => new Set([...current].filter((id) => !path.has(id))));
+    const path = findFolderPath(props.nodes, props.selectedId);
+    setExpanded((current) => ({
+      ...current,
+      ...Object.fromEntries(path.map(({ id }) => [id, true])),
+    }));
   }
 
-  const setFolderCollapsed = (id: number, isCollapsed: boolean) =>
-    setCollapsed((current) => {
-      const next = new Set(current);
-      if (isCollapsed) next.add(id);
-      else next.delete(id);
-      return next;
-    });
+  const setFolderExpanded = (id: number, isExpanded: boolean) =>
+    setExpanded((current) => ({ ...current, [id]: isExpanded }));
 
   return (
-    <FolderBranch {...props} collapsed={collapsed} onCollapse={setFolderCollapsed}>
+    <FolderBranch {...props} expanded={expanded} onExpand={setFolderExpanded}>
       {showAll && (
         <li className="p-2">
           <div

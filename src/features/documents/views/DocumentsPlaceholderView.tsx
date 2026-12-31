@@ -3,17 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ArrowLeft,
-  ExternalLink,
-  FileSpreadsheet,
-  FileText,
-  FolderOpen,
-  Presentation,
-  RefreshCw,
-  Sparkles,
-  Video,
-} from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, FolderOpen, RefreshCw, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FilePreviewSheet, type FilePreviewTarget } from "@/features/accounting-documents";
 import { ApiRouters } from "@/shared/api/api-routes";
@@ -46,6 +36,7 @@ import {
   opensOnSharePoint,
   sharePointUrlOf,
 } from "../utils/document-library.utils";
+import { FileTypeIcon } from "../components/FileTypeIcon";
 import { FolderBreadcrumb, FolderCards } from "../components/FolderBrowser";
 import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
@@ -56,14 +47,6 @@ export type DocumentsSection = "overview" | "ai";
 const PAGE_SIZE = 20;
 /** Chờ tối đa chừng này cho danh sách của thư mục mới trước khi chuyển màn. */
 const SWITCH_WAIT_MS = 1000;
-
-const FileTypeIcon = ({ fileType }: { fileType: string }) => {
-  const type = fileType.toUpperCase();
-  if (type === "PPTX" || type === "PPT") return <Presentation className="size-4" aria-hidden />;
-  if (type === "XLSX" || type === "XLS") return <FileSpreadsheet className="size-4" aria-hidden />;
-  if (type === "MP4") return <Video className="size-4" aria-hidden />;
-  return <FileText className="size-4" aria-hidden />;
-};
 
 interface DocumentTitleProps {
   doc: CompanyDocument;
@@ -320,6 +303,8 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                   onSelect={(id, slideToFiles) => void selectFolder(id, slideToFiles)}
                   rowLeavesTree={isSinglePane}
                   showAll
+                  isActive
+                  renderFileName={(doc) => <DocumentTitle doc={doc} onPreview={openPreview} />}
                 />
               </nav>
             )}
