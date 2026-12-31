@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import {
+  CompanyContactsSection,
   ContactDraftFields,
   contactDraftSchema,
   newContactDraft,
@@ -137,6 +138,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const { confirmDestructive } = useConfirm();
   const { can } = usePermissions();
   const isEdit = Boolean(lead);
+  const initializedLeadId = useRef<number | null>(null);
   const canCreateContactDirectory = !isEdit && can("CrmCustomer.Read") && can("CrmCustomer.Update");
   const creation = useRef<{
     record: CrmLeadCreatedResult | null;
@@ -211,6 +213,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
 
   useEffect(() => {
     if (!open) {
+      initializedLeadId.current = null;
       creation.current = {
         record: null,
         checkpoint: { saved: new Map() },
@@ -219,6 +222,9 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       return;
     }
     if (lead) {
+      // Lưu danh bạ làm mới Lead; giữ các ô Lead đang sửa trong cùng phiên drawer.
+      if (initializedLeadId.current === lead.id) return;
+      initializedLeadId.current = lead.id;
       const editableStatus = lead.status === "CONVERTED" ? "QUALIFIED" : lead.status;
       const normalizedNeed = normalizeLeadNeedType(lead.needDescription);
       form.reset({
@@ -808,7 +814,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
                   )}
                 </div>
               )}
-              {!canCreateContactDirectory && (
+              {!canCreateContactDirectory && !(isEdit && !isNewCustomer) && (
                 <>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <InputField
@@ -875,6 +881,16 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
           )}
         </form>
       </FormProvider>
+      {isEdit && !isNewCustomer && can("CrmCustomer.Read") && (
+        <div className="border-border mt-6 border-t pt-6">
+          <CompanyContactsSection
+            key={selectedPartnerId}
+            scope="customer"
+            companyId={Number(selectedPartnerId)}
+            compact
+          />
+        </div>
+      )}
     </FormDrawer>
   );
 };

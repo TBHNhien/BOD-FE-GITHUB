@@ -2232,6 +2232,7 @@
                 "System Settings → CRM Management → Customer → Add Customer opens a full page to enter company details, Company representative and Company Contacts before saving.",
                 "CRM Management → Customer → open a customer → Profile: edit the Customer Profile fields directly and select Save Changes at the top of the page, without opening a drawer. Customer update permission is required; users with view access only keep a read-only profile. Unsaved entries are preserved when switching between the profile's tabs.",
                 "CRM Management → Lead → Create Lead keeps the drawer and supports contact entry before saving when customer directory access is available.",
+                "CRM Management → Lead → open a Lead → Edit: use Company Contacts for the linked company instead of the legacy Lead contact fields. CrmCustomer.Read is required to view; CrmCustomer.Update is required to add, edit or delete. Each contact is saved immediately with Save in its contact form, and Lead detail reloads its directory. Cancelling the Lead edit drawer does not undo saved contacts.",
                 "Company profile or customer edit drawer → Company Contacts supports quick additions, edits and deletions.",
                 "Create / Edit Project → choose a Customer → Project Contacts: select one or more people, or use Quick Add Contact (requires CrmCustomer.Update or Partner.Update).",
                 "Opportunity → Close Won → Create New Project: select Project Contacts in the drawer; use Quick Add Contact if the directory is empty."

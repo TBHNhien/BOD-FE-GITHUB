@@ -366,6 +366,8 @@ Chi tiết Lead (`/leads/{id}` và `/crm/leads/{id}`) đọc trực tiếp `repr
 Theo contract BE về người đại diện và người liên hệ.
 Lead giữ `contactName`; Customer/Partner dùng `representativeName`. Danh bạ là dữ liệu con của công ty.
 
+Drawer sửa Lead đã gắn công ty dùng `CompanyContactsSection` với `scope="customer"` và mã khách hàng đang chọn (mặc định `lead.partnerId`), thay cho ba ô liên hệ cũ. Đọc danh bạ cần `CrmCustomer.Read`; thêm/sửa/xóa cần `CrmCustomer.Update`. Liên hệ được lưu độc lập ngay trong form liên hệ, làm mới cache CRM (bao gồm chi tiết Lead); hủy drawer Lead không hoàn tác danh bạ đã lưu. Không đồng bộ ngược danh bạ vào `contactName`/`phone`/`email` cũ và không suy ra liên hệ chính. Phần chi tiết Lead bên ngoài vẫn chỉ đọc dữ liệu từ API Lead theo quyền đọc Lead.
+
 | Thao tác                                                    | API                                                                                                  | Policy                              | Khi thiếu quyền                                                                  |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
 | Xem danh bạ khách hàng (hồ sơ 360 và drawer sửa khách hàng) | `GET /api/crm/customers/{id}/contacts`                                                               | `CrmCustomer.Read`                  | Không gọi API, ẩn danh bạ                                                        |

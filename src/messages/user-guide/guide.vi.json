@@ -2231,6 +2231,7 @@
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer → Thêm Khách Hàng: mở trang tạo mới, nhập công ty, Người đại diện và Danh Sách Người Liên Hệ trước khi lưu.",
                 "Quản Lý CRM → Customer → mở khách hàng → Hồ Sơ: sửa trực tiếp các ô trong Thông Tin Hồ Sơ Khách Hàng và bấm Lưu thay đổi trên đầu trang, không cần mở drawer. Cần quyền cập nhật khách hàng; tài khoản chỉ có quyền xem giữ hồ sơ chỉ đọc. Dữ liệu đang nhập được giữ khi chuyển qua lại giữa các tab của hồ sơ.",
                 "Quản Lý CRM → Lead → Tạo Lead: giữ form drawer, nhập danh sách người liên hệ ngay trong form nếu có quyền quản lý danh bạ khách hàng.",
+                "Quản Lý CRM → Lead → mở Lead → Chỉnh sửa: dùng Danh Sách Người Liên Hệ của công ty đã gắn, thay cho các ô liên hệ cũ của Lead. Cần CrmCustomer.Read để xem và CrmCustomer.Update để thêm/sửa/xóa. Mỗi người liên hệ được lưu ngay bằng nút Lưu trong form liên hệ; chi tiết Lead tự tải lại danh bạ. Hủy drawer sửa Lead không hoàn tác liên hệ đã lưu.",
                 "Hồ sơ công ty hoặc drawer chỉnh sửa khách hàng → Danh Sách Người Liên Hệ: thêm, sửa hoặc xóa nhanh.",
                 "Tạo / chỉnh sửa Dự án → chọn Khách hàng → Người liên hệ dự án: chọn một hoặc nhiều người; nếu chưa có, bấm Thêm nhanh người liên hệ (cần CrmCustomer.Update hoặc Partner.Update).",
                 "Cơ hội → Chốt Thắng → Tạo Dự Án Mới: chọn Người liên hệ dự án ngay trong drawer; dùng Thêm nhanh người liên hệ nếu danh bạ trống."
