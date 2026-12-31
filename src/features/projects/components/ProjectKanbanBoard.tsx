@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useKanbanDrag } from "@/shared/hooks/use-kanban-drag";
 import {
   LIFECYCLE_COUNT_KEY,
   PROJECT_LIFECYCLE_LIST,
@@ -17,45 +17,52 @@ import { ProjectKanbanColumn } from "./ProjectKanbanColumn";
 interface ProjectKanbanBoardProps {
   filters: ProjectKanbanFilters;
   counts?: ProjectStatusCounts;
-  moving: MovingProject | null;
+  moves: readonly MovingProject[];
   canUpdate: boolean;
   onOpenDetail: (project: ProjectListItem) => void;
-  onQuickStatusChange: (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => void;
+  /** Lưu cột mới; bị lỗi hoặc phải hỏi lý do trước thì thẻ nằm lại cột cũ. */
+  onQuickStatusChange: (
+    project: ProjectListItem,
+    nextStatus: ProjectLifecycleStatus,
+  ) => Promise<void>;
 }
 
 /**
- * Lưới 5 cột trạng thái. Kéo thả HTML5 chỉ khi có `Project.Update`; nút "Chuyển sang…" trên thẻ
- * vẫn dùng được bằng bàn phím và màn cảm ứng. Mỗi cột tự tải và cuộn vô hạn dữ liệu của mình.
+ * Lưới 5 cột trạng thái. Kéo thả (chuột, giữ thẻ trên màn cảm ứng) chỉ khi có `Project.Update`;
+ * nút "Chuyển sang…" trên thẻ dùng được bằng bàn phím. Mỗi cột tự tải và cuộn vô hạn dữ liệu của mình.
  */
 export const ProjectKanbanBoard = ({
   filters,
   counts,
-  moving,
+  moves,
   canUpdate,
   onOpenDetail,
   onQuickStatusChange,
 }: ProjectKanbanBoardProps) => {
-  const [dragged, setDragged] = useState<ProjectListItem | null>(null);
+  const { drag, startPress } = useKanbanDrag<ProjectListItem, ProjectLifecycleStatus>({
+    enabled: canUpdate,
+    onDrop: (project, to) => void onQuickStatusChange(project, to),
+  });
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+    <div
+      data-kanban-board
+      className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5"
+    >
       {PROJECT_LIFECYCLE_LIST.map((status) => (
         <ProjectKanbanColumn
           key={status}
           status={status}
           total={counts?.[LIFECYCLE_COUNT_KEY[status]]}
           filters={filters}
-          moving={moving}
+          moves={moves}
           canUpdate={canUpdate}
-          dragged={dragged}
-          onDragStart={setDragged}
-          onDragEnd={() => setDragged(null)}
-          onDropProject={(project, nextStatus) => {
-            setDragged(null);
-            onQuickStatusChange(project, nextStatus);
-          }}
+          drag={drag}
+          onStartPress={startPress}
           onOpenDetail={onOpenDetail}
-          onQuickStatusChange={onQuickStatusChange}
+          onQuickStatusChange={(project, nextStatus) =>
+            void onQuickStatusChange(project, nextStatus)
+          }
         />
       ))}
     </div>

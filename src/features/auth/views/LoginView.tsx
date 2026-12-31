@@ -28,7 +28,7 @@ type AuthMode = "login" | "changePassword";
 const RIM_Z_OFFSETS = [-4, -2, 0, 2, 4] as const;
 const FLIP_DURATION_MS = 1000; // khớp --auth-flip-duration trong auth-card.css
 
-export const LoginView = () => {
+export const LoginView = ({ rememberedEmail = "" }: { rememberedEmail?: string }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tAuth = useTranslations("auth");
@@ -44,7 +44,7 @@ export const LoginView = () => {
 
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: { email: rememberedEmail, password: "" },
   });
 
   const changePasswordForm = useForm<ChangePasswordFormValues>({
@@ -95,7 +95,7 @@ export const LoginView = () => {
 
   const { submitForm: submitLogin, isPending: isLoggingIn } = useFormAction({
     form: loginForm,
-    action: loginWithCredentials,
+    action: (values) => loginWithCredentials({ ...values, rememberMe }),
     successMessage: tAuth("loginSuccess"),
     onSuccess: (user) => {
       resetLogoutGuard();

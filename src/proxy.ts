@@ -28,7 +28,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (hasAccessToken && isPublicPath) {
+  if (hasRecoverableSession && isPublicPath) {
     return NextResponse.redirect(new URL(PATHS.HOME, request.url));
   }
 

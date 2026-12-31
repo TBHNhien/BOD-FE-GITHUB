@@ -1090,7 +1090,6 @@
     },
     "statusMoved": "Project status updated.",
     "statusMovingTo": "Moving to “{status}”…",
-    "statusIncoming": "Receiving project {name}…",
     "statusChangeReasonTitle": "Enter a status change reason",
     "statusChangeReasonDescription": "“{name}”: {from} → {to}. Closed projects require a reason.",
     "statusChangeReasonConfirm": "Confirm status change",
@@ -3391,6 +3390,7 @@
       "infoSection": "Opportunity Details",
       "stageHistoryTitle": "Stage History",
       "noStageHistory": "No stage transitions recorded yet.",
+      "stageMoving": "Moving to “{stage}”…",
       "stageUpdated": "Opportunity stage updated.",
       "createSuccess": "Opportunity created successfully.",
       "updateSuccess": "Opportunity updated successfully.",
@@ -4175,6 +4175,7 @@
         "folders": "Folders & documents",
         "syncLogs": "Sync history"
       },
+      "olderCopy": "Older copy",
       "inactive": "Inactive",
       "source": {
         "SHAREPOINT": "SharePoint",

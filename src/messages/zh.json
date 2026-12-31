@@ -1090,7 +1090,6 @@
     },
     "statusMoved": "项目状态已更新。",
     "statusMovingTo": "正在移至“{status}”…",
-    "statusIncoming": "正在接收项目 {name}…",
     "statusChangeReasonTitle": "请输入状态变更原因",
     "statusChangeReasonDescription": "“{name}”：{from} → {to}。已关闭项目需要填写原因。",
     "statusChangeReasonConfirm": "确认状态变更",
@@ -3391,6 +3390,7 @@
       "infoSection": "商机详情",
       "stageHistoryTitle": "阶段历史",
       "noStageHistory": "尚无阶段变更记录。",
+      "stageMoving": "正在移至“{stage}”…",
       "stageUpdated": "商机阶段已更新。",
       "createSuccess": "商机创建成功。",
       "updateSuccess": "商机更新成功。",
@@ -4175,6 +4175,7 @@
         "folders": "文件夹与文档",
         "syncLogs": "同步历史"
       },
+      "olderCopy": "旧版本",
       "inactive": "已停用",
       "source": {
         "SHAREPOINT": "SharePoint",

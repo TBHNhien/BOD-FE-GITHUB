@@ -272,7 +272,10 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
                   columns={data!.columns}
                   canUpdate={canUpdateStage}
                   onMove={(id, stage) =>
-                    moveStageMutation.mutateAsync({ id, stage }).catch(() => undefined)
+                    moveStageMutation.mutateAsync({ id, stage }).then(
+                      (res) => res.result,
+                      () => false,
+                    )
                   }
                   onOpen={(item) => router.push(detailHref(item.id))}
                   onDelete={handleDelete}

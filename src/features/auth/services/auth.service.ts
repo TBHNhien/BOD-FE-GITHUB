@@ -3,7 +3,7 @@ import { callApi } from "@/shared/api/handle-api";
 import type { AuthUser } from "@/shared/auth/auth.types";
 import type { ChangePasswordFormValues, LoginFormValues } from "../schemas/login.schema";
 
-export const loginWithCredentials = (payload: LoginFormValues) =>
+export const loginWithCredentials = (payload: LoginFormValues & { rememberMe: boolean }) =>
   callApi<AuthUser>(ApiRouters.AUTH.LOGIN, payload, "post");
 
 export const changePasswordWithCredentials = (payload: ChangePasswordFormValues) =>

@@ -591,6 +591,8 @@ export type ProjectKanbanFilters = Omit<ProjectListQuery, "status" | "page" | "p
 export interface MovingProject {
   project: ProjectListItem;
   to: ProjectLifecycleStatus;
+  /** BE đã lưu, còn chờ tải lại dữ liệu cùng các thẻ đang lưu khác. */
+  isSaved: boolean;
 }
 
 export interface ProjectCountQuery extends ProjectScopeQuery {

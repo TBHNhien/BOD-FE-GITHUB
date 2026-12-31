@@ -1,8 +1,8 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import type { PointerEvent } from "react";
 import { useTranslations } from "next-intl";
-import { AppButton, StatusBadge } from "@/shared/components";
+import { AppButton, KanbanMovingOverlay, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import {
   formatBillionVnd,
@@ -28,13 +28,11 @@ import { ProjectHealthBar } from "./ProjectHealthBar";
 interface ProjectKanbanCardProps {
   project: ProjectListItem;
   canUpdate: boolean;
+  /** Đang được kéo: ẩn thẻ gốc, bản sao bám theo con trỏ. */
   isDragging: boolean;
   /** Cột đích khi thẻ này đang chờ BE xác nhận đổi trạng thái; `null` nếu không. */
   moveTarget: ProjectLifecycleStatus | null;
-  /** Có thẻ khác đang chờ BE: khoá kéo thả và nút chuyển để số đếm, vị trí thẻ luôn khớp nhau. */
-  isLocked: boolean;
-  onDragStart: (project: ProjectListItem) => void;
-  onDragEnd: () => void;
+  onStartPress?: (event: PointerEvent<HTMLElement>) => void;
   onOpenDetail: (project: ProjectListItem) => void;
   onQuickStatusChange: (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => void;
 }
@@ -48,9 +46,7 @@ export const ProjectKanbanCard = ({
   canUpdate,
   isDragging,
   moveTarget,
-  isLocked,
-  onDragStart,
-  onDragEnd,
+  onStartPress,
   onOpenDetail,
   onQuickStatusChange,
 }: ProjectKanbanCardProps) => {
@@ -70,13 +66,8 @@ export const ProjectKanbanCard = ({
 
   return (
     <div
-      draggable={canUpdate && !isMoving && !isLocked}
-      onDragStart={(event) => {
-        event.dataTransfer.effectAllowed = "move";
-        event.dataTransfer.setData("text/plain", String(project.id));
-        onDragStart(project);
-      }}
-      onDragEnd={onDragEnd}
+      onPointerDown={onStartPress}
+      onDragStart={(event) => event.preventDefault()}
       tabIndex={0}
       onClick={canUpdate ? undefined : () => onOpenDetail(project)}
       onKeyDown={(event) => {
@@ -87,11 +78,10 @@ export const ProjectKanbanCard = ({
         }
       }}
       className={cn(
-        "border-border bg-card hover:border-primary/40 focus-visible:border-primary relative rounded-xl border p-3.5 shadow-2xs transition-colors outline-none",
-        canUpdate ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
-        isDragging && "opacity-40",
-        isMoving && "border-primary/50",
-        isLocked && "cursor-progress opacity-45 grayscale-50",
+        "glass-card focus-visible:ring-ring relative mb-3 shrink-0 rounded-xl border p-3.5 shadow-2xs transition-shadow outline-none hover:shadow-md focus-visible:ring-2",
+        canUpdate ? "cursor-grab select-none active:cursor-grabbing" : "cursor-pointer",
+        isDragging && "invisible",
+        isMoving && "cursor-progress",
       )}
       aria-busy={isMoving}
     >
@@ -102,7 +92,7 @@ export const ProjectKanbanCard = ({
         {canUpdate ? (
           <button
             type="button"
-            disabled={isLocked}
+            disabled={isMoving}
             onClick={() => onOpenDetail(project)}
             className="hover:text-primary focus-visible:text-primary cursor-pointer text-left underline-offset-2 transition-colors outline-none hover:underline focus-visible:underline disabled:cursor-progress disabled:hover:text-inherit disabled:hover:no-underline"
           >
@@ -155,13 +145,9 @@ export const ProjectKanbanCard = ({
         {tMeta("manMonths", { value: formatDecimal(project.estimatedManMonths) })}
       </p>
       {moveTarget && (
-        <div
-          role="status"
-          className="bg-card/95 text-foreground absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-xl px-3 text-center text-xs font-semibold backdrop-blur-sm"
-        >
-          <Loader2 className="text-primary size-4 shrink-0 animate-spin" />
+        <KanbanMovingOverlay>
           {tProjects("statusMovingTo", { status: tStatus(moveTarget) })}
-        </div>
+        </KanbanMovingOverlay>
       )}
       {canUpdate && nextStatus && (
         <div className="border-border/70 mt-3 space-y-2 border-t pt-2.5">
@@ -173,7 +159,8 @@ export const ProjectKanbanCard = ({
             variant="outline"
             size="sm"
             className="w-full min-w-0"
-            disabled={isMoving || isLocked}
+            disabled={isMoving}
+            onPointerDown={(event) => event.stopPropagation()}
             aria-label={tProjects("kanbanMove", { status: tStatus(nextStatus) })}
             onClick={(event) => {
               event.stopPropagation();

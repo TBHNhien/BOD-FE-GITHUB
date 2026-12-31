@@ -40,7 +40,7 @@ export const ProjectListView = () => {
     query,
     items,
     kanbanFilters,
-    moving,
+    moves,
     statusCounts,
     kanbanLoading,
     kanbanError,
@@ -148,12 +148,10 @@ export const ProjectListView = () => {
             <ProjectKanbanBoard
               filters={kanbanFilters}
               counts={statusCounts}
-              moving={moving}
+              moves={moves}
               canUpdate={canUpdate}
               onOpenDetail={openDetail}
-              onQuickStatusChange={(project, nextStatus) =>
-                void handleQuickStatusChange(project, nextStatus)
-              }
+              onQuickStatusChange={handleQuickStatusChange}
             />
           )}
         </DataListView>

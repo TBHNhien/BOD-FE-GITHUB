@@ -110,9 +110,9 @@ export const useProjectListController = () => {
   const isKanban = params.view === "kanban";
   const query = useQuery({ ...projectQueries.list(tableParams), enabled: !isKanban });
   const countsQuery = useQuery({ ...projectQueries.counts(countFilters), enabled: isKanban });
-  // Dự án đang chờ BE xác nhận đổi trạng thái. Chỉ để báo cho người dùng biết và khoá thao tác khác —
-  // không tự đổi cột hay số đếm, mọi con số và vị trí thẻ đều do BE trả về.
-  const [moving, setMoving] = useState<MovingProject | null>(null);
+  // Các dự án đang chờ BE xác nhận đổi trạng thái, mới nhất đứng đầu: thẻ nằm sẵn ở cột đích, các thẻ khác
+  // vẫn chuyển tiếp được. Không tự tính số đếm, mọi con số đều do BE trả về.
+  const [moves, setMoves] = useState<readonly MovingProject[]>([]);
   // Số đếm BE trả về ngay trước khi bắt đầu chuyển. Giữ nguyên số này trong lúc chờ để số đếm và thẻ
   // cùng đổi một lượt khi dữ liệu mới về (hai request không về cùng lúc).
   const [countsBeforeMove, setCountsBeforeMove] = useState<ProjectStatusCounts | undefined>();
@@ -199,10 +199,13 @@ export const useProjectListController = () => {
       nextStatus: ProjectLifecycleStatus,
       reason: string | null,
     ): Promise<boolean> => {
-      // Mỗi lần chỉ một dự án: chờ BE xong mới cho chuyển tiếp, để số đếm và vị trí thẻ luôn khớp nhau.
-      if (project.status === nextStatus || moving) return false;
-      setCountsBeforeMove(countsQuery.data);
-      setMoving({ project, to: nextStatus });
+      if (project.status === nextStatus || moves.some((move) => move.project.id === project.id)) {
+        return false;
+      }
+      if (moves.length === 0) setCountsBeforeMove(countsQuery.data);
+      const move: MovingProject = { project, to: nextStatus, isSaved: false };
+      let isSaved = false;
+      setMoves((current) => [move, ...current]);
       try {
         const res = await updateProjectStatus(project.id, {
           status: nextStatus,
@@ -210,21 +213,27 @@ export const useProjectListController = () => {
           reason,
         });
         if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
-          // Đợi dữ liệu thật về xong mới mở khoá: thẻ, số đếm đều lấy từ BE.
+          isSaved = true;
+          // Đợi dữ liệu thật về xong mới mở khoá thẻ: lần chuyển sau cần `projectRevision` mới.
           await queryClient.invalidateQueries({ queryKey: projectKeys.all });
-          return true;
         }
-        return false;
+        return isSaved;
       } finally {
-        setMoving(null);
+        setMoves((current) => {
+          const next = isSaved
+            ? current.map((other) => (other === move ? { ...move, isSaved } : other))
+            : current.filter((other) => other !== move);
+          // Lần lưu sau huỷ lượt tải lại của lần trước: giữ thẻ đã lưu ở cột mới tới khi lưu hết, để không nhảy về cột cũ.
+          return next.every((other) => other.isSaved) ? [] : next;
+        });
       }
     },
-    [countsQuery.data, moving, queryClient, tProjects],
+    [countsQuery.data, moves, queryClient, tProjects],
   );
 
   const handleQuickStatusChange = useCallback(
     async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
-      if (project.status === nextStatus || moving) return;
+      if (project.status === nextStatus) return;
       // Dự án đã đóng: hỏi lý do trước (kéo thả hoặc nút chuyển trên Kanban).
       if (isClosedLifecycleStatus(project.status)) {
         setPendingStatusChange({ project, nextStatus });
@@ -232,7 +241,7 @@ export const useProjectListController = () => {
       }
       await applyStatusChange(project, nextStatus, null);
     },
-    [applyStatusChange, moving],
+    [applyStatusChange],
   );
 
   const confirmPendingStatusChange = useCallback(
@@ -256,7 +265,7 @@ export const useProjectListController = () => {
   const kanbanError = countsQuery.error;
   const kanbanLoading = countsQuery.isLoading;
   const statusCounts: ProjectStatusCounts | undefined =
-    moving && countsBeforeMove ? countsBeforeMove : countsQuery.data;
+    moves.length > 0 && countsBeforeMove ? countsBeforeMove : countsQuery.data;
   const kanbanEmpty = PROJECT_LIFECYCLE_LIST.every(
     (status) => (statusCounts?.[LIFECYCLE_COUNT_KEY[status]] ?? 0) === 0,
   );
@@ -273,7 +282,7 @@ export const useProjectListController = () => {
     query,
     items: query.data?.items ?? [],
     kanbanFilters,
-    moving,
+    moves,
     statusCounts,
     kanbanLoading,
     kanbanError,

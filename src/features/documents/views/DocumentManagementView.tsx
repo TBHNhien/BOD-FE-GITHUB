@@ -60,6 +60,7 @@ import {
   findFolderPath,
   flattenFolders,
   isDocumentLanguage,
+  outdatedDocumentIds,
 } from "../utils/document-library.utils";
 
 const TABS = ["folders", "syncLogs"] as const;
@@ -187,6 +188,7 @@ export const DocumentManagementView = () => {
         : undefined,
   });
   const docs = hasDocList ? (docsQuery.data?.items ?? []) : [];
+  const outdatedIds = outdatedDocumentIds(docs);
 
   const logsQuery = useQuery({
     ...documentLibraryQueries.syncLogs(params.page, PAGE_SIZE),
@@ -270,7 +272,7 @@ export const DocumentManagementView = () => {
     <button
       type="button"
       onClick={() => openPreview(doc)}
-      title={tLibrary("preview")}
+      title={`${tLibrary("preview")}\n${tLibrary("updatedLabel")}: ${formatDisplayDateTime(doc.updatedAt)}`}
       className={cn(
         "text-foreground hover:text-primary focus-visible:after:ring-ring cursor-pointer text-left text-sm wrap-anywhere transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2",
         className,
@@ -491,6 +493,9 @@ export const DocumentManagementView = () => {
                       </div>
                       <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
+                          {outdatedIds.has(doc.id) && (
+                            <StatusBadge tone="warning">{t("olderCopy")}</StatusBadge>
+                          )}
                           <StatusBadge tone={doc.source === "SHAREPOINT" ? "info" : "neutral"}>
                             {t(`source.${doc.source}`)}
                           </StatusBadge>

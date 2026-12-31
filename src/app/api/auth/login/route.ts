@@ -1,6 +1,7 @@
 import { pickByLocale } from "@/i18n/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { LOGIN_EMAIL_COOKIE_NAME, SESSION_ONLY_COOKIE_NAME } from "@/shared/auth/auth.types";
 import {
   fetchBackendMe,
   isHttpsRequest,
@@ -9,9 +10,12 @@ import {
   setBackendAuthCookies,
 } from "../_backend-auth";
 
+const LOGIN_EMAIL_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+
 interface LoginPayload {
   email?: string;
   password?: string;
+  rememberMe?: boolean;
 }
 
 export async function POST(request: Request) {
@@ -24,6 +28,7 @@ export async function POST(request: Request) {
 
   const email = (body.email ?? "").trim();
   const password = body.password ?? "";
+  const rememberMe = body.rememberMe !== false;
 
   const cookieStore = await cookies();
   const locale = resolveAuthLocale(cookieStore, request);
@@ -86,7 +91,18 @@ export async function POST(request: Request) {
     return NextResponse.json(meOutcome.error, { status: meOutcome.status });
   }
 
-  setBackendAuthCookies(cookieStore, loginResult.tokens, isHttps);
+  const cookieOptions = { httpOnly: true, secure: isHttps, sameSite: "lax" as const, path: "/" };
+  if (rememberMe) {
+    cookieStore.delete(SESSION_ONLY_COOKIE_NAME);
+    cookieStore.set(LOGIN_EMAIL_COOKIE_NAME, email, {
+      ...cookieOptions,
+      maxAge: LOGIN_EMAIL_MAX_AGE_SECONDS,
+    });
+  } else {
+    cookieStore.set(SESSION_ONLY_COOKIE_NAME, "1", cookieOptions);
+    cookieStore.delete(LOGIN_EMAIL_COOKIE_NAME);
+  }
+  setBackendAuthCookies(cookieStore, loginResult.tokens, isHttps, rememberMe);
 
   return NextResponse.json({
     result: true,

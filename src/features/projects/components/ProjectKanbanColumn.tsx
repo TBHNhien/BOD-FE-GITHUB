@@ -1,13 +1,19 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppButton, LoadMoreButton, Skeleton, StatusBadge } from "@/shared/components";
+import {
+  AppButton,
+  KANBAN_CARD_GAP,
+  KanbanSlot,
+  LoadMoreButton,
+  Skeleton,
+} from "@/shared/components";
 import { useInfiniteScroll } from "@/shared/hooks/use-infinite-scroll";
+import type { KanbanDrag } from "@/shared/hooks/use-kanban-drag";
 import { cn } from "@/shared/utils/cn";
-import { LIFECYCLE_TONE } from "../configs/project.columns";
+import { LIFECYCLE_COLOR } from "../configs/project.columns";
 import type { ProjectLifecycleStatus } from "../constants/project.constants";
 import { flattenPages, projectQueries } from "../queries/project.queries";
 import type { MovingProject, ProjectKanbanFilters, ProjectListItem } from "../types/project.type";
@@ -18,12 +24,15 @@ interface ProjectKanbanColumnProps {
   /** Tổng số dự án của cột, đúng như BE trả về. */
   total: number | undefined;
   filters: ProjectKanbanFilters;
-  moving: MovingProject | null;
+  /** Các thẻ đang chờ BE, mới nhất đứng đầu: nằm sẵn ở cột đích. */
+  moves: readonly MovingProject[];
   canUpdate: boolean;
-  dragged: ProjectListItem | null;
-  onDragStart: (project: ProjectListItem) => void;
-  onDragEnd: () => void;
-  onDropProject: (project: ProjectListItem, status: ProjectLifecycleStatus) => void;
+  drag: KanbanDrag<ProjectListItem, ProjectLifecycleStatus> | null;
+  onStartPress: (
+    event: PointerEvent<HTMLElement>,
+    project: ProjectListItem,
+    status: ProjectLifecycleStatus,
+  ) => void;
   onOpenDetail: (project: ProjectListItem) => void;
   onQuickStatusChange: (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => void;
 }
@@ -33,37 +42,33 @@ export const ProjectKanbanColumn = ({
   status,
   total,
   filters,
-  moving,
+  moves,
   canUpdate,
-  dragged,
-  onDragStart,
-  onDragEnd,
-  onDropProject,
+  drag,
+  onStartPress,
   onOpenDetail,
   onQuickStatusChange,
 }: ProjectKanbanColumnProps) => {
-  const tProjects = useTranslations("projects");
   const tStatus = useTranslations("projects.status");
   const tCommon = useTranslations("common");
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [isOver, setIsOver] = useState(false);
 
   const query = useInfiniteQuery(projectQueries.kanbanColumn(status, filters));
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = query;
   const fetched = useMemo(() => flattenPages(query.data?.pages), [query.data]);
 
-  // Thẻ đang chờ BE vẫn nằm yên ở cột CŨ (phủ lớp "Đang chuyển…") cho tới khi mọi dữ liệu thật đã tải lại
-  // xong; các cột khác chưa hiện nó. Nhờ vậy thẻ không chớp, không xuất hiện ở hai cột, và chỉ chuyển cột
-  // bằng dữ liệu BE. Cột đích hiện ô giữ chỗ để người dùng biết thẻ sắp về đâu.
-  const movingProject = moving?.project;
-  const visible = useMemo(() => {
-    if (!movingProject) return fetched;
-    const isOrigin = movingProject.status === status;
-    const loaded = fetched.some((item) => item.id === movingProject.id);
-    const rest = isOrigin ? fetched : fetched.filter((item) => item.id !== movingProject.id);
-    return isOrigin && !loaded ? [movingProject, ...rest] : rest;
-  }, [fetched, movingProject, status]);
-  const isMoveTarget = moving?.to === status;
+  // Thẻ đang chờ BE chỉ hiện ở cột đích, trên đầu danh sách (BE xếp dự án vừa đổi lên trước) nên lưu xong không nhảy chỗ.
+  const landed = moves.filter((move) => move.to === status);
+  const visible = [
+    ...landed.map((move) => move.project),
+    ...fetched.filter((item) => !moves.some((move) => move.project.id === item.id)),
+  ];
+
+  // Cuộn lên đầu trước khi vẽ để thấy ngay thẻ vừa tới, kể cả khi cột đang cuộn dở.
+  const latestLandedId = landed[0]?.project.id;
+  useLayoutEffect(() => {
+    if (latestLandedId !== undefined) scrollRef.current?.scrollTo({ top: 0 });
+  }, [latestLandedId]);
 
   const loadMore = () => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
@@ -74,47 +79,51 @@ export const ProjectKanbanColumn = ({
     onLoadMore: loadMore,
   });
 
-  const isDropTarget = Boolean(canUpdate && dragged && dragged.status !== status);
-  const isHovered = isDropTarget && isOver;
+  const isDropTarget = Boolean(drag && drag.from !== status);
+  const isHovered = isDropTarget && drag?.over === status;
+  const slotHeight = (open: boolean) => (open && drag ? drag.height + KANBAN_CARD_GAP : 0);
+  const isHome = drag?.over === null || drag?.over === status;
 
   return (
     <div
-      onDragOver={(event) => {
-        if (!isDropTarget) return;
-        event.preventDefault();
-        event.dataTransfer.dropEffect = "move";
-        if (!isOver) setIsOver(true);
-      }}
-      onDragLeave={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOver(false);
-      }}
-      onDrop={(event) => {
-        setIsOver(false);
-        if (!isDropTarget || !dragged) return;
-        event.preventDefault();
-        onDropProject(dragged, status);
-      }}
+      data-kanban-column={status}
+      style={{ "--tone": LIFECYCLE_COLOR[status] } as CSSProperties}
       className={cn(
-        "border-border bg-muted/30 flex flex-col rounded-2xl border p-3.5 transition-colors",
-        isDropTarget && "border-primary/40 border-dashed",
-        isHovered && "border-primary bg-accent/60",
+        "glass-board flex flex-col rounded-2xl border border-[color-mix(in_srgb,var(--tone)_45%,var(--card))] p-3.5 pb-0.5 transition-colors",
+        isDropTarget && "border-dashed",
+        isHovered && "border-[var(--tone)]",
       )}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1">
-        <StatusBadge tone={LIFECYCLE_TONE[status]}>{tStatus(status)}</StatusBadge>
+        <h2 className="text-foreground flex min-w-0 items-center gap-2 text-sm font-bold tracking-tight">
+          <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-[var(--tone)]" />
+          {tStatus(status)}
+        </h2>
         <span className="bg-card text-muted-foreground rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">
           {total ?? visible.length}
         </span>
       </div>
 
+      {/* Chỗ thả nằm ngoài vùng cuộn nên cột đang cuộn dở vẫn thấy nơi thẻ sẽ vào. */}
+      <div className="md:pr-1">
+        {isDropTarget && (
+          <KanbanSlot column={status} height={slotHeight(isHovered)}>
+            <div
+              style={{ height: drag?.height }}
+              className="mb-3 shrink-0 rounded-xl border border-dashed border-[var(--tone)]"
+            />
+          </KanbanSlot>
+        )}
+      </div>
+
       <div
         ref={scrollRef}
-        className="max-h-[calc(100dvh-18rem)] min-h-16 space-y-3 overflow-y-auto overscroll-contain md:pr-1"
+        className="max-h-[calc(100dvh-18rem)] min-h-16 overflow-y-auto overscroll-contain md:pr-1"
       >
         {query.isLoading && (
           <>
-            <Skeleton className="h-44 rounded-xl" />
-            <Skeleton className="h-44 rounded-xl" />
+            <Skeleton className="mb-3 h-44 rounded-xl" />
+            <Skeleton className="mb-3 h-44 rounded-xl" />
           </>
         )}
 
@@ -132,32 +141,26 @@ export const ProjectKanbanColumn = ({
           </div>
         )}
 
-        {isMoveTarget && movingProject && (
-          <div
-            role="status"
-            className="border-primary/50 bg-accent/40 text-foreground flex items-center gap-2 rounded-xl border border-dashed p-3.5 text-xs font-semibold"
-          >
-            <Loader2 className="text-primary size-4 shrink-0 animate-spin" />
-            {tProjects("statusIncoming", { name: movingProject.name })}
-          </div>
-        )}
-
-        {visible.map((project) => (
-          <ProjectKanbanCard
+        {visible.map((project, index) => (
+          <KanbanSlot
             key={project.id}
-            project={project}
-            canUpdate={canUpdate}
-            isDragging={dragged?.id === project.id}
-            moveTarget={movingProject?.id === project.id ? (moving?.to ?? null) : null}
-            isLocked={Boolean(moving) && movingProject?.id !== project.id}
-            onDragStart={onDragStart}
-            onDragEnd={onDragEnd}
-            onOpenDetail={onOpenDetail}
-            onQuickStatusChange={onQuickStatusChange}
-          />
+            height={drag?.item.id === project.id ? slotHeight(isHome) : undefined}
+          >
+            <ProjectKanbanCard
+              project={project}
+              canUpdate={canUpdate}
+              isDragging={drag?.item.id === project.id}
+              moveTarget={index < landed.length ? status : null}
+              onStartPress={
+                index < landed.length ? undefined : (event) => onStartPress(event, project, status)
+              }
+              onOpenDetail={onOpenDetail}
+              onQuickStatusChange={onQuickStatusChange}
+            />
+          </KanbanSlot>
         ))}
 
-        {isFetchingNextPage && <Skeleton className="h-44 rounded-xl" />}
+        {isFetchingNextPage && <Skeleton className="mb-3 h-44 rounded-xl" />}
 
         {/* key theo số dòng đã tải: mốc mới được quan sát lại sau mỗi lần tải thêm. */}
         {hasNextPage && !isFetchNextPageError && (

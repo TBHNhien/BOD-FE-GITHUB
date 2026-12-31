@@ -19,7 +19,7 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { formatDisplayDate } from "@/shared/utils/date.utils";
+import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import {
   DocumentCardGridSkeleton,
@@ -64,13 +64,15 @@ const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
   const t = useTranslations("documents");
   const className =
     "hover:text-primary focus-visible:ring-ring cursor-pointer rounded-sm text-left transition-colors after:absolute after:inset-0 hover:underline focus-visible:ring-2 focus-visible:outline-none";
+  // Thẻ chỉ ghi ngày; giờ phút xem khi rê chuột.
+  const updatedHint = `${t("library.updatedLabel")}: ${formatDisplayDateTime(doc.updatedAt)}`;
 
   return opensOnSharePoint(doc) ? (
     <a
       href={sharePointUrlOf(doc)!}
       target="_blank"
       rel="noopener noreferrer"
-      title={t("library.openSharePointHint")}
+      title={`${t("library.openSharePointHint")}\n${updatedHint}`}
       className={className}
     >
       {doc.title}
@@ -79,7 +81,7 @@ const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
     <button
       type="button"
       onClick={() => onPreview(doc)}
-      title={t("library.preview")}
+      title={`${t("library.preview")}\n${updatedHint}`}
       className={className}
     >
       {doc.title}

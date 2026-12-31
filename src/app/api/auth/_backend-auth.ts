@@ -2,7 +2,12 @@ import { toBackendLocale } from "@/i18n/config";
 import type { cookies } from "next/headers";
 import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME, type AppLocale } from "@/i18n/config";
 import { BackendApiPaths } from "@/shared/api/api-routes";
-import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME, type AuthUser } from "@/shared/auth/auth.types";
+import {
+  REFRESH_COOKIE_NAME,
+  SESSION_COOKIE_NAME,
+  SESSION_ONLY_COOKIE_NAME,
+  type AuthUser,
+} from "@/shared/auth/auth.types";
 import { ENV, getServerEnv } from "@/shared/config/env";
 import type { ApiResponse } from "@/shared/types/api.type";
 import { getUserAvatarUrl } from "@/shared/utils/user-avatar";
@@ -121,6 +126,7 @@ export const setBackendAuthCookies = (
   cookieStore: CookieStore,
   tokens: BackendTokenModel,
   isHttps: boolean,
+  rememberMe = !cookieStore.has(SESSION_ONLY_COOKIE_NAME),
 ): void => {
   const accessMaxAge =
     typeof tokens.accessTokenExpireIn === "number" && tokens.accessTokenExpireIn > 0
@@ -141,18 +147,19 @@ export const setBackendAuthCookies = (
 
   cookieStore.set(SESSION_COOKIE_NAME, tokens.accessToken, {
     ...baseCookieOptions,
-    maxAge: accessMaxAge,
+    maxAge: rememberMe ? accessMaxAge : undefined,
   });
 
   cookieStore.set(REFRESH_COOKIE_NAME, tokens.refreshToken, {
     ...baseCookieOptions,
-    maxAge: refreshMaxAge,
+    maxAge: rememberMe ? refreshMaxAge : undefined,
   });
 };
 
 export const clearAuthCookies = (cookieStore: CookieStore): void => {
   cookieStore.delete(SESSION_COOKIE_NAME);
   cookieStore.delete(REFRESH_COOKIE_NAME);
+  cookieStore.delete(SESSION_ONLY_COOKIE_NAME);
 };
 
 const resolveFullName = (me: BackendMeData): string => {

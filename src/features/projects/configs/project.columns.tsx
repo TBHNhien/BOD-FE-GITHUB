@@ -9,6 +9,15 @@ export const LIFECYCLE_TONE: Record<ProjectLifecycleStatus, StatusTone> = {
   CANCELLED: "danger",
 };
 
+/** Màu cột và thẻ Kanban theo trạng thái. */
+export const LIFECYCLE_COLOR: Record<ProjectLifecycleStatus, string> = {
+  PLANNED: "var(--chart-4)",
+  IN_PROGRESS: "var(--chart-1)",
+  ON_HOLD: "var(--chart-2)",
+  ACCEPTED: "var(--chart-5)",
+  CANCELLED: "var(--destructive)",
+};
+
 export const SCHEDULE_TONE: Record<ProjectScheduleStatus, StatusTone> = {
   NOT_ASSESSED: "neutral",
   ON_TRACK: "success",

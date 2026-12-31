@@ -1090,7 +1090,6 @@
     },
     "statusMoved": "Đã chuyển trạng thái dự án.",
     "statusMovingTo": "Đang chuyển sang “{status}”…",
-    "statusIncoming": "Đang nhận dự án {name}…",
     "statusChangeReasonTitle": "Nhập lý do điều chỉnh trạng thái",
     "statusChangeReasonDescription": "“{name}”: {from} → {to}. Dự án đã đóng nên BE yêu cầu lý do.",
     "statusChangeReasonConfirm": "Xác nhận chuyển trạng thái",
@@ -3391,6 +3390,7 @@
       "infoSection": "Thông Tin Cơ Hội",
       "stageHistoryTitle": "Lịch Sử Chuyển Giai Đoạn",
       "noStageHistory": "Chưa có lịch sử chuyển giai đoạn.",
+      "stageMoving": "Đang chuyển sang “{stage}”…",
       "stageUpdated": "Đã cập nhật giai đoạn cơ hội.",
       "createSuccess": "Đã tạo cơ hội kinh doanh mới.",
       "updateSuccess": "Đã cập nhật thông tin cơ hội.",
@@ -4175,6 +4175,7 @@
         "folders": "Thư mục & tài liệu",
         "syncLogs": "Lịch sử đồng bộ"
       },
+      "olderCopy": "Bản cũ",
       "inactive": "Đã tắt",
       "source": {
         "SHAREPOINT": "SharePoint",

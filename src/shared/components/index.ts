@@ -70,6 +70,7 @@ export {
   type SortableHeaderProps,
 } from "./data-display/SortableHeader";
 export { TruncatedText, type TruncatedTextProps } from "./data-display/TruncatedText";
+export { KANBAN_CARD_GAP, KanbanMovingOverlay, KanbanSlot } from "./data-display/KanbanSlot";
 export { AppTooltip, type AppTooltipProps } from "./data-display/AppTooltip";
 export { AppPopover, type AppPopoverProps } from "./data-display/AppPopover";
 

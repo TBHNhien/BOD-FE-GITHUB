@@ -111,3 +111,23 @@ export const findFolderPath = (
 /** Nhãn thụt lề cho ô chọn thư mục. */
 export const folderOptionLabel = ({ node, depth }: FlatFolder): string =>
   `${"— ".repeat(depth)}${node.name}`;
+
+/**
+ * File upload tay trùng tên trong cùng thư mục mà đã có bản cập nhật sau nó (cùng luật trùng của BE khi tải lại).
+ * shortcut: chỉ so trong danh sách đang tải, bản mới nằm ở trang khác thì không nhận ra; cần đủ thì để BE trả cờ này.
+ */
+export const outdatedDocumentIds = (docs: readonly CompanyDocument[]): ReadonlySet<number> => {
+  const newest = new Map<string, CompanyDocument>();
+  const outdated = new Set<number>();
+  const timeOf = (doc: CompanyDocument) => Date.parse(doc.updatedAt ?? "") || 0;
+
+  for (const doc of docs) {
+    if (doc.source !== "MANUAL") continue;
+    const key = `${doc.folderId}/${doc.fileName.trim().normalize("NFC").toLowerCase()}`;
+    const other = newest.get(key);
+    const isNewer = !other || (timeOf(doc) - timeOf(other) || doc.id - other.id) > 0;
+    if (isNewer) newest.set(key, doc);
+    if (other) outdated.add(isNewer ? other.id : doc.id);
+  }
+  return outdated;
+};
