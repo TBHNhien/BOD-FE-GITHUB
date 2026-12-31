@@ -18,11 +18,7 @@ import { cn } from "@/shared/utils/cn";
 import type { PolicyAreaIcon } from "../constants/role.policy-sections";
 import type { RoleFormValues } from "../schemas/role.schema";
 import type { RolePolicyCatalogItem } from "../types/role.type";
-import {
-  formatPolicyDescription,
-  moduleDisplayName,
-  policyDisplayName,
-} from "../utils/role.display";
+import { moduleDisplayName, policyDisplayName } from "../utils/role.display";
 import { groupPoliciesByArea, policyAction, type RolePolicyArea } from "../utils/role.policies";
 
 /** Cùng bộ icon với menu cha trên sidebar để người dùng nhận ra phân hệ. */
@@ -263,7 +259,9 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                                 return (
                                   <label
                                     key={policy.id}
-                                    title={`${name} · ${formatPolicyDescription(policy.description)}`}
+                                    title={[name, policy.code, policy.description?.trim()]
+                                      .filter(Boolean)
+                                      .join(" · ")}
                                     className={cn(
                                       "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
                                       checked

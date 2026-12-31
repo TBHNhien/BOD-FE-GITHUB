@@ -110,6 +110,7 @@ export const RoleFormFields = ({
                 <p className="text-foreground text-sm font-medium">
                   {policyDisplayName(policy, locale)}
                 </p>
+                <p className="text-primary font-mono text-xs font-semibold">{policy.code}</p>
                 <p className="text-muted-foreground text-xs leading-relaxed">
                   {formatPolicyDescription(policy.description)}
                 </p>
