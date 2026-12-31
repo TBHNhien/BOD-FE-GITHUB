@@ -4170,8 +4170,7 @@
     },
     "manage": {
       "tabs": {
-        "documents": "Documents",
-        "folders": "Folders",
+        "folders": "Folders & documents",
         "syncLogs": "Sync history"
       },
       "inactive": "Inactive",
@@ -4208,7 +4207,7 @@
         "deletedSuccess": "Document deleted.",
         "deleteTitle": "Delete document “{title}”?",
         "deleteDescription": "The document will no longer appear on Overview - Documents.",
-        "view": "View file"
+        "searchIn": "Search in {name}..."
       },
       "folders": {
         "createButton": "Add folder",
@@ -4222,7 +4221,8 @@
         "loading": "Loading folders...",
         "documentCount": "{count} documents",
         "sortLabel": "Order: {value}",
-        "noParent": "None (root folder)"
+        "noParent": "None (root folder)",
+        "all": "All documents"
       },
       "syncLogs": {
         "loading": "Loading sync history...",

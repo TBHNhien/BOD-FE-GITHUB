@@ -44,6 +44,8 @@ const FORM_ID = "document-library-form";
 
 interface FormBodyProps {
   record: CompanyDocument | null;
+  /** Thư mục đang mở ở màn quản lý: chọn sẵn khi upload mới. */
+  defaultFolderId: number | null;
   folders: readonly FlatFolder[];
   accessLevels: readonly DocumentAccessLevel[];
   onClose: () => void;
@@ -52,6 +54,7 @@ interface FormBodyProps {
 
 const DocumentFormBody = ({
   record,
+  defaultFolderId,
   folders,
   accessLevels,
   onClose,
@@ -83,7 +86,10 @@ const DocumentFormBody = ({
 
   const form = useForm<DocumentFormValues>({
     resolver: zodResolver(documentSchema(!isEdit)),
-    defaultValues: toDocumentFormValues(record),
+    defaultValues: {
+      ...toDocumentFormValues(record),
+      ...(!isEdit && defaultFolderId !== null && { folderId: String(defaultFolderId) }),
+    },
   });
 
   const { submitForm, isPending } = useFormAction({
@@ -398,6 +404,7 @@ export interface DocumentFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   record: CompanyDocument | null;
+  defaultFolderId: number | null;
   folders: readonly FlatFolder[];
   accessLevels: readonly DocumentAccessLevel[];
 }
@@ -406,6 +413,7 @@ export const DocumentFormDrawer = ({
   open,
   onOpenChange,
   record,
+  defaultFolderId,
   folders,
   accessLevels,
 }: DocumentFormDrawerProps) => {
@@ -448,6 +456,7 @@ export const DocumentFormDrawer = ({
         <DocumentFormBody
           key={record?.id ?? "create"}
           record={record}
+          defaultFolderId={defaultFolderId}
           folders={folders}
           accessLevels={accessLevels}
           onClose={() => onOpenChange(false)}

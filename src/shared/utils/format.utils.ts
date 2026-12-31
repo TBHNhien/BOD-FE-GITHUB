@@ -118,7 +118,7 @@ export const formatVndCurrency = (amount: number | null | undefined): string => 
 
 /**
  * Màn Cấu Hình Hệ Thống (nhập liệu, danh mục): VND thô → "X,XXX tỷ" / "X,XXX triệu" / "X đ", tối đa 3 số lẻ.
- * Luật tỷ của màn BOD không áp dụng ở đây (CEO 22/12). Ngoại lệ trên màn BOD: giá gói dịch vụ dùng hàm này (sếp duyệt 28/12).
+ * Luật tỷ của màn BOD không áp dụng ở đây (CEO 22/12). Ngoại lệ trên màn BOD: giá gói dịch vụ (sếp duyệt 28/12) và tiền thuộc nhân viên trên thẻ nhân sự (31/12) dùng hàm này.
  */
 export const formatVndCompact = (amount: number | null | undefined): string => {
   if (amount === null || amount === undefined || Number.isNaN(amount))

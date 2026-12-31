@@ -4170,8 +4170,7 @@
     },
     "manage": {
       "tabs": {
-        "documents": "文档",
-        "folders": "文件夹",
+        "folders": "文件夹与文档",
         "syncLogs": "同步历史"
       },
       "inactive": "已停用",
@@ -4208,7 +4207,7 @@
         "deletedSuccess": "文档已删除。",
         "deleteTitle": "删除文档“{title}”？",
         "deleteDescription": "该文档将不再显示在“总览 - 文档”中。",
-        "view": "查看文件"
+        "searchIn": "在{name}中搜索..."
       },
       "folders": {
         "createButton": "添加文件夹",
@@ -4222,7 +4221,8 @@
         "loading": "正在加载文件夹...",
         "documentCount": "{count} 个文档",
         "sortLabel": "顺序：{value}",
-        "noParent": "无（根文件夹）"
+        "noParent": "无（根文件夹）",
+        "all": "全部文档"
       },
       "syncLogs": {
         "loading": "正在加载同步历史...",

@@ -1919,7 +1919,7 @@
               "title": "Folder Tree & Document List",
               "chart": "list",
               "input": [
-                "System Settings → Data Entry → Document Management → Documents tab → Upload",
+                "System Settings → Data Entry → Document Management → Folders & documents tab → Upload document",
                 "BOD Sales → Overview → Sync SharePoint button",
                 "System Settings → Data Entry → Document Management → SharePoint settings button (paste the SharePoint folder link to sync)"
               ],
@@ -1927,7 +1927,7 @@
               "calc": [
                 "SharePoint documents update when someone presses Sync SharePoint, on the automatic schedule (default 08:00 daily, Vietnam time) and instantly through the Webhook when the server enables it.",
                 "While a sync is running, Cancel sync appears next to Sync SharePoint (sync permission required). After cancelling, that run shows Failed in the sync history tab and you can sync again right away.",
-                "Upload Document (Document Management): choose or drag in one file, several files or a whole folder (permission to add folders required). With several files, document names come from the file names and subfolders are kept; a manually created folder with the same name in the same place is reused. A file with the same name as a manually uploaded file already in that folder replaces the old one. Files over 1.5 GB or in an unsupported format are skipped and marked in the list. The list shows each file's progress and uploads 2 files at a time; after a short network drop it resumes by itself. Keep the form open until the upload finishes; closing it stops the upload, and files already uploaded are kept.",
+                "Upload Document (Document Management): the open folder is preselected; choose or drag in one file, several files or a whole folder (permission to add folders required). With several files, document names come from the file names and subfolders are kept; a manually created folder with the same name in the same place is reused. A file with the same name as a manually uploaded file already in that folder replaces the old one. Files over 1.5 GB or in an unsupported format are skipped and marked in the list. The list shows each file's progress and uploads 2 files at a time; after a short network drop it resumes by itself. Keep the form open until the upload finishes; closing it stops the upload, and files already uploaded are kept.",
                 "Changing the link in SharePoint settings replaces documents synced from the old folder with the new one; manually uploaded documents are not affected. “Restore default” returns to the server configuration.",
                 "Files deleted on SharePoint disappear after the next sync.",
                 "The “Use SharePoint documents” switch in SharePoint settings (sync permission required) applies to the whole system. When off, all SharePoint folders and documents are hidden from every user and the AI assistant, leaving only manually uploaded documents; nothing is deleted. Turning it on syncs right away and shows them again.",
@@ -1961,7 +1961,7 @@
               "title": "AI Assistant",
               "chart": "list",
               "input": [
-                "System Settings → Data Entry → Document Management → Documents tab → turn on “AI may read”",
+                "System Settings → Data Entry → Document Management → Folders & documents tab → turn on “AI may read”",
                 "System Settings → CRM Management → Customer / Lead / Opty (customers, needs, opportunities): read by the AI for sales consulting",
                 "Document folders synced from SharePoint: solution groups by industry, subsystems, features and product documents. Word, Excel, PowerPoint and PDF templates go in a folder whose name contains “Template” or “Mẫu” (subfolders count too). PNG, JPG and WebP images can be in any folder",
                 "Question box → microphone icon: speak instead of typing",

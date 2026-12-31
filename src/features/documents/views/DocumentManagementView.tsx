@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, FileText, FolderTree, History, Plus, RefreshCw } from "lucide-react";
+import { ArrowLeft, FileText, FolderTree, History, Plus, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { FilePreviewSheet, type FilePreviewTarget } from "@/features/accounting-documents";
@@ -26,6 +26,7 @@ import {
   type StatusTone,
 } from "@/shared/components";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { cn } from "@/shared/utils/cn";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import { DocumentFolderFormDrawer } from "../components/DocumentFolderFormDrawer";
 import { DocumentFormDrawer } from "../components/DocumentFormDrawer";
@@ -37,6 +38,7 @@ import {
   ManagedFolderTreeSkeleton,
   ManagedRowListSkeleton,
 } from "../components/skeletons/DocumentManagementSkeleton";
+import { useFolderDrillIn } from "../hooks/use-folder-drill-in";
 import { useSharePointEnabled, useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { SharePointConfigButton } from "../components/SharePointConfigButton";
 import { documentLibraryKeys, documentLibraryQueries } from "../queries/document-library.queries";
@@ -55,11 +57,13 @@ import {
   flattenFolders,
 } from "../utils/document-library.utils";
 
-const TABS = ["documents", "folders", "syncLogs"] as const;
+const TABS = ["folders", "syncLogs"] as const;
 const PAGE_SIZE = 20;
 
 const searchParsers = {
-  tab: parseAsStringLiteral(TABS).withDefault("documents"),
+  // Link cũ `?tab=documents` không còn trong danh sách nên tự về tab mặc định.
+  tab: parseAsStringLiteral(TABS).withDefault("folders"),
+  folder: parseAsInteger,
   q: parseAsString.withDefault(""),
   fileType: parseAsString.withDefault(""),
   source: parseAsString.withDefault(""),
@@ -90,6 +94,7 @@ type DrawerState<T> = { open: boolean; record: T | null };
 export const DocumentManagementView = () => {
   const t = useTranslations("documents.manage");
   const tLibrary = useTranslations("documents.library");
+  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { can, isSuperAdmin } = usePermissions();
   const { confirmDestructive } = useConfirm();
@@ -119,9 +124,21 @@ export const DocumentManagementView = () => {
   // Bỏ trống `isActive`: màn quản trị thấy cả thư mục / tài liệu đã tắt.
   const treeQuery = useQuery(documentLibraryQueries.tree());
   const folders = flattenFolders(treeQuery.data ?? []);
+  // Thư mục trên URL đã bị xoá thì quay về xem tất cả; cây chưa tải xong thì tạm tin URL.
+  const activeFolder = folders.find(({ node }) => node.id === params.folder)?.node ?? null;
+  const folderId = treeQuery.isSuccess ? activeFolder?.id : (params.folder ?? undefined);
+  // Cây thư mục và danh sách tài liệu là hai quyền khác nhau: thiếu quyền tài liệu thì chỉ hiện cây.
+  const canReadDocs = can("Document.ReadAll");
+  const showFiles = canReadDocs && !(treeQuery.isSuccess && folders.length === 0);
+  const { containerRef, filesRef, paneProps, openFiles, backToTree, isSinglePane } =
+    useFolderDrillIn();
+  const treePane = paneProps("tree");
+  const filesPane = paneProps("files");
 
   const docsQuery = useQuery({
     ...documentLibraryQueries.list({
+      folderId,
+      includeSubFolders: true,
       q: params.q.trim() || undefined,
       fileType: params.fileType || undefined,
       source: isSource(source) ? source : undefined,
@@ -132,7 +149,10 @@ export const DocumentManagementView = () => {
       sortBy: "updatedAt",
       sortDir: "desc",
     }),
-    enabled: params.tab === "documents",
+    enabled: params.tab === "folders" && canReadDocs,
+    // Chỉ giữ dữ liệu cũ khi vẫn là thư mục đó (đổi trang, tìm, lọc), không lẫn file của thư mục khác.
+    placeholderData: (previous, previousQuery) =>
+      previousQuery?.queryKey[2].folderId === folderId ? previous : undefined,
   });
   const docs = docsQuery.data?.items ?? [];
 
@@ -166,53 +186,19 @@ export const DocumentManagementView = () => {
   /** Đổi bộ lọc / từ khoá thì quay về trang 1. */
   const setFilter = (next: Partial<typeof EMPTY_FILTERS & { q: string }>) =>
     void setParams({ ...next, page: 1 });
+  const setDraftField = (next: Partial<typeof EMPTY_FILTERS>) =>
+    setDraft((current) => ({ ...current, ...next }));
 
-  const filterFields = (
-    values: typeof EMPTY_FILTERS,
-    onChange: (next: Partial<typeof EMPTY_FILTERS>) => void,
-    withLabel: boolean,
-  ) => (
-    <>
-      <FilterSelect
-        label={withLabel ? t("filters.fileType") : undefined}
-        value={values.fileType}
-        onChange={(fileType) => onChange({ fileType })}
-        options={DOCUMENT_FILE_TYPE_OPTIONS}
-        placeholder={t("filters.fileType")}
-        allLabel={t("filters.allFileTypes")}
-        className={withLabel ? undefined : "w-36"}
-      />
-      {!sharePointOff && (
-        <FilterSelect
-          label={withLabel ? t("filters.source") : undefined}
-          value={values.source}
-          onChange={(next) => onChange({ source: next })}
-          options={sourceOptions}
-          placeholder={t("filters.source")}
-          allLabel={t("filters.allSources")}
-          className={withLabel ? undefined : "w-40"}
-        />
-      )}
-      <FilterSelect
-        label={withLabel ? t("filters.accessLevel") : undefined}
-        value={values.accessLevel}
-        onChange={(accessLevel) => onChange({ accessLevel })}
-        options={accessLevelOptions}
-        placeholder={t("filters.accessLevel")}
-        allLabel={t("filters.allAccessLevels")}
-        className={withLabel ? undefined : "w-48"}
-      />
-      <FilterSelect
-        label={withLabel ? t("filters.aiRead") : undefined}
-        value={values.allowAiRead}
-        onChange={(allowAiRead) => onChange({ allowAiRead })}
-        options={aiReadOptions}
-        placeholder={t("filters.aiRead")}
-        allLabel={t("filters.allAiRead")}
-        className={withLabel ? undefined : "w-44"}
-      />
-    </>
-  );
+  const selectFolder = (id: number | null, slideToFiles: boolean) => {
+    void setParams({ folder: id, page: 1 });
+    if (!showFiles) return;
+    if (isSinglePane()) {
+      if (slideToFiles) openFiles();
+    } else if ((containerRef.current?.getBoundingClientRect().top ?? 0) < 0) {
+      // Đang cuộn sâu ở thư mục cũ thì đưa về đầu danh sách của thư mục mới.
+      containerRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  };
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
 
@@ -238,6 +224,15 @@ export const DocumentManagementView = () => {
           await refresh();
         }
       },
+    });
+
+  const openPreview = (doc: CompanyDocument) =>
+    setPreview({
+      title: doc.title,
+      fileName: doc.fileName,
+      url: ApiRouters.DOCUMENTS.FILE(doc.id),
+      previewApiUrl: ApiRouters.DOCUMENTS.PREVIEW(doc.id),
+      downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
     });
 
   const syncButton = can("Document.Sync") && (
@@ -270,6 +265,7 @@ export const DocumentManagementView = () => {
   );
   const createFolderButton = can("DocumentFolder.Create") && (
     <AppButton
+      variant="outline"
       leftIcon={<Plus className="size-4" />}
       onClick={() => setFolderDrawer({ open: true, record: null })}
     >
@@ -286,9 +282,9 @@ export const DocumentManagementView = () => {
     <SettingsSectionPage
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          {params.tab !== "folders" && syncButton}
-          {params.tab === "documents" && createDocButton}
+          {syncButton}
           {params.tab === "folders" && createFolderButton}
+          {params.tab === "folders" && createDocButton}
         </div>
       }
     >
@@ -297,10 +293,6 @@ export const DocumentManagementView = () => {
         onValueChange={(tab) => void setParams({ tab: tab as (typeof TABS)[number], page: 1 })}
       >
         <TabsList>
-          <TabsTrigger value="documents">
-            <FileText className="size-4" />
-            {t("tabs.documents")}
-          </TabsTrigger>
           <TabsTrigger value="folders">
             <FolderTree className="size-4" />
             {t("tabs.folders")}
@@ -312,128 +304,175 @@ export const DocumentManagementView = () => {
         </TabsList>
       </Tabs>
 
-      {params.tab === "documents" && (
-        <DataListView
-          loading={docsQuery.isLoading}
-          error={docsQuery.error}
-          isEmpty={docs.length === 0}
-          onRetry={() => void docsQuery.refetch()}
-          loadingFallback={<ManagedDocumentGridSkeleton />}
-          emptyAction={createDocButton || undefined}
-          toolbar={
-            <FilterToolbar
-              searchValue={params.q}
-              searchPlaceholder={tLibrary("searchPlaceholder")}
-              onSearchChange={(q) => setFilter({ q })}
-              inlineFilters={filterFields(params, setFilter, false)}
-              activeFilterCount={activeFilterCount}
-              onOpenFilter={() => {
-                setDraft({
-                  fileType: params.fileType,
-                  source,
-                  accessLevel: params.accessLevel,
-                  allowAiRead: params.allowAiRead,
-                });
-                setFilterOpen(true);
-              }}
-            />
-          }
-          pagination={
-            <DataPagination
-              page={params.page}
-              pageSize={PAGE_SIZE}
-              total={docsQuery.data?.total ?? 0}
-              onPageChange={(page) => void setParams({ page })}
-            />
-          }
-        >
-          <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {docs.map((doc) => (
-              <li
-                key={doc.id}
-                className="bg-card border-border flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs"
-              >
-                <div className="flex items-start gap-3">
-                  <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-foreground text-sm font-semibold wrap-break-word">
-                      {doc.title}
-                    </p>
-                    <p className="text-muted-foreground text-xs break-all">{doc.fileName}</p>
-                    <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                      <span className="text-foreground/85 font-medium">{doc.folderName}</span>
-                      <span>{doc.fileType}</span>
-                      <span>{formatFileSize(doc.fileSize)}</span>
-                      <span>{formatDisplayDate(doc.updatedAt)}</span>
-                    </p>
-                  </div>
-                  {(canEditDoc || canDeleteDoc) && (
-                    <RowActionsMenu
-                      onEdit={
-                        canEditDoc ? () => setDocDrawer({ open: true, record: doc }) : undefined
-                      }
-                      onDelete={canDeleteDoc ? () => removeDocument(doc) : undefined}
-                    />
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <StatusBadge tone={doc.source === "SHAREPOINT" ? "info" : "neutral"}>
-                      {t(`source.${doc.source}`)}
-                    </StatusBadge>
-                    {/* Cấp thực tế sau khi kế thừa từ thư mục cha. */}
-                    <StatusBadge tone={doc.effectiveAccessLevel === "ALL" ? "neutral" : "warning"}>
-                      {t(`accessLevel.${doc.effectiveAccessLevel}`)}
-                    </StatusBadge>
-                    <StatusBadge tone={doc.allowAiRead ? "success" : "neutral"}>
-                      {doc.allowAiRead ? t("aiRead.allowed") : t("aiRead.blocked")}
-                    </StatusBadge>
-                    {!doc.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs">
-                    <SharePointLink doc={doc} />
-                    {/* File Office từ SharePoint cũng xem được trong khung; upload tay thì tải về. */}
-                    <AppButton
-                      variant="outline"
-                      size="sm"
-                      leftIcon={<Eye className="size-3.5" />}
-                      onClick={() =>
-                        setPreview({
-                          title: doc.title,
-                          fileName: doc.fileName,
-                          url: ApiRouters.DOCUMENTS.FILE(doc.id),
-                          previewApiUrl: ApiRouters.DOCUMENTS.PREVIEW(doc.id),
-                          downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
-                        })
-                      }
-                    >
-                      {t("documents.view")}
-                    </AppButton>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </DataListView>
-      )}
-
       {params.tab === "folders" && (
-        <DataListView
-          loading={treeQuery.isLoading}
-          error={treeQuery.error}
-          isEmpty={folders.length === 0}
-          onRetry={() => void treeQuery.refetch()}
-          loadingFallback={<ManagedFolderTreeSkeleton label={t("folders.loading")} />}
-          emptyAction={createFolderButton || undefined}
+        <div
+          ref={containerRef}
+          className={cn(
+            "relative grid scroll-mt-32 grid-cols-1 gap-5 max-lg:content-start max-lg:overflow-x-clip lg:scroll-mt-[calc(4.75rem+var(--page-bar-h,0px))]",
+            showFiles && "max-lg:min-h-[calc(100dvh-8rem)] lg:grid-cols-12",
+          )}
         >
-          <ManagedFolderTree
-            nodes={treeQuery.data ?? []}
-            onEdit={
-              canEditFolder ? (node) => setFolderDrawer({ open: true, record: node }) : undefined
-            }
-            onDelete={canDeleteFolder ? removeFolder : undefined}
-          />
-        </DataListView>
+          {/* Cột trái: cây thư mục, đứng yên khi cuộn danh sách file */}
+          <div
+            {...treePane}
+            className={cn(
+              "min-w-0",
+              showFiles &&
+                "lg:sticky lg:top-[calc(4.75rem+var(--page-bar-h,0px))] lg:col-span-5 lg:max-h-[calc(100dvh-5.5rem-var(--page-bar-h,0px))] lg:self-start lg:overflow-y-auto xl:col-span-4",
+              treePane.className,
+            )}
+          >
+            <DataListView
+              loading={treeQuery.isLoading}
+              error={treeQuery.error}
+              isEmpty={folders.length === 0}
+              onRetry={() => void treeQuery.refetch()}
+              loadingFallback={<ManagedFolderTreeSkeleton label={t("folders.loading")} />}
+              emptyAction={createFolderButton || undefined}
+            >
+              <ManagedFolderTree
+                nodes={treeQuery.data ?? []}
+                selectedId={activeFolder?.id ?? null}
+                onSelect={selectFolder}
+                rowLeavesTree={() => showFiles && isSinglePane()}
+                showAll={showFiles}
+                onEdit={
+                  canEditFolder
+                    ? (node) => setFolderDrawer({ open: true, record: node })
+                    : undefined
+                }
+                onDelete={canDeleteFolder ? removeFolder : undefined}
+              />
+            </DataListView>
+          </div>
+
+          {/* Cột phải: tài liệu của thư mục đang chọn (gồm cả thư mục con) */}
+          {showFiles && (
+            <div
+              {...filesPane}
+              ref={filesRef}
+              tabIndex={-1}
+              className={cn(
+                "@container min-w-0 space-y-4 focus:outline-none lg:col-span-7 xl:col-span-8",
+                filesPane.className,
+              )}
+            >
+              <AppButton
+                variant="outline"
+                size="sm"
+                className="lg:hidden"
+                leftIcon={<ArrowLeft className="size-4" />}
+                onClick={backToTree}
+              >
+                {tCommon("back")}
+              </AppButton>
+              <h2 className="text-foreground text-sm font-semibold wrap-break-word">
+                {activeFolder?.parentName && `${activeFolder.parentName} / `}
+                {activeFolder?.name ?? t("folders.all")}
+              </h2>
+              <DataListView
+                loading={docsQuery.isLoading}
+                error={docsQuery.error}
+                isEmpty={docs.length === 0}
+                onRetry={() => void docsQuery.refetch()}
+                loadingFallback={<ManagedDocumentGridSkeleton />}
+                emptyAction={createDocButton || undefined}
+                toolbar={
+                  <FilterToolbar
+                    searchValue={params.q}
+                    searchPlaceholder={
+                      activeFolder
+                        ? t("documents.searchIn", { name: activeFolder.name })
+                        : tLibrary("searchPlaceholder")
+                    }
+                    onSearchChange={(q) => setFilter({ q })}
+                    activeFilterCount={activeFilterCount}
+                    onOpenFilter={() => {
+                      setDraft({
+                        fileType: params.fileType,
+                        source,
+                        accessLevel: params.accessLevel,
+                        allowAiRead: params.allowAiRead,
+                      });
+                      setFilterOpen(true);
+                    }}
+                  />
+                }
+                pagination={
+                  <DataPagination
+                    page={params.page}
+                    pageSize={PAGE_SIZE}
+                    total={docsQuery.data?.total ?? 0}
+                    onPageChange={(page) => void setParams({ page })}
+                  />
+                }
+              >
+                <ul className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2">
+                  {docs.map((doc) => (
+                    <li
+                      key={doc.id}
+                      className="bg-card border-border hover:border-primary/40 relative flex flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors"
+                    >
+                      <div className="flex items-start gap-3">
+                        <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-1">
+                          {/* `after:inset-0` phủ cả thẻ: bấm chỗ nào cũng mở khung xem trước. */}
+                          <button
+                            type="button"
+                            onClick={() => openPreview(doc)}
+                            title={tLibrary("preview")}
+                            className="text-foreground hover:text-primary focus-visible:after:ring-ring cursor-pointer text-left text-sm font-semibold wrap-anywhere transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2"
+                          >
+                            {doc.title}
+                          </button>
+                          <p className="text-muted-foreground text-xs break-all">{doc.fileName}</p>
+                          <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums">
+                            <span className="text-foreground/85 font-medium">{doc.folderName}</span>
+                            <span>{doc.fileType}</span>
+                            <span>{formatFileSize(doc.fileSize)}</span>
+                            <span>{formatDisplayDate(doc.updatedAt)}</span>
+                          </p>
+                        </div>
+                        {(canEditDoc || canDeleteDoc) && (
+                          <div className="relative z-10">
+                            <RowActionsMenu
+                              onEdit={
+                                canEditDoc
+                                  ? () => setDocDrawer({ open: true, record: doc })
+                                  : undefined
+                              }
+                              onDelete={canDeleteDoc ? () => removeDocument(doc) : undefined}
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <StatusBadge tone={doc.source === "SHAREPOINT" ? "info" : "neutral"}>
+                            {t(`source.${doc.source}`)}
+                          </StatusBadge>
+                          {/* Cấp thực tế sau khi kế thừa từ thư mục cha. */}
+                          <StatusBadge
+                            tone={doc.effectiveAccessLevel === "ALL" ? "neutral" : "warning"}
+                          >
+                            {t(`accessLevel.${doc.effectiveAccessLevel}`)}
+                          </StatusBadge>
+                          <StatusBadge tone={doc.allowAiRead ? "success" : "neutral"}>
+                            {doc.allowAiRead ? t("aiRead.allowed") : t("aiRead.blocked")}
+                          </StatusBadge>
+                          {!doc.isActive && <StatusBadge>{t("inactive")}</StatusBadge>}
+                        </div>
+                        <div className="relative z-10 text-xs">
+                          <SharePointLink doc={doc} />
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </DataListView>
+            </div>
+          )}
+        </div>
       )}
 
       {params.tab === "syncLogs" && (
@@ -508,13 +547,47 @@ export const DocumentManagementView = () => {
           setFilterOpen(false);
         }}
       >
-        {filterFields(draft, (next) => setDraft((d) => ({ ...d, ...next })), true)}
+        <FilterSelect
+          label={t("filters.fileType")}
+          value={draft.fileType}
+          onChange={(fileType) => setDraftField({ fileType })}
+          options={DOCUMENT_FILE_TYPE_OPTIONS}
+          placeholder={t("filters.fileType")}
+          allLabel={t("filters.allFileTypes")}
+        />
+        {!sharePointOff && (
+          <FilterSelect
+            label={t("filters.source")}
+            value={draft.source}
+            onChange={(source) => setDraftField({ source })}
+            options={sourceOptions}
+            placeholder={t("filters.source")}
+            allLabel={t("filters.allSources")}
+          />
+        )}
+        <FilterSelect
+          label={t("filters.accessLevel")}
+          value={draft.accessLevel}
+          onChange={(accessLevel) => setDraftField({ accessLevel })}
+          options={accessLevelOptions}
+          placeholder={t("filters.accessLevel")}
+          allLabel={t("filters.allAccessLevels")}
+        />
+        <FilterSelect
+          label={t("filters.aiRead")}
+          value={draft.allowAiRead}
+          onChange={(allowAiRead) => setDraftField({ allowAiRead })}
+          options={aiReadOptions}
+          placeholder={t("filters.aiRead")}
+          allLabel={t("filters.allAiRead")}
+        />
       </FilterDrawer>
 
       <DocumentFormDrawer
         open={docDrawer.open}
         onOpenChange={(open) => setDocDrawer((s) => ({ ...s, open }))}
         record={docDrawer.record}
+        defaultFolderId={activeFolder?.id ?? null}
         folders={folders}
         accessLevels={accessLevels}
       />
@@ -522,6 +595,7 @@ export const DocumentManagementView = () => {
         open={folderDrawer.open}
         onOpenChange={(open) => setFolderDrawer((s) => ({ ...s, open }))}
         record={folderDrawer.record}
+        defaultParentId={activeFolder?.id ?? null}
         folders={folders}
         accessLevels={accessLevels}
       />

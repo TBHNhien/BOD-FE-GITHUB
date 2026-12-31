@@ -39,6 +39,8 @@ const FORM_ID = "document-folder-form";
 
 interface FormBodyProps {
   record: DocumentFolderTreeNode | null;
+  /** Thư mục đang mở ở màn quản lý: chọn sẵn làm thư mục cha khi thêm mới. */
+  defaultParentId: number | null;
   folders: readonly FlatFolder[];
   accessLevels: readonly DocumentAccessLevel[];
   onClose: () => void;
@@ -47,6 +49,7 @@ interface FormBodyProps {
 
 const FolderFormBody = ({
   record,
+  defaultParentId,
   folders,
   accessLevels,
   onClose,
@@ -80,7 +83,10 @@ const FolderFormBody = ({
 
   const form = useForm<DocumentFolderFormValues>({
     resolver: zodResolver(documentFolderSchema),
-    defaultValues: toDocumentFolderFormValues(record),
+    defaultValues: {
+      ...toDocumentFolderFormValues(record),
+      ...(!isEdit && defaultParentId !== null && { parentId: String(defaultParentId) }),
+    },
   });
 
   const { submitForm, isPending } = useFormAction({
@@ -187,6 +193,7 @@ export interface DocumentFolderFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   record: DocumentFolderTreeNode | null;
+  defaultParentId: number | null;
   folders: readonly FlatFolder[];
   accessLevels: readonly DocumentAccessLevel[];
 }
@@ -195,6 +202,7 @@ export const DocumentFolderFormDrawer = ({
   open,
   onOpenChange,
   record,
+  defaultParentId,
   folders,
   accessLevels,
 }: DocumentFolderFormDrawerProps) => {
@@ -237,6 +245,7 @@ export const DocumentFolderFormDrawer = ({
         <FolderFormBody
           key={record?.id ?? "create"}
           record={record}
+          defaultParentId={defaultParentId}
           folders={folders}
           accessLevels={accessLevels}
           onClose={() => onOpenChange(false)}

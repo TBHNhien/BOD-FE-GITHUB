@@ -1920,7 +1920,7 @@
               "title": "Cây Thư Mục & Danh Sách Tài Liệu",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Tài liệu → Upload",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Thư mục & tài liệu → Upload tài liệu",
                 "BOD Sales → Tổng Quan → nút Đồng bộ SharePoint",
                 "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → nút Cấu hình SharePoint (dán link thư mục SharePoint cần đồng bộ)"
               ],
@@ -1928,7 +1928,7 @@
               "calc": [
                 "Tài liệu SharePoint cập nhật khi có người bấm Đồng bộ SharePoint, theo lịch tự động (mặc định 08:00 hàng ngày giờ Việt Nam) và tức thì qua Webhook nếu máy chủ bật.",
                 "Khi đang đồng bộ, nút Hủy đồng bộ hiện cạnh nút Đồng bộ SharePoint (cần quyền đồng bộ). Hủy xong, phiên đó ghi Thất bại trong tab Lịch sử đồng bộ và có thể đồng bộ lại ngay.",
-                "Upload tài liệu (Quản Lý Tài Liệu): chọn hoặc kéo thả một file, nhiều file, hay cả thư mục (cần quyền thêm thư mục). Tải nhiều file thì tên tài liệu lấy theo tên file, cây thư mục con được giữ nguyên; thư mục upload tay trùng tên ở cùng vị trí được dùng lại. File trùng tên với file upload tay đã có trong cùng thư mục sẽ thay file cũ. File quá 1,5 GB hoặc sai định dạng bị bỏ qua và ghi rõ trong danh sách. Danh sách hiện % từng file, tải 2 file cùng lúc; rớt mạng ngắn thì tự gửi tiếp. Giữ form mở tới khi tải xong; đóng form thì dừng, các file đã tải vẫn được lưu.",
+                "Upload tài liệu (Quản Lý Tài Liệu): thư mục đang mở được chọn sẵn; chọn hoặc kéo thả một file, nhiều file, hay cả thư mục (cần quyền thêm thư mục). Tải nhiều file thì tên tài liệu lấy theo tên file, cây thư mục con được giữ nguyên; thư mục upload tay trùng tên ở cùng vị trí được dùng lại. File trùng tên với file upload tay đã có trong cùng thư mục sẽ thay file cũ. File quá 1,5 GB hoặc sai định dạng bị bỏ qua và ghi rõ trong danh sách. Danh sách hiện % từng file, tải 2 file cùng lúc; rớt mạng ngắn thì tự gửi tiếp. Giữ form mở tới khi tải xong; đóng form thì dừng, các file đã tải vẫn được lưu.",
                 "Đổi link ở Cấu hình SharePoint thì tài liệu đồng bộ từ thư mục cũ được thay bằng thư mục mới; tài liệu upload tay không bị ảnh hưởng. Chọn “Khôi phục mặc định” để quay về cấu hình của máy chủ.",
                 "File bị xoá trên SharePoint sẽ biến mất sau lần đồng bộ kế tiếp.",
                 "Công tắc “Dùng tài liệu SharePoint” trong Cấu hình SharePoint (cần quyền đồng bộ) áp dụng cho cả hệ thống. Tắt thì mọi thư mục, tài liệu SharePoint bị ẩn với mọi người dùng và trợ lý AI, chỉ còn tài liệu upload tay; dữ liệu không bị xóa. Bật lại thì hệ thống đồng bộ ngay và hiện lại như trước.",
@@ -1962,7 +1962,7 @@
               "title": "Trợ Lý AI",
               "chart": "list",
               "input": [
-                "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Tài liệu → bật “AI được đọc”",
+                "Cấu Hình Hệ Thống → Nhập Số Liệu → Quản Lý Tài Liệu → tab Thư mục & tài liệu → bật “AI được đọc”",
                 "Cấu Hình Hệ Thống → Quản Lý CRM → Customer / Lead / Opty (khách hàng, nhu cầu, cơ hội): AI đọc khi tư vấn bán hàng",
                 "Thư mục tài liệu đồng bộ từ SharePoint: nhóm giải pháp theo ngành, phân hệ, tính năng và tài liệu sản phẩm. Mẫu Word, Excel, PowerPoint, PDF đặt trong thư mục có tên chứa “Template” hoặc “Mẫu” (tính cả thư mục con). Ảnh PNG, JPG, WebP đặt ở thư mục nào cũng được",
                 "Ô nhập câu hỏi → biểu tượng micro: nói thay vì gõ",

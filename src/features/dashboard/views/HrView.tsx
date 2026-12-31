@@ -15,7 +15,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import { ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { cn } from "@/shared/utils/cn";
-import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCompact } from "@/shared/utils/format.utils";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
@@ -233,7 +233,7 @@ export const HrView = () => {
                     key: "avgSalary",
                     label: t("headcountFlow.avgCostLabel"),
                     icon: <Wallet className="text-primary size-3" />,
-                    value: formatVndCurrency(avgCostVnd),
+                    value: formatVndCompact(avgCostVnd),
                   },
                 ]}
               />

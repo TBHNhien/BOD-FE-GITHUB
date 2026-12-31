@@ -4170,8 +4170,7 @@
     },
     "manage": {
       "tabs": {
-        "documents": "Tài liệu",
-        "folders": "Thư mục",
+        "folders": "Thư mục & tài liệu",
         "syncLogs": "Lịch sử đồng bộ"
       },
       "inactive": "Đã tắt",
@@ -4208,7 +4207,7 @@
         "deletedSuccess": "Đã xoá tài liệu.",
         "deleteTitle": "Xoá tài liệu “{title}”?",
         "deleteDescription": "Tài liệu sẽ không còn hiện ở màn Tổng Quan - Tài Liệu.",
-        "view": "Xem file"
+        "searchIn": "Tìm trong {name}..."
       },
       "folders": {
         "createButton": "Thêm thư mục",
@@ -4222,7 +4221,8 @@
         "loading": "Đang tải thư mục...",
         "documentCount": "{count} tài liệu",
         "sortLabel": "Thứ tự: {value}",
-        "noParent": "Không có (thư mục gốc)"
+        "noParent": "Không có (thư mục gốc)",
+        "all": "Tất cả tài liệu"
       },
       "syncLogs": {
         "loading": "Đang tải lịch sử đồng bộ...",

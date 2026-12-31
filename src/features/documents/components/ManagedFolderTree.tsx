@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ChevronRight, Files, Folder, FolderOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RowActionsMenu, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -11,19 +11,31 @@ const LINE = "border-muted-foreground/60 pointer-events-none absolute";
 
 interface ManagedFolderTreeProps {
   nodes: readonly DocumentFolderTreeNode[];
+  selectedId: number | null;
+  /** `openFiles = false`: mở bằng mũi tên, trên điện thoại vẫn ở lại cây để đi tiếp cấp trong. */
+  onSelect: (id: number | null, openFiles: boolean) => void;
+  /** Bấm dòng có chuyển sang màn danh sách file không (dưới `lg`); có thì chỉ mũi tên mới thu gọn. */
+  rowLeavesTree: () => boolean;
+  /** Dòng "Tất cả tài liệu" ở đầu cây; tắt khi tài khoản không xem được tài liệu. */
+  showAll: boolean;
   onEdit?: (node: DocumentFolderTreeNode) => void;
   onDelete?: (node: DocumentFolderTreeNode) => void;
 }
 
-interface FolderBranchProps extends ManagedFolderTreeProps {
+interface FolderBranchProps extends Omit<ManagedFolderTreeProps, "showAll"> {
   collapsed: ReadonlySet<number>;
-  onToggle: (id: number) => void;
+  onCollapse: (id: number, collapsed: boolean) => void;
   nested?: boolean;
+  children?: ReactNode;
 }
 
+/** Nút phủ cả dòng (cha `relative`): bấm chỗ nào trên dòng cũng mở thư mục. */
+const ROW_BUTTON =
+  "focus-visible:after:ring-ring cursor-pointer text-left text-sm font-semibold wrap-break-word after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2";
+
 /** Một cấp của cây: mỗi thư mục con nối vào thư mục cha bằng nhánh `├` / `└`. */
-const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
-  const { collapsed, onToggle, onEdit, onDelete } = rest;
+const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) => {
+  const { collapsed, onCollapse, selectedId, onSelect, rowLeavesTree, onEdit, onDelete } = rest;
   const t = useTranslations("documents.manage");
 
   return (
@@ -35,10 +47,24 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
           : "bg-card border-border divide-border divide-y rounded-2xl border shadow-2xs"
       }
     >
+      {children}
       {nodes.map((node, index) => {
         const hasChildren = node.children.length > 0;
         const isExpanded = hasChildren && !collapsed.has(node.id);
+        const isSelected = selectedId === node.id;
         const NodeIcon = isExpanded ? FolderOpen : Folder;
+        const openRow = () => {
+          // Bấm lại thư mục đang xem thì thu gọn.
+          if (isExpanded && isSelected && !rowLeavesTree()) onCollapse(node.id, true);
+          else {
+            onCollapse(node.id, false);
+            onSelect(node.id, true);
+          }
+        };
+        const toggleArrow = () => {
+          onCollapse(node.id, isExpanded);
+          if (!isExpanded) onSelect(node.id, false);
+        };
 
         return (
           <li key={node.id} className={cn("relative", nested ? "pl-3" : "p-2")}>
@@ -58,7 +84,12 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
                 )}
               </>
             )}
-            <div className="hover:bg-muted/60 relative flex items-start gap-2 rounded-xl px-2 py-2">
+            <div
+              className={cn(
+                "relative flex items-start gap-2 rounded-xl px-2 py-2 transition-colors",
+                isSelected ? "bg-primary/10" : "hover:bg-muted/60",
+              )}
+            >
               {hasChildren && (
                 <span
                   aria-hidden
@@ -72,11 +103,10 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
               {hasChildren ? (
                 <button
                   type="button"
-                  onClick={() => onToggle(node.id)}
+                  onClick={toggleArrow}
                   aria-expanded={isExpanded}
                   aria-label={node.name}
-                  // `after:inset-0` phủ cả dòng (cha `relative`): bấm chỗ nào cũng mở / thu thư mục.
-                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:outline-none"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring relative z-10 inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <ChevronRight
                     aria-hidden
@@ -94,7 +124,15 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
                 className="text-primary fill-primary/15 mt-0.5 size-4 shrink-0"
               />
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-foreground text-sm font-semibold wrap-break-word">{node.name}</p>
+                <button
+                  type="button"
+                  onClick={openRow}
+                  aria-current={isSelected ? "true" : undefined}
+                  aria-expanded={hasChildren ? isExpanded : undefined}
+                  className={cn(ROW_BUTTON, isSelected ? "text-primary" : "text-foreground")}
+                >
+                  {node.name}
+                </button>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <p className="text-muted-foreground flex flex-wrap gap-x-3 text-xs tabular-nums">
                     <span>{t("folders.documentCount", { count: node.totalDocumentCount })}</span>
@@ -112,7 +150,7 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
                 </div>
               </div>
               {Boolean(onEdit || onDelete) && (
-                <div className="relative">
+                <div className="relative z-10">
                   <RowActionsMenu
                     onEdit={onEdit ? () => onEdit(node) : undefined}
                     onDelete={onDelete ? () => onDelete(node) : undefined}
@@ -141,17 +179,43 @@ const FolderBranch = ({ nodes, nested, ...rest }: FolderBranchProps) => {
   );
 };
 
-/** Cây thư mục của màn quản trị, thu gọn / mở được từng thư mục. */
-export const ManagedFolderTree = (props: ManagedFolderTreeProps) => {
+/** Cây thư mục của màn quản trị: chọn thư mục để xem file, thu gọn / mở được từng thư mục. */
+export const ManagedFolderTree = ({ showAll, ...props }: ManagedFolderTreeProps) => {
+  const t = useTranslations("documents.manage");
   // Mặc định mở hết; chỉ nhớ những thư mục người dùng đã thu gọn.
   const [collapsed, setCollapsed] = useState<ReadonlySet<number>>(new Set<number>());
+  const isAll = props.selectedId === null;
 
-  const toggle = (id: number) =>
+  const setFolderCollapsed = (id: number, isCollapsed: boolean) =>
     setCollapsed((current) => {
       const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
+      if (isCollapsed) next.add(id);
+      else next.delete(id);
       return next;
     });
 
-  return <FolderBranch {...props} collapsed={collapsed} onToggle={toggle} />;
+  return (
+    <FolderBranch {...props} collapsed={collapsed} onCollapse={setFolderCollapsed}>
+      {showAll && (
+        <li className="p-2">
+          <div
+            className={cn(
+              "relative flex items-center gap-2 rounded-xl px-2 py-2 transition-colors",
+              isAll ? "bg-primary/10" : "hover:bg-muted/60",
+            )}
+          >
+            <Files aria-hidden className="text-primary size-4 shrink-0" />
+            <button
+              type="button"
+              onClick={() => props.onSelect(null, true)}
+              aria-current={isAll ? "true" : undefined}
+              className={cn(ROW_BUTTON, isAll ? "text-primary" : "text-foreground")}
+            >
+              {t("folders.all")}
+            </button>
+          </div>
+        </li>
+      )}
+    </FolderBranch>
+  );
 };

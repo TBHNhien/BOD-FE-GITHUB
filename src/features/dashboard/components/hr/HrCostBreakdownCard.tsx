@@ -4,7 +4,7 @@ import { CHART_PALETTE } from "@/shared/config/chart-palette";
 import { Coins } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDecimal, formatVndCompact } from "@/shared/utils/format.utils";
 import type { DashboardPeriod } from "../../types/dashboard.type";
 import type {
   HrCostCategoryKey,
@@ -72,13 +72,13 @@ export const HrCostBreakdownCard = ({
           <div className="flex flex-col items-start pb-3 @min-[22rem]:pr-4 @min-[22rem]:pb-0">
             <p className="text-muted-foreground text-xs font-medium">{t("perEmployeePeriod")}</p>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {formatVndCurrency(derived.costPerEmployeePeriodVnd)}
+              {formatVndCompact(derived.costPerEmployeePeriodVnd)}
             </p>
           </div>
           <div className="flex flex-col items-start pt-3 @min-[22rem]:pt-0 @min-[22rem]:pl-4">
             <p className="text-muted-foreground text-xs font-medium">{t("perEmployeeMonthly")}</p>
             <p className="text-foreground mt-1 text-xl leading-tight font-bold tracking-tight tabular-nums">
-              {formatVndCurrency(derived.costPerEmployeeMonthlyVnd)}
+              {formatVndCompact(derived.costPerEmployeeMonthlyVnd)}
             </p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export const HrCostBreakdownCard = ({
                 <span>{t(`categories.${item.key}`)}</span>
               </span>
               <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                {formatVndCurrency(item.amountVnd)}{" "}
+                {formatVndCompact(item.amountVnd)}{" "}
                 <span className="text-muted-foreground font-medium">
                   ({formatDecimal(item.percent ?? 0)}%)
                 </span>

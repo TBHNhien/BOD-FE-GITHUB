@@ -16,7 +16,7 @@ import {
   formatDecimal,
   formatNumber,
   formatSignedPercent,
-  formatVndCurrency,
+  formatVndCompact,
 } from "@/shared/utils/format.utils";
 import type { BlockDataStatus } from "../../types/dashboard.type";
 import type { HrDashboardData, HrKpi, HrKpiKey } from "../../types/hr.type";
@@ -141,7 +141,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
         <span className="text-muted-foreground">
           {t("productivity")}:{" "}
           <span className="text-foreground font-semibold tabular-nums">
-            {formatVndCurrency(productivityVnd)}
+            {formatVndCompact(productivityVnd)}
           </span>
         </span>
       </div>
@@ -181,7 +181,7 @@ export const HrCostSummaryCard = ({
         <div>
           <p className="text-muted-foreground text-xs font-medium">{t("personnelCost")}</p>
           <p className="text-foreground mt-1 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
-            {formatVndCurrency(amountVnd)}
+            {formatVndCompact(amountVnd)}
           </p>
         </div>
         <span className="text-foreground text-xs font-semibold tabular-nums">

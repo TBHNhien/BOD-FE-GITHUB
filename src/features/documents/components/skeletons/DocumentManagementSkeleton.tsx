@@ -6,9 +6,9 @@ import {
   TabsSkeleton,
 } from "@/shared/components";
 
-const GRID_CLASS = "grid grid-cols-1 gap-4 lg:grid-cols-2";
+const GRID_CLASS = "grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2";
 
-/** Tab "Tài liệu": icon + tên/tệp/thông tin + menu, hàng dưới là các nhãn + nút xem. */
+/** Thẻ tài liệu (khung cha có `@container`): icon + tên/tệp/thông tin + menu, hàng dưới là các nhãn. */
 export const ManagedDocumentGridSkeleton = () => (
   <SkeletonStatus label="labels.documents.loadingDocuments" className={GRID_CLASS}>
     {Array.from({ length: 6 }).map((_, idx) => (
@@ -25,19 +25,16 @@ export const ManagedDocumentGridSkeleton = () => (
           </div>
           <Skeleton className="size-8 shrink-0 rounded-full" />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            <Skeleton className="h-6 w-24 rounded-full" />
-            <Skeleton className="h-6 w-20 rounded-full" />
-          </div>
-          <Skeleton className="h-8 w-24 rounded-full" />
+        <div className="flex flex-wrap gap-1.5">
+          <Skeleton className="h-6 w-24 rounded-full" />
+          <Skeleton className="h-6 w-20 rounded-full" />
         </div>
       </div>
     ))}
   </SkeletonStatus>
 );
 
-/** Tab "Thư mục": cây thư mục, dòng con thụt vào dưới dòng gốc. */
+/** Cột trái: cây thư mục, dòng con thụt vào dưới dòng gốc. */
 export const ManagedFolderTreeSkeleton = ({ label }: { label: string }) => (
   <SkeletonStatus label={label} className="bg-card border-border rounded-2xl border p-2 shadow-2xs">
     {["", "pl-7", "pl-7", "pl-14", "pl-7", ""].map((indent, idx) => (
@@ -76,15 +73,21 @@ export const ManagedRowListSkeleton = ({ label }: { label: string }) => (
   </SkeletonStatus>
 );
 
-/** Fallback cấp route (tab mặc định "Tài liệu"): tab nhóm + 3 tab + bộ lọc + lưới. */
+/** Fallback cấp route (tab mặc định "Thư mục & tài liệu"): tab nhóm + 2 tab + cây thư mục | danh sách file. */
 export const DocumentManagementPageSkeleton = () => (
-  <PageSkeleton actions={2}>
+  <PageSkeleton actions={3}>
     <div className="space-y-5">
       <TabsSkeleton tabs={4} />
-      <TabsSkeleton tabs={3} />
-      <div className="space-y-4">
-        <FilterToolbarSkeleton filters={4} />
-        <ManagedDocumentGridSkeleton />
+      <TabsSkeleton tabs={2} />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5 xl:col-span-4">
+          <ManagedFolderTreeSkeleton label="labels.documents.loadingDocuments" />
+        </div>
+        <div className="@container min-w-0 space-y-4 max-lg:hidden lg:col-span-7 xl:col-span-8">
+          <Skeleton className="h-5 w-40" />
+          <FilterToolbarSkeleton filters={1} />
+          <ManagedDocumentGridSkeleton />
+        </div>
       </div>
     </div>
   </PageSkeleton>
