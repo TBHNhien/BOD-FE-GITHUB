@@ -1632,7 +1632,7 @@
                 "Mỗi cột là tổng từ đầu dự án tới cuối tháng (tháng hiện tại tính tới hôm nay), gồm cả số trước năm đang xem — không cộng các tháng lại với nhau.",
                 "Doanh thu là doanh thu ghi nhận; Ngày nghiệm thu của giai đoạn quyết định doanh thu được tính từ tháng nào. Giai đoạn chưa nhập Ngày nghiệm thu thì chưa được ghi nhận doanh thu.",
                 "Chi phí lấy số Cơ Cấu Chi Phí gần nhất tại cuối tháng. Lợi nhuận = Doanh thu − Chi phí cùng thời điểm.",
-                "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
+                "Dự án chưa nhập Thực thu hoặc Chi phí được tính là 0 khi cộng tổng tháng, nên tổng có thể thấp hơn thực tế khi còn dự án nhập thiếu. Giá trị bằng 0 không vẽ (không có cột, không có điểm) để không lẫn với tháng chưa có số. Tháng chưa tới để trống. Kỳ chưa có số nào thì biểu đồ vẫn hiện khung đủ trục và tháng. Danh mục nhiều loại tiền thì chọn một loại tiền để xem biểu đồ."
               ],
               "example": {
                 "inputs": [

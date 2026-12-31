@@ -2267,6 +2267,12 @@
     "disableDescription": "账户将变为停用状态，重新启用前无法登录。",
     "selfChangeTitle": "更改自己账户的访问权限？",
     "selfChangeDescription": "更改您的角色或停用当前登录账户，可能在会话刷新后撤销访问权限。继续前请确认。",
+    "resetPassword": {
+      "button": "重置密码",
+      "title": "重置“{name}”的密码？",
+      "description": "旧密码将失效，已登录该账户的设备将在 30 分钟内退出登录。重置后将显示新的默认密码。",
+      "success": "密码已重置。新密码：{password}"
+    },
     "deleteTitle": "删除账户“{name}”？",
     "deleteDescription": "这是软删除：账户被停用，并记录删除时间和操作人。无法删除当前登录的账户。如只想暂停访问，请使用停用。",
     "fields": {

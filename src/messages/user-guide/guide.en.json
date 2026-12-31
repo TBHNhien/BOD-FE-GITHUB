@@ -1629,7 +1629,7 @@
                 "Each bar is the total from project start to month end (the current month up to today), including figures before the selected year — months are never added together.",
                 "Revenue is recognised revenue; a phase's Acceptance date decides from which month the revenue counts. A phase with no Acceptance date has no recognised revenue yet.",
                 "Cost is the latest Cost Structure figure at month end. Profit = Revenue − Cost at the same point.",
-                "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. With several currencies, pick one currency to see the chart."
+                "A project with no Received amount or Cost entered counts as 0 in the month total, so the total can be lower than reality while some projects are incomplete. Values equal to 0 are not drawn (no bar, no point) so they are not mistaken for real figures. Future months stay empty. A period with no figures still shows the chart with its axes and months. With several currencies, pick one currency to see the chart."
               ],
               "example": {
                 "inputs": [

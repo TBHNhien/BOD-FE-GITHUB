@@ -2267,6 +2267,12 @@
     "disableDescription": "The account becomes Disabled and cannot sign in until re-enabled.",
     "selfChangeTitle": "Change your own account access?",
     "selfChangeDescription": "Changing your role or disabling your signed-in account may revoke access after the session refreshes. Confirm before continuing.",
+    "resetPassword": {
+      "button": "Reset password",
+      "title": "Reset the password of “{name}”?",
+      "description": "The old password will stop working and devices signed in to this account will be signed out within 30 minutes. The new default password is shown after the reset.",
+      "success": "Password reset. New password: {password}"
+    },
     "deleteTitle": "Delete account “{name}”?",
     "deleteDescription": "This is a soft delete: the account is deactivated and deletion time/actor are recorded. You cannot delete the account you are signed in with. To pause access only, use Disable.",
     "fields": {

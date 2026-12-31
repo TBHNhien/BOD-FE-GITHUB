@@ -48,6 +48,7 @@ import {
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
+import { formatMonthShort } from "@/shared/utils/active-locale";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioFinanceGroup } from "../components/PortfolioFinanceGroup";
@@ -184,7 +185,16 @@ export const ProjectPortfolioView = () => {
   // thì bỏ bước này.
   const hideZero = (amount: number | null): number | null =>
     amount === 0 ? null : toBillionOrNull(amount);
-  const trend = (data?.financialTrend ?? []).map((point) => ({
+  // Chuyển Đổi Số: kỳ chưa có điểm nào vẫn vẽ khung biểu đồ với 12 tháng của năm đang chọn (BOD 31/12/2026).
+  const trendPoints = data?.financialTrend?.length
+    ? data.financialTrend
+    : Array.from({ length: 12 }, (_, index) => ({
+        label: `${formatMonthShort(index + 1)}/${periodParams.year}`,
+        revenue: null,
+        cost: null,
+        profit: null,
+      }));
+  const trend = trendPoints.map((point) => ({
     // Nhãn BE trả (T11/2026); ComboChart tự rút gọn về T11 khi cùng một năm.
     label: point.label,
     revenue: hideZero(point.revenue),
@@ -719,7 +729,7 @@ export const ProjectPortfolioView = () => {
                 )}
                 titleIcon={ChartColumnIncreasing}
               >
-                {trendNote ? (
+                {trendNote && (isMultiCurrency || !isDx) ? (
                   <p className="text-muted-foreground py-10 text-center text-sm">{trendNote}</p>
                 ) : (
                   <ComboChart

@@ -50,6 +50,10 @@ export const uploadUserAvatar = (id: string | number, file: File) => {
 export const deleteUserAvatar = (id: string | number) =>
   callApi<{ logoFileId: number } | null>(ApiRouters.USERS.AVATAR(id), undefined, "delete");
 
+/** Trả về mật khẩu mặc định mà BE vừa đặt. */
+export const resetUserPassword = (id: string | number) =>
+  callApi<string>(ApiRouters.USERS.RESET_PASSWORD(id), undefined, "post");
+
 export const deleteUser = (id: string | number) =>
   callApi<null>(ApiRouters.USERS.DETAIL(id), undefined, "delete");
 

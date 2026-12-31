@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Bot, Save, Trash2, UserRound } from "lucide-react";
+import { ArrowLeft, Bot, KeyRound, Save, Trash2, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { roleQueries } from "@/features/roles";
@@ -30,7 +30,7 @@ import {
   toUserUpdatePayload,
   type UserUpdateFormValues,
 } from "../schemas/user.schema";
-import { deleteUser, updateUser } from "../services/user.service";
+import { deleteUser, resetUserPassword, updateUser } from "../services/user.service";
 import { filterAssignableRoles, resolveAssignedRoleId } from "../utils/user.roles";
 
 const UserProfileDetailView = ({ id }: { id: string }) => {
@@ -116,6 +116,22 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
       return;
     }
     submitForm();
+  };
+
+  const handleResetPassword = () => {
+    const user = detailQuery.data;
+    if (!user || !canEdit) return;
+    confirmDestructive({
+      title: t("resetPassword.title", { name: user.fullName }),
+      description: t("resetPassword.description"),
+      confirmText: t("resetPassword.button"),
+      onConfirm: async () => {
+        const res = await resetUserPassword(id);
+        handleApiResponse(res, {
+          successMessage: t("resetPassword.success", { password: res.data ?? "" }),
+        });
+      },
+    });
   };
 
   const handleDelete = () => {
@@ -208,6 +224,16 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
               onClick={() => router.push(PATHS.USERS.ROOT)}
             >
               {tCommon("back")}
+            </AppButton>
+          )}
+          {canEdit && !isSelf && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<KeyRound className="size-4" />}
+              onClick={handleResetPassword}
+            >
+              {t("resetPassword.button")}
             </AppButton>
           )}
           {canRemove && (

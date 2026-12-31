@@ -245,6 +245,7 @@ Cross-module: khối **Sơ đồ tổ chức** trên `/overview/hr` cũng gọi 
 | **Lưu** (metadata + role + status) | `PATCH /users/{id}`                        | `User.Update`                    | form chỉ xem, ẩn Lưu                                               |
 | **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết                 |
 | **Tải / thay / xoá ảnh đại diện**  | `POST` / `DELETE /users/{id}/avatar`       | `User.Update`                    | chỉ hiển thị ảnh; user hệ thống `id=1` cũng chỉ xem                |
+| **Đặt lại mật khẩu**               | `POST /users/{id}/reset-password`          | `User.Update`                    | ẩn nút; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập    |
 | Xem ảnh đại diện (cả thẻ CRM)      | `GET /users/{id}/avatar`                   | Đã đăng nhập                     | 404 → hiện chữ viết tắt của tên                                    |
 | **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập    |
 

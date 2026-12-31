@@ -2267,6 +2267,12 @@
     "disableDescription": "Tài khoản sẽ chuyển sang Disabled và không đăng nhập được cho đến khi kích hoạt lại.",
     "selfChangeTitle": "Đổi quyền tài khoản của chính bạn?",
     "selfChangeDescription": "Thay đổi role hoặc khoá tài khoản đang đăng nhập có thể làm mất quyền ngay sau khi phiên làm mới. Hãy chắc chắn trước khi tiếp tục.",
+    "resetPassword": {
+      "button": "Đặt lại mật khẩu",
+      "title": "Đặt lại mật khẩu của “{name}”?",
+      "description": "Mật khẩu cũ sẽ không dùng được nữa và các thiết bị đang đăng nhập tài khoản này sẽ bị đăng xuất trong tối đa 30 phút. Mật khẩu mặc định mới sẽ hiện sau khi đặt lại.",
+      "success": "Đã đặt lại mật khẩu. Mật khẩu mới: {password}"
+    },
     "deleteTitle": "Xoá tài khoản “{name}”?",
     "deleteDescription": "Đây là xoá mềm: tài khoản bị vô hiệu hoá và ghi nhận thời điểm/người xoá. Không thể tự xoá tài khoản đang đăng nhập. Nếu chỉ muốn tạm dừng, hãy chọn “Khoá”.",
     "fields": {

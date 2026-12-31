@@ -50,6 +50,7 @@ export const ApiRouters = {
     DETAIL: (id: string | number) => `/api/users/${id}`,
     AI_PERMISSIONS: (id: string | number) => `/api/users/${id}/ai-permissions`,
     AVATAR: (id: string | number) => `/api/users/${id}/avatar`,
+    RESET_PASSWORD: (id: string | number) => `/api/users/${id}/reset-password`,
     OPTIONS: "/api/users/options",
   },
   DASHBOARD: {
@@ -391,6 +392,7 @@ export const BackendApiPaths = {
     DETAIL: (id: string | number) => `/users/${id}`,
     AI_PERMISSIONS: (id: string | number) => `/users/${id}/ai-permissions`,
     AVATAR: (id: string | number) => `/users/${id}/avatar`,
+    RESET_PASSWORD: (id: string | number) => `/users/${id}/reset-password`,
   },
   DASHBOARD: {
     OVERVIEW: "/api/v1/dashboard/executive/overview",
