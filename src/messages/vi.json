@@ -4166,7 +4166,8 @@
           "off": "Đang tắt"
         },
         "urlHint": "Mở thư mục trên SharePoint và copy link trực tiếp trên thanh địa chỉ trình duyệt (không dùng nút Copy link chia sẻ)."
-      }
+      },
+      "emptyFolder": "Thư mục này chưa có tài liệu nào."
     },
     "manage": {
       "tabs": {

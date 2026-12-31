@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { RowActionsMenu, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import type { DocumentFolderTreeNode } from "../types/document-library.type";
+import { findFolderPath } from "../utils/document-library.utils";
 
 const LINE = "border-muted-foreground/60 pointer-events-none absolute";
 
@@ -179,12 +180,20 @@ const FolderBranch = ({ nodes, nested, children, ...rest }: FolderBranchProps) =
   );
 };
 
-/** Cây thư mục của màn quản trị: chọn thư mục để xem file, thu gọn / mở được từng thư mục. */
+/** Cây thư mục dùng chung cho màn 5.1 và màn quản trị: chọn thư mục để xem file, thu gọn / mở được từng thư mục. */
 export const ManagedFolderTree = ({ showAll, ...props }: ManagedFolderTreeProps) => {
   const t = useTranslations("documents.manage");
   // Mặc định mở hết; chỉ nhớ những thư mục người dùng đã thu gọn.
   const [collapsed, setCollapsed] = useState<ReadonlySet<number>>(new Set<number>());
   const isAll = props.selectedId === null;
+
+  // Mở thư mục từ khung bên phải thì mở luôn các nhánh dẫn tới nó trong cây.
+  const [revealedId, setRevealedId] = useState(props.selectedId);
+  if (props.selectedId !== revealedId) {
+    setRevealedId(props.selectedId);
+    const path = new Set(findFolderPath(props.nodes, props.selectedId).map(({ id }) => id));
+    setCollapsed((current) => new Set([...current].filter((id) => !path.has(id))));
+  }
 
   const setFolderCollapsed = (id: number, isCollapsed: boolean) =>
     setCollapsed((current) => {

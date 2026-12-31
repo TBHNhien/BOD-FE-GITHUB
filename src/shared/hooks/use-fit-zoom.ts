@@ -18,6 +18,8 @@ const round2 = (value: number) => Math.round(value * 100) / 100;
  * Zoom cho nội dung rộng (sơ đồ cây): mặc định tự thu nhỏ cho vừa bề ngang khung (không phóng quá 100%),
  * tự vừa lại khi khung đổi kích thước; bấm −/+ thì chuyển sang chỉnh tay, `zoomFit` trả về tự vừa khung.
  * Gắn `viewportRef` vào khung cuộn và `contentRef` + `style={{ zoom }}` vào nội dung.
+ * Khung cuộn phải có `[scrollbar-gutter:stable_both-edges]`: nếu thanh cuộn dọc hiện/ẩn làm đổi bề ngang
+ * thì zoom đổi → chiều cao đổi → thanh cuộn lại đổi, sơ đồ phóng to thu nhỏ liên tục.
  */
 export const useFitZoom = ({
   // Sơ đồ nhiều nhánh trên điện thoại cần ~25–30% mới vừa khung (BOD 17/12: mobile phải tự thu nhỏ hết).

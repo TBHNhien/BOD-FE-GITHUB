@@ -81,6 +81,19 @@ export interface FlatFolder {
 export const flattenFolders = (nodes: readonly DocumentFolderTreeNode[], depth = 0): FlatFolder[] =>
   nodes.flatMap((node) => [{ node, depth }, ...flattenFolders(node.children, depth + 1)]);
 
+/** Đường đi từ thư mục gốc tới `id` (gồm cả nó); không thấy thì rỗng. */
+export const findFolderPath = (
+  nodes: readonly DocumentFolderTreeNode[],
+  id: number | null,
+): DocumentFolderTreeNode[] => {
+  for (const node of nodes) {
+    if (node.id === id) return [node];
+    const path = findFolderPath(node.children, id);
+    if (path.length > 0) return [node, ...path];
+  }
+  return [];
+};
+
 /** Nhãn thụt lề cho ô chọn thư mục. */
 export const folderOptionLabel = ({ node, depth }: FlatFolder): string =>
   `${"— ".repeat(depth)}${node.name}`;

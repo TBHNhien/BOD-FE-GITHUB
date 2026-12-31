@@ -431,7 +431,7 @@ export const HrOrgChartCard = ({
       {!error && !isLoading && bod ? (
         <div
           ref={viewportRef}
-          className="max-h-[70vh] overflow-auto px-3 pt-14 pb-8 sm:px-6 sm:pt-8"
+          className="max-h-[70vh] [scrollbar-gutter:stable_both-edges] overflow-auto px-3 pt-14 pb-8 sm:px-6 sm:pt-8"
         >
           <div ref={contentRef} className="flex min-w-max flex-col items-center" style={{ zoom }}>
             <div className="w-52">

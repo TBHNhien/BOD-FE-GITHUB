@@ -31,6 +31,7 @@ import { formatFileSize } from "@/shared/utils/download.utils";
 import { DocumentFolderFormDrawer } from "../components/DocumentFolderFormDrawer";
 import { DocumentFormDrawer } from "../components/DocumentFormDrawer";
 import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
+import { FolderBreadcrumb, FolderCards } from "../components/FolderBrowser";
 import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { SharePointLink } from "../components/SharePointLink";
 import {
@@ -54,6 +55,7 @@ import {
   DOCUMENT_ACCESS_LEVELS,
   DOCUMENT_FILE_TYPE_OPTIONS,
   DOCUMENT_SOURCES,
+  findFolderPath,
   flattenFolders,
 } from "../utils/document-library.utils";
 
@@ -125,20 +127,41 @@ export const DocumentManagementView = () => {
   const treeQuery = useQuery(documentLibraryQueries.tree());
   const folders = flattenFolders(treeQuery.data ?? []);
   // Thư mục trên URL đã bị xoá thì quay về xem tất cả; cây chưa tải xong thì tạm tin URL.
-  const activeFolder = folders.find(({ node }) => node.id === params.folder)?.node ?? null;
+  const folderPath = findFolderPath(treeQuery.data ?? [], params.folder);
+  const activeFolder = folderPath.at(-1) ?? null;
   const folderId = treeQuery.isSuccess ? activeFolder?.id : (params.folder ?? undefined);
   // Cây thư mục và danh sách tài liệu là hai quyền khác nhau: thiếu quyền tài liệu thì chỉ hiện cây.
   const canReadDocs = can("Document.ReadAll");
   const showFiles = canReadDocs && !(treeQuery.isSuccess && folders.length === 0);
-  const { containerRef, filesRef, paneProps, openFiles, backToTree, isSinglePane } =
-    useFolderDrillIn();
+  const {
+    containerRef,
+    filesRef,
+    paneProps,
+    openFiles,
+    backToTree,
+    isSinglePane,
+    scrollFilesToTop,
+  } = useFolderDrillIn();
   const treePane = paneProps("tree");
   const filesPane = paneProps("files");
+
+  const activeFilterCount = [
+    params.fileType,
+    source,
+    params.accessLevel,
+    params.allowAiRead,
+  ].filter(Boolean).length;
+  // Mở thư mục chỉ thấy thư mục con và file cùng cấp; đang tìm / lọc thì tìm cả các cấp bên trong.
+  const isSearching = Boolean(params.q.trim()) || activeFilterCount > 0;
+  // Cấp ngoài cùng chỉ có thư mục, không có file.
+  const hasDocList = isSearching || folderId !== undefined;
+  const subFolders =
+    isSearching || params.page > 1 ? [] : (activeFolder?.children ?? treeQuery.data ?? []);
 
   const docsQuery = useQuery({
     ...documentLibraryQueries.list({
       folderId,
-      includeSubFolders: true,
+      includeSubFolders: isSearching,
       q: params.q.trim() || undefined,
       fileType: params.fileType || undefined,
       source: isSource(source) ? source : undefined,
@@ -149,12 +172,15 @@ export const DocumentManagementView = () => {
       sortBy: "updatedAt",
       sortDir: "desc",
     }),
-    enabled: params.tab === "folders" && canReadDocs,
+    enabled: params.tab === "folders" && canReadDocs && hasDocList,
     // Chỉ giữ dữ liệu cũ khi vẫn là thư mục đó (đổi trang, tìm, lọc), không lẫn file của thư mục khác.
     placeholderData: (previous, previousQuery) =>
-      previousQuery?.queryKey[2].folderId === folderId ? previous : undefined,
+      previousQuery?.queryKey[2].folderId === folderId &&
+      previousQuery?.queryKey[2].includeSubFolders === isSearching
+        ? previous
+        : undefined,
   });
-  const docs = docsQuery.data?.items ?? [];
+  const docs = hasDocList ? (docsQuery.data?.items ?? []) : [];
 
   const logsQuery = useQuery({
     ...documentLibraryQueries.syncLogs(params.page, PAGE_SIZE),
@@ -176,12 +202,6 @@ export const DocumentManagementView = () => {
     { value: "true", label: t("aiRead.allowed") },
     { value: "false", label: t("aiRead.blocked") },
   ];
-  const activeFilterCount = [
-    params.fileType,
-    source,
-    params.accessLevel,
-    params.allowAiRead,
-  ].filter(Boolean).length;
 
   /** Đổi bộ lọc / từ khoá thì quay về trang 1. */
   const setFilter = (next: Partial<typeof EMPTY_FILTERS & { q: string }>) =>
@@ -192,12 +212,12 @@ export const DocumentManagementView = () => {
   const selectFolder = (id: number | null, slideToFiles: boolean) => {
     void setParams({ folder: id, page: 1 });
     if (!showFiles) return;
-    if (isSinglePane()) {
-      if (slideToFiles) openFiles();
-    } else if ((containerRef.current?.getBoundingClientRect().top ?? 0) < 0) {
-      // Đang cuộn sâu ở thư mục cũ thì đưa về đầu danh sách của thư mục mới.
-      containerRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    }
+    if (!isSinglePane()) scrollFilesToTop();
+    else if (slideToFiles) openFiles();
+  };
+  const openFromFiles = (id: number | null) => {
+    selectFolder(id, true);
+    scrollFilesToTop();
   };
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: documentLibraryKeys.all });
@@ -366,14 +386,11 @@ export const DocumentManagementView = () => {
               >
                 {tCommon("back")}
               </AppButton>
-              <h2 className="text-foreground text-sm font-semibold wrap-break-word">
-                {activeFolder?.parentName && `${activeFolder.parentName} / `}
-                {activeFolder?.name ?? t("folders.all")}
-              </h2>
+              <FolderBreadcrumb path={folderPath} onOpen={openFromFiles} />
               <DataListView
-                loading={docsQuery.isLoading}
+                loading={docsQuery.isLoading || treeQuery.isLoading}
                 error={docsQuery.error}
-                isEmpty={docs.length === 0}
+                isEmpty={docs.length === 0 && subFolders.length === 0}
                 onRetry={() => void docsQuery.refetch()}
                 loadingFallback={<ManagedDocumentGridSkeleton />}
                 emptyAction={createDocButton || undefined}
@@ -399,14 +416,19 @@ export const DocumentManagementView = () => {
                   />
                 }
                 pagination={
-                  <DataPagination
-                    page={params.page}
-                    pageSize={PAGE_SIZE}
-                    total={docsQuery.data?.total ?? 0}
-                    onPageChange={(page) => void setParams({ page })}
-                  />
+                  docs.length > 0 && (
+                    <DataPagination
+                      page={params.page}
+                      pageSize={PAGE_SIZE}
+                      total={docsQuery.data?.total ?? 0}
+                      onPageChange={(page) => void setParams({ page })}
+                    />
+                  )
                 }
               >
+                {subFolders.length > 0 && (
+                  <FolderCards folders={subFolders} onOpen={openFromFiles} />
+                )}
                 <ul className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2">
                   {docs.map((doc) => (
                     <li

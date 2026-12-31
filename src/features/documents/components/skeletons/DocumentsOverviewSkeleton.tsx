@@ -1,9 +1,7 @@
-import { SectionCardSkeleton, Skeleton, SkeletonStatus } from "@/shared/components";
+import { Skeleton, SkeletonStatus } from "@/shared/components";
+import { ManagedFolderTreeSkeleton } from "./DocumentManagementSkeleton";
 
 const times = (count: number) => Array.from({ length: count }, (_, idx) => idx);
-
-/** Số thư mục con phác cho 3 nhánh gốc (cây thật lấy từ BE nên số nhánh có thể khác). */
-const SUB_FOLDER_COUNTS = [4, 3, 2] as const;
 
 /** Lưới thẻ tài liệu 2 cột — dùng riêng khi cây đã có mà danh sách còn đang tải. */
 export const DocumentCardGridSkeleton = () => (
@@ -38,37 +36,35 @@ export const DocumentCardGridSkeleton = () => (
   </div>
 );
 
-/** 5.1 Tổng Quan - Tài Liệu: cây thư mục (cột trái) + lưới thẻ tài liệu 2 cột có ô tìm ở header (cột phải). */
-export const DocumentsOverviewSkeleton = () => (
-  <SkeletonStatus
-    label="labels.documents.loadingDocumentLibrary"
-    className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1 lg:overflow-hidden"
-  >
-    <SectionCardSkeleton className="lg:col-span-4 xl:col-span-3">
-      <div className="divide-border divide-y">
-        {SUB_FOLDER_COUNTS.map((subCount, folderIdx) => (
-          <div key={folderIdx} className="py-2 first:pt-0 last:pb-0">
-            <div className="flex items-center gap-2 py-1.5 pr-2 pl-7">
-              <Skeleton className="size-8 shrink-0 rounded-lg" />
-              <Skeleton className="h-5 w-28" />
-              <Skeleton className="ml-auto h-5 w-7 shrink-0 rounded-full" />
-            </div>
-            <div className="border-border ml-3 border-l pl-1.5">
-              {times(subCount).map((subIdx) => (
-                <div key={subIdx} className="flex items-center gap-2 py-2 pr-2 pl-7">
-                  <Skeleton className="size-4 shrink-0" />
-                  <Skeleton className="h-4 w-32 max-w-full" />
-                  <Skeleton className="ml-auto h-4 w-3 shrink-0" />
-                </div>
-              ))}
-            </div>
+/** Lúc mới vào, cột phải là các thư mục ngoài cùng (`FolderCards`). */
+const FolderCardGridSkeleton = () => (
+  <SkeletonStatus label="labels.documents.loadingDocumentLibrary" className="@container">
+    <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
+      {times(4).map((idx) => (
+        <div
+          key={idx}
+          className="border-border bg-card flex items-start gap-3 rounded-xl border p-4"
+        >
+          <Skeleton className="mt-0.5 size-4 shrink-0 rounded-sm" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <Skeleton className="h-5 w-32 max-w-full" />
+            <Skeleton className="h-4 w-20" />
           </div>
-        ))}
-      </div>
-    </SectionCardSkeleton>
+        </div>
+      ))}
+    </div>
+  </SkeletonStatus>
+);
+
+/** 5.1 Tổng Quan - Tài Liệu: cây thư mục (cột trái) + lưới thẻ thư mục 2 cột có ô tìm ở header (cột phải). */
+export const DocumentsOverviewSkeleton = () => (
+  <div className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-7.5rem-var(--page-bar-h,0px))] lg:grid-cols-12 lg:grid-rows-1 lg:overflow-hidden">
+    <div className="min-w-0 lg:col-span-5 xl:col-span-4">
+      <ManagedFolderTreeSkeleton label="labels.documents.loadingDocumentLibrary" />
+    </div>
 
     {/* Khung chép từ `SectionCardSkeleton` vì header bên phải là ô tìm kiếm (khối chung chỉ có vạch chữ ngắn). */}
-    <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs max-lg:hidden lg:col-span-8 xl:col-span-9">
+    <div className="bg-card border-border rounded-2xl border p-4 shadow-2xs max-lg:hidden lg:col-span-7 xl:col-span-8">
       <div className="border-border -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 pb-3">
         <div className="flex items-center gap-2">
           <Skeleton className="size-4 shrink-0 rounded-sm" />
@@ -80,9 +76,8 @@ export const DocumentsOverviewSkeleton = () => (
         </div>
       </div>
       <div className="mt-4">
-        <Skeleton className="mb-4 h-4 w-2/3" />
-        <DocumentCardGridSkeleton />
+        <FolderCardGridSkeleton />
       </div>
     </div>
-  </SkeletonStatus>
+  </div>
 );

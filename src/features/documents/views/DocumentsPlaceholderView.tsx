@@ -5,21 +5,14 @@ import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
-  ChevronRight,
   ExternalLink,
   FileSpreadsheet,
   FileText,
-  Folder,
   FolderOpen,
-  Handshake,
-  Layers,
-  Lightbulb,
   Presentation,
   RefreshCw,
-  Shield,
   Sparkles,
   Video,
-  type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FilePreviewSheet, type FilePreviewTarget } from "@/features/accounting-documents";
@@ -45,13 +38,16 @@ import {
 import { useFolderDrillIn } from "../hooks/use-folder-drill-in";
 import { useSharePointEnabled, useSyncSharePoint } from "../hooks/use-sync-sharepoint";
 import { documentLibraryQueries } from "../queries/document-library.queries";
-import type { CompanyDocument, DocumentFolderTreeNode } from "../types/document-library.type";
+import type { CompanyDocument } from "../types/document-library.type";
 import {
   DOCUMENT_FILE_TYPE_OPTIONS,
   buildAskAiHref,
+  findFolderPath,
   opensOnSharePoint,
   sharePointUrlOf,
 } from "../utils/document-library.utils";
+import { FolderBreadcrumb, FolderCards } from "../components/FolderBrowser";
+import { ManagedFolderTree } from "../components/ManagedFolderTree";
 import { CancelSharePointSyncButton } from "../components/CancelSharePointSyncButton";
 import { SharePointLink } from "../components/SharePointLink";
 
@@ -61,35 +57,12 @@ const PAGE_SIZE = 20;
 /** Chờ tối đa chừng này cho danh sách của thư mục mới trước khi chuyển màn. */
 const SWITCH_WAIT_MS = 1000;
 
-/** `icon` BE trả là tên icon (nullable) — tên chưa khai báo thì dùng icon thư mục mặc định. */
-const FOLDER_ICONS: Record<string, LucideIcon> = {
-  layers: Layers,
-  lightbulb: Lightbulb,
-  handshake: Handshake,
-  shield: Shield,
-};
-
-const folderIconOf = (icon: string | null): LucideIcon =>
-  (icon && FOLDER_ICONS[icon.toLowerCase()]) || Folder;
-
 const FileTypeIcon = ({ fileType }: { fileType: string }) => {
   const type = fileType.toUpperCase();
   if (type === "PPTX" || type === "PPT") return <Presentation className="size-4" aria-hidden />;
   if (type === "XLSX" || type === "XLS") return <FileSpreadsheet className="size-4" aria-hidden />;
   if (type === "MP4") return <Video className="size-4" aria-hidden />;
   return <FileText className="size-4" aria-hidden />;
-};
-
-const findFolder = (
-  nodes: readonly DocumentFolderTreeNode[],
-  id: number,
-): DocumentFolderTreeNode | null => {
-  for (const node of nodes) {
-    if (node.id === id) return node;
-    const found = findFolder(node.children, id);
-    if (found) return found;
-  }
-  return null;
 };
 
 interface DocumentTitleProps {
@@ -125,147 +98,6 @@ const DocumentTitle = ({ doc, onPreview }: DocumentTitleProps) => {
     >
       {doc.title}
     </button>
-  );
-};
-
-/** File nằm trực tiếp trong thư mục có thư mục con: hiện ngang hàng với các thư mục con như SharePoint. */
-const FolderFiles = ({
-  folderId,
-  onPreview,
-}: {
-  folderId: number;
-  onPreview: (doc: CompanyDocument) => void;
-}) => {
-  const { data } = useQuery(
-    documentLibraryQueries.list({
-      folderId,
-      includeSubFolders: false,
-      isActive: true,
-      page: 1,
-      // shortcut: tối đa 100 file mỗi thư mục (giới hạn của BE), thêm phân trang khi có thư mục vượt mức này.
-      pageSize: 100,
-      sortBy: "title",
-      sortDir: "asc",
-    }),
-  );
-
-  return data?.items.map((doc) => (
-    <li
-      key={`file-${doc.id}`}
-      className="text-foreground hover:bg-muted/60 relative flex items-start gap-2 rounded-xl py-2 pr-2 pl-7 text-xs transition-colors"
-    >
-      <span className="text-muted-foreground shrink-0">
-        <FileTypeIcon fileType={doc.fileType} />
-      </span>
-      <span className="min-w-0 wrap-anywhere">
-        <DocumentTitle doc={doc} onPreview={onPreview} />
-      </span>
-    </li>
-  ));
-};
-
-interface FolderTreeProps {
-  nodes: readonly DocumentFolderTreeNode[];
-  /** Thư mục chứa `nodes`; bỏ trống ở cấp gốc. */
-  parent?: DocumentFolderTreeNode;
-  selectedId: number | null;
-  /** Nhánh người dùng đã tự mở/đóng; chưa đụng tới thì chỉ mở nhánh gốc có tài liệu. */
-  expanded: Record<number, boolean>;
-  onSelect: (id: number, isExpanded: boolean) => void;
-  onToggle: (id: number, open: boolean) => void;
-  onPreview: (doc: CompanyDocument) => void;
-}
-
-/** Cây thư mục đệ quy: nhánh gốc có ô icon + số đếm, nhánh con thụt vào sau đường kẻ dọc; thư mục trống chữ mờ, không hiện số 0. */
-const FolderTree = ({ nodes, parent, ...rest }: FolderTreeProps) => {
-  const { selectedId, expanded, onSelect, onToggle, onPreview } = rest;
-  const isRoot = !parent;
-
-  return (
-    <ul className={isRoot ? "divide-border divide-y" : "border-border ml-3 border-l pl-1.5"}>
-      {nodes.map((node) => {
-        const isSelected = selectedId === node.id;
-        const hasChildren = node.children.length > 0;
-        const isEmpty = node.totalDocumentCount === 0;
-        const isExpanded = hasChildren && (expanded[node.id] ?? (isRoot && !isEmpty));
-        const FolderStateIcon = isExpanded ? FolderOpen : Folder;
-        const NodeIcon = isRoot ? folderIconOf(node.icon) : FolderStateIcon;
-
-        return (
-          <li key={node.id} className={cn(isRoot && "py-2 first:pt-0 last:pb-0")}>
-            <div
-              className={cn(
-                "flex items-center rounded-xl transition-colors",
-                isSelected ? "bg-primary/10" : "hover:bg-muted/60",
-              )}
-            >
-              {hasChildren && (
-                <button
-                  type="button"
-                  onClick={() => onToggle(node.id, !isExpanded)}
-                  aria-expanded={isExpanded}
-                  aria-label={node.name}
-                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-6 w-6 shrink-0 cursor-pointer items-center justify-center self-stretch rounded-md focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <ChevronRight
-                    className={cn(
-                      "size-4 transition-transform motion-reduce:transition-none",
-                      isExpanded && "rotate-90",
-                    )}
-                    aria-hidden
-                  />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => onSelect(node.id, isExpanded)}
-                aria-current={isSelected ? "true" : undefined}
-                className={cn(
-                  "focus-visible:ring-ring flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md pr-2 text-left focus-visible:ring-2 focus-visible:outline-none",
-                  // Không có mũi tên thì nút phủ luôn chỗ trống đó, để cả dòng đều bấm được.
-                  hasChildren ? "pl-1" : "pl-7",
-                  isRoot ? "py-1.5 text-sm font-semibold" : "py-2 text-xs",
-                  isEmpty && !isRoot ? "text-muted-foreground" : "text-foreground",
-                  isSelected && "text-primary font-semibold",
-                )}
-              >
-                {isRoot ? (
-                  <span className="bg-primary/10 text-primary inline-flex size-8 shrink-0 items-center justify-center rounded-lg">
-                    <NodeIcon className="size-4" aria-hidden />
-                  </span>
-                ) : (
-                  <NodeIcon
-                    className={cn(
-                      "size-4 shrink-0",
-                      isEmpty ? "text-muted-foreground" : "text-primary fill-primary/15",
-                    )}
-                    aria-hidden
-                  />
-                )}
-                <span className="min-w-0 flex-1 wrap-anywhere">{node.name}</span>
-                {!isEmpty && (
-                  <span
-                    className={cn(
-                      "shrink-0 text-xs font-medium tabular-nums",
-                      isRoot
-                        ? "bg-muted text-foreground rounded-full px-2 py-0.5"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {node.totalDocumentCount}
-                  </span>
-                )}
-              </button>
-            </div>
-
-            {isExpanded && <FolderTree nodes={node.children} parent={node} {...rest} />}
-          </li>
-        );
-      })}
-      {Boolean(parent?.directDocumentCount) && (
-        <FolderFiles folderId={parent!.id} onPreview={onPreview} />
-      )}
-    </ul>
   );
 };
 
@@ -319,7 +151,7 @@ const DocumentCard = ({ doc, onPreview }: DocumentTitleProps) => {
 };
 
 /**
- * 5.1 Tổng Quan - Tài Liệu (BOD Sales): cây thư mục + thẻ tài liệu lấy từ BE
+ * 5.1 Tổng Quan - Tài Liệu (BOD Sales): cây thư mục (dùng chung với màn quản lý) + thẻ tài liệu lấy từ BE
  * (DOCUMENT_LIBRARY_FE_GUIDE). Chỉ xem / tải; thêm sửa xoá thư mục và tài liệu chưa có màn.
  */
 export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSection }) => {
@@ -329,25 +161,29 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   const { can } = usePermissions();
 
   const [pickedFolderId, setPickedFolderId] = useState<number | null>(null);
-  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
   const [search, setSearch] = useState("");
   const [fileType, setFileType] = useState("");
   const [page, setPage] = useState(1);
   /** Thư mục vừa bấm, đang tải: tô sáng trong cây ngay để thấy đã nhận thao tác. */
-  const [pendingFolderId, setPendingFolderId] = useState<number | null>(null);
+  const [pendingFolderId, setPendingFolderId] = useState<number | null | undefined>();
   const latestPick = useRef<number | null>(null);
   const queryClient = useQueryClient();
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
   const treeQuery = useQuery(documentLibraryQueries.tree(true));
   const tree = treeQuery.data ?? [];
-  // Mặc định chọn thư mục gốc đầu tiên; thư mục đã chọn bị xoá sau khi đồng bộ thì cũng lùi về đó.
-  const activeFolder =
-    (pickedFolderId !== null ? findFolder(tree, pickedFolderId) : null) ?? tree[0] ?? null;
+  // Chưa chọn, hoặc thư mục đã chọn bị xoá sau khi đồng bộ, thì ở cấp ngoài cùng.
+  const folderPath = findFolderPath(tree, pickedFolderId);
+  const activeFolder = folderPath.at(-1) ?? null;
+  // Mở thư mục chỉ thấy thư mục con và file cùng cấp; đang tìm / lọc thì tìm cả các cấp bên trong.
+  const isSearching = Boolean(search.trim() || fileType);
+  // Cấp ngoài cùng chỉ có thư mục, không có file.
+  const hasDocList = isSearching || activeFolder !== null;
+  const subFolders = isSearching || page > 1 ? [] : (activeFolder?.children ?? tree);
 
   const listParamsOf = (folderId: number | undefined, pageNumber: number) => ({
     folderId,
-    includeSubFolders: true,
+    includeSubFolders: isSearching,
     q: search.trim() || undefined,
     fileType: fileType || undefined,
     isActive: true,
@@ -358,18 +194,28 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
   });
   const listQuery = useQuery({
     ...documentLibraryQueries.list(listParamsOf(activeFolder?.id, page)),
-    enabled: activeFolder !== null,
+    enabled: treeQuery.isSuccess && hasDocList,
     // Chỉ giữ dữ liệu cũ khi vẫn là thư mục đó (đổi trang, tìm, lọc), không lẫn file của thư mục khác.
     placeholderData: (previous, previousQuery) =>
-      previousQuery?.queryKey[2].folderId === activeFolder?.id ? previous : undefined,
+      previousQuery?.queryKey[2].folderId === activeFolder?.id &&
+      previousQuery?.queryKey[2].includeSubFolders === isSearching
+        ? previous
+        : undefined,
   });
-  const documents = listQuery.data?.items ?? [];
+  const documents = hasDocList ? (listQuery.data?.items ?? []) : [];
   const total = listQuery.data?.total ?? 0;
 
   const syncMutation = useSyncSharePoint();
   const sharePointEnabled = useSharePointEnabled(can("Document.Sync"));
-  const { containerRef, filesRef, paneProps, openFiles, backToTree, isSinglePane } =
-    useFolderDrillIn();
+  const {
+    containerRef,
+    filesRef,
+    paneProps,
+    openFiles,
+    backToTree,
+    isSinglePane,
+    scrollFilesToTop,
+  } = useFolderDrillIn();
   const treePane = paneProps("tree");
   const filesPane = paneProps("files");
 
@@ -377,13 +223,13 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
    * Tải xong mới đổi thư mục, để màn hình chỉ đổi một lần thay vì chớp khung chờ.
    * Mạng chậm quá `SWITCH_WAIT_MS` thì đổi luôn và hiện khung chờ.
    */
-  const selectFolder = async (id: number, slideToFiles = true) => {
+  const selectFolder = async (id: number | null, slideToFiles: boolean) => {
     latestPick.current = id;
     setPendingFolderId(id);
-    setExpanded((prev) => ({ ...prev, [id]: true }));
 
-    const query = documentLibraryQueries.list(listParamsOf(id, 1));
-    if (!queryClient.getQueryData(query.queryKey)) {
+    const query = documentLibraryQueries.list(listParamsOf(id ?? undefined, 1));
+    const needsList = isSearching || id !== null;
+    if (needsList && !queryClient.getQueryData(query.queryKey)) {
       await Promise.race([
         queryClient.prefetchQuery(query),
         new Promise((resolve) => setTimeout(resolve, SWITCH_WAIT_MS)),
@@ -392,10 +238,15 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
     // Đã bấm thư mục khác trong lúc chờ.
     if (latestPick.current !== id) return;
 
-    setPendingFolderId(null);
+    setPendingFolderId(undefined);
     setPickedFolderId(id);
     setPage(1);
-    if (slideToFiles) openFiles();
+    if (!isSinglePane()) scrollFilesToTop();
+    else if (slideToFiles) openFiles();
+  };
+  const openFromFiles = async (id: number | null) => {
+    await selectFolder(id, true);
+    scrollFilesToTop();
   };
 
   const openPreview = (doc: CompanyDocument) =>
@@ -407,8 +258,7 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
       downloadApiUrl: ApiRouters.DOCUMENTS.DOWNLOAD_URL(doc.id),
     });
 
-  const selectedId = pendingFolderId ?? activeFolder?.id ?? null;
-  const ActiveIcon = activeFolder ? folderIconOf(activeFolder.icon) : Folder;
+  const selectedId = pendingFolderId === undefined ? (activeFolder?.id ?? null) : pendingFolderId;
 
   return (
     <Page
@@ -454,50 +304,34 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
           <div
             {...treePane}
             className={cn(
-              "min-w-0 lg:col-span-4 lg:flex lg:min-h-0 lg:flex-col xl:col-span-3",
+              "min-w-0 lg:col-span-5 lg:min-h-0 lg:overflow-y-auto xl:col-span-4",
               treePane.className,
             )}
           >
-            <SectionCard
-              className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
-              title={t("library.treeTitle")}
-              titleIcon={FolderOpen}
-            >
-              {tree.length === 0 ? (
-                <p className="text-muted-foreground py-8 text-center text-sm">
-                  {t("library.emptyTree")}
-                </p>
-              ) : (
-                <nav aria-label={t("library.treeTitle")}>
-                  <FolderTree
-                    nodes={tree}
-                    selectedId={selectedId}
-                    expanded={expanded}
-                    onSelect={(id, isExpanded) => {
-                      // Bấm lại thư mục đang xem thì thu gọn; trên điện thoại bấm dòng luôn sang danh sách file.
-                      if (isExpanded && id === selectedId && !isSinglePane()) {
-                        setExpanded((prev) => ({ ...prev, [id]: false }));
-                      } else void selectFolder(id);
-                    }}
-                    onToggle={(id, open) => {
-                      setExpanded((prev) => ({ ...prev, [id]: open }));
-                      // Mũi tên cũng mở thư mục; trên điện thoại vẫn ở lại cây để đi tiếp cấp trong.
-                      if (open) void selectFolder(id, false);
-                    }}
-                    onPreview={openPreview}
-                  />
-                </nav>
-              )}
-            </SectionCard>
+            {tree.length === 0 ? (
+              <p className="text-muted-foreground py-8 text-center text-sm">
+                {t("library.emptyTree")}
+              </p>
+            ) : (
+              <nav aria-label={t("library.treeTitle")}>
+                <ManagedFolderTree
+                  nodes={tree}
+                  selectedId={selectedId}
+                  onSelect={(id, slideToFiles) => void selectFolder(id, slideToFiles)}
+                  rowLeavesTree={isSinglePane}
+                  showAll
+                />
+              </nav>
+            )}
           </div>
 
-          {/* Cột phải: tài liệu của thư mục đang chọn (gồm cả thư mục con) */}
+          {/* Cột phải: thư mục con và tài liệu cùng cấp của thư mục đang chọn */}
           <div
             {...filesPane}
             ref={filesRef}
             tabIndex={-1}
             className={cn(
-              "min-w-0 space-y-3 focus:outline-none lg:col-span-8 lg:flex lg:min-h-0 lg:flex-col lg:space-y-0 xl:col-span-9",
+              "min-w-0 space-y-3 focus:outline-none lg:col-span-7 lg:flex lg:min-h-0 lg:flex-col lg:space-y-0 xl:col-span-8",
               filesPane.className,
             )}
           >
@@ -512,12 +346,8 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
             </AppButton>
             <SectionCard
               className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:overflow-y-auto"
-              title={
-                activeFolder?.parentName
-                  ? `${activeFolder.parentName} / ${activeFolder.name}`
-                  : (activeFolder?.name ?? t("library.treeTitle"))
-              }
-              titleIcon={ActiveIcon}
+              title={activeFolder?.name ?? t("library.treeTitle")}
+              titleIcon={FolderOpen}
               headerRight={
                 <div className="flex flex-wrap items-center gap-2">
                   {activeFolder && sharePointUrlOf(activeFolder) && (
@@ -555,6 +385,11 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                 </div>
               }
             >
+              {activeFolder && (
+                <div className="mb-4">
+                  <FolderBreadcrumb path={folderPath} onOpen={(id) => void openFromFiles(id)} />
+                </div>
+              )}
               {Boolean(activeFolder?.description) && (
                 <p className="text-muted-foreground mb-4 text-xs">{activeFolder?.description}</p>
               )}
@@ -565,23 +400,29 @@ export const DocumentsPlaceholderView = ({ section }: { section: DocumentsSectio
                 <ErrorState error={listQuery.error} onRetry={() => void listQuery.refetch()} />
               )}
 
-              {!listQuery.isLoading && !listQuery.isError && documents.length === 0 && (
-                <p className="text-muted-foreground py-8 text-center text-sm">
-                  {t("library.empty")}
-                </p>
-              )}
+              {!listQuery.isLoading &&
+                !listQuery.isError &&
+                documents.length === 0 &&
+                subFolders.length === 0 && (
+                  <p className="text-muted-foreground py-8 text-center text-sm">
+                    {isSearching ? t("library.empty") : t("library.emptyFolder")}
+                  </p>
+                )}
 
-              {!listQuery.isError && documents.length > 0 && (
+              {!listQuery.isLoading && !listQuery.isError && (
                 <div
                   key={activeFolder?.id}
                   className="lg:motion-safe:animate-in lg:motion-safe:fade-in @container space-y-4 lg:motion-safe:duration-200"
                 >
+                  {subFolders.length > 0 && (
+                    <FolderCards folders={subFolders} onOpen={(id) => void openFromFiles(id)} />
+                  )}
                   <div className="grid grid-cols-1 gap-3.5 @min-[36rem]:grid-cols-2">
                     {documents.map((doc) => (
                       <DocumentCard key={doc.id} doc={doc} onPreview={openPreview} />
                     ))}
                   </div>
-                  {total > PAGE_SIZE && (
+                  {documents.length > 0 && total > PAGE_SIZE && (
                     <DataPagination
                       page={page}
                       pageSize={PAGE_SIZE}

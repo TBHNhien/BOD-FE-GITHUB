@@ -4166,7 +4166,8 @@
           "off": "Off"
         },
         "urlHint": "Open the folder in SharePoint and copy the link straight from the browser address bar (not the Copy link share button)."
-      }
+      },
+      "emptyFolder": "This folder has no documents yet."
     },
     "manage": {
       "tabs": {

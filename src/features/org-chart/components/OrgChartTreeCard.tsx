@@ -184,7 +184,10 @@ export const OrgChartTreeCard = ({ roots, canUpdate, onEditUnit }: OrgChartTreeC
 
   return (
     <SectionCard titleIcon={Network} title={t("treeTitle")} headerRight={zoomControls}>
-      <div ref={viewportRef} className="max-h-[70vh] overflow-auto">
+      <div
+        ref={viewportRef}
+        className="max-h-[70vh] [scrollbar-gutter:stable_both-edges] overflow-auto"
+      >
         <div ref={contentRef} className="flex flex-col items-center" style={{ zoom }}>
           <button
             type="button"

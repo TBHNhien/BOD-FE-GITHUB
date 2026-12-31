@@ -92,6 +92,15 @@ export const useFolderDrillIn = () => {
       show("files");
     },
     backToTree: () => show("tree"),
+    /** Đổi thư mục khi đang cuộn sâu thì đưa về đầu danh sách mới. */
+    scrollFilesToTop: () => {
+      // Màn 5.1 cuộn trong thân thẻ, màn quản lý cuộn cả trang.
+      filesRef.current?.querySelector("section > div:last-child")?.scrollTo({ top: 0 });
+      const container = containerRef.current;
+      if (container && container.getBoundingClientRect().top < STICKY_OFFSET_PX) {
+        container.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    },
     isSinglePane: () => window.matchMedia(SINGLE_PANE_QUERY).matches,
   };
 };
