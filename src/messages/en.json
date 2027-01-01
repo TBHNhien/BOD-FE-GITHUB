@@ -2288,7 +2288,8 @@
       "accountCol": "Account",
       "emailCol": "Email",
       "roleCol": "Role",
-      "statusCol": "Status"
+      "statusCol": "Status",
+      "salutation": "Salutation"
     },
     "placeholders": {
       "username": "e.g. bod_viewer",
@@ -2362,6 +2363,12 @@
         "ReadAccountingDocument": "Allow AI to read accounting documents",
         "SendEmail": "Allow AI to send emails"
       }
+    },
+    "salutation": {
+      "Anh": "Anh",
+      "Chi": "Chị",
+      "Ong": "Ông",
+      "Ba": "Bà"
     }
   },
   "saas": {
@@ -5149,7 +5156,8 @@
       "confirmThePassword": "Please confirm the password.",
       "theConfirmationPasswordDoesNotMatch": "The confirmation password does not match.",
       "aiPermissionsUpdated": "AI assistant permissions updated.",
-      "invalidAiPermissionsResponse": "Invalid AI assistant permissions data. Please reload or contact an administrator."
+      "invalidAiPermissionsResponse": "Invalid AI assistant permissions data. Please reload or contact an administrator.",
+      "invalidSalutation": "Invalid salutation."
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "Amount must be a whole number from 0 to VND 1,000 billion.",

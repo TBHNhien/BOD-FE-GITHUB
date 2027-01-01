@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { PartnerLink } from "@/features/partners";
 /** Lĩnh vực gắn với sản phẩm (BE trả `[]` khi chưa liên kết, sắp theo id). */
 export interface ProductIndustry {
@@ -77,6 +78,7 @@ export interface ProductFilterDraft {
 export interface ProductOwnerOption {
   id: number;
   fullName: string;
+  salutation?: UserSalutation | null;
   email: string;
   username: string;
 }

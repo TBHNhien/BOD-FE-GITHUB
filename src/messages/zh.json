@@ -2288,7 +2288,8 @@
       "accountCol": "账户",
       "emailCol": "电子邮件",
       "roleCol": "角色",
-      "statusCol": "状态"
+      "statusCol": "状态",
+      "salutation": "称呼"
     },
     "placeholders": {
       "username": "例如：bod_viewer",
@@ -2362,6 +2363,12 @@
         "ReadAccountingDocument": "允许 AI 读取会计文档",
         "SendEmail": "允许 AI 发送电子邮件"
       }
+    },
+    "salutation": {
+      "Anh": "Anh",
+      "Chi": "Chị",
+      "Ong": "Ông",
+      "Ba": "Bà"
     }
   },
   "saas": {
@@ -5149,7 +5156,8 @@
       "confirmThePassword": "请确认密码。",
       "theConfirmationPasswordDoesNotMatch": "确认密码不一致。",
       "aiPermissionsUpdated": "AI 助手权限已更新。",
-      "invalidAiPermissionsResponse": "AI 助手权限数据无效。请重新加载或联系管理员。"
+      "invalidAiPermissionsResponse": "AI 助手权限数据无效。请重新加载或联系管理员。",
+      "invalidSalutation": "称呼无效。"
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "金额必须是 0 到 1 万亿越南盾之间的整数。",

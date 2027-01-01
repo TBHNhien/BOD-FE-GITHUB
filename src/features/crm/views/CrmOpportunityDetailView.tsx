@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -257,7 +259,16 @@ export const CrmOpportunityDetailView = ({
             value={t(`enums.stage.${stage}`)}
             textValue
           />
-          <CrmKpiCard label={t("leads.fields.owner")} value={opty.ownerName || "—"} textValue />
+          <CrmKpiCard
+            label={t("leads.fields.owner")}
+            value={
+              formatUserDisplayName({
+                fullName: opty.ownerName,
+                salutation: opty.ownerSalutation,
+              }) || "—"
+            }
+            textValue
+          />
         </div>
 
         <SectionCard title={t("opportunities.workflowTitle")} titleIcon={BriefcaseBusiness}>
@@ -466,7 +477,14 @@ export const CrmOpportunityDetailView = ({
                       "—"
                     ),
                 },
-                { label: t("leads.fields.owner"), value: opty.ownerName || "—" },
+                {
+                  label: t("leads.fields.owner"),
+                  value:
+                    formatUserDisplayName({
+                      fullName: opty.ownerName,
+                      salutation: opty.ownerSalutation,
+                    }) || "—",
+                },
                 { label: t("leads.fields.notes"), value: opty.notes || "—" },
               ]}
             />

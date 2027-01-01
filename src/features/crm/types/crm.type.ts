@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { PaginatedData } from "@/shared/types/api.type";
 import type { PartnerContact } from "@/features/partners";
 
@@ -100,6 +101,7 @@ export interface CrmLeadListItem extends CrmHasIndustries {
   status: CrmLeadStatus;
   ownerUserId: number | null;
   ownerName: string | null;
+  ownerSalutation?: UserSalutation | null;
   ownerAvatarFileId?: number | null;
   partnerId: number | null;
   partnerCode: string | null;
@@ -316,6 +318,7 @@ export interface CrmOpportunityListItem {
   closedAt?: string | null;
   ownerUserId?: number | null;
   ownerName: string | null;
+  ownerSalutation?: UserSalutation | null;
   ownerAvatarFileId?: number | null;
 }
 
@@ -494,6 +497,7 @@ export interface CrmCustomerListItem extends CrmHasIndustries {
   onboardedDate: string | null;
   industryName: string | null;
   ownerName: string | null;
+  ownerSalutation?: UserSalutation | null;
   projectCount: number;
   saasProductCount: number;
   openOpportunityCount: number;
@@ -619,6 +623,7 @@ export interface CrmCustomer360Data extends CrmHasIndustries {
   industryName: string | null;
   ownerUserId?: number | null;
   ownerName: string | null;
+  ownerSalutation?: UserSalutation | null;
   isDigitalTransformation?: boolean;
   provinceId?: number | null;
   provinceCode?: string | null;

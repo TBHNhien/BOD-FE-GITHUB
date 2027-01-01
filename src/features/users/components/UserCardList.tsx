@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { RowActionsMenu, StatusBadge, type RowActionItem } from "@/shared/components";
 import type { UserListItem } from "../types/user.type";
 
@@ -40,7 +42,9 @@ export const UserCardList = ({
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-foreground text-base leading-snug font-bold">{user.fullName}</h3>
+              <h3 className="text-foreground text-base leading-snug font-bold">
+                {formatUserDisplayName(user)}
+              </h3>
               <p className="text-muted-foreground mt-0.5 text-xs">{user.email}</p>
               {Boolean(user.roleName) && (
                 <p className="text-muted-foreground mt-1 text-xs">{user.roleName}</p>

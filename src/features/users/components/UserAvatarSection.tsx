@@ -1,5 +1,9 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
+import { useWatch } from "react-hook-form";
+import type { UserUpdateFormValues } from "../schemas/user.schema";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { crmKeys } from "@/features/crm";
@@ -16,6 +20,7 @@ export const UserAvatarSection = ({ user, canEdit }: { user: UserDetail; canEdit
   const t = useTranslations("users.avatar");
   const client = useQueryClient();
   const { confirmDestructive } = useConfirm();
+  const salutation = useWatch<UserUpdateFormValues, "salutation">({ name: "salutation" });
   const url = getUserAvatarUrl(user.id, user.avatarFileId);
   const mutation = useMutation({
     mutationFn: async (file: File | null) => {
@@ -33,7 +38,14 @@ export const UserAvatarSection = ({ user, canEdit }: { user: UserDetail; canEdit
     },
     onError: (error) => toast.error(error.message),
   });
-  const preview = <UserAvatar name={user.fullName} src={url} className="size-14 text-base" />;
+  const preview = (
+    <UserAvatar
+      name={formatUserDisplayName(user)}
+      src={url}
+      salutation={salutation}
+      className="size-14 text-base"
+    />
+  );
 
   if (!canEdit) return preview;
   return (
@@ -42,7 +54,7 @@ export const UserAvatarSection = ({ user, canEdit }: { user: UserDetail; canEdit
       hint={t("hint")}
       currentUrl={url}
       preview={preview}
-      alt={user.fullName}
+      alt={formatUserDisplayName(user)}
       loading={mutation.isPending}
       uploadLabel={t("upload")}
       replaceLabel={t("replace")}

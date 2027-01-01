@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useTranslations } from "next-intl";
 import { FilterInput, FilterSelect } from "@/shared/components";
 import {
@@ -46,7 +48,9 @@ export const ProductFilterFields = ({
 
   const ownerOptions = (ownersData?.items ?? []).map((owner) => ({
     value: String(owner.id),
-    label: owner.email ? `${owner.fullName} (${owner.email})` : owner.fullName,
+    label: owner.email
+      ? `${formatUserDisplayName(owner)} (${owner.email})`
+      : formatUserDisplayName(owner),
   }));
 
   const industrySelectOptions = industryOptions.map((industry) => ({

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { ScrollText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
@@ -73,7 +75,10 @@ export const AuditLogDetailDrawer = ({
               {formatDisplayDateTime(detail.createdAt)}
             </p>
             <p className="text-foreground text-sm font-semibold">
-              {detail.creatorName?.trim() || maskedLabel}
+              {formatUserDisplayName({
+                fullName: detail.creatorName,
+                salutation: detail.creatorSalutation,
+              }) || maskedLabel}
             </p>
             {Boolean(detail.creatorEmail) && (
               <p className="text-muted-foreground text-xs">{detail.creatorEmail}</p>

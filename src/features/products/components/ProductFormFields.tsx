@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Globe, Package, Plus } from "lucide-react";
@@ -147,7 +149,7 @@ export const ProductFormFields = ({
       for (const owner of lookups?.owners ?? []) {
         const idStr = String(owner.id);
         knownIds.add(idStr);
-        base.push({ value: idStr, label: owner.fullName });
+        base.push({ value: idStr, label: formatUserDisplayName(owner) });
       }
     } else {
       for (const owner of ownersData?.items ?? []) {
@@ -155,7 +157,9 @@ export const ProductFormFields = ({
         knownIds.add(idStr);
         base.push({
           value: idStr,
-          label: owner.email ? `${owner.fullName} (${owner.email})` : owner.fullName,
+          label: owner.email
+            ? `${formatUserDisplayName(owner)} (${owner.email})`
+            : formatUserDisplayName(owner),
         });
       }
     }

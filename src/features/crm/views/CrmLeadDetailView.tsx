@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -210,7 +212,14 @@ export const CrmLeadDetailView = ({
               rows={[
                 { label: t("leads.fields.name"), value: lead.name || "—" },
                 { label: t("leads.fields.companyName"), value: lead.companyName || "—" },
-                { label: t("leads.fields.owner"), value: lead.ownerName || "—" },
+                {
+                  label: t("leads.fields.owner"),
+                  value:
+                    formatUserDisplayName({
+                      fullName: lead.ownerName,
+                      salutation: lead.ownerSalutation,
+                    }) || "—",
+                },
                 {
                   label: t("leads.fields.partner"),
                   value:

@@ -12,7 +12,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ARG NEXT_PUBLIC_APP_ENV=production
-ARG NEXT_PUBLIC_APP_URL=https://mebisoft.example
+ARG NEXT_PUBLIC_APP_URL=https://bod.mebisoft.vn
 ARG NEXT_PUBLIC_API_URL=/api/mock
 ARG NEXT_PUBLIC_AI_OPENUI_ENABLED=true
 

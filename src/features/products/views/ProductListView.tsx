@@ -95,6 +95,7 @@ export const ProductListView = () => {
         items: lookupsQuery.data.owners.map((owner) => ({
           id: owner.id,
           fullName: owner.fullName,
+          salutation: owner.salutation,
           email: "",
           username: "",
         })),

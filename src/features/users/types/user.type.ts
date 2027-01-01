@@ -1,7 +1,10 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
+
 export interface UserListItem {
   id: number;
   username: string;
   email: string;
+  salutation: UserSalutation | null;
   firstName: string;
   lastName: string;
   fullName: string;
@@ -36,6 +39,7 @@ export interface UserDetail {
   id: number;
   username: string;
   email: string;
+  salutation: UserSalutation | null;
   firstName: string;
   lastName: string;
   fullName: string;
@@ -49,6 +53,7 @@ export interface UserDetail {
 export interface UserCreatePayload {
   username?: string;
   email: string;
+  salutation?: UserSalutation | null;
   firstName: string;
   lastName?: string | null;
   password: string;
@@ -60,6 +65,7 @@ export interface UserCreatePayload {
 }
 
 export interface UserUpdatePayload {
+  salutation?: UserSalutation | null;
   firstName: string;
   lastName?: string | null;
   status: boolean;

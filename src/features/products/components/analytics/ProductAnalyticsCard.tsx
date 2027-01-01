@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import type { KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -46,7 +48,14 @@ export const ProductAnalyticsCard = ({
   const knownStatus = normalizeProductStatus(item.status);
   const statusLabel = knownStatus ? tStatus(knownStatus) : item.status;
   const insight = resolveAnalyticsInsight(item, knownStatus === "Active");
-  const ownerLine = item.ownerName ? t("ownerLabel", { owner: item.ownerName }) : "";
+  const ownerLine = item.ownerName
+    ? t("ownerLabel", {
+        owner: formatUserDisplayName({
+          fullName: item.ownerName,
+          salutation: item.ownerSalutation,
+        }),
+      })
+    : "";
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;

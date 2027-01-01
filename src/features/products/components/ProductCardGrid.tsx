@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { ExternalLink, Layers, Package, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RowActionsMenu, StatusBadge, TruncatedText } from "@/shared/components";
@@ -54,7 +56,7 @@ export const ProductCardGrid = ({
         const owner = prd.ownerUserId ? ownersMap.get(prd.ownerUserId) : undefined;
         let ownerLabel = tHints("noOwner");
         if (owner) {
-          ownerLabel = owner.fullName;
+          ownerLabel = formatUserDisplayName(owner);
         } else if (prd.ownerUserId) {
           ownerLabel = `#${prd.ownerUserId}`;
         }

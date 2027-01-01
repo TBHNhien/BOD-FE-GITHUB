@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import {
   FormSection,
   InputField,
+  RadioField,
   SelectField,
   SwitchField,
   type SelectOption,
@@ -41,63 +42,79 @@ export const UserFormFields = ({
         icon={<UserRound className="size-4" />}
       >
         {avatar}
-        <div className="grid gap-4 md:grid-cols-2">
-          {mode === "create" ? (
-            <InputField
-              name="email"
-              label={t("fields.email")}
-              required
-              placeholder={t("placeholders.email")}
-              type="email"
-              autoComplete="off"
-            />
-          ) : (
-            <div className="space-y-1.5">
-              <p className="text-foreground text-sm font-medium">{t("fields.email")}</p>
-              <p className="text-foreground text-sm">{email}</p>
-              <p className="text-muted-foreground text-xs">{t("hints.emailReadOnly")}</p>
+        <div className="space-y-4">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start">
+            <div className="shrink-0">
+              <RadioField
+                name="salutation"
+                label={t("fields.salutation")}
+                options={[
+                  { value: "Anh", label: t("salutation.Anh") },
+                  { value: "Chi", label: t("salutation.Chi") },
+                ]}
+              />
             </div>
-          )}
-
-          <InputField
-            name="lastName"
-            label={t("fields.lastName")}
-            placeholder={t("placeholders.lastName")}
-          />
-          <InputField
-            name="firstName"
-            label={t("fields.firstName")}
-            required
-            placeholder={t("placeholders.firstName")}
-          />
-          <InputField
-            name="phoneNumber"
-            label={t("fields.phoneNumber")}
-            placeholder={t("placeholders.phoneNumber")}
-            helperText={t("hints.phoneNumber")}
-          />
-
-          {mode === "create" && (
-            <>
+            <div className="grid min-w-0 flex-1 gap-4 md:grid-cols-2">
               <InputField
-                name="password"
-                label={t("fields.password")}
-                required
-                placeholder={t("placeholders.password")}
-                type="password"
-                autoComplete="new-password"
-                helperText={t("hints.password")}
+                name="lastName"
+                label={t("fields.lastName")}
+                placeholder={t("placeholders.lastName")}
               />
               <InputField
-                name="confirmPassword"
-                label={t("fields.confirmPassword")}
+                name="firstName"
+                label={t("fields.firstName")}
                 required
-                placeholder={t("placeholders.confirmPassword")}
-                type="password"
-                autoComplete="new-password"
+                placeholder={t("placeholders.firstName")}
               />
-            </>
-          )}
+            </div>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {mode === "create" ? (
+              <InputField
+                name="email"
+                label={t("fields.email")}
+                required
+                placeholder={t("placeholders.email")}
+                type="email"
+                autoComplete="off"
+              />
+            ) : (
+              <div className="space-y-1.5">
+                <p className="text-foreground text-sm font-medium">{t("fields.email")}</p>
+                <p className="text-foreground text-sm">{email}</p>
+                <p className="text-muted-foreground text-xs">{t("hints.emailReadOnly")}</p>
+              </div>
+            )}
+
+            <InputField
+              name="phoneNumber"
+              label={t("fields.phoneNumber")}
+              placeholder={t("placeholders.phoneNumber")}
+              tooltip={t("hints.phoneNumber")}
+            />
+
+            {mode === "create" && (
+              <>
+                <InputField
+                  name="password"
+                  label={t("fields.password")}
+                  required
+                  placeholder={t("placeholders.password")}
+                  type="password"
+                  autoComplete="new-password"
+                  tooltip={t("hints.password")}
+                />
+                <InputField
+                  name="confirmPassword"
+                  label={t("fields.confirmPassword")}
+                  required
+                  placeholder={t("placeholders.confirmPassword")}
+                  type="password"
+                  autoComplete="new-password"
+                />
+              </>
+            )}
+          </div>
         </div>
       </FormSection>
 

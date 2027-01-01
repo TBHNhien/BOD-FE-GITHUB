@@ -1,3 +1,4 @@
+import { normalizeUserSalutation } from "@/shared/types/user-salutation";
 import { toBackendLocale } from "@/i18n/config";
 import type { cookies } from "next/headers";
 import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME, type AppLocale } from "@/i18n/config";
@@ -47,6 +48,7 @@ export interface BackendMeData {
   username?: string | null;
   email?: string | null;
   fullName?: string | null;
+  salutation?: unknown;
   firstName?: string | null;
   lastName?: string | null;
   avatar?: {
@@ -198,6 +200,7 @@ export const mapBackendMeToAuthUser = (
     id: String(me.id),
     username: me.username?.trim() || undefined,
     fullName,
+    salutation: normalizeUserSalutation(me.salutation),
     email: me.email?.trim() || "",
     avatarUrl: getUserAvatarUrl(me.id, me.avatar?.id),
     roleName,

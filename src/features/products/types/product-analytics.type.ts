@@ -1,9 +1,11 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { PartnerLink } from "@/features/partners";
 import type { ProductIndustry } from "./product.type";
 
 export interface ProductLookupOwner {
   id: number;
   fullName: string;
+  salutation?: UserSalutation | null;
 }
 
 export interface ProductLookupIndustry {
@@ -72,6 +74,7 @@ export interface ProductAnalyticsItem {
   demoUrl: string | null;
   ownerUserId: number | null;
   ownerName: string | null;
+  ownerSalutation?: UserSalutation | null;
   createdAt: string | null;
   lastModifiedAt: string | null;
   industries: ProductIndustry[];

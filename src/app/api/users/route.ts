@@ -1,3 +1,4 @@
+import { normalizeUserSalutation } from "@/shared/types/user-salutation";
 import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { readJson } from "@/app/api/_bff/read-json";
@@ -8,6 +9,7 @@ interface BackendUserItem {
   id: number;
   username?: string | null;
   email?: string | null;
+  salutation?: unknown;
   firstName?: string | null;
   lastName?: string | null;
   fullName?: string | null;
@@ -66,6 +68,7 @@ export async function GET(request: NextRequest) {
         id: item.id,
         username: item.username?.trim() || "",
         email: item.email?.trim() || "",
+        salutation: normalizeUserSalutation(item.salutation),
         firstName: item.firstName?.trim() || "",
         lastName: item.lastName?.trim() || "",
         fullName: displayName(item),

@@ -1,3 +1,4 @@
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
 import { createColumnHelper } from "@tanstack/react-table";
 import { ExternalLink } from "lucide-react";
 import {
@@ -110,7 +111,7 @@ export const buildProductColumns = ({
         }
         return (
           <div className="max-w-36 min-w-32 whitespace-normal">
-            <div className="text-foreground font-medium">{owner.fullName}</div>
+            <div className="text-foreground font-medium">{formatUserDisplayName(owner)}</div>
             {Boolean(owner.email) && (
               <TruncatedText
                 text={owner.email}

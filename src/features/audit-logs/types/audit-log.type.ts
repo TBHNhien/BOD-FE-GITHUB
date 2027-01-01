@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 export type AuditLogAction =
   "Create" | "Update" | "Delete" | "Login" | "LoginFailed" | "Logout" | (string & {});
 
@@ -17,6 +18,7 @@ export interface AuditLogListItem {
   createdAt: string;
   creatorId: string | number | null;
   creatorName: string | null;
+  creatorSalutation?: UserSalutation | null;
   creatorEmail: string | null;
   ipAddress: string | null;
   userAgent: string | null;
@@ -66,6 +68,7 @@ export interface AuditLogChangeSetDetail {
   createdAt: string;
   creatorId: string | number | null;
   creatorName: string | null;
+  creatorSalutation?: UserSalutation | null;
   creatorEmail: string | null;
   ipAddress: string | null;
   userAgent: string | null;

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { createElement, useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -86,6 +88,7 @@ export const useUserListController = () => {
       const nextStatus = !record.status;
       const run = async () => {
         const res = await updateUser(record.id, {
+          salutation: detail.salutation,
           firstName: detail.firstName,
           lastName: detail.lastName,
           status: nextStatus,
@@ -99,7 +102,7 @@ export const useUserListController = () => {
 
       if (!nextStatus) {
         confirmDestructive({
-          title: t("disableTitle", { name: record.fullName }),
+          title: t("disableTitle", { name: formatUserDisplayName(record) }),
           description: t("disableDescription"),
           onConfirm: () => void run(),
         });
@@ -114,7 +117,7 @@ export const useUserListController = () => {
     (record: UserListItem) => {
       if (isSystemUserId(record.id) || String(record.id) === currentUserId) return;
       confirmDestructive({
-        title: t("deleteTitle", { name: record.fullName }),
+        title: t("deleteTitle", { name: formatUserDisplayName(record) }),
         description: t("deleteDescription"),
         onConfirm: async () => {
           const res = await deleteUser(record.id);

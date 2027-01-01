@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -299,7 +301,10 @@ export const CrmCustomerListView = () => {
                                 [
                                   customer.isDigitalTransformation ? customer.provinceName : null,
                                   formatIndustryNames(customer),
-                                  customer.ownerName,
+                                  formatUserDisplayName({
+                                    fullName: customer.ownerName,
+                                    salutation: customer.ownerSalutation,
+                                  }),
                                 ]
                                   .filter(Boolean)
                                   .join(" · ") || "—"

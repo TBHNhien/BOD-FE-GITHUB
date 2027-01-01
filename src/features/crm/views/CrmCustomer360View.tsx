@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
@@ -300,7 +302,14 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                       label: t("leads.fields.industry"),
                       value: formatIndustryNames(customer) || "—",
                     },
-                    { label: t("leads.fields.owner"), value: customer.ownerName || "—" },
+                    {
+                      label: t("leads.fields.owner"),
+                      value:
+                        formatUserDisplayName({
+                          fullName: customer.ownerName,
+                          salutation: customer.ownerSalutation,
+                        }) || "—",
+                    },
                     {
                       label: t("customers.fields.onboardedDate"),
                       value: formatCrmDate(customer.onboardedDate),

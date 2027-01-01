@@ -1,3 +1,5 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
+
 export type AuthSource = "backend";
 
 export interface AuthUser {
@@ -6,6 +8,7 @@ export interface AuthUser {
   fullName: string;
   email: string;
   avatarUrl?: string | null;
+  salutation?: UserSalutation | null;
   roleName?: string;
   isSuperAdmin: boolean;
   allowedPolicyCodes: string[];

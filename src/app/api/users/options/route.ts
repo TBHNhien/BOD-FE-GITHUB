@@ -1,3 +1,4 @@
+import { normalizeUserSalutation } from "@/shared/types/user-salutation";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
@@ -9,6 +10,7 @@ interface BackendUserItem {
   username?: string | null;
   email?: string | null;
   fullName?: string | null;
+  salutation?: unknown;
 }
 
 interface BackendUsersPage {
@@ -24,6 +26,7 @@ export async function GET(request: NextRequest) {
       const list = Array.isArray(raw.items) ? raw.items : [];
       const items: ProductOwnerOption[] = list.map((u) => ({
         id: u.id,
+        salutation: normalizeUserSalutation(u.salutation),
         fullName: u.fullName?.trim() || u.username?.trim() || u.email?.trim() || `User #${u.id}`,
         email: u.email?.trim() || "",
         username: u.username?.trim() || "",

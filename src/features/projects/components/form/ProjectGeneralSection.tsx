@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Info, Layers, Plus, RotateCcw } from "lucide-react";
@@ -230,7 +232,10 @@ export const ProjectGeneralSection = ({
           tooltip={tTips("sales")}
           options={(lookups.data?.salesAccounts ?? []).map((account) => ({
             value: account.id,
-            label: account.name,
+            label: formatUserDisplayName({
+              fullName: account.name,
+              salutation: account.salutation,
+            }),
           }))}
           loading={lookups.isLoading}
           placeholder={tHints("salesPlaceholder")}

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Globe, LogOut } from "lucide-react";
@@ -70,8 +72,9 @@ export const UserMenu = () => {
           className="focus-visible:ring-ring/50 hover:bg-muted/60 flex cursor-pointer items-center gap-2.5 rounded-full text-left outline-none focus-visible:ring-2 lg:py-1 lg:pr-2 lg:pl-1"
         >
           <UserAvatar
-            name={user?.fullName ?? ""}
+            name={user ? formatUserDisplayName(user) : ""}
             src={user?.avatarUrl}
+            salutation={user?.salutation}
             className="from-brand size-9 border-0 bg-linear-to-br to-[color-mix(in_srgb,var(--brand),black_18%)] text-white shadow-2xs lg:size-10"
           />
           <span className="hidden max-w-44 min-w-0 leading-tight xl:block">
@@ -79,7 +82,7 @@ export const UserMenu = () => {
               <>
                 <TruncatedText
                   lines={1}
-                  text={user.fullName}
+                  text={formatUserDisplayName(user)}
                   className="text-foreground text-sm font-semibold"
                 />
                 <TruncatedText
@@ -104,7 +107,7 @@ export const UserMenu = () => {
             <div className="px-2 py-1.5">
               <TruncatedText
                 lines={1}
-                text={user.fullName}
+                text={formatUserDisplayName(user)}
                 className="text-foreground text-xs font-semibold"
               />
               {user.email && (

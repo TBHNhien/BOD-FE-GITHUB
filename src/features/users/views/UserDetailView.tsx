@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +10,7 @@ import { ArrowLeft, Bot, KeyRound, Save, Trash2, UserRound } from "lucide-react"
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { roleQueries } from "@/features/roles";
+import { crmKeys } from "@/features/crm";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -92,8 +95,15 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
     fieldMapping: USER_UPDATE_FIELD_MAP,
     onSuccess: async () => {
       form.reset(form.getValues());
-      await queryClient.invalidateQueries({ queryKey: userKeys.all });
-      await detailQuery.refetch();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: userKeys.all }),
+        queryClient.invalidateQueries({ queryKey: crmKeys.all }),
+      ]);
+      const refreshed = await detailQuery.refetch();
+      const signedIn = useAuthStore.getState().user;
+      if (signedIn?.id === id && refreshed.isSuccess) {
+        useAuthStore.setState({ user: { ...signedIn, salutation: refreshed.data.salutation } });
+      }
     },
   });
 
@@ -108,7 +118,9 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
     if (disabling || (changingOwnAccount && (disabling || roleChanged))) {
       confirmDestructive({
         title: disabling
-          ? t("disableTitle", { name: detailQuery.data?.fullName ?? "" })
+          ? t("disableTitle", {
+              name: detailQuery.data ? formatUserDisplayName(detailQuery.data) : "",
+            })
           : t("selfChangeTitle"),
         description: disabling ? t("disableDescription") : t("selfChangeDescription"),
         onConfirm: () => submitForm(),
@@ -138,7 +150,7 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
     const user = detailQuery.data;
     if (!user || !canRemove) return;
     confirmDestructive({
-      title: t("deleteTitle", { name: user.fullName }),
+      title: t("deleteTitle", { name: formatUserDisplayName(user) }),
       description: t("deleteDescription"),
       onConfirm: async () => {
         const res = await deleteUser(id);
@@ -200,11 +212,11 @@ const UserProfileDetailView = ({ id }: { id: string }) => {
   return (
     <Page
       titleIcon={UserRound}
-      title={user.fullName}
+      title={formatUserDisplayName(user)}
       subtitle={user.email}
       breadcrumb={[
         { label: t("title"), href: canList ? PATHS.USERS.ROOT : undefined },
-        { label: user.fullName },
+        { label: formatUserDisplayName(user) },
       ]}
       actions={
         <>

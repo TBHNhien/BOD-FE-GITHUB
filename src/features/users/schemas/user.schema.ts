@@ -1,3 +1,4 @@
+import { USER_SALUTATIONS } from "@/shared/types/user-salutation";
 import type { Path } from "react-hook-form";
 import { z } from "zod";
 import type { UserCreatePayload, UserDetail, UserUpdatePayload } from "../types/user.type";
@@ -15,6 +16,7 @@ const optionalPhone = z
   );
 
 const baseFields = {
+  salutation: z.enum(USER_SALUTATIONS, { error: "validation.users.invalidSalutation" }).nullable(),
   firstName: z
     .string()
     .trim()
@@ -68,6 +70,7 @@ export type UserUpdateFormValues = z.infer<typeof userUpdateSchema>;
 
 export const USER_CREATE_DEFAULTS: UserCreateFormValues = {
   email: "",
+  salutation: null,
   firstName: "",
   lastName: "",
   password: "",
@@ -78,6 +81,7 @@ export const USER_CREATE_DEFAULTS: UserCreateFormValues = {
 };
 
 export const USER_UPDATE_DEFAULTS: UserUpdateFormValues = {
+  salutation: null,
   firstName: "",
   lastName: "",
   phoneNumber: "",
@@ -87,6 +91,7 @@ export const USER_UPDATE_DEFAULTS: UserUpdateFormValues = {
 
 export const USER_CREATE_FIELD_MAP: Record<string, Path<UserCreateFormValues>> = {
   Email: "email",
+  Salutation: "salutation",
   FirstName: "firstName",
   LastName: "lastName",
   Password: "password",
@@ -97,6 +102,7 @@ export const USER_CREATE_FIELD_MAP: Record<string, Path<UserCreateFormValues>> =
 };
 
 export const USER_UPDATE_FIELD_MAP: Record<string, Path<UserUpdateFormValues>> = {
+  Salutation: "salutation",
   FirstName: "firstName",
   LastName: "lastName",
   PhoneNumber: "phoneNumber",
@@ -108,6 +114,7 @@ export const toUserUpdateFormValues = (
   record: UserDetail,
   roleId: number | null,
 ): UserUpdateFormValues => ({
+  salutation: record.salutation ?? null,
   firstName: record.firstName,
   lastName: record.lastName,
   phoneNumber: record.phoneNumber ?? "",
@@ -117,6 +124,7 @@ export const toUserUpdateFormValues = (
 
 export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePayload => ({
   email: values.email.trim(),
+  salutation: values.salutation,
   firstName: values.firstName.trim(),
   lastName: values.lastName.trim() || null,
   password: values.password,
@@ -128,6 +136,7 @@ export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePay
 });
 
 export const toUserUpdatePayload = (values: UserUpdateFormValues): UserUpdatePayload => ({
+  salutation: values.salutation,
   firstName: values.firstName.trim(),
   lastName: values.lastName.trim(),
   status: values.status,

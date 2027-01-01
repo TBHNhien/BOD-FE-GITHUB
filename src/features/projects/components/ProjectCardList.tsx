@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import type { ReactNode } from "react";
 import { Briefcase } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -149,7 +151,15 @@ export const ProjectCardList = ({
 
             <dl className="border-border mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-4">
               <ProjectMetric label={tFields("pmShort")}>
-                <TruncatedText text={project.managerName || EM_DASH} lines={2} />
+                <TruncatedText
+                  text={
+                    formatUserDisplayName({
+                      fullName: project.managerName,
+                      salutation: project.managerSalutation,
+                    }) || EM_DASH
+                  }
+                  lines={2}
+                />
               </ProjectMetric>
               <ProjectMetric label={tFields("revenueShort")}>
                 <span className={cn(figures.revenueBillion === null && "text-muted-foreground")}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { Fragment, useState } from "react";
 import {
   AlertTriangle,
@@ -189,7 +191,9 @@ export const Project360Section = ({
 
   const start = project.actualStartDate ?? project.startDate;
   const end = project.actualEndDate ?? project.plannedEndDate;
-  const sales = overview.salesAccounts.map((s) => s.name).filter(Boolean);
+  const sales = overview.salesAccounts
+    .map((s) => formatUserDisplayName({ fullName: s.name, salutation: s.salutation }))
+    .filter(Boolean);
 
   const fields: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Folder, label: t("p360.name"), value: project.name },

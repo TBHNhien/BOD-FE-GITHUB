@@ -1,3 +1,4 @@
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
 import { toBackendLocale } from "@/i18n/config";
 import { pickByLocale } from "@/i18n/config";
 import { HttpAgent, type HttpAgentFetchFn } from "@ag-ui/client";
@@ -211,7 +212,7 @@ const handleCopilotRequest = async (request: Request): Promise<Response> => {
       me = await fetchBackendMe(currentToken, locale);
     }
     if (me.kind !== "ok") throw new Error(`Cannot identify the user: ${me.kind} ${me.status}`);
-    return { id: String(me.user.id), name: me.user.fullName };
+    return { id: String(me.user.id), name: formatUserDisplayName(me.user) };
   };
 
   const bodAgent = new HttpAgent({

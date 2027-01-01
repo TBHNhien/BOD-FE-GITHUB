@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { SaasPlanTier } from "@/features/data-entry";
 import type { PartnerLink, PartnerLinkWriteItem, ProjectContact } from "@/features/partners";
 import type {
@@ -101,6 +102,7 @@ export interface ProjectListItem {
   customer?: ProjectCustomerRef | null;
   managerUserId: number | null;
   managerName: string | null;
+  managerSalutation?: UserSalutation | null;
   industries: ProjectIndustry[];
   contacts: ProjectContact[];
   architectureType: string | null;
@@ -615,6 +617,7 @@ export interface ProjectStatusCounts {
 export interface ProjectManagerOption {
   id: number;
   name: string;
+  salutation?: UserSalutation | null;
 }
 
 export interface ProjectCustomerOption {

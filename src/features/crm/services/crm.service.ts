@@ -1,3 +1,4 @@
+import { formatUserDisplayName, type UserSalutation } from "@/shared/types/user-salutation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { ApiResponse, PaginatedData } from "@/shared/types/api.type";
@@ -262,12 +263,17 @@ export const crmService = {
 
   getOwnerOptions: async (options?: { signal?: AbortSignal }): Promise<CrmLookupOption[]> => {
     const res = await callApi<{
-      items?: { id: number; fullName: string; email?: string }[];
+      items?: {
+        id: number;
+        fullName: string;
+        email?: string;
+        salutation?: UserSalutation | null;
+      }[];
     }>(ApiRouters.USERS.OPTIONS, undefined, "get", options);
     if (!res.result || !Array.isArray(res.data?.items)) return [];
     return res.data.items.map((item) => ({
       id: item.id,
-      label: item.fullName,
+      label: formatUserDisplayName(item),
       sublabel: item.email,
     }));
   },

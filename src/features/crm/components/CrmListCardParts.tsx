@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName, type UserSalutation } from "@/shared/types/user-salutation";
+
 import type { ReactNode } from "react";
 import {
   BriefcaseBusiness,
@@ -92,12 +94,13 @@ export const CrmCardHeading = ({
 
 /** Chân thẻ danh sách CRM: người phụ trách bên trái, thông tin phụ bên phải; luôn nằm sát đáy thẻ. */
 export const CrmCardFooter = ({
-  owner: { ownerUserId, ownerName, ownerAvatarFileId },
+  owner: { ownerUserId, ownerName, ownerAvatarFileId, ownerSalutation },
   children,
 }: {
   owner: {
     ownerUserId?: number | null;
     ownerName: string | null;
+    ownerSalutation?: UserSalutation | null;
     ownerAvatarFileId?: number | null;
   };
   children?: ReactNode;
@@ -107,9 +110,17 @@ export const CrmCardFooter = ({
     <div className="border-border/70 mt-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-3 text-xs">
       {ownerName ? (
         <div className="flex min-w-0 items-center gap-2">
-          <UserAvatar name={ownerName} src={getUserAvatarUrl(ownerUserId, ownerAvatarFileId)} />
+          <UserAvatar
+            name={ownerName}
+            src={getUserAvatarUrl(ownerUserId, ownerAvatarFileId)}
+            salutation={ownerSalutation}
+          />
           <span className="sr-only">{t("leads.fields.owner")}:</span>
-          <TruncatedText text={ownerName} lines={1} className="text-foreground font-semibold" />
+          <TruncatedText
+            text={formatUserDisplayName({ fullName: ownerName, salutation: ownerSalutation })}
+            lines={1}
+            className="text-foreground font-semibold"
+          />
         </div>
       ) : (
         <span className="text-muted-foreground">{t("common.noOwner")}</span>

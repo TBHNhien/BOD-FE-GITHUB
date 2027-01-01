@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName, type UserSalutation } from "@/shared/types/user-salutation";
+
 import { useState, type ReactNode } from "react";
 import { useRenderTool } from "@copilotkit/react-core/v2";
 import { AlertCircle, CheckCircle2, FileCheck2, FileSearch, FileX2, UserCheck } from "lucide-react";
@@ -205,6 +207,7 @@ const GetDocumentFileStatusCard = ({
 
 interface CurrentUserResult {
   fullName?: string;
+  salutation?: UserSalutation | null;
   nickName?: string;
   roles?: { name?: string }[];
   error?: string;
@@ -224,7 +227,13 @@ const CurrentUserStatusCard = ({
   const parsed = safeParseJson<CurrentUserResult>(result);
   if (parsed?.error) return <AiWorkStep icon={AlertCircle}>{parsed.error}</AiWorkStep>;
 
-  const name = parsed?.fullName || parsed?.nickName;
+  const name = parsed
+    ? formatUserDisplayName({
+        fullName: parsed.fullName,
+        username: parsed.nickName,
+        salutation: parsed.salutation,
+      })
+    : "";
   const roles = (parsed?.roles ?? [])
     .map((role) => role.name)
     .filter(Boolean)

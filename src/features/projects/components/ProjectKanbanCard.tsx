@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import type { PointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import { AppButton, KanbanMovingOverlay, StatusBadge } from "@/shared/components";
@@ -106,7 +108,10 @@ export const ProjectKanbanCard = ({
         {[
           project.customer?.name?.trim(),
           industryLabel(project.industries),
-          project.managerName?.trim(),
+          formatUserDisplayName({
+            fullName: project.managerName,
+            salutation: project.managerSalutation,
+          }),
         ]
           .filter((part) => part && part !== EM_DASH)
           .join(" · ") || EM_DASH}

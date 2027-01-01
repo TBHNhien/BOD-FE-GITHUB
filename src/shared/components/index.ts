@@ -75,6 +75,7 @@ export { AppTooltip, type AppTooltipProps } from "./data-display/AppTooltip";
 export { AppPopover, type AppPopoverProps } from "./data-display/AppPopover";
 
 export { FieldLabel, FieldTooltip, type FieldLabelProps } from "./form/FieldLabel";
+export { RadioField, type RadioFieldProps } from "./form/RadioField";
 export { InputField, type InputFieldProps } from "./form/InputField";
 export { MoneyField, type MoneyFieldProps } from "./form/MoneyField";
 export { CommissionField, type CommissionFieldProps } from "./form/CommissionField";

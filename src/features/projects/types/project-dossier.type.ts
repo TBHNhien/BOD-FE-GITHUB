@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { ProjectContact } from "@/features/partners";
 import type {
   ProjectContractStatus,
@@ -309,7 +310,7 @@ export interface ProjectOverview {
     paymentTerms: string | null;
     asOfDate: string;
   } | null;
-  salesAccounts: { userId: number; name: string | null }[];
+  salesAccounts: { userId: number; name: string | null; salutation?: UserSalutation | null }[];
   /**
    * Giai đoạn mặc định của Tiến Trình: giai đoạn `createdAt` mới nhất (bằng nhau lấy ID lớn hơn),
    * không theo `sequence` hay bộ lọc năm. `null` khi dự án chưa có giai đoạn.

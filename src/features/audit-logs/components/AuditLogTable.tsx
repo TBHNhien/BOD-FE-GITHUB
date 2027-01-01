@@ -1,3 +1,4 @@
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -40,9 +41,12 @@ export const AuditLogTable = ({
         }),
         column.accessor("creatorName", {
           header: t("fields.actorCol"),
-          cell: ({ cell }) => (
+          cell: ({ row }) => (
             <span className="block max-w-48 font-semibold wrap-break-word whitespace-normal">
-              {cell.getValue()?.trim() || t("maskedActor")}
+              {formatUserDisplayName({
+                fullName: row.original.creatorName,
+                salutation: row.original.creatorSalutation,
+              }) || t("maskedActor")}
             </span>
           ),
         }),

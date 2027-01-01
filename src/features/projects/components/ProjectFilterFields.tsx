@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { dxRevenueQueries } from "@/features/digital-transform-revenue";
@@ -43,7 +45,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
   }));
   const managerOptions = (lookups.data?.managers ?? []).map((manager) => ({
     value: String(manager.id),
-    label: manager.name,
+    label: formatUserDisplayName({ fullName: manager.name, salutation: manager.salutation }),
   }));
 
   return (

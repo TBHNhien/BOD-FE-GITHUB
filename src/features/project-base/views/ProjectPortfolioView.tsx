@@ -1,5 +1,7 @@
 "use client";
 
+import { formatUserDisplayName } from "@/shared/types/user-salutation";
+
 import {
   CHART_OTHER_COLOR,
   CHART_PALETTE,
@@ -584,7 +586,10 @@ export const ProjectPortfolioView = () => {
             placeholder={t("salesFilter")}
             options={(lookups.data?.salesAccounts ?? []).map((account) => ({
               value: String(account.id),
-              label: account.name,
+              label: formatUserDisplayName({
+                fullName: account.name,
+                salutation: account.salutation,
+              }),
             }))}
             className="w-full sm:w-52"
           />

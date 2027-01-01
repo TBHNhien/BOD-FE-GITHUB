@@ -1,3 +1,4 @@
+import type { UserSalutation } from "@/shared/types/user-salutation";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 
 export type ProjectDashboardPeriodType = "Day" | "Month" | "Quarter" | "Year" | "Custom";
@@ -193,6 +194,7 @@ export interface ProjectDashboardFeaturedProject {
   customerLogoFileId?: number | null;
   managerUserId: number | null;
   managerName: string | null;
+  managerSalutation?: UserSalutation | null;
   primaryIndustryName: string | null;
   industries: ProjectDashboardFeaturedIndustry[];
   startDate: string | null;

@@ -491,3 +491,19 @@ _(Nếu `status == "completed"` và không truyền `progress`, BE tự động 
   - `start_date` (`date`), `end_date` (`date`, `CHECK (end_date >= start_date)`).
   - Cột chuẩn `BaseEntity`: `is_deleted` (`boolean` default `false`), `created_at` (`timestamptz` UTC), `created_by` (`uuid`), `updated_at` (`timestamptz` UTC), `updated_by` (`uuid`), `deleted_at` (`timestamptz` nullable), `deleted_by` (`uuid` nullable).
 - **Bảng phụ `project_milestones`:** `id` (`uuid`), `project_id` (`uuid` FK), `title` (`varchar(200)`), `due_date` (`date`), `is_completed` (`boolean`), `completed_at` (`timestamptz`), `sort_order` (`smallint`).
+
+## Danh xưng tài khoản — contract BE
+
+Nguồn: [`FE_USER_SALUTATION_CONTRACT.md`](./FE_USER_SALUTATION_CONTRACT.md).
+
+Dùng trường `salutation: "Anh" | "Chi" | "Ong" | "Ba" | null` trên API tài khoản và hồ sơ đăng nhập, thay cho đề xuất `gender` trước đây. Khai báo đầy đủ bốn giá trị; form hiện tại chỉ cung cấp **Anh / Chị**. Các giá trị còn lại do BE trả về được bảo toàn khi sửa tài khoản.
+
+POST bỏ qua/null tạo tài khoản chưa chọn danh xưng. PATCH bỏ qua/null **giữ nguyên** danh xưng; không dùng null để xoá. Sau ghi thành công (200, body rỗng), FE tải lại dữ liệu để lấy giá trị đã lưu. Không thay đổi phân trang hay quyền của API danh sách.
+
+Tên hiển thị thêm nhãn tiếng Việt theo contract trước fullName; fullName trong dữ liệu/form vẫn giữ nguyên. Avatar có ảnh tải lên được ưu tiên; khi thiếu ảnh hoặc ảnh lỗi, Anh/Ông dùng chân dung nam, Chị/Bà dùng chân dung nữ; null dùng avatar chung. Không suy đoán theo tên. Contract này chưa cung cấp danh xưng người phụ trách CRM nên FE giữ avatar chung khi CRM không có ảnh.
+
+### Chênh lệch BE dev Mebisoft khi đối chiếu ngày 31/12/2026
+
+Ứng dụng local đang cấu hình upstream `https://dev-bod-api.mebisoft.vn`. Khi kiểm tra response gốc `GET /users/{id}`, BE trả `gender: "Unknown"` và **không có thuộc tính `salutation`**. BFF chuẩn hoá trường thiếu thành `salutation: null`, vì vậy form không thể chọn lại radio đã lưu dựa trên dữ liệu đọc về.
+
+Đây là chênh lệch với contract BE được cung cấp. Cần kiểm tra/deploy bản BE có nhận/lưu `salutation` trong PATCH và trả lại trường này ở GET chi tiết, danh sách, `/auth/me`. Chỉ response hiện tại chưa đủ kết luận giá trị có được ghi vào DB hay không. Không dùng `gender: "Unknown"` để suy đoán Anh/Chị và không giữ lựa chọn giả bằng localStorage. Chưa đối chiếu upstream của repo Mebieco trong lần kiểm tra này.

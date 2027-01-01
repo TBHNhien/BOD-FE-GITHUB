@@ -2288,7 +2288,8 @@
       "accountCol": "Tài khoản",
       "emailCol": "Email",
       "roleCol": "Vai trò",
-      "statusCol": "Trạng thái"
+      "statusCol": "Trạng thái",
+      "salutation": "Xưng hô"
     },
     "placeholders": {
       "username": "VD: bod_viewer",
@@ -2362,6 +2363,12 @@
         "ReadAccountingDocument": "AI đọc Hồ sơ kế toán",
         "SendEmail": "AI gửi email"
       }
+    },
+    "salutation": {
+      "Anh": "Anh",
+      "Chi": "Chị",
+      "Ong": "Ông",
+      "Ba": "Bà"
     }
   },
   "saas": {
@@ -5149,7 +5156,8 @@
       "confirmThePassword": "Vui lòng xác nhận mật khẩu.",
       "theConfirmationPasswordDoesNotMatch": "Mật khẩu xác nhận không khớp.",
       "aiPermissionsUpdated": "Đã cập nhật quyền Trợ lý AI.",
-      "invalidAiPermissionsResponse": "Dữ liệu quyền Trợ lý AI không hợp lệ. Vui lòng tải lại hoặc liên hệ quản trị viên."
+      "invalidAiPermissionsResponse": "Dữ liệu quyền Trợ lý AI không hợp lệ. Vui lòng tải lại hoặc liên hệ quản trị viên.",
+      "invalidSalutation": "Danh xưng không hợp lệ."
     },
     "aop": {
       "amountMustBeAWholeNumberFrom": "Số tiền phải là số nguyên từ 0 đến 1.000 tỷ đồng.",

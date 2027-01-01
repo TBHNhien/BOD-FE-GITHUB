@@ -23,6 +23,7 @@ export const toPortfolioProject = (project: ProjectListItem): PortfolioProject =
   customerLogoFileId: project.customerLogoFileId,
   managerUserId: project.managerUserId,
   managerName: project.managerName,
+  managerSalutation: project.managerSalutation,
   primaryIndustryName: project.industries[0]?.name ?? null,
   industries: project.industries,
   startDate: project.startDate,
